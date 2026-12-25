@@ -53,7 +53,7 @@ const banner = (g, x, y0, y1, z = 0, long = 0.14) => {
   g.raw([[x, y1 - h, z], [x + long, y1 - h, z], [x + long, y1, z], [x, y1 - h, z], [x + long, y1, z], [x, y1, z]], 3, [x, 0, 1]);
 };
 // A paper lantern: two crossed leaves, so it shows from every side.
-const lantern = (g, x, y, z, r = 0.017) => {
+const lantern = (g, x, y, z, r = 0.012) => {
   g.quad([x - r, y - r, z], [x + r, y - r, z], [x + r, y + r, z], [x - r, y + r, z], 6);
   g.quad([x, y - r, z - r], [x, y - r, z + r], [x, y + r, z + r], [x, y + r, z - r], 6);
 };
@@ -117,10 +117,11 @@ export const FIRESHIP = shape((g) => {
 
 // A man one tall, facing +x: two legs, a coat, a head and cap, two arms, a spear, and a bundle of grass he may carry.
 export const MAN = shape((g) => {
-  g.box(0, 0, -0.07, 0.1, 0.42, 0.1, 20); g.box(0, 0, 0.07, 0.1, 0.42, 0.1, 21);
-  g.box(0, 0.4, 0, 0.16, 0.34, 0.3, 22); g.box(0, 0.76, 0, 0.15, 0.16, 0.15, 23); g.box(0, 0.91, 0, 0.19, 0.05, 0.19, 24);
-  g.box(0, 0.42, -0.19, 0.08, 0.3, 0.08, 25); g.box(0, 0.42, 0.19, 0.08, 0.3, 0.08, 26);
-  g.box(0.08, 0.05, 0.24, 0.03, 1.32, 0.03, 27); g.tri([0.08, 1.37, 0.2], [0.08, 1.37, 0.28], [0.08, 1.58, 0.24], 27);
+  g.box(0, 0, -0.06, 0.09, 0.44, 0.09, 20); g.box(0, 0, 0.06, 0.09, 0.44, 0.09, 21);
+  g.box(0, 0.36, 0, 0.15, 0.38, 0.25, 22); g.box(0, 0.76, 0, 0.12, 0.13, 0.12, 23);
+  g.box(0, 0.88, 0, 0.16, 0.035, 0.16, 24); g.tri([-0.07, 0.91, 0], [0.07, 0.91, 0], [0, 1.0, 0], 24); g.tri([0, 0.91, -0.07], [0, 0.91, 0.07], [0, 1.0, 0], 24);
+  g.box(0, 0.42, -0.16, 0.07, 0.3, 0.07, 25); g.box(0, 0.42, 0.16, 0.07, 0.3, 0.07, 26);
+  g.box(0.08, 0.05, 0.21, 0.025, 1.32, 0.025, 27); g.tri([0.08, 1.37, 0.17], [0.08, 1.37, 0.25], [0.08, 1.58, 0.21], 27);
   g.box(0, 0.96, 0, 0.26, 0.2, 0.62, 28);
 });
 export const HORSE = shape((g) => {
@@ -147,10 +148,10 @@ export const LAND = shape((g) => {
     g.quad([x0, 0, z0], [x1, 0, z1], [x1, h1 * 0.55, z1 + 1.2], [x0, h0 * 0.55, z0 + 1.2], 40);
     g.quad([x0, h0 * 0.55, z0 + 1.2], [x1, h1 * 0.55, z1 + 1.2], [x1, h1 * 0.6, z1 + 3.4], [x0, h0 * 0.6, z0 + 3.4], 40);
     g.quad([x0, h0 * 0.6, z0 + 3.4], [x1, h1 * 0.6, z1 + 3.4], [x1, h1, z1 + 4.8], [x0, h0, z0 + 4.8], 40);
-    g.quad([x0, h0, z0 + 4.8], [x1, h1, z1 + 4.8], [x1, h1 * 0.9, z1 + 30], [x0, h0 * 0.9, z0 + 30], 40);
+    g.quad([x0, h0, z0 + 4.8], [x1, h1, z1 + 4.8], [x1, h1 * 0.5, z1 + 60], [x0, h0 * 0.5, z0 + 60], 42);
   }
   for (let i = 0; i < 420; i++) {
-    const x = -90 + rand() * 180, south = i % 3 === 0, z = RIVER.mid(x) + (south ? 1 : -1) * (RIVER.half - 0.4 + rand() * 2.6), h = 0.7 + rand() * 0.9;
+    const x = -90 + rand() * 180, south = i % 3 === 0, z = RIVER.mid(x) + (south ? 1 : -1) * (RIVER.half - 0.4 + rand() * 2.6), h = 0.3 + rand() * 0.5;
     for (let k = 0; k < 3; k++) { const dx = (rand() - 0.5) * 0.7, lean = (rand() - 0.5) * 0.5; g.tri([x + dx - 0.05, 0, z], [x + dx + 0.05, 0, z + 0.03], [x + dx + lean, h, z + lean * 0.4 - 0.2], 41); }
   }
 });

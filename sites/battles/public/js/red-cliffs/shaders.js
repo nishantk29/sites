@@ -6,7 +6,7 @@ export const LIGHTS = 24;
 export const HEAD = `#version 300 es
 precision highp float;
 uniform float time; uniform vec4 lights[${LIGHTS}]; uniform vec2 wind; uniform float dawn;
-const vec3 MOON=normalize(vec3(.4,.105,-.9)), FIRE=vec3(1.,.36,.07);
+const vec3 MOON=normalize(vec3(.4,.085,-.9)), FIRE=vec3(1.,.36,.07);
 float hash(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }
 float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
@@ -77,17 +77,17 @@ void main(){
     for(int i=0;i<${LIGHTS};i++){ float pw=lights[i].w; if(pw<=0.) continue;
       vec3 l=lights[i].xyz-p; float len=length(l); l/=len;
       float s=max(dot(r,l),0.);
-      c+=FIRE*pw*(pow(s,160.)*1.3+pow(s,18.)*.12)/(1.+len*.012);
-      c+=vec3(.7,.17,.03)*pw*.3/(1.+len*len*.02); }
+      c+=FIRE*pw*(pow(s,160.)*1.+pow(s,18.)*.1)/(1.+len*.012);
+      c+=vec3(.7,.17,.03)*pw*.2/(1.+len*len*.02); }
     // Shallows: paler water and a line of foam where it meets the mud.
     c+=vec3(.08,.07,.09)*smoothstep(half_-1.6,half_,across)*(.4+noise(q*2.5+vec2(time,0.)));
   } else {
     float grain=fbm(p.xz*.23), reed=noise(p.xz*vec2(5.,1.6)), wet=smoothstep(.5,.62,fbm(p.xz*.11+4.));
-    c=mix(vec3(.075,.07,.1), vec3(.3,.29,.25), dawn)*(1.+.7*grain)+vec3(.03,.035,.03)*reed*reed;
+    c=mix(vec3(.075,.07,.1), vec3(.2,.21,.17), dawn)*(.8+.9*grain)+vec3(.03,.045,.03)*reed*reed*(1.+2.*dawn);
     c+=vec3(.06,.05,.06)*smoothstep(half_+1.6,half_,across);
     // The road to Huarong: trodden mud through the marsh, with ruts and standing water that holds the sky.
     float road=abs((p.x+49.)*.6-(p.z+54.5)*.8), on=smoothstep(3.2,1.6,road)*smoothstep(-22.,-30.,p.z);
-    vec3 mud=mix(vec3(.1,.075,.07), vec3(.27,.22,.17), dawn)*(.7+.6*noise(p.xz*vec2(1.2,3.)))*(1.-.35*smoothstep(.3,.0,abs(fract(road*1.4)-.5)));
+    vec3 mud=mix(vec3(.1,.075,.07), vec3(.17,.125,.09), dawn)*(.7+.6*noise(p.xz*vec2(1.2,3.)))*(1.-.35*smoothstep(.3,.0,abs(fract(road*1.4)-.5)));
     c=mix(c, mud, on);
     float pool=max(wet*(1.-on)*step(p.z,-18.), on*smoothstep(.6,.75,noise(p.xz*.9)));
     c=mix(c, sky(normalize(vec3(d.x,.3,d.z)))*.8+.02, pool*.8);
@@ -171,14 +171,14 @@ void main(){
     float strake=smoothstep(.0,.12,abs(fract(vL.y*42.)-.5))*.5+.5, butt=step(.04,abs(fract(vL.x*7.+floor(vL.y*42.)*.37)-.5));
     base=mix(vec3(.11,.06,.045), vec3(.16,.085,.05), noise(vL.xy*vec2(30.,90.)))*strake*(.75+.25*butt);
     base=mix(base, red, step(.058,vL.y)*step(vL.y,.074)); gild=step(.082,vL.y)*step(vL.y,.092);
-  } else if(m==1){ base=k==2?red*1.2:mix(vec3(.5,.42,.3), side, .45); float bat=step(.84,fract(vL.y*10.)); base*=1.-bat*.55; base*=.8+.3*noise(vL.zy*vec2(40.,14.));
+  } else if(m==1){ base=k==2?red*.95:k==1?vec3(.42,.24,.07):vec3(.075,.085,.2); float bat=step(.84,fract(vL.y*10.)); base*=1.-bat*.55; base*=.8+.3*noise(vL.zy*vec2(40.,14.));
     if(fbm(vL.zy*vec2(9.,7.)+vE.y)<vE.x*1.5-.1||fbm(vL.zy*11.+3.)<burn*.6-.12) discard;
   } else if(m==2){ base=vec3(.2,.125,.07)*(.8+.3*step(.1,fract(vL.z*26.))); }
   else if(m==3||m==13){ base=k==2?red*1.5:side*1.1; gild=step(.8,fract((vL.y)*30.))*.6; }
   else if(m==4){ // a fighting deck's wall: vermilion boards, a gold rail, and the top cut into merlons
     base=mix(red, red*.55, step(.5,fract(vL.x*11.+vL.z*11.))); gild=step(.75,fract(vL.y*17.))*.8;
   } else if(m==15){ if(fract(vL.x*24.+vL.z*24.)>.55) discard; base=red*.8; }
-  else if(m==6){ base=vec3(.9,.3,.08); glow=1.; }
+  else if(m==6){ base=vec3(.8,.2,.05); glow=1.; }
   else if(m==7){ base=vec3(.42,.33,.14)*(.6+.6*noise(vL.xz*vec2(60.,14.))); }
   else if(m==8){ base=mix(red*1.1, side, step(.5,fract(vL.x*5.))*.25)*(.8+.3*noise(vL.xz*30.)); }
   else if(m==9){ base=red*1.3; gild=step(.8,fract(vL.y*30.)); }
@@ -187,25 +187,26 @@ void main(){
   else if(m==12){ base=vec3(.17,.1,.06); }
   else if(m==14){ base=k==3?vec3(.4,.33,.25):vec3(.3,.3,.28); }
   else if(m==20||m==21){ base=vec3(.1,.08,.08); }
-  else if(m==22){ base=mix(side, vec3(.25,.2,.17), vE.y*.5)*(.8+.4*step(.55,vL.y)); gild=step(.4,vL.y)*step(vL.y,.44)*.6; }
-  else if(m==23){ base=vec3(.72,.5,.36); }
-  else if(m==24){ base=k==4||k==7?vec3(.16,.16,.2):red; }
-  else if(m==25||m==26){ base=side*.8; }
+  else if(m==22){ base=mix(k==5?vec3(.55,.27,.07):vec3(.09,.11,.3), vec3(.16,.13,.12), vE.y*.6)*(.75+.35*step(.56,vL.y)); gild=step(.4,vL.y)*step(vL.y,.43)*.5; }
+  else if(m==23){ base=vec3(.5,.34,.24); }
+  else if(m==24){ base=k==5?red:vec3(.08,.08,.1); }
+  else if(m==25||m==26){ base=k==5?vec3(.45,.22,.06):vec3(.08,.1,.26); }
   else if(m==27){ base=vL.y>1.35?vec3(.6,.6,.62):vec3(.25,.17,.1); }
   else if(m==28){ base=vec3(.45,.4,.18)*(.7+.5*noise(vL.xy*50.)); }
   else if(m>=30&&m<35){ base=mix(vec3(.2,.12,.08), vec3(.34,.24,.16), vE.y); }
   else if(m==40){ if(distance(eye,vW)<5.) discard; // the Red Cliffs: banded rock, a little redder where the fire shows it
-    float st=noise(vec2(vW.x*.6+noise(vW.xy*.7)*2., vW.y*3.4)), crack=smoothstep(.1,.0,abs(noise(vW.xy*vec2(1.6,.5))-.5));
-    base=mix(vec3(.3,.085,.06), vec3(.5,.17,.1), st)*(1.-crack*.5); base=mix(base, vec3(.09,.12,.1), smoothstep(.75,1.,N.y)*.8); }
+    float st=noise(vec2(vW.x*.12, vW.y*2.2+noise(vW.xz*.35)*1.6)), crack=smoothstep(.025,.0,abs(noise(vec2(vW.x*1.3,vW.y*.12+vW.z*.2))-.5));
+    base=mix(vec3(.08,.024,.02), vec3(.17,.05,.03), st)*(1.-crack*.5)*(.7+.3*noise(vW.xy*3.)); base=mix(base, vec3(.035,.05,.045), smoothstep(.6,.95,N.y)); }
+  else if(m==42){ base=vec3(.03,.04,.045)*(.6+.8*noise(vW.xz*.4)); }
   else if(m==41){ base=vec3(.1,.13,.09)*(.6+.8*noise(vW.xz*3.)); }
   base=mix(base,gold,gild);
   base=mix(base,vec3(.012,.008,.008),clamp(burn,0.,1.)*.85);
   float moon=max(dot(N,MOON),0.), rim=pow(1.-max(dot(N,V),0.),3.), night=1.-dawn;
-  vec3 amb=mix(vec3(.5,.6,1.), vec3(1.,1.,1.), dawn)*(1.25+.8*max(N.y,0.)+dawn*1.2);
-  vec3 c=base*(amb+vec3(1.1,.95,.8)*moon*2.8*night)+vec3(.2,.23,.38)*(rim*1.1+moon*.14)*night+gold*gild*.3;
+  vec3 amb=mix(vec3(.5,.6,1.), vec3(1.,1.,1.), dawn)*(1.25+.8*max(N.y,0.)+dawn*.35);
+  vec3 c=base*(amb+vec3(1.1,.95,.8)*moon*2.*night)+vec3(.2,.23,.38)*(rim*1.1+moon*.14)*night+gold*gild*.3;
   for(int i=0;i<${LIGHTS};i++){ float pw=lights[i].w; if(pw<=0.) continue;
     vec3 l=lights[i].xyz-vW; float d2=dot(l,l); l*=inversesqrt(d2+.01);
-    c+=(base*1.7+.014)*FIRE*pw*max(dot(N,l)*.75+.25,0.)*7./(1.+d2*(m>=40?.004:.02)); }
+    c+=(base*1.7+.014)*FIRE*pw*max(dot(N,l)*.75+.25,0.)*4.2/(1.+d2*(m>=40?.006:.02)); }
   if(k<3&&m!=6){ // lantern light on her own decks, and the fire eating her
     c+=base*vec3(1.4,.6,.2)*vE.w*smoothstep(.5,.1,vL.y);
     if(burn>0.){ float f=fbm(vec2(vL.x*9.+vL.z*7., vL.y*7.-time*3.2));
@@ -244,10 +245,11 @@ void main(){
     vec2 q=vec2(uv.x, uv.y*.5+.5);
     float n=fbm(vec2(q.x*3.+seed, q.y*2.6-time*2.8))+.5*noise(vec2(q.x*7.-seed, q.y*7.-time*5.5));
     float tongue=.55+.45*sin(q.x*7.+seed*3.+sin(time*3.+seed)*1.2), top=.45+.55*tongue*(.6+.5*n);
-    float body=(1.-abs(q.x)*(1.3+q.y*1.2)-(n-.7)*q.y*.9)*smoothstep(top,top*.35,q.y);
+    q.x+=sin(q.y*5.-time*4.+seed*3.)*.16*q.y;
+    float body=(1.-abs(q.x)*(1.5+q.y*1.6)-(n-.7)*q.y*1.5)*smoothstep(top,top*.3,q.y);
     float f=clamp(body*1.5+(n-.78)*.8,0.,1.)*smoothstep(0.,.06,q.y);
-    vec3 col=mix(vec3(.6,.04,.0), vec3(1.,.36,.03), smoothstep(.08,.45,f)); col=mix(col, vec3(1.,.9,.5), smoothstep(.55,.95,f));
-    c=vec4(col*smoothstep(0.,.35,f)*power*1.25, f*power*.3);
+    vec3 col=mix(vec3(.5,.03,.0), vec3(.95,.3,.03), smoothstep(.1,.55,f)); col=mix(col, vec3(1.,.78,.32), smoothstep(.5,.9,f));
+    float fa=smoothstep(0.,.3,f)*power; c=vec4(col*fa*.9, fa*.72);
   } else if(k==1||k==3){ // smoke, lit from below by what it comes from; and dust or spray kicked up
     float r=length(uv), n=fbm(uv*1.9+seed+vec2(0.,-time*.16)), n2=noise(uv*5.+seed*2.+vec2(time*.1,-time*.3));
     float a=smoothstep(1.,.1,r+(n-.5)*1.1+(n2-.5)*.25)*power;

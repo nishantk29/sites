@@ -38,11 +38,11 @@ export function stage(army, sets, soften, lights) {
     const strength = ramp(since, 0, 1.6) * (1 - ramp(since, lasts, 6)), { clock, wind } = st;
     if (strength <= 0) return strength;
     const flick = 0.86 + 0.14 * Math.sin(clock * 11 + seed * 7), close = st.near(x, z) < 48;
-    puff(x, 0.12, z, size * strength * flick, seed, 0.95 * strength, FLAME, 1.5);
-    if (close) for (const [along, tall] of [[-0.36, 0.62], [0.3, 0.8], [0.02, 0.45]]) {
+    puff(x, 0.12, z, size * 0.8 * strength * flick, seed, 0.95 * strength, FLAME, 1.35);
+    if (close) for (const [along, tall] of [[-0.36, 0.42], [0.3, 0.55]]) {
       puff(x + hx * long * along + Math.sin(seed * 5 + along) * 0.2, 0.1, z + hz * long * along + 0.15, size * tall * strength, seed + along * 9, 0.85 * strength, FLAME, 1.15 + along);
     }
-    kindle(x, z, strength * size * 0.11 * flick);
+    kindle(x, z, strength * size * 0.075 * flick);
     if (plume) for (let k = 0; k < 3; k++) {
       const age = (clock * 0.1 + seed * 0.17 + k / 3) % 1, reach = age * 19;
       puff(x + wind[0] * reach + Math.sin(seed + age * 5) * 1.4, size * 0.9 + age * 9, z + wind[1] * reach, 2.6 + age * 9, seed + k, Math.sin(Math.PI * Math.sqrt(age)) * 0.55 * strength, SMOKE);
@@ -123,9 +123,9 @@ export function stage(army, sets, soften, lights) {
     if (on <= 0) return 0;
     const host = army.find((u) => u.id === 'caoArmy'), pose = poseAt(host.keys, t), r = (pose.a * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r);
     const gone = walkedAt(host.walked, t);
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < 28; i++) {
       // Carriers walk from the column's head to where the mud begins, drop the bundle, and come back for another.
-      const u = (gone * 0.05 + i / 16 + clock * 0.012) % 1, along = -pose.w / 2 - 1 - u * 9, side = ((i % 4) - 1.5) * 0.7;
+      const u = (gone * 0.05 + i / 28 + clock * 0.012) % 1, along = -pose.w / 2 + 6 - u * 16, side = ((i % 4) - 1.5) * 0.8;
       men.add(pose.x + along * c - side * s, 0.02, pose.z + along * s + side * c, i, r + Math.PI, 0.8, 4, 0.6, 0, 0, 0, 0, 0, 0.9, CARRY, clock * 5 + i * 2);
     }
     for (let i = 0; i < 12; i++) {

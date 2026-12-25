@@ -11,7 +11,7 @@ import { qiangjin } from './qiangjin.js';
 
 // The camera's path is in views.js: near the water, on one thing at a time. The first row here is the wide opening
 // shot, which stands far enough back to hold both fleets before the camera comes down to them.
-const WIDE = [{ x: 0, z: -3, dist: 190, yaw: 0.14, pitch: 0.32 }];
+const WIDE = [{ x: 0, z: -3, dist: 190, yaw: 0.14, pitch: 0.5 }];
 const whole = { now: 0, x: 0, z: -4, dist: 160, yaw: -0.15, pitch: 0.34 };
 const still = matchMedia('(prefers-reduced-motion: reduce)'), seen = {}, shot = {};
 let player;
