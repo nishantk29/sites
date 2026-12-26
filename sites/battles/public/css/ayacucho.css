@@ -2,8 +2,8 @@
    of letter that Spanish American printers still set proclamations in during the 1820s. Used for the battle's name
    and headings, and for the names cut into the stone. The reading section is deep blue in the light theme and near
    black in the dark one. */
-@font-face { font-family: 'Ibarra Real Nova'; src: url(/fonts/ibarra-real-nova-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: 'Ibarra Real Nova'; src: url(/fonts/ibarra-real-nova-latin-600-italic.woff2) format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Ibarra Real Nova'; src: url(/fonts/ibarra-real-nova-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: block; }
+@font-face { font-family: 'Ibarra Real Nova'; src: url(/fonts/ibarra-real-nova-latin-600-italic.woff2) format('woff2'); font-weight: 600; font-style: italic; font-display: block; }
 :root:root { --battle-font: 'Ibarra Real Nova', Georgia, serif; }
 :root:root { --deep: #120e0c; --gold: #e0b04a;
   --bg: #233a74; --surface: #1b2f60; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #5a74b4; --hairline: #fff1e8; --link: #ffd98a;

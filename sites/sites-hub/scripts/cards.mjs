@@ -141,7 +141,7 @@ export function cardsCss(sites, placed = new Map()) {
   }).join('');
   // The thin rule at the foot: one stretch for each site, in whichever of its colours is the liveliest there.
   return `/* Written by scripts/build.mjs from each site's card.json. Do not edit. */
-${sites.filter((s) => s.font?.file && lettered(s)).map((s) => `@font-face{font-family:"${s.host} name";font-style:${s.font.style};font-weight:${s.font.weight};${s.font.size === 1 ? '' : `size-adjust:${Math.round(s.font.size * 100)}%;`}font-display:swap;src:url("/fonts/names/${s.host}.woff2") format("woff2")}\n`).join('')}:root{${set('light')}}
+${sites.filter((s) => s.font?.file && lettered(s)).map((s) => `@font-face{font-family:"${s.host} name";font-style:${s.font.style};font-weight:${s.font.weight};${s.font.size === 1 ? '' : `size-adjust:${Math.round(s.font.size * 100)}%;`}font-display:block;src:url("/fonts/names/${s.host}.woff2") format("woff2")}\n`).join('')}:root{${set('light')}}
 @media (prefers-color-scheme:dark){${auto}{${set('dark')}}}
 ${chosen}{${set('dark')}}
 ${sites.map(({ host: h }) => `.site--${h},.jump--${h},:root[data-showing="${h}"] .walk{--tint:var(--t-${h});--ink:var(--i-${h});--ink-2:var(--i2-${h});--ink-3:var(--i3-${h});--mark:var(--m-${h});--stage-dark:var(--d-${h})}\n.tick--${h}{--mark:var(--m-${h})}`).join('\n')}
