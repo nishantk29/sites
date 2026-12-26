@@ -12,7 +12,7 @@ const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 const camel = (k) => k.replace(/-(.)/g, (_, c) => c.toUpperCase());
 
 /**
- * ctx: { stations(), stops(), full(), here(), note(), toggle(id), sortNearest(), bullets(s) -> [html], linesText(s), routes: Map,
+ * ctx: { stations(), stops(), full(), here(), note(), instead(), toggle(id), sortNearest(), bullets(s) -> [html], linesText(s), routes: Map,
  *        loadJson(url), timesHtml(id), setTimes(ids), paintRoot(el) }
  * Returns { rebuild(), refresh(), paintTimes() }.
  */
@@ -47,11 +47,12 @@ export function initBrowse(ctx) {
     return all.slice(0, MAX_BADGES).join('') + (more > 0 ? `<span class="more-lines">+${more}</span>` : '');
   }
 
+  // Distances and "Nearest to you" are about you, so they stay off when Times Square stands in.
   function rowHtml({ s, d }, noteText = '', nearest = false) {
     const saved = ctx.stops().includes(s.id);
     const full = !saved && ctx.full();
     const name = esc(s.name);
-    const dist = d != null ? `, ${distanceText(d)}` : '';
+    const dist = d != null && !ctx.instead() ? `, ${distanceText(d)}` : '';
     return `<li class="strow${nearest ? ' is-nearest' : ''}" data-id="${esc(s.id)}" data-testid="station-row">
       <div class="strow-head">
         <p class="strow-name"><span class="pick-name">${name}</span> <span class="pick-sys">${SYS_WORD[s.sys] || ''}${dist}</span>${saved ? ' <span class="pick-state">Saved</span>' : ''}</p>
@@ -73,7 +74,7 @@ export function initBrowse(ctx) {
   }
 
   function paint() {
-    el.note.textContent = st.view === 'line' ? orderLinesNote(ctx.here(), ctx.problem()) : ctx.note();
+    el.note.textContent = st.view === 'line' ? orderLinesNote(ctx.here(), ctx.instead()) : ctx.note();
     el.near.setAttribute('aria-pressed', String(!!ctx.here()));
     const shown = st.order.slice(0, st.shown);
     el.count.textContent = st.order.length ? `${st.order.length} ${st.order.length === 1 ? 'station' : 'stations'}` : '';
@@ -154,7 +155,7 @@ export function initBrowse(ctx) {
           const names = items.map((x) => lineTitle(x, ctx.routes).h1);
           const card = (x) => {
             const t = lineTitle(x, ctx.routes);
-            const dist = x.d != null ? `<span class="pick-sys pick-dist">${distanceText(x.d)}</span>` : '';
+            const dist = x.d != null && !ctx.instead() ? `<span class="pick-sys pick-dist">${distanceText(x.d)}</span>` : '';
             const dup = names.filter((n) => n === t.h1).length > 1;
             return `<li${dup ? ' class="pick-wide"' : ''}><button type="button" class="linepick" data-line="${esc(x.key)}" aria-label="${esc(`${t.h1}, ${t.sub}`)}"><span class="linepick-bullet" aria-hidden="true">${t.bullet}</span><span><span class="pick-name">${esc(t.h1)}</span> <span class="pick-sys${dup ? ' pick-keep' : ''}">${esc(t.sub)}</span>${dist ? ` ${dist}` : ''}</span></button></li>`;
           };
@@ -166,7 +167,7 @@ export function initBrowse(ctx) {
       } else {
         const t = lineTitle(l, ctx.routes);
         const many = l.segs.length > 1;
-        const here = ctx.here();
+        const here = ctx.instead() ? null : ctx.here();
         const rows = l.segs.flatMap((g) => g.st.map((e) => stations.get(`${SYS_PREFIX[l.sys]}:${e[0]}`)).filter(Boolean));
         const dists = here ? rows.map((s) => distanceM(here.lat, here.lon, s.lat, s.lon)) : [];
         const nearId = here ? rows[dists.indexOf(Math.min(...dists))]?.id : null;
@@ -214,7 +215,7 @@ export function initBrowse(ctx) {
     el.station.hidden = st.view !== 'station';
     $('browse-find-wrap').hidden = st.view !== 'station';
     el.line.hidden = st.view !== 'line';
-    if (st.view === 'line') { el.note.textContent = orderLinesNote(ctx.here(), ctx.problem()); paintLine(); loadLines(); } else rebuild();
+    if (st.view === 'line') { el.note.textContent = orderLinesNote(ctx.here(), ctx.instead()); paintLine(); loadLines(); } else rebuild();
   });
 
   paint();

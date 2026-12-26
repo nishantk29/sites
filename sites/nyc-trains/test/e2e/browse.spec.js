@@ -143,7 +143,7 @@ test.describe('order by location', () => {
     expect([...cards].sort()).toEqual(['Hoboken', 'Penn Station', 'Times Sq-42 St']);
   });
 
-  test('location denied: says so, stays north to south', async ({ page, context }) => {
+  test('location denied: says so, and stations start from Times Square, with no distances', async ({ page, context }) => {
     await context.clearPermissions();
     await page.addInitScript(() => {
       navigator.geolocation.getCurrentPosition = (_ok, err) => err({ code: 1 });
@@ -151,11 +151,11 @@ test.describe('order by location', () => {
     await page.goto('/#stations');
     await loaded(page);
     await loaded(page);
-    const before = await rowNames(page);
     await page.getByTestId('sort-near').click();
     await expect(page.locator('#order-note')).toContainText('Location is off');
-    await expect(page.locator('#order-note')).toContainText('north to south');
-    expect(await rowNames(page)).toEqual(before);
+    await expect(page.locator('#order-note')).toContainText('start from Times Square');
+    expect((await rowNames(page))[0]).toBe('Times Sq-42 St');
+    await expect(page.locator('#station-list .pick-sys').filter({ hasText: / mi| ft/ })).toHaveCount(0);
   });
 
   test('location is never sent anywhere', async ({ page, context }) => {
@@ -366,6 +366,20 @@ test.describe('map', () => {
       await page.getByTestId('map-near').click();
       await expect(page.locator('#map-status')).toContainText('on the map');
       expect(await page.evaluate(() => window.__geo)).toBe(1);
+    });
+
+    test('from outside New York, or with location refused, Near me opens Times Square and says so', async ({ page }) => {
+      await page.addInitScript(() => { navigator.geolocation.getCurrentPosition = (ok, err) => (window.__no ? err({ code: 1 }) : ok({ coords: { latitude: 25.2, longitude: 55.27 } })); });
+      await page.goto('/#map');
+      await expect(page.locator('#net-map canvas').first()).toBeVisible();
+      await page.getByTestId('map-near').click();
+      await expect(page.locator('#map-status')).toHaveText('You’re outside New York, so this is Times Square.');
+      await expect(page.locator('#map-status')).toBeInViewport(); // on a phone too, where the station's card sits below the map
+      await expect(page.locator('#map-detail h2').first()).toContainText('Times Sq-42 St');
+      await expect.poll(() => page.evaluate(() => { const c = document.getElementById('net-map').map.getCenter(); return Math.hypot(c.lat - 40.7553, c.lng + 73.9875) < 0.01; })).toBe(true);
+      await page.evaluate(() => { window.__no = true; });
+      await page.getByTestId('map-near').click();
+      await expect(page.locator('#map-status')).toContainText('Location is off for this site in your browser, so this is Times Square.');
     });
   });
 });
