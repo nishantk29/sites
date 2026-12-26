@@ -2008,7 +2008,7 @@
      ]
     },
     {
-     "name": "Geist (typeface of the shared top bar and footer files in public/ds; the guide uses Libre Franklin)",
+     "name": "Geist (typeface of the shared top bar and footer; the guide uses Libre Franklin)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [

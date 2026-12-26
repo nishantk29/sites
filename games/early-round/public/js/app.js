@@ -138,7 +138,7 @@ const screens = {
   carts() {
     const t = TRACKS[track], q = progress.of(t.id), all = progress.all, words = h('p', {}), tell = () => { words.textContent = alone ? (q.own ? `Just you and your best run, ${time(q.own)}.` : 'Just you and the road. Your best run is kept to race against.') : t.line; paceRow.hidden = alone; };
     const paceRow = paces(all.pace, (k) => { all.pace = k; progress.write(); }), who = choose('Against', 'er-against', [['race', 'Five drivers'], ['alone', 'My own best run']], alone ? 'alone' : 'race', (k) => { alone = k === 'alone'; tell(); }); tell();
-    return h('main', { class: 'er-page er-setup', id: 'main', tabindex: '-1' }, h('div', { class: 'er-setup__head' }, h('h1', {}, t.name), words), stable(cartOf(all.cart), (i) => { all.cart = CARTS[i].id; progress.write(); }), h('div', { class: 'er-setup__go' }, who, paceRow, button('Race', 'primary', () => race(track))));
+    return h('main', { class: 'er-page er-setup', id: 'main', tabindex: '-1' }, h('div', { class: 'er-setup__head' }, h('h1', {}, t.name), words), stable(cartOf(all.cart), (i) => { all.cart = CARTS[i].id; progress.write(); }), h('div', { class: 'er-setup__go' }, who, paceRow, h('div', { class: 'er-setup__race' }, button('Race', 'primary', () => race(track)))));
   },
   friends() {
     const room = (mode) => { partyMode = mode; linkCode = null; go('room'); };

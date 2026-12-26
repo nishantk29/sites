@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { PAGES } from '../build.mjs';
+import { PAGES, tidy } from '../build.mjs';
 import { headersFor } from '../../../scripts/static-rules.mjs';
 
 const read = (file) => readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8');
@@ -33,4 +33,12 @@ test('links within the site lead to a page, and to an anchor that exists', () =>
 
 test('each history page ends with its sources', () => {
   for (const file of ['arsenal/index.html', 'arsenal/spurs/index.html']) assert.match(read(file), /<h2>Sources<\/h2><ul><li><a href="https:/);
+});
+
+test('words use curly quotes, and a score or a season never breaks across two lines', () => {
+  assert.equal(tidy('<p class="a-1-0">Arsenal\'s "WM" won 2-1.</p>'), '<p class="a-1-0">Arsenal’s “WM” won <span class="nb">2-1</span>.</p>');
+  for (const p of PAGES) {
+    const words = read(p.file).split(/<main[^>]*>/)[1].split('</main>')[0].replace(/<span class="nb">[^<]*<\/span>/g, '').replace(/<[^>]*>/g, ' ');
+    assert.doesNotMatch(words, /['"]|\d-\d/, p.file);
+  }
 });

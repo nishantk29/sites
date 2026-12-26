@@ -2,7 +2,6 @@ import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } fr
 import { play } from './player.js';
 import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
-import { loadIndex, scriptsIn, decide, blend, rank, urgent, setConcepts, clean, latin, normalise, RISKY } from './search.js';
 import { picker } from './picker.js';
 import { PLACES, countryOf } from './countries.js';
 import { SCAM, NETS, WITHOUT } from './local.js';
@@ -141,51 +140,60 @@ function home() {
 }
 // Latin letters first, then the writing of the visitor's language or of the question, each fetched once. A language marked "own" in
 // languages.json has one file with English and itself, so that adding a language leaves what the others learned as it was.
+// The search is by far the largest file, so the page is drawn first and fetches it after that. A lesson never needs it.
+let seek; const finder = async () => (seek ??= await import('./search.js'));
 const have = {};
 const part = (s) => (have[s] ||= json(`data/${s}.json`).catch((e) => { delete have[s]; throw e; }));
 async function loadSearch(text = L().name) {
-  const own = L().own && lang, need = own ? [own, ...scriptsIn(text).filter((s) => !scriptsIn(L().name).includes(s))] : scriptsIn(text);
+  await finder();
+  const own = L().own && lang, need = own ? [own, ...seek.scriptsIn(text).filter((s) => !seek.scriptsIn(L().name).includes(s))] : seek.scriptsIn(text);
   const [c, ...parts] = await Promise.all(['concepts', ...need.map((s) => `search-${s}`)].map(part));
-  if (index?.for !== (own || 'all')) { setConcepts(c, own ? parts[0].ideas : {}); index = { for: own || 'all' }; }
-  parts.forEach((p, i) => { if (!index.has?.[need[i]]) index = { ...loadIndex(p, index.map ? index : undefined), for: index.for, has: { ...index.has, [need[i]]: true } }; });
+  if (index?.for !== (own || 'all')) { seek.setConcepts(c, own ? parts[0].ideas : {}); index = { for: own || 'all' }; }
+  parts.forEach((p, i) => { if (!index.has?.[need[i]]) index = { ...seek.loadIndex(p, index.map ? index : undefined), for: index.for, has: { ...index.has, [need[i]]: true } }; });
 }
 const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|ارسنل|आर्सेनल|ആഴ്സണൽ|આર્સેનલ|আর্সেনাল|ஆர்சனல்/;
 // The live site also asks a model at Cloudflare what a finished question means. The page never waits long for it, and answers by
 // itself when it is slow, over its free allowance or offline. A call for help is never sent and never waits.
 const FAR = document.querySelector('meta[name="meaning"]')?.content;
 async function scores(text) {
-  const own = rank(index, text), sent = clean(text).text;
-  if (!FAR || !sent || urgent(text) || own[0]?.intent === 'danger') return own;
+  const own = seek.rank(index, text), sent = seek.clean(text).text;
+  if (!FAR || !sent || seek.urgent(text) || own[0]?.intent === 'danger') return own;
   try {
     const r = await fetch(FAR, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: sent }), signal: AbortSignal.timeout(2000) });
-    return r.ok ? blend(own, (await r.json()).scores) : own;
+    return r.ok ? seek.blend(own, (await r.json()).scores) : own;
   } catch { return own; }
 }
 // Tells the site which question had which answer, so missing answers can be added. src/asked.js says what is kept. Never waits.
 function tell(text, got, none = false) {
-  const sent = clean(text).text;
+  const sent = seek.clean(text).text;
   heard = text;
-  if (FAR && sent && !urgent(text)) fetch('/api/asked', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: sent, lang, got, none }) }).catch(() => { /* offline */ });
+  if (FAR && sent && !seek.urgent(text)) fetch('/api/asked', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: sent, lang, got, none }) }).catch(() => { /* offline */ });
 }
 let turn = 0, shown = [], heard = '';
 async function answer(text, final) {
-  if (lang === 'sr' || lang === 'uz') text = latin(text, lang);
   const mine = ++turn;
   const box = document.getElementById('found'); if (!box) return;
-  if (normalise(text).length < 3) { box.innerHTML = walls(); main.classList.remove('found'); return; }
-  if (COYG.test(normalise(text))) { egg(box); return; }
+  await finder(); if (mine !== turn || !box.isConnected) return;
+  if (lang === 'sr' || lang === 'uz') text = seek.latin(text, lang);
+  if (seek.normalise(text).length < 3) { box.innerHTML = walls(); main.classList.remove('found'); return; }
+  if (COYG.test(seek.normalise(text))) { egg(box); return; }
   await loadSearch(text);
-  const ranked = (final ? await scores(text) : rank(index, text)).filter((x) => suits(x.intent));
+  const ranked = (final ? await scores(text) : seek.rank(index, text)).filter((x) => suits(x.intent));
   if (mine !== turn || !box.isConnected) return; // they typed on, or left, while it was thinking
-  const r = decide(index, text, undefined, ranked), c = clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
+  const r = seek.decide(index, text, undefined, ranked), c = seek.clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
   shown = r.kind === 'one' ? [r.intent] : r.kind === 'ask' ? r.intents : [];
   if (final && r.kind !== 'danger') tell(text, shown);
   if (r.kind === 'danger') { if (final) location.hash = 'danger'; else box.innerHTML = `<div class="read alarm">${alarm()}</div>`; return; }
   if (r.kind === 'none') { if (final) location.hash = 'ask'; else { main.classList.add('found'); box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`;} return; }
   const ids = shown; main.classList.add('found');
-  box.innerHTML = `${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask" data-none>${esc(t('search.none'))}</a></p>${ids.some((i) => RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
+  box.innerHTML = `${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask" data-none>${esc(t('search.none'))}</a></p>${ids.some((i) => seek.RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
   mend(); // the answers found come after the page was laid out
-  if (final) box.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
+  if (final) box.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' }); else lift(box);
+}
+// While someone types, the phone's keyboard covers the lower half, answers too: bring the question up so that the first one shows.
+function lift(box) {
+  const v = window.visualViewport;
+  if (v && box.getBoundingClientRect().top > v.offsetTop + v.height - 100) document.querySelector('.find').scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' });
 }
 // Someone typed the name of a football club. A red phone with white sides, and nothing else changes.
 function egg(box) {
@@ -328,7 +336,7 @@ function show() {
   const h = decodeURIComponent(location.hash.slice(1)), [id, n] = h.split('-');
   const pages = { ask, told, danger, good, place, about };
   if (FIXES[id]) fix(id, Math.min(Math.max(1, +n || 1), stepsOf(id).length + 1)); else if (GROUPS[id]) topic(id); else if (pages[id]) pages[id](); else if (h !== 'main') home();
-  document.title = 'Phone Help';
+  const named = FIXES[id] ? t(`${id}.name`) : h && main.querySelector('h1')?.textContent; document.title = named && !main.querySelector('.find') ? `${named} | Phone Help` : 'Phone Help';
   if (!first) { scrollTo(0, 0); main.focus({ preventScroll: true }); } first = false;
   if (id === 'subjects') document.getElementById(id).scrollIntoView();
 }
