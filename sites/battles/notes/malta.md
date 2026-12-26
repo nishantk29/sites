@@ -15,6 +15,14 @@ seen as a map from high up. Now the reader stands among the men (`views.js`), an
 - `crowd.js` places the armies. What a man does comes from his unit's speed, `wild`, `alive` and `falls`. The garrisons stand along the
   tops of their own walls (`TOPS`), and sink with them when they break. The dead lie where they fell for 16 seconds of the battle
   (some days), then are taken away.
+- Nobody changes his job in one frame. `crowd.js` and `scenes.js` say what a man does at a moment, and give him a number of his own (`id`);
+  `steady.js` remembers how he was drawn last and brings him over in about a third of a second. The drawing program mixes the two
+  poses (`holds` and `iWas` in `limbs.js`). A place that jumps is walked to. Give an `id` to any new figure whose job can change.
+- Units march through the points of their way (`through` in `battle.js`). Their roads go round the head of the Marsa creek and the bay west of
+  Senglea; a straight line there makes `keepTo` throw men from one shore to the other. In front of the reader nobody goes much faster
+  than a run: start a march early rather than hurry it.
+- One in five of the men who storm a wall goes to the nearest ladders. Most are struck at the top, fall, lie a moment and get up;
+  the others trade blows there and climb back down.
 - Walls. `works.js` holds the rule for how a wall comes down (worst where the guns beat on it, `HITS`), and `SOLID_V` holds the same rule:
   keep the two alike. Stones fall at the moment the ruin of `battle.js` reaches them, and stay.
 - Guns, fire hoops, wildfire, pitch and ladders are in `smoke.js`. Batteries keep time by the page's clock inside the spans `battle.js`
@@ -40,5 +48,5 @@ version had 990 thousand at 95 s. Script time on a processor slowed four times: 
 while a figure is being carved for the first time. Anything that cannot reach the picture is not sent.
 
 ## Checks
-`test/malta-motion.test.mjs`: steps, the dead, still time, walls, gun spans. `test/malta-views.test.mjs`: where the eye goes, that what
+`test/malta-motion.test.mjs`: steps, that nobody near the reader jumps or sprints, the dead, still time, walls, gun spans. `test/malta-views.test.mjs`: where the eye goes, that what
 each step speaks of is in front of it, and the carved figures. `test/glide.test.mjs`: the way from one stop to the next, and Farther.

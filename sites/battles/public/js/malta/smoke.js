@@ -97,12 +97,12 @@ export function makeSmoke(cast) {
   // Every battery has its crew: one rams, one hauls on the trail, one stands by with the match.
   const CREW = set('#7d4b56', '#5f8049', '#e2d3b0', '#ad3d2b', '#98352a');
   function guns(t, clock) {
-    for (const g of GUNS) {
+    for (const [n, g] of GUNS.entries()) {
       const k = Math.min(ease((t - g.b.from) / 1.2), 1 - ease((t - g.b.until) / 1.2)); if (k <= 0) continue;
       const age = sinceShot(g, t, clock), back = kick(age) * g.size, x = g.x - g.fx * back, z = g.z - g.fz * back, floor = g.b.bare ? g.y : heightAt(x, z);
       prop('gun', x, floor, z, g.turn, g.size * k, { tilt: age < 0.2 ? 0.05 : 0 });
       const ours = g.b.side === 'order', kind = ours ? 'garrison' : g.i % 2 ? 'volunteer' : 'corsair', a = ours ? CREW[3 + (g.i % 2)] : CREW[g.i % 3];
-      if (!g.b.bare || g.b.quick) for (const [c, [o, d]] of [[0.95, 0.75], [-0.8, -1.25], [0.85, -0.85]].entries()) { const mx = g.x + g.fx * d * g.size - g.fz * o, mz = g.z + g.fz * d * g.size + g.fx * o; cast.man(c === 1 ? 'hand' : kind, mx, g.b.quick ? g.y : heightAt(mx, mz), mz, g.turn + (c === 0 ? -1.3 : 0), TALL * 0.95 * k, c === 0 ? (age < 1.8 ? DO.dig : DO.load) : c === 1 ? (age < 2 ? DO.haul : DO.stand) : DO.aim, clock * 4 + c + g.i, 0, { a: c === 1 ? CREW[2] : a, b: CREW[2], own: chance(g.i, c + g.x) }); }
+      if (!g.b.bare || g.b.quick) for (const [c, [o, d]] of [[0.95, 0.75], [-0.8, -1.25], [0.85, -0.85]].entries()) { const mx = g.x + g.fx * d * g.size - g.fz * o, mz = g.z + g.fz * d * g.size + g.fx * o; cast.man(c === 1 ? 'hand' : kind, mx, g.b.quick ? g.y : heightAt(mx, mz), mz, g.turn + (c === 0 ? -1.3 : 0), TALL * 0.95 * k, c === 0 ? (age < 1.8 ? DO.dig : DO.load) : c === 1 ? (age < 2 ? DO.haul : DO.stand) : DO.aim, clock * 4 + c + g.i, 0, { a: c === 1 ? CREW[2] : a, b: CREW[2], own: chance(g.i, c + g.x), id: 91001 + n * 4 + c }); }
       if (!g.b.bare) for (const o of g.i ? [0.95] : [-0.95, 0.95]) { const bx = g.x + g.fx * 1.05 - g.fz * o, bz = g.z + g.fz * 1.05 + g.fx * o; prop('gabion', bx, heightAt(bx, bz) - 0.05, bz, o, 1.5 * k); }
       else if (g.b.quick) prop('gabion', g.x + g.fz * 0.5 + g.fx, g.y - 0.3, g.z - g.fx * 0.5 + g.fz, g.i, 1.1 * k);
     }

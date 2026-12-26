@@ -52,8 +52,8 @@ export const MOMENT = {
 // A day passes in about five seconds here, so the clock runs a little slower while the fort holds out.
 // Long marches and the assaults run slower too, so that men walk, climb and row instead of flying.
 export const PACE = [
-  { t0: 5.4, t1: 16.8, rate: 0.6 }, { t0: 17, t1: 24, rate: 0.7 }, { t0: 26, t1: 67, rate: 0.75 }, { t0: 73, t1: 83, rate: 0.5 }, { t0: 87, t1: 100, rate: 0.6 },
-  { t0: 109, t1: 118.5, rate: 0.6 }, { t0: 121, t1: 133, rate: 0.75 }, { t0: 138, t1: 149, rate: 0.6 }, { t0: 149.5, t1: 158, rate: 0.7 },
+  { t0: 5.4, t1: 16.8, rate: 0.6 }, { t0: 17, t1: 24, rate: 0.7 }, { t0: 26, t1: 67, rate: 0.75 }, { t0: 73, t1: 83, rate: 0.5 }, { t0: 87, t1: 92.4, rate: 0.45 }, { t0: 92.4, t1: 100, rate: 0.6 },
+  { t0: 109, t1: 118.5, rate: 0.6 }, { t0: 121, t1: 133, rate: 0.75 }, { t0: 133, t1: 149, rate: 0.52 }, { t0: 149, t1: 156, rate: 0.6 },
 ];
 
 // side: ottoman | order. kind picks how a figure is drawn. show: when the unit is on the picture (default: always).
@@ -64,43 +64,46 @@ const MUSTER = [
     { t: 15, x: 48, z: -60, w: 14, d: 46, a: -70 }, { t: 67 }, { t: 71, x: 14, z: -55, w: 6, d: 50, a: -95 },
     { t: 76, x: -13, z: -43, w: 9, d: 46, a: -122 }, { t: 151 }, { t: 157, x: 16, z: -54, w: 7, d: 50, a: -98 },
     { t: 164, x: 55, z: -60, w: 18, d: 46, a: -100 }, { t: 170, x: 78, z: -64 } ] },
-  { id: 'janissaries', side: 'ottoman', kind: 'janissary', figures: 110, label: 'Janissaries', who: 'Mustafa Pasha', tag: [0, 0], show: [[3, 154]], keys: [
-    { t: 0, x: 24, z: 70, w: 8, d: 14, a: -80 }, { t: 3 }, { t: 9, x: -8, z: 58, w: 7, d: 17 }, { t: 14, x: -36, z: 48, w: 18, d: 7, a: 0 },
+  { id: 'janissaries', side: 'ottoman', kind: 'janissary', figures: 110, label: 'Janissaries', who: 'Mustafa Pasha', tag: [0, 0], show: [[3, 157]], keys: [
+    { t: 0, x: 24, z: 70, w: 8, d: 14, a: -80 }, { t: 3 }, { t: 9, x: -8, z: 58, w: 7, d: 17 }, { t: 12.8, x: -26, z: 56, w: 10, d: 10 }, { t: 15.6, x: -36, z: 50, w: 18, d: 7, a: 0 },
     { t: 18 }, { t: 22, x: -38, z: 8, w: 7, d: 17, a: 35 }, { t: 27, x: 2, z: -27, w: 15, d: 8, a: 55 },
-    { t: 36 }, { t: 39, x: 14, z: -36, w: 12, d: 7, wild: 0.6 }, { t: 42, x: 5, z: -30, w: 15, d: 8, alive: 0.9, wild: 0 },
-    { t: 52 }, { t: 54, x: 17, z: -38.5, w: 11, d: 7, wild: 1, alive: 0.84 }, { t: 57, x: 6, z: -30, w: 15, d: 8, alive: 0.76, wild: 0 },
-    { t: 62 }, { t: 64, x: 19.5, z: -39.5, w: 10, d: 7, wild: 1, alive: 0.68 }, { t: 67, x: 22, z: -41, alive: 0.62 }, { t: 68.6 },
+    { t: 35 }, { t: 39.4, x: 14, z: -36, w: 12, d: 7, wild: 0.6 }, { t: 42, x: 5, z: -30, w: 15, d: 8, alive: 0.9, wild: 0 },
+    { t: 50 }, { t: 54, x: 17, z: -38.5, w: 11, d: 7, wild: 1, alive: 0.84 }, { t: 58, x: 6, z: -30, w: 15, d: 8, alive: 0.76, wild: 0 },
+    { t: 60 }, { t: 64.4, x: 19.5, z: -39.5, w: 10, d: 7, wild: 1, alive: 0.68 }, { t: 67, x: 22, z: -41, alive: 0.62 }, { t: 68.6 },
     { t: 72, x: 0, z: -24, w: 8, d: 13, a: -130, wild: 0 }, { t: 77, x: -42, z: 32, a: 170 }, { t: 82, x: -4, z: 56, a: 100 },
     { t: 86, x: 27, z: 39, w: 15, d: 6, a: 0 }, { t: 108 }, { t: 111, x: 25, z: 28.5, w: 11, d: 4, wild: 1, alive: 0.54 },
     { t: 114, x: 24, z: 25.5, w: 10, alive: 0.5 }, { t: 117, x: 27, z: 38, w: 15, d: 6, alive: 0.47, wild: 0 },
-    { t: 121 }, { t: 124, x: 43, z: 23, w: 11, d: 5, a: 0, wild: 0.8, alive: 0.44 }, { t: 129, x: 44, z: 19.5, wild: 1, alive: 0.4 },
-    { t: 132, x: 42, z: 34, w: 13, wild: 0 }, { t: 138 }, { t: 142, x: -6, z: 55, w: 7, d: 12, a: -80 }, { t: 147, x: -40, z: 20, a: 10 },
-    { t: 151, x: -28, z: -10, w: 14, d: 7, a: 60 }, { t: 154, x: -21, z: -22 } ] },
-  { id: 'sipahis', side: 'ottoman', kind: 'foot', figures: 130, label: 'Foot soldiers and sipahis', tag: [0, 0], show: [[5, 155]], keys: [
-    { t: 0, x: 34, z: 70, w: 8, d: 16, a: -80 }, { t: 5 }, { t: 11, x: 0, z: 61, w: 8, d: 18 }, { t: 16, x: -50, z: 50, w: 15, d: 9, a: 0 },
+    { t: 119.4 }, { t: 124.4, x: 43, z: 23, w: 11, d: 5, a: 0, wild: 0.8, alive: 0.44 }, { t: 129, x: 44, z: 19.5, wild: 1, alive: 0.4 },
+    { t: 133, x: 42, z: 34, w: 13, wild: 0 }, { t: 146, x: -6, z: 55, w: 7, d: 12, a: -80 },
+    { t: 149.6, x: -38, z: 52, d: 7, a: -60 }, { t: 151.4, x: -50, z: 41, w: 5, a: 0 }, { t: 153, x: -42, z: 20, a: 10 },
+    { t: 155, x: -28, z: -10, w: 14, d: 7, a: 60 }, { t: 157, x: -21, z: -22 } ] },
+  { id: 'sipahis', side: 'ottoman', kind: 'foot', figures: 130, label: 'Foot soldiers and sipahis', tag: [0, 0], show: [[3, 156]], keys: [
+    { t: 0, x: 34, z: 70, w: 8, d: 16, a: -80 }, { t: 3 }, { t: 8.6, x: 0, z: 61, w: 8, d: 18 }, { t: 17, x: -50, z: 50, w: 15, d: 9, a: 0 },
     { t: 20 }, { t: 25, x: -30, z: -4, w: 8, d: 17, a: 50 }, { t: 30, x: -6, z: -20, w: 20, d: 7, a: 55 },
-    { t: 51, alive: 0.93 }, { t: 54, x: 10, z: -33, w: 14, wild: 0.8, alive: 0.86 }, { t: 57, x: -4, z: -21, w: 20, wild: 0, alive: 0.82 },
-    { t: 62 }, { t: 65, x: 13, z: -34, w: 14, wild: 0.9, alive: 0.76 }, { t: 69 }, { t: 74, x: -36, z: 10, w: 8, d: 14, a: -140, wild: 0 },
-    { t: 80, x: -14, z: 52, a: 120 }, { t: 85, x: 8, z: 47, w: 14, d: 7, a: 15 }, { t: 88 }, { t: 92, x: 21, z: 31, w: 10, d: 5, wild: 0.8, alive: 0.7 },
-    { t: 98, x: 22, z: 29.5, alive: 0.65 }, { t: 101, x: 10, z: 46, w: 14, d: 7, wild: 0 }, { t: 108 }, { t: 112, x: 20, z: 30, w: 9, d: 5, wild: 1, alive: 0.58 },
-    { t: 117, x: 9, z: 47, w: 14, d: 7, wild: 0, alive: 0.55 }, { t: 138, alive: 0.49 }, { t: 143, x: -24, z: 50, w: 7, d: 14, a: -80 },
-    { t: 148, x: -40, z: 4, a: 20 }, { t: 152, x: -22, z: -16, w: 14, d: 6, a: 60 }, { t: 155, x: -17, z: -25 } ] },
-  { id: 'volunteers', side: 'ottoman', kind: 'volunteer', figures: 116, label: 'Volunteers', tag: [0, 0], show: [[7, 156]], keys: [
-    { t: 0, x: 44, z: 70, w: 8, d: 15, a: -80 }, { t: 7 }, { t: 13, x: 6, z: 60, w: 8, d: 17 }, { t: 18, x: -28, z: 58, w: 18, d: 7, a: 0 },
+    { t: 50, alive: 0.93 }, { t: 54.4, x: 10, z: -33, w: 14, wild: 0.8, alive: 0.86 }, { t: 58.4, x: -4, z: -21, w: 20, wild: 0, alive: 0.82 },
+    { t: 60.4 }, { t: 65, x: 13, z: -34, w: 14, wild: 0.9, alive: 0.76 }, { t: 69 }, { t: 74, x: -38, z: 10, w: 8, d: 14, a: -140, wild: 0 },
+    { t: 77, x: -37, z: 33, a: 170 }, { t: 80, x: -14, z: 52, a: 120 }, { t: 85, x: 8, z: 47, w: 14, d: 7, a: 15 }, { t: 87 }, { t: 90, x: 21, z: 41, w: 11, d: 5 }, { t: 92.4, x: 23, z: 31, w: 9, wild: 0.8, alive: 0.7 },
+    { t: 98, x: 23, z: 29.8, alive: 0.65 }, { t: 100, x: 21, z: 41, w: 11, wild: 0 }, { t: 102.6, x: 10, z: 46, w: 14, d: 7 }, { t: 106.4 }, { t: 109.6, x: 21, z: 41, w: 11, d: 5 }, { t: 112, x: 23, z: 30.8, w: 9, wild: 1, alive: 0.58 },
+    { t: 114.6, x: 23, z: 31.4, wild: 0.8 }, { t: 117, x: 21, z: 41, w: 11, wild: 0, alive: 0.55 }, { t: 120, x: 9, z: 47, w: 14, d: 7 }, { t: 133.4, alive: 0.49 }, { t: 138.6, x: -24, z: 53, w: 7, d: 12, a: -80 },
+    { t: 140.9, x: -38, z: 52, d: 8, a: -60 }, { t: 143.1, x: -50, z: 41, w: 5, a: 0 }, { t: 145.1, x: -45, z: 28, w: 6, d: 10, a: 10 }, { t: 148.8, x: -40, z: 4, w: 7, a: 20 }, { t: 153, x: -22, z: -16, w: 14, d: 6, a: 60 }, { t: 156, x: -17, z: -25 } ] },
+  { id: 'volunteers', side: 'ottoman', kind: 'volunteer', figures: 116, label: 'Volunteers', tag: [0, 0], show: [[5, 158]], keys: [
+    { t: 0, x: 44, z: 70, w: 8, d: 15, a: -80 }, { t: 5 }, { t: 10.4, x: 6, z: 60, w: 8, d: 17 }, { t: 18.6, x: -28, z: 58, w: 18, d: 7, a: 0 },
     { t: 69, alive: 0.95 }, { t: 75, x: 14, z: 58, w: 8, d: 16, a: 85 }, { t: 81, x: 62, z: 26, w: 14, d: 8, a: -40 },
     { t: 108 }, { t: 111, x: 51, z: 18, w: 10, d: 7, wild: 1, a: -45, alive: 0.86 }, { t: 114, x: 48.5, z: 15.5, alive: 0.8 },
     { t: 117, x: 61, z: 26, w: 14, d: 8, wild: 0, alive: 0.76 }, { t: 121 }, { t: 124, x: 53, z: 18, w: 10, d: 7, wild: 0.8 },
-    { t: 129, x: 50, z: 14.5, wild: 1, alive: 0.66 }, { t: 132, x: 60, z: 27, w: 13, d: 7, wild: 0, alive: 0.6 }, { t: 137 },
-    { t: 142, x: 10, z: 60, w: 7, d: 14, a: -85 }, { t: 147, x: -38, z: 34, a: -20 }, { t: 152, x: -34, z: -2, w: 7, d: 12, a: 40 },
-    { t: 156, x: -24, z: -20, w: 12, d: 5, a: 60 } ] },
+    { t: 129, x: 50, z: 14.5, wild: 1, alive: 0.66 }, { t: 134, x: 60, z: 27, w: 13, d: 7, wild: 0, alive: 0.6 },
+    { t: 143, x: 10, z: 60, w: 7, d: 14, a: -85 }, { t: 149, x: -38, z: 53, d: 8, a: -60 }, { t: 151, x: -50, z: 41, w: 5, a: 0 }, { t: 152.6, x: -43, z: 26 },
+    { t: 155, x: -34, z: -2, w: 7, d: 12, a: 40 },
+    { t: 158, x: -24, z: -20, w: 12, d: 5, a: 60 } ] },
   { id: 'sick', side: 'ottoman', kind: 'volunteer', figures: 20, label: 'The camp and its hospital', tag: [0, 0], show: [[76, 141]], keys: [
     { t: 0, x: -50, z: 50, w: 16, d: 9 }, { t: 113.5 }, { t: 116, alive: 0.25, wild: 1 }, { t: 141, alive: 0.2 } ] },
   { id: 'dragut', side: 'ottoman', kind: 'corsair', figures: 30, label: 'Dragut’s corsairs', tag: [0, 0], show: [[35, 74]], keys: [
     { t: 0, x: -14, z: -67, w: 9, d: 5, a: 100 }, { t: 35, x: -4, z: -67 }, { t: 37.5, x: 5, z: -65, w: 8, d: 4, a: 160 }, { t: 74, alive: 0.85 } ] },
-  { id: 'hasan', side: 'ottoman', kind: 'corsair', figures: 48, label: 'Algerians', who: 'Hasan Pasha', tag: [0, 0], show: [[74, 154]], keys: [
+  { id: 'hasan', side: 'ottoman', kind: 'corsair', figures: 48, label: 'Algerians', who: 'Hasan Pasha', tag: [0, 0], show: [[74, 156]], keys: [
     { t: 0, x: -72, z: 40, w: 7, d: 9, a: 90 }, { t: 74 }, { t: 79, x: -30, z: 52, a: 95 }, { t: 85, x: 30, z: 47, w: 12, d: 5, a: 0 },
     { t: 88 }, { t: 91, x: 26, z: 30, w: 10, d: 4, wild: 0.9, alive: 0.9 }, { t: 97, x: 25, z: 27, wild: 1, alive: 0.62 },
-    { t: 101, x: 34, z: 46, w: 11, d: 4, wild: 0 }, { t: 138 }, { t: 143, x: -10, z: 60, w: 6, d: 8, a: -80 }, { t: 148, x: -42, z: 24, a: 0 }, { t: 154, x: -32, z: -10, a: 60 } ] },
+    { t: 101, x: 34, z: 46, w: 11, d: 4, wild: 0 }, { t: 134 }, { t: 144.6, x: -10, z: 60, w: 6, d: 8, a: -80 },
+    { t: 147.6, x: -38, z: 52, a: -60 }, { t: 149.6, x: -50, z: 41, w: 5, a: 0 }, { t: 151.6, x: -43, z: 24 }, { t: 156, x: -32, z: -10, a: 60 } ] },
   { id: 'boats', side: 'ottoman', kind: 'boat', figures: 24, label: 'Boats from the Marsa', who: 'about 100 small craft', tag: [0, 0], ferry: true, show: [[71, 101]], keys: [
     { t: 0, x: -43, z: -24, w: 5, d: 6, a: 200 }, { t: 72, w: 6, d: 9 }, { t: 82, x: -36.5, z: 9, w: 9, d: 15, a: 172 }, { t: 86.6, x: -33.6, z: 17.4, w: 9, d: 15, a: 158 },
     { t: 88.2, x: -27, z: 24, w: 7, d: 9, a: 104 }, { t: 92.6, x: 5, z: 12, w: 18, d: 4, a: 68, wild: 0.4 }, { t: 97, x: 10.5, z: 13, w: 17, d: 3, a: 65, wild: 0.8, alive: 0.55 },
@@ -112,7 +115,7 @@ const MUSTER = [
   { id: 'elmo', side: 'order', kind: 'garrison', figures: 16, label: 'Garrison of St Elmo', tag: [0, 0], keys: [
     { t: 0, x: 23.6, z: -42.6, w: 5, d: 5, a: -45 }, { t: 24 }, { t: 40, alive: 0.75 }, { t: 56, alive: 0.5 }, { t: 63, alive: 0.35 }, { t: 67.5, alive: 0, wild: 1 } ] },
   { id: 'crossing', side: 'order', kind: 'garrison', figures: 14, ferry: true, show: [[41, 68]], keys: [
-    { t: 0, x: 28, z: 1.5, w: 2.5, d: 3, a: -10 }, { t: 42 }, { t: 48, x: 28.5, z: -34, w: 3, d: 8 }, { t: 50, x: 24, z: -41.5, w: 5, d: 4, a: -45 },
+    { t: 0, x: 28, z: 1.5, w: 2.5, d: 3, a: -10 }, { t: 41.2 }, { t: 48.8, x: 28.5, z: -34, w: 3, d: 8 }, { t: 50.6, x: 24, z: -41.5, w: 5, d: 4, a: -45 },
     { t: 53 }, { t: 57, alive: 0.8 }, { t: 63, alive: 0.55 }, { t: 67.5, alive: 0, wild: 1 } ] },
   { id: 'birgu', side: 'order', kind: 'garrison', figures: 56, label: 'Birgu', who: 'Jean de Valette', tag: [0, -3], keys: [
     { t: 0, x: 40, z: 14.4, w: 17, d: 3.4, a: -14, b: -2 }, { t: 108, alive: 0.9 }, { t: 115, alive: 0.78, wild: 0.6 }, { t: 122, alive: 0.75, wild: 0 },
@@ -133,13 +136,13 @@ const MUSTER = [
 // A unit that is only sometimes on the picture is parked far away the rest of the time, so its name tag goes too.
 const AWAY = 1e4;
 export const UNITS = MUSTER.map((unit) => {
-  if (!unit.show) return unit;
+  if (!unit.show) return { ...unit, through: true };
   const track = fillKeys(unit.keys), keys = [{ ...track[0], t: -1, z: AWAY }];
   for (const [a, b] of unit.show) {
     keys.push({ ...poseAt(track, a), z: AWAY, t: a - 0.002 }, { ...poseAt(track, a), t: a });
     keys.push(...track.filter((k) => k.t > a && k.t < b), { ...poseAt(track, b), t: b }, { ...poseAt(track, b), z: AWAY, t: b + 0.002 });
   }
-  return { ...unit, keys };
+  return { ...unit, keys, through: true };
 });
 
 // Gun batteries: where they stand (x, z), what they fire at (to), how many guns, and when. fire: spans of firing.

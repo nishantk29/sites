@@ -10,6 +10,7 @@ import { FOLK } from './folk.js';
 import { CARVED, carve } from './near.js';
 import { MAN_V } from './limbs.js';
 import { makeCrowd } from './crowd.js';
+import { makeSteady } from './steady.js';
 import { layStones, makeSmoke } from './smoke.js';
 import { makeScenes } from './scenes.js';
 import { VIEWS } from './views.js';
@@ -18,6 +19,7 @@ import { chance, clamp, ease } from './tools.js';
 import * as S from './shaders.js';
 
 const PER = 16; // numbers for each thing drawn: place and turn, size tilt phase stride, two colours each with a spare
+const MAN = 20; // and for a man, what he did a moment ago and how much of it is still in him
 const NONE = [0.5, 0.5, 0.5], PLAIN = {};
 const ROUND = 74, CLOSE = 165, TOO_NEAR = 2.35, MAKES = new Set(CARVED); // how tall on the screen a man is before he is drawn round, and before he is drawn at his finest; who would be cut open by the edge of the lens
 const PUFFS = { smoke: 0, dust: 1, spray: 2, flame: 3, dark: 4 };
@@ -85,31 +87,31 @@ export function create(canvas, army) {
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
   // A batch is one mesh drawn many times. weight: how strong its outline is.
-  const batch = (mesh, weight = 0.8, shade = true, shared = null) => {
+  const batch = (mesh, weight = 0.8, shade = true, shared = null, per = PER) => {
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(mesh.v), gl.STATIC_DRAW);
     for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, STRIDE * 4, i * 12); }
     const buffer = shared || gl.createBuffer(); // a shadow is drawn from the same list of men as the men are
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    for (let i = 0; i < 4; i++) { gl.enableVertexAttribArray(4 + i); gl.vertexAttribPointer(4 + i, 4, gl.FLOAT, false, PER * 4, i * 16); gl.vertexAttribDivisor(4 + i, 1); }
-    return { vao, buffer, count: mesh.count, data: new Float32Array(PER * 64), n: 0, weight, shade };
+    for (let i = 0; i < per / 4; i++) { gl.enableVertexAttribArray(4 + i); gl.vertexAttribPointer(4 + i, 4, gl.FLOAT, false, per * 4, i * 16); gl.vertexAttribDivisor(4 + i, 1); }
+    return { vao, buffer, count: mesh.count, data: new Float32Array(per * 64), n: 0, per, weight, shade };
   };
   const put = (b, x, y, z, turn, h0, h1, h2, h3, a, a4, c, c4) => {
-    if ((b.n + 1) * PER > b.data.length) { const d = new Float32Array(b.data.length * 2); d.set(b.data); b.data = d; }
-    const d = b.data; let o = b.n++ * PER;
-    d[o++] = x; d[o++] = y; d[o++] = z; d[o++] = turn; d[o++] = h0; d[o++] = h1; d[o++] = h2; d[o++] = h3; d[o++] = a[0]; d[o++] = a[1]; d[o++] = a[2]; d[o++] = a4; d[o++] = c[0]; d[o++] = c[1]; d[o++] = c[2]; d[o] = c4;
+    if ((b.n + 1) * b.per > b.data.length) { const d = new Float32Array(b.data.length * 2); d.set(b.data); b.data = d; }
+    const d = b.data; let o = b.n++ * b.per;
+    d[o++] = x; d[o++] = y; d[o++] = z; d[o++] = turn; d[o++] = h0; d[o++] = h1; d[o++] = h2; d[o++] = h3; d[o++] = a[0]; d[o++] = a[1]; d[o++] = a[2]; d[o++] = a4; d[o++] = c[0]; d[o++] = c[1]; d[o++] = c[2]; d[o++] = c4; return o;
   };
   const fixed = (mesh, weight, shade) => { const b = batch(mesh, weight, shade); put(b, 0, 0, 0, 0, 1, 0, 0, 0, NONE, 1, NONE, 0); return b; };
   const statics = [fixed(buildWorks(), 0.85), fixed(buildCreek(), 0.7, false)];
   const kit = Object.fromEntries(Object.entries(PROPS).map(([k, m]) => [k, batch(m, OUTLINE[k] ?? 0.62, !UNSHADED.includes(k))]));
   // Each figure has a fine drawing for near and a plain one, with the same limbs, for far off and for every shadow.
-  const folk = Object.fromEntries(Object.entries(FOLK).map(([k, m]) => { const all = m.map((one) => batch(one, 0.62)); if (all[1]) { const s = batch(m[1], 0, true, all[0].buffer); all[0].shadow = s; } return [k, all]; }));
+  const folk = Object.fromEntries(Object.entries(FOLK).map(([k, m]) => { const all = m.map((one) => batch(one, 0.62, true, null, MAN)); if (all[1]) { const s = batch(m[1], 0, true, all[0].buffer, MAN); all[0].shadow = s; } return [k, all]; }));
   // The round drawing of each kind is carved when it is first wanted, one a frame, and the rest in idle moments.
   const quiet = globalThis.requestIdleCallback ?? ((f) => setTimeout(f, 40));
   let carved = false, waiting = false;
   // Twice over: 2 is the finest, 3 the one for a crowd. While one of them is still to be made the other stands in.
-  const round = (kind, which) => { const b = batch(carve(kind, which === 2 ? 1 : 0.6), 0.5); b.shadow = batch(FOLK[kind][1] ?? FOLK[kind][0], 0, true, b.buffer); bodies.push(folk[kind][which] = b); moving.push(b); };
+  const round = (kind, which) => { const b = batch(carve(kind, which === 2 ? 1 : 0.6), 0.5, true, null, MAN); b.shadow = batch(FOLK[kind][1] ?? FOLK[kind][0], 0, true, b.buffer, MAN); bodies.push(folk[kind][which] = b); moving.push(b); };
   const ahead = () => { if (gl.isContextLost()) return; for (const which of [3, 2]) { const k = CARVED.find((n) => !folk[n][which]); if (k) { round(k, which); quiet(ahead); return; } } };
   const sails = batch(millSails(), 0.6, false);
   for (const [x, z] of MILLS) put(sails, x - 0.4, heightAt(x, z) + 2, z - 0.5, 0.7, 1.7, 0, x, 0, NONE, 1, NONE, 0);
@@ -133,12 +135,14 @@ export function create(canvas, army) {
     const r = room * 3.8 + 0.4; // the lens: one unit at distance w covers about 3.5 / w of half the picture's height
     return Math.abs(m[0] * x + m[4] * y + m[8] * z + m[12]) < w + r * wideness && Math.abs(m[1] * x + m[5] * y + m[9] * z + m[13]) < w + r ? w : 0;
   };
+  const steady = makeSteady();
   const cast = {
+    depth: (x, z) => near(x, 1, z, 5) || 9, // how far in front of the reader
     close: (x, z, d) => { const w = near(x, 1, z, 5); return w > 0 && w < d; },
     prop(name, x, y, z, turn, size, { tilt = 0, phase = 0, stride = 0, a = NONE, b = NONE, tall = 1, extra = 0 } = PLAIN) {
       if (size > 0.01 && near(x, y, z, size * 1.3)) put(kit[name], x, y, z, turn, size, tilt, phase, stride, a, tall, b, extra);
     },
-    man(kind, x, y, z, turn, size, what, beat, gait, { a = NONE, b = NONE, own = 0.5, fall = 0 } = PLAIN) {
+    man(kind, x, y, z, turn, size, what, beat, gait, { a = NONE, b = NONE, own = 0.5, fall = 0, id = 0 } = PLAIN) {
       if (size <= 0.02) return;
       const w = near(x, y + size * 0.5, z, size * 1.2); if (!w) return;
       const [fine, plain] = folk[kind], tall = (size * tallness * 1.74) / w; // in screen points
@@ -146,7 +150,9 @@ export function create(canvas, army) {
       const which = tall > CLOSE ? 2 : 3;
       if (tall > ROUND && !folk[kind][which] && MAKES.has(kind)) { if (carved) waiting = true; else { carved = true; round(kind, which); } }
       const best = tall > ROUND ? folk[kind][which] ?? folk[kind][5 - which] : null;
-      put(best ?? (plain && tall < 27 ? plain : fine), x, y, z, turn, size, what, beat % 6283.1853, gait, a, fall, b, own);
+      const now = id && tall > 24 ? steady.man(id, x, y, z, turn, what, beat, gait) : null, to = best ?? (plain && tall < 27 ? plain : fine);
+      let o = now ? put(to, now.x, now.y, now.z, now.turn, size, what, now.beat % 6283.1853, now.gait, a, fall, b, own) : put(to, x, y, z, turn, size, what, beat % 6283.1853, gait, a, fall, b, own);
+      const d = to.data; d[o++] = now ? now.old : 0; d[o++] = now ? now.oldBeat % 6283.1853 : 0; d[o] = now ? now.mix : 0;
     },
     puff(x, y, z, size, age, seed, kind) {
       const w = age >= 0 && age < 1 && size > 0.03 && near(x, y, z, size); if (!w) return;
@@ -224,7 +230,7 @@ export function create(canvas, army) {
   gl.bindVertexArray(wallVao);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  for (const b of statics) { gl.bindBuffer(gl.ARRAY_BUFFER, b.buffer); gl.bufferData(gl.ARRAY_BUFFER, b.data.subarray(0, b.n * PER), gl.STATIC_DRAW); }
+  for (const b of statics) { gl.bindBuffer(gl.ARRAY_BUFFER, b.buffer); gl.bufferData(gl.ARRAY_BUFFER, b.data.subarray(0, b.n * b.per), gl.STATIC_DRAW); }
 
   const bind = (n, t, at) => { gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(at, n); };
   const things = [...statics, ...Object.values(kit).filter((b) => b !== kit.scar)], bodies = Object.values(folk).flat(), moving = [...Object.values(kit), ...bodies];
@@ -250,7 +256,7 @@ export function create(canvas, army) {
     const night = nightAt(t), warm = warmAt(t), low = clamp(1 - (eye[1] - 9) / 22);
     carved = waiting = false; cn = 0; fires = [];
     for (const b of moving) b.n = 0;
-    people(t, clock); scenes(t, clock, night); smoke(t, clock); stood = eye;
+    steady.begin(t, clock); people(t, clock); scenes(t, clock, night); smoke(t, clock); stood = eye;
     for (const [x, y, z, turn, size] of trees) cast.prop(cast.close(x, z, 34) ? 'tree' : 'treeFar', x, y, z, turn, size);
     fires.sort((a, b) => b[2] - a[2]);
     fireData.fill(0); for (let i = 0; i < 10; i++) fireData[i * 4 + 3] = 1;
@@ -284,7 +290,7 @@ export function create(canvas, army) {
       if (at.uRuin) { gl.uniform1fv(at.uRuin, ruins); gl.uniform3fv(at.uHit, hits); }
       light(at);
     }
-    for (const b of moving) if (b.n) { gl.bindBuffer(gl.ARRAY_BUFFER, b.buffer); gl.bufferData(gl.ARRAY_BUFFER, b.data.subarray(0, b.n * PER), gl.DYNAMIC_DRAW); }
+    for (const b of moving) if (b.n) { gl.bindBuffer(gl.ARRAY_BUFFER, b.buffer); gl.bufferData(gl.ARRAY_BUFFER, b.data.subarray(0, b.n * b.per), gl.DYNAMIC_DRAW); }
     const each = (program, list, flat) => { gl.useProgram(program.p); gl.uniform1f(program.at.uFlat, flat); for (const b of list) if (b.n && (!flat || flat > 1 || b.shade)) { if (!flat) gl.uniform1f(program.at.uWeight, b.weight); const m = (flat && b.shadow) || b; gl.bindVertexArray(m.vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, m.count, b.n); } };
     // Shadows and scorched ground first: each spot is darkened once, however many shadows cross it.
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false);
