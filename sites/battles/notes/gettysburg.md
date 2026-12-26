@@ -101,3 +101,11 @@ What it shows and what is arranged is in `notes/moments.md`. Files, all in `publ
 - Grass that has been walked on springs back to 70 percent of its height, and corn and wheat stay down; nothing grows in a road (`TRACKS` in
   `country.js`). Tufts are pulled toward the eye much less than trees, or they are drawn over a man's coat.
 - Horses are bay, brown, dark, chestnut or grey, by `luck` (`dress` in `strokes.js`).
+
+## Smoother men (25 Dec)
+- Buford's troopers fight on foot until clock 27.5 (`mounts`), fall back through the First Corps with their horses led beside them, and mount
+  behind the reader's back. Before, the whole line turned into riders in one frame. Farnsworth's men are mounted throughout.
+- The first morning view stands behind the southern end of Buford's line above Willoughby Run, with Heth's men coming down the pike; the
+  afternoon view stands behind the middle of the Eleventh Corps. The First Corps and Sickles's men come a little earlier, so both are seen
+  coming. The hours on 2 July follow: 1 pm at clock 68, 4 pm at 78.
+- The fallen fall from the stance they had. `test/gettysburg-motion.test.mjs` walks the whole path thirty times a second.
