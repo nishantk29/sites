@@ -7,11 +7,10 @@
 // Env: PW_DIR (folder with playwright installed), PW_CHROMIUM (Chromium-family binary, for example Brave), SHADOW_ENGINES (default chromium,webkit),
 //      SHADOW_CLICKS (buttons opened per app home page, default 14), SHARD=i/n (every n-th app from i), SHADOW_FULL=1 (all four viewport/scheme combinations; default 390 light + 1280 dark)
 import fs from 'node:fs';
-import net from 'node:net';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { startApp } from './start-app.mjs';
 import { computedAllowed, layersOf } from './no-resting-shadow.mjs';
 import { reporter } from './ci-report.mjs';
 import { sameness } from './design-scope.mjs';
@@ -33,16 +32,6 @@ const all = [...fs.readdirSync(path.join(ROOT, 'games')).map((g) => `games/${g}`
 const [shardI, shardN] = (process.env.SHARD || '0/1').split('/').map(Number);
 // A style rule of the Game Night family (scripts/design-scope.json): sites are exempt.
 const todo = (apps.length ? apps : all).filter(sameness).filter((_, i) => i % shardN === shardI);
-
-const freePort = () => new Promise((r) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); });
-async function startApp(app) {
-  const port = await freePort();
-  const child = spawn('npx', ['wrangler', 'dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(await freePort())], { cwd: path.join(ROOT, app), stdio: 'ignore', detached: true });
-  const base = `http://127.0.0.1:${port}`;
-  for (let i = 0; i < 160; i++) { try { await fetch(base + '/'); return { base, stop: () => { try { process.kill(-child.pid); } catch {} } }; } catch { await new Promise((r) => setTimeout(r, 500)); } }
-  try { process.kill(-child.pid); } catch {}
-  throw new Error('wrangler dev did not start in 80 seconds');
-}
 
 // every element's and pseudo-element's computed shadow that is a drop shadow
 const SCAN = () => {
@@ -75,7 +64,7 @@ for (const e of ENGINES) launched[e] = await pw[e].launch(e === 'chromium' && pr
 for (const app of todo) {
   console.log(`# ${app}`);
   let server;
-  try { server = await startApp(app); } catch (e) { rep.fail(app, `could not start the app: ${e.message}`, cmd(app)); failures++; continue; }
+  try { server = await startApp(path.join(ROOT, app)); } catch (e) { rep.fail(app, `could not start the app: ${e.message}`, cmd(app)); failures++; continue; }
   const routes = PAGES[app] || GAME_PAGES; const fails = []; let pagesScanned = 0, clicked = 0;
   try {
     for (const engine of ENGINES) {
