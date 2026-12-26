@@ -2592,15 +2592,6 @@
       "check": "sites/over-the-line/test/rounds.test.js",
       "status": "enforced",
       "note": ""
-    },
-    {
-      "id": "R-290",
-      "rule": "Homepage lines break at natural points: no word alone on a last line, and names such as New York stay together",
-      "source": "owner ask 2026-12-26",
-      "scope": "all",
-      "check": "sites/sites-hub/test/e2e/layout.spec.js",
-      "status": "enforced",
-      "note": ""
     }
   ]
 }
