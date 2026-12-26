@@ -22,6 +22,7 @@ Each battle's picture and panel carry that battle's own colours, in light and da
 - Alegreya for reading on every page.
 - Grenze for the site's own titles.
 - One headline face per battle, set through `--battle-font`: Cannae Cinzel, Red Cliffs ZCOOL XiaoWei, Agincourt Grenze Gotisch, Malta Della Respira, Panipat Aref Ruqaa, Austerlitz Prata, Ayacucho Ibarra Real Nova, Gettysburg Besley, Adwa Abyssinica SIL, Midway Zen Antique.
+- Ma Shan Zheng for the Chinese characters on Red Cliffs. The footer sign-off on the help page is Instrument Serif.
 
 ## Art
 
