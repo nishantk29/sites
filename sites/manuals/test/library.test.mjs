@@ -9,6 +9,7 @@ import { findNear } from '../src/lib/library.js';
 import { kindSummary } from '../src/lib/directory.js';
 import { kindBySlug, kindOfCategory, KINDS } from '../src/lib/kinds.js';
 import { libraryResults, readPage } from '../src/library-pages.js';
+import { kindQuery } from '../src/lib/kind-query.js';
 import { toSql } from '../import/sync.mjs';
 
 // D1's shape over Node's own SQLite.
@@ -147,4 +148,31 @@ test('a brand lists one line per model, with the model\'s other documents under 
   const rest = await brandDocs(d, 'aiwa', first.next, 50);
   assert.equal(first.rows.length + rest.rows.length, 60);
   assert.equal(rest.next, '');
+});
+
+test('a brand and a kind of device, in either order, is understood; a model number is left to the search', () => {
+  const brands = [{ name: 'Samsung', slug: 'samsung' }, { name: 'Pioneer DJ', slug: 'pioneer-dj' }];
+  assert.deepEqual(kindQuery(brands, 'samsung tv'), { brand: 'samsung', kind: 'televisions' });
+  assert.deepEqual(kindQuery(brands, 'TVs Samsung'), { brand: 'samsung', kind: 'televisions' });
+  assert.deepEqual(kindQuery(brands, 'pioneer dj mixer manual'), { brand: 'pioneer-dj', kind: 'pro-audio' });
+  assert.deepEqual(kindQuery(brands, 'washing machine'), { brand: null, kind: 'laundry' });
+  for (const q of ['samsung', 'samsung l100', 'samsung tv ue40', 'nobody tv', '']) assert.equal(kindQuery(brands, q), null, q);
+  for (const word of ['tv', 'camera', 'fridge', 'router', 'vacuum']) assert.ok(kindBySlug(kindQuery([], word).kind), word);
+});
+
+test('an archive title that is a file name reads as words', async () => {
+  const id = `samsung_le37m86_${'le40m86_'.repeat(20)}`;
+  const text = await (await libraryResults('zzq 1', { db: null, theme: null, fetchFn: archive([{ identifier: 'x', title: id }]) })).text();
+  const title = /href="\/read\/x">([^<]*)</.exec(text)?.[1];
+  assert.match(title, /^samsung le37m86 le40m86/);
+  assert.ok(title.length <= 91, title);
+});
+
+test('the reading page keeps room for page one and says so when it cannot load', async () => {
+  const d = d1();
+  add(d, 'TR-808', 'tr808', 'https://archive.org/details/a');
+  const text = await (await readPage('a', { db: d, theme: null })).text();
+  assert.match(text, /class="first-page__missing" hidden/);
+  assert.match(text, /src="\/read\.js"/);
+  assert.match(readFileSync(new URL('../public/library.css', import.meta.url), 'utf8'), /aspect-ratio:3\/4/);
 });

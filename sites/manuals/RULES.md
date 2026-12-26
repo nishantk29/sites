@@ -7,4 +7,5 @@
 - Light and dark follow the device unless the visitor picks one on `/settings`.
 - File names follow `Brand Model - Document type (LANG).pdf`, with characters that break file systems removed.
 - Search needs every word to match. A model written `DDJ-FLX4`, `ddj flx4` or `DDJFLX4` is the same model.
+- A brand and a kind of device (`samsung tv`, `washing machine`) goes to that page of manuals, when there is one. Any other word in the search and it is searched as typed.
 - Add a manual by editing `data/catalog/*.json`, then run `npm run verify` and `npm test`.
