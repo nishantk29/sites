@@ -124,6 +124,29 @@ describe('the front page answers in plain words', () => {
     expect(home).toMatch(/see who else has to\sagree/);
     expect(home.indexOf('data-north')).toBeGreaterThan(home.indexOf('id="government"'));
   });
+  it('draws the river at the size it is shown, so its land lines up with the words', () => {
+    const css = readFileSync(join(ROOT, 'public/guide.css'), 'utf8');
+    expect(css).toMatch(/\.up-river \{[^}]*width: 100%; height: 100%/);
+    const river = readFileSync(join(ROOT, 'public/river.js'), 'utf8');
+    expect(river).toContain("f('off', this.off / this.zoom)");
+    expect(river).toContain('z.to / this.zoom');
+  });
+  it('stops at plain land and draws no more dots than the river needs, so a slow phone keeps up', () => {
+    const river = readFileSync(join(ROOT, 'public/river.js'), 'utf8');
+    expect(river).toMatch(/if\(d>47\.\)\{gl_FragColor=vec4\(land,1\.\);return;\}/);
+    expect(river.indexOf('if(d>47.)')).toBeLessThan(river.indexOf('float cr=fbm'));
+    expect(river, 'a resize draws at once').toMatch(/if \(this\.g\) this\.draw\(\);\n    this\.wake/);
+    expect(river).toContain('Math.min(phone ? 1 : 1.25, devicePixelRatio)');
+  });
+  it('keeps a page title larger than the headings under it on a phone', () => {
+    const css = readFileSync(join(ROOT, 'public/guide.css'), 'utf8');
+    const phone = css.split('\n').find((l) => l.includes('.up-sec h1 {'));
+    expect(phone).toMatch(/h1 \{ font-size: var\(--fs-title1\)/);
+    expect(phone).toMatch(/h2 \{ font-size: var\(--fs-title2\)/);
+  });
+  it('has the menu on settings and the not-found page too', async () => {
+    for (const path of ['/settings/', '/nothing-here/']) expect(await (await get(path)).text(), path).toContain('class="up-nav"');
+  });
   it('has the same menu on every page, marked where you are', async () => {
     for (const [path, label] of [['/policies/jails/', 'Promises'], ['/government/budget/', 'Money'], ['/government/schools/', 'Who runs it'], ['/government/laws-and-rules/', 'Laws']]) {
       const text = await (await get(path)).text();

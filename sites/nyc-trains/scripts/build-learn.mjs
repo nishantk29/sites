@@ -31,7 +31,7 @@ const themeHead = () => fs.readFileSync(path.join(APP, 'public/help.html'), 'utf
 
 function page({ title, description, body, current }) {
   const nav = [['/learn/', 'Learn'], ['/learn/trains', 'The trains'], ...CHAPTERS.map((c) => [`/learn/${c.slug}`, c.nav]), ['/learn/stations/', 'Stations'], ['/', 'Live times']]
-    .map(([href, label]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
+    .map(([href, label]) => `<a href="${href}"${href === current ? ' aria-current="page"' : !current && href === '/learn/stations/' ? ' aria-current="true"' : ''}>${label}</a>`).join('');
   const bar = { name: 'NYC Trains', help: { href: '/help' } }, foot = { credits: 'nyc-trains' };
   return fill(`<!doctype html>
 <html lang="en">
@@ -54,17 +54,18 @@ ${themeHead()}
 <a class="skip" href="#main">Skip to content</a>
 <!-- nk-header ${JSON.stringify(bar)} -->${header({ ...bar })}<!-- /nk-header -->
 ${glaze()}
+<nav class="learn-nav" aria-label="Learn"><div class="learn-nav__in">${nav}</div></nav>
 <main id="main" class="learn">
-<nav class="learn-nav" aria-label="Learn">${nav}</nav>
 ${body}
 </main>
+<script type="module" src="/learn/strip.js"></script>
 <!-- nk-footer ${JSON.stringify(foot)} -->${footer({ ...foot })}<!-- /nk-footer -->
 </body>
 </html>
 `);
 }
 
-const sourceList = (keys, all) => `<section class="sources"><h2>Sources</h2><p>Checked ${CHECKED}.</p><ul>${keys.map((k) => `<li>${link(all[k])}</li>`).join('')}</ul></section>`;
+const sourceList = (keys, all) => `<details class="sources"><summary>${keys.length} sources</summary><p>Checked ${CHECKED}.</p><ul>${keys.map((k) => `<li>${link(all[k])}</li>`).join('')}</ul></details>`;
 
 function trainsPage() {
   const one = (t) => `<article class="train" id="${t.id}">${car(t.art)}

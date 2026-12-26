@@ -64,3 +64,19 @@ test('only two charts are left, and each says in words how to read it', () => {
   assert.deepEqual(charts.map(([f, c]) => [f, c]).sort(), [['cost/index.html', 'hc-money'], ['training/index.html', 'hc-time']]);
   for (const [file, , html] of charts) assert.match(html, /<figcaption>[A-Z][^<]{40,}<\/figcaption>/, file);
 });
+
+test('a phone sees the whole name of the page it is on, picks a payer beside the chart, and nothing moves when the letters arrive', () => {
+  const css = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8'), js = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
+  assert.match(js, /document\.fonts\?\.ready\.then\(centre\)/, 'the strip is measured again with the real letters');
+  assert.match(css, /\.hc-pick-short\{grid-template-columns:repeat\(3/);
+  assert.match(css, /--font:"B612","Stand-in"/); assert.match(css, /--font-display:"B612 Mono","Stand-in Mono"/);
+  assert.doesNotMatch(css, /\.hc-hero h1\{[^}]*\dch/, 'a ch changes size when the letters arrive');
+});
+
+test('help keeps each question with its answer, its links look like links, and a wrong address has one clear way back', () => {
+  const css = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8'), read = (f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
+  const help = read('help/index.html');
+  assert.equal(help.match(/<h2>/g).length, help.match(/<section class="nk-textpage__section"><h2>/g).length);
+  assert.match(css, /\.nk-textpage p a\{text-decoration:underline/);
+  assert.match(read('404.html'), /class="nk-btn nk-btn--primary" href="\/"/);
+});

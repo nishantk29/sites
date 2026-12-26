@@ -76,6 +76,16 @@ export function resumeAction(saved, { label = 'Resume game', note = 'Pick up whe
   return saved.has() ? { label, act: 'resume', note } : null;
 }
 
+// ---- the next screen first ---------------------------------------------------------------------------------------------
+
+// Resolves once the browser has drawn what is on the page now. A game whose picture takes a moment to build puts its screen
+// up, awaits this, then builds: otherwise the old screen, with its Play button, stays up all that time and the tap looks
+// dead. Never waits long, since a browser that draws nothing (a page in the background) sends no frame.
+export const painted = (win = globalThis) => new Promise((resolve) => {
+  win.requestAnimationFrame?.(() => win.setTimeout(resolve, 0));
+  win.setTimeout(resolve, 300);
+});
+
 // ---- Back -------------------------------------------------------------------------------------------------------------
 
 // Every in-game screen calls push(); every sheet calls layer(close). Back then closes the open sheet first, else goes to

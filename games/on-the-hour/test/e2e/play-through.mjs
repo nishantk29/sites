@@ -44,8 +44,9 @@ async function whole(name, size, touch) {
   const context = await browser.newContext({ viewport: size, hasTouch: touch, isMobile: touch, serviceWorkers: 'block' }), page = await context.newPage(), faults = [];
   page.on('pageerror', (e) => faults.push(e.message));
   const shot = (n) => out && page.screenshot({ path: path.join(out, `${name}-${n}.png`) }), press = (sel) => (touch ? page.tap(sel) : page.click(sel));
+  const started = () => page.waitForFunction(() => window.onTheHour); // the screen comes first, the picture a frame later
   if (FIRST) { await page.goto(URL0); await page.evaluate(async (ids) => { const { makeProgress } = await import('/js/progress.js'); const q = makeProgress(); for (const id of ids) q.finish(id, { door: [0], clock: 1, secs: 9, falls: 0, knocks: 0, time: 3600 }); }, LEVELS.slice(0, FIRST).map((L) => L.id)); }
-  await page.goto(`${URL0}?bench=step`); await press('[data-act="play"]');
+  await page.goto(`${URL0}?bench=step`); await press('[data-act="play"]'); await started();
   for (const [n, { L, runs }] of RUNS.entries()) {
     const hold = await hands(page, touch, size); let k = 0;
     for (const [want, steps] of runs) { await hold(want); await page.evaluate(([s, draw]) => window.onTheHour.step(s, draw), [steps, ++k % 30 === 0]); if (k === Math.floor(runs.length / 2)) await shot(`${L.id}-half`); }
@@ -54,7 +55,7 @@ async function whole(name, size, touch) {
     assert.deepEqual(end, { state: 'won', hands: touch ? 'touch' : 'keys' }, `${name}: ${L.id}`);
     await page.evaluate(() => { for (let i = 0; i < 10; i++) window.onTheHour.step(14); });
     await page.waitForSelector('.oh-card:not([hidden])'); await shot(`${L.id}-end`); console.log(`${name}: ${L.name} finished`);
-    if (n < RUNS.length - 1) await press('.oh-card .f-btn--primary');
+    if (n < RUNS.length - 1) { await press('.oh-card .f-btn--primary'); await started(); }
   }
   const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('gk:on-the-hour:save')).state), before = await read();
   await page.goto(URL0); await page.reload();
@@ -62,10 +63,10 @@ async function whole(name, size, touch) {
   await press('[data-act="levels"]'); await page.waitForSelector('.oh-route'); assert.equal(await page.locator('.oh-stop[data-done]').count(), FIRST + CHOSEN.length); await shot('hours-after-reload');
 
   // Closed in the middle of a level: the front page offers the last street clock, and that is where he stands.
-  await page.goto(`${URL0}?bench=step`); await press('[data-act="levels"]'); await (touch ? page.locator('.oh-stop').nth(FIRST).tap() : page.locator('.oh-stop').nth(FIRST).click());
+  await page.goto(`${URL0}?bench=step`); await press('[data-act="levels"]'); await (touch ? page.locator('.oh-stop').nth(FIRST).tap() : page.locator('.oh-stop').nth(FIRST).click()); await started();
   const hold = await hands(page, touch, size); let at = 0;
   for (const [want, steps] of RUNS[0].runs) { await hold(want); at = await page.evaluate((s) => { window.onTheHour.step(s, false); return window.onTheHour.s.clock; }, steps); if (at) break; }
-  await page.goto(`${URL0}?bench=step`); await shot('carry-on'); await press('[data-act="resume"]');
+  await page.goto(`${URL0}?bench=step`); await shot('carry-on'); await press('[data-act="resume"]'); await started();
   assert.deepEqual(await page.evaluate(() => [window.onTheHour.s.clock, window.onTheHour.s.x]), [at, CHOSEN[0].clocks[at].x]);
   assert.deepEqual(faults, []); await context.close(); console.log(`${name}: progress and clock kept after a reload`);
 }

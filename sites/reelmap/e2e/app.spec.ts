@@ -194,7 +194,7 @@ test('the menu opens How Reelmap works and Settings', async ({ page }) => {
   await page.locator('.nk-nav a[href="/about"]').click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('How Reelmap works');
-  await expect(page.getByRole('heading', { level: 2, name: 'How it works' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Three steps' })).toBeVisible();
   await expect(page.locator('.nk-nav a[href="/about"]')).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('link', { name: 'Search for a show' })).toHaveAttribute('href', '/');
   await openMenu(page);
@@ -254,6 +254,29 @@ test('search empty state, people dropped, results page', async ({ page }) => {
   await expect(page.getByTestId('results-grid')).toContainText('Saltwater Hymn');
 });
 
+test('on a phone no choice sits alone beside a hole, and frames and fields end where the text does', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 660 });
+  await page.goto('/settings');
+  const rights = await page.locator('.tiles-radio').evaluateAll((sets) => sets.map((set) => {
+    const last = [...set.children].at(-1)!.getBoundingClientRect(), box = set.getBoundingClientRect();
+    return Math.round(box.right - last.right);
+  }));
+  expect(rights).toEqual([0, 0]);
+  await page.goto('/');
+  await page.locator('.cards .poster').first().waitFor();
+  const gap = await page.evaluate(() => {
+    const p = document.querySelector('.cards .poster')!, frame = parseFloat(getComputedStyle(p).marginLeft);
+    return Math.round(p.getBoundingClientRect().left - frame - document.querySelector('h1')!.getBoundingClientRect().left);
+  });
+  expect(gap).toBe(0);
+  // Change stands beside the services it changes.
+  const row = await page.getByTestId('your-setup').evaluate((el) => {
+    const link = el.querySelector('a')!.getBoundingClientRect(), box = el.getBoundingClientRect();
+    return link.top < box.top + box.height / 2;
+  });
+  expect(row).toBe(true);
+});
+
 test.describe('title page', () => {
   test.skip(!preview, 'uses sample titles');
 
@@ -263,8 +286,8 @@ test.describe('title page', () => {
     await expect(page.getByTestId('title-heading')).toHaveText('The Last Projectionist');
     await expect(page.locator('.title-meta')).toHaveText('Movie · 2025 · 1 h 52 min');
     const cta = page.getByTestId('watch-primary');
-    await expect(cta).toHaveText(/^Watch on Netflix via [A-Z][A-Za-z ]+$/);
-    const country = (await cta.textContent())!.replace('Watch on Netflix via ', '');
+    await expect(cta).toHaveText(/^Watch on Netflix via (the )?[A-Z][A-Za-z ]+$/);
+    const country = (await cta.textContent())!.replace(/^Watch on Netflix via (the )?/, '');
     await expect(page.locator('#watch-h')).toHaveText(new RegExp(`^Netflix has it in (the )?${country}$`));
     const steps = page.getByTestId('watch-steps').locator('li');
     await expect(steps.first()).toContainText('NordVPN');
@@ -358,12 +381,19 @@ test.describe('title page', () => {
     await expect(page.getByTestId('services').locator('.service')).toHaveCount(1);
   });
 
+  test('a sheet opens with the focus on its title, not a ring round Close', async ({ page }) => {
+    await setUp(page, [NETFLIX], 'nordvpn');
+    await page.goto(TITLE);
+    await page.getByTestId('watch-primary').click();
+    await expect(page.locator('.sheet-title')).toBeFocused();
+  });
+
   test('the country filter narrows the chips and says when nothing matches', async ({ page }) => {
     await page.goto(TITLE);
     await openEverything(page);
     await page.getByTestId('country-filter').fill('germ');
     await expect(page.getByTestId('summary')).toContainText('1 country');
-    expect(new Set(await page.locator('.cc-code').allTextContents())).toEqual(new Set(['DE']));
+    expect(new Set(await page.locator('.cc-name').allTextContents())).toEqual(new Set(['Germany']));
     await page.getByTestId('country-filter').fill('atlantis');
     await expect(page.locator('.country-hint')).toContainText('No country matching "atlantis"');
     await expect(page.locator('.empty-card')).toContainText('No services match these filters.');
