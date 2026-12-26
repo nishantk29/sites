@@ -141,7 +141,7 @@ body.up .up-end a { color: inherit; font-weight: 600; }
   .up-level .up-wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   body.up .up-questions a { font-size: var(--fs-title3); }
   .up-nav ul { justify-content: space-between; gap: 0 var(--s3); }
-  .up-picks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2) var(--s4); }
+  .up-picks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s4); align-items: start; }
   body.up .up-picks a { min-height: var(--tap); font-size: var(--fs-lead); }
   .up-reach { padding: var(--s6) 0; }
   .up-reach .up-wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
