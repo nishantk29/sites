@@ -16,7 +16,10 @@ import { startApp } from './start-app.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 
-export const pagesFor = (app, listed = readJson('scripts/impeccable-pages.json')) => listed[app] || (app.startsWith('games/') ? ['/', '/help'] : ['/']);
+// Arabic pages of the translated apps, so a right-to-left layout is measured too.
+export const RTL = { 'games/hub': ['/ar/'], 'sites/battles': ['/ar/malta/', '/ar/midway/'], 'sites/manuals': ['/ar'], 'sites/phone-help': ['/?lang=ar'], 'sites/sites-hub': ['/ar/', '/ar/help/'] };
+
+export const pagesFor = (app, listed = readJson('scripts/impeccable-pages.json')) => [...(listed[app] || (app.startsWith('games/') ? ['/', '/help'] : ['/'])), ...(RTL[app] || [])];
 
 // One key per fault: the page, the kind and the element. Sizes and counts differ between engines, so numbers become N.
 export const keyOf = (page, kind, what) => `${page} | ${kind} | ${what.replace(/\d+(\.\d+)?/g, 'N')}`;

@@ -1,0 +1,8 @@
+{
+  "rule": "The layout check measures the Arabic pages of translated apps, and fails one that is not right to left",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/layout-ci.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
