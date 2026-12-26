@@ -40,6 +40,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 .hc-sections ul{display:flex;gap:var(--s5);list-style:none;margin:0 auto;padding:0 var(--margin);box-sizing:border-box;width:min(var(--maxw) + 2 * var(--margin),100%);overflow-x:auto;scrollbar-width:none;position:relative}
 .hc-sections ul::-webkit-scrollbar{display:none}
 .hc-sections li{flex:none}
+.hc-sections li:first-child a{justify-content:flex-start} /* the first name starts on the page's left edge */
 .hc-sections a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);color:var(--bone-2);text-decoration:none;border-bottom:3px solid transparent;font-weight:600}
 .hc-sections a[aria-current]{color:#fff;border-bottom-color:var(--bone)}
 .hc-sections a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
