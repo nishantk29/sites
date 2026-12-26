@@ -81,29 +81,42 @@ export function resumeAction(saved, { label = 'Resume game', note = 'Pick up whe
 // Every in-game screen calls push(); every sheet calls layer(close). Back then closes the open sheet first, else goes to
 // the previous screen: onBack(depth, screen) is called with where the player now is. depth 0 is the page the game was
 // opened on; the game shows its home there (with Resume), so Back never strands a player on a blank page.
-export function backStack({ win = globalThis, onBack = () => {} } = {}) {
+//
+// Back is an extra: a browser that refuses history (an app's built-in browser, a locked-down frame) or never answers a step
+// back must not hold up the game (owner report 2026-12-26: Play did nothing until a reload). So nothing here throws, an
+// entry the browser refused is not counted, and a step back that gets no answer is given up after `patience` ms.
+export function backStack({ win = globalThis, onBack = () => {}, patience = 600 } = {}) {
   const layers = [];
-  const waiting = []; // resolvers for our own history.go() calls, which also fire popstate
-  let depth = 0, skip = 0;
-  win.history.replaceState({ ...(win.history.state || {}), gk: 0 }, '');
+  const waiting = []; // our own history.go() calls, which also fire popstate: { to, resolve, late }
+  let depth = 0;
+  const add = (state) => {
+    for (let i = waiting.length; i--;) if (waiting[i].late) waiting.splice(i, 1); // a step given up on is not coming any more
+    try { win.history.pushState({ ...state, gk: depth + 1 }, ''); depth++; return true; } catch { return false; }
+  };
+  try { win.history.replaceState({ ...(win.history.state || {}), gk: 0 }, ''); } catch { /* history refused: play on without Back */ }
   win.addEventListener('popstate', (e) => {
     const to = e.state?.gk ?? 0;
-    if (skip) { skip--; depth = to; waiting.shift()?.(); return; }
+    if (waiting.length) { depth = to; waiting.shift().resolve(); return; }
     if (layers.length) { depth = to; layers.pop()(); return; }
     const was = depth;
     depth = to;
     if (to < was) onBack(depth, e.state?.screen ?? null);
   });
   // Our own step back: resolves once the browser has moved, so the next pushState can't race it.
-  const back = (n = 1) => new Promise((resolve) => { skip++; waiting.push(resolve); win.history.go(-n); });
+  const back = (n = 1) => new Promise((resolve) => {
+    const step = { resolve, late: false };
+    waiting.push(step);
+    const giveUp = () => { if (!waiting.includes(step)) return; step.late = true; depth = win.history.state?.gk ?? 0; resolve(); }; // where the browser really is
+    try { win.history.go(-n); } catch { giveUp(); return; }
+    setTimeout(giveUp, patience);
+  });
   return {
-    push(screen) { depth++; win.history.pushState({ gk: depth, screen }, ''); },
+    push(screen) { add({ screen }); },
     // Opens a layer (a sheet). Returns release(): call it when the sheet closes by its own button, so the entry goes too.
     // release() resolves once the entry is gone.
     layer(close) {
+      if (!add({ layer: true })) return () => Promise.resolve();
       layers.push(close);
-      depth++;
-      win.history.pushState({ gk: depth, layer: true }, '');
       return () => {
         const i = layers.indexOf(close);
         if (i < 0) return Promise.resolve();
@@ -197,7 +210,7 @@ export function guardLeave({ inProgress = () => false, isHost = () => false, goH
     if (goHome) {
       await goHome();
       // A path or query left over from the room (?room=CODE) goes; a hash route is the game's own to settle (goHome sets it).
-      if (win.location.pathname !== '/' || win.location.search) win.history.replaceState(win.history.state, '', '/' + win.location.hash);
+      if (win.location.pathname !== '/' || win.location.search) { try { win.history.replaceState(win.history.state, '', '/' + win.location.hash); } catch { /* history refused: the old address stays */ } }
       win.scrollTo?.(0, 0);
     } else if (win.location.pathname === '/' && !win.location.hash) win.location.reload();
     else win.location.href = '/';
@@ -261,6 +274,8 @@ const CONFIRM = {
 // One menu sheet per page. Online games redraw on every message from the room, so mountMenu is called again and again:
 // it keeps the one sheet (and leaves it open if it is open), and only moves the Menu button and the handlers.
 const MENUS = new WeakMap();
+// A browser without popovers throws on the selector itself; there the header menu is never "open".
+const popped = (nav) => { try { return !!nav?.matches(':popover-open'); } catch { return false; } };
 
 // Puts the Menu button into `mount` (the play bar, top right of every in-game screen) and opens the sheet on tap.
 // on: { home, settings, newRound, help, end, <extra id> }: what each item does. home defaults to the game's home page
@@ -310,7 +325,7 @@ export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = nu
     d.showModal();
     if (stack) rec.release = stack.layer(() => { rec.release = null; if (d.open) d.close(); rec.asking?.abort(); rec.button.focus(); });
   };
-  const close = async () => { if (nav?.matches(':popover-open')) nav.hidePopover(); if (d.open) d.close(); await letGo(); rec.button.focus(); };
+  const close = async () => { if (popped(nav)) nav.hidePopover(); if (d.open) d.close(); await letGo(); rec.button.focus(); };
   if (nav) {
     nav.addEventListener('beforetoggle', (e) => { if (e.newState === 'open') fillNav(); }, { signal });
     // The header's own button opens the popover, so open() never runs: hold the history entry here, so Back closes the menu
@@ -318,10 +333,10 @@ export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = nu
     // close (light dismiss, Escape, the menu's own close) lets it go.
     nav.addEventListener('toggle', (e) => {
       if (e.newState === 'open') {
-        if (stack && !rec.release) rec.release = stack.layer(() => { rec.release = null; if (nav.matches(':popover-open')) nav.hidePopover(); rec.button.focus(); });
+        if (stack && !rec.release) rec.release = stack.layer(() => { rec.release = null; if (popped(nav)) nav.hidePopover(); rec.button.focus(); });
       } else if (!rec.picking) letGo();
     }, { signal });
-    if (nav.matches(':popover-open')) fillNav();
+    if (popped(nav)) fillNav();
   }
   else button.addEventListener('click', open, { signal });
   d.addEventListener('cancel', (e) => { e.preventDefault(); close(); }, { signal });
@@ -331,7 +346,7 @@ export function mountMenu({ mount, config, ctx = () => ({}), on = {}, stack = nu
     if (!pick) return;
     const item = menuItems(config, ctx()).find((i) => i.id === pick.dataset.menu);
     rec.picking = true; // the menu's history entry stays until the pick is settled
-    if (nav?.matches(':popover-open')) nav.hidePopover();
+    if (popped(nav)) nav.hidePopover();
     if (d.open) d.close();
     let go = !!(item && run[item.id]);
     if (go && item.confirm) {
