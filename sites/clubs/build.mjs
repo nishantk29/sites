@@ -15,10 +15,16 @@ const missing = {
   title: 'Page not found | The Big Six',
   description: 'That page does not exist.',
   textpage: true,
-  main: '<h1>Page not found</h1>\n<p>That one went wide of the post. <a href="/">Back to the clubs</a>.</p>',
+  main: '<h1>Page not found</h1>\n<div class="nk-textpage__section"><p>That one went wide of the post.</p>\n<p><a class="nk-btn nk-btn--primary" href="/">Back to the clubs</a></p></div>',
 };
 
-export const PAGES = [home, arsenal, spurs, help, missing];
+// Straight quotes become curly ones, and a score or a season (2-1, 2003-04) stays on one line. Only words between tags
+// are touched, never an attribute.
+export const tidy = (html) => html.replace(/>([^<]+)</g, (_, words) => `>${words
+  .replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”').replace(/'/g, '’')
+  .replace(/\b\d+-\d+\b/g, '<span class="nb">$&</span>')}<`);
+
+export const PAGES = [home, arsenal, spurs, help, missing].map((page) => ({ ...page, main: tidy(page.main) }));
 
 export function render({ file, path, title, description, main, script, textpage }) {
   const header = { name: 'The Big Six', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };
@@ -32,8 +38,8 @@ ${theme}
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f7f4ef">
-<meta name="theme-color" content="#161112" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#b3111f">
+<meta name="theme-color" content="#a50f1c" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="/ds/css/tokens.css">

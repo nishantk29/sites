@@ -41,6 +41,6 @@ ${tally('League titles', 14, 2)}${tally('FA Cups', 14, 8)}${tally('League Cups',
 </tbody></table>
 <p>Spurs won the first Double of the 20th century, in 1961, and were the first British club to win a European trophy, in 1963. Their last league title was also 1961.</p>
 <p>Arsenal supporters mark St Totteringham's Day: the date each season when Spurs can no longer finish above them.</p></div></section>
-<section class="band band--next"><div class="wrap-in"><p><a class="nk-btn nk-btn--primary" href="/arsenal/">The Arsenal story</a></p></div></section>
+<section class="band band--next"><div class="wrap-in"><h2>Now the other half</h2><p>How a gun factory’s team became champions fourteen times.</p><p><a class="nk-btn nk-btn--primary" href="/arsenal/">The Arsenal story</a></p></div></section>
 ${sources(['first', 'why', 'move', 'vote', 'voteHistory', 'mckenna', 'lane', 'cups', 'campbell', 'farewell', 'record', 'derby200', 'honours', 'spurs'])}`,
 };
