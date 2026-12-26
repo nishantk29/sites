@@ -14,7 +14,9 @@
    "angizwanga uma befona",
    "ayisakhali ifoni yami",
    "susa i silent",
-   "umsindo wefoni awukho"
+   "umsindo wefoni awukho",
+   "ucingo lwami alukhali",
+   "ucingo aluzwakali uma lukhala"
   ],
   "text": [
    "amagama mancane kakhulu",
@@ -58,7 +60,9 @@
    "ifoni imile nje",
    "akwenzeki lutho uma ngicindezela",
    "ifoni ayicimi futhi ayikhanyi",
-   "ifoni ihangile"
+   "ifoni ihangile",
+   "ucingo lubhajiwe",
+   "ucingo alusebenzi"
   ],
   "battery": [
    "ibhethri liphela ngokushesha",
@@ -72,7 +76,8 @@
    "ibhethri lehla ngokushesha",
    "ibhethri aliselona elihle",
    "yini edla ibhethri",
-   "ibhethri lifile"
+   "ibhethri lifile",
+   "ibhethri locingo liphela ngokushesha"
   ],
   "charge": [
    "ifoni ayishaji",
@@ -86,7 +91,9 @@
    "ifoni ishaja kancane kakhulu",
    "ishaja yephukile",
    "ngiyishaja kanjani ifoni",
-   "ifoni ayivumi ukushaja"
+   "ifoni ayivumi ukushaja",
+   "ucingo alushaji",
+   "ucingo lwami alusashaji"
   ],
   "storage": [
    "ifoni igcwele",
@@ -100,7 +107,8 @@
    "vula isikhala efonini",
    "ifoni ithi igcwele",
    "hlanza ifoni ngoba igcwele",
-   "isitoreji asanele"
+   "isitoreji asanele",
+   "ucingo lwami lugcwele"
   ],
   "slow": [
    "ifoni ihamba kancane",
@@ -113,7 +121,8 @@
    "ifoni isikhathele ihamba kancane",
    "ifoni yami isinensa",
    "ifoni iyephuza ukuphendula",
-   "ifoni ithatha isikhathi eside"
+   "ifoni ithatha isikhathi eside",
+   "ucingo luyadonsa"
   ],
   "wifi": [
    "wifi ayisebenzi",
@@ -154,7 +163,9 @@
    "kungani ifoni ishisa",
    "ifoni ishisa uma ngidlala umdlalo",
    "ifoni ifudumele kakhulu",
-   "ifoni ishisile elangeni"
+   "ifoni ishisile elangeni",
+   "ucingo luyashisa",
+   "ucingo lwami lushisa kakhulu"
   ],
   "sleep": [
    "isikrini sicima masinyane",
@@ -307,7 +318,11 @@
    "ngiyifune kanjani ifoni elahlekile",
    "bangintshontshele ifoni",
    "ifoni yami intshontshiwe",
-   "ngiwise ifoni endleleni"
+   "ngiwise ifoni endleleni",
+   "ucingo lwami lulahlekile",
+   "ngilahlekelwe ucingo",
+   "bantshontshe ucingo lwami",
+   "umuntu untshontshe ifoni"
   ],
   "vpn": [
    "iyini i vpn",
@@ -413,7 +428,8 @@
    "ifoni iwele ebhakedeni",
    "ifoni iwashwe emshinini",
    "ifoni iwele echibini",
-   "amanzi efonini"
+   "amanzi efonini",
+   "ucingo luwele emanzini"
   ],
   "ai_cook": [
    "ngiphekeni namuhla",
@@ -722,7 +738,8 @@
    "kopisha ifoni endala",
    "ifoni entsha ngiqala kuphi",
    "imininingwane yefoni endala iye kwentsha",
-   "ngithole ifoni entsha"
+   "ngithole ifoni entsha",
+   "ngithenge ucingo olusha"
   ],
   "nosim": [
    "ayikho i sim",
@@ -1875,7 +1892,9 @@
    "ikhodi ayisebenzi ukuvula ifoni",
    "angiyikhumbuli ikhodi yefoni",
    "ifoni ingivalele ngaphandle",
-   "ngiyivula kanjani ifoni ekhiyiwe"
+   "ngiyivula kanjani ifoni ekhiyiwe",
+   "ngikhohlwe ikhodi yocingo",
+   "ucingo lukhiyiwe angikwazi ukuluvula"
   ],
   "calls": [
    "angikwazi ukufona",
@@ -1929,7 +1948,8 @@
    "ingilazi inoqhekeka",
    "ukulungiswa kwefoni",
    "imigqa esikrinini ngemva kokuwa",
-   "ngiwise ifoni isikrini saphuka"
+   "ngiwise ifoni isikrini saphuka",
+   "ucingo lwami luphukile"
   ],
   "camerabad": [
    "ikhamera ayisebenzi",
@@ -1962,8 +1982,8 @@
  },
  "ideas": {
   "sound": "umsindo msindo izwi thule ithule thulile athule ngizwa angizwa zwakali izwakala zwa ngiyizwa liphansi uphansi",
-  "ring": "khala khali ikhala ayikhali ukukhala iringithoni ringtone dlidliza ingoma umculo silent",
-  "call": "fona fonela ngifonela befona ucingo cingo shayela ngishayela amakholi kholi ikholi ocingweni",
+  "ring": "khale kale kali khala khali ikhala ayikhali ukukhala iringithoni ringtone dlidliza ingoma umculo silent",
+  "call": "fona fonela ngifonela befona zingcingo izingcingo ezocingo shayela ngishayela amakholi kholi ikholi ocingweni",
   "miss": "phuthelwa ngiphuthelwa",
   "small": "ncane mancane zincane kuncane kancane mncane",
   "letters": "amagama izinhlamvu nhlamvu umbhalo ifonti",
@@ -1977,12 +1997,12 @@
   "cheat": "umkhonyovu khonyovu khohlisa ngikhohlisile khwabanise tsotsi mbumbulu manga ngamanga elingamanga gebengu",
   "ask": "cela ucela bacela bafuna ucele buza ubuza",
   "help": "ngihlenge",
-  "not": "ayikho asikho akukho angikwazi ayisebenzi awusebenzi alikho",
+  "not": "sebenzi sasebenzi ayisasebenzi ayikho asikho akukho angikwazi ayisebenzi awusebenzi alikho",
   "net": "inthanethi network isignali amakhasi inethiwekhi",
   "room": "isikhala sikhala igcwele gcwele sigcwele isitoreji imemori storage",
   "photo": "isithombe izithombe thombe thombeni galari ikhamera khamera",
-  "lost": "lahlekelwe lahlekile ilahlekile ngilahlekelwe yebiwe tshontshiwe ngishiye angiyitholi nyamalele yinyamalele isela",
-  "forget": "khohlwe ngikhohlwe khumbuli",
+  "lost": "lahlekelwe lahlekile ilahlekile ngilahlekelwe yebiwe tshontshiwe tshontshe tshontsha ngishiye angiyitholi nyamalele yinyamalele isela",
+  "forget": "khohlwe khohliwe ngikhohlwe khumbuli",
   "mail": "imeyili meyili email gmail",
   "app": "app uhlelo umdlalo icon mdlalo",
   "block": "vimba bloka hlupha ngihlupha uyangihlupha casula",
@@ -1994,10 +2014,10 @@
   "chat": "sawubona sanibonani unjani ngiyabonga ihlaya",
   "person": "umama ubaba ugogo umkhulu indodana ndodana indodakazi ndodakazi umyeni nkosikazi umkami umntwana umzukulu mzukulu ingane ngane umngane makhelwane udadewethu umfowethu umuntu muntu othile mndeni",
   "battery": "ibhethri bhethri amandla",
-  "charge": "ishaja shaja ayishaji ngiyishaja ikhebula khebula ugesi",
+  "charge": "shaji shaje shajile shajwa ishaja shaja ayishaji ngiyishaja ikhebula khebula ugesi",
   "fast": "ngokushesha shesha masinyane",
   "slow": "donsa nensa yephuza ufudu kancane slow",
-  "hot": "shisa iyashisa ishisa fudumele phozisa",
+  "hot": "shisa lushisa shise shisa iyashisa ishisa fudumele phozisa",
   "data": "idatha datha ngedatha gigabyte bundle",
   "wifi": "wifi irutha router",
   "screen": "isikrini sikrini esikrinini",
@@ -2060,7 +2080,7 @@
   "price": "mahhala umkhawulo limit",
   "private": "ngilalele ngilalela inhloli izimvume",
   "hacked": "facebook instagram tiktok getshengiwe hacked",
-  "_prefixes": "ngi nge nga ngo ku kv ka ke ko va ve vo la le lo li si se so sa ya ye yo yi ji ja je jo ba be bo na ne no a e i o u m",
+  "_prefixes": "ngi nge nga ngo ku lu bu kv ka ke ko va ve vo la le lo li si se so sa ya ye yo yi ji ja je jo ba be bo na ne no a e i o u m",
   "_far": "0.35",
   "_skip": "katatu"
  }
