@@ -1,4 +1,4 @@
-/* Brass Wallet: the flat Geist look. Shared tokens come from family.css (linked first in index.html, synced from
+/* Brass Wallet: the flat Rubik look. Shared tokens come from family.css (linked first in index.html, synced from
    packages/game-kit). This file sets the five per-game variables on :root, the light paper and dark brown palettes,
    and the screens. No decorative patterns, no gradients. Text pairs are 4.5:1 or better in both palettes. */
 
@@ -9,8 +9,8 @@
   --f-accent:oklch(80% 0.125 82);
   --f-on-accent:oklch(24% 0.04 262);
   --f-line:oklch(24% 0.012 70 / .5);
-  --f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-ui-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display-font:"Almendra","Rubik",system-ui,sans-serif;
+  --f-ui-font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-danger:oklch(50% 0.18 25);
   --tint:oklch(42% 0.030 262); --tint2:oklch(48% 0.030 262);
   --hair:rgba(36,30,24,.14); --hair2:rgba(36,30,24,.36);
@@ -326,3 +326,6 @@ body.f-std{--f-band:#222C45}
   .purse--win::before{width:150px}
 }
 @media (max-height:40rem){.sheet{gap:var(--s2);padding-top:var(--s4)}}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Almendra";src:url("/fonts/almendra.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

@@ -1,0 +1,16 @@
+# The site is English only (owner, 2026-12-25). Addresses that once served a translation go to the same page in English;
+# temporary (302), so a translation can come back to its old address.
+/es / 302
+/es/* /:splat 302
+/de / 302
+/de/* /:splat 302
+/zh-Hans / 302
+/zh-Hans/* /:splat 302
+/ar / 302
+/ar/* /:splat 302
+/hi / 302
+/hi/* /:splat 302
+# The Prices page is gone; prices now sit on the home page. Temporary too.
+/prices / 302
+/prices/ / 302
+/prices/index.html / 302

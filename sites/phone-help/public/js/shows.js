@@ -1,6 +1,6 @@
 // Small scenes that many steps share: tap this button, type here, hold this app, point the camera at that. A step names one
 // as "scene|part|part" and it is drawn only when the step is on the screen. The form is the same as in stories.js.
-import { W, H, screens, icon, ICONS } from './draw.js';
+import { W, H, screens, icon, ICONS, wide, text, joined } from './draw.js';
 import { props as P, big as plain, ink } from './props.js';
 import { DRAWINGS } from './drawings.js';
 import './icons.js';
@@ -20,13 +20,13 @@ const big = (name, size, colour = INK, cut = '#fff') => `<g style="--cut:${cut}"
 export const draw = (name, size) => ink(DRAWINGS[name] ? name : 'apps', size);
 const col = (c) => COLOURS[c];
 // A word as printed on a button, small enough to fit.
-const label = (s, w, colour, y = 9) => { const z = Math.min(26, (w * 1.8) / Math.max(4, [...s].length)); return `<text text-anchor="middle" y="${y}" font-size="${z.toFixed(1)}" font-weight="750" fill="${colour}">${esc(s)}</text>`; };
+const label = (s, w, colour, y = 9) => { const z = Math.min(26, w / Math.max(2.2, wide(s))); return joined(s) ? text(s, 0, y, z, { weight: 750, fill: colour, anchor: 'middle', max: w * 1.1 }) : `<text text-anchor="middle" y="${y}" font-size="${z.toFixed(1)}" font-weight="750" fill="${colour}">${esc(s)}</text>`; };
 const KEYS = (y = 400) => `<rect y="${y}" width="${W}" height="220" fill="var(--si)" opacity=".1"/>${[10, 9, 7].map((n, r) => [...Array(n)].map((_, i) => `<rect x="${(W - n * 26) / 2 + i * 26 + 2}" y="${y + 14 + r * 42}" width="22" height="33" rx="6" fill="var(--sp)"/>`).join('')).join('')}<rect x="70" y="${y + 142}" width="136" height="33" rx="8" fill="var(--sp)"/>`;
 
 const S = {
   // One or two buttons with the words that are printed on them.
   btn: (a, b) => {
-    const c = /delete|remove|uninstall|clear|sign out|log out|exit|block|turn off|don.t|unsubscribe|stop/i.test(a + (b || '')) ? '#c4231c' : '#1f6fd6', y1 = b ? 236 : 262, pill = (s) => `${card(216, 62, '', c, 31)}${label(s, 186, '#fff')}`;
+    const c = /delete|remove|uninstall|clear|sign out|log out|exit|block|turn off|don.t|unsubscribe|stop/i.test(a + (b || '')) ? '#c4231c' : '#1f6fd6', y1 = b ? 236 : 262, pill = (s) => (ctx) => `${card(216, 62, '', c, 31)}${label(ctx.say(s), 186, '#fff')}`; // in the phone's own words
     return { y: 230, dur: b ? 5000 : 4000, pose: 1700, inner: () => `${blank()}${bars([150, 200, 120], 24, 80)}`, layers: [[pill(a), still(138, y1)], ...(b ? [[pill(b), pop(2000, 138, 322)]] : [])], hand: b ? [[400, 480, 700], [1400, 234, y1 + 24], [1900, 234, y1 + 24], [2700, 234, 346], [3300, 234, 346], [4100, 480, 760]] : [[400, 480, 700], [1400, 234, y1 + 24], [2000, 234, y1 + 24], [2800, 480, 700]], tap: b ? [1500, 2800] : 1500, rings: [[138, y1, 124, 46], [138, 322, 124, 46]] };
   },
   press: (name, c = 'b') => ({ y: 262, dur: 4000, pose: 1700, inner: () => `${blank()}${bars([150, 200, 120], 24, 80)}`, layers: [[`<circle r="54" fill="${col(c)}"/>${big(name, 62, '#fff', col(c))}`, still(138, 272)]], hand: comes(150, 284), tap: 1500, ring: [138, 272, 70, 68] }),

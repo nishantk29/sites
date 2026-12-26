@@ -10,7 +10,7 @@ import * as ia from './adapters/internet-archive.mjs';
 export const TOTAL = 250_000; // the owner's first target
 export const PER_RUN = 30_000; // each row costs three of the 100,000 free writes a day (90,000, 10% spare)
 
-const quote = (s) => `'${String(s).replace(/'/g, "''").replace(/\0/g, '')}'`;
+const quote = (s) => (s === null ? 'NULL' : `'${String(s).replace(/'/g, "''").replace(/\0/g, '')}'`);
 
 // Fills the day's room one brand at a time in turn, so one big brand cannot use up the whole day.
 export function toSql(products, have, { perRun = PER_RUN, total = TOTAL } = {}) {
@@ -20,9 +20,9 @@ export function toSql(products, have, { perRun = PER_RUN, total = TOTAL } = {}) 
     for (const d of p.docs) {
       const id = `${p.key}|${d.kind}|${d.source}`;
       if (have.has(id)) continue;
-      const row = [id, p.brand, slugify(p.brand), p.model, normalize(p.model), p.type, d.kind, d.title, d.source, d.url];
+      const row = [id, p.brand, slugify(p.brand), p.model, normalize(p.model), p.type, d.kind, d.title, d.source, d.url, p.device ?? null];
       if (!byBrand.has(p.brand)) byBrand.set(p.brand, []);
-      byBrand.get(p.brand).push(`INSERT OR IGNORE INTO docs VALUES (${row.map(quote).join(',')});`);
+      byBrand.get(p.brand).push(`INSERT OR IGNORE INTO docs (id, brand, brand_slug, model, model_key, type, kind, title, source, url, device) VALUES (${row.map(quote).join(',')});`);
     }
   }
   const queues = [...byBrand.values()];

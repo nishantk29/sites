@@ -1,4 +1,4 @@
-// The Game Night look, enforced: five root variables, Geist only, three button looks, no pills, no emoji,
+// The Game Night look, enforced: five root variables, Rubik only, three button looks, no pills, no emoji,
 // no gradients or blurred shadows, computed contrast, 44px taps, reduced motion, and a fresh service worker.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -26,7 +26,7 @@ const lum = (hex) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
 
-test('family.css and the Geist copy match the kit', () => {
+test('family.css and the Rubik copy match the kit', () => {
   const out = execFileSync('node', ['scripts/sync-kit.mjs', '--check'], { cwd: new URL('../../..', import.meta.url).pathname, encoding: 'utf8' });
   assert.match(out, /match/);
 });
@@ -38,21 +38,21 @@ test('exactly the five per-game variables are set on :root, plus the hub extras'
   assert.deepEqual(extras.sort(), ['--f-danger', '--f-line', '--muted', '--paper-2', '--wash']);
   assert.equal(token(lightRoot, '--f-line'), token(lightRoot, '--f-ink'));
   assert.equal(token(darkRoot, '--f-line'), token(darkRoot, '--f-ink'));
-  assert.match(token(lightRoot, '--f-display-font'), /^"Geist"/);
+  assert.match(token(lightRoot, '--f-display-font'), /^"Gochi Hand","Rubik"/);
 });
 
-test('Geist only: no other face is named, no @font-face here, every control inherits the font', () => {
+test('Rubik and the game title face: no other face is named or declared, every control inherits the font', () => {
   const all = [css, ...pages.map(strip), ui].join('\n');
-  assert.doesNotMatch(all, /Rubik|Cinzel|Limelight|Arial|Helvetica|Georgia|monospace|[^-\w]serif\b/);
-  assert.doesNotMatch(css, /@font-face/);
+  assert.doesNotMatch(all.replace(/@font-face\{[^}]*\}|"Gochi Hand",/g, ''), /Geist|Cinzel|Limelight|Arial|Helvetica|Georgia|monospace|[^-\w]serif\b/);
+  assert.deepEqual([...css.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Gochi Hand']);
   assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/);
   assert.match(css, /\.field\{[^}]*font:500 [^}]*var\(--f-ui-font\)/);
-  for (const m of css.matchAll(/font-family:\s*([^;}]+)/g)) assert.match(m[1].trim(), /^(var\(--f-[a-z-]+\)|inherit)/);
+  for (const m of css.replace(/@font-face\{[^}]*\}/g, '').matchAll(/font-family:\s*([^;}]+)/g)) assert.match(m[1].trim(), /^(var\(--f-[a-z-]+\)|inherit)/);
   assert.match(css, /font-synthesis:none/);
 });
 
-test('every character the UI can print has a glyph in Geist', () => {
-  const have = cmapCodepoints('public/fonts/geist-var.woff2');
+test('every character the UI can print has a glyph in Rubik', () => {
+  const have = cmapCodepoints('public/fonts/rubik-var.woff2');
   const text = [ui.replace(/\/\/.*$/gm, ''), ...pages, read('public/js/prompts.js')].join(' ').replace(/<[^>]*>/g, ' ');
   const missing = [...new Set([...text])].filter((c) => !/\s/.test(c) && !have.has(c.codePointAt(0)));
   assert.deepEqual(missing, []);
@@ -155,10 +155,10 @@ test('phone-first, two panes on a laptop: nothing forces horizontal scroll', () 
 test('the service worker lists every file served, and the 404 and manifest follow the paper look', () => {
   const sw = read('public/sw.js');
   const files = [...sw.match(/const (?:FILES|PRECACHE) = \[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
-  for (const f of ['/styles.css', '/family.css', '/fonts/geist-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest']) assert.ok(files.includes(f), f);
-  assert.ok(!files.some((f) => /rubik/i.test(f)));
+  for (const f of ['/styles.css', '/family.css', '/fonts/rubik-var.woff2', '/icons/favicon.svg', '/manifest.webmanifest']) assert.ok(files.includes(f), f);
+  assert.ok(!files.some((f) => /geist/i.test(f)));
   const served = (dir, base = '') => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? served(`${dir}/${e.name}`, `${base}/${e.name}`) : [`${base}/${e.name}`]));
-  const skip = new Set(['/sw.js', '/404.html', '/index.html', '/fonts/LICENSE-geist.txt', '/fonts/LICENSE-instrument-serif.txt']);
+  const skip = new Set(['/sw.js', '/404.html', '/index.html', '/fonts/LICENSE-rubik.txt', '/fonts/LICENSE-instrument-serif.txt', '/fonts/LICENSE-gochi-hand.txt']);
   for (const f of served('public').filter((f) => !skip.has(f))) assert.ok(files.includes(f), `${f} is served but not cached`);
   const manifest = JSON.parse(read('public/manifest.webmanifest'));
   assert.equal(manifest.background_color.toUpperCase(), theme(false)('--f-bg').toUpperCase());

@@ -1,12 +1,16 @@
 // The people of the picture as small jointed models: foot soldiers, horsemen, guns, flags. Every part names the joint it hangs
 // from, and troops.js swings it. A figure stands on y = 0 facing north (-z) and a man is 1 high to the crown. The dress is
 // 1805: French in blue with cocked hats, Russians in dark green with tall shakos, Austrians in white with crested helmets.
+import { nearMan, nearHorse, nearGun, banner } from './near.js';
+
 export const FLOATS = 10; // place, normal, colour, joint
+// Not colours: strokes.js paints a flag's pattern on the first three, and gives each man his company's pompon for the last.
+export const CODE = { france: '#ff00f1', russia: '#ff00f2', austria: '#ff00f3', pompon: '#ff00ff' };
 // Joints. A man: body, head, thigh and shin of each side, arm and forearm of each side, weapon, flag. A horse: from 20 up.
 export const JOINT = { body: 0, head: 1, thigh: 2, shin: 4, arm: 6, fore: 8, weapon: 10, flag: 11, horse: 20, neck: 21, mane: 22, tail: 23, rider: 24, sword: 25, up: 26, low: 30, wheel: 34, kick: 35 };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
-const mixed = (a, b, k) => { const p = hex(a), q = hex(b); return `#${p.map((v, i) => Math.round((v + (q[i] - v) * k) * 255).toString(16).padStart(2, '0')).join('')}`; };
-const SKIN = '#dba886', LEATHER = '#8d6440', WOOD = '#6b452c', STEEL = '#c9d0d6', BLACK = '#2b2728', WHITE = '#f6f1e4', GOLD = '#d2a137', RED = '#b8362a';
+export const mixed = (a, b, k) => { const p = hex(a), q = hex(b); return `#${p.map((v, i) => Math.round((v + (q[i] - v) * k) * 255).toString(16).padStart(2, '0')).join('')}`; };
+const SKIN = '#dba886', LEATHER = '#8d6440', WOOD = '#6b452c', STEEL = '#9fadb9', BLACK = '#2b2728', WHITE = '#f6f1e4', GOLD = '#d2a137', RED = '#b8362a';
 
 function maker() {
   const v = [];
@@ -27,8 +31,6 @@ function maker() {
       if (cap) { const r = rings[rings.length - 1], n = along === 'y' ? [0, 1, 0] : along === 'z' ? [0, 0, Math.sign(r[2] - rings[0][2]) || 1] : [1, 0, 0]; for (let k = 1; k < sides - 1; k++) tri(at(r, 0)[0], at(r, k)[0], at(r, k + 1)[0], n, n, n, col, j); }
     },
     quad(a, b, c, d, n, colour, j) { const col = hex(colour); tri(a, b, c, n, n, n, col, j); tri(a, c, d, n, n, n, col, j); },
-    // A square of cloth whose colours run into each other from corner to corner.
-    cloth(p, n, c, j) { for (const i of [0, 1, 2, 0, 2, 3]) corner(p[i], n, hex(c[i]), j); },
     tri(a, b, c, n, colour, j) { tri(a, b, c, n, n, n, hex(colour), j); },
   };
 }
@@ -104,18 +106,11 @@ function farMan(o, m = maker()) {
   return m.v;
 }
 
-// The flag: a pole and a cloth of small squares, coloured square by square.
-const FLAGS = {
-  // France in 1804: a white lozenge, blue and red corners. Russia in 1797: a cross to the corners. Austria: white, with the eagle.
-  france: (u, v) => { const d = Math.abs(u - 0.5) + Math.abs(v - 0.5); return d < 0.2 ? '#e0b23c' : d < 0.52 ? '#fbf7ea' : (u < 0.5) === (v < 0.5) ? '#2d55b0' : '#c33228'; },
-  russia: (u, v) => (Math.hypot(u - 0.5, v - 0.5) < 0.2 ? '#e8892c' : Math.min(Math.abs(u - v), Math.abs(u + v - 1)) < 0.2 ? '#fbf7ea' : '#2f6a38'),
-  austria: (u, v) => (Math.hypot((u - 0.5) * 1.3, v - 0.5) < 0.27 ? '#2b2526' : Math.max(Math.abs(u - 0.5), Math.abs(v - 0.5)) > 0.4 ? '#d8a52f' : '#fbf6e6'),
-};
+// The flag: a pole and a cloth of small squares. The pattern is painted on by strokes.js.
 function flag(m, side, y = 0.95) {
   m.tube([[0.1, 0.35, -0.2, 0.016, 0.016], [0.1, y + 0.86, -0.2, 0.013, 0.013]], 3, '#2f4a86', 0);
   m.tube([[0.1, y + 0.84, -0.2, 0.04, 0.02], [0.1, y + 0.98, -0.2, 0.02, 0.01]], 4, GOLD, 0);
-const W = 9, H = 7, w = 0.80, h = 0.66, at = (i, k) => [0.1, y + 0.12 + (k / H) * h, -0.19 + (i / W) * w], dye = (i, k) => FLAGS[side](i / W, k / H);
-  for (let i = 0; i < W; i++) for (let k = 0; k < H; k++) { const q = [[i, k], [i + 1, k], [i + 1, k + 1], [i, k + 1]]; m.cloth(q.map((c) => at(...c)), [1, 0, 0], q.map((c) => dye(...c)), JOINT.flag); }
+  banner(m, { side }, 8, 3, y);
 }
 
 // A horse, with a rider unless it draws a gun.
@@ -181,19 +176,27 @@ function cart(m = maker()) {
 
 // What each kind wears. `far` is the coat seen from a long way off: each army in the colour the page's key gives it, so all the
 // French horse are in blue here, though its dragoons wore green.
-const FRANCE = { coat: '#3c62b0', far: '#3c68c6', legs: '#f4eee0', trim: RED, lapel: WHITE, hat: 'cocked', flag: 'france', carriage: '#6f7f5c', roll: '#c9bda6', mount: '#7d4c2e' };
-const RUSSIA = { coat: '#4a7b49', far: '#4d8a47', legs: '#f1ebdc', trim: RED, hat: 'shako', plume: '#e9e0c8', flag: 'russia', carriage: '#58783f', roll: '#a59a84', mount: '#8a5a37', sash: '#e0c27a' };
-const AUSTRIA = { coat: '#f3eddd', far: '#fbf4e2', legs: '#ece4d2', trim: RED, lapel: '#f3eddd', hat: 'crest', flag: 'austria', carriage: '#c9a13b', roll: '#8d867a', mount: '#6d452b', sash: '#e8bd3e' };
+const FRANCE = { coat: '#3c62b0', far: '#3c68c6', legs: '#f4eee0', trim: RED, lapel: WHITE, hat: 'cocked', flag: 'france', side: 'france', queue: true, carriage: '#6f7f5c', roll: '#c9bda6', mount: '#7d4c2e' };
+const RUSSIA = { coat: '#4a7b49', far: '#4d8a47', legs: '#f1ebdc', trim: RED, hat: 'shako', plume: '#e9e0c8', flag: 'russia', side: 'russia', queue: true, pack: '#3a3230', hoop: '#3f7a45', carriage: '#58783f', roll: '#a59a84', mount: '#8a5a37', sash: '#e0c27a' };
+const AUSTRIA = { coat: '#f3eddd', far: '#fbf4e2', legs: '#ece4d2', trim: RED, lapel: '#f3eddd', hat: 'crest', flag: 'austria', side: 'austria', queue: true, hoop: '#c9a13b', carriage: '#c9a13b', roll: '#8d867a', mount: '#6d452b', sash: '#e8bd3e' };
 export const KINDS = {
-  'france-foot': FRANCE, 'france-light': { ...FRANCE, legs: '#3a5da6', lapel: '#3c62b0', hat: 'shako', plume: '#4f8a3f' }, 'france-guardFoot': { ...FRANCE, hat: 'bearskin' },
-  'france-horse': { ...FRANCE, hat: 'brass', cloth: '#3c62b0', roll: WHITE }, 'france-heavy': { ...FRANCE, hat: 'steel', plate: true, mount: '#352a28', cloth: '#3c62b0' }, 'france-guardHorse': { ...FRANCE, hat: 'bearskin', cloth: '#27478f', mount: '#2e2524', roll: WHITE },
-  'france-staff': { ...FRANCE, hat: 'cocked', cloth: RED, roll: GOLD, mount: '#6b4129' }, 'france-chief': { ...FRANCE, coat: '#9b978c', far: '#9b978c', hat: 'cocked', cloth: RED, mount: '#f1ece1', sock: '#cfc6b6', roll: '#9b978c' },
-  'russia-foot': RUSSIA, 'russia-guardFoot': { ...RUSSIA, hat: 'mitre' }, 'russia-horse': { ...RUSSIA, lance: true, cloth: '#3e7040' }, 'russia-guardHorse': { ...RUSSIA, coat: '#f3eee2', far: '#cfe0bf', hat: 'crest', comb: '#241f1f', cloth: '#3e7040', mount: '#4a3022' },
+  'france-foot': FRANCE, 'france-light': { ...FRANCE, legs: '#3a5da6', lapel: '#3c62b0', hat: 'shako', plume: '#4f8a3f' }, 'france-guardFoot': { ...FRANCE, hat: 'bearskin', epaulettes: RED },
+  'france-horse': { ...FRANCE, hat: 'brass', cloth: '#3c62b0', roll: WHITE }, 'france-heavy': { ...FRANCE, hat: 'steel', plate: true, epaulettes: RED, gloves: '#e9dcc0', mount: '#352a28', cloth: '#3c62b0', lace: WHITE }, 'france-guardHorse': { ...FRANCE, hat: 'bearskin', cloth: '#27478f', mount: '#2e2524', roll: WHITE },
+  'france-staff': { ...FRANCE, hat: 'cocked', feathered: true, epaulettes: GOLD, unarmed: true, cloth: RED, roll: GOLD, mount: '#6b4129' }, 'france-chief': { ...FRANCE, coat: '#9b978c', far: '#9b978c', hat: 'cocked', cloth: RED, mount: '#f1ece1', sock: '#cfc6b6', roll: '#9b978c', cuff: '#9b978c', plain: true, unarmed: true },
+  'russia-foot': RUSSIA, 'russia-guardFoot': { ...RUSSIA, hat: 'mitre' }, 'russia-horse': { ...RUSSIA, lance: true, cloth: '#3e7040', lace: '#e9e0c8' }, 'russia-guardHorse': { ...RUSSIA, coat: '#f3eee2', far: '#cfe0bf', hat: 'crest', comb: '#241f1f', cloth: '#3e7040', mount: '#4a3022' },
   'austria-foot': AUSTRIA, 'austria-horse': { ...AUSTRIA, hat: 'shako', cloth: '#b4463a' }, 'austria-heavy': { ...AUSTRIA, cloth: '#b4463a', mount: '#3b2e26' },
   // Country people, who belong to no army.
   'village-foot': { ...AUSTRIA, coat: '#8a6b52', far: '#8a6b52', legs: '#6d6255', trim: '#7a4a3a', lapel: '#8a6b52', hat: 'cocked', boots: '#4c3a2f' },
 };
 export const mounted = (kind) => /horse|heavy|staff|chief/i.test(kind);
+
+/** The models carved for close to, each built the first time it is wanted: near(name) gives its numbers, or null if there is none. */
+export const near = (name) => {
+  if (/-gun$/.test(name)) return nearGun(name.startsWith('france') ? FRANCE : RUSSIA);
+  if (name === 'team') return nearHorse({ ...FRANCE, mount: '#70462c' }, false);
+  const [kind, role] = name.split(':'), o = KINDS[kind]; if (!o || kind.startsWith('village') || role === 'far') return null;
+  return mounted(kind) ? nearHorse(o) : nearMan(o, role);
+};
 
 /** Every model, end to end in one list of numbers, and where each begins: { data, parts: { name: [first, count] } }. */
 export function buildModels() {

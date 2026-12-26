@@ -1,0 +1,7 @@
+# The pages the app draws itself: the same page (index.html) at each address. Any other address gets 404.html, which the build
+# copies from index.html, so the app draws its own not-found page there.
+/about / 200
+/settings / 200
+/search / 200
+/title/movie/* / 200
+/title/tv/* / 200

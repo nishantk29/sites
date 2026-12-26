@@ -1,10 +1,10 @@
-/* family.css is linked first and brings the Geist face and the three button looks. These are Bluff Dice's own values:
+/* family.css is linked first and brings the Rubik face and the three button looks. These are Bluff Dice's own values:
    the hub's warm paper and ink with the game's gold as its one accent. --f-line is ink (the family default is white on black).
    The page follows the system colour scheme; there is no switch. Every pair here is checked at 4.5:1 or better in test/design.test.js. */
 :root{
   --f-accent:#9A5A2B;
   --f-on-accent:#FFFFFF;
-  --f-display-font:"Geist",system-ui,sans-serif;
+  --f-display-font:"Rye","Rubik",system-ui,sans-serif;
   --f-bg:#F9EBE9;
   --f-ink:#37110C;
   --f-line:#37110C;
@@ -331,3 +331,6 @@ body.f-std{--f-band:#4B221B}
   .counts li{max-width:7rem}
   .counts b{top:12px;font-size:var(--f-fs-xl)}
 }
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Rye";src:url("/fonts/rye.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

@@ -2,7 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildArmy } from '../public/js/engine/timeline.js';
-import { UNITS, DURATION, at } from '../public/js/austerlitz/battle.js';
+import { UNITS, DURATION, MOMENT, FIRE, at } from '../public/js/austerlitz/battle.js';
+import { mountTroops } from '../public/js/austerlitz/troops.js';
+import { eyeAt } from '../public/js/austerlitz/views.js';
+import { ground } from './fixtures/austerlitz-ground.mjs';
 import { slots, drillBook, orders, stand, track, walked, gait, heading, volley, roles, trodden, mounted, ROUND } from '../public/js/austerlitz/ranks.js';
 import { buildModels, FLOATS, JOINT, KINDS } from '../public/js/austerlitz/figures.js';
 
@@ -64,4 +67,26 @@ test('every model hangs together: known joints, whole triangles, and few enough 
   for (const [name, [, count]] of Object.entries(parts)) { assert.equal(count % 3, 0, name); assert.ok(count <= (name.endsWith(':far') ? 320 : 1200), `${name} has ${count}`); }
   for (let i = 0; i < data.length; i += FLOATS) { assert.ok(joints.has(data[i + 9])); for (let k = 0; k < 9; k++) assert.ok(Number.isFinite(data[i + k])); }
   for (const u of UNITS) if (u.kind !== 'gun') assert.ok(KINDS[`${u.side}-${u.kind}`], `${u.side} ${u.kind} has a model`);
+});
+
+test('nobody near the reader jumps from one pose to another, and guns and horses turn round', () => {
+  // A graphics card that draws nothing and hands back the figures it is sent.
+  let sent = null; const gl = new Proxy({}, { get: (_, k) => (k === 'bufferSubData' ? (_a, _b, data, from, n) => { sent = data.subarray(0, n); } : /^[A-Z_\d]+$/.test(String(k)) ? 1 : () => ({})) });
+  const idle = globalThis.requestIdleCallback; globalThis.requestIdleCallback = () => {}; // no carving ahead of time
+  const troops = mountTroops(gl, { program: () => ({ set() {} }), army: buildArmy(UNITS, 1805), heightAt: ground, isWet: () => false, fires: FIRE.map((f) => ({ ...f, t0: at(f.from), t1: at(f.to) })), taken: at, duration: DURATION });
+  const EACH = 16, WHO = 12, most = { 0: ['x', 0.3], 2: ['z', 0.3], 4: ['way', 0.4], 6: ['legs', 0.35], 8: ['aim', 0.35], 9: ['thrust', 0.3], 10: ['ram', 0.4], 11: ['fell', 0.25] };
+  let was = null;
+  for (let t = 0; t < DURATION; t += 1 / 30) {
+    if (t >= MOMENT.from && t < MOMENT.to) { was = null; continue; } // the close-up covers it
+    const e = eyeAt(t), now = new Map(), cp = Math.cos(e.tilt), f = [Math.sin(e.look) * cp, -Math.sin(e.tilt), Math.cos(e.look) * cp], r = [-Math.cos(e.look), 0, Math.sin(e.look)], up = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+    const to = (v) => v[0] * e.x + v[1] * e.y + v[2] * e.z; // looking along f, 1.4 times as wide as it is deep
+    troops.muster(t, new Float32Array([r[0], 1.4 * up[0], f[0], f[0], r[1], 1.4 * up[1], f[1], f[1], r[2], 1.4 * up[2], f[2], f[2], -to(r), -1.4 * to(up), -to(f) - 0.2, -to(f)]), 1, []);
+    for (let o = 0; o < sent.length; o += EACH) if (Math.hypot(sent[o] - e.x, sent[o + 2] - e.z) < 14) { const id = sent[o + WHO].toFixed(7); now.set(id, now.has(id) ? null : sent.slice(o, o + EACH)); }
+    if (was) for (const [id, b] of now) {
+      const a = was.get(id); if (!a || !b) continue;
+      for (const i in most) { const [name, top] = most[i], by = name === 'way' ? Math.acos(Math.min(1, Math.cos(a[i] - b[i]))) : Math.abs(a[i] - b[i]); assert.ok(by <= top, `${id} at ${t.toFixed(2)} s: ${name} changes by ${by.toFixed(2)} at once`); }
+    }
+    was = now;
+  }
+  globalThis.requestIdleCallback = idle;
 });

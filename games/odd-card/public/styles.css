@@ -1,11 +1,11 @@
-/* The Odd Card. family.css (linked first) gives Geist, the spacing and radius tokens and the three button looks.
+/* The Odd Card. family.css (linked first) gives Rubik, the spacing and radius tokens and the three button looks.
    This file sets the game's five per-site variables, a light and a dark palette that follow the phone, and the game's
    own card colours (felt, gold, teal, red, spy), which stay the same in both modes. */
 :root{
   /* the five per-site hooks (game-kit README). Light is the default; dark follows the phone (blocks below). */
   --f-accent:#0E7C7B;           /* the primary: fills only, never text (3.7:1 on black) */
   --f-on-accent:#F0FCFA;
-  --f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display-font:"Ribeye","Rubik",system-ui,sans-serif;
   --f-bg:#E4F5F3;
   --f-ink:#05292A;
   --f-line:rgba(17,17,20,.5);   /* outlines of secondary buttons: 3:1 or better on the page */
@@ -424,3 +424,6 @@ button.gw:active{background:var(--gold)}
 /* The table look: Odd Card wears a deep teal at the top and the foot (table.css). */
 body.f-std{--f-band:#0A4A49}
 .f-settings .f-sheet__head + p{margin:0 0 var(--f-s4)}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Ribeye";src:url("/fonts/ribeye.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

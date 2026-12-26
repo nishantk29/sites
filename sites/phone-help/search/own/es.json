@@ -1,0 +1,1315 @@
+{
+ "phrases": {
+  "ring": [
+   "mi teléfono no suena cuando me llaman",
+   "se quedó en silencio",
+   "no oigo las llamadas",
+   "perdí llamadas porque no timbra",
+   "solo vibra y no hace ruido",
+   "el timbre no se escucha"
+  ],
+  "text": [
+   "las letras están muy chicas",
+   "no puedo leer los mensajes por el tamaño",
+   "agrandar la letra",
+   "letra más grande",
+   "necesito lentes para leer el celular",
+   "texto muy pequeño"
+  ],
+  "dark": [
+   "la pantalla está muy oscura",
+   "subir el brillo",
+   "casi no se ve la pantalla",
+   "poca luz en la pantalla",
+   "al sol no veo nada en el teléfono",
+   "se bajó el brillo"
+  ],
+  "frozen": [
+   "el teléfono está trabado",
+   "la pantalla no responde",
+   "se congeló",
+   "se colgó y no lo puedo apagar",
+   "toco y no pasa nada",
+   "está tildado"
+  ],
+  "battery": [
+   "la batería se acaba muy rápido",
+   "la pila no dura nada",
+   "se descarga solo",
+   "gasta mucha batería",
+   "a cada rato me quedo sin batería",
+   "dura pocas horas la carga"
+  ],
+  "charge": [
+   "no carga",
+   "el cargador no funciona",
+   "lo conecto y no pasa nada",
+   "el cable está flojo y no carga",
+   "carga muy lento",
+   "no prende y no carga"
+  ],
+  "storage": [
+   "el teléfono está lleno",
+   "no hay espacio",
+   "memoria llena",
+   "no puedo guardar nada más",
+   "liberar espacio",
+   "dice espacio insuficiente"
+  ],
+  "slow": [
+   "el teléfono está muy lento",
+   "va lentísimo",
+   "tarda mucho en abrir las cosas",
+   "está pesado y lento",
+   "hacer que vaya más rápido",
+   "se demora en todo"
+  ],
+  "wifi": [
+   "no funciona el wifi",
+   "no se conecta al wifi",
+   "no tengo internet en casa",
+   "dice conectado pero sin internet",
+   "la clave del wifi no entra",
+   "se cae el wifi"
+  ],
+  "data": [
+   "los datos móviles no funcionan",
+   "sin internet en la calle",
+   "no tengo 4g",
+   "afuera no me anda internet",
+   "activar los datos celulares",
+   "no cargan las páginas fuera de casa"
+  ],
+  "hot": [
+   "el teléfono se calienta mucho",
+   "está hirviendo",
+   "se pone caliente al cargar",
+   "me quema la mano",
+   "la parte de atrás está caliente",
+   "sobrecalentamiento"
+  ],
+  "sleep": [
+   "la pantalla se apaga muy rápido",
+   "se pone negra mientras leo",
+   "que la pantalla dure más tiempo prendida",
+   "se bloquea a los pocos segundos",
+   "no quiero que se apague la pantalla",
+   "tiempo de pantalla encendida"
+  ],
+  "torch": [
+   "prender la linterna",
+   "la linterna no se apaga",
+   "encender la luz de atrás",
+   "dónde está la linterna",
+   "apagar el foco del teléfono",
+   "quedó prendida la luz"
+  ],
+  "ear": [
+   "conectar audífonos",
+   "los auriculares no se conectan",
+   "audífonos bluetooth",
+   "emparejar los audífonos",
+   "no se oye por los audífonos",
+   "vincular auriculares"
+  ],
+  "language": [
+   "cambiar el idioma",
+   "mi teléfono está en inglés",
+   "poner el teléfono en español",
+   "apareció en otro idioma",
+   "no entiendo el idioma del celular",
+   "volver al español"
+  ],
+  "update": [
+   "me pide actualizar",
+   "actualizar el sistema",
+   "sale un aviso de actualización",
+   "qué pasa si actualizo el teléfono",
+   "actualización de software",
+   "la actualización no termina"
+  ],
+  "block": [
+   "bloquear un número",
+   "que no me llame más esa persona",
+   "una persona me molesta por teléfono",
+   "quiero bloquear a alguien que me llama",
+   "parar las llamadas de un número",
+   "bloquear contacto"
+  ],
+  "scam": [
+   "me piden un código por teléfono",
+   "dicen que son del banco",
+   "quieren mi clave",
+   "alguien quiere el número de mi tarjeta",
+   "me pidieron el código que me llegó",
+   "llamada sospechosa pidiendo datos"
+  ],
+  "link": [
+   "me llegó un mensaje con un enlace",
+   "es seguro abrir este link",
+   "mensaje de un paquete con un enlace",
+   "dice que pague una multa en este link",
+   "toqué un enlace raro",
+   "sms con una página para pagar"
+  ],
+  "details": [
+   "cuidar los datos de mi banco",
+   "puedo dar mi número de cuenta",
+   "cómo proteger mi tarjeta",
+   "es malo compartir mi documento",
+   "dónde guardo mis datos del banco",
+   "compartir datos personales"
+  ],
+  "password": [
+   "hacer una contraseña segura",
+   "qué contraseña uso",
+   "uso la misma contraseña en todo",
+   "contraseña buena y fácil de recordar",
+   "cómo inventar una clave fuerte",
+   "dónde guardo mis contraseñas"
+  ],
+  "lost": [
+   "perdí mi teléfono",
+   "me robaron el celular",
+   "no encuentro mi teléfono",
+   "dónde está mi celular",
+   "localizar mi teléfono perdido",
+   "me lo olvidé en un taxi"
+  ],
+  "vpn": [
+   "qué es un vpn",
+   "vpn gratis es seguro",
+   "conviene usar vpn",
+   "me recomendaron un vpn",
+   "instalar vpn",
+   "peligros del vpn gratis"
+  ],
+  "ai": [
+   "qué es una app de ia",
+   "qué es chatgpt",
+   "para qué sirve gemini",
+   "qué es la inteligencia artificial",
+   "cómo me ayuda la ia",
+   "todos hablan de la ia y no sé qué es"
+  ],
+  "talk": [
+   "hablar con chatgpt con mi voz",
+   "usar la voz en gemini",
+   "hablarle a la ia en vez de escribir",
+   "modo de voz",
+   "conversar con la inteligencia artificial",
+   "la ia me puede contestar hablando"
+  ],
+  "email": [
+   "crear un correo",
+   "abrir una cuenta de gmail",
+   "necesito un email",
+   "hacer un correo gratis",
+   "me piden un correo y no tengo",
+   "cómo saco un gmail"
+  ],
+  "photosback": [
+   "recuperar fotos borradas",
+   "borré fotos por error",
+   "perdí mis fotos",
+   "mis fotos desaparecieron",
+   "sacar fotos de la papelera",
+   "quiero de vuelta la foto que eliminé"
+  ],
+  "missing": [
+   "desapareció una aplicación",
+   "no encuentro mi app del banco",
+   "se borró el ícono",
+   "dónde quedó whatsapp en mi pantalla",
+   "la app ya no está",
+   "perdí el dibujo de la app"
+  ],
+  "getapp": [
+   "bajar una aplicación",
+   "instalar una app",
+   "descargar de play store",
+   "no me deja descargar la app",
+   "cómo pongo una app nueva",
+   "app store no descarga"
+  ],
+  "wet": [
+   "se cayó al agua",
+   "se mojó el teléfono",
+   "le cayó café",
+   "se cayó al inodoro",
+   "entró agua al celular",
+   "se mojó con la lluvia"
+  ],
+  "ai_cook": [
+   "qué puedo cocinar",
+   "una receta fácil",
+   "receta con lo que tengo",
+   "qué hago de comer hoy",
+   "ideas para la cena",
+   "receta de arroz con pollo"
+  ],
+  "bigger": [
+   "que todo se vea más grande",
+   "los dibujos son muy chicos",
+   "agrandar todo en la pantalla",
+   "íconos más grandes",
+   "botones grandes para personas mayores",
+   "pantalla más grande para ver mejor"
+  ],
+  "nightlight": [
+   "la pantalla me molesta de noche",
+   "me duelen los ojos por la noche",
+   "quitar la luz azul",
+   "luz nocturna",
+   "muy brillante a oscuras",
+   "pantalla amarilla para dormir"
+  ],
+  "darkmode": [
+   "letras blancas en fondo negro",
+   "modo oscuro",
+   "poner la pantalla negra",
+   "fondo negro",
+   "quitar el modo oscuro",
+   "tema oscuro"
+  ],
+  "magnify": [
+   "acercar la pantalla con los dedos",
+   "zoom",
+   "quedó con zoom y no puedo volver",
+   "agrandar una parte",
+   "lupa en la pantalla",
+   "la pantalla se quedó ampliada"
+  ],
+  "readme": [
+   "que me lea en voz alta",
+   "leer el texto en voz alta",
+   "no sé leer bien y quiero escuchar",
+   "leer los mensajes por mí",
+   "que me lea la página",
+   "escuchar en vez de leer"
+  ],
+  "talking": [
+   "el teléfono habla solo",
+   "dice todo lo que toco",
+   "quitar la voz que habla",
+   "apagar talkback",
+   "voiceover no se quita",
+   "una señora habla en mi teléfono"
+  ],
+  "captions": [
+   "ver las palabras cuando hablan",
+   "subtítulos para todo",
+   "no oigo bien y quiero leer",
+   "subtítulos en vivo",
+   "soy sordo y quiero ver texto",
+   "letras de lo que dicen en la llamada"
+  ],
+  "rotate": [
+   "la pantalla se gira",
+   "se da vuelta la pantalla",
+   "quedó horizontal",
+   "bloquear el giro",
+   "no quiero que gire",
+   "la pantalla está de costado"
+  ],
+  "wallpaper": [
+   "cambiar el fondo de pantalla",
+   "poner una foto de fondo",
+   "foto de mi familia en la pantalla",
+   "cambiar la imagen de atrás",
+   "fondo del celular",
+   "poner otra imagen detrás de las apps"
+  ],
+  "ringtone": [
+   "cambiar el tono de llamada",
+   "poner una canción cuando llaman",
+   "otro sonido para las llamadas",
+   "no me gusta el tono",
+   "cambiar el timbre",
+   "tono diferente"
+  ],
+  "speaker": [
+   "no oigo al que me llama",
+   "la voz se oye muy bajita en la llamada",
+   "poner altavoz",
+   "subir el volumen de la llamada",
+   "activar el altoparlante",
+   "no escucho lo que me dicen al hablar"
+  ],
+  "novideo": [
+   "los videos no tienen sonido",
+   "youtube sin sonido",
+   "veo el video pero no se oye",
+   "no suena el video",
+   "video mudo",
+   "no hay audio en los videos"
+  ],
+  "quiet": [
+   "que no haga ruido de noche",
+   "no molestar",
+   "silenciar por la noche",
+   "me despierta el teléfono",
+   "silencio para dormir",
+   "que no suenen los mensajes mientras duermo"
+  ],
+  "appquiet": [
+   "demasiadas notificaciones",
+   "me llegan muchos avisos",
+   "una app me avisa a cada rato",
+   "quitar notificaciones",
+   "callar una aplicación",
+   "avisos de una tienda todo el día"
+  ],
+  "unknown": [
+   "llamadas de desconocidos",
+   "me llaman números que no conozco",
+   "llamadas de publicidad",
+   "silenciar desconocidos",
+   "llamadas spam",
+   "no quiero que me llamen vendedores"
+  ],
+  "contact": [
+   "guardar un número",
+   "agregar un contacto",
+   "guardar el teléfono de mi hijo",
+   "poner nombre a un número",
+   "anotar un número en el teléfono",
+   "nuevo contacto"
+  ],
+  "alarm": [
+   "poner una alarma",
+   "que me despierte en la mañana",
+   "despertador",
+   "alarma para tomar la medicina",
+   "quitar la alarma",
+   "despertarme a las seis"
+  ],
+  "emergencycall": [
+   "llamar rápido a emergencias",
+   "botón de sos",
+   "llamar a la policía sin desbloquear",
+   "pedir ayuda rápido con el botón",
+   "configurar llamada de emergencia",
+   "sos en el celular"
+  ],
+  "sosinfo": [
+   "mis datos médicos en el teléfono",
+   "poner mi tipo de sangre",
+   "contacto de emergencia",
+   "ficha médica",
+   "que vean mis alergias si me pasa algo",
+   "información médica en pantalla bloqueada"
+  ],
+  "badapp": [
+   "una app no abre",
+   "la app se cierra",
+   "la aplicación falla",
+   "sale un error al abrir la app",
+   "la app del banco no funciona",
+   "abre y se cierra"
+  ],
+  "clock": [
+   "la hora está mal",
+   "cambiar la hora",
+   "el reloj está atrasado",
+   "fecha equivocada",
+   "hora de otro país",
+   "no cambió el horario"
+  ],
+  "popups": [
+   "salen anuncios",
+   "publicidad que salta",
+   "anuncios en toda la pantalla",
+   "quitar la publicidad",
+   "se abren ventanas solas",
+   "me aparecen avisos de virus"
+  ],
+  "newphone": [
+   "pasar todo al teléfono nuevo",
+   "cambié de celular",
+   "mover mis fotos y contactos al nuevo",
+   "teléfono nuevo",
+   "transferir datos",
+   "copiar todo del viejo al nuevo"
+  ],
+  "nosim": [
+   "no hay sim",
+   "no reconoce el chip",
+   "inserte tarjeta sim",
+   "el teléfono no lee el chip",
+   "sin sim",
+   "cambié el chip y no funciona"
+  ],
+  "datause": [
+   "se me acaban los datos",
+   "los megas no me duran",
+   "qué app gasta mis datos",
+   "se terminan los gigas",
+   "ahorrar datos",
+   "gasta mucho internet"
+  ],
+  "hotspot": [
+   "compartir internet",
+   "dar internet a otro teléfono",
+   "pasar internet a la computadora",
+   "punto de acceso",
+   "compartir mis datos",
+   "hacer wifi con mi celular"
+  ],
+  "roaming": [
+   "internet en otro país",
+   "voy de viaje y necesito internet",
+   "roaming",
+   "cuánto cuesta usar datos en el extranjero",
+   "mi teléfono fuera del país",
+   "activar datos en otro país"
+  ],
+  "wificall": [
+   "mala señal en casa",
+   "no hay cobertura en mi cuarto",
+   "se corta la llamada en casa",
+   "llamar por wifi",
+   "no entra señal adentro",
+   "llamadas por wifi"
+  ],
+  "location": [
+   "activar la ubicación",
+   "el mapa no sabe dónde estoy",
+   "gps",
+   "encender el gps",
+   "desactivar la ubicación",
+   "la app pide mi ubicación"
+  ],
+  "map_go": [
+   "cómo llegar",
+   "buscar una dirección",
+   "usar google maps",
+   "qué camino tomo",
+   "qué autobús tomo",
+   "ir a un lugar que no conozco"
+  ],
+  "map_off": [
+   "mapa sin internet",
+   "descargar el mapa",
+   "mapa sin conexión",
+   "usar el mapa sin datos",
+   "guardar el mapa para el viaje",
+   "maps offline"
+  ],
+  "photosave": [
+   "guardar mis fotos",
+   "copia de seguridad de las fotos",
+   "no quiero perder mis fotos",
+   "respaldar fotos",
+   "fotos en la nube",
+   "si se rompe el teléfono pierdo las fotos"
+  ],
+  "photosdel": [
+   "borrar fotos",
+   "eliminar muchas fotos",
+   "quitar fotos de la galería",
+   "tengo demasiadas fotos",
+   "limpiar la galería",
+   "borrar varias fotos a la vez"
+  ],
+  "sendphoto": [
+   "mandar una foto",
+   "enviar una foto a mi hija",
+   "compartir una imagen",
+   "pasar una foto a otro teléfono",
+   "enviar fotos",
+   "cómo comparto una foto"
+  ],
+  "screenshot": [
+   "captura de pantalla",
+   "tomar foto de la pantalla",
+   "guardar lo que veo",
+   "pantallazo",
+   "hacer una captura",
+   "sacar foto a la pantalla"
+  ],
+  "delapp": [
+   "quitar una app",
+   "desinstalar",
+   "borrar una aplicación",
+   "eliminar un juego",
+   "ya no quiero esta app",
+   "sacar apps que no uso"
+  ],
+  "appupdate": [
+   "actualizar una aplicación",
+   "la app dice que está desactualizada",
+   "actualizar whatsapp",
+   "necesita una versión nueva",
+   "actualizar todas las apps",
+   "la app pide actualizarse"
+  ],
+  "download": [
+   "dónde está el archivo que bajé",
+   "no encuentro el pdf",
+   "descargas",
+   "archivo guardado",
+   "bajé un documento y no lo veo",
+   "dónde quedan las descargas"
+  ],
+  "yt_find": [
+   "buscar videos con la voz",
+   "buscar en youtube hablando",
+   "no sé escribir el nombre de la canción",
+   "decir lo que quiero ver",
+   "micrófono de youtube",
+   "poner un video sin escribir"
+  ],
+  "yt_caps": [
+   "subtítulos en youtube",
+   "poner letras al video",
+   "cc en youtube",
+   "ver el texto del video",
+   "video con subtítulos en español",
+   "quitar subtítulos del video"
+  ],
+  "keyboard": [
+   "escribir en mi idioma",
+   "cambiar el teclado",
+   "teclado en español",
+   "no tengo la letra ñ",
+   "el teclado está en otro idioma",
+   "agregar un teclado"
+  ],
+  "dictate": [
+   "escribir hablando",
+   "dictar un mensaje",
+   "hablar en vez de escribir",
+   "escribo muy lento",
+   "micrófono del teclado",
+   "que escriba lo que digo"
+  ],
+  "qr": [
+   "escanear un código qr",
+   "leer un código cuadrado",
+   "código qr",
+   "cuadrado con puntos negros",
+   "cómo se escanea",
+   "ver el menú con el código"
+  ],
+  "translate": [
+   "traducir un cartel",
+   "traducir con la cámara",
+   "no entiendo un letrero",
+   "qué dice aquí en otro idioma",
+   "google traductor con foto",
+   "traducir lo que veo"
+  ],
+  "gm_attach": [
+   "mandar foto por correo",
+   "adjuntar una foto",
+   "poner una foto en el email",
+   "enviar imagen por gmail",
+   "adjuntar archivo",
+   "correo con foto"
+  ],
+  "gm_junk": [
+   "mucho correo basura",
+   "correos de publicidad",
+   "dejar de recibir correos",
+   "spam en gmail",
+   "cancelar suscripción",
+   "demasiados emails de tiendas"
+  ],
+  "gm_forgot": [
+   "olvidé la contraseña de google",
+   "no recuerdo la clave de mi correo",
+   "no puedo entrar a gmail",
+   "recuperar mi cuenta de google",
+   "perdí la contraseña de gmail",
+   "entrar a mi cuenta de google sin contraseña"
+  ],
+  "gm_who": [
+   "quién entró a mi cuenta de google",
+   "alguien usa mi gmail",
+   "cerrar sesión en otros aparatos",
+   "dónde está abierta mi cuenta",
+   "dispositivos conectados a google",
+   "sospecho que ven mi correo"
+  ],
+  "gm_full": [
+   "el correo está lleno",
+   "se llenaron los 15 gb",
+   "no recibo correos",
+   "espacio de google lleno",
+   "gmail sin espacio",
+   "liberar espacio en google"
+  ],
+  "upi_pay": [
+   "pagar con upi",
+   "pagar en una tienda con google pay",
+   "usar phonepe",
+   "pagar con código en india",
+   "upi pin",
+   "pagar al vendedor en la india con el celular"
+  ],
+  "upi_wrong": [
+   "mandé dinero a otra persona",
+   "transferí a la cuenta equivocada",
+   "envié el dinero al número equivocado",
+   "me equivoqué al pagar",
+   "recuperar una transferencia equivocada",
+   "pagué a quien no era"
+  ],
+  "digilocker": [
+   "digilocker",
+   "licencia de conducir en el teléfono en india",
+   "aadhaar en el celular",
+   "papeles del gobierno de india",
+   "guardar documentos en digilocker",
+   "documentos digitales india"
+  ],
+  "uaepass": [
+   "uae pass",
+   "crear cuenta uae pass",
+   "registrarme en uae pass",
+   "emirates id en el celular",
+   "identidad digital emiratos",
+   "no puedo abrir uae pass"
+  ],
+  "wa_get": [
+   "instalar whatsapp",
+   "empezar con whatsapp",
+   "crear cuenta de whatsapp",
+   "bajar wasap",
+   "no tengo whatsapp",
+   "poner whatsapp en mi teléfono"
+  ],
+  "wa_call": [
+   "hacer una videollamada",
+   "llamar con video",
+   "ver a mis nietos mientras hablo",
+   "videollamada por whatsapp",
+   "no funciona la llamada de whatsapp en dubái",
+   "hablar viéndonos la cara"
+  ],
+  "wa_voice": [
+   "mandar un audio",
+   "mensaje de voz",
+   "grabar mi voz",
+   "nota de voz por whatsapp",
+   "enviar un audio en vez de escribir",
+   "cómo grabo un audio"
+  ],
+  "wa_photo": [
+   "mandar un documento por whatsapp",
+   "enviar un pdf por whatsapp",
+   "enviar foto por wasap",
+   "adjuntar un archivo en whatsapp",
+   "mandar papel por whatsapp",
+   "foto por whatsapp"
+  ],
+  "wa_place": [
+   "compartir mi ubicación",
+   "decir dónde estoy por whatsapp",
+   "mandar ubicación en tiempo real",
+   "que mi hijo vea dónde estoy",
+   "enviar mi ubicación",
+   "dejar de compartir ubicación"
+  ],
+  "wa_block": [
+   "bloquear en whatsapp",
+   "alguien me molesta en whatsapp",
+   "no quiero mensajes de una persona",
+   "bloquear a mi ex en whatsapp",
+   "que no me escriba más",
+   "bloquear chat"
+  ],
+  "wa_group": [
+   "salir de un grupo",
+   "me agregan a grupos",
+   "dejar un grupo de whatsapp",
+   "no quiero estar en ese grupo",
+   "que no me metan en grupos",
+   "abandonar grupo"
+  ],
+  "wa_delete": [
+   "borrar un mensaje enviado",
+   "eliminar para todos",
+   "mandé un mensaje equivocado",
+   "deshacer un mensaje de whatsapp",
+   "quitar lo que mandé",
+   "borrar mensaje antes que lo lea"
+  ],
+  "wa_move": [
+   "pasar whatsapp a otro teléfono",
+   "no perder mis chats",
+   "whatsapp en el teléfono nuevo",
+   "transferir conversaciones",
+   "recuperar mis chats en otro celular",
+   "copiar chats de whatsapp"
+  ],
+  "wa_pin": [
+   "proteger whatsapp",
+   "verificación en dos pasos",
+   "poner clave a whatsapp",
+   "que no me hackeen whatsapp",
+   "pin de whatsapp",
+   "seguridad de whatsapp"
+  ],
+  "wa_linked": [
+   "alguien lee mis chats",
+   "dispositivos vinculados",
+   "whatsapp web abierto",
+   "me espían el whatsapp",
+   "ver quién usa mi whatsapp en computadora",
+   "cerrar whatsapp web"
+  ],
+  "wa_stolen": [
+   "me robaron el whatsapp",
+   "perdí mi cuenta de whatsapp",
+   "di el código y ya no entro",
+   "alguien usa mi whatsapp para pedir dinero",
+   "whatsapp hackeado",
+   "recuperar mi whatsapp robado"
+  ],
+  "setpin": [
+   "poner clave al teléfono",
+   "bloqueo de pantalla",
+   "poner contraseña al celular",
+   "que nadie entre a mi teléfono",
+   "cambiar el pin de la pantalla",
+   "poner patrón"
+  ],
+  "finger": [
+   "usar la huella",
+   "desbloquear con la cara",
+   "poner mi huella digital",
+   "face id",
+   "reconocimiento facial",
+   "la huella no funciona"
+  ],
+  "findset": [
+   "poder encontrar mi teléfono si se pierde",
+   "activar buscar mi iphone",
+   "activar localizador",
+   "prepararme por si me lo roban",
+   "configurar encontrar mi dispositivo",
+   "rastrear mi teléfono antes de perderlo"
+  ],
+  "spying": [
+   "qué apps usan mi cámara",
+   "me están escuchando por el teléfono",
+   "punto verde en la pantalla",
+   "quitar permiso del micrófono",
+   "una app me espía",
+   "permisos de las aplicaciones"
+  ],
+  "history": [
+   "borrar el historial",
+   "borrar lo que busqué",
+   "eliminar páginas visitadas",
+   "limpiar historial de chrome",
+   "que nadie vea lo que miré",
+   "borrar historial de safari"
+  ],
+  "sc_money": [
+   "me estafaron",
+   "me sacaron dinero de la cuenta",
+   "caí en un fraude",
+   "me robaron la plata del banco",
+   "hicieron un cargo que no hice",
+   "ya mandé dinero a un estafador"
+  ],
+  "sc_voice": [
+   "llamó alguien con la voz de mi hijo",
+   "dicen que mi hija tuvo un accidente y piden dinero",
+   "voz clonada",
+   "mi nieto llamó pidiendo dinero urgente",
+   "familiar en apuros pide plata",
+   "secuestro por teléfono"
+  ],
+  "sc_arrest": [
+   "policía en videollamada",
+   "arresto digital",
+   "dicen que tengo orden de captura",
+   "me quieren detener por video",
+   "un oficial me pide dinero para no ir preso",
+   "falso policía por whatsapp"
+  ],
+  "sc_remote": [
+   "me piden instalar una app para ayudarme",
+   "anydesk",
+   "teamviewer",
+   "quieren controlar mi teléfono",
+   "soporte técnico quiere ver mi pantalla",
+   "me hicieron bajar una app y ven mi celular"
+  ],
+  "sc_care": [
+   "número falso de atención al cliente",
+   "llamé a un número de google y era estafa",
+   "teléfono de soporte falso",
+   "cuál es el número verdadero del banco",
+   "servicio al cliente me pidió la clave",
+   "línea de ayuda falsa"
+  ],
+  "sc_job": [
+   "trabajo fácil desde casa",
+   "trabajo por telegram",
+   "me piden pagar para darme trabajo",
+   "ganar dinero dando me gusta",
+   "oferta de empleo sospechosa",
+   "usar mi cuenta para recibir dinero"
+  ],
+  "sc_loan": [
+   "me amenazan por un préstamo",
+   "app de préstamos me acosa",
+   "cobradores llaman a mis contactos",
+   "préstamo por app y me extorsionan",
+   "me insultan por una deuda",
+   "gota a gota por aplicación"
+  ],
+  "sc_prize": [
+   "gané un premio",
+   "dicen que gané la lotería",
+   "me piden pagar para recibir un premio",
+   "sorteo que no jugué",
+   "ganador de un iphone",
+   "herencia de un desconocido"
+  ],
+  "sc_file": [
+   "me mandaron una invitación de boda para instalar",
+   "archivo apk",
+   "factura que es una app",
+   "abrí un archivo raro de whatsapp",
+   "invitación con archivo",
+   "me pide instalar algo para ver la factura"
+  ],
+  "sc_sim": [
+   "me quedé sin señal de repente",
+   "duplicaron mi chip",
+   "clonaron mi sim",
+   "mi línea dejó de funcionar sola",
+   "sin servicio y no me llegan los códigos",
+   "robaron mi número"
+  ],
+  "sc_photo": [
+   "me amenazan con publicar mis fotos",
+   "me chantajean con un video",
+   "fotos íntimas",
+   "me extorsionan con fotos desnudo",
+   "van a mandar mi video a mi familia",
+   "sextorsión"
+  ],
+  "sc_shop": [
+   "es confiable esta tienda",
+   "página de compras falsa",
+   "pagué y no me llegó el pedido",
+   "tienda en línea sospechosa",
+   "precio demasiado barato",
+   "cómo sé si una página es real"
+  ],
+  "sc_invest": [
+   "duplicar mi dinero",
+   "inversión con ganancia segura",
+   "me ofrecen invertir en criptomonedas",
+   "grupo de inversiones en whatsapp",
+   "no me dejan sacar mi inversión",
+   "ganancias garantizadas"
+  ],
+  "sc_dial": [
+   "me piden marcar un código con asterisco",
+   "marcar *401#",
+   "desvío de llamadas",
+   "el mensajero me pidió marcar un número raro",
+   "marqué un código con numeral",
+   "mis llamadas le llegan a otro"
+  ],
+  "sc_hacked": [
+   "me hackearon facebook",
+   "perdí mi instagram",
+   "alguien entró a mi facebook",
+   "no puedo entrar a mi facebook",
+   "recuperar mi instagram",
+   "publican cosas en mi facebook"
+  ],
+  "sc_kids": [
+   "control parental",
+   "cuidar a mi hijo en internet",
+   "limitar el tiempo de mi hijo",
+   "celular para niños",
+   "bloquear videos malos para niños",
+   "mi hija pasa todo el día en el teléfono"
+  ],
+  "ai_which": [
+   "qué app de ia es mejor",
+   "chatgpt o gemini",
+   "cuál ia uso para empezar",
+   "la ia más fácil",
+   "qué ia es gratis",
+   "diferencia entre claude y chatgpt"
+  ],
+  "ai_real": [
+   "cuál es el chatgpt verdadero",
+   "app falsa de chatgpt",
+   "hay muchas apps iguales de ia",
+   "gemini original",
+   "cómo sé cuál es la oficial",
+   "bajar la ia correcta"
+  ],
+  "ai_signin": [
+   "entrar a chatgpt",
+   "crear cuenta en gemini",
+   "continuar con google qué es",
+   "registrarme en una app de ia",
+   "iniciar sesión en claude",
+   "necesito cuenta para usar la ia"
+  ],
+  "ai_ask": [
+   "cómo preguntarle a la ia",
+   "qué escribo en chatgpt",
+   "la ia no me entiende",
+   "cómo hacer buenas preguntas",
+   "qué le puedo pedir",
+   "mejores respuestas de la ia"
+  ],
+  "ai_letter": [
+   "no entiendo esta carta",
+   "explicar un documento",
+   "me llegó una notificación",
+   "qué dice este papel",
+   "carta del banco que no entiendo",
+   "leer una carta con la ia"
+  ],
+  "ai_translate": [
+   "hablar con alguien que habla otro idioma",
+   "intérprete en el teléfono",
+   "traducir una conversación",
+   "no hablo inglés y necesito hablar con alguien",
+   "traductor de voz",
+   "mi jefe habla árabe"
+  ],
+  "ai_write": [
+   "escribir un mensaje para mi jefe",
+   "ayúdame a escribir",
+   "redactar una carta",
+   "no sé cómo decirlo en un mensaje",
+   "escribir una felicitación",
+   "mejorar lo que escribí"
+  ],
+  "ai_health": [
+   "preguntas para el médico",
+   "me duele la rodilla",
+   "qué enfermedad tengo",
+   "prepararme para la cita médica",
+   "entender mis síntomas",
+   "explicar mi análisis de sangre"
+  ],
+  "ai_medicine": [
+   "leer la caja de la medicina",
+   "para qué sirve esta pastilla",
+   "no veo la fecha de vencimiento",
+   "qué dice el remedio",
+   "letra pequeña del medicamento",
+   "cuántas pastillas tomo"
+  ],
+  "ai_english": [
+   "practicar inglés",
+   "aprender inglés",
+   "hablar inglés mejor",
+   "conversar en inglés",
+   "clases de inglés gratis",
+   "mejorar mi pronunciación"
+  ],
+  "ai_form": [
+   "llenar un formulario",
+   "no entiendo este formulario",
+   "qué pongo en esta casilla",
+   "ayuda con una solicitud de visa",
+   "completar papeles",
+   "llenar una planilla"
+  ],
+  "ai_cv": [
+   "buscar trabajo",
+   "hacer una hoja de vida",
+   "curriculum",
+   "necesito empleo",
+   "prepararme para una entrevista",
+   "cv para chofer"
+  ],
+  "ai_complain": [
+   "escribir una queja",
+   "reclamar a una tienda",
+   "no me devuelven el dinero",
+   "carta de reclamo",
+   "mal servicio de una empresa",
+   "quiero quejarme"
+  ],
+  "ai_school": [
+   "ayudar con la tarea",
+   "tarea de mi hijo",
+   "explicar matemáticas a un niño",
+   "examen de la escuela",
+   "mi hija no entiende la lección",
+   "deberes del colegio"
+  ],
+  "ai_trip": [
+   "planear un viaje",
+   "qué visitar en un día",
+   "vacaciones con mis padres",
+   "itinerario",
+   "organizar un paseo",
+   "ideas para viajar barato"
+  ],
+  "ai_scam": [
+   "este mensaje es falso",
+   "revisar si es estafa",
+   "recibí un mensaje raro",
+   "la ia puede decirme si es un engaño",
+   "es verdad este mensaje",
+   "cómo saber si es fraude"
+  ],
+  "ai_check": [
+   "puedo confiar en chatgpt",
+   "la ia se equivocó",
+   "es cierto lo que dice la ia",
+   "la ia miente",
+   "comprobar una respuesta de la ia",
+   "de dónde saca la ia sus respuestas"
+  ],
+  "ai_camera": [
+   "mostrarle algo a la ia con la cámara",
+   "qué planta es esta",
+   "gemini live con cámara",
+   "que la ia vea lo que veo",
+   "enseñarle un aparato a la ia",
+   "identificar algo con la cámara"
+  ],
+  "ai_picture": [
+   "hacer una imagen con ia",
+   "crear una tarjeta de cumpleaños",
+   "que dibuje algo",
+   "generar imágenes",
+   "hacer un dibujo",
+   "invitación con dibujos"
+  ],
+  "ai_scheme": [
+   "ayuda del gobierno",
+   "pensión para mayores",
+   "subsidio",
+   "programas del gobierno",
+   "apoyo para viudas",
+   "a qué ayudas tengo derecho"
+  ],
+  "ai_phone": [
+   "que la ia me ayude con el teléfono",
+   "preguntarle a chatgpt cómo usar el celular",
+   "nadie me enseña a usar el teléfono",
+   "la ia puede arreglar mi celular",
+   "no sé usar este aparato",
+   "pedir ayuda paso a paso con el celular"
+  ],
+  "ai_slow": [
+   "la ia habla muy rápido",
+   "no entiendo lo que dice la ia",
+   "respuestas muy largas",
+   "que hable más despacio",
+   "palabras más sencillas",
+   "que me lo repita más lento"
+  ],
+  "ai_limit": [
+   "llegué al límite de chatgpt",
+   "me pide pagar para seguir",
+   "se acabaron los mensajes gratis",
+   "chatgpt plus",
+   "dice que espere unas horas",
+   "límite alcanzado"
+  ],
+  "ai_meta": [
+   "el círculo azul de whatsapp",
+   "qué es meta ai",
+   "quitar la ia de whatsapp",
+   "hay un robot en mi whatsapp",
+   "meta ai lee mis chats",
+   "ia en whatsapp"
+  ],
+  "ai_private": [
+   "qué no debo contarle a la ia",
+   "le di mi tarjeta a chatgpt",
+   "es seguro darle mis datos a la ia",
+   "puedo mandarle mi documento a la ia",
+   "la ia guarda mis secretos",
+   "privacidad con la ia"
+  ],
+  "ai_delete": [
+   "borrar mis chats de chatgpt",
+   "eliminar conversaciones de la ia",
+   "borrar historial de gemini",
+   "que no queden mis preguntas",
+   "limpiar chats de ia",
+   "borrar chat con meta ai"
+  ],
+  "ai_train": [
+   "que la ia no use mis datos",
+   "chatgpt aprende de mis chats",
+   "no quiero que entrene conmigo",
+   "desactivar mejorar el modelo",
+   "usan mis conversaciones para entrenar",
+   "apagar entrenamiento de la ia"
+  ],
+  "danger": [
+   "llamen una ambulancia",
+   "hay un incendio en mi casa",
+   "mi mamá está desmayada",
+   "quiero morirme",
+   "un hombre me quiere matar",
+   "se está ahogando"
+  ],
+  "passcode": [
+   "olvidé la clave de mi teléfono",
+   "no puedo desbloquear mi celular",
+   "olvidé el pin de la pantalla",
+   "el patrón no funciona",
+   "me quedé afuera de mi teléfono",
+   "contraseña del celular olvidada"
+  ],
+  "calls": [
+   "no puedo llamar",
+   "no salen las llamadas",
+   "no me escuchan cuando hablo",
+   "la llamada se corta",
+   "la otra persona no me oye",
+   "no me entran llamadas"
+  ],
+  "whatsapp": [
+   "los mensajes de whatsapp no salen",
+   "whatsapp no abre",
+   "solo sale una palomita",
+   "no me llegan mensajes de whatsapp",
+   "whatsapp no funciona",
+   "no descarga fotos en whatsapp"
+  ],
+  "printer": [
+   "imprimir desde el teléfono",
+   "conectar la impresora",
+   "ver el celular en la tele",
+   "la impresora no aparece",
+   "pasar video a la televisión",
+   "conectar el teléfono al televisor"
+  ],
+  "broken": [
+   "pantalla rota",
+   "se rompió el vidrio",
+   "se cayó y se quebró",
+   "líneas en la pantalla",
+   "la pantalla está estrellada",
+   "se quebró la parte de atrás"
+  ],
+  "camerabad": [
+   "la cámara no abre",
+   "fotos borrosas",
+   "la cámara está negra",
+   "no enfoca",
+   "la cámara no funciona",
+   "sale empañada la foto"
+  ],
+  "chat": [
+   "qué tiempo hará mañana",
+   "cuéntame un chiste",
+   "quién ganó el partido",
+   "pon música",
+   "cuánto es veinte por cinco",
+   "cuántos años tiene messi"
+  ]
+ },
+ "ideas": {
+  "sound": "sonido ruido volumen silencio silenciar escuch oigo suena mudo",
+  "ring": "timbr tono sonar",
+  "call": "llamad llaman llamar llame llamo",
+  "miss": "perdi perdidas contest",
+  "small": "chico chiquit pequeñ grande agrand",
+  "letters": "letra texto palabra",
+  "read": "leer lentes gafas vista",
+  "dark": "oscur brillo sombra",
+  "see": "veo mirar",
+  "stuck": "trabad congel pegado tildad colgad responde",
+  "touch": "tocar toco boton dedo",
+  "code": "codigo clave numerito",
+  "bank": "banco cuenta plata dinero",
+  "cheat": "estaf fraude engañ ladron robar robaron falso falsa timo",
+  "ask": "piden pide pidio pidieron quieren",
+  "help": "ambulancia incendio quemando sangr desmay ahog respira",
+  "net": "internet señal conexion",
+  "room": "espacio memoria lleno llena almacen",
+  "photo": "foto imagen galeria camara",
+  "lost": "perdid encuentro encontrar localiz",
+  "forget": "olvid acuerdo recuerd",
+  "mail": "correo",
+  "app": "aplicacion instal descarg bajar",
+  "block": "bloque molest",
+  "update": "actualiz version",
+  "lang": "idioma ingles español",
+  "chatapp": "wasap guasap mensaje chats",
+  "device": "impresora imprim television tele",
+  "broken": "rompi rota roto quebr vidrio estrellad",
+  "chat": "chiste partido musica receta clima",
+  "person": "mama papa hijo hija abuel esposo esposa marido nieto nieta madre padre hermano hermana bebe",
+  "battery": "bateria pila descarga",
+  "charge": "carga cargar cargador enchuf cable",
+  "fast": "rapido pronto",
+  "slow": "lento lenta tarda demora",
+  "hot": "calient quema hirviendo",
+  "data": "datos megas gigas",
+  "screen": "pantalla",
+  "off": "apaga apagar bloquea",
+  "torch": "linterna lampara",
+  "ear": "audifono auricular",
+  "link": "enlace pagina paquete multa",
+  "card": "tarjeta documento",
+  "safe": "segur proteg cuidar",
+  "passwd": "contraseña clave",
+  "make": "crear hacer nuevo nueva",
+  "ai": "inteligencia artificial",
+  "speak": "hablar hablo hablando platicar conversar",
+  "secret": "privad secreto intim datos",
+  "delete": "borr elimin quitar limpiar",
+  "contact": "contacto agenda",
+  "alarm": "alarma despert",
+  "night": "noche dormir duermo",
+  "water": "agua mojo mojado inodoro lluvia",
+  "video": "pelicula videos",
+  "voice": "audio grabar grabo voz",
+  "group": "grupo",
+  "place": "mapa ubicacion direccion camino llegar",
+  "travel": "viaje viajar extranjero pais",
+  "sim": "chip linea",
+  "share": "mandar enviar compartir mande",
+  "file": "archivo documento papel",
+  "finger": "huella cara facial",
+  "lock": "desbloque patron bloqueo",
+  "keyboard": "teclado escribir",
+  "translate": "traduc cartel letrero interprete",
+  "rotate": "gira horizontal costado vuelta",
+  "stranger": "desconocid extrañ",
+  "adverts": "anuncio publicidad propaganda",
+  "money": "dinero plata transfer pagar pague",
+  "wrong": "equivoc error",
+  "police": "policia arrest detenid carcel oficial juez",
+  "job": "trabajo empleo sueldo",
+  "loan": "prestamo deuda cobrador",
+  "prize": "premio gane sorteo loteria",
+  "shop": "tienda compra comprar pedido",
+  "invest": "inver ganancia cripto",
+  "photoblackmail": "chantaj extors desnud amenaz",
+  "child": "niño niña hijo",
+  "letter": "carta notificacion factura",
+  "doctor": "medico doctor dolor duele sintoma",
+  "medicine": "medicina pastilla remedio medicamento",
+  "cook": "cocinar receta cena comida",
+  "english": "ingles",
+  "form": "formulario solicitud planilla",
+  "cv": "curriculum",
+  "school": "tarea escuela examen colegio",
+  "complaint": "queja reclam",
+  "scheme": "pension subsidio gobierno",
+  "true": "verdad cierto confiable",
+  "price": "precio barato cuesta",
+  "hacked": "hacke robaron",
+  "_skip": "marca marcas habla hablan hablar"
+ }
+}

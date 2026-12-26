@@ -3,7 +3,7 @@
 :root{
   --f-accent:#E2643C;
   --f-on-accent:#17121F;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Paytone One","Rubik",system-ui,sans-serif;
   --f-bg:#ECECF4;
   --f-ink:#1C2040;
   color-scheme:light;
@@ -183,3 +183,6 @@ html:has(.er-play){overflow:hidden;overscroll-behavior:none}
 /* on a wide screen the card stands beside the carts, not over them */
 @media (min-width:64rem){.er-card{left:76%}}
 @media (prefers-reduced-motion:reduce){.er-title,.er-sign,.er-stop img,.er-switch i,.er-switch i::after{transition:none}.er-stop:not(:disabled):hover img{transform:none}}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Paytone One";src:url("/fonts/paytone-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

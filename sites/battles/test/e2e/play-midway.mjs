@@ -63,6 +63,8 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   log(`Next and Back: ${seen.join(', ')}`);
 
   // The slider goes to any moment, forwards and backwards, by pointer and by keyboard.
+  await page.waitForTimeout(400); // the words of the new step have set how tall the panel is
+  await page.locator('#scrub').evaluate((el) => el.scrollIntoView({ block: 'center' }));
   const box = await page.locator('#scrub').boundingBox();
   await page.mouse.click(box.x + box.width * 0.5, box.y + box.height / 2);
   assert.ok(Math.abs((await now()) - 86) < 9, `slider middle is near 86, got ${await now()}`);
@@ -75,8 +77,10 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   assert.equal(await text('title'), 'Three carriers in minutes');
   log('slider');
 
-  // Names on and off.
-  await page.waitForTimeout(400);
+  // Names on and off, outside the close-up, which has names of its own.
+  await page.locator('#scrub').fill('102');
+  if (size === 'phone') { assert.ok(!(await page.isChecked('#names')), 'a phone starts without names'); await page.check('#names'); await page.evaluate(() => scrollTo(0, 0)); }
+  await page.waitForTimeout(900);
   assert.ok(await page.locator('.tag:visible').count() > 0, 'names show');
   await page.uncheck('#names');
   // On a phone the switch sits below the picture, which rests while it is out of sight.

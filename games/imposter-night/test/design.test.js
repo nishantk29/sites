@@ -1,4 +1,4 @@
-// Design rules (see DESIGN.md): the kit's five hooks, hub paper look, contrast, Geist glyphs, flat styling, taps, the service worker
+// Design rules (see DESIGN.md): the kit's five hooks, hub paper look, contrast, Rubik glyphs, flat styling, taps, the service worker
 // stamp, accessibility hooks and the Worker config. Pure file checks: no browser.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,9 +23,9 @@ test('the kit is linked first and the game sets the five hooks on :root', () => 
   assert.ok(html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
   assert.equal(light['--f-accent'], MINE);
-  assert.match(light['--f-display-font'], /^"Geist"/);
-  assert.doesNotMatch(CSS, /@font-face/, 'the kit owns Geist');
-  assert.match(html, /<link rel="preload" href="\/fonts\/geist-var\.woff2" as="font"/);
+  assert.match(light['--f-display-font'], /^"Metamorphous","Rubik"/);
+  assert.deepEqual([...CSS.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Metamorphous'], 'the kit owns Rubik; the game adds its title face only');
+  assert.match(html, /<link rel="preload" href="\/fonts\/rubik-var\.woff2" as="font"/);
 });
 
 test('the accent is distinct from every game already on the shelf', () => {
@@ -61,8 +61,8 @@ test('every player colour is readable under its white number badge, and the colo
   for (const c of pal) { assert.ok(ratio('#FFFFFF', c) >= 4.5, `white on ${c}: ${ratio('#FFFFFF', c).toFixed(2)}`); assert.ok(ratio('#FFFDF7', c) >= 4.5, `${c} on the paper`); }
 });
 
-test('every non-ASCII character the UI can print has a glyph in Geist (no per-glyph system fallback)', () => {
-  const have = cmapCodepoints(join(PUB, 'fonts/geist-var.woff2'));
+test('every non-ASCII character the UI can print has a glyph in Rubik (no per-glyph system fallback)', () => {
+  const have = cmapCodepoints(join(PUB, 'fonts/rubik-var.woff2'));
   const missing = new Set();
   for (const f of walk(PUB).filter((p) => /\.(js|html|json|webmanifest)$/.test(p) && !p.endsWith('sw.js'))) {
     for (const ch of readFileSync(f, 'utf8')) if (ch.codePointAt(0) > 126 && !have.has(ch.codePointAt(0))) missing.add(`${ch} U+${ch.codePointAt(0).toString(16)} in ${f.replace(PUB, '')}`);
@@ -139,7 +139,7 @@ test('offline and install: manifest, icons, service worker keeps the build-time 
   assert.match(sw, /\/api\//); assert.match(sw, /\/ws\//);
   for (const f of readdirSync(join(PUB, 'js'))) assert.ok(sw.includes(`'/js/${f}'`), `${f} is precached so pass the phone works offline`);
   for (const f of readdirSync(join(PUB, 'rooms'))) assert.ok(sw.includes(`'/rooms/${f}'`), `rooms/${f} is precached, since the page loads it`);
-  for (const f of ['/styles.css', '/family.css', '/fonts/geist-var.woff2', '/manifest.webmanifest']) assert.ok(sw.includes(`'${f}'`), f);
+  for (const f of ['/styles.css', '/family.css', '/fonts/rubik-var.woff2', '/manifest.webmanifest']) assert.ok(sw.includes(`'${f}'`), f);
   assert.match(read('index.html'), /rel="manifest"/);
 });
 
@@ -151,7 +151,7 @@ test('Worker config: a SQLite Durable Object room, the imposternight domain (imp
   assert.deepEqual(j.migrations, [{ tag: 'v1', new_sqlite_classes: ['Room'] }]);
   assert.deepEqual(j.routes, [{ pattern: 'imposternight.hatethespurs.com', custom_domain: true }, { pattern: 'imposter.hatethespurs.com', custom_domain: true }]);
   assert.equal(j.workers_dev, false);
-  assert.equal(j.assets.not_found_handling, undefined, 'the Worker must see /api and /ws');
+  assert.deepEqual(j.assets.run_worker_first, ['/api/*', '/ws/*'], 'the Worker must see /api and /ws, and nothing else');
   // The room server is the shared one (packages/rooms), around this game's room.js; the old address still redirects.
   const w = readFileSync(join(ROOT, 'src/worker.js'), 'utf8');
   assert.match(w, /roomWorker\(\{ routes: \(request\) => redirectOldHost\(request\) \}\)/);

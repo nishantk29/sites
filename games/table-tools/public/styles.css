@@ -2,7 +2,7 @@
 :root{
   --f-accent:#F0654A;
   --f-on-accent:#1B1A17;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Sometype Mono","Rubik",system-ui,sans-serif;
   --f-bg:#FBE4DE;
   --f-ink:#3D120A;
   color-scheme:light;
@@ -159,3 +159,6 @@ body.f-std{--f-band:#3A0F08}
   .tt-finger--lost{transition:opacity .28s var(--f-ease)}
 }
 @keyframes tt-land{from{transform:scale(.4)}to{transform:scale(1)}}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Sometype Mono";src:url("/fonts/sometype-mono.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

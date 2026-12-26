@@ -3,7 +3,7 @@
   "entries": [
     {
       "id": "R-001",
-      "rule": "Header: app logo and name on the left, linking to the app home",
+      "rule": "Header: the app's name on the left in its own lettering, linking to the app home (no logo in the bar, owner 2026-12-25)",
       "source": "design standard (Page shell)",
       "scope": "all",
       "check": "scripts/site-chrome.test.mjs",
@@ -255,8 +255,8 @@
     },
     {
       "id": "R-029",
-      "rule": "Every logo is a full-bleed dark-safe tile with enough glyph contrast",
-      "source": "design standard (Logo tile)",
+      "rule": "Every logo is dark-safe: a site or game draws a mark with nothing behind it (see the ledger entry on marks), and an app that still has a tile keeps enough glyph contrast",
+      "source": "design standard (Logo)",
       "scope": "all",
       "check": "scripts/logo-tiles.test.mjs",
       "status": "enforced",
@@ -615,7 +615,7 @@
     },
     {
       "id": "R-070",
-      "rule": "On every app's home, help and credits page the header, the page content and the footer share one left edge and one right edge (logo, Credits and content left; help icon, Made by hatethespurs and content right), identical in every app and within 1px, and the logo is one 32px tile with the same ring, corners and gap to its title everywhere.",
+      "rule": "On every app's home, help and credits page the header, the page content and the footer share one left edge and one right edge (the name, Credits and content left; help icon, Made by hatethespurs and content right), identical in every app and within 1px, and the logo is one 32px tile with the same ring, corners and gap to its title everywhere.",
       "source": "owner ask 2026-12-13 (why is the logo misaligned and inconsistent)",
       "scope": "all",
       "check": "scripts/header-align.e2e.mjs",
@@ -1290,7 +1290,7 @@
     },
     {
       "id": "R-145",
-      "rule": "The top bar is one row: logo, name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
+      "rule": "The top bar is one row: the name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
       "source": "owner ask 2026-12-22",
       "scope": "all",
       "check": "scripts/foundation-check.mjs",
@@ -1353,7 +1353,7 @@
     },
     {
       "id": "R-152",
-      "rule": "Every app, game and site wears one header: a 56px bar, the same logo tile and menu button in the same place, and a menu of Home, the family link, light/dark and help; only colour and font differ",
+      "rule": "Every app, game and site wears one header: a 56px bar, the name and menu button in the same place, no logo, and a menu of Home, the family link, light/dark and help; only colour and font differ",
       "source": "owner ask 2026-12-23",
       "scope": "all",
       "check": "scripts/header-consistency.test.mjs",
@@ -1371,7 +1371,7 @@
     },
     {
       "id": "R-154",
-      "rule": "Battles, on a phone: Back, Play and Next are a bar pinned to the foot of the screen and the picture is pinned at the top, so the picture, the words of a step and Play are in view at once on a 844px-tall screen (owner: easy to follow on a phone). Red Cliffs opens lit enough to see with both fleets in the picture; the clock goes to its own line, left aligned, when it does not fit beside the name.",
+      "rule": "Battles, on a phone: Back, Play and Next are a bar pinned to the foot of the screen and the picture is pinned at the top, so the picture, the words of a step and Play are in view at once on a 844px-tall screen (owner: easy to follow on a phone). Red Cliffs opens lit enough to see, with people close by, and shows each fleet from its own deck within the first step; the clock goes to its own line, left aligned, when it does not fit beside the name.",
       "source": "owner ask 2026-12-23",
       "scope": "all",
       "check": "sites/battles/test/panel.test.mjs",
@@ -1992,7 +1992,7 @@
     },
     {
       "id": "R-223",
-      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers (nine since 2026-12-25)",
+      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
@@ -2347,6 +2347,168 @@
       "source": "owner ask 2026-12-25",
       "scope": "all",
       "check": "games/property-deal/test/e2e/moved.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-263",
+      "rule": "NYC Trains: on the Map tab the map runs to the edges of the screen and down to the footer",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/e2e/browse.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-264",
+      "rule": "Game Night's front page is one violet table top (lilac by day, deep violet at night) with the pieces out on it, not bands of colour",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/hub/test/design.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-265",
+      "rule": "Every homepage panel is drawn from the art its own site uses now: Phone Help's pen drawings, Game Night's own pieces",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-266",
+      "rule": "City Hall Explained draws each featured plan as it stands today: a gate is open only with a yes on record that links to its source, unconfirmed says so, tries look different, and the date checked is shown (data in sites/promise-tracker/data/guide/status.json)",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-267",
+      "rule": "Phone Help is the one site offered in as many languages as possible: added most spoken first, with button names checked on the makers' own pages, and a language that cannot be checked is left out",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-268",
+      "rule": "No top bar carries a logo: the name in the app's own lettering is the home link (44px tap target, on the page's left edge); the logo shows only in the tab, on the phone's home screen and in the homepage list",
+      "source": "owner ask 2026-12-25 (Do we even need the logo in the headers / Yes, take them out)",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-269",
+      "rule": "A site's or game's logo is a mark with a shape of its own: no square tile behind it; phone icons keep a full background in the app's colour",
+      "source": "owner ask 2026-12-25 (I dont like the square logos / I think we can do better)",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-270",
+      "rule": "The homepage is offered in the 20 most spoken languages, the 10 biggest Indian ones, Malayalam and Tagalog; no other site except Phone Help gets more",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/sites-hub/test/languages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-271",
+      "rule": "Every game has its own self-hosted title face; all other game text is Rubik",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/design-standard-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-272",
+      "rule": "No glass: every site has a solid header in its own colour and lettering, and a plain solid footer that matches",
+      "source": "owner ask 2026-12-26 (I like the solid headers better than glass / No glass)",
+      "scope": "all",
+      "check": "scripts/solid-chrome.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-273",
+      "rule": "Pages and files are served without running a Worker, so a busy day cannot use up the free daily requests and take the sites down; only paths that need code run one",
+      "source": "outage 2026-12-25",
+      "scope": "all",
+      "check": "scripts/daily-limit.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-274",
+      "rule": "Battles, Midway: the reader stands among the crews on the decks, in a gun pit and beside the squadrons, everything at true size; aircraft, losses and hits in each picture match the battle's own record second by second, nothing pops in, and the page says where the reader stands",
+      "source": "owner ask 2026-12-24 7:15 pm ET",
+      "scope": "all",
+      "check": "sites/battles/test/midway-stages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-275",
+      "rule": "Battles, Red Cliffs: the reader stands among the men on the decks, the banks and a small boat, everything at true size; exactly ten fire ships, nothing burns before the crews are close, no rope joins the moored ships, nobody jumps or stands in the reader's face, and the page says where the reader stands",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/red-cliffs-stages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-276",
+      "rule": "Battles, Cannae: the reader stands among the men at true size, in a Roman mosaic of glass and stone; Hannibal's middle gives ground without turning, the Africans wait and then turn in, the horsemen by the river fight on foot, nobody jumps or stands in the reader's face, and the page says where the reader stands",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/cannae-stages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-277",
+      "rule": "Battles: near the reader nobody jumps from one pose to another, starts, stops, turns or falls in a single frame, and a rider who is hit comes off his saddle instead of vanishing (Cannae, Midway, Red Cliffs, Agincourt, Panipat, Gettysburg, Austerlitz, Ayacucho, Malta, Adwa)",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/snaps.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-278",
+      "rule": "Power's front page and its animation are easy to follow for someone new: one picture from plant to house, one light that moves, and one line of words that says what is happening",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/town.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-279",
+      "rule": "Power: a newcomer can follow every machine animation. Each step says what to watch, shows the flow with one to three moving arrows, and moves on with Next and Back",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/how-gas-simple-cycle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-280",
+      "rule": "Power: the path to your socket and the balance dial go one step at a time, with the words, the picture and the button on one phone screen",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/grid.test.mjs",
       "status": "enforced",
       "note": ""
     }

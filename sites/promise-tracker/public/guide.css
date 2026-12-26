@@ -4,12 +4,11 @@ body.up { overflow-x: clip; }
 body.up .nk-top { position: sticky; }
 body.up .nk-foot { margin-top: 0; }
 body.up .rc-text { padding-bottom: var(--s7); }
-body.up .nk-foot__made { font-style: italic; } /* the heading face has only an italic, and Safari will not use it for upright text */
 body.up main { margin-bottom: 0; }
-body.up h1, body.up h2, body.up h3, body.up .nk-top__name { font-family: var(--font-display); font-style: italic; font-weight: var(--w-serif); margin: 0; text-wrap: balance; }
-body.up h1 { font-size: var(--fs-display); line-height: .96; letter-spacing: -.03em; }
-body.up h2 { font-size: var(--fs-title1); line-height: 1.04; letter-spacing: -.022em; }
-body.up h3 { font-size: var(--fs-title2); line-height: 1.08; letter-spacing: -.015em; }
+body.up h1, body.up h2, body.up h3, body.up .nk-top__name { font-family: var(--font-display); font-weight: var(--w-serif); margin: 0; text-wrap: balance; }
+body.up h1 { font-size: var(--fs-display); line-height: .96; letter-spacing: -.01em; }
+body.up h2 { font-size: var(--fs-title1); line-height: 1.04; letter-spacing: -.005em; }
+body.up h3 { font-size: var(--fs-title2); line-height: 1.08; letter-spacing: 0; }
 body.up .nk-textpage h2 { font-size: var(--fs-title2); }
 body.up :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .up-wrap { width: min(var(--maxw), 100% - 2 * var(--margin)); margin-inline: auto; }
@@ -38,7 +37,7 @@ body.up .up-back a { display: inline-flex; align-items: center; min-height: var(
 .up-hero__words p { font-size: var(--fs-lead); line-height: 1.4; max-width: 34em; margin: 0; text-wrap: pretty; }
 body.up main p, body.up main li { text-wrap: pretty; }
 .up-gate, .up-street { text-wrap: balance; }
-.up-street { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--fs-title3); line-height: 1.05; }
+.up-street { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title3); line-height: 1.05; }
 .up-street small, .up-gates small { display: block; font-family: var(--font); font-style: normal; font-weight: 500; font-size: var(--fs-sub); line-height: 1.3; }
 .is-live .up-street { position: absolute; transform: translate(-50%, 0); width: max-content; max-width: min(170px, 17%); text-align: center; }
 .up-north { flex: none; width: 64px; height: 84px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
@@ -54,14 +53,19 @@ body.up .up-compass a { color: inherit; display: inline-flex; align-items: cente
 /* Reduced motion gives every change a 1 ms transition (ds/css/base.css); the names must be in place before the river is measured. */
 .up-hero__in, .up-gates, .up-gate, .up-fix .up-leaf { transition: none !important; }
 .is-live .up-gates { position: absolute; inset: 0; pointer-events: none; }
-.up-gate { position: absolute; pointer-events: auto; width: max-content; max-width: 230px; min-height: var(--control-h); padding: var(--s2) var(--s1); border: 0; background: none; color: inherit; cursor: pointer; text-align: center; font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--fs-title3); line-height: 1.05; transform: translate(-50%, 0); }
+.up-gate { position: absolute; pointer-events: auto; width: max-content; max-width: 230px; min-height: var(--control-h); padding: var(--s2) var(--s1); border: 0; background: none; color: inherit; cursor: pointer; text-align: center; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title3); line-height: 1.05; transform: translate(-50%, 0); }
 .up-gate.is-above { transform: translate(-50%, -100%); }
 .up-gate small { display: block; font-family: var(--font); font-style: normal; font-weight: 500; font-size: var(--fs-sub); line-height: 1.3; }
 @media (hover: hover) { .up-gate:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } }
 .up-leaf { position: absolute; left: 0; top: 0; height: 13px; border-radius: 7px; background: var(--gate); transform-origin: 0 50%; }
 .up-hero .up-leaf { transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
-.up-picks { position: absolute; left: 0; bottom: var(--s5); width: 44%; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
-body.up .up-picks a { display: inline-flex; align-items: center; min-height: var(--control-h); font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--fs-title3); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; color: inherit; }
+/* A gate you opened yourself is hollow, so it never looks like one that really opened. */
+.up-gates .is-try .up-leaf { box-sizing: border-box; background: transparent; border: 3px solid var(--gate); }
+.up-told a { margin-right: var(--s4); }
+a.up-gate { text-decoration: none; }
+a.up-gate small { text-decoration: underline; text-underline-offset: 3px; }
+.up-picks { position: absolute; left: 0; bottom: var(--s5); width: 44%; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); }
+body.up .up-picks a { display: inline-flex; align-items: center; min-height: var(--control-h); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title3); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; color: inherit; }
 body.up .up-picks a[aria-pressed="true"] { text-decoration-thickness: 5px; text-decoration-color: var(--gate); }
 .up-told { position: absolute; left: 47%; bottom: var(--s5); width: 34%; min-height: 7.6em; }
 .up-told p, .up-told b { display: block; margin: 0; }
@@ -72,8 +76,8 @@ body.up .up-told a { display: inline-flex; align-items: center; min-height: var(
 .up-reach { padding: var(--s8) 0; }
 .up-reach .up-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s7); }
 .up-reach p { margin: var(--s3) 0 0; max-width: 24em; }
-.up-plans { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s6); align-content: start; }
-body.up .up-plans a { display: inline-flex; align-items: center; min-height: var(--control-h); font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: var(--fs-title2); line-height: 1.12; padding-block: var(--s2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; color: inherit; }
+.up-plans { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); align-content: start; }
+body.up .up-plans a { display: inline-flex; align-items: center; min-height: var(--control-h); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-title2); line-height: 1.12; padding-block: var(--s2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; color: inherit; }
 body.up .up-plans a:hover { text-decoration-thickness: 3px; }
 
 /* A page's own river runs from top to bottom, with the words on its banks. */
@@ -94,7 +98,7 @@ body.up .up-plans a:hover { text-decoration-thickness: 3px; }
 .up-stop > div { gap: var(--s2); }
 .up-stop p { font-size: var(--fs-lead); line-height: 1.4; max-width: 24em; }
 .up-when { font-weight: 600; }
-.up-big { display: block; margin-bottom: var(--s2); font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--fs-display); line-height: 1; letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.up-big { display: block; margin-bottom: var(--s2); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-display); line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
 .up-figure .up-big { font-size: var(--fs-title1); }
 .up-split { align-items: center; min-height: 46svh; }
 .up-split > .is-r { padding-left: var(--s5); }
@@ -105,7 +109,7 @@ body.up .up-plans a:hover { text-decoration-thickness: 3px; }
 .up-bank > .is-r h3, .up-bank > .is-l h3 { font-size: var(--fs-title1); }
 .up-bank .up-links { gap: 0; }
 .up-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
-body.up .up-links a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--fs-title3); line-height: 1.12; padding-block: var(--s2); color: inherit; }
+body.up .up-links a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title3); line-height: 1.12; padding-block: var(--s2); color: inherit; }
 .up-leave { height: 0; }
 .up-intro { background: var(--deep); color: var(--deep-ink); padding: var(--s8) 0; }
 .up-intro p { margin: var(--s3) 0 0; }
@@ -130,8 +134,9 @@ body.up .up-end a { color: inherit; font-weight: 600; }
 .up-hero:not(.is-live) :is(.up-hero__words, .up-picks, .up-told) { position: static; width: auto; min-height: 0; }
 .up-hero:not(.is-live) .up-space { display: none; }
 .up-hero:not(.is-live) .up-gates { border-left: var(--s6) solid var(--water); padding: var(--s3) 0; display: grid; gap: var(--s5); }
-.up-hero:not(.is-live) .up-gates li { position: relative; padding-left: var(--s6); font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: var(--fs-title3); line-height: 1.1; }
+.up-hero:not(.is-live) .up-gates li { position: relative; padding-left: var(--s6); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title3); line-height: 1.1; }
 .up-hero:not(.is-live) .up-gates li::before { content: ""; position: absolute; left: calc(-1 * var(--s6) - var(--s2)); top: var(--s1); width: 44px; height: 13px; border-radius: 7px; background: var(--gate); }
+.up-hero:not(.is-live) .up-gates li.is-yes::before { width: var(--s3); height: var(--s5); }
 .up-hero:not(.is-live) .up-street { padding-left: calc(var(--s6) + var(--s6)); }
 /* A short laptop window: one line of title, and wider gate names, so nothing meets the river. */
 @media (min-width: 901px) and (max-height: 760px), (min-width: 901px) and (max-width: 1180px) {
@@ -140,14 +145,14 @@ body.up .up-end a { color: inherit; font-weight: 600; }
   .up-hero__words p { max-width: 38em; }
   .up-picks, .up-told { bottom: var(--s3); }
 }
-@media (min-width: 901px) and (max-width: 1180px) { .up-course h1 { font-size: var(--fs-title1); } }
+@media (min-width: 901px) and (max-width: 1400px) { .up-course h1 { font-size: var(--fs-title1); } }
 
 @media (max-width: 900px) {
   .up-hero { min-height: 0; }
   .up-hero__in { display: flex; flex-direction: column; }
   .up-hero__words { position: static; width: auto; padding: var(--s5) 0 0; }
   .up-picks, .up-told { position: static; width: auto; }
-  .up-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s4); padding-top: var(--s3); }
+  .up-picks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3) var(--s4); padding-top: var(--s3); }
   body.up .up-picks a { min-height: var(--tap); font-size: var(--fs-lead); text-wrap: balance; }
   .is-live .up-space { height: 640px; }
   .is-live .up-street { transform: translate(0, -50%); text-align: left; max-width: 190px; }
@@ -170,5 +175,14 @@ body.up .up-end a { color: inherit; font-weight: 600; }
   .up-leave ~ .up-sec { padding-left: 13%; }
   .up-sec.up-split > .is-r { padding-left: 0; }
 }
+/* Beside the river the column is narrow: smaller headings keep a long word from being left on a line of its own. */
+@media (max-width: 500px) {
+  body.up .up-beside :is(h1, h2), body.up .up-bank h3 { font-size: var(--fs-title2); }
+  body.up .up-beside h3 { font-size: var(--fs-title3); }
+}
 @media (prefers-reduced-motion: reduce) { .up-hero .up-leaf, .up-north svg { transition: none; } }
 @media print { .up-fix, .up-river { display: none; } }
+
+/* Dates and last words are joined into unbreakable pieces, so long headings are smaller on a phone to stay on screen. */
+@media (max-width: 600px) { body.up h2:has(time), body.up .up-next h2 { font-size: var(--fs-title2); } }
+@media (max-width: 340px) { body.up h2:has(time), body.up .up-next h2, body.up .up-reach h2, body.up .is-l h1, body.up .up-beside :is(h1, h2) { font-size: var(--fs-title3); } }

@@ -72,7 +72,7 @@ test('the page is up to date with data/sites.json and credits the alias', () => 
 });
 
 test('the masthead holds the brand, and each site name is a heading', () => {
-  assert.match(html, /<h1 class="mast"><a class="nk-top__brand" href="\/"><img class="nk-top__icon" src="\/favicon-dark\.svg" alt="" width="32" height="32"><span class="nk-top__name">Hate the Spurs<\/span><\/a><\/h1>/);
+  assert.match(html, /<h1 class="mast"><a class="nk-top__brand" href="\/"><span class="nk-top__name">Hate the Spurs<\/span><\/a><\/h1>/);
   assert.equal((html.match(/<h2 class="site__name"/g) || []).length, sites.length);
 });
 
@@ -105,10 +105,10 @@ test('the page has a pick button that stays hidden without JavaScript', () => {
 test('the hub serves its own typefaces: both files exist with their licences, every page preloads them, and nothing loads from another host', () => {
   const css = fs.readFileSync('public/site.css', 'utf8');
   const faces = [...css.matchAll(/@font-face\{[^}]*url\("([^"]+)"\)/g)].map((m) => m[1]);
-  assert.deepEqual(faces, ['/fonts/young-serif-400.woff2', '/fonts/familjen-grotesk-var.woff2']);
-  for (const f of [...faces, '/fonts/young-serif-OFL.txt', '/fonts/familjen-grotesk-OFL.txt']) assert.ok(fs.statSync(`public${f}`).size > 1000, f);
-  assert.match(css, /--font:"Familjen Grotesk"/);
-  assert.match(css, /--font-display:"Young Serif"/);
+  assert.deepEqual(faces, ['/fonts/shrikhand-400.woff2', '/fonts/gabarito-var.woff2']);
+  for (const f of [...faces, '/fonts/shrikhand-OFL.txt', '/fonts/gabarito-OFL.txt']) assert.ok(fs.statSync(`public${f}`).size > 1000, f);
+  assert.match(css, /--font:"Gabarito"/);
+  assert.match(css, /--font-display:"Shrikhand"/);
   for (const p of ['index.html', '404.html', 'help/index.html', 'credits/index.html']) {
     const page = fs.readFileSync(`public/${p}`, 'utf8');
     const preloads = [...page.matchAll(/<link rel="preload" href="([^"]+)" as="font"/g)].map((m) => m[1]).sort();

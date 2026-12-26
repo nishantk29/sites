@@ -4,9 +4,17 @@
   "descFrom": "public/index.html",
   "css": "public/site.css",
   "colours": {
-    "tint": "--deep",
-    "ink": "#fff",
-    "mark": "#94d5fb"
+    "tint": "--ground",
+    "ink": "--words",
+    "mark": "--pen"
   },
-  "font": "--font-display"
+  "font": "--font-display",
+  "art": {
+    "still": {
+      "light": "public/art/card.webp",
+      "dark": "public/art/card-dark.webp"
+    },
+    "motion": "public/art/card.js",
+    "alt": "A finger presses the bell on a phone, ringed in red pen."
+  }
 }

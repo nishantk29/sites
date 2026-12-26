@@ -106,6 +106,8 @@
   "danger.call": "জরুরি সাহায্যের জন্য {number} নম্বরে ফোন করুন।",
   "place.title": "ভাষা ও দেশ",
   "place.language": "ভাষা",
+  "place.search": "ভাষা খুঁজুন",
+  "place.close": "বন্ধ করুন",
   "place.country": "দেশ",
   "place.in": "ভারত",
   "place.ae": "সংযুক্ত আরব আমিরাত (UAE)",

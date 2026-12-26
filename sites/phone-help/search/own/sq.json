@@ -1,0 +1,1493 @@
+{
+ "phrases": {
+  "ring": [
+   "telefoni nuk bie",
+   "nuk e dëgjoj zilen",
+   "telefoni s'ka zë",
+   "zilja është e ulët",
+   "telefoni është pa zë",
+   "humb telefonatat se nuk dëgjoj",
+   "si ta ngre zilen",
+   "telefoni vetëm dridhet",
+   "zilja nuk punon",
+   "nuk dëgjoj kur më telefonojnë",
+   "më marrin në telefon dhe nuk e dëgjoj",
+   "zilja dëgjohet pak",
+   "telefoni nuk nxjerr zë kur më marrin"
+  ],
+  "text": [
+   "shkronjat janë të vogla",
+   "zmadho shkronjat",
+   "nuk i lexoj dot shkronjat",
+   "shkrimi është shumë i vogël",
+   "dua shkronja të mëdha",
+   "nuk shoh pa syze",
+   "teksti është i vogël",
+   "mesazhet kanë shkronja të vogla",
+   "si të rris shkrimin"
+  ],
+  "dark": [
+   "ekrani është i errët",
+   "nuk shoh gjë në diell",
+   "ndriço ekranin",
+   "ekrani ka pak dritë",
+   "rrit ndriçimin",
+   "ekrani është i zi por punon",
+   "ekrani mezi duket",
+   "ndriçimi i ekranit"
+  ],
+  "frozen": [
+   "telefoni ka ngrirë",
+   "telefoni ka ngecur",
+   "ekrani nuk reagon",
+   "telefoni nuk ndizet",
+   "si ta rindez telefonin",
+   "telefoni bllokohet",
+   "prek ekranin dhe s'bën gjë",
+   "ekrani nuk punon",
+   "telefoni nuk përgjigjet kur e prek",
+   "telefoni u bllokua"
+  ],
+  "battery": [
+   "bateria mbarohet shpejt",
+   "bateria nuk mban",
+   "bateria bie shpejt",
+   "si ta kursej baterinë",
+   "bateria është e dobët",
+   "e karikoj telefonin gjithë ditën",
+   "bateria shkarkohet",
+   "telefoni fiket nga bateria",
+   "bateria ikën shumë shpejt",
+   "bateria zbret shpejt në përqindje",
+   "bateria nuk zgjat një ditë"
+  ],
+  "charge": [
+   "telefoni nuk karikohet",
+   "karikuesi nuk punon",
+   "kablloja nuk punon",
+   "e vë në karikues dhe s'bën gjë",
+   "karikohet ngadalë",
+   "vrima e karikimit është prishur",
+   "nuk mbushet bateria",
+   "telefoni nuk merr korrent",
+   "karikuesi nuk njihet",
+   "e lashë në prizë gjithë natën dhe nuk u mbush",
+   "telefoni në prizë por bosh"
+  ],
+  "storage": [
+   "telefoni është plot",
+   "s'ka vend në telefon",
+   "memoria është plot",
+   "hapësira mbaroi",
+   "liro vend",
+   "nuk shkarkoj dot se s'ka vend",
+   "nuk bëj dot foto se është plot",
+   "pastro memorien",
+   "memoria u mbush"
+  ],
+  "slow": [
+   "telefoni është i ngadaltë",
+   "telefoni ecën ngadalë",
+   "telefoni ngec",
+   "si ta bëj telefonin më të shpejtë",
+   "aplikacionet hapen ngadalë",
+   "telefoni mendohet shumë",
+   "çdo gjë hapet me vonesë",
+   "telefoni është ngadalësuar",
+   "telefoni zvarritet",
+   "çdo gjë do kohë të gjatë të hapet",
+   "duhet shumë kohë për t'u hapur"
+  ],
+  "wifi": [
+   "wifi nuk punon",
+   "nuk lidhem me wifi",
+   "fjalëkalimi i wifi",
+   "s'ka wifi në shtëpi",
+   "wifi shkëputet",
+   "ruteri nuk punon",
+   "telefoni nuk e gjen wifi",
+   "wifi thotë fjalëkalim i gabuar",
+   "si të lidhem me wifi"
+  ],
+  "data": [
+   "s'ka internet jashtë",
+   "interneti celular nuk punon",
+   "interneti nuk punon",
+   "s'kam internet",
+   "si të ndez të dhënat celulare",
+   "faqet nuk hapen",
+   "iku interneti",
+   "4g nuk punon",
+   "interneti i telefonit nuk ecën",
+   "të dhënat janë ndezur por s'punon asgjë",
+   "kur dal nga shtëpia nuk kam internet",
+   "jashtë nuk hapet asnjë faqe"
+  ],
+  "hot": [
+   "telefoni nxehet",
+   "telefoni është shumë i nxehtë",
+   "telefoni nxehet kur karikohet",
+   "bateria nxehet",
+   "si ta ftoh telefonin",
+   "telefoni digjet nga nxehtësia",
+   "mbinxehje",
+   "telefoni u nxeh nga lojërat",
+   "telefoni bëhet zjarr",
+   "telefoni nxehet kur luaj lojëra"
+  ],
+  "sleep": [
+   "ekrani fiket shpejt",
+   "ekrani fiket vetë",
+   "ekrani fiket ndërsa lexoj",
+   "mbaje ekranin ndezur",
+   "ekrani nuk rri ndezur",
+   "ekrani nxihet shpejt",
+   "koha e fikjes së ekranit",
+   "të mos fiket ekrani"
+  ],
+  "torch": [
+   "ndiz elektrikun",
+   "fik elektrikun",
+   "ku është elektriku",
+   "drita e telefonit",
+   "blici ndriçon vazhdimisht",
+   "si të ndez dritën e telefonit",
+   "drita prapa nuk fiket",
+   "më duhet dritë në errësirë",
+   "elektrik dore"
+  ],
+  "ear": [
+   "kufjet nuk lidhen",
+   "bluetooth nuk punon",
+   "lidh kufjet bluetooth",
+   "s'ka zë në kufje",
+   "lidh airpods",
+   "kufje pa tela",
+   "telefoni nuk i gjen kufjet",
+   "lidh altoparlantin bluetooth"
+  ],
+  "language": [
+   "ndrysho gjuhën",
+   "telefoni është në anglisht",
+   "dua telefonin në shqip",
+   "telefoni është në gjuhë të huaj",
+   "gjuha u ndryshua",
+   "telefoni në kinezisht",
+   "vëre telefonin në shqip",
+   "menyja në gjuhë tjetër",
+   "telefoni u kthye në anglisht",
+   "e dua telefonin në gjuhën shqipe"
+  ],
+  "update": [
+   "telefoni kërkon përditësim",
+   "përditësim i telefonit",
+   "a duhet ta përditësoj telefonin",
+   "versioni i ri i sistemit",
+   "përditësim i android",
+   "përditësim i ios",
+   "përditësimi ngeci",
+   "update i telefonit",
+   "sistemi kërkon version të ri",
+   "të shkarkoj versionin e ri të sistemit"
+  ],
+  "block": [
+   "blloko një numër",
+   "dikush më telefonon vazhdimisht",
+   "si ta ndaloj këtë numër",
+   "dikush më shqetëson në telefon",
+   "ndalo telefonatat e një njeriu",
+   "nuk dua të më telefonojë",
+   "numrin në listën e zezë",
+   "më ngacmojnë me telefon",
+   "ky numër të mos më telefonojë më",
+   "mos më marrë më ky numër"
+  ],
+  "scam": [
+   "më kërkojnë kodin",
+   "banka më kërkon pin-in",
+   "kërkojnë kodin otp",
+   "dikush thotë se është nga banka",
+   "a ta jap kodin",
+   "polici në telefon kërkon para",
+   "më kërkojnë numrin e kartës",
+   "më telefonoi një mashtrues",
+   "më erdhi një kod dhe dikush e kërkon",
+   "thotë se është polic dhe kërkon kartën",
+   "kërkon të dhënat e kartës në telefon",
+   "t'u jap shifrat që më erdhën"
+  ],
+  "link": [
+   "mesazh me link",
+   "a ta hap linkun",
+   "mesazh për një pako",
+   "lidhje e dyshimtë",
+   "shtypa mbi link",
+   "mesazh për gjobë",
+   "sms nga posta",
+   "link në mesazh",
+   "a është i sigurt ky link"
+  ],
+  "details": [
+   "si t'i mbroj të dhënat e bankës",
+   "a ta jap numrin e kartës",
+   "dërgoj foton e kartës",
+   "dërgoj foton e letërnjoftimit",
+   "tre shifrat prapa kartës",
+   "a është e sigurt të jap numrin e llogarisë",
+   "mbroj llogarinë e bankës"
+  ],
+  "password": [
+   "fjalëkalim i mirë",
+   "fjalëkalim i fortë",
+   "si të krijoj fjalëkalim",
+   "i njëjti fjalëkalim kudo",
+   "fjalëkalim që e mbaj mend",
+   "zgjidh fjalëkalim të ri",
+   "ndrysho fjalëkalimin tim",
+   "password i sigurt"
+  ],
+  "lost": [
+   "humba telefonin",
+   "ma vodhën telefonin",
+   "ku është telefoni im",
+   "gjej telefonin tim",
+   "nuk e gjej telefonin",
+   "e harrova telefonin në dyqan",
+   "gjurmo telefonin e humbur",
+   "dikush ma mori telefonin",
+   "telefoni im humbi",
+   "e lashë telefonin në autobus",
+   "telefoni më mbeti në taksi",
+   "telefoni humbi diku në shtëpi"
+  ],
+  "vpn": [
+   "çfarë është vpn",
+   "vpn falas",
+   "a është i sigurt vpn",
+   "a më duhet vpn",
+   "të shkarkoj vpn",
+   "a është i ligjshëm vpn",
+   "si përdoret vpn"
+  ],
+  "ai": [
+   "çfarë është ia",
+   "çfarë është inteligjenca artificiale",
+   "çfarë është gemini",
+   "çfarë bën chatgpt",
+   "aplikacion me inteligjencë artificiale",
+   "çfarë është ai",
+   "më shpjego inteligjencën artificiale"
+  ],
+  "talk": [
+   "fol me inteligjencën artificiale",
+   "fol me chatgpt",
+   "bisedo me gemini",
+   "pyet ia me zë",
+   "chatgpt me zë",
+   "të flas në vend që të shkruaj me ia",
+   "mikrofoni i chatgpt"
+  ],
+  "email": [
+   "hap një email",
+   "krijo gmail",
+   "nuk kam email",
+   "si të bëj një email",
+   "llogari emaili",
+   "adresë email",
+   "email falas",
+   "adresë yahoo",
+   "krijo llogari google",
+   "hap një postë elektronike",
+   "kuti emaili e re"
+  ],
+  "photosback": [
+   "kthe fotot e fshira",
+   "fshiva fotot gabimisht",
+   "fotot u zhdukën",
+   "rikthe fotot",
+   "humba fotot",
+   "galeria është bosh",
+   "fotot e fshira i dua prapë",
+   "fshiva fotot pa dashje",
+   "si kthehet një foto e fshirë",
+   "rikthej foton që fshiva"
+  ],
+  "missing": [
+   "u zhduk një aplikacion",
+   "nuk e gjej aplikacionin",
+   "whatsapp iku nga ekrani",
+   "ikona u zhduk",
+   "ku është aplikacioni",
+   "ikona nuk është më në ekran",
+   "aplikacioni nuk duket"
+  ],
+  "getapp": [
+   "shkarko një aplikacion",
+   "instalo aplikacion",
+   "merr aplikacion të ri",
+   "aplikacion nga play store",
+   "si të vë një aplikacion",
+   "shkarko një lojë",
+   "shkarko aplikacionin e bankës"
+  ],
+  "wet": [
+   "telefoni ra në ujë",
+   "telefoni u lag",
+   "ujë në telefon",
+   "telefoni ra në banjë",
+   "telefoni u lag në shi",
+   "telefoni ra në pishinë",
+   "derdha kafe mbi telefon",
+   "thaj telefonin"
+  ],
+  "ai_cook": [
+   "çfarë të gatuaj",
+   "recetë",
+   "gatim i lehtë",
+   "ide për darkë",
+   "gatuaj me çfarë kam",
+   "çfarë të bëj për drekë",
+   "receta me ia"
+  ],
+  "bigger": [
+   "bëj gjithçka më të madhe",
+   "ikonat janë të vogla",
+   "ikona më të mëdha",
+   "modaliteti i lehtë",
+   "gjithçka në ekran është e vogël",
+   "telefon për të moshuar",
+   "butonat janë të vegjël"
+  ],
+  "nightlight": [
+   "ekrani më lodh sytë",
+   "sytë më dhembin natën",
+   "dritë blu",
+   "dritë nate",
+   "ekrani është shumë i ndritshëm natën",
+   "mbro sytë",
+   "ekrani i verdhë natën",
+   "më lodhen sytë nga telefoni natën",
+   "sytë më digjen nga ekrani natën"
+  ],
+  "darkmode": [
+   "shkronja të bardha në të zezë",
+   "modalitet i errët",
+   "temë e errët",
+   "ekran i zi",
+   "sfond i zi",
+   "hiq modalitetin e errët",
+   "dark mode"
+  ],
+  "magnify": [
+   "zmadho ekranin",
+   "zmadho me gishta",
+   "ekrani u zmadhua dhe nuk kthehet",
+   "xham zmadhues",
+   "zmadho një pjesë",
+   "zoom në ekran",
+   "ekrani është shumë i zmadhuar"
+  ],
+  "readme": [
+   "më lexo me zë",
+   "telefoni të lexojë me zë",
+   "lexomë mesazhet",
+   "dua të dëgjoj jo të lexoj",
+   "lexues ekrani",
+   "telefoni të ma lexojë tekstin",
+   "lexo tekstin me zë"
+  ],
+  "talking": [
+   "telefoni flet vazhdimisht",
+   "telefoni lexon gjithçka me zë",
+   "fik talkback",
+   "fik voiceover",
+   "një zë lexon gjithçka",
+   "si ta ndal zërin që flet",
+   "telefoni flet vetë"
+  ],
+  "captions": [
+   "shfaq fjalë kur flasin",
+   "titra për gjithçka",
+   "jam i shurdhër",
+   "nuk dëgjoj mirë dua fjalë",
+   "titra automatike",
+   "vështirësi në dëgjim",
+   "shkruaj çfarë thonë në video",
+   "shfaq me shkrim çfarë thonë",
+   "nuk dëgjoj, dua ta lexoj çfarë thonë"
+  ],
+  "rotate": [
+   "ekrani rrotullohet",
+   "ekrani kthehet anash",
+   "ndalo rrotullimin e ekranit",
+   "ekrani është shtrembër",
+   "ekrani nuk rrotullohet",
+   "kyç rrotullimin",
+   "pamja kthehet vetë"
+  ],
+  "wallpaper": [
+   "ndrysho sfondin",
+   "foto në ekran",
+   "imazh sfondi",
+   "foto e familjes si sfond",
+   "figura pas aplikacioneve",
+   "ndrysho foton e ekranit"
+  ],
+  "ringtone": [
+   "ndrysho zilen",
+   "zile tjetër",
+   "këngë si zile",
+   "nuk më pëlqen zilja",
+   "melodi e ziles",
+   "vendos zile të re",
+   "të bjerë këngë kur më telefonojnë",
+   "këngë kur bie telefoni"
+  ],
+  "speaker": [
+   "nuk e dëgjoj atë që flet",
+   "zëri në telefonatë është i ulët",
+   "ndiz altoparlantin",
+   "nuk dëgjoj gjë kur flas në telefon",
+   "njerëzit dëgjohen dobët",
+   "zë më i lartë në telefonatë"
+  ],
+  "novideo": [
+   "videoja s'ka zë",
+   "youtube s'ka zë",
+   "video pa zë",
+   "shoh video por nuk dëgjoj",
+   "filmi s'ka zë",
+   "zëri i videos iku"
+  ],
+  "quiet": [
+   "qetësi natën",
+   "mos shqetëso",
+   "telefoni të heshtë natën",
+   "telefoni më zgjon natën",
+   "pa telefonata natën",
+   "telefoni pa zë kur fle"
+  ],
+  "appquiet": [
+   "shumë njoftime",
+   "fik njoftimet",
+   "aplikacioni dërgon njoftime",
+   "njoftimet më bezdisin",
+   "ndalo njoftimet",
+   "njoftime nga loja"
+  ],
+  "unknown": [
+   "telefonojnë numra të panjohur",
+   "më telefonojnë të panjohur",
+   "telefonata reklamash",
+   "telefonata spam",
+   "nuk e njoh numrin",
+   "numër i fshehur",
+   "telefonata për të shitur gjëra"
+  ],
+  "contact": [
+   "ruaj një numër",
+   "shto kontakt",
+   "kontakt i ri",
+   "ruaj numrin e vajzës",
+   "numëratori i telefonit",
+   "shkruaj numrin në telefon",
+   "libri i telefonave"
+  ],
+  "alarm": [
+   "vendos alarm",
+   "më zgjo",
+   "alarm për nesër në mëngjes",
+   "më kujto ilaçet",
+   "alarmi nuk bie",
+   "zgjohem në mëngjes",
+   "sveglia"
+  ],
+  "emergencycall": [
+   "butoni sos",
+   "thirr ndihmë shpejt",
+   "telefonatë urgjente",
+   "telefono shpejt policinë",
+   "numri i urgjencës nga telefoni i kyçur",
+   "sos në telefon",
+   "buton paniku"
+  ],
+  "sosinfo": [
+   "të dhënat e mia mjekësore",
+   "grupi i gjakut në telefon",
+   "kontakt urgjence",
+   "alergjitë në telefon",
+   "sëmundjet në ekranin e kyçur",
+   "numri i familjes në telefon të kyçur"
+  ],
+  "badapp": [
+   "aplikacioni nuk hapet",
+   "aplikacioni mbyllet vetë",
+   "aplikacioni nuk punon",
+   "aplikacioni ngrin",
+   "aplikacioni jep gabim",
+   "loja nuk hapet",
+   "youtube nuk hapet"
+  ],
+  "clock": [
+   "ora është gabim",
+   "ora e gabuar",
+   "data e gabuar",
+   "rregullo orën",
+   "brezi orar",
+   "telefoni tregon orë tjetër",
+   "ora është mbrapa"
+  ],
+  "popups": [
+   "dalin reklama",
+   "shumë reklama",
+   "ndalo reklamat",
+   "reklama në ekran",
+   "blloko reklamat",
+   "reklama për virus",
+   "reklamat hapen vetë"
+  ],
+  "newphone": [
+   "kaloj në telefon të ri",
+   "transfero gjithçka në telefonin e ri",
+   "kontaktet në telefon të ri",
+   "kam telefon të ri",
+   "nga telefoni i vjetër te i riu",
+   "nga android në iphone",
+   "kaloj të dhënat"
+  ],
+  "nosim": [
+   "s'ka kartë sim",
+   "nuk gjendet karta sim",
+   "telefoni nuk e sheh kartën",
+   "sim i pavlefshëm",
+   "karta sim nuk punon",
+   "gabim i kartës sim"
+  ],
+  "datause": [
+   "interneti më mbarohet",
+   "mbaroi paketa e internetit",
+   "kursej internetin",
+   "çfarë harxhon internetin",
+   "shumë të dhëna të harxhuara",
+   "gigat mbarojnë",
+   "harxhoj më pak internet"
+  ],
+  "hotspot": [
+   "ndaj internetin",
+   "ndiz hotspot",
+   "internet për laptopin",
+   "t'i jap internet telefonit tjetër",
+   "telefoni si modem",
+   "internet nga telefoni në kompjuter"
+  ],
+  "roaming": [
+   "internet jashtë vendit",
+   "roaming",
+   "internet në një vend tjetër",
+   "udhëtoj jashtë shtetit",
+   "ndiz roaming",
+   "telefoni jashtë vendit",
+   "internet me pushime jashtë",
+   "shkoj në një vend tjetër, a punon interneti",
+   "udhëtoj në greqi dhe dua internet"
+  ],
+  "wificall": [
+   "sinjal i dobët në shtëpi",
+   "s'ka sinjal në shtëpi",
+   "telefonata me wifi",
+   "telefonatat ndërpriten në shtëpi",
+   "valët janë të dobëta brenda",
+   "s'ka valë në dhomë"
+  ],
+  "location": [
+   "ndiz vendndodhjen",
+   "ndiz gps",
+   "fik vendndodhjen",
+   "harta nuk e di ku jam",
+   "taksia nuk më gjen",
+   "gps nuk punon",
+   "kush e sheh ku jam"
+  ],
+  "map_go": [
+   "më trego rrugën",
+   "si të shkoj atje",
+   "udhëzime për në një vend",
+   "jam humbur në rrugë",
+   "si përdoret google maps",
+   "rruga për në shtëpi",
+   "cili autobus shkon në qendër",
+   "navigim"
+  ],
+  "map_off": [
+   "hartë pa internet",
+   "shkarko hartën",
+   "hartë jashtë linje",
+   "harta në fshat pa sinjal",
+   "harta nuk punon pa internet",
+   "ruaj hartën"
+  ],
+  "photosave": [
+   "ruaj fotot e mia",
+   "kopje e fotove",
+   "fotot në cloud",
+   "rezervo fotot",
+   "kam frikë se humbas fotot",
+   "fotot në icloud",
+   "ruaj fotot në google photos",
+   "kopje të fotove",
+   "fotot të mos më humbin"
+  ],
+  "photosdel": [
+   "fshi fotot",
+   "fshi shumë foto",
+   "hiq fotot e vjetra",
+   "kam shumë foto",
+   "fshi videot",
+   "pastro galerinë",
+   "heq fotot që nuk më duhen",
+   "heq qafe fotot"
+  ],
+  "sendphoto": [
+   "dërgo një foto",
+   "t'i dërgoj foto vajzës",
+   "ndaj një foto",
+   "si të dërgoj një foto",
+   "dërgo një video",
+   "dërgo figurë"
+  ],
+  "screenshot": [
+   "foto e ekranit",
+   "screenshot",
+   "fotografo ekranin",
+   "ruaj ekranin si foto",
+   "si bëhet foto e ekranit",
+   "pamje e ekranit"
+  ],
+  "delapp": [
+   "hiq një aplikacion",
+   "fshi aplikacionin",
+   "çinstalo",
+   "hiq lojën",
+   "fshi aplikacionet e vjetra",
+   "aplikacioni nuk hiqet",
+   "aplikacion që nuk e përdor"
+  ],
+  "appupdate": [
+   "përditëso aplikacionet",
+   "aplikacioni është i vjetër",
+   "përditëso whatsapp",
+   "aplikacioni kërkon përditësim",
+   "përditëso të gjitha aplikacionet",
+   "aplikacioni i bankës do përditësim"
+  ],
+  "download": [
+   "ku është skedari",
+   "skedari i shkarkuar",
+   "nuk e gjej pdf",
+   "ku janë shkarkimet",
+   "dokumenti që ruajta",
+   "kërko skedar",
+   "ku shkoi dokumenti që shkarkova"
+  ],
+  "yt_find": [
+   "kërko video në youtube",
+   "fol për të gjetur video",
+   "youtube me zë",
+   "gjej këngë në youtube",
+   "kërko video",
+   "këngë e vjetër në youtube"
+  ],
+  "yt_caps": [
+   "titra në youtube",
+   "fjalë poshtë videos",
+   "ndiz titrat",
+   "hiq titrat",
+   "video me tekst",
+   "lexo çfarë thonë në youtube"
+  ],
+  "keyboard": [
+   "tastierë shqip",
+   "ndrysho gjuhën e tastierës",
+   "shto tastierë",
+   "shkruaj shqip",
+   "tastiera është në anglisht",
+   "si të shkruaj ë dhe ç",
+   "tastiera nuk ka shkronjën ë"
+  ],
+  "dictate": [
+   "flas dhe telefoni shkruan",
+   "diktim",
+   "zë në tekst",
+   "dua të flas jo të shkruaj",
+   "shkruaj me zë",
+   "mikrofoni i tastierës",
+   "shkruaj mesazh duke folur",
+   "e kam vështirë të shkruaj",
+   "unë flas dhe ai shkruan"
+  ],
+  "qr": [
+   "kod qr",
+   "skano kodin",
+   "kod katror",
+   "lexo kodin qr",
+   "kod me kamerë",
+   "qr nuk punon",
+   "kodi i menysë"
+  ],
+  "translate": [
+   "përkthe me kamerë",
+   "përkthe tabelën",
+   "përkthe menynë",
+   "lexo gjuhë të huaj",
+   "përkthe etiketën",
+   "çfarë shkruan këtu në gjuhë tjetër"
+  ],
+  "gm_attach": [
+   "dërgo foto me email",
+   "bashkëngjit foto",
+   "bashkëngjit skedar",
+   "dokument me email",
+   "pdf me email",
+   "foto në gmail"
+  ],
+  "gm_junk": [
+   "shumë emaile",
+   "emaile reklamash",
+   "spam në email",
+   "çabonohu nga emailet",
+   "emaili plot me reklama",
+   "email i padëshiruar"
+  ],
+  "gm_forgot": [
+   "harrova fjalëkalimin e google",
+   "harrova fjalëkalimin e gmail",
+   "nuk hyj dot në gmail",
+   "rikthe fjalëkalimin e gmail",
+   "llogaria google është e bllokuar",
+   "nuk e mbaj mend fjalëkalimin e emailit"
+  ],
+  "gm_who": [
+   "kush është në llogarinë time google",
+   "dikush tjetër në gmail tim",
+   "pajisjet e google",
+   "dil nga google në pajisje tjetër",
+   "dikush lexon emailin tim",
+   "pajisje e panjohur në google"
+  ],
+  "gm_full": [
+   "google është plot",
+   "gmail është plot",
+   "google drive plot",
+   "nuk marr emaile se është plot",
+   "15 gb u mbushën",
+   "emaili është plot"
+  ],
+  "upi_pay": [
+   "paguaj me upi",
+   "çfarë është upi",
+   "google pay indi",
+   "phonepe",
+   "upi në dyqan",
+   "paytm"
+  ],
+  "upi_wrong": [
+   "dërgova para te njeriu i gabuar",
+   "para në llogari të gabuar",
+   "pagesë e gabuar",
+   "si t'i kthej paratë e dërguara gabim",
+   "dërgova paratë gabimisht",
+   "numër llogarie i gabuar"
+  ],
+  "digilocker": [
+   "digilocker",
+   "si punon digilocker",
+   "dokumente indiane në telefon",
+   "aadhaar në telefon",
+   "patenta në digilocker"
+  ],
+  "uaepass": [
+   "uae pass",
+   "llogari uae pass",
+   "hap uae pass",
+   "regjistrohu në uae pass",
+   "emirates id uae pass"
+  ],
+  "wa_get": [
+   "shkarko whatsapp",
+   "instalo whatsapp",
+   "filloj me whatsapp",
+   "si të vë whatsapp",
+   "hap llogari whatsapp",
+   "dua whatsapp"
+  ],
+  "wa_call": [
+   "videotelefonatë",
+   "video thirrje në whatsapp",
+   "të shoh nipërit në video",
+   "telefono me whatsapp",
+   "të shihemi ndërsa flasim",
+   "thirrje me video"
+  ],
+  "wa_voice": [
+   "mesazh zanor",
+   "dërgo zërin",
+   "mesazh me zë",
+   "regjistro zërin në whatsapp",
+   "si dërgohet mesazhi zanor",
+   "voice në whatsapp"
+  ],
+  "wa_photo": [
+   "dërgo foto në whatsapp",
+   "dërgo dokument në whatsapp",
+   "pdf në whatsapp",
+   "dërgo skedar me whatsapp",
+   "figurë në whatsapp"
+  ],
+  "wa_place": [
+   "dërgo vendndodhjen",
+   "ndaj vendndodhjen në whatsapp",
+   "trego ku jam",
+   "vendndodhje e drejtpërdrejtë",
+   "familja të shohë ku jam",
+   "dërgoj lokacionin",
+   "i tregoj burrit ku jam në whatsapp",
+   "trego vendin tim në whatsapp"
+  ],
+  "wa_block": [
+   "blloko në whatsapp",
+   "blloko dikë në whatsapp",
+   "një i panjohur më shkruan në whatsapp",
+   "ndalo mesazhet e dikujt në whatsapp",
+   "blloko kontaktin në whatsapp"
+  ],
+  "wa_group": [
+   "dil nga grupi i whatsapp",
+   "largohu nga grupi",
+   "më shtojnë në grupe",
+   "kush mund të më shtojë në grupe",
+   "shumë grupe në whatsapp",
+   "lë grupin"
+  ],
+  "wa_delete": [
+   "fshi mesazhin që dërgova",
+   "dërgova mesazh të gabuar",
+   "merr mbrapsht mesazhin",
+   "fshi për të gjithë në whatsapp",
+   "mesazh te njeriu i gabuar",
+   "anulo mesazhin e dërguar"
+  ],
+  "wa_move": [
+   "whatsapp në telefon të ri",
+   "kaloj bisedat",
+   "mesazhet e whatsapp në telefonin e ri",
+   "transfero historikun e whatsapp",
+   "mos humbas bisedat e whatsapp me telefon të ri",
+   "marr telefon të ri, çfarë bëhet me whatsapp",
+   "mesazhet e whatsapp në telefon tjetër"
+  ],
+  "wa_pin": [
+   "mbroj whatsapp",
+   "kyç whatsapp",
+   "fjalëkalim për whatsapp",
+   "verifikim me dy hapa whatsapp",
+   "whatsapp më i sigurt",
+   "të mos ma vjedhin whatsapp"
+  ],
+  "wa_linked": [
+   "dikush lexon whatsapp tim",
+   "whatsapp web i hapur",
+   "kush përdor whatsapp tim",
+   "pajisje të lidhura whatsapp",
+   "burri lexon whatsapp tim",
+   "whatsapp në kompjuter tjetër"
+  ],
+  "wa_stolen": [
+   "ma vodhën whatsapp",
+   "whatsapp u hakua",
+   "dikush përdor whatsapp tim",
+   "dikush kërkon para në emrin tim në whatsapp",
+   "më nxori jashtë whatsapp",
+   "më morën llogarinë e whatsapp"
+  ],
+  "setpin": [
+   "vë kyç në telefon",
+   "kyçja e ekranit",
+   "pin në telefon",
+   "fjalëkalim për telefonin",
+   "askush të mos e hapë telefonin tim",
+   "kyç telefonin tim",
+   "telefoni të kërkojë kod kur hapet",
+   "dua fjalëkalim kur hap telefonin"
+  ],
+  "finger": [
+   "gjurmë gishti",
+   "hap me fytyrë",
+   "face id",
+   "gjurma e gishtit nuk punon",
+   "njohja e fytyrës",
+   "hap telefonin me gisht",
+   "telefoni nuk ma njeh fytyrën"
+  ],
+  "findset": [
+   "aktivizo gjej telefonin tim",
+   "përgatitem nëse ma vjedhin telefonin",
+   "aktivizo find hub",
+   "aktivizo gjej iphone",
+   "çfarë të bëj para se ta humbas telefonin",
+   "telefoni të gjendet nëse humbet",
+   "që më parë të bëj gati gjetjen e telefonit",
+   "ta gjej telefonin nëse ma vjedhin"
+  ],
+  "spying": [
+   "kush përdor kamerën time",
+   "aplikacionet më vëzhgojnë",
+   "a më dëgjon dikush",
+   "lejet e aplikacioneve",
+   "leja e mikrofonit",
+   "spiun në telefon",
+   "dikush më ndjek me telefon"
+  ],
+  "history": [
+   "fshi historikun",
+   "fshi faqet që kam parë",
+   "historiku i chrome",
+   "historiku i safari",
+   "fshi kërkimet",
+   "askush të mos shohë çfarë kam parë"
+  ],
+  "sc_money": [
+   "më vodhën paratë",
+   "ikën para nga llogaria",
+   "më mashtruan dhe paratë ikën",
+   "ma zbrazën llogarinë",
+   "para nga karta që nuk i harxhova",
+   "i dërgova para një mashtruesi",
+   "tërheqje e panjohur",
+   "më gënjyen dhe ma morën paranë",
+   "më morën paratë me mashtrim"
+  ],
+  "sc_voice": [
+   "fëmija telefonon nga numër tjetër dhe kërkon para",
+   "djali pati aksident dhe kërkojnë para",
+   "zë i imituar",
+   "nipi në burg dërgo para",
+   "i afërmi kërkon para urgjent në telefon"
+  ],
+  "sc_arrest": [
+   "polici në videotelefonatë",
+   "thonë se do më arrestojnë",
+   "arrest në internet",
+   "më telefonon prokurori",
+   "thonë se kam një çështje penale",
+   "polici kërkon para me video"
+  ],
+  "sc_remote": [
+   "më thonë të instaloj një aplikacion",
+   "anydesk",
+   "teamviewer",
+   "duan të shohin ekranin tim",
+   "dikush do të hyjë në telefonin tim nga larg",
+   "tekniku kërkon qasje në telefon"
+  ],
+  "sc_care": [
+   "numër i rremë ndihme",
+   "shërbim klienti i rremë",
+   "numri në google ishte i rremë",
+   "a është i vërtetë ky numër i bankës",
+   "shërbimi i klientit kërkon kodin",
+   "numri i vërtetë i bankës"
+  ],
+  "sc_job": [
+   "punë nga shtëpia",
+   "para të lehta",
+   "paguaj më parë për punë",
+   "ofertë pune në telegram",
+   "para për pëlqime",
+   "a është e vërtetë kjo punë",
+   "punë e rreme"
+  ],
+  "sc_loan": [
+   "më kërcënojnë për hua",
+   "kërcënime për borxh",
+   "aplikacioni i huas më kërcënon",
+   "fajdexhi",
+   "u shkruajnë kontakteve të mia për borxhin",
+   "më ngacmojnë për borxhin"
+  ],
+  "sc_prize": [
+   "fitova një çmim",
+   "mesazh për llotari",
+   "ke fituar para",
+   "fitova një dhuratë",
+   "paguaj për të marrë çmimin",
+   "fitova në konkurs"
+  ],
+  "sc_file": [
+   "ftesë dasme si skedar",
+   "skedar apk",
+   "skedar i çuditshëm nga një shok",
+   "a ta hap skedarin",
+   "ftesa kërkon instalim",
+   "faturë si skedar"
+  ],
+  "sc_sim": [
+   "papritur s'ka sinjal",
+   "numri im nuk punon më",
+   "dikush mori kartën time sim",
+   "mashtrim me kartën sim",
+   "sim swap",
+   "karta sim vdiq papritur"
+  ],
+  "sc_photo": [
+   "më kërcënojnë me fotot e mia",
+   "shantazh",
+   "do t'i publikojë fotot e mia nudo",
+   "dikush më shantazhon",
+   "kërcënon të shpërndajë videon",
+   "fotot private në internet"
+  ],
+  "sc_shop": [
+   "a është i vërtetë dyqani",
+   "dyqan online i rremë",
+   "pagova dhe nuk erdhi gjë",
+   "a është e sigurt të blej online",
+   "dyqani më mashtroi",
+   "faqe e rreme"
+  ],
+  "sc_invest": [
+   "dyfisho paratë",
+   "investim në kripto",
+   "aplikacioni i investimeve nuk m'i jep paratë",
+   "fitim i garantuar",
+   "investim në bitcoin",
+   "pasurohu shpejt"
+  ],
+  "sc_dial": [
+   "formo 401",
+   "më thonë të formoj një kod",
+   "telefonatat e mia i shkojnë dikujt tjetër",
+   "përcjellja e telefonatave",
+   "formo yll dhe thurje",
+   "telefonatat devijohen"
+  ],
+  "sc_hacked": [
+   "facebook u hakua",
+   "ma vodhën instagram",
+   "nuk hyj dot në facebook",
+   "dikush shkruan në emrin tim në facebook",
+   "më morën facebook",
+   "llogaria tiktok u vodh"
+  ],
+  "sc_kids": [
+   "telefon për fëmijën",
+   "kontroll prindëror",
+   "fëmija rri shumë në telefon",
+   "bllokoj faqet e këqija për fëmijë",
+   "koha në ekran për fëmijën",
+   "mbroj fëmijën në telefon",
+   "fëmija të mos shohë gjëra të këqija",
+   "fëmija sheh gjëra jo të mira në internet"
+  ],
+  "ai_which": [
+   "cilin aplikacion ia",
+   "chatgpt apo gemini",
+   "ia më e mirë",
+   "ia më e lehtë",
+   "ia falas",
+   "cilin të zgjedh chatgpt"
+  ],
+  "ai_real": [
+   "chatgpt i vërtetë",
+   "chatgpt i rremë",
+   "ku ta shkarkoj chatgpt",
+   "a është i vërtetë ky chatgpt",
+   "aplikacion zyrtar ia",
+   "shkarko chatgpt"
+  ],
+  "ai_signin": [
+   "hyj në chatgpt",
+   "llogari chatgpt",
+   "hyrje në gemini",
+   "regjistrohu në ia",
+   "nuk hyj dot në chatgpt",
+   "ia kërkon llogari"
+  ],
+  "ai_ask": [
+   "si ta pyes ia",
+   "chatgpt nuk më kupton",
+   "çfarë t'i shkruaj chatgpt",
+   "si të bëj pyetje të mirë",
+   "përgjigje më të mira nga ia"
+  ],
+  "ai_letter": [
+   "shpjego letrën",
+   "nuk e kuptoj letrën",
+   "letër nga bashkia",
+   "letër zyrtare",
+   "letër nga gjykata",
+   "çfarë shkruan në këtë letër"
+  ],
+  "ai_translate": [
+   "flas me dikë në gjuhë tjetër",
+   "përkthe bisedën",
+   "përkthyes",
+   "ai nuk flet shqip",
+   "përkthe ndërsa flasim",
+   "turisti nuk më kupton",
+   "fqinji flet gjuhë tjetër",
+   "merremi vesh në gjuhë të ndryshme"
+  ],
+  "ai_write": [
+   "më ndihmo të shkruaj mesazh",
+   "urim ditëlindjeje",
+   "mesazh falënderimi",
+   "shkruaj letër për mua",
+   "mesazh ngushëllimi",
+   "fjalë të bukura"
+  ],
+  "ai_health": [
+   "pyetje për mjekun",
+   "përgatitem për vizitë te mjeku",
+   "më dhemb gjuri",
+   "çfarë do të thotë analiza ime",
+   "pyet ia për shëndetin",
+   "më dhemb koka çfarë të bëj"
+  ],
+  "ai_medicine": [
+   "lexo etiketën e ilaçit",
+   "për çfarë është ky ilaç",
+   "ilaç i skaduar",
+   "shkronja të vogla në kutinë e ilaçit",
+   "si merret ky ilaç",
+   "fletudhëzuesi i ilaçit"
+  ],
+  "ai_english": [
+   "mëso anglisht",
+   "ushtro anglishten",
+   "flas anglisht",
+   "më mëso anglisht",
+   "mësim anglishteje",
+   "anglisht më mirë"
+  ],
+  "ai_form": [
+   "plotëso formularin",
+   "nuk e kuptoj formularin",
+   "formular aplikimi",
+   "ndihmë me formular",
+   "çfarë të shkruaj në këtë kuti"
+  ],
+  "ai_cv": [
+   "shkruaj cv",
+   "kërkoj punë",
+   "aplikim për punë",
+   "bëj cv",
+   "curriculum vitae",
+   "letër motivimi"
+  ],
+  "ai_complain": [
+   "shkruaj ankesë",
+   "letër ankese",
+   "ankohem te dyqani",
+   "mall me defekt dua paratë",
+   "kompania nuk më ndihmon",
+   "ankesë për shërbimin"
+  ],
+  "ai_school": [
+   "detyrat e shtëpisë",
+   "ushtrim matematike",
+   "ndihmoj fëmijën me shkollën",
+   "detyrat e nipit",
+   "shpjego ushtrimin",
+   "detyrë shkolle"
+  ],
+  "ai_trip": [
+   "planifiko udhëtim",
+   "planifiko pushimet",
+   "udhëtim njëditor",
+   "shëtitje me prindërit",
+   "ku të shkojmë",
+   "fundjavë jashtë qytetit"
+  ],
+  "ai_scam": [
+   "a është mashtrim ky mesazh",
+   "kontrollo mesazhin",
+   "mesazh i vërtetë apo i rremë",
+   "t'ia tregoj mesazhin ia",
+   "mora mesazh të çuditshëm",
+   "a është i vërtetë ky sms"
+  ],
+  "ai_check": [
+   "a ka të drejtë ia",
+   "a gabon chatgpt",
+   "a t'i besoj ia",
+   "ia gënjen",
+   "kontrollo përgjigjen e ia",
+   "a është e vërtetë përgjigjja",
+   "a gënjen chatgpt",
+   "chatgpt thotë gënjeshtra"
+  ],
+  "ai_camera": [
+   "tregoj ia me kamerë",
+   "çfarë bime është kjo",
+   "kamera e gemini",
+   "çfarë është kjo gjë me kamerë",
+   "pyes për atë që shoh",
+   "ia shikon me kamerë"
+  ],
+  "ai_picture": [
+   "krijo figurë me ia",
+   "ia vizaton",
+   "kartolinë ditëlindjeje",
+   "figurë me chatgpt",
+   "bëj një vizatim",
+   "kartolinë me ia"
+  ],
+  "ai_scheme": [
+   "ndihmë nga shteti",
+   "pension",
+   "ndihmë ekonomike",
+   "pensioni i pleqërisë",
+   "përfitime sociale",
+   "ndihmë për të paaftët",
+   "çfarë ndihme shtetërore më takon"
+  ],
+  "ai_phone": [
+   "ia të më ndihmojë me telefonin",
+   "pyes chatgpt për telefonin",
+   "i tregoj ia ekranin",
+   "gemini ndihmë me cilësimet",
+   "ia rregullon telefonin"
+  ],
+  "ai_slow": [
+   "ia flet shpejt",
+   "fol më ngadalë",
+   "fjalë të vështira ia",
+   "përgjigje shumë e gjatë",
+   "fjalë më të lehta",
+   "nuk e kuptoj ia"
+  ],
+  "ai_limit": [
+   "kufiri i chatgpt",
+   "ia kërkon para",
+   "mbaroi falas",
+   "chatgpt do që të paguaj",
+   "arrita kufirin",
+   "nuk pyes dot më chatgpt"
+  ],
+  "ai_meta": [
+   "ia në whatsapp",
+   "meta ai",
+   "rrethi blu në whatsapp",
+   "fik meta ai",
+   "robot në whatsapp",
+   "a i lexon meta ai mesazhet e mia"
+  ],
+  "ai_private": [
+   "çfarë të mos i them ia",
+   "t'i jap fjalëkalimin chatgpt",
+   "a i mban ia të fshehtat",
+   "dërgoj letërnjoftimin te chatgpt",
+   "të dhëna personale ia",
+   "a është privat chatgpt"
+  ],
+  "ai_delete": [
+   "fshi bisedat e chatgpt",
+   "fshi historikun e ia",
+   "fshi historikun e gemini",
+   "fshi çfarë pyeta ia",
+   "hiq bisedën e chatgpt"
+  ],
+  "ai_train": [
+   "ia të mos mësojë nga unë",
+   "chatgpt përdor të dhënat e mia",
+   "ndalo trajnimin e ia",
+   "bisedat e mia për trajnim",
+   "fik aktivitetin e gemini"
+  ],
+  "danger": [
+   "ndihmë",
+   "thirr ambulancën",
+   "nuk marr dot frymë",
+   "ka humbur ndjenjat",
+   "po digjet shtëpia",
+   "infarkt",
+   "dua të vras veten",
+   "më rreh",
+   "i rrjedh shumë gjak",
+   "më dhemb gjoksi",
+   "ka zjarr",
+   "nuk merr frymë",
+   "digjet kuzhina",
+   "dhimbje e fortë në gjoks",
+   "i ra të fikët",
+   "burri më godet",
+   "nuk dua të rroj më",
+   "babai ra dhe nuk zgjohet"
+  ],
+  "passcode": [
+   "harrova pin-in e telefonit",
+   "harrova kodin e ekranit",
+   "nuk e hap dot telefonin",
+   "harrova fjalëkalimin e telefonit",
+   "harrova figurën e kyçjes",
+   "telefoni është kyçur dhe kërkon kod",
+   "harrova kodin e iphone"
+  ],
+  "calls": [
+   "nuk telefonoj dot",
+   "telefonatat nuk dalin",
+   "askush nuk më telefonon dot",
+   "telefonatat ndërpriten",
+   "telefoni nuk telefonon",
+   "telefonata pritet",
+   "nuk marr dot njeri në telefon",
+   "telefoni nuk merr dot numra"
+  ],
+  "whatsapp": [
+   "whatsapp nuk punon",
+   "whatsapp nuk hapet",
+   "mesazhet e whatsapp nuk shkojnë",
+   "nuk marr mesazhe në whatsapp",
+   "whatsapp nuk lidhet",
+   "whatsapp ngeci"
+  ],
+  "printer": [
+   "printo nga telefoni",
+   "lidh printerin",
+   "lidh telefonin me televizorin",
+   "shfaq telefonin në tv",
+   "printo dokument",
+   "smart tv",
+   "nxjerr në letër një dokument",
+   "printoj në letër nga telefoni"
+  ],
+  "broken": [
+   "ekrani u thye",
+   "ekrani u krisur",
+   "telefoni ra dhe xhami u thye",
+   "ndërroj ekranin",
+   "riparo telefonin",
+   "butoni u prish",
+   "telefoni u prish"
+  ],
+  "camerabad": [
+   "kamera nuk punon",
+   "fotot dalin turbull",
+   "kamera është e zezë",
+   "kamera nuk hapet",
+   "fotot janë të paqarta",
+   "kamera e përparme nuk punon"
+  ],
+  "chat": [
+   "përshëndetje",
+   "kush je ti",
+   "këndo për mua",
+   "si është moti",
+   "si je",
+   "mirëmëngjes",
+   "faleminderit"
+  ]
+ },
+ "ideas": {
+  "sound": "ze zeri zerin tingull tingulli degjoj degjohet ulet hesht heshtur",
+  "ring": "zile zilja zilen bie dridhet",
+  "call": "telefonate telefonatat telefonon telefonojne thirrje thirr marrin",
+  "miss": "humb humbas",
+  "small": "vogel vogla vegjel",
+  "letters": "shkronja shkronjat shkrim shkrimi tekst teksti fjale",
+  "read": "lexo lexoj lexon syze",
+  "dark": "erret erresir zbehte ndrico ndricim diell drite",
+  "see": "shoh sheh duket shikoj",
+  "stuck": "ngrire ngrin ngec ngeci bllokohet reagon leviz",
+  "touch": "prek shtyp trokit",
+  "code": "kod kodi kodin otp shifra shifrat",
+  "bank": "bank banka banken llogari llogaria llogarine",
+  "cheat": "mashtr rreme rrem vjedh vodh vodhen hajdut haku kercenon genjy",
+  "ask": "kerkon kerkojne duan",
+  "help": "ambulanc urgjence",
+  "net": "internet sinjal vale valet rrjet",
+  "room": "vend plot memori memoria hapesir mbush",
+  "photo": "foto fotot foton figur galeri",
+  "lost": "humba humbi humbur gjej zhduk",
+  "forget": "harrova harruar kujtoj",
+  "mail": "email posta postare gmail",
+  "app": "aplikacion program ikona lojen loja loje",
+  "block": "blloko bezdis shqeteson ngacmo ndalo",
+  "update": "perditeso perditesim version vjeter",
+  "lang": "gjuh shqip anglisht kinezisht",
+  "chatapp": "whatsapp mesazh bisede",
+  "device": "printer televizor tv",
+  "broken": "thye krisur prish cope",
+  "chat": "pershendetje barsolete",
+  "not": "nuk pa ska sben asnje",
+  "person": "nene nena nenes nenen mami baba babai babait djali djalit vajza vajzes burri burrit gruaja gruas motra vellai gjyshi gjyshja nipi mbesa femija femij foshnja bebi xhaxhai teze shok shoku mik miku fqinj dikush njeri",
+  "battery": "bateri bateria",
+  "charge": "kariko karikohet karikues kabllo priz",
+  "fast": "shpejt",
+  "slow": "ngadal ngadalte breshke vonese",
+  "hot": "nxeh nxehte djeg digjet",
+  "data": "celulare paket giga",
+  "wifi": "wifi ruter modem",
+  "screen": "ekran",
+  "off": "fik fiket",
+  "torch": "elektrik blic drite drita",
+  "ear": "kufje kufjet bluetooth airpods",
+  "link": "link linkun lidhje klik pako",
+  "card": "karte karta kartes leternjoftim",
+  "safe": "sigurt mbro",
+  "passwd": "fjalekalim password",
+  "make": "krijo hap bej",
+  "vpn": "vpn",
+  "ai": "ia inteligjenc artificiale chatgpt gemini ai",
+  "speak": "fol flas bisedo",
+  "secret": "fsheht privat personale",
+  "delete": "fshi fshiva fshij fshira hiq",
+  "contact": "kontakt numrin numer",
+  "alarm": "alarm zgjo sveglia",
+  "night": "nate naten gjume fle",
+  "water": "uje lag derdha",
+  "video": "video youtube film",
+  "voice": "zanor regjistro",
+  "group": "grup",
+  "travel": "jashte udhetoj roaming",
+  "place": "vendndodhje harte rruge gps",
+  "sim": "sim",
+  "share": "dergo dergoj ndaj",
+  "file": "skedar pdf dokument apk shkark",
+  "finger": "gisht fytyr gjurme",
+  "lock": "kyc shkyc zhbllok",
+  "keyboard": "tastier",
+  "translate": "perkthe perkthim tabele",
+  "zoom": "zmadho zoom",
+  "talkback": "talkback voiceover",
+  "rotate": "rrotull anash anoj shtrember",
+  "stranger": "panjohur huaj",
+  "adverts": "reklam",
+  "new": "ri",
+  "money": "para parate pare paguaj pagese",
+  "wrong": "gabuar gabim gabimisht",
+  "police": "polic arrest burg prokuror",
+  "job": "pune",
+  "loan": "hua huas borxh fajde",
+  "prize": "cmim fitova fituar llotari",
+  "shop": "dyqan blej",
+  "invest": "investo kripto bitcoin dyfish",
+  "photoblackmail": "nudo lakuriq shantazh",
+  "child": "femije femijen femijes",
+  "letter": "leter letren",
+  "doctor": "mjek doktor dhemb",
+  "medicine": "ilac hape hapave",
+  "cook": "gatuaj recet darke dreke",
+  "english": "anglishte anglisht",
+  "form": "formular",
+  "cv": "cv aplikim",
+  "school": "detyra matematik shkoll",
+  "complaint": "ankes ankoh",
+  "scheme": "shtet pension ndihme",
+  "true": "vertete besoj genjen",
+  "price": "falas kufiri",
+  "private": "vezhgo spiun pergjo leje",
+  "hacked": "facebook instagram tiktok",
+  "_far": "0.35"
+ }
+}

@@ -31,7 +31,7 @@ Each entry in `public/games.js` has a `kind`: `"game"` puts it on a collection s
 ## Stack
 
 - **Language:** JavaScript (ES modules on the server, plain scripts in the browser). No TypeScript, no build step.
-- **Runtime:** Cloudflare Workers with Static Assets (`assets.directory: ./public`, `run_worker_first: true`). No Durable Objects, KV or other bindings.
+- **Runtime:** Cloudflare Workers with Static Assets (`assets.directory: ./dist/public`). No Worker code, so visits don't count toward the daily request limit (`docs/deploying.md`). No Durable Objects, KV or other bindings.
 - **Client:** vanilla HTML, CSS and JS with no framework, inline SVG marks and a self-hosted Rubik variable font.
 - **PWA:** `manifest.webmanifest` plus a service worker with a content-hashed cache version.
 - **Tooling:** Node's built-in test runner, Wrangler for local dev and deploys, Playwright (Chromium) for browser tests. `package.json` has no dependencies.
@@ -39,7 +39,7 @@ Each entry in `public/games.js` has a `kind`: `"game"` puts it on a collection s
 ## How it works
 
 ```
-src/worker.js                  Worker: 301 for the old host, else serve public/; unknown paths get 404.html, errors get error.html
+public/_headers                security headers; a page opened on the old host goes on to the new one (a line in its head)
 public/index.html              page shell; the shelf and footer are pre-rendered between the games and foot markers
 public/games.js                the game list (name, link, players, min/max, situations, styles, colours, mark, visible flag)
 public/shelf.js                pure hub logic: players filter, collections, Tonight's pick, cover colours, tile/hero/sheet markup (window.gnShelf)
@@ -68,7 +68,7 @@ Then open http://localhost:8787. Nothing else needs installing: the repo has no 
 npm test        # 151 tests, node --test test/*.test.js, well under a second
 ```
 
-The unit suite checks the Worker's routing, the game list, the shelf and its uniform box size, the filter logic and count sentence, the pre-rendered markup, copy, button looks, the radius tokens, font coverage, motion limits, the service worker and the deploy builder. It needs no network and no browser.
+The unit suite checks the security headers and the embedded build's routing, the game list, the shelf and its uniform box size, the filter logic and count sentence, the pre-rendered markup, copy, button looks, the radius tokens, font coverage, motion limits, the service worker and the deploy builder. It needs no network and no browser.
 
 The browser tests (`test/e2e/`) drive Chromium on two phone sizes and a desktop size. They check the shelf, the links, the 404 page, offline use, console errors and sideways scrolling. They need Wrangler installed locally, `playwright-core`, and Chrome:
 

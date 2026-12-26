@@ -4,7 +4,7 @@ import { CARS } from './engine.js';
 const INK = '#14161f';
 const wheels = `<g class="ro-steel" fill="${INK}"><circle cx="13" cy="39" r="5"/><circle cx="35" cy="39" r="5"/></g>`;
 const bed = `<rect class="ro-steel" x="2" y="31" width="44" height="4" rx="1.5" fill="${INK}"/>`;
-const tag = (letter) => `<circle cx="24" cy="21" r="8.5" fill="#fff" stroke="${INK}" stroke-width="1.5"/><text x="24" y="25.2" text-anchor="middle" font-family="Geist,system-ui,sans-serif" font-weight="800" font-size="12" fill="${INK}">${letter}</text>`;
+const tag = (letter) => `<circle cx="24" cy="21" r="8.5" fill="#fff" stroke="${INK}" stroke-width="1.5"/><text x="24" y="25.2" text-anchor="middle" font-family="Rubik,system-ui,sans-serif" font-weight="800" font-size="12" fill="${INK}">${letter}</text>`;
 const paint = (d, fill) => `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
 
 const BODIES = [

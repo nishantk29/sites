@@ -1,6 +1,6 @@
 # Waystone design
 
-Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root.
+Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Rubik font here; run `npm run sync-kit` from the repo root.
 
 ## What this game sets
 
@@ -8,7 +8,7 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 | --- | --- |
 | `--f-accent` | `#8CC084` (the one primary action colour) |
 | `--f-on-accent` | `#0B0B0D` |
-| `--f-display-font` | `"Geist"` |
+| `--f-display-font` | `"Rubik"` |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css`; follows the system colour scheme, no toggle |
 
 ## Exceptions
@@ -32,3 +32,7 @@ The end screen is the same hillside with the seven raised waystones, each topped
 
 Motion, each thing once: a stone drops on to its pile, a raised waystone lifts away and the next comes up. Nothing moves
 when you only pick a stone, and nothing moves under reduced motion.
+
+## Title face (2026-12-25)
+
+Titles use Caudex, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

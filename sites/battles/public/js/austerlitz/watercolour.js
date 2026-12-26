@@ -3,8 +3,10 @@
 // lays out the land and air.js the smoke and mist.
 import { rng } from '../engine/timeline.js';
 import { project } from '../engine/camera.js';
+import { finely } from '../engine/finely.js';
+import { room } from '../engine/room.js';
 import { hourAt, at, FIRE, HOLES, PLACES, DURATION } from './battle.js';
-import { paintSheet, COLS, ROWS } from './trees.js';
+import { paintSheet, COLS, ROWS, SORT } from './trees.js';
 import { drawCountry } from './country.js';
 import { mountTroops } from './troops.js';
 import { trodden } from './ranks.js';
@@ -56,7 +58,7 @@ export function create(canvas, army) {
   const scene = { draw: (frame) => stage && stage(frame), onchange: null, ready: false };
   const img = new Image();
   img.onload = () => {
-    try { stage = build(gl, canvas, army, img, () => scene.onchange && scene.onchange()); scene.ready = true; } catch (e) { console.error(e); canvas.parentNode.classList.add('is-flat'); }
+    try { ({ draw: stage, heightAt: scene.heightAt, nameHeight: scene.nameHeight } = build(gl, canvas, army, img, () => scene.onchange && scene.onchange())); scene.ready = true; } catch (e) { console.error(e); canvas.parentNode.classList.add('is-flat'); }
     if (scene.onchange) scene.onchange();
   };
   img.onerror = () => canvas.parentNode.classList.add('is-flat');
@@ -182,7 +184,7 @@ function build(gl, canvas, army, img, redraw) {
     return it;
   };
   const wood = many(trees.length, (it) => { for (const [x, z, s, k] of trees) if (!isWet(x, z) && Math.abs(x) < 88 && Math.abs(z) < 88) it.add(x, heightAt(x, z) - 0.04, z, s * 1.2, k, k % 2 ? 1 : -1, 1, (x * 7.3 + z * 3.1) % 6); });
-  const birds = many(40), smoke = many(MOST), words = many(PLACES.length);
+  const turf = many(900), birds = many(40), smoke = many(MOST), words = many(PLACES.length);
 
   // Houses: a box and a ridge. The third set of numbers marks each triangle's inked edges.
   const homes = (() => {
@@ -206,7 +208,7 @@ function build(gl, canvas, army, img, redraw) {
     const c0 = document.createElement('canvas'); c0.width = 1024; c0.height = 1024; const c = c0.getContext('2d');
     c.textBaseline = 'middle'; c.lineJoin = 'round';
     labels.forEach((l, i) => {
-      c.font = `${l.kind === 'hill' ? 'italic ' : ''}400 ${l.kind === 'town' ? 36 : 32}px ${l.kind === 'hill' ? 'Literata' : 'Prata'}, serif`;
+      c.font = `${l.kind === 'hill' ? 'italic ' : ''}400 ${l.kind === 'town' ? 36 : 32}px ${l.kind === 'hill' ? 'Alegreya' : 'Prata'}, serif`;
       const x = (i % 3) * 340 + 8, y = Math.floor(i / 3) * 56 + 28; l.w = c.measureText(l.name).width + 16;
       c.strokeStyle = 'rgba(243,235,214,.92)'; c.lineWidth = 8; c.strokeText(l.name, x, y); c.fillStyle = '#33271f'; c.fillText(l.name, x, y);
       l.part = [(x - 8) / 1024, (y - 28) / 1024, l.w / 1024, 56 / 1024];
@@ -222,9 +224,11 @@ function build(gl, canvas, army, img, redraw) {
 
   // The picture is drawn on a hidden sheet with smoothed edges, then washed onto the paper.
   // Where frames come slowly the hidden sheet is made smaller; the paper itself always stays sharp.
-  let W = 0, H = 0, FW = 0, FH = 0, scale = 1, sheet = null, sheetTo = null, rough = null, colourBuf = null, depthBuf = null;
-  function resize() {
-    const w = Math.round(canvas.width * scale), h = Math.round(canvas.height * scale);
+  let W = 0, H = 0, FW = 0, FH = 0, sheet = null, sheetTo = null, rough = null, colourBuf = null, depthBuf = null;
+  const share = finely();
+  function resize(gap) {
+    // On a fine screen never less than one dot for each screen point.
+    const scale = share(gap, Math.min(0.75, Math.max(0.5, room(canvas).wide / canvas.width || 0.5))), w = Math.round(canvas.width * scale), h = Math.round(canvas.height * scale);
     if (W === w && H === h && FW === canvas.width) return;
     W = w; H = h; FW = canvas.width; FH = canvas.height; nameRatio = Math.max(1, FW / canvas.clientWidth || 1);
     for (const t of [sheet]) if (t) gl.deleteTexture(t);
@@ -241,9 +245,26 @@ function build(gl, canvas, army, img, redraw) {
   const troops = mountTroops(gl, { program, army, extras, heightAt, isWet, fires, taken: at, duration: DURATION });
   const air = weather({ fires, chimneys, heightAt });
   // Frost lies on the fields until boots break it: for each patch of ground, when that was and how thoroughly.
-  const TREAD = 250, tread = gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D, tread); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, TREAD, TREAD, 0, gl.RG, gl.UNSIGNED_BYTE, trodden(army, DURATION, TREAD)); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+  const TREAD = 250, tread = gl.createTexture(), trod = trodden(army, DURATION, TREAD);
+  gl.bindTexture(gl.TEXTURE_2D, tread); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, TREAD, TREAD, 0, gl.RG, gl.UNSIGNED_BYTE, trod); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+
+  // What lies underfoot near the reader: each patch of ground always grows the same thing, and little of it where men have marched.
+  const chanceAt = (i, j, k) => { const v = Math.sin(i * 127.1 + j * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
+  let grown = [1e9, 0, 0, 0, 0];
+  function grow([ex, , ez], [fx, , fz], t) {
+    if (Math.hypot(ex - grown[0], ez - grown[1]) < 0.3 && Math.hypot(fx - grown[2], fz - grown[3]) < 0.05 && Math.abs(t - grown[4]) < 1) return;   // hardly moved
+    grown = [ex, ez, fx, fz, t]; turf.n = 0; const R = 15, S = 0.5, now = (t / DURATION) * 255;
+    for (let j = Math.ceil((ez - R) / S); j * S < ez + R; j++) for (let i = Math.ceil((ex - R) / S); i * S < ex + R; i++) {
+      const luck = chanceAt(i, j, 1); if (luck > 0.42) continue;
+      const x = (i + chanceAt(i, j, 2)) * S, z = (j + chanceAt(i, j, 3)) * S, d = Math.hypot(x - ex, z - ez); if (d > R || d < 1.3 || (x - ex) * fx + (z - ez) * fz < 0) continue;
+      const cut = Math.sin(x * 0.31 + z * 0.17) + Math.sin(z * 0.43 - x * 0.09), k = (Math.round((z / 200 + 0.5) * TREAD) * TREAD + Math.round((x / 200 + 0.5) * TREAD)) * 2, worn = trod[k] < now ? trod[k + 1] / 255 : 0;
+      if (isWet(x, z) || luck < worn * 0.34) continue;
+      const kind = luck > 0.405 ? SORT.dock : luck < 0.05 + worn * 0.3 ? SORT.clod : cut > 0.1 ? SORT.stubble : SORT.grass;
+      turf.add(x, heightAt(x, z) - 0.01, z, (kind === SORT.dock ? 0.55 : kind === SORT.clod ? 0.2 : 0.3) * (0.65 + chanceAt(i, j, 4) * 0.7) * (1 - worn * 0.4) * Math.min(1, (R - d) / 5), kind, i & 1 ? 1 : -1, 1, (x + z) % 6);
+    }
+    turf.send();
+  }
 
   // Where the player's name tags stand, so place names can keep clear of them.
   const tagSizes = new WeakMap(); let tagWide = 0, tagEls = null;
@@ -259,12 +280,13 @@ function build(gl, canvas, army, img, redraw) {
     }
     return boxes;
   }
-  function letter(m, eye, away) {
+  function letter(m, eye, away, low) {
     // Names keep one size on the screen. Where two would touch, the later one in the list waits. The armies' tags come first.
     words.n = 0; const kept = tagBoxes(), size = (FW / nameRatio < 600 ? 0.46 : 0.54) * nameRatio;
     for (const l of labels) {
-      if (Math.hypot(l.x - eye[0], l.z - eye[2]) > away * 2.1) continue; // far places go unnamed
-      const p = project(m, l.x, l.y, l.z); if (!p) continue;
+      const far = Math.hypot(l.x - eye[0], l.z - eye[2]); if (far > away * (2.1 - 0.75 * low) || far < 9 * low) continue; // far places go unnamed
+      // From among the men a name stands just over the horizon, clear of their heads.
+      const level = low * Math.min(1, Math.max(0, (6 - (eye[1] - l.y)) / 3)), p = project(m, l.x, l.y + (eye[1] + far * 0.045 - l.y) * level, l.z); if (!p) continue;
       const w = l.w * size, h = 56 * size, x = p[0] * FW - w / 2, y = p[1] * FH - h;
       if (x < 12 * nameRatio || x + w > FW - 12 * nameRatio || y < 12 * nameRatio || y + h > FH - 12 * nameRatio) continue;
       if (kept.some((k) => x < k[0] + k[2] && x + w > k[0] && y < k[1] + k[3] * 0.7 && y + h * 0.7 > k[1])) continue;
@@ -273,28 +295,21 @@ function build(gl, canvas, army, img, redraw) {
     words.send();
   }
 
-  if (document.fonts) Promise.all([document.fonts.load('32px Prata'), document.fonts.load('italic 32px Literata')]).then(() => { writeNames(); redraw(); }, () => {});
+  if (document.fonts) Promise.all([document.fonts.load('32px Prata'), document.fonts.load('italic 32px Alegreya')]).then(() => { writeNames(); redraw(); }, () => {});
   const night = matchMedia('(prefers-color-scheme: dark)');
-  let shadeHour = -1, tagsWere = '', lastClock = -1, lastNow = 0, slow = 0, frames = 0;
-  function pace(clock) {
-    const now = performance.now(), ms = now - lastNow; lastNow = now;
-    if (clock === lastClock) return;
-    lastClock = clock; slow += Math.min(ms, 500); frames++;
-    if (frames < 45 && (slow < 2500 || frames < 5)) return;
-    if (slow / frames > 26 && scale > 0.5) scale = Math.max(0.5, scale - (slow / frames > 60 ? 0.25 : 0.15));
-    slow = frames = 0;
-  }
+  let stood = [0, 90, 0], shadeHour = -1, tagsWere = '';
 
-  function draw({ t, clock, viewProj, eye, cam }) {
-    const away = eye[1] / Math.sin(cam.pitch);
-    pace(clock); resize();
+  function draw({ t, clock, viewProj, eye, cam, gap }) {
+    const away = Math.max(30, cam.dist, eye[1] / Math.sin(Math.max(0.06, cam.pitch)));
+    resize(gap); stood = eye;
     const hour = hourAt(t), sun = sunAt(hour), [sunTint, shadeTint, haze, skyTop, day, glare] = mixAt(LIGHT, hour), [top, mistThick] = mixAt(MIST, hour);
     const f = [viewProj[3], viewProj[7], viewProj[11]], fl = Math.hypot(...f); for (let i = 0; i < 3; i++) f[i] /= fl;
     const rl = Math.hypot(f[0], f[2]) || 1, right = [-f[2] / rl, 0, f[0] / rl], up = [-right[2] * f[1], right[2] * f[0] - right[0] * f[2], right[0] * f[1]];
     const theme = document.documentElement.dataset.theme, dim = theme === 'dark' || (theme !== 'light' && night.matches) ? 0.84 : 1;
     const holes = new Float32Array(28); HOLES.forEach(([h, x, z, r], i) => holes.set([x, z, r * Math.min(1, Math.max(0, (hour - h) / 0.12)), 0], i * 4));
     const patchy = Math.max(0, 1 - Math.abs(hour - 9.02) / 0.22);
-    const all = { chance, vp: viewProj, eye, sun, sunTint, shadeTint, haze, skyTop, day, paper: PAPER, land, ground, high, shade: shadeTex, art, right, up, sheet: [COLS, ROWS], holes, tread, now: t / DURATION, time: t, tick: clock, frost: mixAt(FROST, hour)[0], crack: Math.min(1, Math.max(0, (hour - 15.1) / 0.6)),
+    const low = Math.min(1, Math.max(0, (7 - (eye[1] - heightAt(eye[0], eye[2]))) / 3)); if (low > 0) grow(eye, f, t); else { turf.n = 0; grown[0] = 1e9; }
+    const all = { chance, low, vp: viewProj, eye, sun, sunTint, shadeTint, haze, skyTop, day, paper: PAPER, land, ground, high, shade: shadeTex, art, right, up, sheet: [COLS, ROWS], holes, tread, now: t / DURATION, time: t, tick: clock, frost: mixAt(FROST, hour)[0], crack: Math.min(1, Math.max(0, (hour - 15.1) / 0.6)),
       mistTop: lift(top), mistThick, patchy, drift: clock * 0.012 + t * 0.006, mistLight: haze.map((v, i) => Math.min(1.02, v * 0.72 + sunTint[i] * 0.28)), mistShade: shadeTint.map((v, i) => v * 0.55 + haze[i] * 0.42), aspect: W / H, ahead: f,
       // The drawn sun is lower than the one that casts the shadows: about where it stood.
       toSun: lowSun(sun), glow: GLOW.map((v) => v * glare), reach: Math.min(150, Math.max(58, away * 1.05)), cloudy: 0.85,
@@ -303,7 +318,7 @@ function build(gl, canvas, army, img, redraw) {
 
     if (Math.abs(hour - shadeHour) > 0.01) { shadeHour = hour; gl.bindFramebuffer(gl.FRAMEBUFFER, shadeTo); gl.viewport(0, 0, 256, 256); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); P.shade.set(all); cover(); }
     const open = HOLES.filter(([h]) => hour > h).map(([h, x, z, r]) => [x, z, r * Math.min(1, (hour - h) / 0.12) + 0.6]);
-    const shots = troops.muster(t, viewProj, H, open); air.fill(smoke, t, clock, f, eye, troops.shots, shots, [all.mistTop, mistThick], (hour - 16) / 0.6); air.crows(birds, clock, eye); letter(viewProj, eye, away);
+    const shots = troops.muster(t, viewProj, H, open); if (troops.waiting) redraw(); air.fill(smoke, t, clock, f, eye, troops.shots, shots, [all.mistTop, mistThick], (hour - 16) / 0.6); air.crows(birds, clock, eye); letter(viewProj, eye, away, low);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, rough); gl.viewport(0, 0, W, H); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.depthMask(true);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
@@ -317,7 +332,7 @@ function build(gl, canvas, army, img, redraw) {
     troops.draw(all, 1); P.tree.set({ ...all, casts: 1 }); wood.draw();
     gl.disable(gl.STENCIL_TEST); gl.depthMask(true); gl.disable(gl.BLEND);
     troops.draw(all, 0);
-    gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); P.tree.set(all); wood.draw(); birds.draw();
+    gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); P.tree.set(all); wood.draw(); turf.draw(); birds.draw();
     gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.enable(gl.BLEND); gl.depthMask(false);
     P.smoke.set(all); smoke.draw();
     gl.depthMask(true); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
@@ -328,5 +343,12 @@ function build(gl, canvas, army, img, redraw) {
     // When the tags have moved since, one more drawing lets the place names step aside (this matters when nothing else moves).
     requestAnimationFrame(() => { const now = tagBoxes().join(); if (now !== tagsWere) { tagsWere = now; redraw(); } });
   }
-  return draw;
+  // How high an army's name stands: over its heads, and for one some way off over the horizon too, so that it doesn't lie on
+  // the men in front. From among the men, whoever is too far off to make out goes unnamed.
+  function nameHeight(unit, x, z) {
+    const over = heightAt(x, z) + (unit.horse ? 3 : 2.4), far = Math.hypot(x - stood[0], z - stood[2]), down = stood[1] - heightAt(stood[0], stood[2]);
+    if (down > 6 || stood[1] - over > 5) return over;
+    return far > 30 ? null : far > 9 ? Math.max(over, stood[1] + far * 0.06) : over;
+  }
+  return { draw, heightAt, nameHeight };
 }

@@ -45,15 +45,24 @@
         ]
       },
       {
-        "name": "Literata (typeface)",
+        "name": "Alegreya (typeface for reading)",
         "licence": "SIL Open Font License 1.1",
-        "url": "https://github.com/googlefonts/literata",
+        "url": "https://fontsource.org/fonts/alegreya",
         "files": [
-          "public/fonts/literata-latin-400-normal.woff2",
-          "public/fonts/literata-latin-400-italic.woff2",
-          "public/fonts/literata-latin-600-normal.woff2",
-          "public/fonts/literata-macron-400-normal.woff2",
-          "public/fonts/literata-OFL.txt"
+          "public/fonts/alegreya-latin-400-normal.woff2",
+          "public/fonts/alegreya-latin-400-italic.woff2",
+          "public/fonts/alegreya-latin-600-normal.woff2",
+          "public/fonts/alegreya-macron-400-normal.woff2",
+          "public/fonts/alegreya-OFL.txt"
+        ]
+      },
+      {
+        "name": "Grenze (typeface for the site's title)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fontsource.org/fonts/grenze",
+        "files": [
+          "public/fonts/grenze-latin-800-normal.woff2",
+          "public/fonts/grenze-OFL.txt"
         ]
       },
       {
@@ -109,15 +118,6 @@
         "files": [
           "public/fonts/aref-ruqaa-latin-700-normal.woff2",
           "public/fonts/aref-ruqaa-OFL.txt"
-        ]
-      },
-      {
-        "name": "Noto Nastaliq Urdu (typeface, cut down to the few words written in First Panipat's picture)",
-        "licence": "SIL Open Font License 1.1",
-        "url": "https://github.com/notofonts/nastaliq",
-        "files": [
-          "public/fonts/noto-nastaliq-urdu-panipat.woff2",
-          "public/fonts/noto-nastaliq-urdu-OFL.txt"
         ]
       },
       {

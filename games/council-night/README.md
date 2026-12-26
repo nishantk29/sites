@@ -104,7 +104,7 @@ Actions workflow is in `docs/github-workflows/deploy.yml`. See [docs/deploying.m
 ## Credits
 
 - An original game in the hidden-role policy family. The names, wording and art are its own.
-- Font: Geist (SIL OFL 1.1) from the Game Night kit, on every page including the printable cards.
+- Font: Rubik (SIL OFL 1.1) from the Game Night kit, on every page including the printable cards.
 - Interface icons: [Phosphor](https://phosphoricons.com) (MIT).
 - Sister apps: [Mafia Night](https://mafianight.hatethespurs.com) and [Quest Night](https://questnight.hatethespurs.com).
 

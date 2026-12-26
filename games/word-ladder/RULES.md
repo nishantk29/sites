@@ -1,4 +1,4 @@
-# Word ladder rules
+# Word Ladder rules
 
 - The ladder starts on the start word and must end on the end word.
 - Each step changes exactly one letter, keeping the other three in place.

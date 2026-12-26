@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { ARROWS } from '../tools/web/src/bt-arrows.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const dir = path.join(here, '../public/how/battery');
@@ -69,11 +70,18 @@ test('it draws less when frames come slowly', () => {
 });
 
 test('the controls exist, are labelled and big enough to tap', () => {
-  for (const id of ['gt-play', 'gt-reset']) assert.match(html, new RegExp(`id="${id}" aria-label="[^"]+"`), id);
-  assert.match(html, /Speed <input type="range" id="gt-speed"/);
-  for (const id of ['gt-play', 'gt-reset']) assert.match(html, new RegExp(`class="nk-btn nk-btn--(primary|secondary)" id="${id}"`), `${id} is a shared button, 52px tall`);
+  for (const id of ['gt-back', 'gt-next', 'gt-play']) assert.match(html, new RegExp(`class="nk-btn nk-btn--(primary|secondary)" id="${id}"`), `${id} is a shared button, 52px tall`);
   assert.equal((html.match(/nk-btn--primary/g) || []).length, 1, 'one primary button');
-  assert.match(css, /\.gt-speed input\{[^}]*min-height:var\(--control-h\)/);
+});
+
+test('every step says what to watch, and its arrows can be drawn', async () => {
+  const steps = [...html.matchAll(/<section class="gt-step[^"]*"[^>]*data-shot="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)];
+  assert.ok(steps.length > 5);
+  for (const [, shot, body] of steps) if (shot !== 'intro') assert.match(body, /<\/h2>\s*<p class="gt-watch"><strong>Watch:<\/strong> [^<]+\.<\/p>/, shot);
+  for (const [shot, list] of Object.entries(ARROWS)) {
+    assert.ok(steps.some((s) => s[1] === shot), `${shot} is a step on the page`);
+    assert.ok(list.length <= 3, `${shot} has few enough arrows to follow`);
+  }
 });
 
 test('motion respects reduced motion and never runs forever', () => {

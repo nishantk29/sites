@@ -43,7 +43,9 @@
         "kind": "library"
       }
     ],
-    "reusedCode": [],
+    "reusedCode": [
+      {"name": "Chango (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/chango", "files": ["games/eights-wild/public/fonts/chango.woff2"]}
+    ],
     "note": "An original set of rules for a shedding card game for two to six players. The name and the rules are ours. Cards and the shuffle come from the card-table kit."
   },
   "template": {

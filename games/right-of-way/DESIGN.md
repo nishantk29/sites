@@ -1,6 +1,6 @@
 # Right of Way design
 
-Menus, home, help and the top bar use the Game Night family kit (`packages/game-kit`). Don't edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root.
+Menus, home, help and the top bar use the Game Night family kit (`packages/game-kit`). Don't edit `public/family.css` or the Rubik font here; run `npm run sync-kit` from the repo root.
 
 ## What this game sets
 
@@ -25,3 +25,7 @@ The Burj Khalifa is not in the city, the art, the title or any share picture. It
 ## Drawing
 
 Our own small WebGL 2 renderer (`public/js/draw/`), no library.
+
+## Title face (2026-12-25)
+
+Titles use El Messiri, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

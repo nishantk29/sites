@@ -3,7 +3,7 @@
 :root{
   --f-accent:#8CC084;
   --f-on-accent:#111113;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Caudex","Rubik",system-ui,sans-serif;
   --f-bg:#ECF6ED;
   --f-ink:#123016;
   color-scheme:light;
@@ -162,3 +162,6 @@
 
 /* The table look: Waystone wears a moss green at the top and the foot (table.css). */
 body.f-std{--f-band:#244228}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Caudex";src:url("/fonts/caudex.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

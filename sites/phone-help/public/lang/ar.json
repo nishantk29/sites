@@ -106,6 +106,8 @@
   "danger.call": "اتصل على {number} لطلب النجدة.",
   "place.title": "اللغة والبلد",
   "place.language": "اللغة",
+  "place.search": "ابحث عن لغة",
+  "place.close": "إغلاق",
   "place.country": "البلد",
   "place.in": "الهند",
   "place.ae": "الإمارات العربية المتحدة",

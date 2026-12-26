@@ -106,6 +106,8 @@
   "danger.call": "فوری مدد کے لیے {number} پر کال کریں۔",
   "place.title": "زبان اور ملک",
   "place.language": "زبان",
+  "place.search": "زبان تلاش کریں",
+  "place.close": "بند کریں",
   "place.country": "ملک",
   "place.in": "انڈیا",
   "place.ae": "متحدہ عرب امارات (UAE)",

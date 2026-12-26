@@ -1,4 +1,4 @@
-// Word ladder UI. The rules and puzzles live in engine.js; this file draws the ladder and keeps the saved game.
+// Word Ladder UI. The rules and puzzles live in engine.js; this file draws the ladder and keeps the saved game.
 // Screens: home (kit template), play (the ladder, with the word to reach on its top rung, the current word as four tiles and the words so far; then a letter pad).
 // A step is two taps: the letter to change, then its new letter. No phone keyboard ever opens.
 // The daily puzzle comes first; practice is unlimited.
@@ -262,7 +262,7 @@ const screens = {
     const streak = readJson('wordladder.streak', null)?.count || 0;
     const primary = resume || { label: done ? 'View today’s result' : 'Today’s ladder', act: 'today' };
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
-      title: 'Word ladder',
+      title: 'Word Ladder',
       tagline: 'Change one letter at a time, from one word to another. Every step must be a real word.',
       players: streak ? `Daily ladder, ${streak}-day streak` : 'Daily ladder, and practice',
       primary,

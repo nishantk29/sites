@@ -4,14 +4,24 @@ import { view, project } from './camera.js';
 import { buildArmy, poseAt, chapterAt } from './timeline.js';
 
 // closest and farthest bound how near the visitor may zoom; lowest and highest bound the tilt (radians from the ground).
-// A battle whose own shots go nearer or lower than the defaults passes its own limits.
+// A battle whose own shots go nearer or lower than the defaults passes its own limits. `keen` is how quickly the camera closes
+// on its shot; a battle that works out every frame of its own camera (glide.js) passes a high number. `wide` is for a battle
+// seen from among the men: the view over the whole field that Farther draws back and up to. Closer comes down the same way.
 // How far down a label must go to sit on none of those already placed. Highest first, so a step never lands on one already passed.
 export function clearOf(placed, { x, y, w, h }) {
   for (const q of placed.toSorted((a, b) => a.y - b.y)) if (x < q.x + q.w && x + w > q.x && y < q.y + q.h && y + h > q.y) y = q.y + q.h + 2;
   return y;
 }
 
-export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closest = 45, farthest = 290, lowest = 0.4, highest = 1.5 }) {
+/** Moves a camera to a new distance, in step with how much of the way to the wide view that is. */
+export function drawBack(cam, dist, wide) {
+  const part = (d) => { const u = Math.min(1, Math.max(0, Math.log(d / 8) / Math.log(wide.dist / 8))); return u * u * (3 - 2 * u) * 0.98; };
+  const k = (1 - part(dist)) / (1 - part(cam.dist)), to = (name, end) => { cam[name] = end + (cam[name] - end) * k; };
+  to('x', wide.x); to('z', wide.z); to('pitch', wide.pitch); if (cam.y !== undefined) to('y', wide.y ?? 0);
+  cam.dist = dist;
+}
+
+export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null, seed, closest = 45, farthest = wide ? wide.dist : 290, lowest = 0.4, highest = 1.5, keen = 1.2 }) {
   const { UNITS, CHAPTERS, DURATION, MEN_PER_FIGURE, PACE = [] } = battle;
   const SHOTS = shots, WHOLE = whole;
   // How fast battle time runs: 1, or slower inside a battle's slow moments ({ t0, t1, rate }), eased in and out so it never lurches.
@@ -35,7 +45,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   const army = buildArmy(UNITS, seed);
-  let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, visible = true;
+  let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, again = false, visible = true;
   let cam = { ...(still.matches ? SHOTS[0] : WHOLE) };
   let auto = true, shift = 0, lift = 0, covered = () => false;
 
@@ -57,14 +67,20 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       el.firstChild.textContent = u.label;
       el.lastChild.textContent = u.who || '';
       labelBox.append(el);
-      return { u, el };
+      // Everyone who falls, in order, so that counting who is left does not go through the whole army in every frame.
+      return { u, el, lost: u.figures.map((f) => f.falls).filter(Number.isFinite).sort((a, b) => a - b), size: null, push: null };
     });
+    // Sizes are asked of the page once and kept: asking in every frame makes it lay itself out in every frame.
+    let stageW = 0, stageH = 0;
+    const forget = () => { for (const tag of tags) tag.size = null; dirty = true; };
+    document.fonts?.ready.then(forget); document.fonts?.addEventListener?.('loadingdone', forget);
 
     function resize() {
       // Heavier art asks for fewer points to draw, so that it keeps moving smoothly on a phone.
       const r = Math.min(scene.maxRatio || 2, devicePixelRatio || 1);
-      canvas.width = Math.round(stage.clientWidth * r);
-      canvas.height = Math.round(stage.clientHeight * r);
+      stageW = stage.clientWidth; stageH = stage.clientHeight; forget();
+      canvas.width = Math.round(stageW * r);
+      canvas.height = Math.round(stageH * r);
       shift = Number(getComputedStyle(stage).getPropertyValue('--picture-shift')) || 0;
       lift = Number(getComputedStyle(stage).getPropertyValue('--picture-lift')) || 0;
       dirty = true;
@@ -76,7 +92,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
     function draw(now) {
       requestAnimationFrame(draw);
       // Battle time follows the real clock even on a slow device; the cap only covers a tab that was away.
-      const dt = Math.min(0.25, (now - last) / 1000 || 0);
+      const gap = now - last || 0, dt = Math.min(0.25, gap / 1000);
       last = now;
       if (!visible || document.hidden) return;
       const moving = !still.matches;
@@ -89,13 +105,14 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       }
       if (auto) {
         const goal = shotAt(chapterAt(CHAPTERS, t));
-        const k = moving ? 1 - Math.exp(-dt * 1.2) : 1;
+        const k = moving ? 1 - Math.exp(-dt * keen) : 1;
         for (const key in goal) cam[key] += (goal[key] - cam[key]) * k;
       }
       // A page that lays another picture over the whole stage can say so, and the stage skips drawing what is hidden. With
       // motion turned off it keeps asking, so that the picture underneath is right when the other one lifts.
-      if (covered() || (still.matches && !playing && !dirty)) return;
-      dirty = false;
+      // Such a picture is drawn twice: WebKit may keep a single drawing back until the next one, and show the step before.
+      if (covered() || (still.matches && !playing && !dirty && !again)) return;
+      again = dirty; dirty = false;
       // While the camera follows the action it also drifts a little from side to side, so the picture is never quite still.
       const drift = auto ? Math.sin(clock * 0.17) * 0.035 : 0;
       const { viewProj, eye } = view(drift ? { ...cam, yaw: cam.yaw + drift } : cam, canvas.width / canvas.height);
@@ -103,27 +120,29 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
       if (shift) for (let i = 0; i < 16; i += 4) viewProj[i] += shift * viewProj[i + 3];
       // --picture-lift moves the view down, so that a low camera shows the sky.
       if (lift) for (let i = 0; i < 16; i += 4) viewProj[i + 1] -= lift * viewProj[i + 3];
-      scene.draw({ t, clock, viewProj, eye, cam, duration: DURATION });
+      scene.draw({ t, clock, viewProj, eye, cam, gap, duration: DURATION });
       label(viewProj);
     }
 
     function label(m) {
-      const w = stage.clientWidth, h = stage.clientHeight;
-      const placed = [];
-      const focus = CHAPTERS[chapterAt(CHAPTERS, t)].focus;
-      for (const { u, el } of tags) {
-        const pose = poseAt(u.keys, t);
-        const left = u.figures.filter((f) => f.falls > t).length / u.figures.length;
-        const p = names.checked && left > 0.3 && (!focus || focus.includes(u.id)) && project(m, pose.x + u.tag[0], 3, pose.z + u.tag[1]);
-        const shown = p && p[0] > 0.02 && p[0] < 0.98 && p[1] > 0.04 && p[1] < 0.97;
-        el.hidden = !shown;
-        if (!shown) continue;
-        const bw = el.offsetWidth, bh = el.offsetHeight;
-        let x = Math.min(w - bw - 4, Math.max(4, p[0] * w - bw / 2));
-        let y = p[1] * h - bh;
-        y = clearOf(placed, { x, y, w: bw, h: bh });
+      const w = stageW, h = stageH, placed = [], focus = CHAPTERS[chapterAt(CHAPTERS, t)].focus;
+      for (const tag of tags) {
+        const { u, el, lost } = tag;
+        let gone = 0; while (gone < lost.length && lost[gone] <= t) gone++;
+        const left = 1 - gone / u.figures.length, named = names.checked && left > (scene.nameAt ? 0 : 0.3) && (!focus || focus.includes(u.id));
+        // A scene whose places are not those of the map says itself where a name goes, or null for a unit out of the picture.
+        const spot = named && scene.nameAt ? scene.nameAt(u, t) : null, pose = named && !spot ? poseAt(u.keys, t) : null, x0 = spot ? spot[0] : named ? pose.x + u.tag[0] : 0, z0 = spot ? spot[2] : named ? pose.z + u.tag[1] : 0;
+        const high = !named || (scene.nameAt && !spot) ? null : spot ? spot[1] : scene.nameHeight ? scene.nameHeight(u, x0, z0) : 3;   // null: a scene may leave a unit unnamed
+        const p = high !== null && project(m, x0, high, z0);
+        const shown = Boolean(p && p[0] > 0.02 && p[0] < 0.98 && p[1] > 0.04 && p[1] < 0.97);
+        if (el.hidden === shown) el.hidden = !shown;
+        if (!shown) { tag.push = null; continue; }
+        const [bw, bh] = tag.size ??= [el.offsetWidth, el.offsetHeight];
+        const x = Math.min(w - bw - 4, Math.max(4, p[0] * w - bw / 2)), own = p[1] * h - bh, y = clearOf(placed, { x, y: own, w: bw, h: bh });
         placed.push({ x, y, w: bw, h: bh });
-        el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+        // A name that has to step out of another's way slides there while the battle runs.
+        tag.push = tag.push === null || !playing ? y - own : tag.push + (y - own - tag.push) * 0.15;
+        el.style.transform = `translate(${Math.round(x)}px, ${Math.round(own + tag.push)}px)`;
       }
     }
 
@@ -133,7 +152,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], seed, closes
     const fingers = new Map();
     let spread = 0, turning = false, from = [0, 0];
     const own = () => { auto = false; follow.setAttribute('aria-pressed', 'false'); dirty = true; };
-    const zoom = (by) => { own(); cam.dist = Math.min(farthest, Math.max(closest, cam.dist * by)); };
+    const zoom = (by) => { own(); const dist = Math.min(farthest, Math.max(closest, cam.dist * by)); if (wide) drawBack(cam, dist, wide); else cam.dist = dist; };
     canvas.addEventListener('pointerdown', (e) => {
       canvas.setPointerCapture(e.pointerId);
       fingers.set(e.pointerId, [e.clientX, e.clientY]);

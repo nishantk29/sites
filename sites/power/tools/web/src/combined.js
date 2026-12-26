@@ -8,6 +8,7 @@ import { makeFlow, gasPath, place, stageOf } from './flow.js';
 import { LOOK, COATED, HEAT, canFlames } from './gas.js';
 import { N, HR, MODS, TUBE, CHIM, ST, CROSS, STEAM_PIPE, WATER_PIPE, PLANT_LOOK, buildPlant } from './cc-scene.js';
 import { SHOTS } from './cc-shots.js';
+import { ARROWS } from './cc-arrows.js';
 
 // what a part is called when you point at it, and the step that explains it
 const NAMES = {
@@ -124,7 +125,7 @@ run({
   coated: new Set([...COATED, N.WATER, N.STPAINT]),
   heat: { ...HEAT, [N.TUBEHOT]: 0.3, [N.TUBEWARM]: 0.07, [N.LINEHOT]: 0.16 },
   glows: new Set([N.TUBEHOT, N.TUBEWARM, N.LINEHOT]), // hot whenever the plant runs, cover on or off
-  names: NAMES, stepOf: STEP_OF, shots: SHOTS, pieces,
+  names: NAMES, stepOf: STEP_OF, shots: SHOTS, arrows: ARROWS, pieces,
   move(p) {
     if (GAS.has(p.part)) return [-4, 0, 0];
     if (p.part === 'hrsg' && p.layer === 'case') return [0, 9, 0];
@@ -139,7 +140,7 @@ run({
     { at: [2.4, 1.6, 2.2], hex: 0xff7a2a, reach: 9, power: 8 }, { at: [5.2, 0.4, 2.4], hex: 0xff9a40, reach: 8, power: 5 },
     { at: [12.4, 2.4, 1.2], hex: 0xff8436, reach: 13, power: 7, always: true },
   ],
-  flows: (small) => [makeFlow(small ? 1700 : 4600, gas), makeFlow(small ? 500 : 1300, loop, 13)],
+  flows: (small) => [makeFlow(small ? 510 : 1380, gas), makeFlow(small ? 150 : 390, loop, 13)],
   plume: { at: [CHIM.x, CHIM.y1, 0], part: 'stack', pale: true },
   light: { at: [-12, 46, 36], to: [5, 0, 2.5], angle: 0.74, far: 140 },
   span: [-34, 44],

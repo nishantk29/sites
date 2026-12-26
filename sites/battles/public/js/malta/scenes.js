@@ -3,11 +3,11 @@
 import { ground, heightAt, isLand, keepTo } from './harbour.js';
 import { CAMPS, FLAGS, LAST_BURN, MINE, STAKES, TOWER, TRENCHES, nightAt, ruinAt } from './battle.js';
 import { DO } from './limbs.js';
-import { BOAT, TALL } from './crowd.js';
+import { BOAT, TALL, afloat } from './crowd.js';
 import { chance, clamp, ease, rgb, set } from './tools.js';
 import { rng } from '../engine/timeline.js';
 
-const LINEN = set('#e4d6b5', '#cdb88e', '#efe3c4', '#b7a27a'), CLOTH = set('#a6452f', '#52738a', '#6f8455', '#cf9b41', '#7d4b56'), TRIM = set('#a6452f', '#5b7c93', '#6f8455', '#cf9b41'), RED = set('#ad3d2b', '#98352a', '#443a38'), STEEL = rgb('#9aa1a3'), BLUE = set('#3f6f96', '#487ba1');
+const LINEN = set('#e4d6b5', '#cdb88e', '#efe3c4', '#b7a27a'), CLOTH = set('#a6452f', '#52738a', '#6f8455', '#cf9b41', '#7d4b56'), TRIM = set('#a6452f', '#5b7c93', '#6f8455', '#cf9b41'), RED = set('#ad3d2b', '#98352a', '#443a38'), STEEL = rgb('#9aa1a3'), BLUE = set('#3f6f96', '#487ba1'), ABOARD = { kinds: ['volunteer', 'sipahi', 'janissary'], a: CLOTH, b: TRIM };
 
 /** A way people walk, over and over: gives each a place, a facing and a stride that matches the ground covered. */
 function road(points) {
@@ -104,15 +104,13 @@ export function makeScenes(cast) {
     for (const [x, z, a] of [[24.2, 5.8, 2.7], [26, 11.6, 2.65], [27.8, 15.4, 2.75]]) prop('galley', x, Math.sin(clock * 0.8 + x) * 0.04, z, a, 4.3, { a: RED[0], b: rgb('#ece0c4'), stride: 0, phase: x });
     if (t > STAKES) stakes.forEach(([x, z], i) => { prop('stake', x, 0, z, i, 1.35 * ease((t - STAKES - i * 0.04) / 0.6)); const n = stakes[i + 1]; if (n && i % 11 !== 10) prop('rope', x, 0.62, z, Math.atan2(n[0] - x, z - n[1]), Math.hypot(n[0] - x, n[1] - z) * ease((t - STAKES - 2) / 1), {}); });
     // Small craft about their business: into harbour ahead of the fleet, then between the two towns behind the chain.
-    const row = (x, z, turn, k, i, soldiers) => { if (k <= 0.02) return; prop(soldiers ? 'boat' : 'skiff', x, Math.sin(clock * 1.2 + i) * 0.04, z, turn, BOAT * k, { phase: clock * 3.8 + i, stride: 1, a: soldiers ? CLOTH[1] : LINEN[0], b: CLOTH[i % 5] }); prop('wake', x, 0.05, z, turn, BOAT * 0.85 * k, { phase: i }); if (night > 0.1) torch(x, 1.1, z, 0.16, i, night * 0.7); };
+    const row = (x, z, turn, k, i, soldiers) => { if (k <= 0.02) return; afloat(cast, x, Math.sin(clock * 1.2 + i) * 0.04, z, turn, BOAT * k, { phase: clock * 3.8 + i, stride: 1, a: soldiers ? CLOTH[1] : LINEN[0], b: CLOTH[i % 5] }, soldiers && ABOARD, i); prop('wake', x, 0.05, z, turn, BOAT * 0.85 * k, { phase: i }); if (night > 0.1) torch(x, 1.1, z, 0.16, i, night * 0.7); };
     if (t < 17) for (let i = 0; i < 6; i++) { const d = (clock * 0.85 + i * 5.3) % 32, u = d / 32; row(41 - u * 9 + (i % 2) * 2.4, -52 + u * 36, Math.PI + 0.25, ease(u * 8) * ease((1 - u) * 8), i); }
     for (let i = 0; i < 4; i++) { const u = (clock * 0.05 + i / 4) % 1, go = u < 0.5, v = go ? u * 2 : 2 - u * 2; row(23.6 + v * 4.4, 9.8 + i * 0.4 - v * 0.6, go ? Math.PI / 2 : -Math.PI / 2, 0.9, i); }
     if (t > 40 && t < 51) for (let i = 0; i < 7; i++) { const u = (clock * 0.05 + i / 7) % 1, go = u < 0.5, v = go ? u * 2 : 2 - u * 2; row(28.6 + Math.sin(v * 3) * 1.6 + (go ? 0 : 1.6), -4.5 - v * 30, go ? 0 : Math.PI, 1, i, false); }
     // At the end the army is ferried out to its galleys from the Marsamxett shore.
     if (t > 143 && t < 158) for (let i = 0; i < 9; i++) { const u = (clock * 0.07 + i / 9) % 1, go = u < 0.5, v = go ? u * 2 : 2 - u * 2, x0 = -25 + (i % 5) * 4.4, z0 = -24 - (i % 5) * 2.6, x = x0 + 4 * v, z = z0 - 11 * v; if (!isLand(x, z)) row(x, z, go ? 0.35 : 0.35 + Math.PI, ease((t - 143) / 2) * (1 - ease((t - 156) / 2)), i, go); }
-    // And then the sails go down over the sea.
-    if (t > 161) for (let i = 0; i < 16; i++) { const d = (t - 161) * 2.2 + (i % 8) * 6.5, x = 40 + d * 0.95 + (i >> 3) * 4, z = -74 - d * 0.3 - (i >> 3) * 9; prop('galleyFar', x, 0, z, 1.15, 6 * ease((t - 161 - (i % 8) * 0.2) / 2), { a: CLOTH[1 + (i % 2)], b: CLOTH[3], phase: clock * 3 + i * 0.2, stride: 1, extra: 1 }); }
-    if (night < 0.5) for (let i = 0; i < 16; i++) { const [gx, gz] = [[31, -46], [14, 2], [-16, -38], [40, 0]][i % 4], a = clock * (0.16 + (i % 5) * 0.02) + i * 1.9, r = 4 + (i % 6) * 1.6; prop('gull', gx + Math.cos(a) * r, 4.4 + Math.sin(clock * 0.4 + i) * 0.7 + (i % 3) * 0.8, gz + Math.sin(a) * r * 0.7, a + Math.PI, 0.95, { phase: i * 2 + clock * 0.4, stride: Math.sin(clock * 0.5 + i) > -0.2 ? 1 : 0.15, tilt: 0.1 }); }
+    if (night < 0.5) for (let i = 0; i < 16; i++) { const [gx, gz] = [[31, -46], [14, 2], [-16, -38], [40, 0]][i % 4], a = clock * (0.16 + (i % 5) * 0.02) + i * 1.9, r = 4 + (i % 6) * 1.6; if (!cast.close(gx + Math.cos(a) * r, gz + Math.sin(a) * r * 0.7, 13)) prop('gull', gx + Math.cos(a) * r, 4.4 + Math.sin(clock * 0.4 + i) * 0.7 + (i % 3) * 0.8, gz + Math.sin(a) * r * 0.7, a + Math.PI, 0.95, { phase: i * 2 + clock * 0.4, stride: Math.sin(clock * 0.5 + i) > -0.2 ? 1 : 0.15, tilt: 0.1 }); }
   }
 
   function towns(t, clock, night) {
@@ -124,7 +122,7 @@ export function makeScenes(cast) {
     // At the breach of Castile: the old Grand Master, his standard, and those who follow him.
     if (t > 120.5 && t < 140) {
       const k = ease((t - 120.5) / 1.2) * (1 - ease((t - 138) / 1.5)), go = ease((t - 121.5) / 3), hit = t > 122 && t < 131.6;
-      for (let i = 0; i < 9; i++) { const o = i ? ((i % 4) - 1.5) * 0.75 : 0, d = i ? 0.8 + (i >> 2) * 0.75 : 0, x = 44.6 + go * 1.3 + o * 0.9 - d * 0.35, z = 13 + go * 2.9 + o * 0.35 - d, y = heightAt(x, z) + (go > 0.9 ? 0.15 : 0); man(i ? (i % 3 === 0 ? 'shooter' : i % 3 === 1 ? 'garrison' : 'militia') : 'knight', x, y, z, 2.75 + o * 0.1, (i ? TALL : 1.5) * k, go < 0.95 ? DO.charge : hit ? (i ? DO.thrust : DO.fight) : i ? DO.cheer : DO.stand, clock * 5 + i, go < 0.95 ? 1 : 0, { a: i % 3 === 2 ? LINEN[i % 4] : RED[i % 2], b: STEEL, own: chance(i, 9) }); }
+      for (let i = 0; i < 9; i++) { const o = i ? ((i % 4) - 1.5) * 0.75 : 0, d = i ? 0.8 + (i >> 2) * 0.75 : 0, x = 44.6 + go * 1.3 + o * 0.9 - d * 0.35, z = 13 + go * 2.9 + o * 0.35 - d, y = heightAt(x, z) + (go > 0.9 ? 0.15 : 0); man(i ? (i % 3 === 0 ? 'shooter' : i % 3 === 1 ? 'garrison' : 'militia') : 'knight', x, y, z, 2.75 + o * 0.1, (i ? TALL : 1.5) * k, go < 0.95 ? DO.charge : hit ? (i ? DO.thrust : DO.fight) : i ? DO.cheer : DO.stand, clock * 5 + i, go < 0.95 ? 1 : 0, { a: i % 3 === 2 ? LINEN[i % 4] : RED[i % 2], b: STEEL, own: chance(i, 9), id: 90001 + i }); }
       prop('orderFlag', 45 + go, heightAt(45 + go, 12 + go * 2.6), 12 + go * 2.6, 0.3, 3.3 * k, { phase: 3 });
     }
     if (t > 163) for (let i = 0; i < 9; i++) { const x = 22.4 + (i % 5) * 0.95, z = -39.7 - (i >> 2) * 0.9 - (i % 2) * 0.4, k = ease((t - 163) / 1.4); man(i % 3 ? 'militia' : 'garrison', x, heightAt(x, z), z, 0.5 + i, TALL * k, i % 2 ? DO.cheer : DO.stand, clock * 3 + i, 0, { a: i % 3 ? LINEN[i % 4] : RED[0], b: STEEL, own: chance(i, 4) }); }
@@ -143,14 +141,23 @@ export function makeScenes(cast) {
       const k = ease((t - 116.5) / 1) * (1 - ease((t - 121.6) / 1.2)); line(ROADS.mine, 11, 0.8, folk(['mason', 'hand', 'mason', 'mule', 'volunteer']), clock, k);
       for (let i = 0; i < 9; i++) {
         const x = 40.6 + i * 1.18, z = 24.6 - Math.sin(i * 0.35) * 1.4, y = heightAt(x, z), shot = (clock + i * 1.7) % 4.6, turn = 0.25 + (chance(i, 2) - 0.5) * 0.5, blue = i % 3 > 0;
-        prop('gabion', x, y - 0.05, z - 0.95, i, 1.45 * k); man(blue ? 'janissary' : 'corsair', x + 0.3, y, z, turn, TALL * k, blue ? (shot < 2.8 ? DO.load : DO.aim) : DO.sit, clock * 4.5 + i, 0, { a: blue ? BLUE[i % 2] : CLOTH[4], b: CLOTH[3], own: chance(i, 6) }); if (blue && shot > 3 && k > 0.8) cast.shot(x + 0.3, y + TALL * 0.86, z, turn, shot - 3, i, TALL);
+        prop('gabion', x, y - 0.05, z - 0.95, i, 1.45 * k); man(blue ? 'janissary' : 'corsair', x + 0.3, y, z, turn, TALL * k, blue ? (shot < 2.8 ? DO.load : DO.aim) : DO.sit, clock * 4.5 + i, 0, { a: blue ? BLUE[i % 2] : CLOTH[4], b: CLOTH[3], own: chance(i, 6), id: 90101 + i }); if (blue && shot > 3 && k > 0.8) cast.shot(x + 0.3, y + TALL * 0.86, z, turn, shot - 3, i, TALL);
       }
     }
     if (t > TOWER.from && t < 143) {
       const u = ease((t - TOWER.from) / (TOWER.hit - TOWER.from - 1)), x = TOWER.start[0] + (TOWER.end[0] - TOWER.start[0]) * u, z = TOWER.start[1] + (TOWER.end[1] - TOWER.start[1]) * u, fall = ease((t - TOWER.hit) / 1.4), y = heightAt(x, z), turn = -0.62 + 0.3 * u, k = ease((t - TOWER.from) / 1) * (1 - ease((t - 141) / 2)), fx = Math.sin(turn), fz = -Math.cos(turn);
       prop('tower', x, y, z, turn, 1.75 * k, { tilt: fall * 1.25 + Math.sin(clock * 2) * 0.008 * (1 - u), tall: 1 - fall * 0.35 });
-      if (t < TOWER.hit) { for (let i = 0; i < 8; i++) { const s = ((i % 4) - 1.5) * 0.62, d = -1.5 - (i >> 2) * 0.8, px = x + fx * d - fz * s, pz = z + fz * d + fx * s; man('hand', px, heightAt(px, pz), pz, turn, TALL, DO.haul, u * 26 + i, u < 1 ? 1 : 0, { a: LINEN[i % 4], b: LINEN[0], own: chance(i, 3) }); } for (let i = 0; i < 3; i++) man('janissary', x - fz * (i - 1) * 0.5 * 1.1 + fx * 0.3, y + 1.93 * 1.75, z + fx * (i - 1) * 0.55 + fz * 0.3, turn, TALL * k, i === 1 ? DO.cheer : DO.aim, clock * 3 + i, 0, { a: CLOTH[1], b: CLOTH[3], own: i * 0.3 }); }
-      else for (let p = 0; p < 9; p++) puff(x + (chance(p, 2) - 0.5) * 3.4, y + 1 + (t - TOWER.hit) * 0.9 + p * 0.3, z, 1.6, (t - TOWER.hit) / 3, p * 2.3, p % 3 ? 'dust' : 'dark');
+      const since = Math.max(0, t - TOWER.hit), down = fall * 1.25, high = 1.93 * 1.75 * (1 - fall * 0.35);
+      // Those who push it let go and run; the three on top go over with it and lie where they fall.
+      if (since < 2.2) for (let i = 0; i < 8; i++) {
+        const away = Math.max(0, since - 0.1 - (i % 5) * 0.07), s = (((i % 4) - 1.5) * 0.62) * (1 + away * 0.5), d = -1.5 - (i >> 2) * 0.8 - 2.6 * away ** 1.4, px = x + fx * d - fz * s, pz = z + fz * d + fx * s;
+        man('hand', px, heightAt(px, pz), pz, turn + ease(away / 0.4) * (i % 2 ? 2.8 : -2.8), TALL * (1 - ease((since - 1.8) / 0.4)), away ? DO.charge : DO.haul, away ? away * 9 + i : u * 26 + i, away || u < 1 ? 1 : 0, { a: LINEN[i % 4], b: LINEN[0], own: chance(i, 3), id: 90301 + i });
+      }
+      for (let i = 0; i < 3; i++) {
+        const s = (i - 1) * 0.55, d = 0.3 * Math.cos(down) - high * Math.sin(down) - fall * (0.9 + i * 0.25), px = x + fx * d - fz * s, pz = z + fz * d + fx * s, floor = heightAt(px, pz);
+        man('janissary', px, floor + Math.max(0, y - floor + high * Math.cos(down)) * (1 - fall * fall), pz, turn, TALL * k, i === 1 ? DO.cheer : DO.aim, clock * 3 + i, 0, { a: CLOTH[1], b: CLOTH[3], own: i * 0.3, fall: Math.min(1.45, down * 1.2), id: 90311 + i });
+      }
+      if (since) for (let p = 0; p < 10; p++) { const a = (t - TOWER.hit - 0.5 - chance(p, 4) * 0.3) / 1.5, o = 0.8 + a * 1.4; puff(x - fx * 1.4 + (chance(p, 2) - 0.5) * 3.6 * o, y + 0.35 + a * (0.3 + chance(p, 6) * 0.5), z - fz * 1.4 + (chance(p, 8) - 0.5) * 3 * o, 0.75 + Math.max(0, a) * 0.5, a, p * 2.3, 'dust'); } // dust goes up where it lands, low, and leaves the men at the breach in view
       blaze(x - fx, y + 0.4, z - fz, 1.4, clock, 2, fall * (1 - ease((t - 138) / 3)));
     }
     // St Elmo burns in its last days.
@@ -160,11 +167,20 @@ export function makeScenes(cast) {
     for (const [x, z, a, b] of [[40.5, 13.6, 104, 112], [24, 21.4, 92, 101], [22, 19.6, 106, 118], [44.5, 12.4, 122, 135], [38, 14, 126, 133]]) blaze(x, heightAt(x, z) + 1.2, z, 1.15, clock, x, ease(t - a) * (1 - ease((t - b) / 2)));
   }
 
+  // Dragut beside his guns on the point that now bears his name, until a splinter strikes him on 18 June.
+  function dragut(t, clock) {
+    if (t < 39 || t > 63) return;
+    const [x, z] = [8.4, -61.2], y = heightAt(x, z), k = ease((t - 39) / 1) * (1 - ease((t - 61.5) / 1.5)), down = ease((t - 57) / 0.6), face = 2.55, RICH = rgb('#8e2f3a');
+    man('sipahi', x, y, z, face, 1.42 * k, down > 0.1 ? DO.dead : (clock % 7) < 3 ? DO.cheer : DO.stand, clock * 1.6, 0, { a: RICH, b: TRIM[3], own: 0.62, fall: -1.5 * down, id: 90201 });
+    if (t > 57 && t < 59.4) for (let p = 0; p < 6; p++) { const a = (t - 57) / (1.1 + chance(p, 3)); puff(x + (chance(p, 1) - 0.5) * 2 * a, y + 0.4 + a * (1 + chance(p, 2)), z + (chance(p, 4) - 0.5) * 2 * a, 0.35 + a * 0.6, a, p * 3.1, 'dust'); if (t < 57.7) prop('stone', x + (chance(p, 6) - 0.5) * 3 * a, y + 3 * a - 3.4 * a * a, z + (chance(p, 8) - 0.5) * 3 * a, p, 0.16, { tilt: a * 9 }); }
+    for (let i = 0; i < 3; i++) { const a = [0.5, 2.7, 4.6][i], run = ease((t - 57.4 - i * 0.25) / 0.9), r = 2.7 - run * 1.75, px = x + Math.sin(a) * r, pz = z + Math.cos(a) * r; man(i === 1 ? 'volunteer' : 'corsair', px, heightAt(px, pz), pz, run > 0 ? -a : face + (i - 1) * 0.3, TALL * k, run > 0.95 ? DO.dig : run > 0 ? DO.charge : DO.stand, run > 0.95 ? clock * 0.9 + i : clock * 6, run > 0 && run < 0.95 ? 1 : 0, { a: i === 1 ? LINEN[1] : CLOTH[4], b: TRIM[i], own: 0.2 + i * 0.27, id: 90202 + i }); }
+  }
+
   function flags(t) {
     const taken = t > FLAGS.elmoTaken && t < 151, back = t > FLAGS.elmoBack;
     for (const [x, z, up, size] of [[28.6, 1.3, 3.5, 4], [23.6, 23.4, 3, 3.6], [38.3, 18.6, 2.4, 3], [47, 15.6, 2.3, 3]]) if (x !== 47 || t < 119 || t > 141) prop('orderFlag', x, heightAt(x, z) + up * (size === 3 ? 1 - ruinAt('castile', t) * (x > 46 ? 0.8 : 0) : 1), z, 0.3, size, { phase: x });
     if (!taken && (t < FLAGS.elmoTaken || back)) prop('orderFlag', 24, heightAt(24, -42.2) + (back ? 0.5 : 1.6), -42.2, 0.3, (back ? ease((t - FLAGS.elmoBack) / 1.2) : 1) * 4, { phase: 2 });
     if (taken) prop('sultanFlag', 24, heightAt(24, -42.2) + 0.5, -42.2, 0.3, 4 * ease((t - FLAGS.elmoTaken) / 1), { phase: 2 });
   }
-  return (t, clock, night) => { flags(t); camps(t, clock, night); harbour(t, clock, night); towns(t, clock, night); works(t, clock); };
+  return (t, clock, night) => { flags(t); camps(t, clock, night); harbour(t, clock, night); towns(t, clock, night); works(t, clock); dragut(t, clock); };
 }

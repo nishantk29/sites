@@ -1,8 +1,8 @@
 /* Midway: Zen Antique, a Japanese face with the uneven, cut edges of old printing types, for headings and the ships'
    names. The reading section is indigo in the light theme and near black in the dark one. */
 @font-face { font-family: 'Zen Antique'; src: url(/fonts/zen-antique-subset-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: Literata; src: url(/fonts/literata-macron-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+014C-014D, U+016A-016B; }
-:root:root { --battle-font: 'Zen Antique', Literata, serif; }
+@font-face { font-family: Alegreya; src: url(/fonts/alegreya-macron-400-normal.woff2) format('woff2'); font-weight: 400; size-adjust: 106%; font-display: swap; unicode-range: U+014C-014D, U+016A-016B; }
+:root:root { --battle-font: 'Zen Antique', Alegreya, serif; }
 :root:root { --deep: #0b1a2e; --gold: #f2cf7a;
   --bg: #1f3f73; --surface: #183463; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #5c78b4; --hairline: #fff1e8; --link: #ffd98a;
   --accent: #b32821; --accent-ink: #fff6ea; }
@@ -12,12 +12,40 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1, .chapter h2, .prose h2 { font-weight: 400; }
 .theatre .lesson dt { color: #ffa8a0; }
 .theatre .lesson div:first-child dt { color: #b4cdff; }
-.theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
 .theatre .chapter .lesson__where a { color: #ffd98a; }
 .tag { border-bottom-color: #ff7a70; }
 .tag--america { border-bottom-color: #8fb0ff; }
 .tag b { font-family: var(--battle-font); font-weight: 400; }
-/* Without WebGL the frame holds a still of the turning point, printed from the scene itself. */
-.stage.is-flat { background: #14365a url(/midway/still.jpg) 60% 50% / cover; }
+/* Names stand on bright cloud as often as on dark smoke, so each letter is cut out in ink. */
+.tag b, .tag span { -webkit-text-stroke: 4px #0b1a2e; paint-order: stroke fill; text-shadow: none; }
+/* Without WebGL the frame holds one still, printed from the scene itself (42 s, the bombs beside Hiryū). It does not follow the
+   steps, so the line that says where the reader stands is left out, and the note has a strip of its own over the white water. */
+.stage.is-flat { background: #14365a url(/midway/still.jpg) 45% 60% / cover; }
+.stage.is-flat .flat-note { background: #0b1a2e; }
+.theatre:has(.is-flat) .title .watch #where { display: none; }
 .prose__side td { white-space: normal; }
 .k--red { background: #c22a22; } .k--blue { background: #1f3f73; } .k--foam { background: #f3ead6; }
+
+/* The clock, where the reader stands, and the small chart sit in the title band, never on the picture. A phone: the clock to
+   the right of the name and the place under both. A laptop: under the title. Where there is height to spare the chart stands beside them,
+   180px wide like its own drawing, so its one word is as large as it says. */
+.watch svg { display: none; width: 100%; height: auto; }
+.theatre .title .watch p { margin: 0; }
+.theatre .title .watch #where { display: block; font-family: Alegreya, serif; font-size: 15px; line-height: 1.4; color: #f0dcc6; }
+#chart .sea { fill: #2f5f93; } #chart .land { fill: #ecd9b0; } #chart text { font-family: Alegreya, serif; font-size: 15px; fill: #f3ead6; }
+#chart #here { fill: none; stroke: #ffd98a; stroke-width: 1.6; }
+.mark--japan { fill: #ff8a7a; } .mark--america { fill: #cfe0ff; }
+/* The place has a row of its own on a phone, so the picture does not move when the words get longer. */
+@media (max-width: 899px) {
+  .theatre .title .watch { display: contents; }
+  .theatre .title .watch #where { order: 3; flex: 1 0 100%; }
+}
+@media (min-width: 900px) and (min-height: 560px) {
+  .theatre .title .watch { order: 4; flex: 1 0 100%; margin-top: var(--s2); text-align: left; }
+}
+@media (min-width: 900px) and (min-height: 900px) {
+  .theatre .title .watch { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 0 var(--s3); align-content: start; margin-top: var(--s3); }
+  .watch svg { display: block; grid-row: 1 / span 3; }
+  .theatre .title .watch #hour { order: 0; }
+}

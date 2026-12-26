@@ -239,7 +239,7 @@ export function initTrainLayer(opts) {
     const { ink, accent } = colors();
     const mapBearing = map.getBearing();
     S.pts = [];
-    g.font = `700 ${r + 2}px Barlow, system-ui, sans-serif`;
+    g.font = `700 ${r + 2}px Overpass, system-ui, sans-serif`;
     let selPt = null;
     const paint = (train, alpha, step = dt) => {
       const p = pointAt(train.plan, train.s), route = train.info[1];

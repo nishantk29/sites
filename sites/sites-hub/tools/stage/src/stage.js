@@ -5,12 +5,11 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import { gates } from './gates.js';
 import { booklet } from './booklet.js';
 import { games } from './games.js';
-import { phone } from './phone.js';
 import { panel } from './panel.js';
 import { clamp, smooth } from './kit.js';
 
 // data/sites.json names the thing for each site; a site without one gets a panel with its own art.
-const MAKE = { gates, booklet, games, phone, panel };
+const MAKE = { gates, booklet, games, panel };
 const GAP = 14;
 
 // Hands the page back between two pieces of setup, so a tap or a scroll is never stuck behind all of it at once.
@@ -36,7 +35,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   floor.rotation.x = -Math.PI / 2; floor.position.x = GAP * (sections.length - 1) / 2; floor.receiveShadow = true; scene.add(floor);
 
   // the canvas faces the sites' own type, so wait for it before drawing on canvases
-  await Promise.allSettled([document.fonts.load('400 40px "Young Serif"'), document.fonts.load('600 40px "Familjen Grotesk"'), document.fonts.load('700 40px "Familjen Grotesk"')]);
+  await Promise.allSettled([document.fonts.load('400 40px "Shrikhand"'), document.fonts.load('600 40px "Gabarito"'), document.fonts.load('700 40px "Gabarito"')]);
 
   const items = [];
   for (const [i, el] of sections.entries()) {
