@@ -255,6 +255,7 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
     if (res && res.status() >= 400 && !/404/.test(url)) add(url, 'did not load', `answered ${res.status()}`, where);
     await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
     await page.waitForTimeout(800);
+    if (/\/ar(\/|$)|[?&]lang=ar\b/.test(url) && await page.evaluate(() => document.documentElement.dir) !== 'rtl') add(url, 'not right to left', 'an Arabic page without dir="rtl"', where);
     const first = `${id}.jpg`;
     await page.screenshot({ path: path.join(out, first), type: 'jpeg', quality: 70 });
     if (mainSel) {

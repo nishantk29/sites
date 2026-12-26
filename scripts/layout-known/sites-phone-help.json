@@ -1,4 +1,6 @@
 [
  "/ | one word on the last line | div \"Your phone works again.\" (\"again.\")",
- "/ | one word on the last line | span.name \"I forgot my Google password\" (\"password\")"
+ "/ | one word on the last line | span.name \"I forgot my Google password\" (\"password\")",
+ "/?lang=ar | one word on the last line | div \"تلفونك يعمل من جديد.\" (\"جديد.\")",
+ "/?lang=ar | one word on the last line | span.name \"ما هو تطبيق الذكاء الاصطناعي؟\" (\"الاصطناعي؟\")"
 ]
