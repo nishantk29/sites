@@ -21,7 +21,8 @@ const ending = (s) => s.replace(/-(?=[\u0561-\u0587])/g, '-\u2060'); // Armenian
 const HYPHEN = /\[\[.+?\]\]|(?:^|[^\p{L}\p{M}])\p{L}{1,2}-(?=\p{L})|\p{L}\p{M}*-(?=\p{L}\p{M}*(?:\p{L}\p{M}*)?(?![\p{L}\p{M}]))/gu;
 const esc = (s) => { const out = flow(String(s).replace(HYPHEN, (m) => (m.startsWith('[[') ? m : `${m}\u2060`)), lang).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); return SHORT[lang] ? short(short(out)) : lang === 'zu' ? whole(out) : lang === 'hy' ? ending(out) : out; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window: the choice lasts for this visit */ } } };
-const still = matchMedia('(prefers-reduced-motion: reduce)');
+// Pictures rest on the frame that shows the tap: for reduced motion, and in simple mode until they are asked to play.
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), still = { get matches() { return calm.matches || document.documentElement.hasAttribute('data-simple'); } };
 const ico = (n, s = 28) => icon(n, 0, 0, s).replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const line = (d, cls = '', s = 28) => `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const NEXT = line('<path d="M4 12h15M13 5.500l6.5 6.5-6.5 6.5"/>', 'arrow'), PREV = line('<path d="M20 12H5M11 5.500L4.5 12l6.5 6.5"/>', 'arrow');
@@ -97,7 +98,7 @@ const pic = (id) => `<a class="pic" href="#${id}"><span class="art">${tile(id)}$
 const wall = (ids, few) => `<div class="wall wrap${few ? ' few' : ''}">${ids.filter(suits).map(pic).join('')}</div>`;
 const subject = (g) => `<a class="subject" href="#${g}"><span class="art">${tile(g, true)}</span><span class="name">${head(t(`group.${g}`))}<small>${esc(t('top.count', { n: GROUPS[g].filter(suits).length }))}</small></span>${NEXT}</a>`;
 const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${head(t('top.topics'))}</h2><div class="subjects wrap">${Object.keys(GROUPS).map(subject).join('')}<a class="subject" href="#ask"><span class="art">${tile('ask', true)}</span><span class="name">${head(t('ask.name'))}</span>${NEXT}</a></div></section>`;
-const walls = () => `<section class="set"><h2>${head(t('top.most'))}</h2>${wall(TOP)}</section>${subjects()}`;
+const walls = () => `<section class="set"><h2>${head(t('top.most'))}</h2>${wall(TOP)}</section><p class="more wrap"><button class="big plain" type="button" data-more>${esc(t('simple.more'))}</button></p>${subjects()}`;
 // Emergency numbers, bank rules and government papers differ by country. The rest of the site does not.
 const LOCAL = ['scams', 'mail'];
 function topic(g) {
@@ -351,6 +352,8 @@ main.addEventListener('click', (e) => {
 });
 main.addEventListener('click', (e) => { if (e.target.closest('a[href="#ask"]') && !document.querySelector('#q')?.value) { asked = null; tried = null; } if (e.target.closest('a[href="#ask"]')) ready = null; });
 addEventListener('hashchange', show);
+addEventListener('simplechange', () => { first = true; show(); });
+main.addEventListener('click', (e) => { if (e.target.closest('[data-more]')) { const found = main.querySelector('#found'); found.classList.add('all'); found.querySelector('.pic:nth-child(7)')?.focus(); mend(); } });
 addEventListener('resize', () => { film?.fit?.(); mend(); });
 new MutationObserver(() => { mend(); document.fonts.ready.then(mend); }).observe(main, { childList: true });
 document.fonts.addEventListener('loadingdone', mend);
