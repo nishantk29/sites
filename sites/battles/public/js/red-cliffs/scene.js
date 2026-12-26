@@ -103,13 +103,13 @@ export function create(canvas) {
   const poses = new Float32Array(POSES.length * 20); POSES.forEach((q, i) => poses.set([...q.fL, q.lean, ...q.fR, q.drop, ...q.hL, q.nod, ...q.hR, q.twist, ...q.w, 0], i * 20));
   const still = matchMedia('(prefers-reduced-motion: reduce)'), k = kit({ near, put, send, small }), at = {}; let shown = null, wiped = -1, sheet = null;
 
-  function draw({ t, clock, viewProj, eye }) {
+  function draw({ t, clock, viewProj, eye, gap }) {
     if (gl.isContextLost()) return; const { stage } = stageAt(t), { leg } = eyeAt(t, at), now = performance.now(), sight = nightAt(stage, t, lesson.mode);
     const ray = (at_, i, name) => { const v = [viewProj[i], viewProj[i + 4], viewProj[i + 8]], q = i === 3 ? 1 : v[0] ** 2 + v[1] ** 2 + v[2] ** 2; gl.uniform3f(at_[name], v[0] / q, v[1] / q, v[2] / q); };
     const pen = (a) => { for (const n of ['uZen', 'uMid', 'uHor', 'uFar']) if (a[n]) gl.uniform3fv(a[n], sight[n]); gl.uniform1f(a.uDay, sight.uDay); gl.uniform4fv(a.uBlaze, sight.uBlaze); gl.uniform4fv(a.uGlow, k.glows); gl.uniformMatrix4fv(a.uView, false, viewProj); gl.uniform3fv(a.uEye, eye); gl.uniform1f(a.uClock, clock); gl.uniform1f(a.uStill, stage.still ?? 0); ray(a, 0, 'uRayX'); ray(a, 1, 'uRayY'); ray(a, 3, 'uRayZ'); };
     // A new picture for each new place the reader is set down in.
     if (shown !== null && shown !== leg && !still.matches) { sheet = shop.keep(ink, (a) => { pen(a); gl.uniform1f(a.uWipe, 1); bind(3, scrolls, a.uOld); }); wiped = now; } shown = leg;
-    k.clear(room(canvas).tall || 340, { t, clock, eye, mode: lesson.mode, wind: sight.wind }); shop.start(viewProj); stage.draw(k); k.kindle(viewProj);
+    k.clear(room(canvas).tall || 340, { t, clock, eye, mode: lesson.mode, wind: sight.wind }); shop.start(viewProj, gap); stage.draw(k); k.kindle(viewProj);
     const tell = (a) => { for (const n of ['uSun', 'uKey', 'uAmb', 'uZen', 'uMid', 'uHor', 'uFar', 'uMoon', 'uMoonCol']) if (a[n]) gl.uniform3fv(a[n], sight[n]); for (const n of ['uClear', 'uMist', 'uDay']) gl.uniform1f(a[n], sight[n]); gl.uniform4fv(a.uBlaze, sight.uBlaze); gl.uniform4fv(a.uLamp, k.lamps); gl.uniform1f(a.uClock, clock); if (a.uView) gl.uniformMatrix4fv(a.uView, false, viewProj); gl.uniform3fv(a.uEye, eye); gl.uniform1f(a.uFloor, stage.floor ?? 1e5); gl.uniform4fv(a.uDeck, stage.deck ?? [-1e5, 1e5, -1e5, 1e5]); };
     shop.lay(sky, (a) => { tell(a); bind(0, scrolls, a.uClouds); gl.uniform2fv(a.uWay, stage.way ?? [0, 0]); gl.uniform1f(a.uCloud, stage.cloud ?? 1); gl.uniform1f(a.uHill, stage.hill ?? 1); gl.uniform4fv(a.uHull, k.hulls); gl.uniform4fv(a.uTrail, k.trails); });
     shop.hand(); for (const q of [men, riders]) { gl.useProgram(q.p); tell(q.at); gl.uniform4fv(q.at.uPose, poses); bind(0, dye, q.at.uDye); } gl.useProgram(things.p); tell(things.at); gl.uniform2fv(things.at.uWind, sight.wind);

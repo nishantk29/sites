@@ -42,7 +42,7 @@ export function mountMoment({ player, art, from, to, enter = 1.5, leave = 0.7, s
   if (says) document.querySelector('.chapter .lesson__more')?.before(words);
 
   let canvas = null, picture = null, making = null, unseen = false, size = [0, 0], ratio = Math.min(2, devicePixelRatio || 1), failed = false;
-  let come = 0, clock = 0, lastT = -1, lastNow = 0, slow = 0, painted = 0, shown = false, visible = true, light = null, stale = true;
+  let come = 0, clock = 0, lastT = -1, lastNow = 0, slow = 0, painted = 0, shown = false, visible = true, light = null, stale = true, owed = 0;
   new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; }).observe(stage);
   stage.addEventListener('pointermove', (e) => {
     if (!shown || e.pointerType !== 'mouse') return;
@@ -99,7 +99,11 @@ export function mountMoment({ player, art, from, to, enter = 1.5, leave = 0.7, s
     if (picture) unseen = false;
     if (!on || !visible || document.hidden) return;
     if (!quiet.matches) clock += dt;
-    else if (!moved && !stale && come === before) return;
+    else {
+      // With motion turned off each change is drawn twice, as in player.js.
+      if (moved || stale || come !== before) owed = 2;
+      if (!owed) return;
+    }
     stale = false;
     // Too heavy for this device: draw fewer points rather than fewer frames.
     slow = gap > 0.045 && gap < 0.5 ? slow + 1 : Math.max(0, slow - 1);
@@ -107,8 +111,8 @@ export function mountMoment({ player, art, from, to, enter = 1.5, leave = 0.7, s
     const k = ease(come);
     reveal?.(box, k);
     // Work by hand looks right on fewer frames, and a phone is glad of the rest. A jump is drawn at once.
-    if (!jumped && now - painted < 1000 / fps - 4) { stale = true; return; }
-    painted = now;
+    if (!jumped && now - painted < 1000 / fps - 4) return;
+    painted = now; owed = Math.max(0, owed - 1);
     if (light) picture.light?.(...light);
     picture.frame({ t, clock, k, still: quiet.matches });
   }

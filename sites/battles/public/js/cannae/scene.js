@@ -80,11 +80,11 @@ export function create(canvas) {
   const poses = new Float32Array(POSES.length * 20); POSES.forEach((q, i) => poses.set([...q.fL, q.lean, ...q.fR, q.drop, ...q.hL, q.nod, ...q.hR, q.twist, ...q.w, 0], i * 20));
   const still = matchMedia('(prefers-reduced-motion: reduce)'), k = kit({ near, put, send, small }), at = {}, stone = small ? STONE.small : STONE.large, crowd = [men, riders]; let shown = null, wiped = -1, sheet = null;
 
-  function draw({ t, clock, viewProj, eye }) {
+  function draw({ t, clock, viewProj, eye, gap }) {
     if (gl.isContextLost()) return; const { stage } = stageAt(t), { leg } = eyeAt(t, at), now = performance.now(), light = lightAt(stage, t), tall = room(canvas).tall || 340, dot = 0.5751 / tall; // the lens takes in 0.575 of a metre at a metre's distance
     // A new picture for each new place the reader is set down in.
     if (shown !== null && shown !== leg && !still.matches) { sheet = shop.keep(ink, (a) => { gl.uniform1f(a.uStone, stone); gl.uniform1f(a.uWipe, 1); bind(3, dye, a.uOld); }); wiped = now; } shown = leg;
-    k.clear(tall, { t, clock, eye, wind: light.wind }); shop.start(viewProj); stage.draw(k);
+    k.clear(tall, { t, clock, eye, wind: light.wind }); shop.start(viewProj, gap); stage.draw(k);
     const tell = (a) => { for (const n of ['uSun', 'uKey', 'uAmb', 'uZen', 'uMid', 'uHor', 'uFar']) if (a[n]) gl.uniform3fv(a[n], light[n]); gl.uniform1f(a.uClear, light.uClear); gl.uniform1f(a.uDust, light.uDust); gl.uniform1f(a.uClock, clock); gl.uniform1f(a.uDot, dot); gl.uniform1f(a.uStone, stone); if (a.uView) gl.uniformMatrix4fv(a.uView, false, viewProj); gl.uniform3fv(a.uEye, eye); };
     shop.lay(sky, (a) => { tell(a); gl.uniform4fv(a.uRiver, k.river); gl.uniform4fv(a.uRise, k.rise); gl.uniform4fv(a.uWorn, k.worn); gl.uniform1f(a.uCloud, stage.cloud ?? 1); gl.uniform1f(a.uHill, stage.hill ?? 1); gl.uniform1f(a.uGreen, stage.green ?? 0); gl.uniform1f(a.uCast, stage.cast ?? 0); gl.uniform3fv(a.uDisc, light.uDisc); });
     shop.hand(); for (const q of crowd) { gl.useProgram(q.p); tell(q.at); gl.uniform4fv(q.at.uPose, poses); bind(0, dye, q.at.uDye); } gl.useProgram(things.p); tell(things.at); gl.uniform2fv(things.at.uWind, light.wind);
