@@ -13,7 +13,7 @@ export const SOURCES = {
   nightly: { // Matchday Nightly: goals, cards, squads, managers and referees, updated weekly
     base: `${RAW}nightlydata-official/english-football-analytics-open-data/main/data/`,
     files: ['goals.csv', 'squads.csv', 'results-archive.csv', 'matches.csv', 'manager-spells.csv', 'referees.csv',
-      'referee-clubs.csv', 'player-xg.csv', 'player-percentiles.csv'],
+      'referee-clubs.csv', 'player-xg.csv', 'player-percentiles.csv', 'match-xg.csv'],
   },
 };
 

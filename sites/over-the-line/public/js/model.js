@@ -98,3 +98,9 @@ export function setUp(raw, F) {
   const docked = Object.fromEntries(raw.docked.filter((d) => d[0] === F.season).map((d) => [d[1], d[2]]));
   return { clubs, played, docked, ratings: { base: F.base, home: F.home, att: pair(F.att), def: pair(F.def) } };
 }
+
+/** How the saved predictions did. One made too late (`at` is null) is never counted. */
+export function tallyUp(matches) {
+  const done = matches.filter((m) => m.g && m.at), end = (g) => (g[0] > g[1] ? 0 : g[0] === g[1] ? 1 : 2);
+  return { n: done.length, right: done.filter((m) => m.p.indexOf(Math.max(...m.p)) === end(m.g)).length, exact: done.filter((m) => m.s[0] === m.g[0] && m.s[1] === m.g[1]).length };
+}

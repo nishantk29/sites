@@ -68,6 +68,15 @@ const D = {
     });
     return { svg: board(w, rh * c.rows.length, g), unit: c.unit, note: c.note, say: c.rows.map((r) => `${name(r)}${r.tail ? ` ${r.tail}` : ''} ${fmt(r.n)}`).join(', ') + ` ${c.unit || ''}` };
   },
+  // a chance before and after: an empty ring where it was, an orange ball where it is now
+  shift(c, x, w) {
+    const max = Math.max(10, ...c.rows.flatMap((r) => [r.a, r.b])), rh = 58, l = 8, px = (v) => l + (v / max) * (w - l - 12), g = [];
+    c.rows.forEach((r, i) => {
+      const y = rh * i;
+      g.push(text(0, y + 16, x.N(r.t), 'b'), text(w, y + 16, `${r.a || 'under 1'} to ${r.b || 'under 1'} in 100`, '', 'end'), line(l, y + 36, w - 12, y + 36, 'grid'), line(px(r.a), y + 36, px(r.b), y + 36, 'run a'), dot(px(r.a), y + 36, 7, 'ring'), dot(px(r.b), y + 36, 7, 'hi rim'));
+    });
+    return { svg: board(w, rh * c.rows.length, g), key: [['ring', 'Before the round'], ['hi', 'After it']], say: c.rows.map((r) => `${x.N(r.t)} from ${r.a} to ${r.b} in 100`).join(', ') };
+  },
   // two numbers for each club on one scale: goals scored and goals let in
   gap(c, x, w) {
     const lab = Math.min(150, Math.max(...c.rows.map((r) => wide(x.N(r.t), 700))) + 14), max = Math.ceil(Math.max(...c.rows.flatMap((r) => [r.a, r.b])) * 2) / 2, px = (v) => lab + 8 + (v / max) * (w - lab - 18), rh = 28, top = 26, h = top + rh * c.rows.length, g = [];

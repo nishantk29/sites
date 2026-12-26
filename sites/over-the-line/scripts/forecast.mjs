@@ -4,10 +4,14 @@ import { fit, playOut, poisson, normal, rng, SETTINGS } from '../public/js/model
 const RUNS = 10000, SEED = 1886;
 const permille = (n) => Math.round((n / RUNS) * 1000);
 
-export function forecast({ results, teams, club, matches, docked, now, through, goals, players }) {
+// the matches the ratings are fitted to, and the day they are fitted for
+export function fitted({ results, club, through }) {
   const today = Date.parse(through) / 864e5 + 1;
-  const games = results.filter((r) => +r.Tier <= 2).map((r) => ({ d: Date.parse(r.Date) / 864e5, h: club(r.HomeTeam), a: club(r.AwayTeam), hg: +r.hGoal, ag: +r.aGoal }))
-    .filter((g) => g.d > today - 1095);
+  return { today, games: results.filter((r) => +r.Tier <= 2).map((r) => ({ d: Date.parse(r.Date) / 864e5, h: club(r.HomeTeam), a: club(r.AwayTeam), hg: +r.hGoal, ag: +r.aGoal })).filter((g) => g.d > today - 1095) };
+}
+
+export function forecast({ results, teams, club, matches, docked, now, through, goals, players }) {
+  const { today, games } = fitted({ results, club, through });
   const ratings = fit(games, today);
   const M = matches[now], ids = [...new Set(M.filter((_, i) => i % 8 === 1 || i % 8 === 2))].sort((a, b) => a - b), clubs = ids.map((i) => teams[i]);
   const played = [];
