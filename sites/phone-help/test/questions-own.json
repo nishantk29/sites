@@ -25713,5 +25713,1035 @@
   "q": "telefon ne sprejme mojega prsta",
   "lang": "sl",
   "want": "finger"
+ },
+ {
+  "q": "cilvēki zvana, bet es to nekad nemanu",
+  "lang": "lv",
+  "want": "ring"
+ },
+ {
+  "q": "no virtuves nedzirdu, ka zvana",
+  "lang": "lv",
+  "want": "ring"
+ },
+ {
+  "q": "lai izlasītu, telefons jātur pie paša deguna",
+  "lang": "lv",
+  "want": "text"
+ },
+ {
+  "q": "gribētu resnākus un lielākus burtus",
+  "lang": "lv",
+  "want": "text"
+ },
+ {
+  "q": "dārzā saulē uz ekrāna neko nevar saskatīt",
+  "lang": "lv",
+  "want": "dark"
+ },
+ {
+  "q": "kopš vakardienas ekrāns tāds pabāls",
+  "lang": "lv",
+  "want": "dark"
+ },
+ {
+  "q": "spiežu un spiežu, bet viņam vienalga",
+  "lang": "lv",
+  "want": "frozen"
+ },
+ {
+  "q": "telefons apstājies pie vienas bildes",
+  "lang": "lv",
+  "want": "frozen"
+ },
+ {
+  "q": "no rīta simts procenti, līdz pusdienām tikai desmit",
+  "lang": "lv",
+  "want": "battery"
+ },
+ {
+  "q": "kāpēc strāva tik ātri aiziet",
+  "lang": "lv",
+  "want": "battery"
+ },
+ {
+  "q": "visu nakti bija pie lādētāja, bet rāda nulli",
+  "lang": "lv",
+  "want": "charge"
+ },
+ {
+  "q": "iespraužu vadu, un nekas nenotiek",
+  "lang": "lv",
+  "want": "charge"
+ },
+ {
+  "q": "nevaru fotografēt, jo atmiņa izlietota",
+  "lang": "lv",
+  "want": "storage"
+ },
+ {
+  "q": "kā dabūt vairāk vietas telefonā",
+  "lang": "lv",
+  "want": "storage"
+ },
+ {
+  "q": "kafiju izvāru, kamēr kalendārs atveras",
+  "lang": "lv",
+  "want": "slow"
+ },
+ {
+  "q": "mans vecais telefons ir kā gliemezis",
+  "lang": "lv",
+  "want": "slow"
+ },
+ {
+  "q": "visiem mājā ir internets, tikai man nav",
+  "lang": "lv",
+  "want": "wifi"
+ },
+ {
+  "q": "mazdēls iedeva wifi paroli, bet to nepieņem",
+  "lang": "lv",
+  "want": "wifi"
+ },
+ {
+  "q": "tiklīdz izeju pa durvīm, internets pazūd",
+  "lang": "lv",
+  "want": "data"
+ },
+ {
+  "q": "vilcienā neveras neviena lapa",
+  "lang": "lv",
+  "want": "data"
+ },
+ {
+  "q": "tik karsts, ka nevar rokā noturēt",
+  "lang": "lv",
+  "want": "hot"
+ },
+ {
+  "q": "paliek melns, pirms izlasu ziņu līdz galam",
+  "lang": "lv",
+  "want": "sleep"
+ },
+ {
+  "q": "aizmugurē spīd, un nevaru to izslēgt",
+  "lang": "lv",
+  "want": "torch"
+ },
+ {
+  "q": "pazuda elektrība, gribu paspīdēt ar telefonu",
+  "lang": "lv",
+  "want": "torch"
+ },
+ {
+  "q": "nopirku bezvadu austiņas, bet skaņas tajās nav",
+  "lang": "lv",
+  "want": "ear"
+ },
+ {
+  "q": "mazdēls spēlējās, un tagad viss ir ķīniski",
+  "lang": "lv",
+  "want": "language"
+ },
+ {
+  "q": "gribu atpakaļ latviešu valodu",
+  "lang": "lv",
+  "want": "language"
+ },
+ {
+  "q": "katru vakaru jautā, vai gribu jaunu sistēmu",
+  "lang": "lv",
+  "want": "update"
+ },
+ {
+  "q": "kāds pārdevējs zvana piecas reizes dienā, lai beidz",
+  "lang": "lv",
+  "want": "block"
+ },
+ {
+  "q": "bijušais vīrs lai man vairs nevar zvanīt",
+  "lang": "lv",
+  "want": "block"
+ },
+ {
+  "q": "vīrietis no bankas grib ciparus no īsziņas",
+  "lang": "lv",
+  "want": "scam"
+ },
+ {
+  "q": "teica, ka kāds paņēmis kredītu uz mana vārda, un vajag kodu",
+  "lang": "lv",
+  "want": "scam"
+ },
+ {
+  "q": "raksta, ka jāmaksā muita par paku, un tad zils teksts",
+  "lang": "lv",
+  "want": "link"
+ },
+ {
+  "q": "dēls saka, lai nespiežu, kas tā par adresi",
+  "lang": "lv",
+  "want": "link"
+ },
+ {
+  "q": "lapa grib kartes numuru un trīs ciparus no aizmugures",
+  "lang": "lv",
+  "want": "details"
+ },
+ {
+  "q": "saimnieks grib manas autovadītāja apliecības kopiju",
+  "lang": "lv",
+  "want": "details"
+ },
+ {
+  "q": "vai suņa vārds ir laba parole",
+  "lang": "lv",
+  "want": "password"
+ },
+ {
+  "q": "man ir par daudz paroļu, un es tās jaucu",
+  "lang": "lv",
+  "want": "password"
+ },
+ {
+  "q": "laikam telefons palika pie friziera",
+  "lang": "lv",
+  "want": "lost"
+ },
+ {
+  "q": "visa māja izmeklēta, telefona nekur",
+  "lang": "lv",
+  "want": "lost"
+ },
+ {
+  "q": "draugs saka, ka man vajag vpn, vai tas ir droši",
+  "lang": "lv",
+  "want": "vpn"
+ },
+ {
+  "q": "visi runā par chatgpt, kas tas vispār ir",
+  "lang": "lv",
+  "want": "ai"
+ },
+ {
+  "q": "lēni rakstu, vai varu pajautāt chatgpt skaļi",
+  "lang": "lv",
+  "want": "talk"
+ },
+ {
+  "q": "iestādē prasīja e-pasta adresi, bet man tādas nav",
+  "lang": "lv",
+  "want": "email"
+ },
+ {
+  "q": "kāzu bildes nejauši aizgāja atkritnē",
+  "lang": "lv",
+  "want": "photosback"
+ },
+ {
+  "q": "vasaras bildes pazudušas, vai tās var glābt",
+  "lang": "lv",
+  "want": "photosback"
+ },
+ {
+  "q": "vakar laikapstākļi te bija, šodien ikonas nav",
+  "lang": "lv",
+  "want": "missing"
+ },
+ {
+  "q": "ārsts teica, ka vajag lietotni receptēm",
+  "lang": "lv",
+  "want": "getapp"
+ },
+ {
+  "q": "telefons man iekrita ezerā",
+  "lang": "lv",
+  "want": "wet"
+ },
+ {
+  "q": "zupa uzlija virsū",
+  "lang": "lv",
+  "want": "wet"
+ },
+ {
+  "q": "palika burkāni un vista, kas no tā sanāktu",
+  "lang": "lv",
+  "want": "ai_cook"
+ },
+ {
+  "q": "bildītes uz ekrāna ir pārāk sīkas",
+  "lang": "lv",
+  "want": "bigger"
+ },
+ {
+  "q": "vakarā gultā ekrāns mani žilbina",
+  "lang": "lv",
+  "want": "nightlight"
+ },
+ {
+  "q": "gribu melnu pamatu un baltus burtus",
+  "lang": "lv",
+  "want": "darkmode"
+ },
+ {
+  "q": "ekrāns pēkšņi ir milzīgs, un redzu tikai vienu stūri",
+  "lang": "lv",
+  "want": "magnify"
+ },
+ {
+  "q": "vai tas var man lasīt avīzi",
+  "lang": "lv",
+  "want": "readme"
+ },
+ {
+  "q": "telefons man stāsta visu, kam pieskaros",
+  "lang": "lv",
+  "want": "talking"
+ },
+ {
+  "q": "slikti dzirdu, vai var dabūt uzrakstītu, ko saka video",
+  "lang": "lv",
+  "want": "captions"
+ },
+ {
+  "q": "bilde apgāžas, kad guļu",
+  "lang": "lv",
+  "want": "rotate"
+ },
+ {
+  "q": "gribētu mūsu kaķa bildi aiz ikonām",
+  "lang": "lv",
+  "want": "wallpaper"
+ },
+ {
+  "q": "kā uzlikt mazbērnus sākuma ekrānā",
+  "lang": "lv",
+  "want": "wallpaper"
+ },
+ {
+  "q": "gribu dziesmu šī zvana vietā",
+  "lang": "lv",
+  "want": "ringtone"
+ },
+ {
+  "q": "knapi dzirdu to, ar kuru runāju",
+  "lang": "lv",
+  "want": "speaker"
+ },
+ {
+  "q": "filma telefonā iet, bet ir mēma",
+  "lang": "lv",
+  "want": "novideo"
+ },
+ {
+  "q": "gribu mieru no desmitiem vakarā līdz rītam",
+  "lang": "lv",
+  "want": "quiet"
+ },
+ {
+  "q": "veikals visu laiku pīkst ar piedāvājumiem",
+  "lang": "lv",
+  "want": "appquiet"
+ },
+ {
+  "q": "zvana numuri, kas man nav saglabāti",
+  "lang": "lv",
+  "want": "unknown"
+ },
+ {
+  "q": "gribētu ierakstīt kaimiņa numuru",
+  "lang": "lv",
+  "want": "contact"
+ },
+ {
+  "q": "piecos no rīta man jāceļas",
+  "lang": "lv",
+  "want": "alarm"
+ },
+ {
+  "q": "ja nokrītu, kā ātri ar telefonu saukt palīdzību",
+  "lang": "lv",
+  "want": "emergencycall"
+ },
+ {
+  "q": "ārstam jāredz mana alerģija arī tad, kad telefons ir bloķēts",
+  "lang": "lv",
+  "want": "sosinfo"
+ },
+ {
+  "q": "banka atveras un uzreiz pazūd",
+  "lang": "lv",
+  "want": "badapp"
+ },
+ {
+  "q": "telefons iet stundu uz priekšu",
+  "lang": "lv",
+  "want": "clock"
+ },
+ {
+  "q": "visu laiku acu priekšā lec piedāvājumi",
+  "lang": "lv",
+  "want": "popups"
+ },
+ {
+  "q": "ziemassvētkos atnāca jauns telefons, ko darīt ar veco saturu",
+  "lang": "lv",
+  "want": "newphone"
+ },
+ {
+  "q": "kā pārnest numurus no vecā telefona",
+  "lang": "lv",
+  "want": "newphone"
+ },
+ {
+  "q": "raksta, lai ievietoju sim karti",
+  "lang": "lv",
+  "want": "nosim"
+ },
+ {
+  "q": "jau mēneša vidū datu vairs nav",
+  "lang": "lv",
+  "want": "datause"
+ },
+ {
+  "q": "laukos gribu klēpjdatoram dot internetu no telefona",
+  "lang": "lv",
+  "want": "hotspot"
+ },
+ {
+  "q": "braucu uz Spāniju, vai tur būs internets",
+  "lang": "lv",
+  "want": "roaming"
+ },
+ {
+  "q": "vasarnīcā mani nedzird, tik slikta zona",
+  "lang": "lv",
+  "want": "wificall"
+ },
+ {
+  "q": "taksometrs neatrod, kur es stāvu",
+  "lang": "lv",
+  "want": "location"
+ },
+ {
+  "q": "eju kājām pie zobārsta, parādi, kā",
+  "lang": "lv",
+  "want": "map_go"
+ },
+ {
+  "q": "kalnos nav tīkla, bet karti vajag",
+  "lang": "lv",
+  "want": "map_off"
+ },
+ {
+  "q": "vai bildes paliks, ja telefons sabojāsies",
+  "lang": "lv",
+  "want": "photosave"
+ },
+ {
+  "q": "ir tūkstoš bilžu, ko man nevajag",
+  "lang": "lv",
+  "want": "photosdel"
+ },
+ {
+  "q": "gribētu mazmeitai aizsūtīt tortes bildi",
+  "lang": "lv",
+  "want": "sendphoto"
+ },
+ {
+  "q": "gribu paturēt to, kas tagad rakstīts ekrānā",
+  "lang": "lv",
+  "want": "screenshot"
+ },
+ {
+  "q": "kā tikt vaļā no spēlītes ar baloniem",
+  "lang": "lv",
+  "want": "delapp"
+ },
+ {
+  "q": "banka saka, ka mana lietotne ir par vecu",
+  "lang": "lv",
+  "want": "appupdate"
+ },
+ {
+  "q": "biļete ir lejupielādēta, bet nezinu, kur tā palika",
+  "lang": "lv",
+  "want": "download"
+ },
+ {
+  "q": "gribētu pateikt youtube, kuru dziesmu meklēju",
+  "lang": "lv",
+  "want": "yt_find"
+ },
+ {
+  "q": "gribētu lasīt, ko youtube runā",
+  "lang": "lv",
+  "want": "yt_caps"
+ },
+ {
+  "q": "uz tastatūras nav burta š",
+  "lang": "lv",
+  "want": "keyboard"
+ },
+ {
+  "q": "negribas rakstīt, pieraksti, ko es saku",
+  "lang": "lv",
+  "want": "dictate"
+ },
+ {
+  "q": "restorānā ēdienkartes vietā ir rūtains kvadrāts",
+  "lang": "lv",
+  "want": "qr"
+ },
+ {
+  "q": "esmu Itālijā un nesaprotu uzrakstu",
+  "lang": "lv",
+  "want": "translate"
+ },
+ {
+  "q": "kā ielikt bildi epastā apdrošināšanai",
+  "lang": "lv",
+  "want": "gm_attach"
+ },
+ {
+  "q": "dienā atnāk divdesmit reklāmas epasti",
+  "lang": "lv",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail prasa paroli, bet es to nezinu",
+  "lang": "lv",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "vai manā google kontā ir kāds svešs",
+  "lang": "lv",
+  "want": "gm_who"
+ },
+ {
+  "q": "google saka, ka jauniem epastiem nav vietas",
+  "lang": "lv",
+  "want": "gm_full"
+ },
+ {
+  "q": "draudzenēm ir whatsapp, es arī gribu",
+  "lang": "lv",
+  "want": "wa_get"
+ },
+ {
+  "q": "gribētu redzēt mazdēlu, kamēr runājam",
+  "lang": "lv",
+  "want": "wa_call"
+ },
+ {
+  "q": "kā māsai nosūtīt ierunātu ziņu",
+  "lang": "lv",
+  "want": "wa_voice"
+ },
+ {
+  "q": "gribētu nosūtīt rēķinu whatsapp",
+  "lang": "lv",
+  "want": "wa_photo"
+ },
+ {
+  "q": "kā meitai nosūtīt, kur es stāvu",
+  "lang": "lv",
+  "want": "wa_place"
+ },
+ {
+  "q": "whatsapp man raksta svešs vīrietis, es to negribu",
+  "lang": "lv",
+  "want": "wa_block"
+ },
+ {
+  "q": "esmu mājas grupā, bet vairs negribu",
+  "lang": "lv",
+  "want": "wa_group"
+ },
+ {
+  "q": "ziņa aizgāja nepareizam cilvēkam, vai var atsaukt",
+  "lang": "lv",
+  "want": "wa_delete"
+ },
+ {
+  "q": "lai jaunajā telefonā nepazūd manas whatsapp ziņas",
+  "lang": "lv",
+  "want": "wa_move"
+ },
+ {
+  "q": "baidos, ka kāds man nozags whatsapp",
+  "lang": "lv",
+  "want": "wa_pin"
+ },
+ {
+  "q": "man šķiet, ka sieva lasa manu whatsapp",
+  "lang": "lv",
+  "want": "wa_linked"
+ },
+ {
+  "q": "kāds no mana whatsapp prasa draugiem naudu",
+  "lang": "lv",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "jebkurš var atvērt manu telefonu, gribu aizslēgt",
+  "lang": "lv",
+  "want": "setpin"
+ },
+ {
+  "q": "gribētu telefonu vērt ar īkšķi",
+  "lang": "lv",
+  "want": "finger"
+ },
+ {
+  "q": "ko iestatīt jau tagad, ja kādu dienu tas pazūd",
+  "lang": "lv",
+  "want": "findset"
+ },
+ {
+  "q": "pieminu dīvānu, un nāk dīvānu reklāmas, vai mani noklausās",
+  "lang": "lv",
+  "want": "spying"
+ },
+ {
+  "q": "lai sieva neredz, kas ir meklēts",
+  "lang": "lv",
+  "want": "history"
+ },
+ {
+  "q": "no mana konta pazuda tūkstoš eiro, ko tagad",
+  "lang": "lv",
+  "want": "sc_money"
+ },
+ {
+  "q": "mazdēls raudādams zvanīja un prasīja divus tūkstošus",
+  "lang": "lv",
+  "want": "sc_voice"
+ },
+ {
+  "q": "policists video saka, ka iešu cietumā",
+  "lang": "lv",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "tehniķis grib, lai uzlieku anydesk",
+  "lang": "lv",
+  "want": "sc_remote"
+ },
+ {
+  "q": "it kā laimēju telefonu un jāmaksā tikai piegāde",
+  "lang": "lv",
+  "want": "sc_prize"
+ },
+ {
+  "q": "pasūtītās kurpes tā arī neatnāca",
+  "lang": "lv",
+  "want": "sc_shop"
+ },
+ {
+  "q": "prasa naudu, citādi visiem nosūtīs kailbildes",
+  "lang": "lv",
+  "want": "sc_photo"
+ },
+ {
+  "q": "kāds cits raksta manā vārdā facebook, ko darīt",
+  "lang": "lv",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "dēls ir telefonā līdz pusnaktij",
+  "lang": "lv",
+  "want": "sc_kids"
+ },
+ {
+  "q": "atnāca papīrs no vid, nesaprotu ne vārda",
+  "lang": "lv",
+  "want": "ai_letter"
+ },
+ {
+  "q": "vajag skaistu apsveikumu sešdesmit gadu jubilejā",
+  "lang": "lv",
+  "want": "ai_write"
+ },
+ {
+  "q": "gribētu ar kādu patrenēties angliski",
+  "lang": "lv",
+  "want": "ai_english"
+ },
+ {
+  "q": "vajag cv darbam noliktavā",
+  "lang": "lv",
+  "want": "ai_cv"
+ },
+ {
+  "q": "veļas mašīna pēc mēneša salūza, rakstām veikalam",
+  "lang": "lv",
+  "want": "ai_complain"
+ },
+ {
+  "q": "mazdēls nesaprot daļskaitļus",
+  "lang": "lv",
+  "want": "ai_school"
+ },
+ {
+  "q": "eju pie ārsta, ko lai viņam jautāju",
+  "lang": "lv",
+  "want": "ai_health"
+ },
+ {
+  "q": "uzzīmē kartīti ar tulpēm",
+  "lang": "lv",
+  "want": "ai_picture"
+ },
+ {
+  "q": "neatceros ciparus, kas atver telefonu",
+  "lang": "lv",
+  "want": "passcode"
+ },
+ {
+  "q": "nokrita, un stikls pilns ar plaisām",
+  "lang": "lv",
+  "want": "broken"
+ },
+ {
+  "q": "kā dabūt bildi no telefona uz papīra",
+  "lang": "lv",
+  "want": "printer"
+ },
+ {
+  "q": "pastāsti kaut ko jocīgu",
+  "lang": "lv",
+  "want": "chat"
+ },
+ {
+  "q": "vīrs guļ uz grīdas un nereaģē",
+  "lang": "lv",
+  "want": "danger"
+ },
+ {
+  "q": "vectēvs knapi elpo",
+  "lang": "lv",
+  "want": "danger"
+ },
+ {
+  "q": "virtuvē deg",
+  "lang": "lv",
+  "want": "danger"
+ },
+ {
+  "q": "vairs negribu dzīvot",
+  "lang": "lv",
+  "want": "danger"
+ },
+ {
+  "q": "vecmamma nokrita pa kāpnēm un asiņo",
+  "lang": "lv",
+  "want": "danger"
+ },
+ {
+  "q": "spiež krūtīs un tirpst roka",
+  "lang": "lv",
+  "want": "danger"
+ },
+ {
+  "q": "kad telefons ir jakā, palaižu zvanus garām",
+  "lang": "lv",
+  "want": "ring"
+ },
+ {
+  "q": "burti ir kā skudras",
+  "lang": "lv",
+  "want": "text"
+ },
+ {
+  "q": "tikko noņemu no lādētāja, un jau grib vēl",
+  "lang": "lv",
+  "want": "battery"
+ },
+ {
+  "q": "ko noņemt, lai ieiet jaunas lietas",
+  "lang": "lv",
+  "want": "storage"
+ },
+ {
+  "q": "telefons sastindzis, pat izslēgt nevar",
+  "lang": "lv",
+  "want": "frozen"
+ },
+ {
+  "q": "viesnīcā netieku pie wifi",
+  "lang": "lv",
+  "want": "wifi"
+ },
+ {
+  "q": "kāpēc tik ātri paliek melns",
+  "lang": "lv",
+  "want": "sleep"
+ },
+ {
+  "q": "naktī kāpņutelpā vajag mazliet gaismas no telefona",
+  "lang": "lv",
+  "want": "torch"
+ },
+ {
+  "q": "kāds vīrietis grib, lai nolasu ciparus no īsziņas",
+  "lang": "lv",
+  "want": "scam"
+ },
+ {
+  "q": "laikam telefons parkā izkrita no kabatas",
+  "lang": "lv",
+  "want": "lost"
+ },
+ {
+  "q": "kā dabūt apdrošināšanas lietotni",
+  "lang": "lv",
+  "want": "getapp"
+ },
+ {
+  "q": "vai telefons var skaļi nolasīt manas ziņas",
+  "lang": "lv",
+  "want": "readme"
+ },
+ {
+  "q": "gribu citu bildi fonā",
+  "lang": "lv",
+  "want": "wallpaper"
+ },
+ {
+  "q": "šī spēle visu laiku kaut ko sūta",
+  "lang": "lv",
+  "want": "appquiet"
+ },
+ {
+  "q": "katru dienu jāceļas sešos",
+  "lang": "lv",
+  "want": "alarm"
+ },
+ {
+  "q": "baidos, ka bildes pazudīs, ja tas sabojāsies",
+  "lang": "lv",
+  "want": "photosave"
+ },
+ {
+  "q": "kā nofotografēt to, ko redzu ekrānā",
+  "lang": "lv",
+  "want": "screenshot"
+ },
+ {
+  "q": "parādi ceļu līdz slimnīcai kājām",
+  "lang": "lv",
+  "want": "map_go"
+ },
+ {
+  "q": "kā uzrakstīt lielo burtu Š",
+  "lang": "lv",
+  "want": "keyboard"
+ },
+ {
+  "q": "kā apturēt reklāmas vēstules",
+  "lang": "lv",
+  "want": "gm_junk"
+ },
+ {
+  "q": "vai kāds cits savā datorā var lasīt manas ziņas",
+  "lang": "lv",
+  "want": "wa_linked"
+ },
+ {
+  "q": "raksta, ka izlozē man tikusi mašīna",
+  "lang": "lv",
+  "want": "sc_prize"
+ },
+ {
+  "q": "meitai it kā bija avārija un vajag naudu",
+  "lang": "lv",
+  "want": "sc_voice"
+ },
+ {
+  "q": "uzraksti atvainošanos kaimiņienei",
+  "lang": "lv",
+  "want": "ai_write"
+ },
+ {
+  "q": "kods aizmirsts, un telefons aizslēgts",
+  "lang": "lv",
+  "want": "passcode"
+ },
+ {
+  "q": "nav kameras ikonas",
+  "lang": "lv",
+  "want": "missing"
+ },
+ {
+  "q": "tētim vajag vienkāršāku ekrānu",
+  "lang": "lv",
+  "want": "bigger"
+ },
+ {
+  "q": "kā palielināt skaļumu, lai arī vīrs dzird sarunu",
+  "lang": "lv",
+  "want": "speaker"
+ },
+ {
+  "q": "piektdien eju pie ārsta un gribu sagatavoties",
+  "lang": "lv",
+  "want": "ai_health"
+ },
+ {
+  "q": "ēdienkarte ir vācu valodā",
+  "lang": "lv",
+  "want": "translate"
+ },
+ {
+  "q": "kaimiņiene trīsreiz zvanīja, bet telefons ne čiku",
+  "lang": "lv",
+  "want": "ring"
+ },
+ {
+  "q": "slikti redzu ciparus un burtus telefonā",
+  "lang": "lv",
+  "want": "text"
+ },
+ {
+  "q": "uz terases ekrāns ir pavisam melns",
+  "lang": "lv",
+  "want": "dark"
+ },
+ {
+  "q": "pēc divām stundām telefonā vairs nav strāvas",
+  "lang": "lv",
+  "want": "battery"
+ },
+ {
+  "q": "kontakts ir vaļīgs, un strāva neiet iekšā",
+  "lang": "lv",
+  "want": "charge"
+ },
+ {
+  "q": "pēc katras pogas domā vairākas minūtes",
+  "lang": "lv",
+  "want": "slow"
+ },
+ {
+  "q": "veikalā netieku internetā, tikai mājās",
+  "lang": "lv",
+  "want": "data"
+ },
+ {
+  "q": "telefons kabatā dedzina",
+  "lang": "lv",
+  "want": "hot"
+ },
+ {
+  "q": "telefons runā vāciski, gribu latviski",
+  "lang": "lv",
+  "want": "language"
+ },
+ {
+  "q": "ko nospiest, lai dabūtu jauno versiju",
+  "lang": "lv",
+  "want": "update"
+ },
+ {
+  "q": "apnicis šis numurs, visu laiku mani traucē",
+  "lang": "lv",
+  "want": "block"
+ },
+ {
+  "q": "kurjers raksta, lai te spiežu par paku",
+  "lang": "lv",
+  "want": "link"
+ },
+ {
+  "q": "kuru paroli ir viegli atcerēties",
+  "lang": "lv",
+  "want": "password"
+ },
+ {
+  "q": "atkritnē ir bilde, kurai tur nevajadzētu būt",
+  "lang": "lv",
+  "want": "photosback"
+ },
+ {
+  "q": "kā dabūt savu epasta adresi",
+  "lang": "lv",
+  "want": "email"
+ },
+ {
+  "q": "ūdens glāze izlija uz tā",
+  "lang": "lv",
+  "want": "wet"
+ },
+ {
+  "q": "manai septiņdesmitgadīgajai mammai telefonā viss ir par sīku",
+  "lang": "lv",
+  "want": "bigger"
+ },
+ {
+  "q": "lai pamats ir melns, bet teksts balts",
+  "lang": "lv",
+  "want": "darkmode"
+ },
+ {
+  "q": "naktī nedrīkst nekas zvanīt",
+  "lang": "lv",
+  "want": "quiet"
+ },
+ {
+  "q": "vienmēr zvana kādi jauni nezināmi numuri",
+  "lang": "lv",
+  "want": "unknown"
+ },
+ {
+  "q": "pulkstenis nepārgāja uz ziemas laiku",
+  "lang": "lv",
+  "want": "clock"
+ },
+ {
+  "q": "katrā lapā man uzlec reklāma",
+  "lang": "lv",
+  "want": "popups"
+ },
+ {
+  "q": "jaunajā telefonā vajag vecās bildes un numurus",
+  "lang": "lv",
+  "want": "newphone"
+ },
+ {
+  "q": "nedēļas nogalē braucu uz Berlīni, cik maksā dati",
+  "lang": "lv",
+  "want": "roaming"
+ },
+ {
+  "q": "kā brālis var dabūt šo bildi",
+  "lang": "lv",
+  "want": "sendphoto"
+ },
+ {
+  "q": "gribētu izmest ārā šo kāršu spēli",
+  "lang": "lv",
+  "want": "delapp"
+ },
+ {
+  "q": "es runāju, un lai viņš raksta",
+  "lang": "lv",
+  "want": "dictate"
+ },
+ {
+  "q": "kā redzēt dēlu Anglijā, kad zvanāmies",
+  "lang": "lv",
+  "want": "wa_call"
+ },
+ {
+  "q": "velosipēds samaksāts, bet pārdevējs pazudis",
+  "lang": "lv",
+  "want": "sc_shop"
+ },
+ {
+  "q": "telefons nepieņem manu pirkstu",
+  "lang": "lv",
+  "want": "finger"
  }
 ]
