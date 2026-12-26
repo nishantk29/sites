@@ -128,6 +128,8 @@ th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--ru
 .line__name, .line li a { font-size: 20px; }
 .line li a { color: var(--link); min-height: 44px; display: inline-flex; align-items: center; }
 .line__place { color: var(--ink-3); }
+/* The kind of picture drops to its own line whole, rather than splitting in the middle of a word. */
+.line__art { display: inline-block; }
 @media (max-width: 639px) { .compare--stack td:empty { display: none; } }
 .compare--panel td:empty { display: none; }
 .compare--panel tbody th { font-size: 17px; }
