@@ -26,9 +26,10 @@ export function makeSound(settings) {
   const strings = new Map();
 
   function open() { // browsers only allow sound after a touch or a key
-    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => {}); return; }
     const AC = globalThis.AudioContext || globalThis.webkitAudioContext; if (!AC) return;
-    ac = new AC(); out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 4; out.connect(ac.destination);
+    try { ac = new AC(); } catch { return; } // no sound, but the game still starts
+    out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 4; out.connect(ac.destination);
     music = ac.createGain(); fx = ac.createGain(); music.connect(out); fx.connect(out); levels();
     echo = ac.createDelay(1); echo.delayTime.value = 0.3; const back = ac.createGain(), soft = ac.createBiquadFilter(); back.gain.value = 0.28; soft.type = 'lowpass'; soft.frequency.value = 1900; echo.connect(soft); soft.connect(back); back.connect(echo); soft.connect(music);
     const n = ac.sampleRate; hiss = ac.createBuffer(1, n, n); const d = hiss.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
@@ -88,6 +89,6 @@ export function makeSound(settings) {
     home(place) { playing = false; if (slide) { slide.g.gain.setTargetAtTime(0, ac.currentTime, 0.2); hum.g.gain.setTargetAtTime(0, ac.currentTime, 0.4); } if (!ac || !settings.sound) return; const t = ac.currentTime + 0.05; (place === 1 ? [62, 66, 69, 74, 78, 81, 86] : place <= 3 ? [62, 66, 69, 74] : [69, 66, 62]).forEach((n, i) => { bell(n + 12, t + i * 0.1, 0.18, fx, 1.3); pluck(n, t + i * 0.1, 0.5, 3, fx); }); if (place === 1) big(50, t + 0.8, 0.8); },
     start(hour) { tune = TUNES[hour < 0.33 ? 0 : hour < 0.66 ? 1 : 2]; BEAT = 0.2; beat = 0; next = 0; part = 0; playing = true; clearInterval(timer); timer = setInterval(keepUp, 60); },
     parts(n) { part = n; BEAT = n > 1 ? 0.188 : 0.2; },
-    stop() { playing = false; clearInterval(timer); if (slide) { slide.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); hum.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); } }, rest() { ac?.suspend(); }, wake() { ac?.resume(); },
+    stop() { playing = false; clearInterval(timer); if (slide) { slide.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); hum.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); } }, rest() { ac?.suspend().catch(() => {}); }, wake() { ac?.resume().catch(() => {}); },
   };
 }

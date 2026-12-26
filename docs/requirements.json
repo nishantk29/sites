@@ -2631,6 +2631,33 @@
     },
     {
       "id": "R-294",
+      "rule": "Over the Line refreshes its results, forecast, latest round and predictions by itself after every round, and keeps the old numbers when a check fails",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/refresh.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-295",
+      "rule": "Over the Line answers claims about current players from this season's numbers, and says who was compared, on what, and up to when",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/roles.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-296",
+      "rule": "Over the Line's grass and goal line run on without a seam from the picture into the page, and the text box has the same corners as its button",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/look.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-297",
       "rule": "Phone Help on a phone: name, titles, drawings and labels share one left edge, drawings in a row share a height and a line, rows are evenly spaced, and an arrow shows that each question can be tapped",
       "source": "owner ask 2026-12-26",
       "scope": "all",

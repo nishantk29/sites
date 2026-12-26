@@ -128,9 +128,12 @@ export function createScene(canvas, { turf = false, paint = null, say = null } =
     rows.sort((a, b) => a - b);
     const line = () => { const n = (HEIGHT * F) / deep, quad = [[-LINE, n * 0.9], [-LINE, 34], [LINE, 34], [LINE, n * 0.9]].map(([a, z]) => at(a, 0, z)); c.beginPath(); quad.forEach(([a, b], i) => (i ? c.lineTo(a, b) : c.moveTo(a, b))); c.closePath(); c.fillStyle = T.line; c.fill(); };
     line();
+    // blades that show through the paint: short, thin and dark, as they are on the line down the page
+    const nick = (px, py, tall) => { const h = Math.min(tall * 0.5, 9 * u), lean = (rnd() - 0.5) * h * 1.4; c.strokeStyle = rgb(T.blade[1], 0.75); c.lineWidth = Math.max(0.5, Math.min(1.1 * u, tall * 0.07)); c.beginPath(); c.moveTo(px, py); c.quadraticCurveTo(px + lean * 0.2, py - h * 0.6, px + lean, py - h); c.stroke(); };
     for (const sy of rows) {
       const z = (HEIGHT * F) / (sy - hy), sx = rnd() * W, off = Math.abs(sx - hx) / ((LINE * F) / z), tall = ((0.014 + rnd() * 0.026) * F) / z, m = mown(z), k = Math.floor(rnd() * 3), lean = (rnd() - 0.5) * tall * 1.1;
       if (off < 0.94 && rnd() < 0.86) continue; // paint covers most of the blades it lands on
+      if (off < 0.94) { nick(sx, sy, tall); continue; }
       c.strokeStyle = rgb(T.blade[k], (0.2 + rnd() * 0.34) * (m && k === 2 ? 0.55 : 1)); c.lineWidth = Math.max(0.6, tall * 0.12);
       c.beginPath(); c.moveTo(sx, sy); c.quadraticCurveTo(sx + lean * 0.3, sy - tall * 0.6, sx + lean, sy - tall); c.stroke();
     }
@@ -154,6 +157,7 @@ export function createScene(canvas, { turf = false, paint = null, say = null } =
     for (const [k, a] of [[1.5, 0.22], [1.05, 0.42]]) { // soft shadow, then the darker touch under the ball
       g.save(); g.translate(sx, sy); g.scale(1, 0.34); const s = g.createRadialGradient(0, 0, 0, 0, 0, r * k); s.addColorStop(0, `rgba(3,20,10,${a * 1.7})`); s.addColorStop(0.55, `rgba(3,20,10,${a})`); s.addColorStop(1, 'rgba(3,20,10,0)'); g.fillStyle = s; g.fillRect(-r * 2, -r * 2, r * 4, r * 4); g.restore();
     }
+    if (!turf) { const d = (H - hy) * 0.12, l = g.createLinearGradient(0, H - d, 0, H); l.addColorStop(0, 'rgba(0,0,0,0)'); l.addColorStop(1, '#000'); g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = l; g.fillRect(0, H - d, W, d + 1); g.restore(); } // the shadow fades out with the grass
     paintBall(ball, r, spin, { skin, light: THEMES[theme].light }); g.drawImage(ball, cx - ball.width / 2, cy - ball.height / 2); g.globalAlpha = 1;
   }
   // a narrow screen shows less of the pitch, so a ball at rest stays inside the picture
