@@ -13,7 +13,10 @@ const SHARED_SCRIPTS = ['scripts/i18n', 'scripts/stamp-assets.mjs'];
 const COMMENT = /^\s*(\/\/|\/\*|\*|#|<!--)/;
 const SKIP = /(^|\/)(test|tests|e2e|public|docs)\/|\.md$|\.test\./;
 
-const tracked = (dir) => execFileSync('git', ['ls-files', '--', dir], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter((f) => f && !SKIP.test(f.slice(dir.length + 1)));
+// One git call for the whole run: the test asks about every shared file, and a call per folder took minutes.
+let all;
+const tracked = (dir) => (all ??= execFileSync('git', ['ls-files', '--', 'games', 'sites', 'packages'], { cwd: ROOT, encoding: 'utf8' }).split('\n'))
+  .filter((f) => f.startsWith(`${dir}/`) && !SKIP.test(f.slice(dir.length + 1)));
 // The lines of a file that are code, not remarks about where something came from.
 const code = (f) => (fs.existsSync(path.join(ROOT, f)) && /\.(m?js|c?ts|tsx|jsonc?|toml|sh)$/.test(f)
   ? fs.readFileSync(path.join(ROOT, f), 'utf8').split('\n').filter((l) => !COMMENT.test(l)).join('\n') : '');
