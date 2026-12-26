@@ -1,0 +1,8 @@
+{
+  "rule": "A merge of any size deploys Mafia Night when it changed it, and a step that cannot read the changed files fails instead of skipping it",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/auto-deploy-workflows.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
