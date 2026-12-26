@@ -15,12 +15,12 @@ const css = fs.readFileSync(path.join(PUBLIC, 'site.css'), 'utf8');
 const html = fs.readFileSync(path.join(PUBLIC, 'cost/index.html'), 'utf8');
 const SCALE = [0, 4, 8, 12, 16, 24, 32, 48, 64];
 
-test('the calculator has one sources table with a market switcher, and three plain folds', () => {
+test('the calculator has one sources table with a market switcher, and five plain folds with the sources last', () => {
   assert.match(html, /<div class="tabs" id="tabs" role="group" aria-label="Market"><\/div>\n<p class="note units-note">[^<]+<\/p>\n<div id="market-table"><\/div>/);
   assert.doesNotMatch(fs.readFileSync(path.join(PUBLIC, 'js/app.js'), 'utf8'), /data-label="[^"]*[$%]/, 'the stacked table names its units once, in the note above it');
   const group = html.match(/<div class="folds">([\s\S]*?)<\/div><\/section>/);
   assert.ok(group, 'the folds are wrapped in .folds');
-  assert.deepEqual([...group[1].matchAll(/<details class="fold[^"]*" id="([^"]+)"/g)].map((m) => m[1]), ['fold-cone', 'fold-reality', 'fold-method']);
+  assert.deepEqual([...group[1].matchAll(/<details class="fold[^"]*" id="([^"]+)"/g)].map((m) => m[1]), ['fold-market', 'fold-cone', 'fold-reality', 'fold-method', 'fold-sources']);
   assert.ok(!/id="markets"/.test(html), 'no accordion per market');
   assert.match(css, /\.fold\{border-top:1px solid var\(--rule\)\}/, 'folds are divided by a thin rule, not boxed');
   assert.match(css, /\.fold>summary h2,\.fold>summary h3\{[^}]*font-size:var\(--fs-body\)/, 'a fold title is no larger than the data');

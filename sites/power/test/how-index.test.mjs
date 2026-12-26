@@ -104,7 +104,8 @@ test('the scope statement is the same on the home page, in its description, on t
   const scope = read('scope.txt').trim();
   const home = read('index.html');
   assert.ok(home.includes(`<meta name="description" content="${scope}">`), 'home description');
-  assert.ok(home.includes(`<p class="dash__lede">${scope}</p>`), 'home standfirst');
+  // the heading over the picture already says this, so the line under it says what to do instead
+  assert.ok(!home.includes(`<p class="dash__lede">${scope}</p>`), 'home standfirst repeats the heading');
   assert.ok(read('help/index.html').includes(`<p>${scope}</p>`), 'help page');
   for (const f of ['../package.json', '../app.json']) assert.ok(JSON.parse(read(f)).description === scope, f);
   assert.ok(read('../README.md').includes(scope), 'README');

@@ -10,14 +10,16 @@ const PAGES = ['tech/index.html', 'words/index.html', 'grid/index.html', 'grid/w
 const read = (p) => fs.readFileSync(path.join(PUBLIC, p), 'utf8');
 const all = fs.readdirSync(PUBLIC, { recursive: true }).filter((f) => f.endsWith('.html'));
 
-test('every section ends with sources that are https links', () => {
+test('every section has its sources at the foot of the page, under its own name, as https links', () => {
   for (const file of PAGES) {
-    const sections = read(file).match(/<section class="stop"[\s\S]*?<\/section>/g);
+    const page = read(file), sections = page.match(/<section class="stop"[\s\S]*?<\/section>/g);
     assert.ok(sections.length >= 4, file);
+    const list = page.match(/<details class="fold" id="sources">([\s\S]*?)<\/details>/)[1];
+    const groups = Object.fromEntries([...list.matchAll(/<h3>(.*?)<\/h3><ul>(.*?)<\/ul>/g)].map((m) => [m[1], m[2]]));
+    assert.equal(Object.keys(groups).length, sections.length, file);
     for (const s of sections) {
-      const src = s.match(/<p class="src">[\s\S]*?<\/p><\/section>$/);
-      assert.ok(src, `${file} ${s.slice(0, 60)} has no source line`);
-      assert.match(src[0], /href="https:\/\//);
+      const name = s.match(/<h2[^>]*>(.*?)<\/h2>/)[1];
+      assert.match(groups[name] ?? '', /<li><a href="https:\/\//, `${file}: no source for ${name}`);
     }
   }
 });
