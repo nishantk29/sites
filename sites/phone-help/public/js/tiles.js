@@ -13,18 +13,20 @@ export const TILES = {
 };
 // The second object, the trouble itself, is filled yellow. So are a few that stand alone.
 const YELLOW = ['bell', 'torch', 'lock', 'key', 'battery', 'full', 'crash'];
-// How far the ink of a drawing reaches, so that every picture starts at the edge its name starts at and stands on the same line.
+// How far the ink of a drawing reaches, so that every picture starts at the edge its name starts at, stands on the same line and is about as big as the next.
 const reach = (name) => {
-  const box = [100, 0, 0]; // left, right, bottom
-  for (const s of DRAWINGS[name]) { const w = (parseFloat(s.slice(1)) || 0) / 2; for (const [, x, y] of s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)) { box[0] = Math.min(box[0], x - w); box[1] = Math.max(box[1], +x + w); box[2] = Math.max(box[2], +y + w); } }
+  const box = [100, 100, 0, 0]; // left, top, right, bottom
+  for (const s of DRAWINGS[name]) { const w = (parseFloat(s.slice(1)) || 0) / 2; for (const [, x, y] of s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)) { box[0] = Math.min(box[0], x - w); box[1] = Math.min(box[1], y - w); box[2] = Math.max(box[2], +x + w); box[3] = Math.max(box[3], +y + w); } }
   return box;
 };
-const at = (name, x, floor, size, yellow = YELLOW.includes(name)) => { // x: where its ink starts. floor: where it stands.
-  const [left, right, bottom] = reach(name), k = size / 100;
-  return { end: x + (right - left) * k, svg: `<g transform="translate(${(x - left * k).toFixed(1)} ${(floor - bottom * k).toFixed(1)}) scale(${k})">${brush(DRAWINGS[name], yellow ? { paper: 'var(--pop)' } : {})}</g>` };
+// x: where its ink starts. floor: where it stands. size: the side of a square as large as the drawing; most: its greatest height or width.
+const at = (name, x, floor, size, most, yellow = YELLOW.includes(name)) => {
+  const [left, top, right, bottom] = reach(name), w = right - left, h = bottom - top, k = Math.min(size / Math.sqrt(w * h), most / w, most / h);
+  return { end: x + w * k, mid: floor - (h * k) / 2, svg: `<g transform="translate(${(x - left * k).toFixed(1)} ${(floor - bottom * k).toFixed(1)}) scale(${k.toFixed(3)})">${brush(DRAWINGS[name], yellow ? { paper: 'var(--pop)' } : {})}</g>` };
 };
-export function tile(id) {
+// middle: for a list with its words beside the picture, not under it.
+export function tile(id, middle = false) {
   const [a, b] = (TILES[id] || MORE[id].tile).split(' ');
-  const one = at(a, 1, b ? 154 : 162, b ? 136 : 150, b ? false : undefined), two = b && at(b, one.end - 8, 164, 74, true);
-  return `<svg viewBox="0 0 ${Math.ceil((two || one).end) + 1} 166" aria-hidden="true" focusable="false">${one.svg}${two ? two.svg : ''}</svg>`;
+  const one = at(a, 1, b ? 154 : 162, b ? 100 : 118, b ? 134 : 144, b ? false : undefined), two = b && at(b, one.end - 8, 164, 54, 66, true);
+  return `<svg viewBox="0 ${middle ? Math.round(one.mid - 83) : 0} ${Math.ceil((two || one).end) + 1} 166" aria-hidden="true" focusable="false">${one.svg}${two ? two.svg : ''}</svg>`;
 }

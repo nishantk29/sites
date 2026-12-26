@@ -91,8 +91,8 @@ const LOOK = { ...FIXES, ask: ASK };
 const suits = (id) => !FIXES[id]?.only || !country || FIXES[id].only === country;
 const pic = (id) => `<a class="pic" href="#${id}"><span class="art">${tile(id)}</span><span class="name">${head(t(`${id}.name`))}${FIXES[id]?.only ? `<small>${esc(t(`only.${FIXES[id].only}`))}</small>` : ''}</span></a>`;
 const wall = (ids, few) => `<div class="wall wrap${few ? ' few' : ''}">${ids.filter(suits).map(pic).join('')}</div>`;
-const subject = (g) => `<a class="subject" href="#${g}"><span class="art">${tile(g)}</span><span class="name">${head(t(`group.${g}`))}<small>${esc(t('top.count', { n: GROUPS[g].filter(suits).length }))}</small></span></a>`;
-const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${head(t('top.topics'))}</h2><div class="subjects wrap">${Object.keys(GROUPS).map(subject).join('')}<a class="subject" href="#ask"><span class="art">${tile('ask')}</span><span class="name">${head(t('ask.name'))}</span></a></div></section>`;
+const subject = (g) => `<a class="subject" href="#${g}"><span class="art">${tile(g, true)}</span><span class="name">${head(t(`group.${g}`))}<small>${esc(t('top.count', { n: GROUPS[g].filter(suits).length }))}</small></span></a>`;
+const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${head(t('top.topics'))}</h2><div class="subjects wrap">${Object.keys(GROUPS).map(subject).join('')}<a class="subject" href="#ask"><span class="art">${tile('ask', true)}</span><span class="name">${head(t('ask.name'))}</span></a></div></section>`;
 const walls = () => `<section class="set"><h2>${head(t('top.most'))}</h2>${wall(TOP)}</section>${subjects()}`;
 // Emergency numbers, bank rules and government papers differ by country. The rest of the site does not.
 const LOCAL = ['scams', 'mail'];
@@ -113,7 +113,7 @@ function home() {
       <p class="quiet">${esc(t(FAR ? 'search.sent' : 'search.private'))}</p></div>
     <div class="stage hero"></div></div></div><div id="found" aria-live="polite">${walls()}</div>${translated('wrap')}`;
   // The words on this phone are too small, and a finger makes them big: what the whole site is for, in one picture.
-  film = play(main.querySelector('.hero'), { on: ['letters', { title: ' ' }], do: 'grow', tall: 480, y: 206 }, FIXES.text, { ...glass('text'), big: 40 }, { still: still.matches });
+  film = play(main.querySelector('.hero'), { on: ['letters', { title: ' ' }], do: 'grow', tall: 650 }, FIXES.text, { ...glass('text'), big: 40 }, { still: still.matches });
   const form = main.querySelector('form'), q = form.querySelector('#q'), clear = form.querySelector('.clear'), go = form.querySelector('.go'), mic = form.querySelector('.mic');
   let timer; const shape = () => { clear.hidden = !q.value; go.hidden = !q.value; mic.hidden = !!q.value; };
   mic.style.display = ''; const vis = () => { shape(); mic.style.display = q.value ? 'none' : ''; go.style.display = q.value ? '' : 'none'; }; vis();
