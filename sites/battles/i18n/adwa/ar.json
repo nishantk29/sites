@@ -221,5 +221,14 @@
  "Play again": "أعد التشغيل",
  "Keep going": "تابع",
  "Switch to light mode": "التبديل إلى الوضع الفاتح",
- "{0} of {1}": "{0} من {1}"
+ "{0} of {1}": "{0} من {1}",
+ "Settings": "الإعدادات",
+ "Light or dark": "فاتح أو داكن",
+ "Automatic": "تلقائي",
+ "Light": "فاتح",
+ "Dark": "داكن",
+ "Text size": "حجم النص",
+ "Standard": "عادي",
+ "Large": "كبير",
+ "Largest": "الأكبر"
 }

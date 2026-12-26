@@ -15,7 +15,6 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .intro,.site__words{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
 .site{box-sizing:border-box;color:var(--ink)}
 
-/* Top and foot: one deep shade, light ink in both modes. */
 .nk-top,.nk-foot{--band:#2b0a16;--ink:#fff4f6;--ink-2:#fff4f6;--bg:var(--band);color:var(--ink);background:var(--band)}
 :root[data-theme="dark"] :is(.nk-top,.nk-foot){--band:#220812}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.nk-top,.nk-foot){--band:#220812}}
@@ -25,7 +24,6 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .nk-top__name{font-size:var(--fs-title3);line-height:var(--lh-title3);min-width:0;overflow-wrap:anywhere}
 .mast{margin:0;min-width:0;font-size:inherit;font-weight:var(--w-regular)}
 
-/* First screen: a band per site, rows on a phone, columns when wide. */
 .intro{display:flex;flex-direction:column;gap:var(--s3);min-height:calc(100vh - var(--top-h));min-height:calc(100svh - var(--top-h))}
 .i18n-note+.intro{min-height:calc(100svh - var(--top-h) - 6.75rem)}
 .intro__line{margin:0;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);text-wrap:balance;color:var(--ink)}
@@ -110,14 +108,12 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .site__words{grid-column:1;grid-row:1}
 }
 
-/* With the stage, one canvas stays put and things pass across it as you scroll. */
 .has-stage .walk__stage{grid-area:1/1;align-self:start;display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .has-stage #stage{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .has-stage #stage:active{cursor:grabbing}
 .has-stage .walk__sites{position:relative;pointer-events:none}
 .has-stage .site__art{display:none}
-/* Held upright: a solid band for the picture, as tall as the words leave room for, and the words under it. Its margin lets go of
-   it --up before the last site is in place: that much goes to the foot. */
+/* Held upright: the picture has its own solid band, and its margin gives --up back to the foot. */
 @media (max-width:59.99rem) and (orientation:portrait){
   .walk{--room:18.5rem;--stage-h:max(5rem,calc(100svh - var(--where-h) - max(var(--room),var(--words,0px))));--up:var(--foot-h);--under:var(--s4)}
   .site{align-content:start;gap:var(--under);padding-top:0}
@@ -129,8 +125,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 }
 .has-stage .site__words{pointer-events:auto}
 @media (min-width:60rem),(orientation:landscape){
-  /* The words wear the ink of the site on show. */
-  .has-stage .site{grid-template-columns:minmax(0,calc(var(--maxw)));align-content:center;background:transparent;--ink:inherit;--ink-2:inherit;--ink-3:inherit;--mark:inherit}
+    .has-stage .site{grid-template-columns:minmax(0,calc(var(--maxw)));align-content:center;background:transparent;--ink:inherit;--ink-2:inherit;--ink-3:inherit;--mark:inherit}
   .has-stage .site__words>*{transition:color .5s}
   .walk{transition:background-color .5s}
   .has-stage .site__words{grid-column:1;pointer-events:none}

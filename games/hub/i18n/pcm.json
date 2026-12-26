@@ -163,5 +163,10 @@
  "1 game for 5+ players": "1 game for 5+ players",
  "{0} games for 5+ players": "{0} games for 5+ players",
  "Dark mode": "Dark mode",
- "Light mode": "Light mode"
+ "Light mode": "Light mode",
+ "Light or dark": "Light abi dark",
+ "Text size": "Text size",
+ "Standard": "Normal",
+ "Large": "Big",
+ "Largest": "Di biggest"
 }

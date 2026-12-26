@@ -163,5 +163,10 @@
  "1 game for 5+ players": "5+ ఆటగాళ్లకు 1 ఆట",
  "{0} games for 5+ players": "5+ ఆటగాళ్లకు ఆటలు: {0}",
  "Dark mode": "డార్క్ మోడ్",
- "Light mode": "లైట్ మోడ్"
+ "Light mode": "లైట్ మోడ్",
+ "Light or dark": "లేత లేదా ముదురు",
+ "Text size": "అక్షరాల పరిమాణం",
+ "Standard": "సాధారణం",
+ "Large": "పెద్దది",
+ "Largest": "అతి పెద్దది"
 }
