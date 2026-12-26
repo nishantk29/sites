@@ -12,10 +12,10 @@
 body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1, .battle h2 { font-weight: 400; word-spacing: -0.14em; }
 .battle h1 span, .am { font-family: 'Abyssinica SIL', serif; }
-.battle h1 span { margin-left: var(--s3); font-size: 28px; letter-spacing: 0; }
+.battle h1 span { margin-left: var(--s3); font-size: 1.75rem; letter-spacing: 0; }
 .theatre .lesson dt { color: #e6cd92; }
 .theatre .lesson div:first-child dt { color: #fff4e2; }
-.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 0.9375rem; color: #f0d9b8; margin: 0 0 var(--s2); }
 .theatre .chapter .lesson__where a { color: #ffd98a; }
 /* Names are written into the picture on strips of its own cream, as the painters wrote theirs: white words were lost in
    the gun smoke. The lower edge says which side. */

@@ -163,5 +163,10 @@
  "1 game for 5+ players": "5+ खिलाड़ियों के लिए 1 गेम",
  "{0} games for 5+ players": "5+ खिलाड़ियों के लिए {0} गेम",
  "Dark mode": "डार्क मोड",
- "Light mode": "लाइट मोड"
+ "Light mode": "लाइट मोड",
+ "Light or dark": "हल्का या गहरा",
+ "Text size": "अक्षरों का आकार",
+ "Standard": "सामान्य",
+ "Large": "बड़ा",
+ "Largest": "सबसे बड़ा"
 }

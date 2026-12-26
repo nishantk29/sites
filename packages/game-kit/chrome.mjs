@@ -5,7 +5,7 @@
 // right, credits and the maker in the footer, so games and sites read as one family.
 
 import { GAMES_URL, SITES_URL, FAMILY, esc, homeIcon, helpIcon, allIcon, menu as navMenu, searchField, notFoundMain } from '../foundation/components.mjs';
-import { themeButton, THEME_HEAD } from '../foundation/theme.mjs';
+import { themeSettings, THEME_HEAD } from '../foundation/theme.mjs';
 
 export { GAMES_URL, SITES_URL, THEME_HEAD };
 
@@ -26,8 +26,8 @@ export function header({ name, family = true, menu = true }) {
   const famLink = family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${famIcon}<span class="f-family-link__label">${fam.label}</span></a>` : '';
   const help = `<a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ">${HELP_ICON}${menu ? '<span>How to play</span>' : ''}</a>`;
   const rest = menu
-    ? navMenu({ p: 'f-', items: [`<a class="f-nav__home" href="/">${homeIcon('f-nav__icon')}<span>Home</span></a>`, famLink, themeButton('f-'), help] })
-    : famLink + themeButton('f-') + help;
+    ? navMenu({ p: 'f-', items: [`<a class="f-nav__home" href="/">${homeIcon('f-nav__icon')}<span>Home</span></a>`, famLink, themeSettings('f-'), help] })
+    : famLink + themeSettings('f-') + help;
   return `<header class="f-header f-header--game"><div class="f-header__in">`
     + `<a class="f-header-home" href="/"><span class="f-header-title">${esc(name)}</span></a>`
     + rest

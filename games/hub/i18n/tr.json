@@ -163,5 +163,10 @@
  "1 game for 5+ players": "5+ oyuncu için 1 oyun",
  "{0} games for 5+ players": "5+ oyuncu için {0} oyun",
  "Dark mode": "Koyu mod",
- "Light mode": "Açık mod"
+ "Light mode": "Açık mod",
+ "Light or dark": "Açık veya koyu",
+ "Text size": "Yazı boyutu",
+ "Standard": "Standart",
+ "Large": "Büyük",
+ "Largest": "En büyük"
 }

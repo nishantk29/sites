@@ -83,5 +83,14 @@
  "Three cards standing in a fan, with two dice, two pawns and two coins in front of them.": "扇形に立てた3枚のカード。手前にサイコロ2個、コマ2個、コイン2枚。",
  "Type a claim about England’s Premier League. Every result since 1992 decides it.": "イングランドのプレミアリーグについての主張を入力してください。1992年以降の全試合結果で判定します。",
  "Ten small websites I built. <0>Why hate the Spurs?</0>": "自分で作った10の小さなサイトです。<0>なぜスパーズが嫌いなのか？</0>",
- "23 games, from Mafia Night to Right of Way": "Mafia NightからRight of Wayまで23のゲーム"
+ "23 games, from Mafia Night to Right of Way": "Mafia NightからRight of Wayまで23のゲーム",
+ "Settings": "設定",
+ "Light or dark": "ライトかダーク",
+ "Automatic": "自動",
+ "Light": "ライト",
+ "Dark": "ダーク",
+ "Text size": "文字サイズ",
+ "Standard": "標準",
+ "Large": "大",
+ "Largest": "最大"
 }

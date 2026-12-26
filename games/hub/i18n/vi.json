@@ -163,5 +163,10 @@
  "1 game for 5+ players": "1 trò cho 5+ người",
  "{0} games for 5+ players": "{0} trò cho 5+ người",
  "Dark mode": "Chế độ tối",
- "Light mode": "Chế độ sáng"
+ "Light mode": "Chế độ sáng",
+ "Light or dark": "Sáng hoặc tối",
+ "Text size": "Cỡ chữ",
+ "Standard": "Tiêu chuẩn",
+ "Large": "Lớn",
+ "Largest": "Lớn nhất"
 }

@@ -163,5 +163,10 @@
  "1 game for 5+ players": "Wasa 1 na 'yan wasa 5+",
  "{0} games for 5+ players": "Wasanni {0} na 'yan wasa 5+",
  "Dark mode": "Yanayin duhu",
- "Light mode": "Yanayin haske"
+ "Light mode": "Yanayin haske",
+ "Light or dark": "Haske ko duhu",
+ "Text size": "Girman rubutu",
+ "Standard": "Daidai",
+ "Large": "Babba",
+ "Largest": "Mafi girma"
 }

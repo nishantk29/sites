@@ -218,5 +218,14 @@
  "8,000 men land in the north": "8 000 hombres desembarcan en el norte",
  "The relief army is at Mdina": "El ejército de socorro está en Mdina",
  "The last fight, near Naxxar": "El último combate, cerca de Naxxar",
- "The fleet sails away": "La flota se marcha"
+ "The fleet sails away": "La flota se marcha",
+ "Settings": "Ajustes",
+ "Light or dark": "Claro u oscuro",
+ "Automatic": "Automático",
+ "Light": "Claro",
+ "Dark": "Oscuro",
+ "Text size": "Tamaño del texto",
+ "Standard": "Estándar",
+ "Large": "Grande",
+ "Largest": "Muy grande"
 }
