@@ -69,8 +69,6 @@ void main(){vec2 p=gl_FragCoord.xy/dpr-vec2(0.,wall);float W=res.x,H=res.y;float
 /** One flute of the wall, in pixels. The still pictures of the wall are drawn at the same width. */
 export const FLUTE = 44;
 const RED = '#a5101c', BLACK = '#17120f', SLIDE = 1100;
-/** The steel round the milk glass is wider than the rail between the rows, by twice this many pixels; the letters keep clear of both. */
-const TRIM = 1.5;
 
 export interface Marquee {
   /** The two lines on the sign. Letters already there glide to their new place. */
@@ -117,11 +115,11 @@ export function marquee(canvas: HTMLCanvasElement, { night = false, still = fals
   const u = { res: at('res'), t: at('t'), dpr: at('dpr'), n: at('n'), night: at('night'), flick: at('flick') };
   const pic = document.createElement('canvas'), pen = pic.getContext('2d')!;
   const calm = still;
-  let now: [string, string] = ['', ''], rows: Letter[][] = [[], []], since = -SLIDE * 2, lit = services, want = services, flick = 0, clock = 0, last = 0, drawn = 0, raf = 0, visible = true, dense = 1;
+  let now: [string, string] = ['', ''], rows: Letter[][] = [[], []], since = -SLIDE * 2, lit = services, want = services, flick = 0, clock = 0, last = 0, drawn = 0, raf = 0, visible = true;
 
   const measure = (text: string) => {
     const high = pic.height / 2;
-    return fit(text.toUpperCase(), pic.width, Math.min(high * 0.9, (high - 8 * dense) / 0.76), (c, px) => { pen.font = `800 ${px}px "Big Shoulders"`; return pen.measureText(c).width; });
+    return fit(text.toUpperCase(), pic.width, high * 0.9, (c, px) => { pen.font = `800 ${px}px "Big Shoulders"`; return pen.measureText(c).width; });
   };
   /** Paints the letters where they are `p` of the way through their move. */
   const letters = (p: number) => {
@@ -134,7 +132,7 @@ export function marquee(canvas: HTMLCanvasElement, { night = false, still = fals
         // Nobody hangs letters perfectly straight.
         const lean = Math.sin(l.char.charCodeAt(0) * 12.9 + l.slot * 78.2) * 0.011;
         pen.save();
-        pen.translate(l.from + (l.to - l.from) * e, pic.height * (r / 2 + 0.25) + (r ? -TRIM : TRIM) * dense + px * (0.4 + lean * 0.6));
+        pen.translate(l.from + (l.to - l.from) * e, pic.height * (r / 2 + 0.25) + px * (0.4 + lean * 0.6));
         pen.rotate(lean);
         pen.font = `800 ${px}px "Big Shoulders"`;
         pen.fillText(l.char, 0, 0);
@@ -171,7 +169,6 @@ export function marquee(canvas: HTMLCanvasElement, { night = false, still = fals
   const resize = () => {
     const d = Math.min(2, devicePixelRatio || 1), w = canvas.clientWidth, h = canvas.clientHeight, tall = high();
     if (!w || !h) return;
-    dense = d;
     canvas.width = Math.round(w * d);
     canvas.height = Math.round(h * d);
     // The letters are painted at the size of the milk glass itself, so the shader never stretches them. The sums are the shader's.

@@ -41,10 +41,13 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
 /* Neither face draws all of Vietnamese or Hausa, so those pages keep the device's own fonts rather than mix two. */
 :root:lang(vi),:root:lang(ha){--font:var(--system);--font-display:var(--system)}
 
-/* Top: the shared one-row bar (its look is in glass.css), then the search. On the front page the yellow is the first screen. */
-.finder{background:var(--band);color:var(--band-ink);padding-block:var(--s2) var(--s4)}
+/* Top: the shared one-row bar in the site's yellow, then the search. On the front page the yellow is the first screen. */
+.nk-top{position:static;border:0;background:var(--band);color:var(--band-ink);backdrop-filter:none}
+.nk-top__brand,.nk-top .nk-nav-btn{color:var(--band-ink)}
+.finder{background:var(--band);color:var(--band-ink);padding-bottom:var(--s4)}
 .finder .find{width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
 .finder .find__box{max-width:36rem}
+.nk-top .nk-nav-btn:focus-visible{outline-color:var(--band-ink)}
 
 .hero{background:var(--band);color:var(--band-ink)}
 .hero__in{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s4);align-items:center;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s2) 0 var(--s7)}
@@ -190,6 +193,13 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
 
 .nk-textpage .nk-notfound__list{padding:0}
 
+/* The back cover: one short band of the same yellow. */
+.nk-foot{border:0;margin-top:0;background:var(--band);color:var(--band-ink)}
+.nk-foot__in{padding-block:var(--s6)}
+.nk-foot a,.nk-foot .nk-foot__credit-link,.nk-foot .nk-foot__made{color:var(--band-ink)}
+.nk-foot .nk-foot__made{font-family:inherit;font-weight:var(--nk-w-black)}
+.nk-foot .nk-foot__made{margin-left:auto}
+.nk-foot a:focus-visible{outline:var(--nk-ix-ring) var(--band-ink);outline-offset:var(--nk-ix-ring-offset)}
 body{--page-bottom:0px}
 @media (prefers-reduced-motion:reduce){.nk-btn,.row{transition:none}.nk-btn:active{transform:none}}
 

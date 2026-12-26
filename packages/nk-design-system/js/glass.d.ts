@@ -2,8 +2,8 @@
 type RGB = [number, number, number];
 type Source = HTMLElement | [HTMLElement, HTMLImageElement | HTMLCanvasElement];
 export function mountGlass(options: {
-  sources?: () => Iterable<Source>; under?: () => (Element | [number, number])[]; gem?: boolean; round?: number | [number, number]; caps?: number; net?: number; lens?: number; frame?: number;
-  metal?: RGB | (() => RGB); tube?: () => RGB; tint: (scrollY: number) => [number, number, number, number]; height?: number;
+  sources?: () => Iterable<Source>; under?: () => (Element | [number, number])[]; gem?: boolean; round?: number; caps?: number; net?: number;
+  metal?: RGB; tube?: () => RGB; tint: (scrollY: number) => [number, number, number, number]; height?: number;
 }): { ask(): void; measure(): void } | null;
 export function night(): boolean;
 export function above(canvas: HTMLCanvasElement, foot: Element): void;

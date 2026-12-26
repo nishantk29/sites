@@ -33,13 +33,6 @@ test('Reelmap, which is built, loads its glass too', () => {
   assert.match(main, /import '\.\/glass\.css'/); assert.match(main, /import\('\.\/glass'\)/);
 });
 
-test('Manuals, whose Worker writes its pages, loads its glass too', async () => {
-  const { page } = await import('../sites/manuals/src/render.js'), html = page({ title: 'T', description: 'D', body: '<p>x</p>', hero: '<div class="hero"></div>' }), at = (x) => html.indexOf(x);
-  assert.ok(at('/ds/css/glass.css') > at('/ds/css/chrome.css') && at('"/glass.css"') > at('/ds/css/glass.css'));
-  assert.match(html, /<body data-glass="over">/); assert.match(html, /<p class="nk-foot__name">Manuals<\/p>/); assert.match(html, /src="\/ink\/glass\.js"/);
-  for (const f of ['glass.css', 'ink/glass.js']) assert.ok(fs.existsSync(path.join(ROOT, 'sites/manuals/public', f)), f);
-});
-
 test('the shared glass keeps its plain version and holds still for reduced motion', () => {
   const js = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/js/glass.js'), 'utf8'), css = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/css/glass.css'), 'utf8');
   for (const q of ['prefers-reduced-transparency: reduce', 'prefers-contrast: more', 'prefers-reduced-motion: reduce', "'Solid header'"]) assert.ok(js.includes(q), q);
