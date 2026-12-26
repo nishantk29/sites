@@ -1,0 +1,9 @@
+{
+  "id": "R-170",
+  "rule": "The foot of the homepage says \"COYG\", centred, in hand-drawn three-line Art Deco letters (replaces the \"Why the name?\" line).",
+  "source": "owner ask 2026-12-23",
+  "scope": "all",
+  "check": "sites/sites-hub/test/build.test.js",
+  "status": "enforced",
+  "note": ""
+}

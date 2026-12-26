@@ -1,0 +1,9 @@
+{
+  "id": "R-151",
+  "rule": "Every button on a game's front page is painted where players can see it, at every screen size",
+  "source": "design review 2026-12-23",
+  "scope": "all",
+  "check": "scripts/smoke-browser.mjs",
+  "status": "enforced",
+  "note": ""
+}

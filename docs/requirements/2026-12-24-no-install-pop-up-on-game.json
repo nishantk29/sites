@@ -1,0 +1,9 @@
+{
+  "id": "R-226",
+  "rule": "No install pop-up on Game Night or any game",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "games/hub/test/buttons.test.js",
+  "status": "enforced",
+  "note": ""
+}

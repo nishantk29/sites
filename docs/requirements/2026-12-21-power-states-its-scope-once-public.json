@@ -1,0 +1,9 @@
+{
+  "id": "R-133",
+  "rule": "Power states its scope once (public/scope.txt) and uses the same words on the home page, its description, the help page, package.json, app.json and the README; it does not promise price data",
+  "source": "owner ask 2026-12-21",
+  "scope": "sites/power",
+  "check": "sites/power/test/how-index.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

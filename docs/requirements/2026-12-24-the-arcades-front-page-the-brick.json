@@ -1,0 +1,9 @@
+{
+  "id": "R-193",
+  "rule": "The Arcade's front page: the brick wall, blocks, line and ball in the lead picture can be thrown and knocked over; the still stays for reduced motion, data saving and slow graphics",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "games/arcade/test/pieces.test.js",
+  "status": "enforced",
+  "note": ""
+}

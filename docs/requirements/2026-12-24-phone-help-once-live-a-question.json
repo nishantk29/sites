@@ -1,0 +1,9 @@
+{
+  "id": "R-222",
+  "rule": "Phone Help: once live, a question may go to Cloudflare to be matched by meaning (owner yes), with numbers, codes and addresses taken out first, a note beside the box that says so, nothing kept, and the search on the phone answering whenever that fails",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/phone-help/test/meaning.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

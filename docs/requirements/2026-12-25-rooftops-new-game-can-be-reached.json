@@ -1,0 +1,9 @@
+{
+  "id": "R-261",
+  "rule": "Rooftops: New game can be reached and works from every state, and the game on the table stays saved until the new one is dealt",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "games/property-deal/test/e2e/new-game.e2e.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-025",
+  "rule": "Every site and game has a laptop layout that uses the width, not a phone strip",
+  "source": "AGENTS.md (Design rules)",
+  "scope": "all",
+  "check": "scripts/check-checklist.mjs",
+  "status": "enforced",
+  "note": "laptop check; checks for a wide-screen layout in the CSS."
+}

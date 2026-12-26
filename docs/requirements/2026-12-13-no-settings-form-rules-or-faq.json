@@ -1,0 +1,9 @@
+{
+  "id": "R-010",
+  "rule": "No settings form, rules or FAQ on a game home; they live on /help",
+  "source": "design standard (Home screen)",
+  "scope": "games",
+  "check": "scripts/foundation.test.mjs",
+  "status": "enforced",
+  "note": "home-form and home-content rules."
+}

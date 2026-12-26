@@ -1,0 +1,9 @@
+{
+  "id": "R-147",
+  "rule": "Battles teach the strategy that decided each fight, in short lines over the scene, and any what-if is marked as not history.",
+  "source": "owner ask 2026-12-22",
+  "scope": "all",
+  "check": "sites/battles/test/lessons.test.mjs",
+  "status": "enforced",
+  "note": "Covers all ten battle pages: a lesson per chapter, the idea in one sentence, where else it was used. Red Cliffs also has its own what-if test."
+}

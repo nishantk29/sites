@@ -1,0 +1,9 @@
+{
+  "id": "R-015",
+  "rule": "Controls (inputs, selects, buttons) are 52px tall with a 2px border and 4px radius",
+  "source": "design standard (Tokens)",
+  "scope": "all",
+  "check": "scripts/foundation.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

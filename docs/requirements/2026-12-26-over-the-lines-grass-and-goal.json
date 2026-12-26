@@ -1,0 +1,9 @@
+{
+  "id": "R-296",
+  "rule": "Over the Line's grass and goal line run on without a seam from the picture into the page, and the text box has the same corners as its button",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/over-the-line/test/look.test.js",
+  "status": "enforced",
+  "note": ""
+}

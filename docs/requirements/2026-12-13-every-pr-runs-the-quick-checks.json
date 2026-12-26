@@ -1,0 +1,9 @@
+{
+  "id": "R-069",
+  "rule": "Every PR runs the quick checks first (stamps, drift, markers, checklist, requirements ledger)",
+  "source": "docs/deploying.md",
+  "scope": "all",
+  "check": "scripts/precheck.mjs",
+  "status": "enforced",
+  "note": ""
+}

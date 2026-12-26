@@ -1,0 +1,9 @@
+{
+  "id": "R-136",
+  "rule": "Power's gas turbine page is a live 3D machine, not an isometric drawing: scrolling takes it apart, dragging turns it, a word lights its part, pointing at a part names it; it rests by itself, honours Reduce Motion, and shows a still picture where 3D graphics or scripts are missing",
+  "source": "owner ask 2026-12-22",
+  "scope": "sites/power",
+  "check": "sites/power/test/how-gas-simple-cycle.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

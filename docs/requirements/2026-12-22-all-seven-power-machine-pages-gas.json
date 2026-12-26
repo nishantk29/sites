@@ -1,0 +1,9 @@
+{
+  "id": "R-139",
+  "rule": "All seven Power machine pages (gas turbine, combined cycle, nuclear, hydro, wind, solar, battery) are live 3D scenes to the turbine's standard, built as drafts that are not live until the owner approves",
+  "source": "owner ask 2026-12-22",
+  "scope": "all",
+  "check": "sites/power/test/how-battery.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

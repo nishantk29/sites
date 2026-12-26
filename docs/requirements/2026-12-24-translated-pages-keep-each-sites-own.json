@@ -1,0 +1,9 @@
+{
+  "id": "R-203",
+  "rule": "Translated pages keep each site's own fonts where they cover the script, otherwise the closest free match at matching weights and sizes, loading only the script shown",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/battles/test/i18n.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-247",
+  "rule": "Each homepage panel says which country or place its site covers where that matters; Health Care says United States only",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": null,
+  "status": "gap",
+  "note": ""
+}

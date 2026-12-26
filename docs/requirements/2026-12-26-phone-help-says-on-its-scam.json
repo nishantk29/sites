@@ -1,0 +1,9 @@
+{
+  "id": "R-250",
+  "rule": "Phone Help says on its scam and country pages that bank and government services cover India and the UAE only; emergency numbers cover every country, and one that two lists do not confirm says so",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

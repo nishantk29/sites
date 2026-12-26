@@ -1,0 +1,9 @@
+{
+  "id": "R-039",
+  "rule": "Each game has a RULES.md, and its rules were checked against a named source",
+  "source": "docs/voice.md and owner ask 2026-12-13",
+  "scope": "games",
+  "check": null,
+  "status": "gap",
+  "note": "File half enforced by scripts/rules-md.test.mjs (every game but the hub has a RULES.md). Not checkable yet: that the rules were checked against a named source (no convention; only 8 of 18 RULES.md mention one)."
+}

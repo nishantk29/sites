@@ -1,0 +1,9 @@
+{
+  "id": "R-167",
+  "rule": "The homepage (sites.hatethespurs.com) scrolls smoothly: setup does not freeze the page, and speed work keeps its look and layout unchanged",
+  "source": "owner ask 2026-12-23",
+  "scope": "all",
+  "check": "sites/sites-hub/test/build.test.js",
+  "status": "enforced",
+  "note": ""
+}

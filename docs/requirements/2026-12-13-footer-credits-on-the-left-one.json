@@ -1,0 +1,9 @@
+{
+  "id": "R-005",
+  "rule": "Footer: \"Credits\" on the left, one compact row",
+  "source": "owner ask 2026-12-10",
+  "scope": "all",
+  "check": "scripts/foundation.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-096",
+  "rule": "Thinner boxes and a paper theme everywhere: 2px ink outlines (focus ring stays 3px), 58px top bar, and every site on the games' warm paper (#F4EFE6, warm neutrals, no cool greys)",
+  "source": "owner ask 2026-12-16",
+  "scope": "all",
+  "check": "scripts/foundation.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
