@@ -98,7 +98,7 @@
   --card-gap: var(--s4);                          /* between cards in a list or grid */
   --card-pad: var(--s4);                          /* inside a card; var(--s5) from 740px */
   --tap: 44px;                                    /* the smallest touch target */
-  --bar-h: 58px;                                  /* the shared top bar: 56px row and its 2px rule */
+  --bar-h: calc(clamp(48px, 40px + 2vw, 60px) + 2px);  /* the shared top bar, which follows the screen, and its 2px rule */
   --cols: 4;
   --gutter: 16px;
   --measure: 38em;

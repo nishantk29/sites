@@ -45,8 +45,8 @@ test('the older token names point at the shared values', () => {
     const [r, , b] = TOKENS.match(new RegExp(`--${name}: #([0-9a-f]{6});`))[1].match(/../g).map((h) => parseInt(h, 16));
     assert.ok(r > b, `--${name} is a warm paper neutral (red above blue), not a cool grey`);
   }
-  assert.match(TOKENS, /--bar-h: 58px;/);
-  assert.match(KIT, /--f-bar-h:58px;/);
+  assert.match(TOKENS, /--bar-h: calc\(clamp\(48px, 40px \+ 2vw, 60px\) \+ 2px\);/);
+  assert.match(KIT, /--f-bar-h:calc\(clamp\(48px, 40px \+ 2vw, 60px\) \+ 2px\);/);
   assert.match(TOKENS, new RegExp(`--ink: ${GROUND_INK.toLowerCase()};`));
   const siteFs = { display: 'display', title1: 'h1', title2: 'h2', title3: 'h3', lead: 'lead', body: 'body', callout: 'body', sub: 'small', foot: 'small' };
   for (const [old, step] of Object.entries(siteFs)) assert.match(TOKENS, new RegExp(`--fs-${old}: var\\(--nk-fs-${step}\\);`), old);
