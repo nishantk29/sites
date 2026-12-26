@@ -19,7 +19,8 @@ const TYPE_TO_GROUP = {
 };
 export const groupForLibraryType = (type) => TYPE_TO_GROUP[type] ?? 'other';
 
-const TTL_MS = 10 * 60 * 1000;
+// An hour: the stats tables only change when the nightly job rewrites them, and each cold read costs about 1,300 free daily row reads.
+const TTL_MS = 60 * 60 * 1000;
 let kept = null;
 
 // The catch-all kind of a group goes after the specific ones.
@@ -61,7 +62,8 @@ export async function libraryDirectory(db, { now = Date.now(), fresh = false } =
     kept = { at: now, db, value };
     return value;
   } catch {
-    return EMPTY;
+    // The database refused (its free daily reads ran out, say): the last good copy is better than an empty library.
+    return kept && kept.db === db ? kept.value : EMPTY;
   }
 }
 

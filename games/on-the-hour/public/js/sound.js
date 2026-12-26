@@ -35,9 +35,10 @@ export function makeSound(settings) {
   const strings = new Map();
 
   function open() { // browsers only allow sound after a touch or a key
-    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => {}); return; }
     const AC = globalThis.AudioContext || globalThis.webkitAudioContext; if (!AC) return;
-    ac = new AC(); out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 4; out.connect(ac.destination);
+    try { ac = new AC(); } catch { return; } // no sound, but the game still starts
+    out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 4; out.connect(ac.destination);
     music = ac.createGain(); fx = ac.createGain(); music.connect(out); fx.connect(out); levels();
     echo = ac.createDelay(1); echo.delayTime.value = BEAT * 1.5; const back = ac.createGain(), soft = ac.createBiquadFilter(); back.gain.value = 0.28; soft.type = 'lowpass'; soft.frequency.value = 1900; echo.connect(soft); soft.connect(back); back.connect(echo); soft.connect(music);
     const n = ac.sampleRate; hiss = ac.createBuffer(1, n, n); const d = hiss.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
@@ -106,6 +107,6 @@ export function makeSound(settings) {
     start(hour) { tune = TUNES[Math.floor((hour - 1) / 3)]; beat = 0; next = 0; low = false; playing = true; clearInterval(timer); timer = setInterval(keepUp, 60); },
     stop() { playing = false; clearInterval(timer); if (slide) slide.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); },
     parts(n) { part = n; },
-    rest() { ac?.suspend(); }, wake() { ac?.resume(); },
+    rest() { ac?.suspend().catch(() => {}); }, wake() { ac?.resume().catch(() => {}); },
   };
 }

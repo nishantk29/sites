@@ -2631,6 +2631,33 @@
     },
     {
       "id": "R-294",
+      "rule": "Over the Line refreshes its results, forecast, latest round and predictions by itself after every round, and keeps the old numbers when a check fails",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/refresh.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-295",
+      "rule": "Over the Line answers claims about current players from this season's numbers, and says who was compared, on what, and up to when",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/roles.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-296",
+      "rule": "Over the Line's grass and goal line run on without a seam from the picture into the page, and the text box has the same corners as its button",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/look.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-297",
       "rule": "Site headers are slim and follow the screen (48px on a phone, 60px on a laptop) with the menu icon on the page's right edge",
       "source": "owner ask 2026-12-26",
       "scope": "all",
@@ -2639,7 +2666,7 @@
       "note": ""
     },
     {
-      "id": "R-295",
+      "id": "R-298",
       "rule": "Menus are the three-line icon alone, named for screen readers, except Phone Help and Which Tool, which show the word Menu beside it",
       "source": "owner ask 2026-12-26",
       "scope": "all",
