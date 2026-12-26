@@ -356,6 +356,11 @@ async function speak(code) {
   if (lang === 'lo') words = JSON.parse(lao(JSON.stringify(words)));
   if (lang === 'ka') words = JSON.parse(JSON.stringify(words).replace(/-(?=[ა-ჰ])/g, '-\u2060')); // Google-ის stays in one piece
   root.lang = lang; root.dir = L().dir;
+  // The shared bar is written in English: its own words follow the page.
+  const bar = { '.nk-nav-btn__word': 'nav.menu', '.nk-nav__home span': 'nav.home', '.nk-nav a[href="#about"] span': 'help.title' };
+  for (const [where, key] of Object.entries(bar)) { const e = document.querySelector(where); if (e) { e.dataset.en ??= e.textContent; e.textContent = lang === 'en' ? e.dataset.en : t(key); } }
+  const menu = document.querySelector('.nk-nav-btn'), about = document.querySelector('.nk-nav a[href="#about"]');
+  if (menu) menu.ariaLabel = menu.title = t('nav.menu'); if (about) about.ariaLabel = about.title = t('help.title');
   said({ code: lang, name: L().name, language: t('place.language'), search: t('place.search'), close: t('place.close') });
 }
 // The phone in the hand, when the browser says; Android first otherwise.
