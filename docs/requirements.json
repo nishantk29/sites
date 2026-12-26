@@ -2523,6 +2523,24 @@
     },
     {
       "id": "R-282",
+      "rule": "Power: dates, numbers and units never split over two lines, no short last word is left alone, and each part of the site has one colour",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/tidy.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-283",
+      "rule": "Power: money is written sign first with its unit in words ($53.05 per MWh), and industry terms are explained where they appear",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/tidy.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-284",
       "rule": "Homepage lines break at natural points: no word alone on a last line, and names such as New York stay together",
       "source": "owner ask 2026-12-26",
       "scope": "all",

@@ -42,7 +42,7 @@ export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '
 export function fmt(n, d = 0) {
   return n === null || n === undefined || !Number.isFinite(n) ? null : n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 }
-export const longDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+export const longDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replaceAll(' ', '\u00a0');
 
 // The sources list: what each source covers, how it is kept current, and when it was last checked.
 export function sourcesHtml(data) {
