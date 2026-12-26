@@ -2,7 +2,7 @@
 // full screen per site, in the order of the file. Each site has a thing of its own on one floor (public/stage-3d.js draws it in 3D; public/art/ holds the same
 // things as still pictures for browsers that don't), its name, what it does, one fact read from its data and a link.
 import fs from 'node:fs';
-import { notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { notFound, THEME_HEAD, EGG_TAG } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { themeSettings } from '../../../packages/foundation/theme.mjs';
 import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
@@ -72,7 +72,7 @@ const top = ({ h1 = false, current = '' } = {}) => {
   ];
   return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}${menu({ p: 'nk-', items: rows })}</div></header>`;
 };
-const foot = (extra = '') => `<footer class="nk-foot"><div class="nk-foot__in">${extra}<a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer>` + EGG_SCRIPT;
+const foot = (extra = '') => `<footer class="nk-foot"><div class="nk-foot__in">${extra}<a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer>` + EGG_TAG;
 const FOOT = foot();
 // The home page alone says where the name comes from.
 // "COYG" drawn by hand on a 100-unit cap height, so there is no font to load. Each letter is one centre line, stroked three times
@@ -177,7 +177,7 @@ const link = (name, href) => href ? `<a href="${esc(href)}">${esc(name)}</a>` : 
 const creditItem = (a) => {
   const slug = a.app.slice('sites/'.length);
   const inspired = a.inspiredBy.map((i) => `<li>${link(i.name, i.url)}${i.by ? `, ${esc(i.by)}` : ''}</li>`).join('');
-  const reused = a.reusedCode.map((r) => `<li>${link(r.name, r.url)}, ${esc(r.licence)}</li>`).join('');
+  const reused = a.reusedCode.map((r) => `<li>${link(r.name, r.url)},&nbsp;${esc(r.licence)}</li>`).join('');
   const group = (head, items) => (items ? `<div class="credit__group"><h3>${head}</h3><ul>${items}</ul></div>` : '');
   return `<section class="nk-textpage__section credit" id="${slug}" aria-labelledby="${slug}-title">
   <h2 id="${slug}-title">${esc(a.title)}</h2>

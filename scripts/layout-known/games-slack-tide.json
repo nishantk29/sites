@@ -1,9 +1,0 @@
-[
- "/help | one word on the last line | li \"A full row holding all five kinds: N mor\" (\"points.\")",
- "/help | one word on the last line | li \"Kelp: each unbroken stack scores by its \" (\"N.\")",
- "/help | one word on the last line | li \"Starfish: N point for each different kin\" (\"starfish.\")",
- "/help | one word on the last line | li \"Three currents carry creatures. Take the\" (\"current.\")",
- "/help | one word on the last line | p \"On a TV: open Slack Tide on the TV and c\" (\"Start.\")",
- "/help | one word on the last line | p \"On one screen: choose Play on this scree\" (\"offline.\")",
- "/help | one word on the last line | p.f-textpage__lede \"Take creatures from the tide, let them s\" (\"points.\")"
-]

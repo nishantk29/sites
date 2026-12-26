@@ -9,11 +9,5 @@
  "/ | control too small | button.ar-tile__go \"Tilefit\" NxN",
  "/ | control too small | button.ar-tile__go \"Volley\" NxN",
  "/ | one word on the last line | p.ar-tile__tag \"A paddle duel with the computer.\" (\"computer.\")",
- "/ | one word on the last line | p.ar-tile__tag \"Break the wall, catch the power-ups.\" (\"power-ups.\")",
- "/ | one word on the last line | p.ar-tile__tag \"Fit the shapes. Clear the lines.\" (\"lines.\")",
- "/ | one word on the last line | p.ar-tile__tag \"Hold the lane. Beat the boss.\" (\"boss.\")",
- "/ | picture and words do not line up | ul.ar-grid \"Breakwall Break the wall, catch the powe\" starts Npx from the edge of the picture above it",
- "/help | one word on the last line | li \"Breakwall: slide the paddle, keep the ba\" (\"capsules.\")",
- "/help | one word on the last line | li \"Rally: a paddle duel with the computer, \" (\"it.\")",
- "/help | one word on the last line | p.f-textpage__lede \"Pick a game and a level, and play. Every\" (\"visit.\")"
+ "/ | picture and words do not line up | ul.ar-grid \"Breakwall Break the wall, catch the powe\" starts Npx from the edge of the picture above it"
 ]

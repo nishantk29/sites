@@ -1,6 +1,3 @@
 [
- "/ | one word on the last line | span \"Lay it on a waystone\" (\"waystone\")",
- "/help | one word on the last line | li \"Two to four players. Three waystones sta\" (\"pocket.\")",
- "/help | one word on the last line | summary \"What do the numbers on a waystone mean?\" (\"mean?\")",
- "/help | one word on the last line | summary \"What happens when the stones run out?\" (\"out?\")"
+ "/ | one word on the last line | span \"Lay it on a waystone\" (\"waystone\")"
 ]

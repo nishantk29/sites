@@ -73,7 +73,10 @@ export const notFound = ({ name, home = '/' }) => notFoundMain({ p: 'nk-', btn: 
 const BLOCK = /<!-- nk-(header|footer|notfound|theme) (\{[\s\S]*?\}) -->[\s\S]*?<!-- \/nk-\1 -->/g;
 // The hidden 'coyg' egg (packages/game-kit/egg.js, copied to /ds/js/egg.js). It sits after the footer, not inside it, so the
 // footer stays the one shared markup; every page that renders the footer loads it.
-export const EGG_SCRIPT = '<script type="module" src="/ds/js/egg.js"></script>';
+// With it goes the top bar's scrolling (js/top.js): the same pages need both.
+// A page whose bar does not stick (the front page) takes the egg alone.
+export const EGG_TAG = '<script type="module" src="/ds/js/egg.js"></script>';
+export const EGG_SCRIPT = `${EGG_TAG}<script type="module" src="/ds/js/top.js"></script>`;
 const RENDER = { header, footer: (a) => footer(a) + EGG_SCRIPT, notfound: (a) => notFound(a), theme: () => THEME_HEAD };
 
 export function fill(html) {
