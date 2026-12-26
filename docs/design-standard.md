@@ -105,6 +105,10 @@ Every page of every site (`sites/*`) uses the same top bar and footer from `pack
 
 - **A site's own chrome (2026-12-22).** A site listed with `"chrome": "own"` in `scripts/site-identity.json` draws its own top bar and footer, so sites need not look alike. It keeps the two elements and their classes (`header.nk-top`, `footer.nk-foot`), the theme button (or, with `"themeOn"`, a link to that settings page), the help link, the Credits link and the "Made by hatethespurs" link. `scripts/foundation-check.mjs` checks those. Add a site only on an owner ask.
 
+## A design page per site
+
+Every site has a short `sites/<name>/DESIGN.md` with the same five parts: the idea, colours, fonts, art and what to avoid. It records that site's own colours and faces, which replace any shared palette or ground described on this page. Update it in the same pull request as a change to the look.
+
 ## Solid headers and footers (sites)
 
 Every site's header is one solid bar in the site's own colour with its name in its own lettering and one menu button, and its footer is a plain solid one that matches. No glass: from 2026-12-25 to 26 each site had a glass header and footer, and Nishant said "I like the solid headers better than glass" and "No glass". Never add it to a site or a game. The glass is in the history (pull requests 610 to 670). `scripts/solid-chrome.test.mjs` checks this.
