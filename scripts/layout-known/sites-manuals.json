@@ -1,7 +1,3 @@
 [
- "/ | one word on the last line | span.types__name \"Home and cleaning\" (\"cleaning\")",
- "/ | one word on the last line | span.types__name \"Phones and wearables\" (\"wearables\")",
- "/ | one word on the last line | span.types__name \"Tools and garden\" (\"garden\")",
- "/m/pioneer-dj/ddj-flx4 | one word on the last line | hN \"Pioneer DJ DDJ-FLXN\" (\"DDJ-FLXN\")",
- "/m/pioneer-dj/ddj-flx4 | one word on the last line | span \"Pioneer DJ support page for DDJ-FLXN\" (\"DDJ-FLXN\")"
+ "/m/pioneer-dj/ddj-flx4 | one word on the last line | hN \"Pioneer DJ DDJ-FLXN\" (\"DDJ-FLXN\")"
 ]
