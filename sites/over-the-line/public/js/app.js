@@ -93,7 +93,7 @@ for (const list of home.querySelectorAll('.rows')) rows(list, ask);
 rule($('.rule'));
 let started = false;
 function front() {
-  turn++; out.hidden = true; home.hidden = false; document.title = 'Over the Line: check a football claim'; $('#q1').value = '';
+  turn++; document.documentElement.classList.remove('asked'); out.hidden = true; home.hidden = false; document.title = 'Over the Line: check a football claim'; $('#q1').value = '';
   const c = cam('#cam1');
   if (!started) { started = true; let first = true; c.hold((v) => { if (first) { first = false; return; } for (const li of $('.rule').children) li.classList.toggle('on', li.dataset.v === v); }); c.roll(rest(1), { from: -1.4 }); }
   load().then((e) => {

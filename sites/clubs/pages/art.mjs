@@ -1,0 +1,77 @@
+// The drawings, all made here: a stadium front in the Art Deco manner of Highbury's East Stand, a nineteenth century
+// field gun, and two diagrams. No crest, badge, kit or sponsor mark is drawn. Colours come from site.css by class.
+
+const rect = (x, y, w, h, cls, rx = 0) => `<rect x="${x}" y="${y}" width="${w}" height="${h}"${rx ? ` rx="${rx}"` : ''} class="${cls}"/>`;
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+
+// One window: a tall steel frame with its glazing bars.
+const win = (x, y, w, h) => rect(x, y, w, h, 'a-glass') + many(Math.floor(h / 26), (i) => rect(x, y + 22 + i * 26, w, 3, 'a-bar')) + rect(x + w / 2 - 1.5, y, 3, h, 'a-bar');
+
+// A floodlight pylon, standing behind the stand.
+const lamp = (x) => `<g>${rect(x - 4, 96, 8, 250, 'a-steel')}${rect(x - 34, 62, 68, 36, 'a-steel', 3)}${many(8, (i) => `<circle cx="${x - 24 + (i % 4) * 16}" cy="${72 + Math.floor(i / 4) * 16}" r="5.5" class="a-bulb"/>`)}</g>`;
+
+const flag = (x, y) => `<path d="M${x} ${y}v-64" class="a-pole"/><path d="M${x + 2} ${y - 63}l44 11-44 13z" class="a-red"/>`;
+
+export function facade(label) {
+  const wing = (x) => rect(x, 270, 300, 230, 'a-stone') + rect(x, 262, 300, 14, 'a-trim')
+    + many(6, (i) => win(x + 18 + i * 46, 300, 32, 82)) + many(6, (i) => win(x + 18 + i * 46, 404, 32, 62))
+    + rect(x, 388, 300, 8, 'a-trim') + rect(x, 478, 300, 22, 'a-shade');
+  return `<svg class="stand" viewBox="0 40 1200 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
+${rect(-2400, -1000, 6000, 1600, 'a-sky')}
+<path d="M600 40 120 560h220zM600 40l480 520H860z" class="a-beam"/>
+${lamp(96)}${lamp(1104)}
+${wing(78)}${wing(822)}
+${rect(378, 196, 444, 304, 'a-stone')}
+${rect(404, 176, 392, 22, 'a-stone')}${rect(470, 148, 260, 30, 'a-stone')}${rect(530, 122, 140, 28, 'a-stone')}
+${rect(378, 196, 444, 10, 'a-trim')}${rect(404, 176, 392, 7, 'a-trim')}${rect(470, 148, 260, 7, 'a-trim')}${rect(530, 122, 140, 7, 'a-trim')}
+${flag(424, 176)}${flag(776, 176)}${flag(600, 122)}
+${rect(410, 218, 380, 52, 'a-red')}
+<text x="600" y="255" text-anchor="middle" class="a-name" textLength="340" lengthAdjust="spacingAndGlyphs">ARSENAL STADIUM</text>
+${many(7, (i) => win(420 + i * 54, 292, 36, 130))}
+${many(8, (i) => rect(402 + i * 54, 286, 10, 146, 'a-trim'))}
+${rect(392, 432, 416, 14, 'a-trim')}
+${many(3, (i) => rect(486 + i * 82, 450, 64, 50, 'a-red') + rect(517 + i * 82, 450, 3, 50, 'a-bar') + rect(490 + i * 82, 456, 56, 4, 'a-gold'))}
+${rect(-2400, 500, 6000, 60, 'a-grass')}
+${many(30, (i) => rect(-2400 + i * 200, 500, 100, 60, 'a-grass2'))}
+${rect(-2400, 500, 6000, 5, 'a-line')}
+</svg>`;
+}
+
+// A smooth-bore field gun on its carriage, side view: spoked wheel, ringed barrel, trail to the ground, shot beside it.
+export const cannon = `<svg class="gun" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+<g class="gun-smoke"><circle cx="292" cy="56" r="14"/><circle cx="310" cy="44" r="11"/><circle cx="304" cy="68" r="9"/></g>
+<g class="gun-body">
+<path d="M30 180 134 112l22 18-112 58z" class="g-wood"/>
+<g class="g-barrel" transform="rotate(-14 140 108)">
+<circle cx="66" cy="108" r="9" class="g-bronze"/>
+<path d="M74 86h38l176 10v24l-176 10H74q-10-22 0-44z" class="g-bronze"/>
+<path d="M96 85h9v46h-9zM150 89h8v38h-8zM214 92h7v32h-7z" class="g-ring"/>
+<rect x="272" y="92" width="22" height="32" rx="3" class="g-ring"/>
+<ellipse cx="294" cy="108" rx="4" ry="9" class="g-bore"/>
+<path d="M84 94h180" class="g-shine"/>
+</g>
+<circle cx="140" cy="138" r="52" class="g-tyre"/>
+<circle cx="140" cy="138" r="43" class="g-felloe"/>
+${many(6, (i) => `<path d="M${(140 - 43 * Math.cos((i * Math.PI) / 6)).toFixed(1)} ${(138 - 43 * Math.sin((i * Math.PI) / 6)).toFixed(1)}L${(140 + 43 * Math.cos((i * Math.PI) / 6)).toFixed(1)} ${(138 + 43 * Math.sin((i * Math.PI) / 6)).toFixed(1)}" class="g-spoke"/>`)}
+<circle cx="140" cy="138" r="12" class="g-bronze"/>
+</g>
+<circle cx="236" cy="181" r="12" class="g-shot"/><circle cx="262" cy="181" r="12" class="g-shot"/><circle cx="249" cy="160" r="12" class="g-shot"/>
+<g class="gun-ball"><circle cx="292" cy="68" r="11" class="g-ball"/><path d="M286 64l6-3 6 5-3 8-8-1z" class="g-patch"/></g>
+</svg>`;
+
+// Where the two clubs were: a sketch map of London, roughly to scale, with the river.
+export const map = `<svg class="map" viewBox="0 0 640 520" role="img" aria-labelledby="map-t map-d">
+<title id="map-t">Arsenal's move across London in 1913</title>
+<desc id="map-d">Arsenal left Plumstead, south of the Thames near Woolwich, for Highbury, about four miles from Tottenham's ground at White Hart Lane.</desc>
+<path d="M0 340C70 358 130 400 196 380s44-52 100-48 50 66 108 62 40-62 96-58 80 40 140 30" class="m-river"/>
+<path d="M548 404C500 280 400 200 218 192" class="m-move"/>
+<path d="m242 176-28 15 26 18" class="m-head"/>
+<path d="M194 176 230 92" class="m-near"/>
+<circle cx="188" cy="190" r="17" class="m-ars"/><circle cx="236" cy="78" r="17" class="m-tot"/>
+<circle cx="560" cy="422" r="12" class="m-old"/>
+<text x="264" y="66" class="m-name">White Hart Lane</text><text x="264" y="100" class="m-note">Tottenham</text>
+<text x="234" y="148" class="m-note">about 4 miles</text>
+<text x="150" y="240" text-anchor="middle" class="m-name">Highbury</text><text x="150" y="274" text-anchor="middle" class="m-note">Arsenal from 1913</text>
+<text x="626" y="468" text-anchor="end" class="m-name">Plumstead</text><text x="626" y="504" text-anchor="end" class="m-note">Arsenal to 1913</text>
+<text x="20" y="440" class="m-note">River Thames</text>
+</svg>`;

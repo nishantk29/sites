@@ -46,3 +46,6 @@ Jost, bold, for headings. Atkinson Hyperlegible Mono for everything else, includ
 - One small script, `public/ink/play.js`, moves the drawings; every page is whole without it. Search is a GET form, the suggestions are a `<datalist>`, Settings is a POST form.
 - Controls and rows are 52px tall; plain links in lists are 44px. Text contrast is 4.5:1 or better in light and dark.
 - Copy follows `docs/voice.md`: plain words, short sentences, sentence case, no em dash.
+- A search for a brand and a kind of device ("samsung tv") goes straight to that page of manuals.
+- Buttons are filled or outlined, never plain words. Lists of links start on the page's left edge.
+- On a phone the path at the top leaves out the page you are on: the title is right under it.

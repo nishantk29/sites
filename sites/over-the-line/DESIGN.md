@@ -46,3 +46,4 @@ Russo One, heavy and broad like a shirt number, for headings and verdicts. Sofia
 - **One idea in each chart**, with the finding as its title and the labels on the drawing. Normal shows two charts, Everything shows them all.
 - **The matches page**: one mown stripe for each match, the score between the two names. Predictions are a bar in three parts, home, draw, away, with the likeliest in orange. A chance that moved is an empty ring where it was and an orange ball where it is now.
 - **The simulations page**: one stripe of grass for each club; each season a club wins rolls its ball further, leaving a chalk line. It starts slowly enough to follow, then speeds up. Under reduced motion it goes straight to the result.
+- **Nothing jumps**: on the matches and simulations pages the parts under the title wait for the numbers, and a shared answer opens on the answer, never on the front page first.

@@ -3,7 +3,7 @@
     {
       "order": 340,
       "id": "rightofway",
-      "visible": false,
+      "visible": true,
       "kind": "game",
       "name": "Right of Way",
       "href": "https://rightofway.hatethespurs.com",

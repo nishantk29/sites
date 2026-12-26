@@ -102,5 +102,5 @@ export function gates() {
     for (const { v, leaves } of pairs) { const open = smooth((front - v + 0.1) / 0.16); for (const { hinge, side } of leaves) hinge.rotation.z = side * open * 0.5; }
   };
   act(1);
-  return { group: g, act, height: 2.4 };
+  return { group: g, act, height: 2.4, depth: 0 }; // it lies back against its own tilt, so it needs no room to turn
 }

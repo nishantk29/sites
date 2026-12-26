@@ -2,6 +2,9 @@
 // stay. The drawing code is large, so it is fetched only here, after the page is up.
 const canvas = document.getElementById('stage');
 const sections = [...document.querySelectorAll('.site')];
+// Upright, the picture's band is what the words leave. Where they run long, in another language or on a narrow phone, it gives way (site.css, --words).
+const fit = () => document.getElementById('sites').style.setProperty('--words', `${Math.max(...sections.map((s) => s.querySelector('.site__words').offsetHeight)) + 32}px`);
+if (canvas && sections.length) { fit(); document.fonts.ready.then(fit); addEventListener('resize', fit); }
 const can = () => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } };
 
 if (canvas && sections.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && can()) {

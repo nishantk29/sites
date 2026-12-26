@@ -24,11 +24,12 @@ export function card(make) {
   let want = false;
   return {
     size(w, h, dense = 1) { size = [Math.round(w * dense), Math.round(h * dense), dense]; },
+    /** Builds the picture ahead of its turn, so that arriving at it does not stop the page. */
+    make() { return made ??= Promise.resolve().then(() => make(...size)).catch(() => null); },
     /** Resolves true once there is something to look at, and false when the still should stay. */
     async start() {
       want = true;
-      made ??= Promise.resolve().then(() => make(...size)).catch(() => null);
-      const show = await made;
+      const show = await this.make();
       if (gone) { show?.destroy(); return false; }
       if (!show || !want) return false;
       frame.show = show;

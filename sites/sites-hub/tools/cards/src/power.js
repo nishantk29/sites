@@ -4,6 +4,8 @@ import { card, dress } from './kit.js';
 
 const TURN = 0.9;
 
+export const fixed = true; // the filings lie wide, so a taller space would only add emptiness round them
+
 export function mount(canvas) {
   return card((w, h) => {
     dress(canvas, w, h);

@@ -10,6 +10,7 @@ import * as pages from './render.js';
 import { howBySlug, howTitle } from './how.js';
 import { libraryResults, readPage } from './library-pages.js';
 import { findInLibrary, brandDocs, brandJumps } from './lib/library.js';
+import { kindQuery } from './lib/kind-query.js';
 import { kindBySlug, kindOfCategory } from './lib/kinds.js';
 import { libraryDirectory, mergeBrands, typeSummary, kindSummary } from './lib/directory.js';
 import { bestPlace } from './lib/elsewhere.js';
@@ -163,6 +164,13 @@ export default {
       if (one) return redirect(`/m/${one.brandSlug}/${one.modelSlug}`);
       const named = matchBrands(everyBrand, q);
       if (named.length === 1 && named[0].exact) return redirect(`/b/${named[0].slug}`);
+      const wanted = kindQuery(everyBrand, q);
+      if (wanted) {
+        const group = kindBySlug(wanted.kind).group;
+        const here = kindSummary(group, catalog, groupOf, lib, (e) => kindOfCategory(e.category)).find((k) => k.slug === wanted.kind);
+        if (wanted.brand && here?.brands.has(wanted.brand)) return redirect(`/b/${wanted.brand}?kind=${wanted.kind}`);
+        if (!wanted.brand && here) return redirect(`/t/${group}/${wanted.kind}`);
+      }
       const hits = search(prepared, q);
       // No catalog model: the imported library (once its database is bound), or the right place for a car and the like.
       if (q && !hits.length && (env.DB || bestPlace(q))) return secure(await libraryResults(q, { db: env.DB, theme }));

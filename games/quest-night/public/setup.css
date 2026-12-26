@@ -148,6 +148,14 @@ html[data-phase="lobby"] .rm-player .rm-name{min-width:0;overflow:hidden;text-ov
 html[data-phase="lobby"] .rm-player .rm-tag{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html[data-phase="lobby"] .rm-player .rm-remove{width:auto;flex:none;margin-left:auto}
 @media (max-width:26rem){html[data-phase="lobby"] .cs-prog > span{display:none}}
+/* a phone, step 1: the circles and the title start on the page edge like the room code under them */
+@media (max-width:699px){
+  .cs-top > span:first-child{display:none}
+  .cs-top > span:first-child + .cs-prog{margin-left:-7px}
+  .cs-head:has(+ .rm-step){justify-items:start;justify-self:start}
+  .cs-lead .rm-code .rm-qr{justify-self:end}
+  .cs-head:has(+ .rm-step) .cs-h{text-align:left}
+}
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem){
   html[data-phase="lobby"] .rm-lobby{grid-template-columns:minmax(14rem,22rem) minmax(0,1fr);gap:var(--f-s5);align-items:start}
   html[data-phase="lobby"] .rm-lobby .rm-lead{position:static}}

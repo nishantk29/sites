@@ -164,10 +164,12 @@ export function scatter(layout, count, seed = 7) {
   const runs = copper(layout), [W, H] = layout.size, data = new Float32Array(count * 60);
   let s = seed, n = 0; const random = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
   while (n < count) {
-    const x = (random() - 0.5) * (W + 1.6), y = (random() - 0.5) * H, k = nearest(runs, x, y);
-    if (random() > thickness(layout, x, y, k) * (layout.loose ? thinning(layout, x, y) : 1)) continue;
-    const a = random(), b = random();
-    CORNERS.forEach((c, i) => data.set([x, y, a, b, k.along, k.far, k.tx, k.ty, c[0], c[1]], n * 60 + i * 10));
+    const x = (random() - 0.5) * (W + 1.6), y = (random() - 0.5) * H, chance = random(), most = layout.loose ? thinning(layout, x, y) : 1;
+    if (chance > most) continue; // looking for the copper is the slow part, so a place that is lost already does not
+    const k = nearest(runs, x, y);
+    if (chance > thickness(layout, x, y, k) * most) continue;
+    const row = [x, y, random(), random(), k.along, k.far, k.tx, k.ty];
+    for (let i = 0; i < 6; i++) { data.set(row, n * 60 + i * 10); data.set(CORNERS[i], n * 60 + i * 10 + 8); }
     n++;
   }
   return data;

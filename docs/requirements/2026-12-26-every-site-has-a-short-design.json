@@ -1,0 +1,8 @@
+{
+  "rule": "Every site has a short design page in sites/<name>/DESIGN.md: the idea, colours, fonts, art, what to avoid",
+  "source": "owner ask 2026-12-26",
+  "scope": "sites",
+  "check": null,
+  "status": "gap",
+  "note": ""
+}

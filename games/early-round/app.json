@@ -3,7 +3,7 @@
     {
       "order": 330,
       "id": "earlyround",
-      "visible": false,
+      "visible": true,
       "kind": "game",
       "name": "Early Round",
       "href": "https://earlyround.hatethespurs.com",

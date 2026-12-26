@@ -14,6 +14,11 @@ const respond = (spec, theme, { status = 200, headers = {} } = {}) => new Respon
 
 const out = (url, text) => `<li><a href="${esc(url)}" rel="noopener noreferrer">${esc(text)}</a></li>`;
 const read = (url, text) => `<li><a href="/read/${esc(url.split('/details/')[1])}">${esc(text)}</a></li>`;
+// Archive titles are sometimes file names: words joined by underscores, running to a hundred characters.
+const tidyTitle = (t) => {
+  const s = String(t).replace(/_+/g, ' ').trim();
+  return s.length > 90 ? `${s.slice(0, 90).replace(/\s+\S*$/, '')}…` : s;
+};
 const block = (heading, items, note = '') => (items.length ? `<section class="block"><h2>${heading}</h2>${note}<ul class="links">${items.join('')}</ul></section>` : '');
 
 export async function libraryResults(q, { db, theme, fetchFn = fetch }) {
@@ -33,7 +38,7 @@ export async function libraryResults(q, { db, theme, fetchFn = fetch }) {
 </section>
 ${block('In the library', rows.map((r) => (r.url.startsWith('https://archive.org/details/') ? read(r.url, r.title) : out(r.url, r.title))))}
 ${block('Close to what you typed', near.rows.map((r) => (r.url.startsWith('https://archive.org/details/') ? read(r.url, r.title) : out(r.url, r.title))), `<p class="sub">Nothing for exactly that. These model numbers start with ${esc(near.tried)}. Check yours against the sticker.</p>`)}
-${block('Found just now at the Internet Archive', live.map((r) => read(r.url, r.title)), '<p class="sub">Not checked by us.</p>')}
+${block('Found just now at the Internet Archive', live.map((r) => read(r.url, tidyTitle(r.title))), '<p class="sub">Not checked by us.</p>')}
 ${found ? '' : `<section class="block"><h2>Where is the model number?</h2><p class="sub">It is on a sticker or plate on the device. Pick what you have to see where:</p><ul class="chips">${KINDS.map(([slug, label, group]) => `<li><a href="/t/${group}/${slug}">${esc(label)}</a></li>`).join('')}</ul></section>`}
 ${block('Best place to look', best ? [out(best.url, best.name)] : [])}
 ${block('Search elsewhere', elsewhere(q).map((s) => out(s.url, s.name)))}`;
@@ -64,8 +69,10 @@ export async function readPage(id, { db, theme, fetchFn = fetch }) {
 </section>
 <section class="block">
   <img class="first-page" src="${esc(doc.firstPageUrl)}" alt="Page one of ${esc(doc.title)}">
+  <p class="first-page__missing" hidden>Page one didn't load. Try the pages below, or open it at the Internet Archive.</p>
   <h2>All pages</h2>
   <iframe class="reader" src="${esc(doc.embedUrl)}" title="All pages of ${esc(doc.title)}" loading="lazy" allowfullscreen></iframe>
-</section>`;
+</section>
+<script type="module" src="/read.js"></script>`;
   return respond({ title: `${title} | Manuals`, description: `Read ${title}.`, body, noindex: true }, theme, { headers: { 'content-security-policy': READ_CSP } });
 }

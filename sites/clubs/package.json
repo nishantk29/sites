@@ -1,0 +1,8 @@
+{
+  "name": "clubs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Big Six: club histories, starting with Arsenal and the rivalry with Tottenham.",
+  "scripts": { "build": "node build.mjs", "test": "node --test test/*.test.mjs" }
+}

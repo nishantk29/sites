@@ -3,7 +3,7 @@
     {
       "order": 300,
       "id": "beeswax",
-      "visible": false,
+      "visible": true,
       "kind": "game",
       "name": "Beeswax",
       "href": "https://beeswax.hatethespurs.com",

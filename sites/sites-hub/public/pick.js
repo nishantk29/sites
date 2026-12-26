@@ -20,15 +20,14 @@ const sites = [...document.querySelectorAll('.site')];
 const where = document.querySelector('.where');
 const ticks = [...where.querySelectorAll('.tick')];
 const count = where.querySelector('.where__count');
-const seen = new IntersectionObserver((entries) => {
-  for (const e of entries) {
-    if (!e.isIntersecting) continue;
-    const i = sites.indexOf(e.target);
-    ticks.forEach((t, n) => (n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
-    where.className = `where jump--${e.target.id}`;
-    count.textContent = `${i + 1} of ${sites.length}`;
-  }
-}, { rootMargin: '-50% 0px -50% 0px' });
+// Upright, the row changes as the next site's ground reaches it.
+const line = matchMedia('(max-width:59.99rem) and (orientation:portrait)').matches ? 90 : 50;
+const seen = new IntersectionObserver(() => {
+  const i = Math.max(0, sites.findLastIndex((s) => s.getBoundingClientRect().top < innerHeight * line / 100));
+  ticks.forEach((t, n) => (n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+  where.className = `where jump--${sites[i].id}`;
+  count.textContent = `${i + 1} of ${sites.length}`;
+}, { rootMargin: `-${line}% 0px ${line - 100}% 0px` });
 for (const s of sites) seen.observe(s);
 
 // On the live site, Manuals says how big its library is today.

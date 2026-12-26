@@ -310,7 +310,7 @@ window.GAMES = [
     mark: '<rect x="6" y="9" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 41h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'
   },
   {
-    id: "linesdown", visible: false, kind: "game",
+    id: "linesdown", visible: true, kind: "game",
     name: "Lines Down",
     href: "https://linesdown.hatethespurs.com",
     players: "1 player", min: 1, max: 1,
@@ -321,7 +321,7 @@ window.GAMES = [
     mark: '<path d="M6 11c13 10 23 10 36 0" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/><path d="M20 18h8v6h-8z"/><path d="M24 23c7 0 10.500 5 10.500 9.800S30.500 42 24 42s-10.500-4.500-10.500-9.200S17 23 24 23z"/>'
   },
   {
-    id: "beeswax", visible: false, kind: "game",
+    id: "beeswax", visible: true, kind: "game",
     name: "Beeswax",
     href: "https://beeswax.hatethespurs.com",
     players: "1-4 players", min: 1, max: 4,
@@ -332,7 +332,7 @@ window.GAMES = [
     mark: '<path d="M22 6 38 15.500v18L22 43 6 33.500v-18z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M36 4c1 5 2 6 7 7-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7z"/>'
   },
   {
-    id: "onthehour", visible: false, kind: "game",
+    id: "onthehour", visible: true, kind: "game",
     name: "On the Hour",
     href: "https://onthehour.hatethespurs.com",
     players: "1 player", min: 1, max: 1,
@@ -343,7 +343,7 @@ window.GAMES = [
     mark: '<path d="M25 5h7v5h-7z"/><circle cx="28.500" cy="26" r="14" fill="none" stroke="currentColor" stroke-width="4"/><path d="M28.500 26v-8M28.500 26l6 4M3 18h8M6 26h5M3 34h8" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>'
   },
   {
-    id: "wards", visible: false, kind: "game",
+    id: "wards", visible: true, kind: "game",
     name: "Wards",
     href: "https://wards.hatethespurs.com",
     players: "1 player", min: 1, max: 1,
@@ -354,7 +354,7 @@ window.GAMES = [
     mark: '<path d="M24 5a13 13 0 0 1 7.500 23.600L35.500 43h-23l4-14.400A13 13 0 0 1 24 5z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 14v12M19 18h10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>'
   },
   {
-    id: "earlyround", visible: false, kind: "game",
+    id: "earlyround", visible: true, kind: "game",
     name: "Early Round",
     href: "https://earlyround.hatethespurs.com",
     players: "1-4 players", min: 1, max: 4,
@@ -365,7 +365,7 @@ window.GAMES = [
     mark: '<path d="M9 33a15 15 0 0 1 30 0M24 33V22M24 33l-8-7M24 33l8-7M5 36h38M16 43h16M24 11V5M11 17l-5-4M37 17l5-4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
   },
   {
-    id: "rightofway", visible: false, kind: "game",
+    id: "rightofway", visible: true, kind: "game",
     name: "Right of Way",
     href: "https://rightofway.hatethespurs.com",
     players: "1 player", min: 1, max: 1,

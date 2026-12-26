@@ -32,5 +32,6 @@ Each site's own art, laid straight on its colour with no frame, moving where the
 
 ## Other choices made on purpose
 
-- The layout stays: a first screen that lists every site, then one screen per site, settling one screen at a time.
+- The layout stays: a first screen that lists every site, then one screen per site, settling one screen at a time. On a phone the picture and its colour move with the finger.
+- On each site's screen the picture, the words and the row of marks share one left and one right edge. Held upright, the picture is drawn to the room the words leave and the count stands above the marks. The description and the fact under it use the same width. `test/e2e/spacing.spec.js` measures it on every screen.
 - How the cards are built and how to add a site: `README.md`.
