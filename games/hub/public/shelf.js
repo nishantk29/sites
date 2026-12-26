@@ -157,11 +157,17 @@
       '</a></li>';
   }
 
+  // How much a section holds, said beside its heading: "6 games", "5 puzzles", "1 tool".
+  function count(id, n) {
+    const what = id === 'daily' ? 'puzzle' : id === 'helpers' ? 'tool' : 'game';
+    return `${n} ${what}${n === 1 ? '' : 's'}`;
+  }
+
   // A shelf: a heading and a list that scrolls sideways on a phone (scroll-snap) and lays out flat on a laptop.
   function shelf(s) {
     const row = s.id === 'daily' || s.id === 'helpers'; // compact sets: rows, not big covers
     return `<section class="shelf-sec" data-shelf="${esc(s.id)}" aria-labelledby="sh-${esc(s.id)}">` +
-      `<div class="shelf-head"><h2 class="shelf-title" id="sh-${esc(s.id)}">${esc(s.title)}</h2>${s.blurb ? `<p class="shelf-blurb">${esc(s.blurb)}</p>` : ''}</div>` +
+      `<div class="shelf-head"><h2 class="shelf-title" id="sh-${esc(s.id)}">${esc(s.title)}</h2><p class="shelf-count">${count(s.id, s.games.length)}</p>${s.blurb ? `<p class="shelf-blurb">${esc(s.blurb)}</p>` : ''}</div>` +
       `<ul class="shelf${row ? ' shelf--rows' : ''}" aria-labelledby="sh-${esc(s.id)}">${s.games.map((g) => tile(g, row)).join('')}</ul></section>`;
   }
 
@@ -200,6 +206,6 @@
       `<a class="f-btn f-btn--secondary" href="${esc(g.href)}/help">How to play</a></div>`;
   }
 
-  const api = { ART, LABEL, COLLECTIONS, DAILY, ROOM_ONLY, PLAYERS, isGame, gamesOf, helpersOf, fits, shelves, playersShort, howPlayed, worksOffline, isDaily, MINUTES, TV, AFTER_SETUP, tone, inkOn, ratio, paint, tile, shelf, tonight, facts, glance, hero, details, esc };
+  const api = { ART, LABEL, COLLECTIONS, DAILY, ROOM_ONLY, PLAYERS, isGame, gamesOf, helpersOf, fits, shelves, playersShort, howPlayed, worksOffline, isDaily, MINUTES, TV, AFTER_SETUP, tone, inkOn, ratio, paint, tile, count, shelf, tonight, facts, glance, hero, details, esc };
   if (typeof window !== 'undefined') window.gnShelf = api;
 })();

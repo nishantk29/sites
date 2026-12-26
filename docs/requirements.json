@@ -2595,6 +2595,15 @@
     },
     {
       "id": "R-290",
+      "rule": "Game Night's front page: each section stands on its own colour, says how much it holds, and facts never leave one alone on a line",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "games/hub/test/shelf.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-291",
       "rule": "NYC Trains: the station list starts from Times Square until someone sorts it by nearest, and on a laptop the map stays beside the list",
       "source": "owner ask 2026-12-26",
       "scope": "all",
