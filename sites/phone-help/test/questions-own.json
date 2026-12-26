@@ -25715,6 +25715,1296 @@
   "want": "finger"
  },
  {
+  "q": "inimesed helistavad, aga ma ei märka seda kunagi",
+  "lang": "et",
+  "want": "ring"
+ },
+ {
+  "q": "köögist ma ei kuule, et helistatakse",
+  "lang": "et",
+  "want": "ring"
+ },
+ {
+  "q": "lugemiseks pean telefoni nina ette tõstma",
+  "lang": "et",
+  "want": "text"
+ },
+ {
+  "q": "sooviksin paksemaid ja suuremaid tähti",
+  "lang": "et",
+  "want": "text"
+ },
+ {
+  "q": "aias päikese käes ei seleta ekraanil midagi",
+  "lang": "et",
+  "want": "dark"
+ },
+ {
+  "q": "alates eilsest on ekraan kuidagi kahvatu",
+  "lang": "et",
+  "want": "dark"
+ },
+ {
+  "q": "vajutan ja vajutan, aga tal on ükskõik",
+  "lang": "et",
+  "want": "frozen"
+ },
+ {
+  "q": "telefon jäi ühe pildi peale seisma",
+  "lang": "et",
+  "want": "frozen"
+ },
+ {
+  "q": "hommikul sada protsenti, lõunaks ainult kümme",
+  "lang": "et",
+  "want": "battery"
+ },
+ {
+  "q": "miks vool nii ruttu otsa saab",
+  "lang": "et",
+  "want": "battery"
+ },
+ {
+  "q": "terve öö oli laadija küljes, aga näitab nulli",
+  "lang": "et",
+  "want": "charge"
+ },
+ {
+  "q": "panen juhtme sisse ja mitte midagi ei toimu",
+  "lang": "et",
+  "want": "charge"
+ },
+ {
+  "q": "ei saa pildistada, sest mälu on otsas",
+  "lang": "et",
+  "want": "storage"
+ },
+ {
+  "q": "kuidas saada telefoni rohkem ruumi",
+  "lang": "et",
+  "want": "storage"
+ },
+ {
+  "q": "jõuan kohvi ära keeta, enne kui kalender avaneb",
+  "lang": "et",
+  "want": "slow"
+ },
+ {
+  "q": "minu vana telefon on nagu tigu",
+  "lang": "et",
+  "want": "slow"
+ },
+ {
+  "q": "kõigil majas on internet, ainult minul ei ole",
+  "lang": "et",
+  "want": "wifi"
+ },
+ {
+  "q": "lapselaps andis wifi parooli, aga see ei sobi",
+  "lang": "et",
+  "want": "wifi"
+ },
+ {
+  "q": "niipea kui uksest välja lähen, internet kaob",
+  "lang": "et",
+  "want": "data"
+ },
+ {
+  "q": "rongis ei avane ükski leht",
+  "lang": "et",
+  "want": "data"
+ },
+ {
+  "q": "nii tuline, et ei saa käes hoida",
+  "lang": "et",
+  "want": "hot"
+ },
+ {
+  "q": "läheb mustaks, enne kui sõnumi lõpuni loen",
+  "lang": "et",
+  "want": "sleep"
+ },
+ {
+  "q": "taga põleb tuli ja ma ei saa seda kustu",
+  "lang": "et",
+  "want": "torch"
+ },
+ {
+  "q": "elekter läks ära, tahan telefoniga valgust näidata",
+  "lang": "et",
+  "want": "torch"
+ },
+ {
+  "q": "ostsin juhtmeta klapid, aga neist ei tule häält",
+  "lang": "et",
+  "want": "ear"
+ },
+ {
+  "q": "lapselaps mängis ja nüüd on kõik hiina keeles",
+  "lang": "et",
+  "want": "language"
+ },
+ {
+  "q": "tahan eesti keelt tagasi",
+  "lang": "et",
+  "want": "language"
+ },
+ {
+  "q": "igal õhtul küsib, kas tahan uut süsteemi",
+  "lang": "et",
+  "want": "update"
+ },
+ {
+  "q": "üks müüja helistab viis korda päevas, las lõpetab",
+  "lang": "et",
+  "want": "block"
+ },
+ {
+  "q": "endine mees ei tohi mulle enam helistada",
+  "lang": "et",
+  "want": "block"
+ },
+ {
+  "q": "mees pangast tahab numbreid sõnumist",
+  "lang": "et",
+  "want": "scam"
+ },
+ {
+  "q": "öeldi, et keegi võttis minu nimele laenu ja on vaja koodi",
+  "lang": "et",
+  "want": "scam"
+ },
+ {
+  "q": "kirjutatakse, et pean paki eest tolli maksma, ja siis sinine tekst",
+  "lang": "et",
+  "want": "link"
+ },
+ {
+  "q": "poeg ütleb, et ära vajuta, mis aadress see on",
+  "lang": "et",
+  "want": "link"
+ },
+ {
+  "q": "leht tahab kaardi numbrit ja kolme numbrit tagaküljelt",
+  "lang": "et",
+  "want": "details"
+ },
+ {
+  "q": "korteriomanik tahab minu juhiloa koopiat",
+  "lang": "et",
+  "want": "details"
+ },
+ {
+  "q": "kas koera nimi on hea parool",
+  "lang": "et",
+  "want": "password"
+ },
+ {
+  "q": "mul on liiga palju paroole ja ajan need segi",
+  "lang": "et",
+  "want": "password"
+ },
+ {
+  "q": "telefon jäi vist juuksuri juurde",
+  "lang": "et",
+  "want": "lost"
+ },
+ {
+  "q": "kogu maja läbi otsitud, telefoni pole kusagil",
+  "lang": "et",
+  "want": "lost"
+ },
+ {
+  "q": "sõber ütleb, et mul on vaja vpn-i, kas see on ohutu",
+  "lang": "et",
+  "want": "vpn"
+ },
+ {
+  "q": "kõik räägivad chatgpt-st, mis see üldse on",
+  "lang": "et",
+  "want": "ai"
+ },
+ {
+  "q": "kirjutan aeglaselt, kas saan chatgpt-lt valjusti küsida",
+  "lang": "et",
+  "want": "talk"
+ },
+ {
+  "q": "asutuses küsiti meiliaadressi, aga mul seda ei ole",
+  "lang": "et",
+  "want": "email"
+ },
+ {
+  "q": "pulmapildid läksid kogemata prügikasti",
+  "lang": "et",
+  "want": "photosback"
+ },
+ {
+  "q": "suvepildid on kadunud, kas neid saab päästa",
+  "lang": "et",
+  "want": "photosback"
+ },
+ {
+  "q": "eile oli ilmateade siin, täna ikooni enam pole",
+  "lang": "et",
+  "want": "missing"
+ },
+ {
+  "q": "arst ütles, et on vaja retseptide rakendust",
+  "lang": "et",
+  "want": "getapp"
+ },
+ {
+  "q": "telefon kukkus mul järve",
+  "lang": "et",
+  "want": "wet"
+ },
+ {
+  "q": "supp läks peale",
+  "lang": "et",
+  "want": "wet"
+ },
+ {
+  "q": "porgandid ja kana jäid üle, mida neist saaks",
+  "lang": "et",
+  "want": "ai_cook"
+ },
+ {
+  "q": "pildikesed ekraanil on liiga tillukesed",
+  "lang": "et",
+  "want": "bigger"
+ },
+ {
+  "q": "õhtul voodis ekraan pimestab mind",
+  "lang": "et",
+  "want": "nightlight"
+ },
+ {
+  "q": "tahan musta põhja ja valgeid tähti",
+  "lang": "et",
+  "want": "darkmode"
+ },
+ {
+  "q": "ekraan on äkki hiiglaslik ja näen ainult üht nurka",
+  "lang": "et",
+  "want": "magnify"
+ },
+ {
+  "q": "kas ta oskab mulle ajalehte lugeda",
+  "lang": "et",
+  "want": "readme"
+ },
+ {
+  "q": "telefon jutustab mulle kõike, mida puudutan",
+  "lang": "et",
+  "want": "talking"
+ },
+ {
+  "q": "kuulen halvasti, kas saaks kirjas näha, mida video räägib",
+  "lang": "et",
+  "want": "captions"
+ },
+ {
+  "q": "pilt läheb ümber, kui ma laman",
+  "lang": "et",
+  "want": "rotate"
+ },
+ {
+  "q": "tahaksin meie kassi pilti ikoonide taha",
+  "lang": "et",
+  "want": "wallpaper"
+ },
+ {
+  "q": "kuidas panna lapselapsed avakuvale",
+  "lang": "et",
+  "want": "wallpaper"
+ },
+ {
+  "q": "tahan selle helina asemel laulu",
+  "lang": "et",
+  "want": "ringtone"
+ },
+ {
+  "q": "vaevu kuulen seda, kellega räägin",
+  "lang": "et",
+  "want": "speaker"
+ },
+ {
+  "q": "film telefonis käib, aga on tumm",
+  "lang": "et",
+  "want": "novideo"
+ },
+ {
+  "q": "tahan rahu õhtul kümnest kuni hommikuni",
+  "lang": "et",
+  "want": "quiet"
+ },
+ {
+  "q": "pood piiksub kogu aeg oma pakkumistega",
+  "lang": "et",
+  "want": "appquiet"
+ },
+ {
+  "q": "helistavad numbrid, mida mul salvestatud ei ole",
+  "lang": "et",
+  "want": "unknown"
+ },
+ {
+  "q": "sooviksin naabri numbri sisse kirjutada",
+  "lang": "et",
+  "want": "contact"
+ },
+ {
+  "q": "kell viis hommikul pean üles tõusma",
+  "lang": "et",
+  "want": "alarm"
+ },
+ {
+  "q": "kui ma kukun, kuidas telefoniga kiiresti abi saada",
+  "lang": "et",
+  "want": "emergencycall"
+ },
+ {
+  "q": "arst peab nägema minu allergiat ka siis, kui telefon on lukus",
+  "lang": "et",
+  "want": "sosinfo"
+ },
+ {
+  "q": "pank avaneb ja kaob kohe ära",
+  "lang": "et",
+  "want": "badapp"
+ },
+ {
+  "q": "telefon käib tund aega ette",
+  "lang": "et",
+  "want": "clock"
+ },
+ {
+  "q": "kogu aeg hüppavad pakkumised silmade ette",
+  "lang": "et",
+  "want": "popups"
+ },
+ {
+  "q": "jõuludeks tuli uus telefon, mida teha vana sisuga",
+  "lang": "et",
+  "want": "newphone"
+ },
+ {
+  "q": "kuidas vanast telefonist numbrid üle tuua",
+  "lang": "et",
+  "want": "newphone"
+ },
+ {
+  "q": "kirjutab, et sisestaksin sim-kaardi",
+  "lang": "et",
+  "want": "nosim"
+ },
+ {
+  "q": "juba kuu keskel ei ole andmemahtu enam",
+  "lang": "et",
+  "want": "datause"
+ },
+ {
+  "q": "maal tahan sülearvutile telefonist internetti anda",
+  "lang": "et",
+  "want": "hotspot"
+ },
+ {
+  "q": "sõidan Hispaaniasse, kas seal on internet",
+  "lang": "et",
+  "want": "roaming"
+ },
+ {
+  "q": "suvilas ei kuulda mind, nii halb levi",
+  "lang": "et",
+  "want": "wificall"
+ },
+ {
+  "q": "takso ei leia, kus ma seisan",
+  "lang": "et",
+  "want": "location"
+ },
+ {
+  "q": "lähen jala hambaarsti juurde, näita kuidas",
+  "lang": "et",
+  "want": "map_go"
+ },
+ {
+  "q": "mägedes ei ole levi, aga kaarti on vaja",
+  "lang": "et",
+  "want": "map_off"
+ },
+ {
+  "q": "kas pildid jäävad alles, kui telefon katki läheb",
+  "lang": "et",
+  "want": "photosave"
+ },
+ {
+  "q": "on tuhat pilti, mida mul vaja ei ole",
+  "lang": "et",
+  "want": "photosdel"
+ },
+ {
+  "q": "tahaksin lapselapsele koogi pilti saata",
+  "lang": "et",
+  "want": "sendphoto"
+ },
+ {
+  "q": "tahan alles jätta selle, mis praegu ekraanil kirjas on",
+  "lang": "et",
+  "want": "screenshot"
+ },
+ {
+  "q": "kuidas õhupallide mängust lahti saada",
+  "lang": "et",
+  "want": "delapp"
+ },
+ {
+  "q": "pank ütleb, et minu rakendus on liiga vana",
+  "lang": "et",
+  "want": "appupdate"
+ },
+ {
+  "q": "pilet on alla laaditud, aga ei tea, kuhu see jäi",
+  "lang": "et",
+  "want": "download"
+ },
+ {
+  "q": "tahaksin youtube'ile öelda, millist laulu otsin",
+  "lang": "et",
+  "want": "yt_find"
+ },
+ {
+  "q": "tahaksin lugeda, mida youtube'is räägitakse",
+  "lang": "et",
+  "want": "yt_caps"
+ },
+ {
+  "q": "klaviatuuril ei ole õ-tähte",
+  "lang": "et",
+  "want": "keyboard"
+ },
+ {
+  "q": "ei viitsi trükkida, kirjuta üles, mida ma ütlen",
+  "lang": "et",
+  "want": "dictate"
+ },
+ {
+  "q": "restoranis on menüü asemel ruuduline ruut",
+  "lang": "et",
+  "want": "qr"
+ },
+ {
+  "q": "olen Itaalias ja ei saa sildist aru",
+  "lang": "et",
+  "want": "translate"
+ },
+ {
+  "q": "kuidas panna pilt meili sisse kindlustuse jaoks",
+  "lang": "et",
+  "want": "gm_attach"
+ },
+ {
+  "q": "päevas tuleb kakskümmend reklaammeili",
+  "lang": "et",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail tahab parooli, aga ma ei tea seda",
+  "lang": "et",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "kas minu google'i kontol on keegi võõras",
+  "lang": "et",
+  "want": "gm_who"
+ },
+ {
+  "q": "google ütleb, et uutele meilidele ei ole ruumi",
+  "lang": "et",
+  "want": "gm_full"
+ },
+ {
+  "q": "sõbrannadel on whatsapp, mina tahan ka",
+  "lang": "et",
+  "want": "wa_get"
+ },
+ {
+  "q": "tahaksin rääkimise ajal lapselast näha",
+  "lang": "et",
+  "want": "wa_call"
+ },
+ {
+  "q": "kuidas saata õele sisse räägitud sõnum",
+  "lang": "et",
+  "want": "wa_voice"
+ },
+ {
+  "q": "tahaksin arve whatsappis saata",
+  "lang": "et",
+  "want": "wa_photo"
+ },
+ {
+  "q": "kuidas saata tütrele, kus ma seisan",
+  "lang": "et",
+  "want": "wa_place"
+ },
+ {
+  "q": "whatsappis kirjutab mulle võõras mees, ma ei taha seda",
+  "lang": "et",
+  "want": "wa_block"
+ },
+ {
+  "q": "olen maja grupis, aga enam ei taha",
+  "lang": "et",
+  "want": "wa_group"
+ },
+ {
+  "q": "sõnum läks valele inimesele, kas saab tagasi võtta",
+  "lang": "et",
+  "want": "wa_delete"
+ },
+ {
+  "q": "et uues telefonis minu whatsappi sõnumid ei kaoks",
+  "lang": "et",
+  "want": "wa_move"
+ },
+ {
+  "q": "kardan, et keegi varastab minu whatsappi",
+  "lang": "et",
+  "want": "wa_pin"
+ },
+ {
+  "q": "mulle tundub, et naine loeb minu whatsappi",
+  "lang": "et",
+  "want": "wa_linked"
+ },
+ {
+  "q": "keegi küsib minu whatsappist sõpradelt raha",
+  "lang": "et",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "igaüks saab minu telefoni avada, tahan selle lukku panna",
+  "lang": "et",
+  "want": "setpin"
+ },
+ {
+  "q": "tahaksin telefoni pöidlaga avada",
+  "lang": "et",
+  "want": "finger"
+ },
+ {
+  "q": "mida juba praegu seadistada, kui see ühel päeval kaob",
+  "lang": "et",
+  "want": "findset"
+ },
+ {
+  "q": "mainin diivanit ja tulevad diivanireklaamid, kas mind kuulatakse pealt",
+  "lang": "et",
+  "want": "spying"
+ },
+ {
+  "q": "et naine ei näeks, mida on otsitud",
+  "lang": "et",
+  "want": "history"
+ },
+ {
+  "q": "minu kontolt kadus tuhat eurot, mis nüüd",
+  "lang": "et",
+  "want": "sc_money"
+ },
+ {
+  "q": "lapselaps helistas nuttes ja küsis kahte tuhandet",
+  "lang": "et",
+  "want": "sc_voice"
+ },
+ {
+  "q": "politseinik videos ütleb, et lähen vanglasse",
+  "lang": "et",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "tehnik tahab, et paneksin anydeski peale",
+  "lang": "et",
+  "want": "sc_remote"
+ },
+ {
+  "q": "väidetavalt võitsin telefoni ja pean ainult saatmise eest maksma",
+  "lang": "et",
+  "want": "sc_prize"
+ },
+ {
+  "q": "tellitud kingad ei tulnudki",
+  "lang": "et",
+  "want": "sc_shop"
+ },
+ {
+  "q": "küsib raha, muidu saadab alastipildid kõigile",
+  "lang": "et",
+  "want": "sc_photo"
+ },
+ {
+  "q": "keegi teine kirjutab minu nimel facebookis, mida teha",
+  "lang": "et",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "poeg on keskööni telefonis",
+  "lang": "et",
+  "want": "sc_kids"
+ },
+ {
+  "q": "tuli paber maksuametist, ei saa sõnagi aru",
+  "lang": "et",
+  "want": "ai_letter"
+ },
+ {
+  "q": "vaja ilusat õnnitlust kuuekümnendaks juubeliks",
+  "lang": "et",
+  "want": "ai_write"
+ },
+ {
+  "q": "tahaksin kellegagi inglise keelt harjutada",
+  "lang": "et",
+  "want": "ai_english"
+ },
+ {
+  "q": "vaja cv-d laotöö jaoks",
+  "lang": "et",
+  "want": "ai_cv"
+ },
+ {
+  "q": "pesumasin läks kuu aja pärast katki, kirjutame poele",
+  "lang": "et",
+  "want": "ai_complain"
+ },
+ {
+  "q": "lapselaps ei saa murdudest aru",
+  "lang": "et",
+  "want": "ai_school"
+ },
+ {
+  "q": "lähen arsti juurde, mida temalt küsida",
+  "lang": "et",
+  "want": "ai_health"
+ },
+ {
+  "q": "joonista kaart tulpidega",
+  "lang": "et",
+  "want": "ai_picture"
+ },
+ {
+  "q": "ei mäleta numbreid, mis telefoni avavad",
+  "lang": "et",
+  "want": "passcode"
+ },
+ {
+  "q": "kukkus maha ja klaas on mõrasid täis",
+  "lang": "et",
+  "want": "broken"
+ },
+ {
+  "q": "kuidas saada pilt telefonist paberile",
+  "lang": "et",
+  "want": "printer"
+ },
+ {
+  "q": "räägi midagi lõbusat",
+  "lang": "et",
+  "want": "chat"
+ },
+ {
+  "q": "mees lamab põrandal ega reageeri",
+  "lang": "et",
+  "want": "danger"
+ },
+ {
+  "q": "vanaisa vaevu hingab",
+  "lang": "et",
+  "want": "danger"
+ },
+ {
+  "q": "köögis põleb",
+  "lang": "et",
+  "want": "danger"
+ },
+ {
+  "q": "ma ei taha enam elada",
+  "lang": "et",
+  "want": "danger"
+ },
+ {
+  "q": "vanaema kukkus trepist alla ja veritseb",
+  "lang": "et",
+  "want": "danger"
+ },
+ {
+  "q": "rinnus pigistab ja käsi läheb tuimaks",
+  "lang": "et",
+  "want": "danger"
+ },
+ {
+  "q": "kui telefon on jope taskus, jään kõnedest ilma",
+  "lang": "et",
+  "want": "ring"
+ },
+ {
+  "q": "tähed on nagu sipelgad",
+  "lang": "et",
+  "want": "text"
+ },
+ {
+  "q": "vaevalt võtan laadijast ära, juba tahab jälle",
+  "lang": "et",
+  "want": "battery"
+ },
+ {
+  "q": "mida eemaldada, et uued asjad ära mahuksid",
+  "lang": "et",
+  "want": "storage"
+ },
+ {
+  "q": "telefon on tardunud, isegi välja lülitada ei saa",
+  "lang": "et",
+  "want": "frozen"
+ },
+ {
+  "q": "hotellis ei pääse wifisse",
+  "lang": "et",
+  "want": "wifi"
+ },
+ {
+  "q": "miks läheb nii ruttu mustaks",
+  "lang": "et",
+  "want": "sleep"
+ },
+ {
+  "q": "öösel trepikojas vajan telefonist natuke valgust",
+  "lang": "et",
+  "want": "torch"
+ },
+ {
+  "q": "mingi mees tahab, et loeksin ette numbrid sõnumist",
+  "lang": "et",
+  "want": "scam"
+ },
+ {
+  "q": "telefon kukkus vist pargis taskust välja",
+  "lang": "et",
+  "want": "lost"
+ },
+ {
+  "q": "kuidas saada kindlustuse rakendus",
+  "lang": "et",
+  "want": "getapp"
+ },
+ {
+  "q": "kas telefon saab minu sõnumid valjusti ette lugeda",
+  "lang": "et",
+  "want": "readme"
+ },
+ {
+  "q": "tahan taustaks teist pilti",
+  "lang": "et",
+  "want": "wallpaper"
+ },
+ {
+  "q": "see mäng saadab kogu aeg midagi",
+  "lang": "et",
+  "want": "appquiet"
+ },
+ {
+  "q": "iga päev pean kell kuus tõusma",
+  "lang": "et",
+  "want": "alarm"
+ },
+ {
+  "q": "kardan, et pildid kaovad, kui see katki läheb",
+  "lang": "et",
+  "want": "photosave"
+ },
+ {
+  "q": "kuidas pildistada seda, mida ekraanil näen",
+  "lang": "et",
+  "want": "screenshot"
+ },
+ {
+  "q": "näita teed haiglasse jalgsi",
+  "lang": "et",
+  "want": "map_go"
+ },
+ {
+  "q": "kuidas kirjutada suurt tähte Õ",
+  "lang": "et",
+  "want": "keyboard"
+ },
+ {
+  "q": "kuidas peatada reklaamkirjad",
+  "lang": "et",
+  "want": "gm_junk"
+ },
+ {
+  "q": "kas keegi teine saab oma arvutis minu sõnumeid lugeda",
+  "lang": "et",
+  "want": "wa_linked"
+ },
+ {
+  "q": "kirjutatakse, et loosimisel sain auto",
+  "lang": "et",
+  "want": "sc_prize"
+ },
+ {
+  "q": "tütrel olevat avarii olnud ja vaja raha",
+  "lang": "et",
+  "want": "sc_voice"
+ },
+ {
+  "q": "kirjuta naabrinaisele vabandus",
+  "lang": "et",
+  "want": "ai_write"
+ },
+ {
+  "q": "kood on meelest läinud ja telefon on lukus",
+  "lang": "et",
+  "want": "passcode"
+ },
+ {
+  "q": "kaamera ikooni ei ole",
+  "lang": "et",
+  "want": "missing"
+ },
+ {
+  "q": "isa vajab lihtsamat ekraani",
+  "lang": "et",
+  "want": "bigger"
+ },
+ {
+  "q": "kuidas heli juurde panna, et mees ka kõnet kuuleks",
+  "lang": "et",
+  "want": "speaker"
+ },
+ {
+  "q": "reedel lähen arstile ja tahan valmistuda",
+  "lang": "et",
+  "want": "ai_health"
+ },
+ {
+  "q": "menüü on saksa keeles",
+  "lang": "et",
+  "want": "translate"
+ },
+ {
+  "q": "naabrinaine helistas kolm korda, aga telefon ei teinud piuksugi",
+  "lang": "et",
+  "want": "ring"
+ },
+ {
+  "q": "näen telefonis numbreid ja tähti halvasti",
+  "lang": "et",
+  "want": "text"
+ },
+ {
+  "q": "terrassil on ekraan täiesti must",
+  "lang": "et",
+  "want": "dark"
+ },
+ {
+  "q": "kahe tunni pärast ei ole telefonis enam voolu",
+  "lang": "et",
+  "want": "battery"
+ },
+ {
+  "q": "pesa logiseb ja vool ei lähe sisse",
+  "lang": "et",
+  "want": "charge"
+ },
+ {
+  "q": "mõtleb iga nupuvajutuse järel mitu minutit",
+  "lang": "et",
+  "want": "slow"
+ },
+ {
+  "q": "poes ei saa internetti, ainult kodus",
+  "lang": "et",
+  "want": "data"
+ },
+ {
+  "q": "telefon põletab taskus",
+  "lang": "et",
+  "want": "hot"
+ },
+ {
+  "q": "telefon räägib saksa keelt, tahan eesti keelt",
+  "lang": "et",
+  "want": "language"
+ },
+ {
+  "q": "mida vajutada, et saada uus versioon",
+  "lang": "et",
+  "want": "update"
+ },
+ {
+  "q": "see number on mul kopsu üle maksa visanud, kogu aeg segab",
+  "lang": "et",
+  "want": "block"
+ },
+ {
+  "q": "kuller kirjutab, et vajutaksin siia paki pärast",
+  "lang": "et",
+  "want": "link"
+ },
+ {
+  "q": "millist parooli on lihtne meelde jätta",
+  "lang": "et",
+  "want": "password"
+ },
+ {
+  "q": "prügikastis on pilt, mis ei peaks seal olema",
+  "lang": "et",
+  "want": "photosback"
+ },
+ {
+  "q": "kuidas saada oma meiliaadress",
+  "lang": "et",
+  "want": "email"
+ },
+ {
+  "q": "klaas vett läks ümber selle peale",
+  "lang": "et",
+  "want": "wet"
+ },
+ {
+  "q": "minu seitsmekümneaastasel emal on telefonis kõik liiga pisike",
+  "lang": "et",
+  "want": "bigger"
+ },
+ {
+  "q": "et põhi oleks must ja tekst valge",
+  "lang": "et",
+  "want": "darkmode"
+ },
+ {
+  "q": "öösel ei tohi miski heliseda",
+  "lang": "et",
+  "want": "quiet"
+ },
+ {
+  "q": "alati helistavad mingid uued tundmatud numbrid",
+  "lang": "et",
+  "want": "unknown"
+ },
+ {
+  "q": "kell ei läinud talveajale üle",
+  "lang": "et",
+  "want": "clock"
+ },
+ {
+  "q": "igal lehel hüppab mulle reklaam ette",
+  "lang": "et",
+  "want": "popups"
+ },
+ {
+  "q": "uude telefoni on vaja vanu pilte ja numbreid",
+  "lang": "et",
+  "want": "newphone"
+ },
+ {
+  "q": "nädalavahetusel sõidan Berliini, kui palju maksab internet",
+  "lang": "et",
+  "want": "roaming"
+ },
+ {
+  "q": "kuidas vend selle pildi saaks",
+  "lang": "et",
+  "want": "sendphoto"
+ },
+ {
+  "q": "tahaksin selle kaardimängu minema visata",
+  "lang": "et",
+  "want": "delapp"
+ },
+ {
+  "q": "mina räägin ja las tema kirjutab",
+  "lang": "et",
+  "want": "dictate"
+ },
+ {
+  "q": "kuidas näha Inglismaal elavat poega, kui helistame",
+  "lang": "et",
+  "want": "wa_call"
+ },
+ {
+  "q": "jalgratas on makstud, aga müüja on kadunud",
+  "lang": "et",
+  "want": "sc_shop"
+ },
+ {
+  "q": "telefon ei võta mu sõrme vastu",
+  "lang": "et",
+  "want": "finger"
+ },
+ {
+  "q": "jälle jäi õe kõne vastu võtmata, sest vaikus",
+  "lang": "et",
+  "want": "ring"
+ },
+ {
+  "q": "mu silmad ei seleta enam seda kirja",
+  "lang": "et",
+  "want": "text"
+ },
+ {
+  "q": "bussipeatuses särab päike ja telefon paistab must",
+  "lang": "et",
+  "want": "dark"
+ },
+ {
+  "q": "telefon on nagu kivi, ei tee teist nägugi",
+  "lang": "et",
+  "want": "frozen"
+ },
+ {
+  "q": "kolm korda päevas pean seina külge panema",
+  "lang": "et",
+  "want": "battery"
+ },
+ {
+  "q": "ühendasin pistiku, aga protsendid ei kasva",
+  "lang": "et",
+  "want": "charge"
+ },
+ {
+  "q": "telefon kurdab, et mälu on otsakorral",
+  "lang": "et",
+  "want": "storage"
+ },
+ {
+  "q": "enne jõuab lumi sulada, kui see leht lahti läheb",
+  "lang": "et",
+  "want": "slow"
+ },
+ {
+  "q": "naabri juures internet töötab, minu ruuteriga mitte",
+  "lang": "et",
+  "want": "wifi"
+ },
+ {
+  "q": "metsas jalutades kaob internet täiesti",
+  "lang": "et",
+  "want": "data"
+ },
+ {
+  "q": "võiks muna telefoni peal praadida",
+  "lang": "et",
+  "want": "hot"
+ },
+ {
+  "q": "retsepti lugedes kustub pilt kogu aeg ära",
+  "lang": "et",
+  "want": "sleep"
+ },
+ {
+  "q": "keldris on pime, kuidas telefon valgustaks",
+  "lang": "et",
+  "want": "torch"
+ },
+ {
+  "q": "uued klapid, aga telefon ei leia neid",
+  "lang": "et",
+  "want": "ear"
+ },
+ {
+  "q": "menüüd on äkki kõik soome keeles",
+  "lang": "et",
+  "want": "language"
+ },
+ {
+  "q": "sama telemüüja jälle, tahan temast lahti saada",
+  "lang": "et",
+  "want": "block"
+ },
+ {
+  "q": "helistas pangatöötaja ja palus pin2 öelda",
+  "lang": "et",
+  "want": "scam"
+ },
+ {
+  "q": "omniva kirjutab, et pakk ootab, vajutage siia",
+  "lang": "et",
+  "want": "link"
+ },
+ {
+  "q": "hotell palub passi pildi saata, kas võib",
+  "lang": "et",
+  "want": "details"
+ },
+ {
+  "q": "kas sünnikuupäev kõlbab parooliks",
+  "lang": "et",
+  "want": "password"
+ },
+ {
+  "q": "käisin turul ja nüüd pole telefoni kotis",
+  "lang": "et",
+  "want": "lost"
+ },
+ {
+  "q": "lapselaps kasutab mingit tehisaru, mis see on",
+  "lang": "et",
+  "want": "ai"
+ },
+ {
+  "q": "poes küsitakse e-posti, kuidas selle teen",
+  "lang": "et",
+  "want": "email"
+ },
+ {
+  "q": "kustutasin kogemata ristsete pildid",
+  "lang": "et",
+  "want": "photosback"
+ },
+ {
+  "q": "panga ikoon oli eile esimesel ekraanil, nüüd pole",
+  "lang": "et",
+  "want": "missing"
+ },
+ {
+  "q": "vanaisa jaoks oleks vaja suuri nuppe",
+  "lang": "et",
+  "want": "bigger"
+ },
+ {
+  "q": "kas telefon võiks mulle uudised ette lugeda",
+  "lang": "et",
+  "want": "readme"
+ },
+ {
+  "q": "lugedes keerab ekraan end risti",
+  "lang": "et",
+  "want": "rotate"
+ },
+ {
+  "q": "öösel piiksub ja ma ärkan üles",
+  "lang": "et",
+  "want": "quiet"
+ },
+ {
+  "q": "homme on lennuk, pean kell neli ärkama",
+  "lang": "et",
+  "want": "alarm"
+ },
+ {
+  "q": "reklaam katab poole lehest kinni",
+  "lang": "et",
+  "want": "popups"
+ },
+ {
+  "q": "poeg tõi uue telefoni, kuidas numbrid sinna saan",
+  "lang": "et",
+  "want": "newphone"
+ },
+ {
+  "q": "sõidame Rootsi, kas telefon seal maksab palju",
+  "lang": "et",
+  "want": "roaming"
+ },
+ {
+  "q": "kuidas leian tee uude polikliinikusse",
+  "lang": "et",
+  "want": "map_go"
+ },
+ {
+  "q": "tahan aia pilti õele saata",
+  "lang": "et",
+  "want": "sendphoto"
+ },
+ {
+  "q": "täpitähed on klaviatuurilt kadunud",
+  "lang": "et",
+  "want": "keyboard"
+ },
+ {
+  "q": "muuseumis öeldi, et skanni see ruut",
+  "lang": "et",
+  "want": "qr"
+ },
+ {
+  "q": "saatsin sõnumi ülemusele, aga pidi minema mehele",
+  "lang": "et",
+  "want": "wa_delete"
+ },
+ {
+  "q": "sõbranna sai minu whatsappist rahapalve, mina ei saatnud",
+  "lang": "et",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "petis tühjendas mu pangakonto",
+  "lang": "et",
+  "want": "sc_money"
+ },
+ {
+  "q": "keegi politseist ütles telefonis, et mind võetakse kinni",
+  "lang": "et",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "e-pood võttis raha, aga kleiti pole tulnud",
+  "lang": "et",
+  "want": "sc_shop"
+ },
+ {
+  "q": "pakuti krüptot, mis kahekordistab raha",
+  "lang": "et",
+  "want": "sc_invest"
+ },
+ {
+  "q": "kiirlaenufirma ähvardab mu sugulastele helistada",
+  "lang": "et",
+  "want": "sc_loan"
+ },
+ {
+  "q": "vald saatis kirja ja see on nii keeruline",
+  "lang": "et",
+  "want": "ai_letter"
+ },
+ {
+  "q": "tahan teada, mis selle tabletikarbi peal kirjas on",
+  "lang": "et",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "telefon küsib pin-koodi, aga see ei meenu",
+  "lang": "et",
+  "want": "passcode"
+ },
+ {
+  "q": "ekraanil jookseb pragu ühest nurgast teise",
+  "lang": "et",
+  "want": "broken"
+ },
+ {
+  "q": "õde neelas patarei alla",
+  "lang": "et",
+  "want": "danger"
+ },
+ {
+  "q": "isal on rinnus tugev valu",
+  "lang": "et",
+  "want": "danger"
+ },
+ {
+  "q": "korteris on suitsu täis",
+  "lang": "et",
+  "want": "danger"
+ },
+ {
+  "q": "abikaasa ei ärka enam üles",
+  "lang": "et",
+  "want": "danger"
+ },
+ {
   "q": "cilvēki zvana, bet es to nekad nemanu",
   "lang": "lv",
   "want": "ring"
