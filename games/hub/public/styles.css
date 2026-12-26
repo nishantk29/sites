@@ -4,13 +4,13 @@
    Dark mode follows the system (prefers-color-scheme) unless the page sets data-theme="light"; data-theme="dark" forces it.
    Every pair stays at 4.5:1 or better. */
 :root{--f-accent:#17123A;--f-on-accent:#EFECFF;--f-display-font:"Unbounded","Rubik",system-ui,sans-serif;--f-bg:#D6CEFF;--f-ink:#17123A;--f-line:#17123A;
-  --band:#2A1F6E;--band-ink:#F6F4FF;--muted:#433D6B;--line-soft:rgba(23,18,58,.24);--wash:rgba(23,18,58,.08);--f-ui-font:"Rubik",system-ui,sans-serif;color-scheme:light}
+  --band:#2A1F6E;--band-ink:#F6F4FF;--sec-pick:#FFE3A3;--sec-party:#FFC9D2;--sec-cards:#BFE8D2;--sec-daily:#C4E0FF;--muted:#433D6B;--line-soft:rgba(23,18,58,.24);--wash:rgba(23,18,58,.08);--f-ui-font:"Rubik",system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){--f-accent:#EFECFF;--f-on-accent:#100C2B;--f-bg:#100C2B;--f-ink:#EFECFF;--f-line:#EFECFF;
-    --band:#1F1757;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
+    --band:#1F1757;--sec-pick:#3B2C0C;--sec-party:#43162B;--sec-cards:#0D3326;--sec-daily:#102B50;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
 }
 :root[data-theme="dark"]{--f-accent:#EFECFF;--f-on-accent:#100C2B;--f-bg:#100C2B;--f-ink:#EFECFF;--f-line:#EFECFF;
-  --band:#1F1757;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
+  --band:#1F1757;--sec-pick:#3B2C0C;--sec-party:#43162B;--sec-cards:#0D3326;--sec-daily:#102B50;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 button,input,select,textarea,summary{font-family:inherit}
@@ -37,7 +37,7 @@ button:disabled{opacity:.5;cursor:default}
 /* width:100% matters: the kit makes the body a flex column (.f-std:has(> .f-footer--game)), which would shrink the page to its content */
 /* the container is the kit's --f-maxw, as every other app's header, content and footer (scripts/header-align.e2e.mjs) */
 .wrap{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:0}
-.page{display:grid;gap:var(--f-s6);padding-top:0;padding-bottom:var(--f-s7);min-width:0}
+.page{display:grid;gap:0;padding-top:0;padding-bottom:0;min-width:0}
 .page>*{min-width:0}
 
 /* the front: the pieces of a game night, at the head of the table */
@@ -83,16 +83,16 @@ button:disabled{opacity:.5;cursor:default}
 .pick-kicker{font-size:var(--f-fs-small);font-weight:700}
 .pick-top .f-btn{padding:0 var(--f-s2);font-size:var(--f-fs-small)}
 .pick-name{font-weight:800;font-size:var(--f-fs-h1);line-height:1.05;letter-spacing:-.03em}
-.pick-tag{font-size:var(--f-fs-body);line-height:1.4}
+.pick-tag{font-size:var(--f-fs-body);line-height:1.4;text-wrap:balance}
 .pick .glance{justify-content:flex-start;column-gap:var(--f-s4);color:var(--f-ink)}
 .pick-actions{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin-top:var(--f-s3)}
 .pick-actions .f-btn--primary{flex:1 1 auto;text-decoration:none}
-.tonight{margin-top:calc(-1 * var(--f-s6))}
 @media (min-width:48rem){
-  .pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--f-s7);align-items:center;padding:var(--f-s4) 0}
+  .pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--f-s7);align-items:center;padding:var(--f-s6) 0}
   .cover--hero{height:16rem}
   .pick-actions .f-btn--primary{flex:0 0 14rem}
 }
+@media (max-width:63.99rem){.pick .glance{display:grid;grid-template-columns:repeat(2,max-content);gap:var(--f-s2) var(--f-s5)}}
 /* On a phone the picture and the pick's cover shrink so Play is on the first screen (navigation score, 2026-12-23). */
 @media (max-width:47.99rem){
   /* both pictures stand beside their words: larger than a strip above them, and they take no height of their own */
@@ -109,7 +109,7 @@ button:disabled{opacity:.5;cursor:default}
 }
 /* A short phone (360x640, or 375x548 with Safari's bars): tighter gaps, so Play is on the first screen. */
 @media (max-width:47.99rem) and (max-height:44rem){
-  .players{margin-top:0}
+  .players{margin-top:var(--f-s2)}
   .top{padding-bottom:var(--f-s2)}
   .top>h1{margin-top:var(--f-s3)}
   .top-row{margin-top:0}
@@ -119,31 +119,45 @@ button:disabled{opacity:.5;cursor:default}
 
 /* shelves: a heading, then the games on open ground. On a phone the row scrolls sideways under the thumb, bleeds to the screen
    edge and snaps game by game, with the next one peeking in. From 64rem the row lays out flat, six across. */
-.shelves{display:grid;gap:var(--f-s6)}
+.shelves{display:grid}
 .shelves:empty{display:none}
 .shelf-head{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--f-s3);margin-bottom:var(--f-s2)}
 .shelf-title{font-weight:800;font-size:var(--f-fs-h2);line-height:var(--f-lh-heading);letter-spacing:-.02em}
 .shelf-blurb{font-size:var(--f-fs-small);color:var(--muted)}
-.shelf{list-style:none;margin:0 calc(-1 * var(--f-margin));padding:var(--f-s2) var(--f-margin) var(--f-s3);display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:var(--f-s3);
+.shelf{list-style:none;margin:0 calc(-1 * var(--f-margin));padding:var(--f-s2) var(--f-margin);display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:var(--f-s3);
   overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--f-margin);scrollbar-width:thin}
 .shelf>.item{scroll-snap-align:start;min-width:0;display:flex}
 .item>.box{flex:1 1 auto}
 @media (min-width:40rem){.shelf{grid-auto-columns:27%}}
-@media (min-width:64rem){.shelf{margin:0;padding:0;grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;scroll-snap-type:none}}
+@media (min-width:64rem){.shelf{margin:0;padding:var(--f-s2) 0 0;grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;scroll-snap-type:none}}
 /* the daily puzzles are one compact set: a stacked list on a phone, five across on a laptop */
-.shelf--rows{margin:0;padding:0;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);overflow:visible;scroll-snap-type:none;gap:var(--f-s2)}
+.shelf--rows{margin:0;padding:var(--f-s2) 0;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);overflow:visible;scroll-snap-type:none;gap:var(--f-s2)}
 @media (min-width:40rem){.shelf--rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:64rem){.shelf--rows{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media (min-width:64rem){.shelf--rows .box--row .cover{width:4.5rem}}
 @media (min-width:64rem){[data-shelf="helpers"] .shelf--rows{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
+/* sections (owner, 2026-12-26: "hard to distinguish sections"): the pick and each shelf stand on their own full-width area of
+   colour, so where one ends and the next starts shows at a glance. No borders and no boxes; the colour runs to the screen edge. */
+.page{isolation:isolate}
+.tonight,.shelf-sec{--sec:var(--f-bg);position:relative}
+.tonight::before,.shelf-sec::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:var(--sec)}
+.tonight{--sec:var(--sec-pick)}
+.shelf-sec{padding:var(--f-s5) 0 var(--f-s4)}
+/* the same air above a section's heading as below its last game */
+@media (min-width:64rem){.shelf-sec{padding:var(--f-s6) 0}}
+[data-shelf="party"]{--sec:var(--sec-party)}
+[data-shelf="cards"]{--sec:var(--sec-cards)}
+[data-shelf="daily"]{--sec:var(--sec-daily)}
+.shelf-count{font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
+
 /* a game: its object, its name and two quiet lines. No border and no box; the lift and shadow are the hover and press only. */
-.box{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--f-bg);color:var(--f-ink);border:0;border-radius:var(--f-r-inset);
+.box{position:relative;display:flex;flex-direction:column;min-width:0;background:transparent;color:var(--f-ink);border:0;border-radius:var(--f-r-inset);
   text-decoration:none;touch-action:manipulation;box-shadow:none}
 .box .cover{aspect-ratio:5/4}
 .box .cap{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:var(--f-s2) 0}
 .box .name{font-weight:800;font-size:var(--f-fs-body);line-height:1.2;letter-spacing:-.01em;overflow-wrap:break-word}
-.box .note{font-size:var(--f-fs-small);line-height:1.3;color:var(--muted)}
+.box .note{text-wrap:balance;font-size:var(--f-fs-small);line-height:1.3;color:var(--muted)}
 /* at a glance: icon and a word or number, wrapping as the tile narrows */
 .glance{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--f-s1) var(--f-s3);font-size:var(--f-fs-small);line-height:1.3;color:var(--muted)}
 .box .glance{margin-top:var(--f-s1)}
@@ -185,7 +199,7 @@ button:disabled{opacity:.5;cursor:default}
 .choices .f-btn{text-decoration:none}
 .sheet .f-sheet__title{font-size:var(--f-fs-h2);font-weight:800;letter-spacing:-.03em}
 .sheet-kicker{margin-top:var(--f-s1);font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
-.sheet-about{margin-top:var(--f-s3);font-size:var(--f-fs-body);line-height:1.45}
+.sheet-about{text-wrap:pretty;margin-top:var(--f-s3);font-size:var(--f-fs-body);line-height:1.45}
 .sheet-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3);margin-top:var(--f-s4)}
 .sheet-facts dt{font-size:var(--f-fs-small);color:var(--muted)}
 .sheet-facts dd{margin:0;font-size:var(--f-fs-small);font-weight:700;line-height:1.3}
