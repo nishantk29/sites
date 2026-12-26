@@ -31,7 +31,7 @@ test('each part has its turn, long enough to read the line that goes with it, an
 });
 
 test('without the script the picture, the names and every link are there, and no dead buttons', () => {
-  assert.match(html, /class="nk-btn town__play" hidden/);
+  assert.match(html, /class="nk-btn nk-btn--primary town__play" hidden/);
   assert.match(html, /class="town__ground"[^>]* hidden/);
-  assert.equal((html.match(/<section class="band"/g) ?? []).length, 5);
+  assert.equal((html.match(/<section class="band" id/g) ?? []).length, 5);
 });

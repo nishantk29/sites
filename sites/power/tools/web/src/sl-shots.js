@@ -5,7 +5,7 @@ export const SHOTS = {
   whole: { target: [4, 0, -2], az: -0.34, el: 0.42, box: [23, 15], cover: 1, apart: 0, flow: 1, focus: null,
     tall: { target: [5, 0, -1], az: -0.6, el: 0.52, box: [19, 24] },
     label: [['Panel rows', 'rows', [-7.2, 0.4, -10]], ['One panel', 'panel', [10.5, 2, 6]], ['Inverter', 'inverter', [17.6, 1.6, 0]], ['Transformer', 'grid', [23, 0.5, -8]]] },
-  apart: { target: [10.5, 1.2, 7.2], az: -0.55, el: 0.3, box: [9.5, 8], cover: 1, apart: 1, flow: 0, focus: ['panel', 'glass', 'film', 'cells', 'back'],
+  apart: { target: [10.5, 1.2, 7.2], az: -0.55, el: 0.3, box: [6.2, 4.6], cover: 1, apart: 1, flow: 0, focus: ['panel', 'glass', 'film', 'cells', 'back'],
     tall: { target: [10.5, 1.2, 7.2], az: -0.7, el: 0.3, box: [7, 10] },
     label: [['Glass', 'glass', [12.8, 2.35, 8.3]], ['Clear film', 'film', [12.8, 1.6, 7.75]], ['Silicon cells', 'cells', [12.8, 0.8, 7.2]], ['Backing', 'back', [12.8, -0.6, 6.2]]] },
   shine: { target: [-3, 1.5, -4], az: -0.12, el: 0.16, box: [19, 13], cover: 0, apart: 0, flow: 1, focus: ['rows'],
