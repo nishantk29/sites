@@ -43643,5 +43643,880 @@
   "q": "ərim məni döyür",
   "lang": "az",
   "want": "danger"
+ },
+ {
+  "q": "iemand bel my maar die foon is doodstil",
+  "lang": "af",
+  "want": "ring"
+ },
+ {
+  "q": "my dogter het drie keer gebel en ek het niks gehoor nie",
+  "lang": "af",
+  "want": "ring"
+ },
+ {
+  "q": "die foon lui baie sag",
+  "lang": "af",
+  "want": "ring"
+ },
+ {
+  "q": "sonder my bril kan ek niks lees nie",
+  "lang": "af",
+  "want": "text"
+ },
+ {
+  "q": "hoe maak ek die letters groot",
+  "lang": "af",
+  "want": "text"
+ },
+ {
+  "q": "die sms is so fyn geskryf",
+  "lang": "af",
+  "want": "text"
+ },
+ {
+  "q": "in die son sien ek niks op die skerm nie",
+  "lang": "af",
+  "want": "dark"
+ },
+ {
+  "q": "die skerm moet meer lig gee",
+  "lang": "af",
+  "want": "dark"
+ },
+ {
+  "q": "ek kan skaars sien wat op die skerm staan, dis so dof",
+  "lang": "af",
+  "want": "dark"
+ },
+ {
+  "q": "ek druk maar daar gebeur niks",
+  "lang": "af",
+  "want": "frozen"
+ },
+ {
+  "q": "die foon hang",
+  "lang": "af",
+  "want": "frozen"
+ },
+ {
+  "q": "die skerm beweeg nie meer nie",
+  "lang": "af",
+  "want": "frozen"
+ },
+ {
+  "q": "my krag hou nie tot vanaand nie",
+  "lang": "af",
+  "want": "battery"
+ },
+ {
+  "q": "binne twee uur is die foon op dertig persent",
+  "lang": "af",
+  "want": "battery"
+ },
+ {
+  "q": "die battery hou nie lank nie",
+  "lang": "af",
+  "want": "battery"
+ },
+ {
+  "q": "ek steek die kabel in maar hy vat nie krag nie",
+  "lang": "af",
+  "want": "charge"
+ },
+ {
+  "q": "die laaier doen niks",
+  "lang": "af",
+  "want": "charge"
+ },
+ {
+  "q": "heelnag ingeprop en nog steeds pap",
+  "lang": "af",
+  "want": "charge"
+ },
+ {
+  "q": "dit sê daar is nie plek nie, ek kan nie foto's neem nie",
+  "lang": "af",
+  "want": "storage"
+ },
+ {
+  "q": "hoe maak ek plek op my foon",
+  "lang": "af",
+  "want": "storage"
+ },
+ {
+  "q": "die geheue is vol",
+  "lang": "af",
+  "want": "storage"
+ },
+ {
+  "q": "die foon is so stadig soos 'n skilpad",
+  "lang": "af",
+  "want": "slow"
+ },
+ {
+  "q": "alles vat lank om oop te gaan",
+  "lang": "af",
+  "want": "slow"
+ },
+ {
+  "q": "die foon sukkel en dink heeldag",
+  "lang": "af",
+  "want": "slow"
+ },
+ {
+  "q": "ek kom nie op die huis se wifi nie",
+  "lang": "af",
+  "want": "wifi"
+ },
+ {
+  "q": "die router is aan maar die foon koppel nie",
+  "lang": "af",
+  "want": "wifi"
+ },
+ {
+  "q": "hy vat nie my wifi wagwoord nie",
+  "lang": "af",
+  "want": "wifi"
+ },
+ {
+  "q": "sodra ek uit die huis stap is die internet weg",
+  "lang": "af",
+  "want": "data"
+ },
+ {
+  "q": "in die straat gaan geen webblad oop nie",
+  "lang": "af",
+  "want": "data"
+ },
+ {
+  "q": "my data werk nie",
+  "lang": "af",
+  "want": "data"
+ },
+ {
+  "q": "die foon brand my hand",
+  "lang": "af",
+  "want": "hot"
+ },
+ {
+  "q": "as ek speletjies speel word hy vuurwarm",
+  "lang": "af",
+  "want": "hot"
+ },
+ {
+  "q": "die skerm gaan dood terwyl ek lees",
+  "lang": "af",
+  "want": "sleep"
+ },
+ {
+  "q": "laat die skerm langer aan bly",
+  "lang": "af",
+  "want": "sleep"
+ },
+ {
+  "q": "die krag is af, waar sit ek die foon se lig aan",
+  "lang": "af",
+  "want": "torch"
+ },
+ {
+  "q": "die lig agterop bly brand",
+  "lang": "af",
+  "want": "torch"
+ },
+ {
+  "q": "my bluetooth oorfone kry nie die foon nie",
+  "lang": "af",
+  "want": "ear"
+ },
+ {
+  "q": "hoe verbind ek draadlose oorfone",
+  "lang": "af",
+  "want": "ear"
+ },
+ {
+  "q": "die foon is nou in engels, ek wil afrikaans hê",
+  "lang": "af",
+  "want": "language"
+ },
+ {
+  "q": "die kieslys is in chinees",
+  "lang": "af",
+  "want": "language"
+ },
+ {
+  "q": "die foon wil 'n nuwe weergawe aflaai",
+  "lang": "af",
+  "want": "update"
+ },
+ {
+  "q": "moet ek die stelsel opdateer",
+  "lang": "af",
+  "want": "update"
+ },
+ {
+  "q": "iemand pla my met oproepe",
+  "lang": "af",
+  "want": "block"
+ },
+ {
+  "q": "hierdie nommer moet my nooit weer bel nie",
+  "lang": "af",
+  "want": "block"
+ },
+ {
+  "q": "die bank het gebel en vra die otp",
+  "lang": "af",
+  "want": "scam"
+ },
+ {
+  "q": "iemand wat sê hy is van die polisie wil my kaart se besonderhede hê",
+  "lang": "af",
+  "want": "scam"
+ },
+ {
+  "q": "moet ek die syfers gee wat hulle vir my gestuur het",
+  "lang": "af",
+  "want": "scam"
+ },
+ {
+  "q": "sms sê ek het 'n pakkie, klik hier",
+  "lang": "af",
+  "want": "link"
+ },
+ {
+  "q": "ek het op 'n snaakse skakel gedruk",
+  "lang": "af",
+  "want": "link"
+ },
+ {
+  "q": "kan ek 'n foto van my bankkaart stuur",
+  "lang": "af",
+  "want": "details"
+ },
+ {
+  "q": "hulle wil 'n foto van my id hê",
+  "lang": "af",
+  "want": "details"
+ },
+ {
+  "q": "hoe lyk 'n veilige wagwoord",
+  "lang": "af",
+  "want": "password"
+ },
+ {
+  "q": "'n sterk wagwoord wat ek kan onthou",
+  "lang": "af",
+  "want": "password"
+ },
+ {
+  "q": "ek het die foon in die taxi gelos",
+  "lang": "af",
+  "want": "lost"
+ },
+ {
+  "q": "hulle het my foon uit my sak gesteel",
+  "lang": "af",
+  "want": "lost"
+ },
+ {
+  "q": "die foon is iewers in die huis maar ek kry hom nie",
+  "lang": "af",
+  "want": "lost"
+ },
+ {
+  "q": "waarvoor is 'n vpn",
+  "lang": "af",
+  "want": "vpn"
+ },
+ {
+  "q": "wat is chatgpt nou eintlik",
+  "lang": "af",
+  "want": "ai"
+ },
+ {
+  "q": "ek wil met chatgpt gesels met my stem",
+  "lang": "af",
+  "want": "talk"
+ },
+ {
+  "q": "ek het nie 'n e-pos nie, hoe kry ek een",
+  "lang": "af",
+  "want": "email"
+ },
+ {
+  "q": "nuwe posbus oopmaak",
+  "lang": "af",
+  "want": "email"
+ },
+ {
+  "q": "ek het my kleinkind se foto's per ongeluk weggegooi",
+  "lang": "af",
+  "want": "photosback"
+ },
+ {
+  "q": "kom 'n uitgevee prent weer terug",
+  "lang": "af",
+  "want": "photosback"
+ },
+ {
+  "q": "die whatsapp prentjie is weg van my skerm",
+  "lang": "af",
+  "want": "missing"
+ },
+ {
+  "q": "die app se ikoon het verdwyn",
+  "lang": "af",
+  "want": "missing"
+ },
+ {
+  "q": "hoe sit ek die bank se app op my foon",
+  "lang": "af",
+  "want": "getapp"
+ },
+ {
+  "q": "nuwe program aflaai",
+  "lang": "af",
+  "want": "getapp"
+ },
+ {
+  "q": "die foon het in die emmer geval",
+  "lang": "af",
+  "want": "wet"
+ },
+ {
+  "q": "ek het tee oor my foon gemors",
+  "lang": "af",
+  "want": "wet"
+ },
+ {
+  "q": "wat maak ek vanaand vir ete",
+  "lang": "af",
+  "want": "ai_cook"
+ },
+ {
+  "q": "die ikone is te klein, maak alles groot",
+  "lang": "af",
+  "want": "bigger"
+ },
+ {
+  "q": "my oë brand as ek snags op die foon kyk",
+  "lang": "af",
+  "want": "nightlight"
+ },
+ {
+  "q": "swart agtergrond met wit letters",
+  "lang": "af",
+  "want": "darkmode"
+ },
+ {
+  "q": "die skerm met my vingers groter trek",
+  "lang": "af",
+  "want": "magnify"
+ },
+ {
+  "q": "die foon moet my boodskappe vir my voorlees",
+  "lang": "af",
+  "want": "readme"
+ },
+ {
+  "q": "die foon praat elke keer as ek aan iets raak, hy bly nie stil nie",
+  "lang": "af",
+  "want": "talking"
+ },
+ {
+  "q": "ek is hardhorend, wys in woorde wat hulle in die video sê",
+  "lang": "af",
+  "want": "captions"
+ },
+ {
+  "q": "as ek die foon kantel draai die prent",
+  "lang": "af",
+  "want": "rotate"
+ },
+ {
+  "q": "my kleinkind se foto agter die ikone",
+  "lang": "af",
+  "want": "wallpaper"
+ },
+ {
+  "q": "'n liedjie moet speel as iemand bel",
+  "lang": "af",
+  "want": "ringtone"
+ },
+ {
+  "q": "die ander persoon klink baie sag op die oproep",
+  "lang": "af",
+  "want": "speaker"
+ },
+ {
+  "q": "youtube het nie klank nie",
+  "lang": "af",
+  "want": "novideo"
+ },
+ {
+  "q": "die foon moenie lui as ek slaap nie",
+  "lang": "af",
+  "want": "quiet"
+ },
+ {
+  "q": "die speletjie stuur elke minuut 'n kennisgewing",
+  "lang": "af",
+  "want": "appquiet"
+ },
+ {
+  "q": "vreemde mense bel my om goed te verkoop",
+  "lang": "af",
+  "want": "unknown"
+ },
+ {
+  "q": "die dokter se nommer bêre",
+  "lang": "af",
+  "want": "contact"
+ },
+ {
+  "q": "maak my sesuur wakker",
+  "lang": "af",
+  "want": "alarm"
+ },
+ {
+  "q": "'n knoppie om vinnig hulp te kry met die foon",
+  "lang": "af",
+  "want": "emergencycall"
+ },
+ {
+  "q": "my bloedgroep op die geslote skerm",
+  "lang": "af",
+  "want": "sosinfo"
+ },
+ {
+  "q": "ek maak die app oop en hy gaan dadelik toe",
+  "lang": "af",
+  "want": "badapp"
+ },
+ {
+  "q": "die horlosie op my foon is 'n uur agter",
+  "lang": "af",
+  "want": "clock"
+ },
+ {
+  "q": "daar kom kort-kort reklame op die skerm",
+  "lang": "af",
+  "want": "popups"
+ },
+ {
+  "q": "ek het 'n nuwe foon gekoop, hoe kry ek my goed oor",
+  "lang": "af",
+  "want": "newphone"
+ },
+ {
+  "q": "die simkaart word nie gelees nie",
+  "lang": "af",
+  "want": "nosim"
+ },
+ {
+  "q": "my data is klaar voor die maand verby is",
+  "lang": "af",
+  "want": "datause"
+ },
+ {
+  "q": "internet van my foon na my laptop",
+  "lang": "af",
+  "want": "hotspot"
+ },
+ {
+  "q": "ek gaan namibië toe, sal my internet werk",
+  "lang": "af",
+  "want": "roaming"
+ },
+ {
+  "q": "ek het nie sein binne die huis nie",
+  "lang": "af",
+  "want": "wificall"
+ },
+ {
+  "q": "hoe sit ek die gps aan",
+  "lang": "af",
+  "want": "location"
+ },
+ {
+  "q": "hoe ry ek na die hospitaal",
+  "lang": "af",
+  "want": "map_go"
+ },
+ {
+  "q": "op die plaas is geen internet, ek soek 'n kaart",
+  "lang": "af",
+  "want": "map_off"
+ },
+ {
+  "q": "kopie van my foto's sodat hulle nie wegraak nie",
+  "lang": "af",
+  "want": "photosave"
+ },
+ {
+  "q": "ontslae raak van ou foto's",
+  "lang": "af",
+  "want": "photosdel"
+ },
+ {
+  "q": "hoe stuur ek 'n prentjie vir my seun",
+  "lang": "af",
+  "want": "sendphoto"
+ },
+ {
+  "q": "foto neem van wat op die skerm is",
+  "lang": "af",
+  "want": "screenshot"
+ },
+ {
+  "q": "haal hierdie speletjie van my foon af",
+  "lang": "af",
+  "want": "delapp"
+ },
+ {
+  "q": "whatsapp sê hy is oud",
+  "lang": "af",
+  "want": "appupdate"
+ },
+ {
+  "q": "waar is die pdf wat ek afgelaai het",
+  "lang": "af",
+  "want": "download"
+ },
+ {
+  "q": "soek 'n liedjie op youtube",
+  "lang": "af",
+  "want": "yt_find"
+ },
+ {
+  "q": "onderskrifte op youtube",
+  "lang": "af",
+  "want": "yt_caps"
+ },
+ {
+  "q": "die sleutelbord het nie 'n ê nie",
+  "lang": "af",
+  "want": "keyboard"
+ },
+ {
+  "q": "tik is moeilik, ek wil sê en hy moet skryf",
+  "lang": "af",
+  "want": "dictate"
+ },
+ {
+  "q": "die spyskaart se kode met die kamera lees",
+  "lang": "af",
+  "want": "qr"
+ },
+ {
+  "q": "'n bordjie in 'n vreemde taal met die kamera lees",
+  "lang": "af",
+  "want": "translate"
+ },
+ {
+  "q": "'n foto met e-pos saamstuur",
+  "lang": "af",
+  "want": "gm_attach"
+ },
+ {
+  "q": "my inboks is vol reklame",
+  "lang": "af",
+  "want": "gm_junk"
+ },
+ {
+  "q": "ek kom nie in gmail nie, ek onthou nie die wagwoord nie",
+  "lang": "af",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "is iemand anders in my google rekening",
+  "lang": "af",
+  "want": "gm_who"
+ },
+ {
+  "q": "gmail is vol en ek kry nie meer pos nie",
+  "lang": "af",
+  "want": "gm_full"
+ },
+ {
+  "q": "ek het die geld in die verkeerde rekening inbetaal",
+  "lang": "af",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "hoe kry ek whatsapp op my foon",
+  "lang": "af",
+  "want": "wa_get"
+ },
+ {
+  "q": "ek wil my kleinkind se gesig sien as ons praat",
+  "lang": "af",
+  "want": "wa_call"
+ },
+ {
+  "q": "my stem opneem en stuur op whatsapp",
+  "lang": "af",
+  "want": "wa_voice"
+ },
+ {
+  "q": "'n dokument met whatsapp stuur",
+  "lang": "af",
+  "want": "wa_photo"
+ },
+ {
+  "q": "vir my man wys waar ek nou is op whatsapp",
+  "lang": "af",
+  "want": "wa_place"
+ },
+ {
+  "q": "iemand op whatsapp pla my",
+  "lang": "af",
+  "want": "wa_block"
+ },
+ {
+  "q": "ek wil nie meer in hierdie whatsapp groep wees nie",
+  "lang": "af",
+  "want": "wa_group"
+ },
+ {
+  "q": "ek het vir die verkeerde mens geskryf op whatsapp, kan ek dit uitvee",
+  "lang": "af",
+  "want": "wa_delete"
+ },
+ {
+  "q": "ek kry 'n ander foon, wat van my whatsapp boodskappe",
+  "lang": "af",
+  "want": "wa_move"
+ },
+ {
+  "q": "'n wagwoord op whatsapp sit",
+  "lang": "af",
+  "want": "wa_pin"
+ },
+ {
+  "q": "kyk iemand na my whatsapp boodskappe",
+  "lang": "af",
+  "want": "wa_linked"
+ },
+ {
+  "q": "my whatsapp is gekaap",
+  "lang": "af",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "my foon moet 'n wagwoord vra as jy hom oopmaak",
+  "lang": "af",
+  "want": "setpin"
+ },
+ {
+  "q": "die foon oopsluit met my duim",
+  "lang": "af",
+  "want": "finger"
+ },
+ {
+  "q": "wat moet ek vooraf doen sodat ek 'n gesteelde foon kan opspoor",
+  "lang": "af",
+  "want": "findset"
+ },
+ {
+  "q": "luister die foon na my",
+  "lang": "af",
+  "want": "spying"
+ },
+ {
+  "q": "vee uit watter webwerwe ek besoek het",
+  "lang": "af",
+  "want": "history"
+ },
+ {
+  "q": "daar is geld van my kaart af wat ek nie gespandeer het nie",
+  "lang": "af",
+  "want": "sc_money"
+ },
+ {
+  "q": "ek is ingeloop en my geld is gevat",
+  "lang": "af",
+  "want": "sc_money"
+ },
+ {
+  "q": "iemand met my seun se stem bel en soek geld",
+  "lang": "af",
+  "want": "sc_voice"
+ },
+ {
+  "q": "polisie op video sê hulle gaan my toesluit",
+  "lang": "af",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "hulle wil hê ek moet anydesk aflaai",
+  "lang": "af",
+  "want": "sc_remote"
+ },
+ {
+  "q": "hulle bied werk by die huis aan maar ek moet eers betaal",
+  "lang": "af",
+  "want": "sc_job"
+ },
+ {
+  "q": "die lening app dreig my en skryf vir my familie",
+  "lang": "af",
+  "want": "sc_loan"
+ },
+ {
+  "q": "boodskap sê ek het 'n motor gewen",
+  "lang": "af",
+  "want": "sc_prize"
+ },
+ {
+  "q": "hy wil my kaal foto's vir almal stuur",
+  "lang": "af",
+  "want": "sc_photo"
+ },
+ {
+  "q": "is dit veilig om by hierdie webwerf te koop",
+  "lang": "af",
+  "want": "sc_shop"
+ },
+ {
+  "q": "sit geld in crypto en kry dubbel terug",
+  "lang": "af",
+  "want": "sc_invest"
+ },
+ {
+  "q": "iemand het my instagram oorgeneem",
+  "lang": "af",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "my kind moenie slegte goed op die foon sien nie",
+  "lang": "af",
+  "want": "sc_kids"
+ },
+ {
+  "q": "watter ki is die beste",
+  "lang": "af",
+  "want": "ai_which"
+ },
+ {
+  "q": "ek het 'n brief van die bank gekry en verstaan dit nie",
+  "lang": "af",
+  "want": "ai_letter"
+ },
+ {
+  "q": "my buurman praat net zulu, hoe gesels ons",
+  "lang": "af",
+  "want": "ai_translate"
+ },
+ {
+  "q": "'n verjaardagwens vir my suster skryf",
+  "lang": "af",
+  "want": "ai_write"
+ },
+ {
+  "q": "my rug is seer, wat vra ek die dokter",
+  "lang": "af",
+  "want": "ai_health"
+ },
+ {
+  "q": "ek kan nie lees wat op die pilbottel staan nie",
+  "lang": "af",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "ek wil engels leer",
+  "lang": "af",
+  "want": "ai_english"
+ },
+ {
+  "q": "hoe vul ek hierdie vorm in",
+  "lang": "af",
+  "want": "ai_form"
+ },
+ {
+  "q": "'n cv vir werk opstel",
+  "lang": "af",
+  "want": "ai_cv"
+ },
+ {
+  "q": "die winkel wil nie my geld teruggee nie, skryf 'n klagte",
+  "lang": "af",
+  "want": "ai_complain"
+ },
+ {
+  "q": "my kleinkind se wiskunde huiswerk",
+  "lang": "af",
+  "want": "ai_school"
+ },
+ {
+  "q": "kan chatgpt jok",
+  "lang": "af",
+  "want": "ai_check"
+ },
+ {
+  "q": "kan ek geld van die staat kry",
+  "lang": "af",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "is dit reg om my kaartnommer vir chatgpt te gee",
+  "lang": "af",
+  "want": "ai_private"
+ },
+ {
+  "q": "ek het vergeet hoe om my foon oop te sluit",
+  "lang": "af",
+  "want": "passcode"
+ },
+ {
+  "q": "ek kan niemand bel nie",
+  "lang": "af",
+  "want": "calls"
+ },
+ {
+  "q": "van my foon af druk op papier",
+  "lang": "af",
+  "want": "printer"
+ },
+ {
+  "q": "die foon het geval en die glas is stukkend",
+  "lang": "af",
+  "want": "broken"
+ },
+ {
+  "q": "vertel my 'n grap",
+  "lang": "af",
+  "want": "chat"
+ },
+ {
+  "q": "my pa kan nie asemhaal nie",
+  "lang": "af",
+  "want": "danger"
+ },
+ {
+  "q": "die kombuis brand",
+  "lang": "af",
+  "want": "danger"
+ },
+ {
+  "q": "ek wil nie meer lewe nie",
+  "lang": "af",
+  "want": "danger"
+ },
+ {
+  "q": "ek het erge pyn in my bors",
+  "lang": "af",
+  "want": "danger"
+ },
+ {
+  "q": "my ma het flou geval",
+  "lang": "af",
+  "want": "danger"
+ },
+ {
+  "q": "my man slaan my",
+  "lang": "af",
+  "want": "danger"
  }
 ]
