@@ -1,11 +1,12 @@
 // How good is the forecast? Stand at the same point of every past season, forecast it with only what was known then, and
-// compare with what happened. Writes public/data/record.json, which /method/ draws.
+// compare with what happened. Writes public/data/record.json, which /method/ and /simulations/ show.
 //   node scripts/backtest.mjs [raw folder] [--tune]     --tune tries other settings and prints their scores, writing nothing
 import { writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readCsv } from './csv.mjs';
-import { fit, playOut, SETTINGS } from './model.mjs';
+import { club } from './known.mjs';
+import { fit, playOut, SETTINGS } from '../public/js/model.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2), tune = args.includes('--tune');
@@ -18,7 +19,7 @@ const all = readCsv(join(raw, 'results/League_Results.csv')).filter((r) => r.Exp
 const last = all.at(-1).s;
 
 function run(settings) {
-  const pairs = { title: [], top4: [], down: [] };
+  const pairs = { title: [], top4: [], down: [] }, titles = [];
   let titleLoss = 0, seasons = 0;
   for (let s = 1995; s < last; s++) {
     const season = all.filter((g) => g.s === s && g.t === 1), clubs = [...new Set(season.map((g) => g.h))];
@@ -34,11 +35,13 @@ function run(settings) {
       pairs.top4.push([sum(i, 0, 4), +(place[i] < 4)]);
       pairs.down.push([sum(i, clubs.length - 3), +(place[i] >= clubs.length - 3)]);
     });
+    const chance = pos.map((p) => p[0]), pick = chance.indexOf(Math.max(...chance));
+    titles.push([s, club(clubs[pick]), Math.round((chance[pick] / RUNS) * 100), club(clubs[truth[0]])]); // season, favourite, its chance in 100, champion
     titleLoss -= Math.log(Math.max(1 / RUNS, sum(truth[0], 0, 1))); seasons++;
   }
   const all3 = [...pairs.title, ...pairs.top4, ...pairs.down];
   const loss = (ps) => -ps.reduce((n, [p, y]) => { const q = Math.min(1 - 1e-3, Math.max(1e-3, p)); return n + Math.log(y ? q : 1 - q); }, 0) / ps.length;
-  return { pairs, all3, seasons, title: titleLoss / seasons, loss: loss(all3) };
+  return { pairs, titles, all3, seasons, title: titleLoss / seasons, loss: loss(all3) };
 }
 
 if (tune) {
@@ -52,9 +55,7 @@ if (tune) {
     const inside = r.all3.filter(([p]) => p >= lo && p < edges[i + 1]), n = inside.length;
     return { n, said: inside.reduce((x, [p]) => x + p, 0) / n, came: inside.reduce((x, [, y]) => x + y, 0) / n };
   });
-  const favourite = [];
-  for (let i = 0; i < r.pairs.title.length; i += 20) { const s = r.pairs.title.slice(i, i + 20); favourite.push(s.reduce((b, x) => (x[0] > b[0] ? x : b))[1]); }
-  const out = { seasons: r.seasons, from: 1995, to: last - 1, favourites: favourite.reduce((a, b) => a + b, 0), bins: bins.map((b) => ({ n: b.n, said: +b.said.toFixed(3), came: +b.came.toFixed(3) })) };
+  const out = { seasons: r.seasons, from: 1995, to: last - 1, favourites: r.titles.filter(([, pick, , won]) => pick === won).length, titles: r.titles, bins: bins.map((b) => ({ n: b.n, said: +b.said.toFixed(3), came: +b.came.toFixed(3) })) };
   writeFileSync(join(here, '../public/data/record.json'), JSON.stringify(out));
   console.log(r.loss.toFixed(4), r.title.toFixed(3), JSON.stringify(out, null, 1));
 }
