@@ -25,7 +25,7 @@ export function scenery() {
   out.push(['redTent', -68, 12, 5.6]);
   for (const [cx, cz, n] of [[-66, 20, 9], [-70, -8, 8], [-58, 0, 7], [-57, 28, 5], [-68, 34, 5], [-57, -12, 5], [-63, -18, 4], [-69, -26, 5], [-52, -30, 5], [-41, -50, 3], [-66, 3, 4]]) {
     for (let i = 0; i < n; i++) out.push(['tent', cx + (rand() - 0.5) * 9, cz + (rand() - 0.5) * 13, 3.2 + rand() * 0.6]);
-    out.push(['fire', cx + 1, cz + 2, 2.2], ['woman', cx - 2 + rand() * 4, cz + 4, 4.2], ['zebu', cx + 4, cz - 3 + rand() * 6, 3.2]);
+    out.push(['fire', cx + 1, cz + 2, 2.2], ['woman', cx - 2 + rand() * 4, cz + 4, 4.5], ['zebu', cx + 4, cz - 3 + rand() * 6, 3.2]);
   }
   // Flat-topped acacias and candelabra trees on the low ground and the lower slopes; junipers higher up.
   for (let i = 0; i < 150 && out.length < 250; i++) {
