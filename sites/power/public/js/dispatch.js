@@ -72,7 +72,7 @@ function start() {
     const cut = r.spare > 0.5 && r.price === 0;
     $('d-say').textContent = cut
       ? `At ${clock(hour)}, wind and sun cover everything. The price is $0, and ${gws(r.spare)} GW has nowhere to go.`
-      : `At ${clock(hour)}, the last plant in is ${r.last.say}. Everyone running gets ${usd(r.price)} a megawatt-hour.`;
+      : `At ${clock(hour)}, the last plant in is ${r.last.say}. Everyone running gets ${usd(r.price)}\u00a0a\u00a0megawatt-\u2060hour.`;
     $('d-key').replaceChildren(...r.stack.map((p) => {
       const li = document.createElement('li');
       li.className = p.runs > 0 ? '' : 'is-idle';

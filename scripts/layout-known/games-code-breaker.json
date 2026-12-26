@@ -1,0 +1,5 @@
+[
+ "/help | one word on the last line | li \"Swap just two cars and send again. How t\" (\"two.\")",
+ "/help | one word on the last line | li \"The counts never say which car is which.\" (\"out.\")",
+ "/help | one word on the last line | li \"Under each sent train you can see how ma\" (\"learned.\")"
+]

@@ -1,5 +1,5 @@
 // Hub glitch fix (2026-10-28, "the gamenight home page is still a little glitchy"): a deploy must never reload an open
-// hub, and the first visit after a deploy must never paint new HTML with the old build's CSS or JS.
+// hub, and a visit must never paint new HTML with the old build's CSS or JS.
 // make-pwa regenerates sw.js from the shared template; if it reverts this hub-local behaviour, these tests go red.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,14 +15,15 @@ test('no forced reload: the page never calls location.reload() and the SW never 
 test('the SW still registers with updateViaCache none and checks for an update on load', () => {
   assert.match(html, /navigator\.serviceWorker\.register\('\/sw\.js',\{scope:'\/',updateViaCache:'none'\}\)\.then\(function\(r\)\{r\.update\(\)\}\)/);
 });
-test('cached pages, CSS and JS are served from the cache at once and revalidated in the background (2026-12-17: slow-link play outranks freshness)', () => {
+test('one cache holds one whole build: nothing writes a page, script or stylesheet into it later, and it installs whole or not at all', () => {
   const s = code(sw);
-  assert.match(s, /const hit = await lookup\(path\);\s*if \(hit\) \{ event\.waitUntil\(revalidate\(path\)\); return hit; \}/);
-  assert.match(s, /cache: 'no-cache'/);
+  assert.doesNotMatch(s, /revalidate/);
+  assert.match(s, /if \(!isCode\(path\) && name === CACHE\) save\(path/);
+  assert.match(s, /throw new Error\('build incomplete'\); \}\s*await cache\.put\(WHOLE/);
   assert.match(s, /const NET_CAP = 3000;/);
+  assert.match(s, /const ASK_CAP = 1500;/);
 });
-test('activation still clears old caches and claims clients; a new build never skips waiting by itself', () => {
+test('activation still clears old caches and claims clients', () => {
   assert.match(sw, /caches\.delete\(k\)/);
   assert.match(sw, /self\.clients\.claim\(\)/);
-  assert.doesNotMatch(code(sw), /install[\s\S]{0,900}skipWaiting\(\)[\s\S]*addEventListener\('activate'/);
 });

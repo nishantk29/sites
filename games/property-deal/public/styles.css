@@ -218,7 +218,8 @@
 }
 /* A phone held upright shows four cards across and keeps the rest of the table short, so a turn fits one screen. */
 @media (max-width:699px){
-  .screen.pd-table{padding-inline:var(--f-s3)}
+  .pd-table .pd-opps{margin-inline:calc(-1 * var(--f-s2))} /* the tint round whoever is playing reaches past the text, so names keep the page edge */
+  .pd-own__title .pd-opp__meta{flex:1 0 100%;margin-left:0}
   .pd-table .pd-ticker{display:none}
   .pd-table .pd-opps{gap:0}
   .pd-table .pd-opp{padding-block:0}
@@ -229,6 +230,7 @@
   .pd-face .pd-art{width:32px;height:26px}
   .pd-name,.pd-face--toll .pd-name,.pd-face--wild .pd-name{font-size:var(--f-fs-small)}
   .pd-note{line-height:1.05}
+  .pd-face--action .pd-note{padding-inline:var(--f-s1);text-wrap:balance}
   .pd-face--plot,.pd-face--toll,.pd-face--wild{padding:0}
   .pd-face--plot .pd-head{padding:var(--f-s1) 0;gap:0}
   .pd-face--wild .pd-half{gap:0}
@@ -321,3 +323,9 @@ main :is(p, li) { text-wrap: pretty; }
 
 /* The game's own title face; everything else is the kit's Rubik. */
 @font-face{font-family:"Bowlby One";src:url("/fonts/bowlby-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+/* The smallest phone, held upright: less air above the hand, so both rows of cards clear the bar at the foot. */
+@media (max-height:36rem) and (max-width:699px) and (orientation:portrait){
+  .screen.pd-table{padding-top:0}
+  .screen.pd-table,.pd-table .pd-side{gap:var(--f-s2)}
+  .pd-table .pd-own .pd-none{display:none}
+}

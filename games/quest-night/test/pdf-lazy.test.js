@@ -17,6 +17,6 @@ test('the PDFs still ship in public/print, and print.html links to them', () => 
   const html = readFileSync(new URL('../public/print.html', import.meta.url), 'utf8');
   for (const f of pdfs) assert.ok(html.includes(`/print/${f}`), `print.html does not link ${f}`);
 });
-test('same-origin GETs that are not navigations are cached on first fetch (so an opened PDF stays available)', () => {
-  assert.match(sw, /const res = await timed\(req, \{\}, NET_CAP\);\s*save\(path, res\.clone\(\)\);/);
+test('a picture or PDF is kept once fetched, a page or script never is (those belong to one whole build)', () => {
+  assert.match(sw, /const res = await timed\(req, \{\}, NET_CAP\);\s*if \(!isCode\(path\) && name === CACHE\) save\(path, res\.clone\(\)\);/);
 });

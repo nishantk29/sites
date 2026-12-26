@@ -163,5 +163,10 @@
  "1 game for 5+ players": "1 Spiel für 5+ Personen",
  "{0} games for 5+ players": "{0} Spiele für 5+ Personen",
  "Dark mode": "Dunkelmodus",
- "Light mode": "Hellmodus"
+ "Light mode": "Hellmodus",
+ "Light or dark": "Hell oder dunkel",
+ "Text size": "Textgröße",
+ "Standard": "Standard",
+ "Large": "Groß",
+ "Largest": "Am größten"
 }

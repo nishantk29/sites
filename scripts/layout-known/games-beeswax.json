@@ -1,0 +1,10 @@
+[
+ "/help | one word on the last line | li \"Controller: stick or pad to turn, Start \" (\"pause.\")",
+ "/help | one word on the last line | li \"If an exhibit touches you, you end up in\" (\"all.\")",
+ "/help | one word on the last line | li \"Pick up a dust sheet and the next exhibi\" (\"seconds.\")",
+ "/help | one word on the last line | li \"The cat sits still until you cross its l\" (\"sight.\")",
+ "/help | one word on the last line | li \"The wax pot can’t hurt you, but it leave\" (\"on.\")",
+ "/help | one word on the last line | li \"When half the floor shines, something le\" (\"again.\")",
+ "/help | one word on the last line | summary \"What are the three marks beside each flo\" (\"floor?\")",
+ "/help | one word on the last line | summary \"What if the Host’s phone goes to sleep?\" (\"sleep?\")"
+]

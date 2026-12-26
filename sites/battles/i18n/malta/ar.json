@@ -218,5 +218,14 @@
  "8,000 men land in the north": "8,000 رجل ينزلون في الشمال",
  "The relief army is at Mdina": "جيش النجدة في مدينا",
  "The last fight, near Naxxar": "القتال الأخير قرب نكسار",
- "The fleet sails away": "الأسطول يبحر مغادرًا"
+ "The fleet sails away": "الأسطول يبحر مغادرًا",
+ "Settings": "الإعدادات",
+ "Light or dark": "فاتح أو داكن",
+ "Automatic": "تلقائي",
+ "Light": "فاتح",
+ "Dark": "داكن",
+ "Text size": "حجم النص",
+ "Standard": "عادي",
+ "Large": "كبير",
+ "Largest": "الأكبر"
 }

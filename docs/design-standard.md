@@ -115,16 +115,25 @@ Every site's header is one solid bar in the site's own colour with its name in i
 
 ## Light and dark
 
-Every game and site follows the system setting (`prefers-color-scheme`) until the visitor taps the one shared sun/moon button in the top bar. Source: `packages/foundation/theme.mjs`.
+Every game and site follows the system setting (`prefers-color-scheme`) until the visitor picks Light or Dark under Settings. Source: `packages/foundation/theme.mjs`.
 
-- **Button.** Icon only, in the top bar's right group between the family link and help (the Game Night hub and the sites hub: before help; the name side is unchanged). 52px tap target, the help icon's 24px outline in the page ink, the 3px focus ring, hover and pressed washes from the foundation. `aria-label` is "Switch to dark mode" or "Switch to light mode" and `aria-pressed` is true while dark. A moon shows while the page is light, a sun while it is dark.
-- **Back to automatic.** A tap that lands on the device's own setting saves nothing and clears any earlier choice, so the app follows the device again (the button alone can never leave someone stuck). Only a choice that differs from the device is kept.
-- **Browser bar.** `<meta name="theme-color">` takes the top bar's own background, on load, on a tap and on a live device change.
-- **Choice.** A tap that differs from the device sets an explicit choice, kept in one cookie for every app on `*.hatethespurs.com` (`theme=light|dark`, `Domain=.hatethespurs.com; Path=/; Max-Age=31536000; SameSite=Lax`, nothing personal), with `localStorage` as the fallback. Browsers shorten script-set cookies (Brave to about six months, Safari sooner); the page asks for a year. Navigation, service-worker updates and deploys never reset it: nothing server-side or cached holds it.
+- **Where the choice is (owner, 2026-12-26).** No switch on the page and none in the top bar. Every menu has a "Settings" row. On most apps it opens in place to Automatic, Light and Dark (52px rows, a tick on the chosen one). A site with a Settings page of its own (City Hall Explained, Manuals, Power, Reelmap) links to it instead. Do not add a second control.
+- **Automatic.** The default. It forgets any saved choice, so the app follows the device again. Light and Dark are kept even when they match the device today.
+- **Browser bar.** `<meta name="theme-color">` takes the top bar's own background, on load, on a pick and on a live device change.
+- **Choice.** Light or Dark is kept in one cookie for every app on `*.hatethespurs.com` (`theme=light|dark`, `Domain=.hatethespurs.com; Path=/; Max-Age=31536000; SameSite=Lax`, nothing personal), with `localStorage` as the fallback. Browsers shorten script-set cookies (Brave to about six months, Safari sooner); the page asks for a year. Navigation, service-worker updates and deploys never reset it: nothing server-side or cached holds it.
 - **No flash.** A tiny inline script (`<!-- gk-theme {} -->` on games, `<!-- nk-theme {} -->` on sites, filled by `npm run sync-kit` and `npm run sync-ds`, or `THEME_HEAD` in a page built in code) sits first in `<head>`, reads the choice and sets `<html data-theme="light|dark">` before the body exists. It also updates the dark favicon and logo variants.
 - **CSS.** Dark tokens live under both `@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { ... } }` and `:root[data-theme="dark"] { ... }`. An app that is dark by design (Mafia Night) sets `data-theme-auto="dark"` on `<html>` and has a light override under `:root[data-theme="light"]`.
 - **Colour identity.** The choice swaps ground, ink and surface tokens only. Accent colours stay the app's own in both themes (an app may tune an accent's lightness for the dark ground, never its hue). `scripts/theme-toggle.test.mjs` checks this in Chromium and WebKit on every app.
 - **Content-Security-Policy.** A Worker that allows only hashed inline scripts lists the hash from `packages/foundation/theme-hash.mjs`; the same test fails when one drifts.
+
+## Text size
+
+Owner ask, 2026-12-26. Under Settings, beside light and dark: Standard, Large (112.5%) and Largest (125%), on top of the device's own size. Source: `packages/foundation/theme.mjs`.
+
+- The choice is one `text` cookie shared by every app, with `localStorage` as the fallback, applied before first paint as `<html data-text="large|largest">`. Manuals' Worker writes it on the server.
+- Sites with their own Settings page (City Hall Explained, Manuals, Power, Reelmap) offer it there.
+- Size type in rem or a token, never px, or it will not grow. `scripts/theme-toggle.test.mjs` checks the sites' stylesheets.
+- At Largest nothing may scroll sideways on a 360px phone. Buttons may wrap to two lines.
 
 ## Logo
 
@@ -199,6 +208,7 @@ One scale for every game and site (owner decision, 2026-12-10). The source is `p
 - **Setup step** (owner ask 2026-12-21: setup "super optimised"): `lastSetup(key)` keeps the mode, seats and names the game last started with, so setup opens as last time and a returning player goes Start, Deal: two taps. Seat counts are chips, not a select; optional fields (names, skins) sit under one `<details class="f-more">`; `enterStarts(inputs, start)` makes Enter (a phone's Go key) start; Deal is on screen at 390 by 700 without scrolling.
 - **`savedGame({ key, version })`** returns `{ save, load, clear, has }`. Versioned `localStorage` (a save of another version, or older than 12 hours, is dropped), safe when storage is blocked. Call `save(state)` after every move. `resumeAction(saved)` gives the "Resume game" primary action for `homeHtml()` when a save exists; New game calls `clear()` first.
 - **`backStack({ onBack })`** returns `{ push, layer, reset, depth }`. `push(screen)` on every in-game screen, so the browser's Back returns to the previous screen (and to home with Resume at the start); `layer(close)` for every sheet, so Back closes the sheet first. A browser that refuses history or never answers cannot hold up the game: nothing here throws, and every wait ends. Show the next screen first, then call `push`, and never await sound, full screen or a screen lock before it (`scripts/home-buttons.e2e.mjs`).
+- **The safety net** (`trace.js`, loaded by `play.js`, no wiring): a home button whose next screen is not showing a few seconds after the tap gets one page reload and one more press, then a message with a button. A handler that legitimately takes longer must change something on the home screen at once (a word, `aria-busy`, a sheet). It also notes the last start on the device, and the credits page shows that note and the game's version.
 - **`guardLeave({ inProgress, isHost, goHome, endForAll, saves })`**: the header name goes to the game's home screen (the game registers `goHome`; the click is always prevented, so it works when the page is already at `/` and when the route is a hash). While a game or room is in progress it asks first: the Host "End the game for everyone?" (then `endForAll`), a player "Leave this game?", cancel button "Resume". The Game Night link leaves to the hub with the same question. `scripts/logo-home.e2e.mjs` proves it per game in WebKit at 390 and 1280.
 - **`confirmSheet()`**: the one confirm step (a kit `<dialog>`).
 - **`mountMenu({ mount, config, ctx, on, stack })`**: the Host menu. One Menu button at the end of the play bar on every in-game screen, opening a sheet with the items from `config.items`. Standard items, always in this order: Game home (a bare "Home" is banned by the games' label rule; confirms mid-game), Settings, New round (or `labels.newRound`: "Play again", "New game"), How to play, extras the game adds (`config.extra`, for example Odd Card's seat order), End game (confirms, red). `menuItems(config, ctx)` shows only items that do something now: no dead items (New round only when `ctx.roundOver`; a player on their own phone who is not the Host sees Game home and How to play only).
@@ -312,5 +322,5 @@ Do not add new entries to the known list; `node scripts/design-standard-check.mj
 - The home is a headline card and a few actions. No rules block and no settings form (`homeContent` in `scripts/foundation-check.mjs` fails one); the rules are one tap away under How to play.
 - Enter in the host name or the room code does the same as its button: the focused field is blurred first, so the screen changes with the URL.
 - The Host has the kit's menu (Game home, Settings, Play again, How to play, End game) in the play bar.
-- A game that offers light and dark by hand does it with the header's shared sun/moon icon (every game has it; see Light and dark); the default follows the system and a tap is remembered on the device.
+- A game that offers light and dark by hand does it through the menu's Settings row (every game has it; see Light and dark); the default follows the system and a pick is remembered on the device.
 - `scripts/hash-games.e2e.mjs` proves these in WebKit at 390 and 1280.

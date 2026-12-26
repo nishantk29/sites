@@ -21,6 +21,12 @@ body.up :is(p, li) { text-wrap: pretty; }
 .up-cite { font-size: var(--fs-sub); }
 body.up .up-cite a { position: relative; display: inline-block; padding: 0 var(--s1); text-underline-offset: 3px; }
 .up-cite a::after { content: ""; position: absolute; inset: calc(-1 * var(--s2)) 0; }
+/* Under a thumb each number is a full 44px target. The negative margins keep the lines and the gap after the word as they are. */
+@media (pointer: coarse) {
+  body.up .up-cite a { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap); min-height: var(--tap); padding: 0; margin-block: calc(-1 * var(--s3)); }
+  .up-cite a:first-child { margin-inline-start: calc(-1 * var(--s3)); }
+  .up-cite a::after { content: none; }
+}
 .up-back { font-size: var(--fs-sub); margin: 0; }
 body.up .up-back a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .up-checked { font-size: var(--fs-sub); margin: var(--s2) 0 0; }
@@ -35,7 +41,7 @@ body.up .up-back a { display: inline-flex; align-items: center; min-height: var(
 /* The site's menu, under the shared bar on every page. */
 .up-nav { background: var(--deep); color: var(--deep-ink); }
 .up-nav ul { width: min(var(--maxw), 100% - 2 * var(--margin)); margin-inline: auto; margin-block: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 var(--s5); }
-body.up .up-nav a { display: inline-flex; align-items: center; min-height: var(--control-h); color: inherit; font-weight: 600; text-decoration: none; border-bottom: var(--s1) solid transparent; }
+body.up .up-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap); min-height: var(--control-h); color: inherit; font-weight: 600; text-decoration: none; border-bottom: var(--s1) solid transparent; }
 body.up .up-nav a[aria-current] { border-color: var(--gate); }
 body.up .up-nav a:hover { text-decoration: underline; }
 .up-nav + .nk-textpage { padding-top: var(--s6); }
@@ -134,13 +140,16 @@ body.up .up-parts a { display: inline-flex; align-items: center; min-height: var
 /* The river runs on into the next page. */
 .up-next { background: var(--water-deep); color: var(--water-ink); padding: var(--s7) 0; }
 .up-next p { margin: 0 0 var(--s2); }
-body.up .up-next a { color: inherit; }
+body.up .up-next a { color: inherit; display: inline-flex; align-items: center; min-height: var(--tap); }
 .up-end { background: var(--deep); color: var(--deep-ink); padding: var(--s8) 0; }
 body.up .up-end a { color: inherit; font-weight: 600; }
 .up-sources { list-style: none; counter-reset: src; margin: var(--s5) 0 0; padding: 0; columns: 18em 3; column-gap: var(--s7); }
-.up-sources li { position: relative; break-inside: avoid; counter-increment: src; padding: 0 0 var(--s4) var(--s6); font-size: var(--fs-sub); line-height: 1.4; }
-.up-sources li::before { content: counter(src); position: absolute; left: 0; font-weight: 700; }
-.up-sources a { display: block; }
+.up-sources li { position: relative; break-inside: avoid; counter-increment: src; padding: 0 0 var(--s2); font-size: var(--fs-sub); line-height: 1.4; }
+.up-sources li::before { content: counter(src); position: absolute; left: 0; top: var(--s2); font-weight: 700; }
+/* The whole entry is the link, title and publisher both, so it is easy to hit. */
+body.up .up-sources a { display: block; min-height: var(--tap); box-sizing: border-box; padding: var(--s2) 0 var(--s2) var(--s6); text-decoration: none; }
+.up-sources a > span { display: block; text-decoration: underline; text-underline-offset: 3px; }
+.up-sources a > small { font-size: inherit; font-weight: 400; }
 .up-sources li:target { text-decoration: underline; }
 
 @media (min-width: 901px) and (max-width: 1400px) { .up-course h1 { font-size: var(--fs-title1); } }

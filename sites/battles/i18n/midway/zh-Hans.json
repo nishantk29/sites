@@ -233,5 +233,14 @@
  "On a Japanese destroyer, near Kaga": "在加贺号附近的一艘日本驱逐舰上",
  "{0}:{1} am": "上午{0}:{1}",
  "{0}:{1} pm": "下午{0}:{1}",
- "A small chart of the sea around Midway, north at the top. Red marks are Japanese, blue marks American, and a ring shows where you are.": "中途岛周围海面的小海图，上方为北。红色标记是日军，蓝色标记是美军，圆环显示你所在的位置。"
+ "A small chart of the sea around Midway, north at the top. Red marks are Japanese, blue marks American, and a ring shows where you are.": "中途岛周围海面的小海图，上方为北。红色标记是日军，蓝色标记是美军，圆环显示你所在的位置。",
+ "Settings": "设置",
+ "Light or dark": "浅色或深色",
+ "Automatic": "自动",
+ "Light": "浅色",
+ "Dark": "深色",
+ "Text size": "文字大小",
+ "Standard": "标准",
+ "Large": "大",
+ "Largest": "最大"
 }

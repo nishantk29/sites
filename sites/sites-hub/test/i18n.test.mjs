@@ -8,14 +8,18 @@ const hub = site(fileURLToPath(new URL('../', import.meta.url)));
 const marks = (s) => (s.match(/<\/?\d+\/?>|\{\w+\}/g) || []).sort().join();
 const outside = (s) => (s.match(/href="https:\/\/[^"]+"/g) || []).filter((h) => !h.includes('//sites.hatethespurs.com')).sort().join();
 
-// A line whose English has changed shows in English until it is translated again: reported, not failed.
-test('every translation keeps the link and number slots of its English', (t) => {
+// English left on a translated page fails (owner ask 2026-12-26), as Phone Help's test does: change a line, translate it.
+test('no translated page is left with English on it', () => {
   const keys = hub.strings();
   for (const { code } of hub.done.filter((l) => l.code !== 'en')) {
     const words = hub.dictionary(code);
-    const behind = keys.filter((k) => !words[k]).length;
-    if (behind) t.diagnostic(`${code}: ${behind} lines show in English until translated`);
-    for (const [en, to] of Object.entries(words)) assert.equal(marks(to), marks(en), `${code}: ${en}`);
+    assert.deepEqual(keys.filter((k) => !words[k]), [], `${code}: these lines would show in English`);
+  }
+});
+
+test('every translation keeps the link and number slots of its English', () => {
+  for (const { code } of hub.done.filter((l) => l.code !== 'en')) {
+    for (const [en, to] of Object.entries(hub.dictionary(code))) assert.equal(marks(to), marks(en), `${code}: ${en}`);
   }
 });
 

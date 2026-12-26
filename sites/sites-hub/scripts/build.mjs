@@ -3,7 +3,7 @@
 // things as still pictures for browsers that don't), its name, what it does, one fact read from its data and a link.
 import fs from 'node:fs';
 import { notFound, THEME_HEAD, EGG_TAG } from '../../../packages/nk-design-system/chrome/chrome.mjs';
-import { themeButton } from '../../../packages/foundation/theme.mjs';
+import { themeSettings } from '../../../packages/foundation/theme.mjs';
 import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
 import { cardsCss, loadSites, placeArt, stripe } from './cards.mjs';
@@ -67,7 +67,7 @@ const top = ({ h1 = false, current = '' } = {}) => {
   const brand = `<a class="nk-top__brand" href="/"><span class="nk-top__name">Hate the Spurs</span></a>`;
   const rows = [
     `<a class="nk-nav__home" href="/">${homeIcon('nk-nav__icon')}<span>Home</span></a>`,
-    themeButton('nk-'),
+    themeSettings('nk-'),
     `<a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"${current === '/help/' ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}<span>Help</span></a>`,
   ];
   return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}${menu({ p: 'nk-', items: rows })}</div></header>`;
@@ -137,7 +137,7 @@ fs.writeFileSync('public/index.html', `${head({ title: 'Hate the Spurs', descrip
 ${top({ h1: true })}
 <main id="main">
 <div class="intro">
-  <p class="intro__line">${COUNT} small websites I built.</p>
+  <p class="intro__line">${COUNT} small websites I built. <a href="https://clubs.hatethespurs.com/arsenal/spurs/">Why hate the Spurs?</a></p>
   <ol class="index">
 ${jumps.join('\n')}
   </ol>

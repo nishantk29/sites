@@ -298,3 +298,17 @@ test('in the grid of problems every drawing starts at the edge of its name, stan
   assert.match(css, /\.pic \.art\{height:[^}]*align-items:flex-end/);
   assert.match(css, /\.tie\{display:inline-block;/, 'Safari does not break the line before words held together unless they are a block of their own: the name ran past its column');
 });
+
+// --- Opening fast -------------------------------------------------------------------------------------------------------------------
+test('the page is drawn before the search, its largest file, is fetched', () => {
+  const app = readFileSync(new URL('js/app.js', pub), 'utf8'), page = readFileSync(new URL('index.html', pub), 'utf8');
+  assert.doesNotMatch(app, /^import [^;]*'\.\/search\.js'/m);
+  for (const f of ['loadIndex', 'scriptsIn', 'decide', 'blend', 'rank', 'urgent', 'setConcepts', 'clean', 'latin', 'normalise']) assert.doesNotMatch(app, new RegExp(`(^|[^.\\w]|\\.\\.\\.)${f}\\(`, 'm'), `${f} comes from the search, so it is called as seek.${f}`);
+  // Every file the first drawing needs is asked for at once, not one after another.
+  const need = new Set(), go = (f) => { if (need.has(f)) return; need.add(f); for (const [, m] of readFileSync(new URL(`js/${f}`, pub), 'utf8').matchAll(/^import [^;]*?'\.\/([\w-]+\.js)'/gm)) go(m); };
+  go('app.js');
+  assert.deepEqual([...page.matchAll(/rel="modulepreload" href="\/js\/([\w-]+\.js)"/g)].map((m) => m[1]).sort(), [...need].sort());
+});
+test('nothing jumps: the page keeps its place until it is drawn', () => {
+  assert.match(readFileSync(new URL('site.css', pub), 'utf8'), /@media \(scripting:enabled\)\{main:not\(:has\(> :not\(noscript\)\)\)\{min-height:100svh\}\}/);
+});

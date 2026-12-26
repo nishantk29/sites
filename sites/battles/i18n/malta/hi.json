@@ -218,5 +218,14 @@
  "8,000 men land in the north": "8,000 सैनिक उत्तर में उतरते हैं",
  "The relief army is at Mdina": "राहत सेना म्दीना में है",
  "The last fight, near Naxxar": "नक्शार के पास आख़िरी लड़ाई",
- "The fleet sails away": "बेड़ा लौट जाता है"
+ "The fleet sails away": "बेड़ा लौट जाता है",
+ "Settings": "सेटिंग्स",
+ "Light or dark": "हल्का या गहरा",
+ "Automatic": "अपने-आप",
+ "Light": "हल्का",
+ "Dark": "गहरा",
+ "Text size": "अक्षरों का आकार",
+ "Standard": "सामान्य",
+ "Large": "बड़ा",
+ "Largest": "सबसे बड़ा"
 }

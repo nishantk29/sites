@@ -196,5 +196,14 @@
  "On the road to Huarong": "En el camino a Huarong",
  "A small chart of the river from above, with Cao Cao’s bank at the top. Blue dots are his men, orange dots the allies, red dots the fire ships, and a ring shows where you are.": "Un pequeño mapa del río desde arriba, con la orilla de Cao Cao en la parte superior. Los puntos azules son sus hombres, los naranjas los aliados, los rojos los barcos incendiarios, y un anillo muestra dónde estás.",
  "Wulin": "Wulin",
- "Red Cliffs": "Acantilados Rojos"
+ "Red Cliffs": "Acantilados Rojos",
+ "Settings": "Ajustes",
+ "Light or dark": "Claro u oscuro",
+ "Automatic": "Automático",
+ "Light": "Claro",
+ "Dark": "Oscuro",
+ "Text size": "Tamaño del texto",
+ "Standard": "Estándar",
+ "Large": "Grande",
+ "Largest": "Muy grande"
 }

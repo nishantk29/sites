@@ -57,6 +57,7 @@
 .ws-news{min-height:2.7em}
 .ws-hint{font-weight:700}
 .ws-left{margin-left:auto;font-weight:700}
+.ws-headline > :empty{display:none}
 
 /* The road: a hillside at dusk, the same by day and night, so the pale waystones stand out of it. */
 .ws-road{--sky:#3E6B4C;--hill:#2F5A3A;--earth:#1B3A24;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2);padding:var(--f-s2) var(--f-s3) 0;margin:0 calc(var(--f-s4) * -1);background:var(--sky);color:#fff;overflow:hidden;height:clamp(17rem,calc(100svh - 27rem),30rem);box-sizing:border-box}
