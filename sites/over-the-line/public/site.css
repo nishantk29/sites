@@ -195,3 +195,64 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .goal{fill:var(--ink);stroke:var(--ball);stroke-width:4}
 .said{border-collapse:collapse;font-variant-numeric:tabular-nums}
 .said th,.said td{text-align:left;padding:var(--s2) var(--s7) var(--s2) 0}
+
+/* the simulations: one stripe of grass for each club, and a ball that leaves a chalk line */
+.sims h1{font-size:var(--fs-display)}
+.sims .stack>p,.sims .stack>ul{max-width:var(--measure)}
+.sims{container-type:inline-size}
+.race{--edge:max(var(--margin),(100cqw - var(--maxw))/2);padding-inline:var(--edge);--ink:var(--chalk);--ink-2:var(--chalk-2);color:var(--ink);background:var(--turf) 0 0/400px var(--grass)}
+.race h2{font-size:var(--fs-title3);padding:var(--s6) 0 var(--s4)}
+.race__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s5) 0 var(--s7)}
+.count{min-height:1.5em;font-variant-numeric:tabular-nums}
+.lanes{list-style:none;margin:0 calc(-1*var(--edge));padding:0}
+.lanes li{--d:36px;position:relative;display:grid;grid-template-columns:1fr auto;gap:var(--s2);padding:var(--s3) var(--edge) var(--s4)}
+.lanes li::before{content:"";position:absolute;inset:0;background:var(--mown);opacity:.55}
+.lanes li:nth-child(even)::before{opacity:0}
+.lanes li>*{position:relative}
+.lane__t{font-weight:700}
+.lane__n{font-family:var(--font-display);font-variant-numeric:tabular-nums}
+.track{grid-column:1/-1;height:var(--d)}
+.trail{position:absolute;inset:0;margin-block:auto;height:8px;background:var(--line-paint);transform-origin:0 50%;transform:scaleX(0)}
+.track .ball{position:absolute;left:0;top:0}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2) var(--s4);font-family:var(--font-display);font-size:var(--fs-title3)}
+.score b{font-size:var(--fs-title1);font-variant-numeric:tabular-nums}
+.pick{display:grid;gap:var(--s2);justify-items:start}
+.pick select{min-height:var(--control-h);padding:0 var(--s4);border:0;border-radius:var(--r-control);background:var(--field);color:var(--on-field);font:inherit}
+.sims .fig+h3{margin-top:var(--s5)}
+.sims h3{font-size:var(--fs-title3)}
+.misses,.plainlist{display:grid;gap:var(--s2);margin:0;padding:0;list-style:none}
+.misses b{font-weight:700}
+.plainlist{list-style:disc;padding-left:var(--s5)}
+
+/* matches: a stripe of grass each, the score between the two names */
+.fix{--ink:var(--chalk);--ink-2:var(--chalk-2);--ink-3:var(--chalk-3);--edge:max(var(--margin),(100cqw - var(--maxw))/2);color:var(--ink);background:var(--turf) 0 0/400px var(--grass);padding:var(--s6) var(--edge)}
+.fix>h2{font-size:var(--fs-title2);padding-bottom:var(--s5)}
+.games{list-style:none;margin:0 calc(-1*var(--edge));padding:0}
+.games>li{position:relative;display:grid;gap:var(--s2);padding:var(--s4) var(--edge)}
+.games>li::before{content:"";position:absolute;inset:0;background:var(--mown);opacity:.55}
+.games>li:nth-child(even)::before{opacity:0}
+.games>li>*{position:relative}
+.games__said{display:grid;gap:var(--s1);margin:0;padding:0;list-style:none}
+.games__who{color:var(--ink-3);display:grid;gap:var(--s1)}
+.week__n{color:var(--ink-2);max-width:var(--measure);padding-bottom:var(--s4)}
+.games__row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0 var(--s3);align-items:baseline;font-weight:700}
+.games__row b{font-family:var(--font-display);font-size:var(--fs-title3);font-variant-numeric:tabular-nums}
+.games__h{text-align:right}
+.games__d{grid-column:1/-1;justify-self:center;font-weight:400;color:var(--ink-3)}
+.odds{display:flex;height:32px}
+.odds span{flex-basis:0;min-width:1.8em;display:grid;place-items:center;background:var(--soft);color:var(--on-ball);font-weight:700;font-variant-numeric:tabular-nums}
+.odds span+span{border-left:2px solid var(--grass)}
+.odds .odds--top{background:var(--ball)}
+.week summary{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s3);min-height:var(--tap);padding:var(--s2) 0;cursor:pointer;color:var(--ink-2)}
+.week summary::before{content:"";width:9px;height:9px;border:solid var(--ball);border-width:0 3px 3px 0;transform:rotate(-45deg);flex:none}
+.week[open]>summary::before{transform:rotate(45deg)}
+.week b{font-family:var(--font-display);font-size:var(--fs-title3);color:var(--ink)}
+.week[open]{padding-bottom:var(--s5)}
+@media (min-width:900px){
+  .games>li{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s2) var(--s8);align-items:center}
+  .games__who{grid-column:1}
+  .games__said{grid-column:2;grid-row:1/span 2}
+}
+#shock{display:grid;grid-template-columns:auto auto auto;justify-content:start}
+#shock b{white-space:nowrap}
+@media (max-width:399px){#shock{gap:var(--s3);font-size:var(--fs-body)}}
