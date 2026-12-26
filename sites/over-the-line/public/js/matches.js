@@ -8,11 +8,13 @@ const make = (tag, cls, ...kids) => { const e = document.createElement(tag); if 
 const json = async (n) => { const r = await fetch(`/data/${n}.json`); if (!r.ok) throw new Error(n); return r.json(); };
 const date = (iso, o) => new Date(iso.length === 10 ? `${iso}T12:00:00Z` : iso).toLocaleDateString('en-GB', { timeZone: 'Europe/London', ...o });
 const LONG = { day: 'numeric', month: 'long' }, SHORT = { weekday: 'short', day: 'numeric', month: 'short' }, YEAR = { ...LONG, year: 'numeric' };
+// 29 to 30 December, or 30 January to 1 February
+const span = (from, to) => { const a = date(from, LONG), b = date(to, LONG); return a === b ? a : `${date(from, { month: 'long' }) === date(to, { month: 'long' }) ? date(from, { day: 'numeric' }) : a} to ${b}`; };
 const score = (g) => `${g[0]}–${g[1]}`, end = (g) => (g[0] > g[1] ? 0 : g[0] === g[1] ? 1 : 2);
 
 function page(R, P) {
   const N = namer(R), ctx = { N }, opt = { football: 2, detail: 2 }, ms = R.matches, days = ms.map((m) => m.d).sort();
-  $('when').textContent = `Week ${R.week} of 38, played ${days[0] === days.at(-1) ? `on ${date(days[0], LONG)}` : `from ${date(days[0], LONG)} to ${date(days.at(-1), LONG)}`}. Results up to ${date(R.through, YEAR)}.${R.missing.length ? ` Still to be played: ${list(R.missing.map(([h, a]) => `${N(h)} v ${N(a)}`))}.` : ''}`;
+  $('when').textContent = `Week ${R.week} of 38, played ${days[0] === days.at(-1) ? `on ${date(days[0], LONG)}` : `from ${span(days[0], days.at(-1))}`}. Results up to ${date(R.through, YEAR)}.${R.missing.length ? ` Still to be played: ${list(R.missing.map(([h, a]) => `${N(h)} v ${N(a)}`))}.` : ''}`;
   const change = (id, rows, title, none) => { const r = rows.slice(0, 5).map(([t, a, b]) => ({ t, a, b })); $(id).replaceChildren(r.length ? figure({ type: 'shift', title, rows: r }, ctx, opt) : make('div', 'stack', make('h3', '', title), make('p', '', none))); };
   change('title', R.title, 'What the round did to the title race', 'No club’s chance of winning the league moved by a whole point.');
   change('down', R.down, 'What the round did to relegation', 'No club’s chance of going down moved by a whole point.');
@@ -41,10 +43,9 @@ function page(R, P) {
     const c = pick.value === '' ? null : +pick.value, mine = c === null ? left : left.filter((m) => m.h === c || m.a === c), weeks = [...new Set(mine.map((m) => m.w))].sort((a, b) => a - b);
     if (c !== null) { $('next').replaceChildren(make('h2', '', `${N(c)}: ${mine.length} matches left`), games(mine)); return; }
     $('next').replaceChildren(...weeks.map((w, i) => {
-      const g = mine.filter((m) => m.w === w), d = make('details', 'week', make('summary', '', make('b', '', `Week ${w}`), ` ${span(g)}`), ...(g.every((m) => m.at) ? [] : [make('p', 'week__n', 'Predictions marked “not counted” were made less than two hours before kick-off, so they stay out of the record.')]), games(g)); d.open = i === 0; return d;
+      const g = mine.filter((m) => m.w === w), d = make('details', 'week', make('summary', '', make('b', '', `Week ${w}`), ` ${span(g[0].k, g.at(-1).k)}`), ...(g.every((m) => m.at) ? [] : [make('p', 'week__n', 'Predictions marked “not counted” were made less than two hours before kick-off, so they stay out of the record.')]), games(g)); d.open = i === 0; return d;
     }));
   };
-  const span = (g) => { const a = date(g[0].k, LONG), b = date(g.at(-1).k, LONG); return a === b ? a : `${a} to ${b}`; };
   const games = (g) => make('ul', 'games', ...g.map((m) => make('li', '', row(N, m, score(m.s), `${date(m.k, SHORT)}, likely score${m.at ? '' : ' (not counted)'}`), bar(N, m))));
   next(); pick.addEventListener('change', next);
 }

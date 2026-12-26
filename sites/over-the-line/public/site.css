@@ -253,3 +253,4 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
   .games__who{grid-column:1}
   .games__said{grid-column:2;grid-row:1/span 2}
 }
+#shock{display:grid;grid-template-columns:auto auto auto;justify-content:start}
