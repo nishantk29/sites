@@ -31008,5 +31008,1630 @@
   "q": "छिमेकीको घरमा आगो लाग्यो",
   "lang": "ne",
   "want": "danger"
+ },
+ {
+  "q": "kimdir telefon qilsa bilmay qolyapman, tovushi yoʻq",
+  "lang": "uz",
+  "want": "ring"
+ },
+ {
+  "q": "zvonok kelsa jim turadi",
+  "lang": "uz",
+  "want": "ring"
+ },
+ {
+  "q": "telefon tovush bermay qoʻydi",
+  "lang": "uz",
+  "want": "ring"
+ },
+ {
+  "q": "birov chaqirsa faqat titraydi",
+  "lang": "uz",
+  "want": "ring"
+ },
+ {
+  "q": "koʻzim oʻtmaydi, yozuvlar mayda",
+  "lang": "uz",
+  "want": "text"
+ },
+ {
+  "q": "harfni kattalashtirsam boʻladimi",
+  "lang": "uz",
+  "want": "text"
+ },
+ {
+  "q": "SMS oʻqiy olmayapman, yozuvi mitti",
+  "lang": "uz",
+  "want": "text"
+ },
+ {
+  "q": "shriftni katta qilib bering",
+  "lang": "uz",
+  "want": "text"
+ },
+ {
+  "q": "oftobda ekranda hech narsa koʻrinmaydi",
+  "lang": "uz",
+  "want": "dark"
+ },
+ {
+  "q": "ekran xira boʻlib qoldi",
+  "lang": "uz",
+  "want": "dark"
+ },
+ {
+  "q": "yorugʻligini koʻtarish",
+  "lang": "uz",
+  "want": "dark"
+ },
+ {
+  "q": "telefon qotdi, bosgan bilan qimirlamaydi",
+  "lang": "uz",
+  "want": "frozen"
+ },
+ {
+  "q": "ekran bosishga javob bermay qoldi",
+  "lang": "uz",
+  "want": "frozen"
+ },
+ {
+  "q": "osilib qoldi telefonim",
+  "lang": "uz",
+  "want": "frozen"
+ },
+ {
+  "q": "ertalab zaryadlasam peshinga yetmaydi",
+  "lang": "uz",
+  "want": "battery"
+ },
+ {
+  "q": "batareyka tez oʻtiryapti",
+  "lang": "uz",
+  "want": "battery"
+ },
+ {
+  "q": "zaryadi bir zumda tushib ketadi",
+  "lang": "uz",
+  "want": "battery"
+ },
+ {
+  "q": "zaryadkaga ulasam ham foiz koʻtarilmaydi",
+  "lang": "uz",
+  "want": "charge"
+ },
+ {
+  "q": "shnurni tiqsam hech narsa boʻlmaydi",
+  "lang": "uz",
+  "want": "charge"
+ },
+ {
+  "q": "zaryad olmay qoldi",
+  "lang": "uz",
+  "want": "charge"
+ },
+ {
+  "q": "joy qolmadi deb yozyapti",
+  "lang": "uz",
+  "want": "storage"
+ },
+ {
+  "q": "pamyat toʻlgan, nima qilay",
+  "lang": "uz",
+  "want": "storage"
+ },
+ {
+  "q": "rasmga olsam xotira yetarli emas deydi",
+  "lang": "uz",
+  "want": "storage"
+ },
+ {
+  "q": "telefon juda sust, oʻylab qoladi",
+  "lang": "uz",
+  "want": "slow"
+ },
+ {
+  "q": "ilovalar sekin ochiladi",
+  "lang": "uz",
+  "want": "slow"
+ },
+ {
+  "q": "telefonimni tezlashtirish",
+  "lang": "uz",
+  "want": "slow"
+ },
+ {
+  "q": "vay fay ulanmayapti",
+  "lang": "uz",
+  "want": "wifi"
+ },
+ {
+  "q": "uyda routerga ulana olmayapman",
+  "lang": "uz",
+  "want": "wifi"
+ },
+ {
+  "q": "wifi parolini notoʻgʻri deyapti",
+  "lang": "uz",
+  "want": "wifi"
+ },
+ {
+  "q": "koʻchaga chiqsam internet uziladi",
+  "lang": "uz",
+  "want": "data"
+ },
+ {
+  "q": "mobil internet ishlamay qoldi",
+  "lang": "uz",
+  "want": "data"
+ },
+ {
+  "q": "megabayt bor, lekin sayt ochilmaydi",
+  "lang": "uz",
+  "want": "data"
+ },
+ {
+  "q": "telefon oʻtdek qizib ketdi",
+  "lang": "uz",
+  "want": "hot"
+ },
+ {
+  "q": "orqa tomoni issiq boʻlib ketyapti",
+  "lang": "uz",
+  "want": "hot"
+ },
+ {
+  "q": "oʻqib tursam ekran oʻchib qoladi",
+  "lang": "uz",
+  "want": "sleep"
+ },
+ {
+  "q": "ekran bir zumda qorayadi, uzoqroq yonib tursin",
+  "lang": "uz",
+  "want": "sleep"
+ },
+ {
+  "q": "fonarni qanday yoqaman",
+  "lang": "uz",
+  "want": "torch"
+ },
+ {
+  "q": "telefon orqasidagi chiroq oʻchmayapti",
+  "lang": "uz",
+  "want": "torch"
+ },
+ {
+  "q": "naushnik ulanmayapti",
+  "lang": "uz",
+  "want": "ear"
+ },
+ {
+  "q": "blutuz quloqchinni topmayapti",
+  "lang": "uz",
+  "want": "ear"
+ },
+ {
+  "q": "telefonim ruscha boʻlib qoldi, oʻzbekcha qilaman",
+  "lang": "uz",
+  "want": "language"
+ },
+ {
+  "q": "menyu xitoychaga oʻtib ketdi",
+  "lang": "uz",
+  "want": "language"
+ },
+ {
+  "q": "telefon yangi versiyani oʻrnating deyapti",
+  "lang": "uz",
+  "want": "update"
+ },
+ {
+  "q": "yangilanish yarmida toʻxtab qoldi",
+  "lang": "uz",
+  "want": "update"
+ },
+ {
+  "q": "bitta raqam tinmay bezovta qilyapti",
+  "lang": "uz",
+  "want": "block"
+ },
+ {
+  "q": "bu odam menga boshqa tel qilmasin",
+  "lang": "uz",
+  "want": "block"
+ },
+ {
+  "q": "bankdanman deb SMS kodni soʻrayapti",
+  "lang": "uz",
+  "want": "scam"
+ },
+ {
+  "q": "notanish kishi karta raqamimni aytishimni xohlayapti",
+  "lang": "uz",
+  "want": "scam"
+ },
+ {
+  "q": "telefonda kod aytib bering deyishyapti",
+  "lang": "uz",
+  "want": "scam"
+ },
+ {
+  "q": "pochtangiz keldi degan xabarda havola bor",
+  "lang": "uz",
+  "want": "link"
+ },
+ {
+  "q": "bu ssilkani bossam boʻladimi",
+  "lang": "uz",
+  "want": "link"
+ },
+ {
+  "q": "jarima toʻlang degan sms keldi, ssilka bilan",
+  "lang": "uz",
+  "want": "link"
+ },
+ {
+  "q": "kartam rasmini yuborsam xavflimi",
+  "lang": "uz",
+  "want": "details"
+ },
+ {
+  "q": "bank kartamni qanday ehtiyot qilaman",
+  "lang": "uz",
+  "want": "details"
+ },
+ {
+  "q": "kuchli parol oʻylab toping",
+  "lang": "uz",
+  "want": "password"
+ },
+ {
+  "q": "hamma joyda bitta parol ishlataman",
+  "lang": "uz",
+  "want": "password"
+ },
+ {
+  "q": "telefonimni taksida qoldiribman",
+  "lang": "uz",
+  "want": "lost"
+ },
+ {
+  "q": "telefonimni oʻgʻirlab ketishdi",
+  "lang": "uz",
+  "want": "lost"
+ },
+ {
+  "q": "telefonim qayerda qolganini bilmayman",
+  "lang": "uz",
+  "want": "lost"
+ },
+ {
+  "q": "vpn degani nima",
+  "lang": "uz",
+  "want": "vpn"
+ },
+ {
+  "q": "tekin vpn xavfsizmi",
+  "lang": "uz",
+  "want": "vpn"
+ },
+ {
+  "q": "sunʼiy intellekt nima oʻzi",
+  "lang": "uz",
+  "want": "ai"
+ },
+ {
+  "q": "chat gpt nimaga kerak",
+  "lang": "uz",
+  "want": "ai"
+ },
+ {
+  "q": "gemini bilan ovozim bilan gaplashsam boʻladimi",
+  "lang": "uz",
+  "want": "talk"
+ },
+ {
+  "q": "yozmasdan AI bilan gaplashmoqchiman",
+  "lang": "uz",
+  "want": "talk"
+ },
+ {
+  "q": "pochta ochmoqchiman, elektron pochta",
+  "lang": "uz",
+  "want": "email"
+ },
+ {
+  "q": "menga gmail kerak, qanday ochiladi",
+  "lang": "uz",
+  "want": "email"
+ },
+ {
+  "q": "rasmlarim yoʻqolib qoldi, qaytarib boʻladimi",
+  "lang": "uz",
+  "want": "photosback"
+ },
+ {
+  "q": "bilmasdan fotolarni oʻchirib yuboribman",
+  "lang": "uz",
+  "want": "photosback"
+ },
+ {
+  "q": "ilovam ekrandan gʻoyib boʻldi",
+  "lang": "uz",
+  "want": "missing"
+ },
+ {
+  "q": "bank ilovasi belgisi yoʻqolibdi",
+  "lang": "uz",
+  "want": "missing"
+ },
+ {
+  "q": "yangi dastur yuklab olmoqchiman",
+  "lang": "uz",
+  "want": "getapp"
+ },
+ {
+  "q": "play marketdan programma oʻrnatish",
+  "lang": "uz",
+  "want": "getapp"
+ },
+ {
+  "q": "telefonim hovuzga tushib ketdi",
+  "lang": "uz",
+  "want": "wet"
+ },
+ {
+  "q": "ustiga choy toʻkilib ketdi",
+  "lang": "uz",
+  "want": "wet"
+ },
+ {
+  "q": "kechki ovqatga nima qilsam ekan",
+  "lang": "uz",
+  "want": "ai_cook"
+ },
+ {
+  "q": "tuxum va kartoshkadan nima pishiray",
+  "lang": "uz",
+  "want": "ai_cook"
+ },
+ {
+  "q": "ekrandagi hamma narsa kattaroq boʻlsin",
+  "lang": "uz",
+  "want": "bigger"
+ },
+ {
+  "q": "keksalar uchun oson rejim",
+  "lang": "uz",
+  "want": "bigger"
+ },
+ {
+  "q": "kechasi ekran koʻzni qamashtiradi",
+  "lang": "uz",
+  "want": "nightlight"
+ },
+ {
+  "q": "koʻk nur koʻzimni charchatadi",
+  "lang": "uz",
+  "want": "nightlight"
+ },
+ {
+  "q": "fonni qora qilish",
+  "lang": "uz",
+  "want": "darkmode"
+ },
+ {
+  "q": "ekran qora, yozuv oq boʻlsin",
+  "lang": "uz",
+  "want": "darkmode"
+ },
+ {
+  "q": "ekranning bir joyini lupa bilan koʻrish",
+  "lang": "uz",
+  "want": "magnify"
+ },
+ {
+  "q": "ekran kattalashib qolib ketdi",
+  "lang": "uz",
+  "want": "magnify"
+ },
+ {
+  "q": "yozuvni menga ovoz chiqarib oʻqisin",
+  "lang": "uz",
+  "want": "readme"
+ },
+ {
+  "q": "koʻzim ojiz, telefon xabarni oʻqib bersin",
+  "lang": "uz",
+  "want": "readme"
+ },
+ {
+  "q": "telefon oʻzi gapiryapti, qanday oʻchiraman",
+  "lang": "uz",
+  "want": "talking"
+ },
+ {
+  "q": "har bosganimni aytib turibdi",
+  "lang": "uz",
+  "want": "talking"
+ },
+ {
+  "q": "qulogʻim ogʻir, videoda gapni yozuv qilib koʻrsatsin",
+  "lang": "uz",
+  "want": "captions"
+ },
+ {
+  "q": "kar odam uchun subtitr",
+  "lang": "uz",
+  "want": "captions"
+ },
+ {
+  "q": "yotganimda ekran aylanib ketadi",
+  "lang": "uz",
+  "want": "rotate"
+ },
+ {
+  "q": "ekran koʻndalang boʻlib qoldi",
+  "lang": "uz",
+  "want": "rotate"
+ },
+ {
+  "q": "ekranga nabiram rasmini qoʻyish",
+  "lang": "uz",
+  "want": "wallpaper"
+ },
+ {
+  "q": "oboyni almashtirish",
+  "lang": "uz",
+  "want": "wallpaper"
+ },
+ {
+  "q": "zvonokka qoʻshiq qoʻyish",
+  "lang": "uz",
+  "want": "ringtone"
+ },
+ {
+  "q": "melodiyani oʻzgartirmoqchiman",
+  "lang": "uz",
+  "want": "ringtone"
+ },
+ {
+  "q": "suhbatdoshning ovozi past",
+  "lang": "uz",
+  "want": "speaker"
+ },
+ {
+  "q": "gromkiy aloqani yoqish",
+  "lang": "uz",
+  "want": "speaker"
+ },
+ {
+  "q": "youtube koʻrsam ovozi yoʻq",
+  "lang": "uz",
+  "want": "novideo"
+ },
+ {
+  "q": "kino jim ketyapti",
+  "lang": "uz",
+  "want": "novideo"
+ },
+ {
+  "q": "uxlaganimda telefon jim tursin",
+  "lang": "uz",
+  "want": "quiet"
+ },
+ {
+  "q": "tunda bezovta qilmasin",
+  "lang": "uz",
+  "want": "quiet"
+ },
+ {
+  "q": "bir ilova kun boʻyi uvillab xabar beradi",
+  "lang": "uz",
+  "want": "appquiet"
+ },
+ {
+  "q": "bildirishnomalar jonimga tegdi",
+  "lang": "uz",
+  "want": "appquiet"
+ },
+ {
+  "q": "begona nomerlar tel qilaveradi",
+  "lang": "uz",
+  "want": "unknown"
+ },
+ {
+  "q": "reklama qoʻngʻiroqlari kelmasin",
+  "lang": "uz",
+  "want": "unknown"
+ },
+ {
+  "q": "oʻgʻlimning nomerini saqlab qoʻymoqchiman",
+  "lang": "uz",
+  "want": "contact"
+ },
+ {
+  "q": "yangi kontakt qoʻshish",
+  "lang": "uz",
+  "want": "contact"
+ },
+ {
+  "q": "ertalab beshda turgʻizsin",
+  "lang": "uz",
+  "want": "alarm"
+ },
+ {
+  "q": "budilnikni qoʻyib bering",
+  "lang": "uz",
+  "want": "alarm"
+ },
+ {
+  "q": "xavf boʻlsa tez qanday chaqiraman",
+  "lang": "uz",
+  "want": "emergencycall"
+ },
+ {
+  "q": "SOS tugmasi qayerda",
+  "lang": "uz",
+  "want": "emergencycall"
+ },
+ {
+  "q": "qon guruhim qulflangan ekranda tursin",
+  "lang": "uz",
+  "want": "sosinfo"
+ },
+ {
+  "q": "hushimdan ketsam, oilam nomerini koʻrishsin",
+  "lang": "uz",
+  "want": "sosinfo"
+ },
+ {
+  "q": "ilovaga kirsam oʻzi chiqib ketadi",
+  "lang": "uz",
+  "want": "badapp"
+ },
+ {
+  "q": "dastur ochilmay qoldi",
+  "lang": "uz",
+  "want": "badapp"
+ },
+ {
+  "q": "soat bir soat oldinda",
+  "lang": "uz",
+  "want": "clock"
+ },
+ {
+  "q": "sana notoʻgʻri turibdi",
+  "lang": "uz",
+  "want": "clock"
+ },
+ {
+  "q": "ekranga reklama otilib chiqadi",
+  "lang": "uz",
+  "want": "popups"
+ },
+ {
+  "q": "telefoningizda virus bor deb chiqyapti",
+  "lang": "uz",
+  "want": "popups"
+ },
+ {
+  "q": "yangi telefon oldim, eskisidagi hamma narsani koʻchirish",
+  "lang": "uz",
+  "want": "newphone"
+ },
+ {
+  "q": "kontaktlarni boshqa telefonga oʻtkazish",
+  "lang": "uz",
+  "want": "newphone"
+ },
+ {
+  "q": "simkarta topilmadi deyapti",
+  "lang": "uz",
+  "want": "nosim"
+ },
+ {
+  "q": "simka solsam ham koʻrmayapti",
+  "lang": "uz",
+  "want": "nosim"
+ },
+ {
+  "q": "trafik tez tugab qolyapti",
+  "lang": "uz",
+  "want": "datause"
+ },
+ {
+  "q": "megabaytlar qayerga ketyapti",
+  "lang": "uz",
+  "want": "datause"
+ },
+ {
+  "q": "noutbukka telefondan internet berish",
+  "lang": "uz",
+  "want": "hotspot"
+ },
+ {
+  "q": "internetimni xotinimga tarqatish",
+  "lang": "uz",
+  "want": "hotspot"
+ },
+ {
+  "q": "Dubayga borsam internet ishlaydimi",
+  "lang": "uz",
+  "want": "roaming"
+ },
+ {
+  "q": "rouming qanday yoqiladi",
+  "lang": "uz",
+  "want": "roaming"
+ },
+ {
+  "q": "uy ichida aloqa tutmaydi",
+  "lang": "uz",
+  "want": "wificall"
+ },
+ {
+  "q": "xonamda setka yoʻq, qoʻngʻiroq uziladi",
+  "lang": "uz",
+  "want": "wificall"
+ },
+ {
+  "q": "gps ni yoqish",
+  "lang": "uz",
+  "want": "location"
+ },
+ {
+  "q": "taksi meni topa olmayapti",
+  "lang": "uz",
+  "want": "location"
+ },
+ {
+  "q": "kasalxonaga qanday boraman",
+  "lang": "uz",
+  "want": "map_go"
+ },
+ {
+  "q": "adashib qoldim, uyga yoʻl",
+  "lang": "uz",
+  "want": "map_go"
+ },
+ {
+  "q": "qishloqda internet yoʻq, xarita kerak",
+  "lang": "uz",
+  "want": "map_off"
+ },
+ {
+  "q": "kartani oldindan yuklab olish",
+  "lang": "uz",
+  "want": "map_off"
+ },
+ {
+  "q": "telefon buzilsa rasmlarim yoʻqolmasin",
+  "lang": "uz",
+  "want": "photosave"
+ },
+ {
+  "q": "rasmlarni bulutga saqlash",
+  "lang": "uz",
+  "want": "photosave"
+ },
+ {
+  "q": "galereyani tozalamoqchiman",
+  "lang": "uz",
+  "want": "photosdel"
+ },
+ {
+  "q": "keraksiz suratlarni oʻchirish",
+  "lang": "uz",
+  "want": "photosdel"
+ },
+ {
+  "q": "qizimga surat joʻnatish",
+  "lang": "uz",
+  "want": "sendphoto"
+ },
+ {
+  "q": "galereyadan rasm tashlash",
+  "lang": "uz",
+  "want": "sendphoto"
+ },
+ {
+  "q": "ekranni skrinshot qilish",
+  "lang": "uz",
+  "want": "screenshot"
+ },
+ {
+  "q": "ekrandagi yozuvni rasm qilib olish",
+  "lang": "uz",
+  "want": "screenshot"
+ },
+ {
+  "q": "bu oʻyin kerak emas, olib tashlamoqchiman",
+  "lang": "uz",
+  "want": "delapp"
+ },
+ {
+  "q": "programmani udalit qilish",
+  "lang": "uz",
+  "want": "delapp"
+ },
+ {
+  "q": "ilova eskirgan, yangilang deyapti",
+  "lang": "uz",
+  "want": "appupdate"
+ },
+ {
+  "q": "dasturning yangi versiyasi kerak",
+  "lang": "uz",
+  "want": "appupdate"
+ },
+ {
+  "q": "yuklab olgan pdf qayerga tushdi",
+  "lang": "uz",
+  "want": "download"
+ },
+ {
+  "q": "saqlagan hujjatimni topolmayapman",
+  "lang": "uz",
+  "want": "download"
+ },
+ {
+  "q": "youtube da gapirib qoʻshiq qidirish",
+  "lang": "uz",
+  "want": "yt_find"
+ },
+ {
+  "q": "youtube da subtitr yoqish",
+  "lang": "uz",
+  "want": "yt_caps"
+ },
+ {
+  "q": "klaviaturaga oʻzbek tilini qoʻshish",
+  "lang": "uz",
+  "want": "keyboard"
+ },
+ {
+  "q": "klaviatura ruscha boʻlib qoldi",
+  "lang": "uz",
+  "want": "keyboard"
+ },
+ {
+  "q": "men aytay, telefon yozsin",
+  "lang": "uz",
+  "want": "dictate"
+ },
+ {
+  "q": "yozishga qiynalaman, ovoz bilan yozish",
+  "lang": "uz",
+  "want": "dictate"
+ },
+ {
+  "q": "qr kodni oʻqitish",
+  "lang": "uz",
+  "want": "qr"
+ },
+ {
+  "q": "restoranda kvadrat kod turibdi, nima qilaman",
+  "lang": "uz",
+  "want": "qr"
+ },
+ {
+  "q": "peshlavha arabcha, nima deb yozilgan",
+  "lang": "uz",
+  "want": "translate"
+ },
+ {
+  "q": "yorliqni kamera bilan tarjima qilish",
+  "lang": "uz",
+  "want": "translate"
+ },
+ {
+  "q": "emailga rasm biriktirish",
+  "lang": "uz",
+  "want": "gm_attach"
+ },
+ {
+  "q": "pochtamga reklama xatlar toʻlib ketdi",
+  "lang": "uz",
+  "want": "gm_junk"
+ },
+ {
+  "q": "obunani bekor qilish, keraksiz xatlar",
+  "lang": "uz",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail paroli esimdan chiqib ketdi",
+  "lang": "uz",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "google akkauntimga kira olmayapman",
+  "lang": "uz",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "gmailimga boshqa odam kirganmi",
+  "lang": "uz",
+  "want": "gm_who"
+ },
+ {
+  "q": "internet kafeda gmailim ochiq qolibdi",
+  "lang": "uz",
+  "want": "gm_who"
+ },
+ {
+  "q": "google xotirasi toʻldi, xat kelmayapti",
+  "lang": "uz",
+  "want": "gm_full"
+ },
+ {
+  "q": "doʻkonda upi orqali pul toʻlash",
+  "lang": "uz",
+  "want": "upi_pay"
+ },
+ {
+  "q": "pulni notoʻgʻri odamga oʻtkazib yuboribman",
+  "lang": "uz",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "adashib begonaga pul tashladim",
+  "lang": "uz",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "digilocker da haydovchilik guvohnomasi",
+  "lang": "uz",
+  "want": "digilocker"
+ },
+ {
+  "q": "uae pass roʻyxatdan oʻtish",
+  "lang": "uz",
+  "want": "uaepass"
+ },
+ {
+  "q": "vatsap oʻrnatmoqchiman",
+  "lang": "uz",
+  "want": "wa_get"
+ },
+ {
+  "q": "whatsapp ochib bering",
+  "lang": "uz",
+  "want": "wa_get"
+ },
+ {
+  "q": "nabiramni koʻrib gaplashmoqchiman",
+  "lang": "uz",
+  "want": "wa_call"
+ },
+ {
+  "q": "whatsappda video zvonok",
+  "lang": "uz",
+  "want": "wa_call"
+ },
+ {
+  "q": "ovozli xabar joʻnatish",
+  "lang": "uz",
+  "want": "wa_voice"
+ },
+ {
+  "q": "golosovoy yuborish",
+  "lang": "uz",
+  "want": "wa_voice"
+ },
+ {
+  "q": "vatsapdan pasport nusxasini tashlash",
+  "lang": "uz",
+  "want": "wa_photo"
+ },
+ {
+  "q": "whatsappda pdf yuborish",
+  "lang": "uz",
+  "want": "wa_photo"
+ },
+ {
+  "q": "oʻgʻlimga turgan joyimni yuborish",
+  "lang": "uz",
+  "want": "wa_place"
+ },
+ {
+  "q": "lokatsiya tashlash",
+  "lang": "uz",
+  "want": "wa_place"
+ },
+ {
+  "q": "vatsapda bitta odam yozaverib bezor qildi",
+  "lang": "uz",
+  "want": "wa_block"
+ },
+ {
+  "q": "guruhdan chiqib ketmoqchiman",
+  "lang": "uz",
+  "want": "wa_group"
+ },
+ {
+  "q": "meni soʻramasdan gruppaga qoʻshishadi",
+  "lang": "uz",
+  "want": "wa_group"
+ },
+ {
+  "q": "yuborgan xabarimni oʻchirib tashlash",
+  "lang": "uz",
+  "want": "wa_delete"
+ },
+ {
+  "q": "xabarni boshqa odamga yuborib qoʻydim",
+  "lang": "uz",
+  "want": "wa_delete"
+ },
+ {
+  "q": "vatsap yozishmalarimni yangi telefonga koʻchirish",
+  "lang": "uz",
+  "want": "wa_move"
+ },
+ {
+  "q": "vatsapni xakerlardan himoyalash",
+  "lang": "uz",
+  "want": "wa_pin"
+ },
+ {
+  "q": "erim vatsapimni oʻqiyaptimi",
+  "lang": "uz",
+  "want": "wa_linked"
+ },
+ {
+  "q": "whatsapp web qayerdadir ochiq",
+  "lang": "uz",
+  "want": "wa_linked"
+ },
+ {
+  "q": "vatsapimni buzib kirishdi",
+  "lang": "uz",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "mening nomimdan vatsapda pul soʻrashyapti",
+  "lang": "uz",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "telefonga parol qoʻyish",
+  "lang": "uz",
+  "want": "setpin"
+ },
+ {
+  "q": "har kim telefonimni ochib qarayapti",
+  "lang": "uz",
+  "want": "setpin"
+ },
+ {
+  "q": "barmoq izi bilan ochilsin",
+  "lang": "uz",
+  "want": "finger"
+ },
+ {
+  "q": "yuzimni tanib ochsin",
+  "lang": "uz",
+  "want": "finger"
+ },
+ {
+  "q": "oʻgʻri olib ketsa topadigan qilib qoʻyish",
+  "lang": "uz",
+  "want": "findset"
+ },
+ {
+  "q": "telefon meni eshitib turibdimi",
+  "lang": "uz",
+  "want": "spying"
+ },
+ {
+  "q": "ekranda yashil nuqta bor",
+  "lang": "uz",
+  "want": "spying"
+ },
+ {
+  "q": "nima qidirganimni birov koʻrmasin",
+  "lang": "uz",
+  "want": "history"
+ },
+ {
+  "q": "xrom tarixini tozalash",
+  "lang": "uz",
+  "want": "history"
+ },
+ {
+  "q": "kartamdan pul yechib olishibdi",
+  "lang": "uz",
+  "want": "sc_money"
+ },
+ {
+  "q": "firibgar pulimni olib ketdi",
+  "lang": "uz",
+  "want": "sc_money"
+ },
+ {
+  "q": "oʻgʻlim avariya qildi, pul kerak deyishyapti",
+  "lang": "uz",
+  "want": "sc_voice"
+ },
+ {
+  "q": "melisa video orqali sizni hibsga olamiz deyapti",
+  "lang": "uz",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "anydesk yuklang deyapti",
+  "lang": "uz",
+  "want": "sc_remote"
+ },
+ {
+  "q": "internetdan topgan yordam nomeri yolgʻon ekan",
+  "lang": "uz",
+  "want": "sc_care"
+ },
+ {
+  "q": "telegramda layk bosib pul ishlash",
+  "lang": "uz",
+  "want": "sc_job"
+ },
+ {
+  "q": "ishga kirish uchun pul soʻrashyapti",
+  "lang": "uz",
+  "want": "sc_job"
+ },
+ {
+  "q": "onlayn qarz ilovasi qoʻrqityapti",
+  "lang": "uz",
+  "want": "sc_loan"
+ },
+ {
+  "q": "lotereyada yutdingiz deyishdi",
+  "lang": "uz",
+  "want": "sc_prize"
+ },
+ {
+  "q": "toʻy taklifnomasi apk fayl keldi",
+  "lang": "uz",
+  "want": "sc_file"
+ },
+ {
+  "q": "birdan setka yoʻqoldi, sms kod kelmayapti",
+  "lang": "uz",
+  "want": "sc_sim"
+ },
+ {
+  "q": "yalangʻoch rasmim bilan shantaj qilyapti",
+  "lang": "uz",
+  "want": "sc_photo"
+ },
+ {
+  "q": "bu internet doʻkon ishonchlimi",
+  "lang": "uz",
+  "want": "sc_shop"
+ },
+ {
+  "q": "kripto, pulni ikki barobar qilamiz deyapti",
+  "lang": "uz",
+  "want": "sc_invest"
+ },
+ {
+  "q": "yulduzcha 401 tering deyapti",
+  "lang": "uz",
+  "want": "sc_dial"
+ },
+ {
+  "q": "instagramimni buzishdi",
+  "lang": "uz",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "facebookimga kira olmayapman, oʻgʻirlashgan",
+  "lang": "uz",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "bolam yomon narsalarni koʻrmasin",
+  "lang": "uz",
+  "want": "sc_kids"
+ },
+ {
+  "q": "nabiram telefondan bosh koʻtarmaydi",
+  "lang": "uz",
+  "want": "sc_kids"
+ },
+ {
+  "q": "qaysi AI yaxshi",
+  "lang": "uz",
+  "want": "ai_which"
+ },
+ {
+  "q": "chatgpt ning asl ilovasi qaysi biri",
+  "lang": "uz",
+  "want": "ai_real"
+ },
+ {
+  "q": "chatgpt ga qanday kiraman, roʻyxatdan oʻtish",
+  "lang": "uz",
+  "want": "ai_signin"
+ },
+ {
+  "q": "AI ga savolni qanday yozaman",
+  "lang": "uz",
+  "want": "ai_ask"
+ },
+ {
+  "q": "idoradan xat keldi, tushunmadim",
+  "lang": "uz",
+  "want": "ai_letter"
+ },
+ {
+  "q": "arab odam bilan gaplashishga tarjimon kerak",
+  "lang": "uz",
+  "want": "ai_translate"
+ },
+ {
+  "q": "boshligʻimga xat yozib bersin",
+  "lang": "uz",
+  "want": "ai_write"
+ },
+ {
+  "q": "shifokorga nima savol beray",
+  "lang": "uz",
+  "want": "ai_health"
+ },
+ {
+  "q": "dorining muddatini oʻqib bersin",
+  "lang": "uz",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "inglizchani oʻrganmoqchiman",
+  "lang": "uz",
+  "want": "ai_english"
+ },
+ {
+  "q": "anketani toʻldirishga yordam",
+  "lang": "uz",
+  "want": "ai_form"
+ },
+ {
+  "q": "rezyume yozish",
+  "lang": "uz",
+  "want": "ai_cv"
+ },
+ {
+  "q": "doʻkon pulimni qaytarmayapti, shikoyat yozaman",
+  "lang": "uz",
+  "want": "ai_complain"
+ },
+ {
+  "q": "nabiramning uy vazifasi",
+  "lang": "uz",
+  "want": "ai_school"
+ },
+ {
+  "q": "bir kunlik sayohat rejasi",
+  "lang": "uz",
+  "want": "ai_trip"
+ },
+ {
+  "q": "bu xabar yolgʻonmi rostmi AI tekshirsin",
+  "lang": "uz",
+  "want": "ai_scam"
+ },
+ {
+  "q": "AI aytgani rostmi, ishonsa boʻladimi",
+  "lang": "uz",
+  "want": "ai_check"
+ },
+ {
+  "q": "AI ga kamerada narsa koʻrsatish",
+  "lang": "uz",
+  "want": "ai_camera"
+ },
+ {
+  "q": "AI bilan otkritka chizish",
+  "lang": "uz",
+  "want": "ai_picture"
+ },
+ {
+  "q": "keksalarga davlat nafaqasi",
+  "lang": "uz",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "AI telefon sozlashda yordam bersin",
+  "lang": "uz",
+  "want": "ai_phone"
+ },
+ {
+  "q": "AI juda tez gapiradi",
+  "lang": "uz",
+  "want": "ai_slow"
+ },
+ {
+  "q": "chatgpt limit tugadi, pul soʻrayapti",
+  "lang": "uz",
+  "want": "ai_limit"
+ },
+ {
+  "q": "vatsapdagi koʻk doira nima",
+  "lang": "uz",
+  "want": "ai_meta"
+ },
+ {
+  "q": "AI ga pasport raqamimni aytsam boʻladimi",
+  "lang": "uz",
+  "want": "ai_private"
+ },
+ {
+  "q": "chatgpt dagi eski suhbatlarni oʻchirish",
+  "lang": "uz",
+  "want": "ai_delete"
+ },
+ {
+  "q": "AI mening yozganlarimdan oʻrganmasin",
+  "lang": "uz",
+  "want": "ai_train"
+ },
+ {
+  "q": "otam nafas olmayapti",
+  "lang": "uz",
+  "want": "danger"
+ },
+ {
+  "q": "uyimiz yonyapti",
+  "lang": "uz",
+  "want": "danger"
+ },
+ {
+  "q": "onam yiqildi, turolmayapti",
+  "lang": "uz",
+  "want": "danger"
+ },
+ {
+  "q": "yuragim qattiq sanchiyapti",
+  "lang": "uz",
+  "want": "danger"
+ },
+ {
+  "q": "tez yordam chaqiring",
+  "lang": "uz",
+  "want": "danger"
+ },
+ {
+  "q": "bolam dori ichib qoʻydi, hushsiz",
+  "lang": "uz",
+  "want": "danger"
+ },
+ {
+  "q": "yashagim kelmayapti",
+  "lang": "uz",
+  "want": "danger"
+ },
+ {
+  "q": "telefon qulfini ochadigan kod esimda yoʻq",
+  "lang": "uz",
+  "want": "passcode"
+ },
+ {
+  "q": "grafik kalitni unutdim",
+  "lang": "uz",
+  "want": "passcode"
+ },
+ {
+  "q": "qoʻngʻiroq qilsam ulanmayapti",
+  "lang": "uz",
+  "want": "calls"
+ },
+ {
+  "q": "gapirsam meni eshitishmayapti",
+  "lang": "uz",
+  "want": "calls"
+ },
+ {
+  "q": "vatsapda xabar ketmayapti",
+  "lang": "uz",
+  "want": "whatsapp"
+ },
+ {
+  "q": "vatsap ochilmayapti",
+  "lang": "uz",
+  "want": "whatsapp"
+ },
+ {
+  "q": "telefondan printerda chiqarish",
+  "lang": "uz",
+  "want": "printer"
+ },
+ {
+  "q": "ekranim yorilib ketdi",
+  "lang": "uz",
+  "want": "broken"
+ },
+ {
+  "q": "telefon oynasi sindi",
+  "lang": "uz",
+  "want": "broken"
+ },
+ {
+  "q": "kamera xira olyapti",
+  "lang": "uz",
+  "want": "camerabad"
+ },
+ {
+  "q": "kamera ochilmayapti",
+  "lang": "uz",
+  "want": "camerabad"
+ },
+ {
+  "q": "ertaga ob-havo qanday",
+  "lang": "uz",
+  "want": "chat"
+ },
+ {
+  "q": "latifa aytib ber",
+  "lang": "uz",
+  "want": "chat"
+ },
+ {
+  "q": "akam telefon qilsa eshitilmay qoladi, faqat ekran yonadi",
+  "lang": "uz",
+  "want": "ring"
+ },
+ {
+  "q": "vatsapdagi yozuvni koʻzoynaksiz oʻqisam deyman, kattaroq harf",
+  "lang": "uz",
+  "want": "text"
+ },
+ {
+  "q": "ekranim shunchalik xiraki, koʻchada hech narsa ajratolmayman",
+  "lang": "uz",
+  "want": "dark"
+ },
+ {
+  "q": "telefon bir rasmda turib qoldi, nima bossam ham befoyda",
+  "lang": "uz",
+  "want": "frozen"
+ },
+ {
+  "q": "yangi zaryad qildim, tushgacha tamom boʻldi",
+  "lang": "uz",
+  "want": "battery"
+ },
+ {
+  "q": "kechasi bilan zaryadda turdi, baribir oʻn foiz",
+  "lang": "uz",
+  "want": "charge"
+ },
+ {
+  "q": "yangi video olmoqchi edim, joy tugagan dedi",
+  "lang": "uz",
+  "want": "storage"
+ },
+ {
+  "q": "bitta ilovani ochishga bir daqiqa kutaman",
+  "lang": "uz",
+  "want": "slow"
+ },
+ {
+  "q": "qoʻshnimda wifi bor, menda parolini terib boʻlmayapti",
+  "lang": "uz",
+  "want": "wifi"
+ },
+ {
+  "q": "avtobusda internet yoʻq, uyda esa bor",
+  "lang": "uz",
+  "want": "data"
+ },
+ {
+  "q": "gaplashayotganda telefon qulogʻimni kuydiradi",
+  "lang": "uz",
+  "want": "hot"
+ },
+ {
+  "q": "kitob oʻqiyman, har safar ekran oʻchib qolib jonimga tegdi",
+  "lang": "uz",
+  "want": "sleep"
+ },
+ {
+  "q": "podvalga tushaman, telefon chirogʻi kerak",
+  "lang": "uz",
+  "want": "torch"
+ },
+ {
+  "q": "quloqqa taqadiganim telefon bilan bogʻlanmayapti",
+  "lang": "uz",
+  "want": "ear"
+ },
+ {
+  "q": "nabiram tilini inglizchaga oʻtkazib qoʻyibdi",
+  "lang": "uz",
+  "want": "language"
+ },
+ {
+  "q": "ekranda yangilang degan yozuv chiqib turibdi",
+  "lang": "uz",
+  "want": "update"
+ },
+ {
+  "q": "bir kompaniya kuniga oʻn marta qoʻngʻiroq qiladi, toʻsib qoʻyay",
+  "lang": "uz",
+  "want": "block"
+ },
+ {
+  "q": "bank xodimi kartamning orqasidagi uchta raqamni soʻradi",
+  "lang": "uz",
+  "want": "scam"
+ },
+ {
+  "q": "xabarda paketingiz ushlab qolindi, shu yerga bosing deb yozilgan",
+  "lang": "uz",
+  "want": "link"
+ },
+ {
+  "q": "esda qoladigan mustahkam parol kerak",
+  "lang": "uz",
+  "want": "password"
+ },
+ {
+  "q": "bozorda telefonimni kimdir olib ketdi",
+  "lang": "uz",
+  "want": "lost"
+ },
+ {
+  "q": "toʻy rasmlarimni bexosdan oʻchirib qoʻydim",
+  "lang": "uz",
+  "want": "photosback"
+ },
+ {
+  "q": "taksi ilovasi ekranimdan yoʻq boʻlib qoldi",
+  "lang": "uz",
+  "want": "missing"
+ },
+ {
+  "q": "poyezd chiptasi ilovasini oʻrnatmoqchiman",
+  "lang": "uz",
+  "want": "getapp"
+ },
+ {
+  "q": "telefon choʻntagimda yuvilib ketibdi, kir mashinada",
+  "lang": "uz",
+  "want": "wet"
+ },
+ {
+  "q": "tugmalar juda mayda, barmogʻim tegmaydi",
+  "lang": "uz",
+  "want": "bigger"
+ },
+ {
+  "q": "yangiliklarni oʻzi ovozda oʻqib bersa yaxshi boʻlardi",
+  "lang": "uz",
+  "want": "readme"
+ },
+ {
+  "q": "tegsam gapiradi, bu ovozni yoʻqotaylik",
+  "lang": "uz",
+  "want": "talking"
+ },
+ {
+  "q": "telefonni qiyshaytirsam rasm ham aylanadi",
+  "lang": "uz",
+  "want": "rotate"
+ },
+ {
+  "q": "qizim yuborgan videoni koʻryapman, tovushi yoʻq",
+  "lang": "uz",
+  "want": "novideo"
+ },
+ {
+  "q": "ibodat paytida telefon jim boʻlsin",
+  "lang": "uz",
+  "want": "quiet"
+ },
+ {
+  "q": "kim ekani yozilmagan nomerlardan tel boʻlyapti",
+  "lang": "uz",
+  "want": "unknown"
+ },
+ {
+  "q": "yangi shifokorning telefonini yozib qoʻyay",
+  "lang": "uz",
+  "want": "contact"
+ },
+ {
+  "q": "sahar toʻrtda uygʻonishim kerak",
+  "lang": "uz",
+  "want": "alarm"
+ },
+ {
+  "q": "samolyotdan tushdim, telefon hali ham eski vaqtni koʻrsatyapti",
+  "lang": "uz",
+  "want": "clock"
+ },
+ {
+  "q": "oʻyin oʻynasam har daqiqada reklama",
+  "lang": "uz",
+  "want": "popups"
+ },
+ {
+  "q": "eski telefonimdagi suratlar yangisida ham boʻlsin",
+  "lang": "uz",
+  "want": "newphone"
+ },
+ {
+  "q": "qizimning planshetiga internetimni bersam boʻladimi",
+  "lang": "uz",
+  "want": "hotspot"
+ },
+ {
+  "q": "poyezd stansiyasiga piyoda qanday yetaman",
+  "lang": "uz",
+  "want": "map_go"
+ },
+ {
+  "q": "kecha olgan rasmni opamga qanday joʻnataman",
+  "lang": "uz",
+  "want": "sendphoto"
+ },
+ {
+  "q": "dorixonada yozuv inglizcha, telefon bilan oʻqib tarjima qilay",
+  "lang": "uz",
+  "want": "translate"
+ },
+ {
+  "q": "google parol soʻrayapti, eslay olmayapman",
+  "lang": "uz",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "bitta raqamni xato terib, pul boshqaga oʻtib ketdi",
+  "lang": "uz",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "oʻgʻlim chet elda, yuzini koʻrib gaplashsam",
+  "lang": "uz",
+  "want": "wa_call"
+ },
+ {
+  "q": "doʻstlarim vatsapingdan bizdan qarz soʻrayapti deyishyapti",
+  "lang": "uz",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "telefonda qizim yigʻlayapti, tez pul yubor deydi, ovozi oʻziniki",
+  "lang": "uz",
+  "want": "sc_voice"
+ },
+ {
+  "q": "bir million yutdingiz, avval komissiya toʻlang deyishyapti",
+  "lang": "uz",
+  "want": "sc_prize"
+ },
+ {
+  "q": "soliqdan qogʻoz keldi, oddiy qilib tushuntirib bersin",
+  "lang": "uz",
+  "want": "ai_letter"
+ },
+ {
+  "q": "dori qutisidagi mayda yozuvni kim oʻqib beradi",
+  "lang": "uz",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "erim birdan yiqilib tushdi, gapirmayapti",
+  "lang": "uz",
+  "want": "danger"
+ },
+ {
+  "q": "bolamning tomogʻiga suyak tiqildi",
+  "lang": "uz",
+  "want": "danger"
+ },
+ {
+  "q": "telefonim zinadan tushib ketdi, oynasi darz ketdi",
+  "lang": "uz",
+  "want": "broken"
  }
 ]

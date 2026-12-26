@@ -142,7 +142,7 @@ function tell(text, got, none = false) {
 }
 let turn = 0, shown = [], heard = '';
 async function answer(text, final) {
-  if (lang === 'sr') text = latin(text);
+  if (lang === 'sr' || lang === 'uz') text = latin(text, lang);
   const mine = ++turn;
   const box = document.getElementById('found'); if (!box) return;
   if (normalise(text).length < 3) { box.innerHTML = walls(); main.classList.remove('found'); return; }
