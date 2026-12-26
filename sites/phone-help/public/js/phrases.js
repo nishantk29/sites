@@ -31,3 +31,14 @@ const THAI = 'มือ ถือ|หน้า จอ|รหัส ผ่าน|
   .split('|').map((w) => w.split(' ')).sort((a, b) => b.join('').length - a.join('').length);
 const GLUE = new RegExp(THAI.map((w) => w.join('')).join('|'), 'g'), JOINED = Object.fromEntries(THAI.map((w) => [w.join(''), w.join('\u2060')]));
 export const thai = (text) => text.replace(GLUE, (w) => JOINED[w]).replace(/(^|\s)(ให้|แล้ว|ถ้า|อย่า|หรือ|และ)(?=[\u0e01-\u0e5b])/g, '$1$2\u2060');
+
+// Burmese puts spaces only between phrases, and browsers do not agree on where its words end. Unseen joiners keep a phrase whole; a long
+// one may break after a small word such as "to" or "in", and past that wherever the browser likes, but never just before its end.
+const WJ = '\u2060', SMALL = /(?:ကို|မှာ|မှ|တွင်|နဲ့|နှင့်|ဖို့|လို့|ရင်|ပြီး|တဲ့|သော|များ|တွေ|သည့်|သို့|ဆီ|တိုင်း|အတွက်)$/;
+// Browsers also break loan words before the letter that closes a syllable: အ|က်|ပ်, an app. That is always wrong, so every text gets this.
+export const closed = (text) => text.replace(/([\u1000-\u1038\u103a-\u109f])(?=[\u1000-\u1021]\u1037?\u103a)/g, `$1${WJ}`);
+export const burmese = (text) => closed(text.replaceAll(WJ, '').replace(/[\u1000-\u109f]+/g, (run) => {
+  const bits = run.replace(/[\u1000-\u102a\u103f](?!\u1037?\u103a|\u1039)/g, (c, i) => (i && run[i - 1] !== '\u1039' ? ' ' : '') + c).split(' '), groups = [[]]; // bits: syllables
+  bits.forEach((b, i) => { groups.at(-1).push(b); if (i > 0 && i < bits.length - 2 && groups.at(-1).length > 1 && SMALL.test(groups.at(-1).join(''))) groups.push([]); });
+  return groups.map((g) => (g.length < 8 ? g.join(WJ) : [g.slice(0, 2).join(WJ), ...g.slice(2, -3), g.slice(-3).join(WJ)].join(''))).join('');
+}).replace(/(\]\]|[\w)]) (?=(?:ကို|က|မှာ|ထဲ|နဲ့)(?:[ ။၊\u2060]|$))/g, '$1\u00a0').replace(/ (?=[\u1000-\u109f]{1,4}$)/, '\u00a0')); // nothing tiny left for the last line

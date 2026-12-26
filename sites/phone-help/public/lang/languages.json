@@ -38,6 +38,7 @@
   { "code": "as", "name": "অসমীয়া", "english": "Assamese", "dir": "ltr", "voice": "as-IN", "font": "bengali", "own": true },
   { "code": "is", "name": "Íslenska", "english": "Icelandic", "dir": "ltr", "voice": "is-IS", "font": "latin", "own": true },
   { "code": "am", "name": "አማርኛ", "english": "Amharic", "dir": "ltr", "voice": "am-ET", "font": "ethiopic", "own": true },
+  { "code": "my", "name": "မြန်မာ", "english": "Burmese", "dir": "ltr", "voice": "my-MM", "font": "myanmar", "own": true },
   { "code": "el", "name": "Ελληνικά", "english": "Greek", "dir": "ltr", "voice": "el-GR", "font": "greek", "own": true },
   { "code": "he", "name": "עברית", "english": "Hebrew", "dir": "rtl", "voice": "he-IL", "font": "hebrew", "own": true },
   { "code": "ru", "name": "Русский", "english": "Russian", "dir": "ltr", "voice": "ru-RU", "font": "cyrillic", "own": true },
