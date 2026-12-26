@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const { chromium } = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/` : import.meta.url)('playwright');
 // the second to photograph, and whether the art has a dark look of its own, and the quality (thousands of tiles need less)
-const SHOTS = { 'nyc-trains': [5.4, true, 0.5], reelmap: [1, true], battles: [9, false, 0.5], power: [1, false, 0.4], 'over-the-line': [8.5, true], 'phone-help': [1.62, true], 'health-care': [8.6, false, 0.86] };
+const SHOTS = { 'nyc-trains': [5.4, true, 0.4], reelmap: [1, true], battles: [9, false, 0.4], power: [1, false, 0.3], 'over-the-line': [8.5, true], 'phone-help': [1.62, true], 'health-care': [8.6, false, 0.86] };
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SHOTS);
 
 const server = http.createServer((ask, answer) => {
@@ -38,7 +38,7 @@ const shoot = (site, dark, seconds, quality, [w, h, dense], { keep = [w / 2, h /
   show.size(o.w, o.h, o.dense);
   if ((await show.start()) === false) throw new Error(`${o.site} did not draw`);
   turnTo(performance.now() + o.seconds * 1000);
-  const [x, y, wide, high] = o.keep, k = canvas.width / o.w, c = out.getContext('2d'), across = Math.min(1200, Math.round(wide * k));
+  const [x, y, wide, high] = o.keep, k = canvas.width / o.w, c = out.getContext('2d'), across = Math.min(960, Math.round(wide * k));
   out.width = o.end || o.sign ? 360 : across; out.height = Math.round((out.width * high) / wide);
   c.imageSmoothingQuality = 'high';
   c.drawImage(canvas, (x - wide / 2) * k, (y - high / 2) * k, wide * k, high * k, 0, 0, out.width, out.height);
@@ -46,6 +46,11 @@ const shoot = (site, dark, seconds, quality, [w, h, dense], { keep = [w / 2, h /
     const r = out.width / 2, soft = c.createRadialGradient(r, r, 0, r, r, r);
     soft.addColorStop(o.end === 'ring' ? 0.985 : 0.72, '#000'); soft.addColorStop(1, 'transparent');
     c.globalCompositeOperation = 'destination-in'; c.fillStyle = soft; c.fillRect(0, 0, out.width, out.height);
+  }
+  if (o.quality < 0.5) { // thousands of small edges: sixteen steps of clear to solid look the same and halve the file
+    const all = c.getImageData(0, 0, out.width, out.height), d = all.data;
+    for (let i = 3; i < d.length; i += 4) d[i] = Math.round(d[i] / 17) * 17;
+    c.putImageData(all, 0, 0);
   }
   show.destroy();
   return out.toDataURL('image/webp', o.quality);
