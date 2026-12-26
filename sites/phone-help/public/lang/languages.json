@@ -49,6 +49,7 @@
   { "code": "mk", "name": "Македонски", "english": "Macedonian", "dir": "ltr", "voice": "mk-MK", "font": "cyrillic", "own": true },
   { "code": "bs", "name": "Bosanski", "english": "Bosnian", "dir": "ltr", "voice": "bs-BA", "font": "latin", "own": true },
   { "code": "gl", "name": "Galego", "english": "Galician", "dir": "ltr", "voice": "gl-ES", "font": "latin", "own": true },
+  { "code": "be", "name": "Беларуская", "english": "Belarusian", "dir": "ltr", "voice": "be-BY", "font": "cyrillic", "own": true },
   { "code": "el", "name": "Ελληνικά", "english": "Greek", "dir": "ltr", "voice": "el-GR", "font": "greek", "own": true },
   { "code": "he", "name": "עברית", "english": "Hebrew", "dir": "rtl", "voice": "he-IL", "font": "hebrew", "own": true },
   { "code": "ru", "name": "Русский", "english": "Russian", "dir": "ltr", "voice": "ru-RU", "font": "cyrillic", "own": true },
