@@ -25,7 +25,7 @@ The examples live in `search/`: `phrases.json` and four sets of questions. After
 On the 1,464 test questions (`questions.json` and `questions-more.json`), with a home copy of the model: the right answer comes first for 92% instead of 75%, and is shown, alone or among the choices, for 98% instead of 90%. 4 of 914 lone answers are wrong, and no question about a scam gets only phone fixes.
 
 - **Free only.** The account gets 10,000 neurons a day for nothing and the games share it. `src/asked.js` stops at 5,000 questions a day, under a tenth of that at the very most, and counts them in the database in one step. If the database can't answer, nothing is sent.
-- **After changing the examples in `search/`**, train `src/meaning.json` again as well: `node search/train-meaning.mjs <vectors.json>` (about 8 minutes). The tests fail when it does not know every answer.
+- **After changing the examples in `search/`**, train `src/meaning.json` again as well: `node search/train-meaning.mjs <vectors.json> …` (about 45 minutes; it takes several files, because all the numbers do not fit in one). The tests fail when it does not know every answer.
 - **Cloudflare retires models.** The first one tried here went on 20 November 2026. A new model needs new weights.
 - To switch it off, take `<meta name="meaning">` out of `index.html`. That stops the list below too, and the note under the search box changes by itself.
 
@@ -51,7 +51,7 @@ Each added language has its own search file, so adding one never changes how the
 3. Write example questions and idea words in `search/own/<code>.json`, words for an emergency in `ALONE_MORE` and `GOES_MORE` in `search.js`, and at least 75 test questions in `test/questions-own.json`, written before the examples. Everyday words that look like another language's word for blood or fire (French "mes", Danish "kun") go in `_skip`, so talk about the family does not bring up the ambulance page. A language that joins words, like German, also gets `"_joined": "yes"` among its ideas, so that Urlaubsbilder counts as Bilder. One that writes each syllable apart, like Vietnamese, gets `"_syllables": "yes"` and writes two-part words with an underscore (`màn_hình`). Swahili puts who and when in front of the verb (nimeipoteza), so it gets `"_prefixes": "yes"` and its idea words are bare stems (`poteza`). Where a phone has no menus in the language, its names under `_phone` stay English, because that is what the phone shows.
 4. Run `node search/train.mjs --own <code>`, then `node test/hit-rate.mjs --own --misses`.
 
-`src/meaning.json` needs no change: measured on Spanish and French, it finds the right answer in languages it never learned from. The first nine languages share `search/phrases.json` and `npm run train`. A native speaker should read every language; none has been read by one yet, and the page says so (`help.translated`).
+`src/meaning.json` works in a language it never learned from, but better in one it did: on 5,349 held-out questions in the added languages the right answer came first 85% of the time before it learned their phrases and 90% after. Train it again after a few new languages. The first nine languages share `search/phrases.json` and `npm run train`. A native speaker should read every language; none has been read by one yet, and the page says so (`help.translated`).
 
 ## Add a fix
 
