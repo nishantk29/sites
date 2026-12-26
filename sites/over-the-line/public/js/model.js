@@ -48,8 +48,9 @@ export function fit(games, today, { halfLife, prior } = SETTINGS) {
   return { base, home, att: new Map(clubs.map((c, i) => [c, att[i]])), def: new Map(clubs.map((c, i) => [c, def[i]])) };
 }
 
-// clubs: names in the league. played: [{h,a,hg,ag}] this season. docked: { club: points }. each(order, pts) sees every run.
-export function playOut({ clubs, played, docked = {}, ratings, runs, seed, wobble = SETTINGS.wobble, each }) {
+// clubs: names in the league. played: [{h,a,hg,ag}] this season. docked: { club: points }. Returns a function that plays the
+// rest of the season once each time it is called: { order, pts, scores: [[home, away, goals, goals]] } with clubs as places in `clubs`.
+export function seasons({ clubs, played, docked = {}, ratings, seed, wobble = SETTINGS.wobble }) {
   const n = clubs.length, ix = new Map(clubs.map((c, i) => [c, i])), r = rng(seed);
   const pts0 = clubs.map((c) => -(docked[c] || 0)), gd0 = clubs.map(() => 0), gf0 = clubs.map(() => 0), done = new Set();
   for (const g of played) {
@@ -61,16 +62,45 @@ export function playOut({ clubs, played, docked = {}, ratings, runs, seed, wobbl
   const left = [];
   for (let h = 0; h < n; h++) for (let a = 0; a < n; a++) if (h !== a && !done.has(h * n + a)) left.push([h, a]);
   const att = clubs.map((c) => ratings.att.get(c) ?? 0.8), def = clubs.map((c) => ratings.def.get(c) ?? 1.25);
-  for (let k = 0; k < runs; k++) {
+  const play = () => {
     // nobody's strength is known exactly, and it moves over a season, so each run nudges every club a little
     const A = att.map((x) => x * Math.exp(wobble * normal(r))), D = def.map((x) => x * Math.exp(wobble * normal(r)));
-    const pts = pts0.slice(), gd = gd0.slice(), gf = gf0.slice();
+    const pts = pts0.slice(), gd = gd0.slice(), gf = gf0.slice(), scores = [];
     for (const [h, a] of left) {
       const hg = poisson(r, ratings.base * ratings.home * A[h] * D[a]), ag = poisson(r, ratings.base * A[a] * D[h]);
       if (hg > ag) pts[h] += 3; else if (ag > hg) pts[a] += 3; else { pts[h]++; pts[a]++; }
-      gd[h] += hg - ag; gd[a] += ag - hg; gf[h] += hg; gf[a] += ag;
+      gd[h] += hg - ag; gd[a] += ag - hg; gf[h] += hg; gf[a] += ag; scores.push([h, a, hg, ag]);
     }
-    each(pts.map((_, i) => i).sort((x, y) => pts[y] - pts[x] || gd[y] - gd[x] || gf[y] - gf[x]), pts);
-  }
-  return { left: left.length };
+    return { order: pts.map((_, i) => i).sort((x, y) => pts[y] - pts[x] || gd[y] - gd[x] || gf[y] - gf[x]), pts, scores };
+  };
+  return Object.assign(play, { left });
+}
+
+// The same, `runs` times over. each(order, pts) sees every run.
+export function playOut({ runs, each, ...season }) {
+  const play = seasons(season);
+  for (let k = 0; k < runs; k++) { const { order, pts } = play(); each(order, pts); }
+  return { left: play.left.length };
+}
+
+/** Chances of a home win, a draw and an away win when each side's goals follow the model. */
+export function odds(h, a) {
+  const p = (m) => { const out = [Math.exp(-m)]; for (let k = 1; k < 15; k++) out.push((out[k - 1] * m) / k); return out; }, H = p(h), A = p(a);
+  let w = 0, d = 0, l = 0;
+  H.forEach((x, i) => A.forEach((y, j) => { if (i > j) w += x * y; else if (i === j) d += x * y; else l += x * y; }));
+  return { w, d, l };
+}
+
+/** What the forecast file says, in the shape the model takes. */
+export function setUp(raw, F) {
+  const M = raw.matches[F.season], clubs = F.teams, played = [], pair = (v) => new Map(clubs.map((t, i) => [t, v[i]]));
+  for (let i = 0; i < M.length; i += 8) played.push({ h: M[i + 1], a: M[i + 2], hg: M[i + 3], ag: M[i + 4] });
+  const docked = Object.fromEntries(raw.docked.filter((d) => d[0] === F.season).map((d) => [d[1], d[2]]));
+  return { clubs, played, docked, ratings: { base: F.base, home: F.home, att: pair(F.att), def: pair(F.def) } };
+}
+
+/** How the saved predictions did. One made too late (`at` is null) is never counted. */
+export function tallyUp(matches) {
+  const done = matches.filter((m) => m.g && m.at), end = (g) => (g[0] > g[1] ? 0 : g[0] === g[1] ? 1 : 2);
+  return { n: done.length, right: done.filter((m) => m.p.indexOf(Math.max(...m.p)) === end(m.g)).length, exact: done.filter((m) => m.s[0] === m.g[0] && m.s[1] === m.g[1]).length };
 }
