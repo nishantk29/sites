@@ -20,12 +20,12 @@ test('the built page links every site over https on the main domain', () => {
 
 const sections = () => [...html.matchAll(/<section class="site site--([a-z]+)"[\s\S]*?<\/section>/g)];
 
-test('the page lists every site once, in file order, with only the shared scripts plus pick.js, the stage and the glass', () => {
+test('the page lists every site once, in file order, with only the shared scripts plus pick.js and the stage', () => {
   const links = [...html.matchAll(/<a class="go" href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(links, sites.map((s) => `https://${s.address ?? s.host}.hatethespurs.com/`));
   assert.deepEqual(sections().map((m) => m[1]), sites.map((s) => s.host));
-  // Besides the light/dark script and the footer egg: pick.js, the small loader that fetches the 3D scene, and the leaded glass.
-  assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>|<script type="module" src="\/ds\/js\/egg\.js"><\/script>|<script src="\/pick\.js" defer><\/script>|<script type="module" src="\/(?:stage|glass)\.js"><\/script>/g, ''), /<script/);
+  // Besides the light/dark script and the footer egg: pick.js, and the small loader that fetches the 3D scene.
+  assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>|<script type="module" src="\/ds\/js\/egg\.js"><\/script>|<script src="\/pick\.js" defer><\/script>|<script type="module" src="\/stage\.js"><\/script>/g, ''), /<script/);
   assert.equal((html.match(/<h1/g) || []).length, 1);
 });
 
@@ -162,20 +162,4 @@ test('the stage floor is as long as the row of sites, so the last ones keep thei
   const scene = fs.readFileSync('tools/stage/src/stage.js', 'utf8');
   assert.match(scene, /PlaneGeometry\(GAP \* \(sections\.length \+ 4\), 30\)/);
   assert.match(scene, /floor\.position\.x = GAP \* \(sections\.length - 1\) \/ 2/);
-});
-
-test('the leaded glass has a pane for every site, on every page, and the page is whole without it', () => {
-  const panes = fs.readFileSync('public/cards.css', 'utf8').match(/--panes:([^;]+);/)[1].split(' ');
-  assert.equal(panes.length, sites.length);
-  for (const c of panes) assert.match(c, /^#[0-9a-f]{6}$/i, 'glass.js reads six-digit colours');
-  for (const p of ['index.html', '404.html', 'help/index.html', 'credits/index.html']) {
-    const page = fs.readFileSync(`public/${p}`, 'utf8');
-    assert.ok(page.indexOf('href="/glass.css"') > page.indexOf('href="/site.css"'), p);
-    assert.match(page, /<script type="module" src="\/glass\.js">/, p);
-  }
-  const js = fs.readFileSync('public/glass.js', 'utf8'), css = fs.readFileSync('public/glass.css', 'utf8');
-  assert.ok(sites.length <= 10, 'the shader holds ten panes; give it more room for an eleventh site');
-  assert.match(js, /prefers-reduced-motion/);
-  assert.match(css, /prefers-reduced-transparency:reduce\),\(prefers-contrast:more\),\(forced-colors:active\)/);
-  assert.match(fs.readFileSync('public/site.css', 'utf8'), /\.nk-foot\{--band:#2b0a16/, 'plain dark red under the glass');
 });
