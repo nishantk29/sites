@@ -134,6 +134,8 @@ function measure({ phone }) {
     if (!seen(el) || getComputedStyle(el).display === 'inline') continue;
     const words = (el.textContent || '').trim().split(/[ \t\n\r]+/); // a no-break space keeps two words one
     if (words.length < 2) continue;
+    // Words set inside a decorative drawing are part of the picture, and which frame is on screen changes from run to run.
+    if (el.closest('svg[aria-hidden="true"]')) continue;
     const heading = /^H[1-6]$/.test(el.tagName);
     const prose = /^(P|LI|DD|FIGCAPTION|BLOCKQUOTE)$/.test(el.tagName);
     const short = !prose && !heading && words.length <= 9 && !el.querySelector('br, svg, img');
