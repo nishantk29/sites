@@ -1,4 +1,4 @@
-/* The Big Six. Highbury's colours: the red, a white stone front, bronze, the green of the pitch. Headings in Limelight,
+/* Football History. Highbury's colours: the red, a white stone front, bronze, the green of the pitch. Headings in Limelight,
    an Art Deco face; text in Figtree. */
 @font-face { font-family: "Limelight"; src: url("/fonts/limelight-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
@@ -36,6 +36,7 @@ main a:not(.nk-btn) { color: var(--link); text-decoration: underline; text-decor
 
 /* The opening: words, then the picture edge to edge, then what you can do. Words never sit on the picture. */
 .hero__say { width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin-inline: auto; padding: var(--s6) 0 var(--s5); display: grid; gap: var(--s3); }
+.section-name { width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin-inline: auto; padding-bottom: var(--s3); }
 .lead { font-size: var(--nk-fs-lead); max-width: 34em; }
 .scene { position: relative; height: clamp(160px, min(52vw, 100svh - 440px), 520px); overflow: hidden; }
 .stand { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -70,7 +71,7 @@ main a:not(.nk-btn) { color: var(--link); text-decoration: underline; text-decor
 .chapter { scroll-margin-top: var(--s5); display: grid; gap: var(--s2); padding: var(--s6) 0; border-top: 2px solid var(--ink); }
 .chapter > div { display: grid; gap: var(--s3); max-width: 40rem; }
 .when { font-family: var(--font-display); font-size: var(--nk-fs-h1); line-height: var(--nk-lh-heading); color: var(--link); text-wrap: balance; }
-@media (min-width: 48rem) { .chapter { grid-template-columns: 17rem minmax(0, 1fr); gap: var(--s6); } }
+@media (min-width: 48rem) { .chapter { grid-template-columns: 17rem minmax(0, 1fr); gap: var(--s6); scroll-margin-top: var(--s6); } }
 .sides { display: grid; gap: var(--s5); }
 .sides > div { display: grid; gap: var(--s2); align-content: start; border-top: 4px solid var(--red); padding-top: var(--s3); }
 @media (min-width: 48rem) { .sides { grid-template-columns: 1fr 1fr; } }
@@ -132,3 +133,5 @@ caption { text-wrap: balance; }
 
 /* A phone: the two buttons share the width, so they read as a pair; on the narrowest they stack, each full width. */
 @media (max-width: 29.99rem) { .hero__do .nk-btn { flex: 1 1 auto; padding-inline: var(--s2); } }
+/* A small phone: the title stays on one line and the first button stays on the first screen. */
+@media (max-width: 29.99rem) and (max-height: 40rem) { .hero__say { padding-top: var(--s4); padding-bottom: var(--s3); } .hero__say h1 { font-size: var(--nk-fs-h1); } .section-name { font-size: var(--nk-fs-h3); } }

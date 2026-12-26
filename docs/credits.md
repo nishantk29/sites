@@ -632,7 +632,7 @@ Reused code, fonts and data:
 
 Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work.
 
-## The Big Six
+## Football History
 
 `sites/clubs`
 

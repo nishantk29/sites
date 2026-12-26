@@ -1,6 +1,6 @@
-# The Big Six (clubs.hatethespurs.com)
+# Football History (clubs.hatethespurs.com)
 
-Club histories, one club at a time: Arsenal and the rivalry with Tottenham first. Files only, no Worker.
+Football history. Clubs are the first section: Arsenal and the rivalry with Tottenham first. Files only, no Worker.
 
 - Words and drawings are in `pages/`. `node build.mjs`, then `npm run sync-ds` at the root, writes `public/`.
 - To add a club: `pages/<club>.mjs` with its sources in `pages/sources.mjs`, link it from `pages/home.mjs` and add it to `build.mjs`.
