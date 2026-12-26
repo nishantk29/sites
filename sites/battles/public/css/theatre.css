@@ -3,7 +3,7 @@
    one-row header, short footer. A battle sets --deep (its darkest colour), --gold, --accent and --battle-font in its own
    stylesheet. */
 /* One row, one solid band in the site's deep colour: the name in the battle's own face, and one menu button. */
-body .nk-top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; border: 0; background: var(--deep); --ink: #f6e9d4; --bg: var(--deep); color: #f6e9d4; }
+body .nk-top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; border: 0; box-shadow: none; background: var(--deep); --ink: #f6e9d4; --bg: var(--deep); color: #f6e9d4; }
 body .nk-top a, body .nk-top button { color: #f6e9d4; }
 body .nk-top__name { font-family: var(--battle-font); font-size: 22px; font-weight: 400; }
 body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #f6e9d4; }
@@ -30,7 +30,7 @@ main.battle { padding: 0; }
    the name (lined up with it on the left) when the two do not fit side by side; never on the picture. */
 .theatre > .title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--s4); row-gap: var(--s1); }
 .theatre .title h1 { order: 1; margin: 0; }
-.theatre .title .hour, .theatre .title .siege { order: 2; margin: 0; text-align: left; font-family: var(--battle-font); font-size: 20px; line-height: 1.2; color: #f6e9d4; }
+.theatre .title .watch, .theatre .title .hour, .theatre .title .siege { order: 2; margin: 0; text-align: left; font-family: var(--battle-font); font-size: 20px; line-height: 1.2; color: #f6e9d4; }
 .theatre .title > p:not(.hour) { order: 3; flex: 1 0 100%; }
 .theatre .title .hour[hidden], .is-flat .hour { display: none; }
 
@@ -56,7 +56,12 @@ main.battle { padding: 0; }
 .theatre .scrub input { accent-color: var(--gold); }
 .theatre .controls__row--small { order: 2; margin: 0; width: 100%; justify-content: space-between; gap: var(--s1) var(--s3); flex-wrap: wrap; }
 @media (max-width: 599px) { .theatre .controls__row--small { flex-wrap: nowrap; gap: var(--s2); } }
-@media (max-width: 599px) { .theatre .controls__row--small #follow { display: none; } }
+/* No room for a fifth control on a phone, until the reader has taken the camera: then it is the only way back, on a line of its own. */
+@media (max-width: 599px) {
+  .theatre .controls__row--small #follow[aria-pressed="true"] { display: none; }
+  .theatre .controls__row--small:has(#follow[aria-pressed="false"]) { position: relative; padding-bottom: var(--control-h); }
+  .theatre .controls__row--small #follow[aria-pressed="false"] { position: absolute; inset: auto 0 0; }
+}
 .theatre .pick { color: #e8d5bb; font-size: 15px; }
 /* Safari and iPhone paint a native dropdown white and ignore its colours, which left cream words on a white box. The page draws it. */
 .theatre .pick select { appearance: none; -webkit-appearance: none; border-radius: 0; color: #f6e9d4; border: 0; border-bottom: 2px solid var(--gold);
@@ -96,7 +101,7 @@ body .nk-foot .nk-foot__made { font-family: var(--battle-font); font-size: 17px;
 body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 
 /* The lesson: short lines. What each side wants, one under the other, and why it worked. */
-.theatre .lesson { display: grid; gap: var(--s1) var(--s5); margin: var(--s2) 0 0; font-family: Literata, serif; }
+.theatre .lesson { display: grid; gap: var(--s1) var(--s5); margin: var(--s2) 0 0; font-family: Alegreya, serif; }
 .theatre .lesson div { display: block; }
 .theatre .lesson dt, .theatre .lesson dd { display: inline; font-size: 17px; }
 .theatre .lesson dt { font-family: var(--battle-font); color: #ff9a6a; margin-right: var(--s2); }
@@ -104,7 +109,7 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 .theatre .lesson dd { margin: 0; line-height: 1.4; }
 .theatre .lesson { gap: var(--s2); }
 /* The opening, in the first step only: when and where, who is fighting, why it matters, what to watch for. */
-.theatre .opening { margin: var(--s2) 0 0; font-family: Literata, serif; }
+.theatre .opening { margin: var(--s2) 0 0; font-family: Alegreya, serif; }
 .theatre .chapter .opening p, .theatre .chapter .opening__watch { margin: 0; font-size: 17px; line-height: 1.4; }
 .theatre .chapter .opening__watch { margin-top: var(--s2); color: #ffe2a8; }
 .theatre .opening strong { color: #fff4e2; font-weight: 700; }
@@ -112,7 +117,7 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 .theatre .opening__sides { list-style: none; padding: 0; margin: var(--s2) 0 0; display: grid; gap: var(--s1); }
 .theatre .opening__sides li { display: grid; grid-template-columns: var(--s5) minmax(0, 1fr); gap: var(--s2); font-size: 17px; line-height: 1.4; max-width: 36em; }
 .theatre .opening__sides .k { margin-top: var(--s1); }
-.theatre .chapter .opening__why { margin-top: var(--s2); }
+.theatre .chapter .opening .opening__why { margin-top: var(--s2); }
 .opening[hidden], .opening__watch[hidden] { display: none; }
 .theatre .chapter .lesson__why, .theatre .chapter .moment-says { margin: var(--s2) 0 0; color: #ffe2a8; font-size: 17px; line-height: 1.4; }
 .theatre .chapter .lesson__note { font-size: 15px; color: #07050a; background: var(--gold); display: table; padding: 0 var(--s2); margin-top: var(--s1); }

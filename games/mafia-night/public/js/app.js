@@ -211,8 +211,8 @@ let introDone = false;
 // The first home paint rises in section by section (transform + opacity); every later render is plain.
 const introOnce = () => { if (introDone) return ''; introDone = true; return ' home-intro'; };
 function home() {
-  const hostCodes = Object.keys(localStorage).filter((k) => k.startsWith('mafia.host.')).map((k) => k.slice(11));
-  const playCodes = Object.keys(localStorage).filter((k) => k.startsWith('mafia.player.')).map((k) => k.slice(13));
+  const hostCodes = store.keys('mafia.host.').map((k) => k.slice(11));
+  const playCodes = store.keys('mafia.player.').map((k) => k.slice(13));
   const intro = introOnce();
   const resume = (href, label, c, key) => `<p class="resume-row"><a class="resume" href="${href}">${label} <b class="code">${esc(c)}</b></a><button type="button" class="f-btn f-btn--secondary icon-only resume-x" data-a="forgetRoom" data-k="${key}" aria-label="Forget room ${esc(c)}">${ui('x')}</button></p>`;
   return `<main id="main" class="f-wrap home${intro}">
@@ -421,7 +421,7 @@ async function route() {
   else {
     S.mode = 'home';
     // Drop resume links for rooms that have closed.
-    for (const k of Object.keys(localStorage).filter((x) => x.startsWith('mafia.host.') || x.startsWith('mafia.player.'))) {
+    for (const k of [...store.keys('mafia.host.'), ...store.keys('mafia.player.')]) {
       const code = k.slice(k.lastIndexOf('.') + 1);
       fetch(`/api/room/${code}`).then((r) => (r.ok ? r.json().catch(() => null) : null)).then((j) => { if (j?.exists !== true) { store.del(k); if (S.mode === 'home') S.render(); } }).catch(() => {});
     }

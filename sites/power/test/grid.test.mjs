@@ -42,7 +42,7 @@ test('the grid pages reach all seven machines, the calculator and each other', (
 
 test('the slider works out current as 1 over voltage and heat as current squared', async () => {
   const els = {};
-  const el = (id) => (els[id] ??= { value: '0', hidden: true, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(t, f) { this.on = f; } });
+  const el = (id) => (els[id] ??= { value: '0', hidden: true, attrs: {}, style: {}, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(t, f) { this.on = f; } });
   globalThis.document = { getElementById: el };
   await import('../public/js/wires.js');
   assert.equal(els.slide.hidden, false);
@@ -50,8 +50,23 @@ test('the slider works out current as 1 over voltage and heat as current squared
   els.kv.on();
   assert.equal(els['i-out'].textContent, '50%');
   assert.equal(els['h-out'].textContent, '25%');
-  assert.equal(els['bar-h'].attrs.width, 150);
+  assert.equal(els['bar-h'].style.width, '25%');
   delete globalThis.document;
+});
+
+test('the path goes one stop at a time, each with its own picture, words and section', () => {
+  const page = read('grid/index.html'), js = read('js/volts.js');
+  const said = [...js.matchAll(/^  \['([a-z]+)', '[^']+\.'\],$/gm)].map((m) => m[1]);
+  assert.deepEqual(said, ['make', 'up', 'carry', 'down', 'deliver', 'use']);
+  for (const id of said) { assert.match(page, new RegExp(`<section class="stop" id="${id}"`)); assert.match(page, new RegExp(`/img/town/stop-${id}\\.webp`)); }
+  assert.match(js, /prefers-reduced-motion: reduce/);
+});
+
+test('the balance story starts and ends matched, and the dial leans the way the grid would', () => {
+  const steps = [...read('js/keep.js').matchAll(/^  \[(\d+), (\d+), (-?[\d.]+), /gm)].map((m) => m.slice(1).map(Number));
+  assert.ok(steps.length >= 5);
+  for (const [made, used, lean] of steps) assert.equal(Math.sign(lean), Math.sign(made - used));
+  for (const s of [steps[0], steps.at(-1)]) assert.equal(s[2], 0);
 });
 
 test('no em dash and no company names', () => {

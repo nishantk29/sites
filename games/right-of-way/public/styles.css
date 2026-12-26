@@ -1,0 +1,72 @@
+/* The five per-game variables. Everything else (fonts, buttons, cards, shell, forms) comes from family.css:
+   do not redefine kit classes, set fonts or add :root variables here. docs/design-standard.md lists the rules. */
+:root{
+  --f-accent:#F0A23B;
+  --f-on-accent:#1B1A17;
+  --f-display-font:"El Messiri","Rubik",system-ui,sans-serif;
+  --f-bg:#F4EFE6;
+  --f-ink:#1B1A17;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --f-bg:#1B1A17;
+    --f-ink:#F4EFE6;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{--f-bg:#1B1A17;--f-ink:#F4EFE6;color-scheme:dark}
+
+/* game-only layout, using kit tokens */
+.screen{width:100%;max-width:var(--f-col);margin:0 auto;padding:var(--f-s5) var(--f-s4) var(--f-s7);display:flex;flex-direction:column;gap:var(--f-s4);min-height:calc(100svh - var(--f-header-h));box-sizing:border-box}
+.stack{display:grid;gap:var(--f-s3)}
+.spacer{flex:1}
+.big{font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-display);line-height:1;text-align:center;overflow-wrap:anywhere;margin:0}
+
+.row-emblem{display:block;width:100%;height:auto;border-radius:var(--f-r-inset)}
+
+.row-wait{min-height:calc(100svh - var(--f-header-h));display:grid;place-items:center;padding:var(--f-s4);text-align:center}
+
+/* The drive fills the window under the top bar. Its own colours are fixed: they sit on the picture, not on the page,
+   so they read the same in light and dark. */
+html:has(.row-play){overflow:hidden;overscroll-behavior:none}
+.row-play{--plate:rgba(27,26,23,.82);--on-plate:#F4EFE6;position:relative;height:calc(100dvh - var(--f-header-h));overflow:hidden;background:#EAD9BD;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.row-play:focus{outline:none}
+.row-view{position:absolute;inset:0;width:100%;height:100%;display:block}
+.row-pad{position:absolute;inset:0 38% 0 0;touch-action:none}
+.row-bar{position:absolute;width:0;height:0;overflow:hidden}
+.row-hud{position:absolute;top:var(--f-s3);left:max(var(--f-s3),env(safe-area-inset-left));right:max(var(--f-s3),env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;gap:var(--f-s3);pointer-events:none}
+.row-speed,.row-way,.row-note,.row-fps,.row-credit{margin:0;background:var(--plate);color:var(--on-plate);border-radius:var(--f-r-inset)}
+.row-speed{display:flex;align-items:baseline;gap:var(--f-s2);padding:var(--f-s2) var(--f-s3);font-variant-numeric:tabular-nums}
+.row-speed__n{font-size:var(--f-fs-h1);line-height:1;min-width:2.1em;text-align:right}
+.row-speed span{font-size:var(--f-fs-small)}
+.row-way{padding:var(--f-s2) var(--f-s3);display:grid;gap:var(--f-s2);max-width:20rem;font-size:var(--f-fs-small)}
+.row-left{margin:0;font-variant-numeric:tabular-nums}
+.row-track{height:6px;background:rgba(244,239,230,.25);border-radius:3px;overflow:hidden}
+.row-track i{display:block;height:100%;background:var(--f-accent);transform-origin:left;scale:0 1}
+.row-note{position:absolute;top:6.5rem;left:50%;translate:-50% 0;padding:var(--f-s2) var(--f-s4);width:max-content;max-width:calc(100% - 2 * var(--f-s4));box-sizing:border-box;text-align:center;pointer-events:none}
+.row-note:empty{display:none}
+.row-fps{position:absolute;bottom:3.5rem;left:var(--f-s3);padding:var(--f-s1) var(--f-s2);font-size:var(--f-fs-small);pointer-events:none;max-width:55%}
+.row-credit{position:absolute;bottom:max(var(--f-s1),env(safe-area-inset-bottom));left:max(var(--f-s2),env(safe-area-inset-left));padding:0 var(--f-s2);font-size:var(--f-fs-small);line-height:1.3;pointer-events:none;max-width:calc(100% - 2 * var(--f-s2))}
+.row-wheel{position:absolute;width:132px;height:52px;translate:-50% -50%;border-radius:26px;background:var(--plate);pointer-events:none;display:grid;place-items:center}
+.row-wheel[hidden],.row-card[hidden],.row-pedal[hidden]{display:none}
+.row-wheel i{width:40px;height:40px;border-radius:50%;background:var(--f-accent)}
+.row-pedals{position:absolute;right:max(var(--f-s4),env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 3.5rem);display:flex;flex-direction:column-reverse;gap:var(--f-s3);align-items:flex-end}
+.row-pedal{width:96px;height:96px;border-radius:50%;border:3px solid var(--on-plate);background:var(--plate);color:var(--on-plate);font:inherit;font-weight:700;touch-action:none;cursor:pointer}
+.row-pedal--gas{background:var(--f-accent);color:#1B1A17;border-color:#1B1A17}
+.row-pedal[data-held]{scale:.94;filter:brightness(1.35)}
+.row-play[data-hands="keys"] .row-pedals{display:none}
+.row-play[data-done] :is(.row-pedals,.row-note,.row-hud){display:none}
+.row-card{position:absolute;left:50%;bottom:max(var(--f-s4),env(safe-area-inset-bottom));translate:-50% 0;width:min(26rem,calc(100% - 2 * var(--f-s4)));max-height:calc(100% - 2 * var(--f-s4));overflow:auto;box-sizing:border-box;padding:var(--f-s5);background:var(--f-bg);color:var(--f-ink);border-radius:var(--f-r-inset);border:var(--f-border) solid var(--f-ink)}
+.row-card h2{margin:0 0 var(--f-s2);font-size:var(--f-fs-h2)}
+.row-card p{margin:0}
+.row-tally{display:grid;gap:var(--f-s2);margin:var(--f-s4) 0}
+.row-tally div{display:flex;justify-content:space-between;gap:var(--f-s4)}
+.row-tally dt{margin:0}
+.row-tally dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.row-actions{display:grid;gap:var(--f-s3)}
+@media (min-width:56rem){ .row-card{left:auto;right:var(--f-s6);top:50%;bottom:auto;translate:0 -50%} }
+@media (max-height:30rem){ .row-note{top:5rem} .row-pedal{width:80px;height:80px} .row-pedals{flex-direction:row-reverse} }
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"El Messiri";src:url("/fonts/el-messiri.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

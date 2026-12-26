@@ -1,8 +1,8 @@
 # Power
 
-Live at https://power.hatethespurs.com (custom domain on the Worker; workers.dev is off).
+Live at https://power.hatethespurs.com (custom domain; workers.dev is off). The site is files only, with no Worker code, so visits don't count toward the daily request limit (`docs/deploying.md`): `public/_headers` holds the security headers and `public/_redirects` the old addresses.
 
-How the power system works, from the plant to your plug.
+How the US power system works, from the plant to your plug.
 
 The site has no price data, so it cannot say what power goes for today. The empty Prices page that used to promise it was removed on 2026-12-21. If price data is added later, change `public/scope.txt` and the places the test names.
 
@@ -10,7 +10,7 @@ The site has no price data, so it cannot say what power goes for today. The empt
 
 The site is planned in five parts, in the order power travels, and every page says which part it is in and links to what comes next: making power (`/how/`, `/tech/`), moving power (`/grid/`), keeping it on (`/keep/`, `/keep/dispatch/`), paying for it (`/cost/compare/`, `/cost/`, `/cost/invest/`), running it (`/run/`, `/run/together/`). `/words/` is the glossary.
 
-- `/` is the start: the five parts with their pages.
+- `/` is the start: one small landscape from power plant to house, with one light that runs along the wire once and lights each part in turn (`public/js/town.js`), then a band of colour for each part of the site. The buildings are pictures in `public/img/town/`, drawn from the 3D scene in `tools/web/front/scene.js`. To redraw: `node tools/web/front/render.mjs <folder>`, then `python3 tools/web/front/finish.py <folder>`; if anything moved, update the name positions in `site.css` (`.town__names`), which match the `names`, `lands` and `tops` in the folder's JSON files. `filings.js` and `filings-scene.js` now draw only the homepage's Power card.
 - `/cost/compare/` charts the breakeven price for seven plant types in PJM and ERCOT, built up one cost at a time (`public/js/home.js`, `public/js/chart.js`).
 - `/cost/` is the calculator: inputs, the answer with its four parts, a summary table, one sources table switched between the eight markets (PJM, ERCOT, MISO, CAISO, NYISO, ISO-NE, SPP and the Southeast), and folds for net CONE, reported deals and the method (`public/js/app.js`).
 - `/how/gas-simple-cycle/` is a live 3D gas turbine (see "The 3D gas turbine" below). The other six plant pages have not been rebuilt this way yet.
@@ -23,7 +23,7 @@ Every page but the plant pages opens with the same row of section links (`.pw-se
 
 ## Other languages
 
-Every page except the calculator, the cost comparison and the machine pages (the list is `i18n/site.json`) has draft translations in Spanish, German, Chinese, Arabic and Hindi. `public/` holds English only; a deploy builds `dist/` with `scripts/i18n/site.mjs` (at the repo root) and serves that. Each translated page says no native speaker has read it.
+The site is English only (owner, 2026-12-25: US-focused sites are). `i18n/site.json` says so with `englishOnly`; a deploy builds `dist/` from `public/` alone, and `public/_redirects` sends old `/es/`, `/de/`, `/zh-Hans/`, `/ar/` and `/hi/` addresses to the English page. The draft translations stay in `i18n/`, unused; remove `englishOnly` and those redirects to bring them back.
 
 - `i18n/site.json`: which pages are translated. `i18n/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` reports the count.
 - After changing a translation, `python3 scripts/i18n/fonts.py <download folder>` at the repo root rebuilds the Arabic, Hindi and Chinese fonts.
@@ -31,6 +31,8 @@ Every page except the calculator, the cost comparison and the machine pages (the
 ## Look
 
 Power has its own look (owner direction, 2026-12-21): Archivo (wide, bold) for headings, IBM Plex Sans for text, tables, labels and inputs, thin rules instead of boxes, tabular numerals, four fixed colours for the four parts of a price. All of it is in `public/site.css`. Sizes stay on the shared type scale and spacing on the shared tokens, so the repo's foundation checks still apply. The two typefaces are self-hosted in `public/fonts/` with their licence texts. The shared header and footer blocks are filled by `npm run sync-ds` at the repo root.
+
+`public/js/volts.js` (the path, `/grid/`) and `public/js/keep.js` (the balance, `/keep/`) tell their story one step at a time with Next and Back. The path's six pictures are drawn by `tools/web/front/render.mjs` (`stop-make` to `stop-use`) like the front page's.
 
 ## The 3D machine pages
 
@@ -49,6 +51,7 @@ Power has its own look (owner direction, 2026-12-21): Archivo (wide, bold) for h
 | `tools/web/src/battery.js`, `bt-scene.js`, `bt-shots.js` | the battery site through one day: cells light as it charges, the sun moves, the town's windows come on (its price curve is `public/how/battery/price.js`) |
 | `tools/web/src/flow.js`, `air.js` | the streaks of gas and water, dust, the plume, the sky |
 | `tools/web/src/parts.js` | sorts the gas turbine's triangles into the pieces that move on their own |
+| `tools/web/src/arrows.js`, `*-arrows.js` | the moving arrows, one short list per step for each machine. One to three a step, coloured by what flows; labels keep off them |
 | `tools/web/build.mjs` | builds one small `public/how/<page>/scene.js` per page, with what they share in `public/3d/` |
 | `tools/web/poster.mjs` | makes a page's four still pictures (`poster-*.jpg`) |
 | `tools/web/plates.mjs`, `plates.py` | draw each machine alone on a clear background (`public/plates/`), for the home page, plant types, the calculator and the "Next" links |
@@ -57,6 +60,7 @@ Build after any change: `(cd tools/film && npm ci)`, then `node tools/web/build.
 
 How it behaves:
 
+- Each step opens with a "Watch:" line that says in plain words what moves. Back and Next go one step at a time; Pause stops the picture. A test checks that every step has its line and no more than three arrows.
 - A wide screen (or a phone on its side) puts the story over the left of a full-window picture; the picture fades into the stage colour under the words. A phone held upright keeps the picture at the top and the story below it.
 - Light and dark each have their own stage, lamps and reflections. The glow round hot parts is drawn in dark only.
 - Reduce Motion: nothing moves by itself. The camera jumps to each step instead of gliding, and Play is there for anyone who wants to run it.

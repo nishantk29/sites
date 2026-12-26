@@ -1,7 +1,184 @@
 {
-  "es": { "note": "Traducción automática (IA). Ningún hablante nativo la ha revisado todavía.", "english": "Leer en inglés" },
-  "de": { "note": "Von einer KI übersetzt. Noch von keinem Muttersprachler geprüft.", "english": "Auf Englisch lesen" },
-  "zh-Hans": { "note": "本页由 AI 翻译，尚未经母语人士审阅。", "english": "阅读英文版" },
-  "ar": { "note": "ترجمة بالذكاء الاصطناعي. لم يراجعها بعد متحدث أصلي بالعربية.", "english": "اقرأ بالإنجليزية" },
-  "hi": { "note": "यह अनुवाद AI ने किया है। किसी मातृभाषी ने अभी इसे जाँचा नहीं है।", "english": "अंग्रेज़ी में पढ़ें" }
+  "es": {
+    "note": "Traducción automática (IA). Ningún hablante nativo la ha revisado todavía.",
+    "english": "Leer en inglés",
+    "language": "Idioma",
+    "search": "Buscar idioma",
+    "close": "Cerrar"
+  },
+  "de": {
+    "note": "Von einer KI übersetzt. Noch von keinem Muttersprachler geprüft.",
+    "english": "Auf Englisch lesen",
+    "language": "Sprache",
+    "search": "Sprache suchen",
+    "close": "Schließen"
+  },
+  "zh-Hans": {
+    "note": "本页由 AI 翻译，尚未经母语人士审阅。",
+    "english": "阅读英文版",
+    "language": "语言",
+    "search": "搜索语言",
+    "close": "关闭"
+  },
+  "ar": {
+    "note": "ترجمة بالذكاء الاصطناعي. لم يراجعها بعد متحدث أصلي بالعربية.",
+    "english": "اقرأ بالإنجليزية",
+    "language": "اللغة",
+    "search": "ابحث عن لغة",
+    "close": "إغلاق"
+  },
+  "hi": {
+    "note": "यह अनुवाद AI ने किया है। किसी मातृभाषी ने अभी इसे जाँचा नहीं है।",
+    "english": "अंग्रेज़ी में पढ़ें",
+    "language": "भाषा",
+    "search": "भाषा खोजें",
+    "close": "बंद करें"
+  },
+  "fr": {
+    "note": "Traduction automatique (IA). Aucun locuteur natif ne l’a encore relue.",
+    "english": "Lire en anglais",
+    "language": "Langue",
+    "search": "Rechercher une langue",
+    "close": "Fermer"
+  },
+  "bn": {
+    "note": "যন্ত্র অনুবাদ (এআই)। কোনো মাতৃভাষী এখনও এটি যাচাই করেননি।",
+    "english": "ইংরেজিতে পড়ুন",
+    "language": "ভাষা",
+    "search": "ভাষা খুঁজুন",
+    "close": "বন্ধ করুন"
+  },
+  "pt": {
+    "note": "Tradução automática (IA). Nenhum falante nativo a revisou ainda.",
+    "english": "Ler em inglês",
+    "language": "Idioma",
+    "search": "Buscar idioma",
+    "close": "Fechar"
+  },
+  "id": {
+    "note": "Terjemahan mesin (AI). Belum diperiksa oleh penutur asli.",
+    "english": "Baca dalam bahasa Inggris",
+    "language": "Bahasa",
+    "search": "Cari bahasa",
+    "close": "Tutup"
+  },
+  "ur": {
+    "note": "مشینی ترجمہ (اے آئی)۔ کسی مادری زبان بولنے والے نے ابھی اسے نہیں جانچا۔",
+    "english": "انگریزی میں پڑھیں",
+    "language": "زبان",
+    "search": "زبان تلاش کریں",
+    "close": "بند کریں"
+  },
+  "ru": {
+    "note": "Машинный перевод (ИИ). Носитель языка его ещё не проверял.",
+    "english": "Читать на английском",
+    "language": "Язык",
+    "search": "Найти язык",
+    "close": "Закрыть"
+  },
+  "ja": {
+    "note": "機械翻訳（AI）です。ネイティブスピーカーはまだ確認していません。",
+    "english": "英語で読む",
+    "language": "言語",
+    "search": "言語を検索",
+    "close": "閉じる"
+  },
+  "pcm": {
+    "note": "Na machine (AI) translate am. No native speaker don check am yet.",
+    "english": "Read am for English",
+    "language": "Language",
+    "search": "Find language",
+    "close": "Close"
+  },
+  "mr": {
+    "note": "यंत्र भाषांतर (एआय). अजून कोणत्याही मातृभाषिकाने ते तपासलेले नाही.",
+    "english": "इंग्रजीत वाचा",
+    "language": "भाषा",
+    "search": "भाषा शोधा",
+    "close": "बंद करा"
+  },
+  "vi": {
+    "note": "Bản dịch máy (AI). Chưa có người bản ngữ nào kiểm tra.",
+    "english": "Đọc bằng tiếng Anh",
+    "language": "Ngôn ngữ",
+    "search": "Tìm ngôn ngữ",
+    "close": "Đóng"
+  },
+  "te": {
+    "note": "యంత్ర అనువాదం (AI). మాతృభాష మాట్లాడేవారెవరూ దీన్ని ఇంకా పరిశీలించలేదు.",
+    "english": "ఇంగ్లీష్‌లో చదవండి",
+    "language": "భాష",
+    "search": "భాషను వెతకండి",
+    "close": "మూసివేయండి"
+  },
+  "sw": {
+    "note": "Tafsiri ya mashine (AI). Bado haijakaguliwa na mzungumzaji asilia.",
+    "english": "Soma kwa Kiingereza",
+    "language": "Lugha",
+    "search": "Tafuta lugha",
+    "close": "Funga"
+  },
+  "ha": {
+    "note": "Fassarar na’ura (AI). Babu wani ɗan asalin harshen da ya duba ta tukuna.",
+    "english": "Karanta da Turanci",
+    "language": "Harshe",
+    "search": "Nemo harshe",
+    "close": "Rufe"
+  },
+  "tr": {
+    "note": "Makine çevirisi (yapay zekâ). Ana dili bu olan biri henüz kontrol etmedi.",
+    "english": "İngilizce oku",
+    "language": "Dil",
+    "search": "Dil ara",
+    "close": "Kapat"
+  },
+  "ta": {
+    "note": "இயந்திர மொழிபெயர்ப்பு (AI). தாய்மொழியாளர் யாரும் இதை இன்னும் சரிபார்க்கவில்லை.",
+    "english": "ஆங்கிலத்தில் படிக்க",
+    "language": "மொழி",
+    "search": "மொழியைத் தேடுக",
+    "close": "மூடு"
+  },
+  "gu": {
+    "note": "મશીન અનુવાદ (AI). હજુ કોઈ માતૃભાષીએ તે તપાસ્યો નથી.",
+    "english": "અંગ્રેજીમાં વાંચો",
+    "language": "ભાષા",
+    "search": "ભાષા શોધો",
+    "close": "બંધ કરો"
+  },
+  "kn": {
+    "note": "ಯಂತ್ರ ಅನುವಾದ (AI). ಇದನ್ನು ಇನ್ನೂ ಯಾವ ಮಾತೃಭಾಷಿಕರೂ ಪರಿಶೀಲಿಸಿಲ್ಲ.",
+    "english": "ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಓದಿ",
+    "language": "ಭಾಷೆ",
+    "search": "ಭಾಷೆ ಹುಡುಕಿ",
+    "close": "ಮುಚ್ಚಿ"
+  },
+  "or": {
+    "note": "ଯନ୍ତ୍ର ଅନୁବାଦ (AI)। କୌଣସି ମାତୃଭାଷୀ ଏପର୍ଯ୍ୟନ୍ତ ଏହାକୁ ଯାଞ୍ଚ କରିନାହାନ୍ତି।",
+    "english": "ଇଂରାଜୀରେ ପଢ଼ନ୍ତୁ",
+    "language": "ଭାଷା",
+    "search": "ଭାଷା ଖୋଜନ୍ତୁ",
+    "close": "ବନ୍ଦ କରନ୍ତୁ"
+  },
+  "pa": {
+    "note": "ਮਸ਼ੀਨੀ ਅਨੁਵਾਦ (AI)। ਅਜੇ ਕਿਸੇ ਮਾਂ-ਬੋਲੀ ਵਾਲੇ ਨੇ ਇਸ ਨੂੰ ਨਹੀਂ ਜਾਂਚਿਆ।",
+    "english": "ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਪੜ੍ਹੋ",
+    "language": "ਭਾਸ਼ਾ",
+    "search": "ਭਾਸ਼ਾ ਲੱਭੋ",
+    "close": "ਬੰਦ ਕਰੋ"
+  },
+  "ml": {
+    "note": "യന്ത്ര വിവർത്തനം (AI). മാതൃഭാഷ സംസാരിക്കുന്ന ആരും ഇത് ഇതുവരെ പരിശോധിച്ചിട്ടില്ല.",
+    "english": "ഇംഗ്ലീഷിൽ വായിക്കൂ",
+    "language": "ഭാഷ",
+    "search": "ഭാഷ തിരയൂ",
+    "close": "അടയ്ക്കുക"
+  },
+  "fil": {
+    "note": "Salin ng makina (AI). Wala pang katutubong tagapagsalita ang nagsuri nito.",
+    "english": "Basahin sa English",
+    "language": "Wika",
+    "search": "Maghanap ng wika",
+    "close": "Isara"
+  }
 }

@@ -22,7 +22,7 @@ export const HITS = Object.fromEntries(['kaga', 'soryu', 'akagi'].map((id) => [i
 const burning = (s, t) => (HITS[s.id]?.length ? clamp((t - HITS[s.id][0]) / 8.5) : 0);
 
 // The eye: when, over what, and how many units of sea fit across the picture. The narrow number is for phones.
-const EYE = [[64, [14, -8], 124, 92], [71, [-3, 0], 70, 54], [81, [-3, -4], 54, 42], [82.2, 'kaga', 46, 36], [84.1, 'kaga', 15.4, 13.2], [86.2, 'kaga', 14, 12.2], [87.2, 'mid', 30, 24], [88.15, 'soryu', 14.8, 12.8], [89.3, 'soryu', 13.6, 12], [89.8, 'low', 25, 21], [90.35, 'akagi', 15, 13], [92.4, 'akagi', 14, 12.2], [95.4, [-1, -5.5], 50, 42], [98, [-1, -5.5], 60, 47]];
+const EYE = [[64, [14, -8], 124, 92], [71, [-3, 0], 70, 54], [83.1, [-3, -4], 54, 42], [84.5, 'kaga', 15.4, 13.2], [86.2, 'kaga', 14, 12.2], [87.2, 'mid', 30, 24], [88.15, 'soryu', 14.8, 12.8], [89.3, 'soryu', 13.6, 12], [89.8, 'low', 25, 21], [90.35, 'akagi', 15, 13], [92.4, 'akagi', 14, 12.2], [95.4, [-1, -5.5], 50, 42], [98, [-1, -5.5], 60, 47]];
 const MID = { mid: ['kaga', 'soryu'], low: ['soryu', 'akagi'] };
 const over = (what, t) => { if (Array.isArray(what)) return what; if (MID[what]) { const [a, b] = MID[what].map((id) => over(id, t)); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; } return fleet.shipAt(carrier(what), t); };
 export function eyeAt(t, wide = true) {

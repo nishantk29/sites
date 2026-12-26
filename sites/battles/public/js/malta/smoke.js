@@ -2,7 +2,7 @@
 // battery goes on firing while the reader is still reading; how far the walls are down follows the battle's time.
 import { BATTERIES, MINE, ruinAt } from './battle.js';
 import { heightAt, isLand } from './harbour.js';
-import { HITS, RUINS, TOPS } from './works.js';
+import { HITS, RUINS, TOPS, stands } from './works.js';
 import { ASSAULTS, TALL, rungs, topNow } from './crowd.js';
 import { DO } from './limbs.js';
 import { chance, clamp, ease, set } from './tools.js';
@@ -10,8 +10,8 @@ import { chance, clamp, ease, set } from './tools.js';
 export const GUNS = BATTERIES.flatMap((b) => {
   const dx = b.to[0] - b.x, dz = b.to[1] - b.z, l = Math.hypot(dx, dz), fx = dx / l, fz = dz / l;
   return Array.from({ length: b.guns }, (_, i) => {
-    const o = (i - (b.guns - 1) / 2) * (b.bare ? 1 : 1.9), x = b.x - fz * o, z = b.z + fx * o, up = { elmoGuns: 1.6, angelo: 2.6, castile: 1.5, michael: 2.8 }[b.id] || 0;
-    return { b, i, x, z, fx, fz, y: Math.max(0.35, heightAt(x, z)) + up, turn: Math.atan2(fx, -fz), size: b.bare ? 1 : 1.4, far: l, every: b.quick ? 1.1 : 3.1 + chance(i, b.x) * 1.1, lag: chance(b.z, i) * 4 };
+    const o = (i - (b.guns - 1) / 2) * (b.bare ? 1 : 1.9), x = b.x - fz * o, z = b.z + fx * o, [work, up] = { elmoGuns: ['elmo', 1.7], angelo: ['angelo', 2.75], castile: ['castile', 1.5], michael: ['michael', 2.92] }[b.id] || [null, 0];
+    return { b, i, x, z, fx, fz, y0: Math.max(0.35, heightAt(x, z)), up, work, y: 0, turn: Math.atan2(fx, -fz), size: b.bare ? 1 : 1.4, far: l, every: b.quick ? 1.1 : 3.1 + chance(i, b.x) * 1.1, lag: chance(b.z, i) * 4 };
   });
 });
 const firing = (b, t) => b.fire.some(([a, z]) => t >= a && t <= z);
@@ -52,7 +52,7 @@ export function makeSmoke(cast) {
           puff(mx + g.fx * o + age * 0.42 + sway * o * 0.5, my + a * (0.5 + p * 0.35) + sway * 0.3, mz + g.fz * o - age * 0.22 - sway * o * 0.4, (0.38 + Math.sqrt(clamp(a)) * 1.15) * (1 - p * 0.08), a, seed * 7 + p, 'smoke');
         }
         const fly = 0.35 + g.far * 0.016, tx = b.to[0] + (chance(seed, 1) - 0.5) * 3, tz = b.to[1] + (chance(seed, 2) - 0.5) * 3, wet = !isLand(tx, tz), ty = wet ? 0 : heightAt(tx, tz) + (b.side === 'ottoman' ? 0.7 : 0.1);
-        if (age < fly) { const u = age / fly; prop('ball', g.x + (tx - g.x) * u, my + (ty - my) * u + Math.sin(u * Math.PI) * g.far * 0.1, g.z + (tz - g.z) * u, 0, 0.42); } else {
+        if (age < fly) { const u = age / fly; if (!cast.close(g.x + (tx - g.x) * u, g.z + (tz - g.z) * u, 7)) prop('ball', g.x + (tx - g.x) * u, my + (ty - my) * u + Math.sin(u * Math.PI) * g.far * 0.1, g.z + (tz - g.z) * u, 0, 0.34); } else {
           const a = (age - fly) / (wet ? 1.1 : 1.9);
           if (a < 1) for (let p = 0; p < (wet ? 7 : 4); p++) puff(tx + (chance(seed, p + 4) - 0.5) * (wet ? 0.3 + a * 1.2 : 0.6 + a * 2.2), ty + (wet ? 4.4 * a * (1.1 - a) * (0.5 + p * 0.2) : 1.5 * Math.sin(Math.min(1, a * 1.2) * 2.2) * (0.5 + p * 0.3)), tz + (chance(seed, p + 9) - 0.5) * a * 1.4, wet ? 0.3 + a * 0.35 : 0.4 + Math.sqrt(a) * 0.95, a, seed * 5 + p, wet ? 'spray' : 'dust');
           if (!wet && a < 0.5) for (let p = 0; p < 4; p++) { const v = a * 2; prop('stone', tx + (chance(seed, p + 20) - 0.5) * 4.5 * v, ty + 2.6 * v - 3.4 * v * v, tz + (chance(seed, p + 30) - 0.5) * 4.5 * v, p + v * 5, 0.2, { tilt: v * 6 }); }
@@ -82,7 +82,7 @@ export function makeSmoke(cast) {
         const q = TOPS[s.wall][(TOPS[s.wall].indexOf(p) + 2 + i) % TOPS[s.wall].length], out = 0.4 + Math.max(0, u - 0.12) * 7.5, x = q.x + q.nx * out, z = q.z + q.nz * out, top = topNow(q, t) + 0.45, low = heightAt(x, z) + 0.45, v = clamp((u - 0.12) / 0.3), hy = u < 0.42 ? top + (low - top) * v * v : low + Math.abs(Math.sin((u - 0.42) * 14)) * 0.35 * (1 - u);
         const live = ease(u * 9) * ease((1 - u) * 6); // a burning hoop
         prop('hoop', x, hy, z, Math.atan2(q.nx, -q.nz), 1.05 * live, { tilt: -u * 22 });
-        for (let k = 0; k < 5; k++) { const a = k * 1.257 + u * 22; puff(x + q.nx * Math.cos(a) * 0.42, hy + 0.12 + Math.sin(a) * 0.45, z + q.nz * Math.cos(a) * 0.42, 0.27 * live, 0.15 + ((clock * 2 + k * 0.3) % 0.5), seed + k, 'flame'); }
+        for (let k = 0; k < 9; k++) { const a = k * 0.698 + u * 22; puff(x + q.nx * Math.cos(a) * 0.47, hy + 0.08 + Math.sin(a) * 0.49, z + q.nz * Math.cos(a) * 0.47, 0.2 * live, 0.15 + ((clock * 2 + k * 0.3) % 0.5), seed + k, 'flame'); }
         puff(x, hy + 0.9, z, 0.5 * live, 0.3 + (clock * 0.6 + seed) % 0.5, seed, 'dark'); glow(x, z, 0.5 * live, 3.4);
         const w = ((clock * 0.42 + seed * 2.3) % 1), fly = clamp(w / 0.42), px = p.x + p.nx * (0.4 + fly * 2.6) + p.nz * 0.8, pz = p.z + p.nz * (0.4 + fly * 2.6) - p.nx * 0.8, ground = heightAt(px, pz); // wildfire
         if (w < 0.42) { const py = topNow(p, t) + 1.1 + (ground - topNow(p, t) - 1.1) * fly * fly + fly * 0.5 * (1 - fly) * 4; prop('pot', px, py, pz, w * 9, 0.3, { tilt: w * 14 }); puff(px, py + 0.15, pz, 0.2, 0.2, seed, 'flame'); }
@@ -97,15 +97,17 @@ export function makeSmoke(cast) {
   // Every battery has its crew: one rams, one hauls on the trail, one stands by with the match.
   const CREW = set('#7d4b56', '#5f8049', '#e2d3b0', '#ad3d2b', '#98352a');
   function guns(t, clock) {
-    for (const g of GUNS) {
+    for (const [n, g] of GUNS.entries()) {
       const k = Math.min(ease((t - g.b.from) / 1.2), 1 - ease((t - g.b.until) / 1.2)); if (k <= 0) continue;
       const age = sinceShot(g, t, clock), back = kick(age) * g.size, x = g.x - g.fx * back, z = g.z - g.fz * back, floor = g.b.bare ? g.y : heightAt(x, z);
       prop('gun', x, floor, z, g.turn, g.size * k, { tilt: age < 0.2 ? 0.05 : 0 });
       const ours = g.b.side === 'order', kind = ours ? 'garrison' : g.i % 2 ? 'volunteer' : 'corsair', a = ours ? CREW[3 + (g.i % 2)] : CREW[g.i % 3];
-      if (!g.b.bare || g.b.quick) for (const [c, [o, d]] of [[0.95, 0.75], [-0.8, -1.25], [0.85, -0.85]].entries()) { const mx = g.x + g.fx * d * g.size - g.fz * o, mz = g.z + g.fz * d * g.size + g.fx * o; cast.man(c === 1 ? 'hand' : kind, mx, g.b.quick ? g.y : heightAt(mx, mz), mz, g.turn + (c === 0 ? -1.3 : 0), TALL * 0.95 * k, c === 0 ? (age < 1.8 ? DO.dig : DO.load) : c === 1 ? (age < 2 ? DO.haul : DO.stand) : DO.aim, clock * 4 + c + g.i, 0, { a: c === 1 ? CREW[2] : a, b: CREW[2], own: chance(g.i, c + g.x) }); }
+      if (!g.b.bare || g.b.quick) for (const [c, [o, d]] of [[0.95, 0.75], [-0.8, -1.25], [0.85, -0.85]].entries()) { const mx = g.x + g.fx * d * g.size - g.fz * o, mz = g.z + g.fz * d * g.size + g.fx * o; cast.man(c === 1 ? 'hand' : kind, mx, g.b.quick ? g.y : heightAt(mx, mz), mz, g.turn + (c === 0 ? -1.3 : 0), TALL * 0.95 * k, c === 0 ? (age < 1.8 ? DO.dig : DO.load) : c === 1 ? (age < 2 ? DO.haul : DO.stand) : DO.aim, clock * 4 + c + g.i, 0, { a: c === 1 ? CREW[2] : a, b: CREW[2], own: chance(g.i, c + g.x), id: 91001 + n * 4 + c }); }
       if (!g.b.bare) for (const o of g.i ? [0.95] : [-0.95, 0.95]) { const bx = g.x + g.fx * 1.05 - g.fz * o, bz = g.z + g.fz * 1.05 + g.fx * o; prop('gabion', bx, heightAt(bx, bz) - 0.05, bz, o, 1.5 * k); }
       else if (g.b.quick) prop('gabion', g.x + g.fz * 0.5 + g.fx, g.y - 0.3, g.z - g.fx * 0.5 + g.fz, g.i, 1.1 * k);
     }
   }
-  return (t, clock) => { stones(t); guns(t, clock); storm(t, clock); cannonade(t, clock); };
+  // A gun on a wall comes down with it.
+  const settle = (t) => { for (const g of GUNS) g.y = g.y0 + (g.work ? g.up * stands(RUINS.indexOf(g.work), g.x, g.z, ruinAt(g.work, t)) : 0); };
+  return (t, clock) => { settle(t); stones(t); guns(t, clock); storm(t, clock); cannonade(t, clock); };
 }

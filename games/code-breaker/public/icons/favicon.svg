@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 32 32">
-<!-- Code Breaker mark: four pegs (circle, square, triangle, ring) on a walnut tile (lifted in dark). Same art as scripts/make-icons.mjs. -->
-<style>.t{fill:#1B1410}@media (prefers-color-scheme:dark){.t{fill:#3a2e25}}</style>
-<rect class="t" width="32" height="32" rx="7"/>
-<circle cx="10" cy="10" r="4.4" fill="#F2605F"/>
-<rect x="17.6" y="5.6" width="8.8" height="8.8" rx="2" fill="#5B97FF"/>
-<path d="M10 17.4 14.6 26H5.4z" fill="#43C783"/>
-<circle cx="22" cy="22" r="4.4" fill="none" stroke="#FFC20E" stroke-width="2.4"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g stroke="#16130F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="26" width="19" height="17" rx="3" fill="#2B2B33"/><rect x="24" y="26" width="19" height="17" rx="3" fill="#E5463B"/><rect x="45" y="26" width="16" height="17" rx="3" fill="#FFF4DA"/><circle cx="10" cy="33" r="1.6" fill="#FFF4DA" stroke="none"/><circle cx="31" cy="33" r="1.6" fill="#FFF4DA" stroke="none"/><circle cx="37" cy="33" r="1.6" fill="#FFF4DA" stroke="none"/><circle cx="50" cy="33" r="1.4" fill="#16130F" stroke="none"/><circle cx="56" cy="33" r="1.4" fill="#16130F" stroke="none"/><circle cx="9" cy="46" r="3.6" fill="#FFC21A"/><circle cx="17" cy="46" r="3.6" fill="#FFC21A"/><circle cx="30" cy="46" r="3.6" fill="#FFC21A"/><circle cx="38" cy="46" r="3.6" fill="#FFC21A"/><circle cx="50" cy="46" r="3.6" fill="#FFC21A"/><circle cx="57" cy="46" r="3.6" fill="#FFC21A"/><rect x="2" y="52" width="60" height="5" rx="2.5" fill="#FFC21A"/></g></svg>

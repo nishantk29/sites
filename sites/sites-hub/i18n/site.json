@@ -1,0 +1,12 @@
+{
+ "origin": "https://sites.hatethespurs.com",
+ "pages": [
+  "/",
+  "/help/"
+ ],
+ "script": [
+  "How about {0}?",
+  "{0} of {1}",
+  "{0} manuals from {1} brands"
+ ]
+}

@@ -7,14 +7,16 @@ import { contentDisposition } from './lib/names.js';
 import { fetchPdf } from './lib/pdf.js';
 import { findElsewhere } from './lib/notice.js';
 import * as pages from './render.js';
-import { howBySlug } from './how.js';
+import { howBySlug, howTitle } from './how.js';
 import { libraryResults, readPage } from './library-pages.js';
-import { findInLibrary, brandDocs } from './lib/library.js';
-import { libraryDirectory, mergeBrands, typeSummary } from './lib/directory.js';
+import { findInLibrary, brandDocs, brandJumps } from './lib/library.js';
+import { kindBySlug, kindOfCategory } from './lib/kinds.js';
+import { libraryDirectory, mergeBrands, typeSummary, kindSummary } from './lib/directory.js';
 import { bestPlace } from './lib/elsewhere.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { themeCookie, THEME_COOKIE, THEME_DOMAIN } from '../../../packages/foundation/theme.mjs';
 import { footballPage, isFootball } from './football.js';
+import { inLanguage, WORDS, PAGES } from './i18n.js';
 
 const prepared = prepare(catalog);
 const byKey = new Map(catalog.map((e) => [`${e.brandSlug}/${e.modelSlug}`, e]));
@@ -24,6 +26,10 @@ const brands = [...catalog.reduce((m, e) => m.set(e.brandSlug, { slug: e.brandSl
 const brandsOf = (entries) => brands.filter((b) => entries.some((e) => e.brandSlug === b.slug))
   .map((b) => ({ ...b, count: entries.filter((e) => e.brandSlug === b.slug).length }));
 const PAGE_SIZE = 40;
+
+// The explainer that goes with a kind of device, when there is one ("How a dishwasher works").
+const HOW_OF_KIND = { laundry: 'washing-machine', refrigerators: 'refrigerator', dishwashers: 'dishwasher', televisions: 'television', 'espresso-machine': 'espresso-machine', vacuums: 'vacuum-cleaner', cameras: 'camera', computers: 'laptop', phones: 'smartphone', watches: 'smartwatch', 'air-conditioners': 'air-conditioner', printers: 'inkjet-printer', network: 'wifi-router', cooking: 'oven', 'portable-audio': 'headphones', consoles: 'game-console', 'video-players': 'disc-player' };
+const howLink = (kind) => { const h = howBySlug(HOW_OF_KIND[kind]); return h ? { href: `/how/${h.slug}`, title: `${howTitle(h)} →` } : null; };
 
 // The type and brand filters on a result list, and which page of it to show.
 function narrow(hits, params) {
@@ -124,13 +130,19 @@ export default {
     const html = (spec, status = 200) => secure(new Response(pages.page(spec, theme), { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', vary: 'Cookie' } }));
     const parts = segments(url.pathname);
     if (!parts) return html(pages.notFound(), 404);
+    // A language code in front of the front page or the help page: the same page in that language.
+    const code = Object.hasOwn(WORDS, parts[0] ?? '') ? parts[0] : 'en';
+    const fixed = `/${parts.slice(code === 'en' ? 0 : 1).join('/')}`;
     const [a, b, c, d] = parts;
 
     // One directory: the catalog and the library's index, joined (src/lib/directory.js).
     const lib = await libraryDirectory(env.DB);
     const everyBrand = mergeBrands(brands, lib);
 
-    if (!a) return html(pages.home({ entries: catalog, brands: everyBrand, library: lib.total ? lib : null, types: typeSummary(GROUPS, catalog, groupOf, lib) }));
+    if (PAGES.includes(fixed)) {
+      const spec = fixed === '/' ? pages.home({ entries: catalog, brands: everyBrand, library: lib.total ? lib : null, types: typeSummary(GROUPS, catalog, groupOf, lib) }) : pages.help();
+      return secure(new Response(inLanguage(pages.page(spec, theme), fixed, code), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', vary: 'Cookie' } }));
+    }
     // The size of the collection, for the hub's front page to show. Public numbers, so any page may read them.
     if (a === 'count.json' && parts.length === 1) {
       if (!lib.total) return secure(new Response(null, { status: 503, headers: { 'cache-control': 'no-store' } }));
@@ -163,7 +175,6 @@ export default {
     if (a === 'library' && b && parts.length === 2) {
       return secure(new Response(null, { status: 301, headers: { location: `/b/${encodeURIComponent(b)}${url.search}` } }));
     }
-    if (a === 'help' && parts.length === 1) return html(pages.help());
     if (a === 'how' && parts.length === 1) return html(pages.howIndex());
     if (a === 'how' && parts.length === 2) {
       const how = howBySlug(b);
@@ -172,27 +183,47 @@ export default {
     if (a === 'settings' && parts.length === 1) return html(pages.settings({ theme, saved: url.searchParams.has('saved') }));
     if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands: everyBrand }));
     if (a === 'brands' && parts.length === 2 && LETTERS.includes(b) && everyBrand.some((x) => letterOf(x.name) === b)) return html(pages.brandsPage({ brands: everyBrand, letter: b }));
-    if (a === 't' && parts.length === 2) {
+    if (a === 't' && (parts.length === 2 || parts.length === 3)) {
       const group = GROUPS.find((g) => g.slug === b);
       const summary = group ? typeSummary(GROUPS, catalog, groupOf, lib).get(group.slug) : null;
-      if (summary?.count) {
+      if (!summary?.count) return html(pages.notFound(), 404);
+      const kinds = kindSummary(group.slug, catalog, groupOf, lib, (e) => kindOfCategory(e.category)).map((k) => ({ ...k, label: kindBySlug(k.slug)?.label ?? 'Other' }));
+      if (parts.length === 2) {
         const entries = catalog.filter((e) => groupOf(e) === group);
         const inType = [...summary.brands.values()].sort((x, y) => x.name.localeCompare(y.name));
-        return html(pages.typePage({ group, entries, brands: inType, count: summary.count }));
+        return html(pages.typePage({ group, kinds, entries, brands: inType, count: summary.count }));
       }
-      return html(pages.notFound(), 404);
+      // /t/<group>/<kind>; "other" is the part of the group not yet sorted into a kind.
+      const want = c === 'other' ? '' : c;
+      const kind = kinds.find((k) => k.slug === want);
+      if (!kind || (want && !kindBySlug(want))) return html(pages.notFound(), 404);
+      const entries = catalog.filter((e) => groupOf(e) === group && (kindOfCategory(e.category) ?? '') === want);
+      const brandsHere = [...kind.brands.values()].sort((x, y) => x.name.localeCompare(y.name));
+      const info = want ? kindBySlug(want) : { slug: 'other', label: `Other ${group.name.toLowerCase()}`, tip: '' };
+      return html(pages.kindPage({ group, kind: { ...info, slug: want ? want : 'other' }, brands: brandsHere, entries, count: kind.count, how: howLink(want) }));
     }
     // A brand that was renamed keeps its old links: brand, model, download and view paths all move for good.
     if (['b', 'm', 'dl', 'v'].includes(a) && MOVED_BRANDS[b]) {
       return secure(new Response(null, { status: 301, headers: { location: `/${[a, MOVED_BRANDS[b], ...parts.slice(2)].join('/')}${url.search}` } }));
     }
     if (a === 'b' && b && parts.length === 2) {
-      const models = catalog.filter((e) => e.brandSlug === b);
       const mine = lib.brands.find((x) => x.slug === b);
+      const asked = String(url.searchParams.get('kind') ?? '').slice(0, 40);
+      const want = asked === 'other' ? '' : asked;
+      const kindInfo = asked && (asked === 'other' || kindBySlug(asked)) ? { slug: asked, label: asked === 'other' ? 'Not sorted into a kind yet' : kindBySlug(asked).label } : null;
+      const models = catalog.filter((e) => e.brandSlug === b && (!kindInfo || (kindOfCategory(e.category) ?? '') === want));
       const after = String(url.searchParams.get('after') ?? '').slice(0, 200);
-      const library = mine && env.DB ? await brandDocs(env.DB, b, after).catch(() => null) : null;
-      if (!models.length && !library?.rows.length) return html(pages.notFound(), 404);
-      return html(pages.brandPage({ name: models[0]?.brand ?? mine.name, slug: b, models: after ? [] : models, library: library && { ...library, after }, docs: mine?.n ?? 0 }));
+      const library = mine && env.DB ? await brandDocs(env.DB, b, after, 50, kindInfo ? want : null).catch(() => null) : null;
+      if (!models.length && !library?.rows.length && !kindInfo) return html(pages.notFound(), 404);
+      if (!models.length && !library?.rows.length && !catalog.some((e) => e.brandSlug === b) && !mine) return html(pages.notFound(), 404);
+      // The kinds this brand makes: library rows by their stored kind, catalog models by their category.
+      const tally = new Map();
+      for (const r of lib.brandKinds.get(b) ?? []) tally.set(r.device, (tally.get(r.device) ?? 0) + r.n);
+      for (const e of catalog.filter((x) => x.brandSlug === b)) { const k = kindOfCategory(e.category) ?? ''; tally.set(k, (tally.get(k) ?? 0) + 1); }
+      const kinds = [...tally].map(([slug, count]) => ({ slug, count, label: kindBySlug(slug)?.label ?? 'Not sorted into a kind yet' })).sort((x, y) => (x.slug === '') - (y.slug === '') || y.count - x.count);
+      const jumps = mine && env.DB && (kindInfo ? (tally.get(want) ?? 0) : mine.n) > 50 ? await brandJumps(env.DB, b, kindInfo ? want : null).catch(() => []) : [];
+      const shown = kindInfo ? (tally.get(want) ?? 0) : (models.length + (mine?.n ?? 0));
+      return html(pages.brandPage({ name: catalog.find((e) => e.brandSlug === b)?.brand ?? mine.name, slug: b, models: after ? [] : models, library: library && { ...library, after }, docs: kindInfo ? Math.max(0, shown - models.length) : (mine?.n ?? 0), kinds, kind: kindInfo, jumps, all: catalog.filter((e) => e.brandSlug === b).length + (mine?.n ?? 0) }));
     }
     if (a === 'm' && b && c && parts.length === 3) {
       const entry = byKey.get(`${b}/${c}`);

@@ -13,7 +13,7 @@
  "Help": "帮助",
  "Ayacucho": "阿亚库乔",
  "9 December 1824, in the Andes of Peru. The strategy: use the ground.": "1824年12月9日，秘鲁安第斯山区。战略：利用地形。",
- "The battlefield carved from a block of white stone, seen from behind the patriot line, with a mountain at the far end. Small carved soldiers move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view.": "用一整块白色石头雕成的战场，从爱国军战线后方望去，远端是一座大山。小小的石雕士兵在上面移动。画面旁的文字讲述同样的事件。拖动或使用方向键可转动视角。",
+ "The battlefield carved from a block of white stone, seen from among the soldiers, with a mountain at the far end. Two carved armies fight across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view.": "用一整块白色石头雕成的战场，从士兵中间望去，远端是一座大山。两支石雕军队在上面交战。画面旁的文字讲述同样的事件。拖动或使用方向键可转动视角。",
  "This browser cannot draw the moving carving. The battle is still told here, step by step.": "此浏览器无法绘制动态石雕。下面仍会一步步讲述这场战役。",
  "1 of 7": "第1步，共7步",
  "Morning on the pampa": "平原上的清晨",
@@ -46,7 +46,7 @@
  "Closer": "拉近",
  "Farther": "拉远",
  "Reading the picture": "怎样看这幅图",
- "You are looking east from behind Sucre’s line, so north is on your left. One figure stands for about <0>20</0> soldiers.": "您正从苏克雷战线的后方向东望，所以北方在您的左边。一个小人大约代表<0>20</0>名士兵。",
+ "Most steps look east from Sucre’s side, with north on your left. A few look back the other way. One figure stands for about <0>20</0> soldiers.": "大多数步骤是从苏克雷一侧向东望，北方在您的左边。有几步是从对面往回看。一个小人大约代表<0>20</0>名士兵。",
  "A figure that lies down and loses its paint has been killed or wounded. Sucre and the viceroy are each shown as one rider in a cocked hat.": "倒下并褪去颜色的小人表示已阵亡或受伤。苏克雷和总督各由一名戴双角帽的骑手表示。",
  "Blue coats: the patriots. Colombians carry yellow, blue and red; Peruvians carry red and white.": "蓝衣：爱国军。哥伦比亚人佩黄、蓝、红三色，秘鲁人佩红、白两色。",
  "Red coats: the royal army, under the white flag with the red cross of Burgundy.": "红衣：王军，打着绘有红色勃艮第十字的白旗。",
@@ -90,6 +90,7 @@
  "<0>The carving.</0> The carving is our own design in the manner of <1>piedra de Huamanga</1>, a soft white alabaster quarried near the city of Huamanga, about 12 km from the battlefield.": "<0>石雕。</0>这件石雕是我们仿照<1>piedra de Huamanga</1>（瓦曼加石）风格自行设计的。这是一种质地柔软的白色雪花石膏，采自瓦曼加城附近，距战场约12公里。",
  "<0>The craft.</0> Carvers there had worked it since the 1600s, at first for saints and nativity scenes, painted and touched with gold leaf. In the years after the battle they carved soldiers, figures of the new nation, and the vicuña standing over the lion of Spain, and they began to leave more of the stone bare. In 1825 Bolívar renamed the city Ayacucho after the victory.": "<0>工艺。</0>当地匠人从17世纪起就雕刻这种石头，起初做圣像和耶稣诞生场景，施彩并点缀金箔。战役后的几年里，他们雕刻士兵、新国家的象征人物，以及踩在西班牙狮子上的小羊驼，并开始让更多石面保持原色。1825年，玻利瓦尔为纪念这场胜利，把该城改名为阿亚库乔。",
  "<0>The paint.</0> The ground is painted the way the figures are: green for the pampa, ochre for the bare slopes, blue in the two ravines, and a carmine and gold border round the block. The mountain is left closer to bare stone. In the dark theme the block is lit as if by a lamp.": "<0>彩绘。</0>地面的上色方式与小人一样：平原用绿色，裸露的山坡用赭色，两条沟壑用蓝色，石块四周是胭脂红与金色的边框。大山则更多保留石头本色。在深色主题下，石块仿佛被一盏灯照亮。",
+ "<0>The cloth.</0> When Monet’s battalions are caught in the gully, the picture changes to woven cloth. That is our own design too. Each band is one battalion. Some units are left out so the weave stays clear.": "<0>织物。</0>当莫内特的各营被困在沟中时，画面变成织出的布料。这也是我们自己的设计。每一条带子代表一个营。为使织纹清晰，有些部队没有画出。",
  "<0>What is ours.</0> So this style belongs to the place and to the time. What is ours is the idea of a whole battlefield cut from one block: the old carvers made single figures and small groups, not maps. No piece in a museum has been copied.": "<0>哪些是我们的创意。</0>因此，这种风格属于那个地方和那个时代。属于我们的是用一整块石头刻出整个战场的想法：古时的匠人雕的是单个人像和小组群像，而不是地图。没有复制任何博物馆藏品。",
  "<0>Today.</0> The craft is alive in Ayacucho today, and Peru named it part of the nation’s cultural heritage in 2019.": "<0>今天。</0>这门手艺如今仍活跃在阿亚库乔，秘鲁于2019年将其列为国家文化遗产。",
  "<0>The lettering.</0> The names in the stone are in Spanish, as a carver of the time would have cut them. The lettering is Ibarra Real Nova, a revival of type made in Madrid in the 1770s, of the kind printers in Spanish America still used in the 1820s.": "<0>字体。</0>石上的名称用西班牙语，正如当时的匠人会刻的那样。字体是Ibarra Real Nova，它复刻了1770年代在马德里制作的一款活字，西属美洲的印刷商到1820年代仍在使用这类字体。",
@@ -140,6 +141,8 @@
  "Save what is left.": "保住剩下的一切。",
  "No royal army was left in the field. Under the terms signed that evening it gave up Peru.": "战场上已经没有王军部队。按照当晚签署的条款，王军放弃了秘鲁。",
  "Stand on good ground, and let the enemy come at you in pieces.": "占据有利地形，让敌人零零散散地过来。",
+ "The picture is woven cloth now. Soldiers in good order make a whole mat. Where the order goes, the mat comes apart.": "现在画面是一块织布。队形整齐的士兵织成一整张席子。队形一乱，席子就散开。",
+ "65 to 145": "65至145",
  "Córdova": "科尔多瓦",
  "Colombian infantry": "哥伦比亚步兵",
  "La Mar": "拉马尔",
@@ -161,7 +164,5 @@
  "Play again": "重新播放",
  "Keep going": "继续",
  "Switch to light mode": "切换到浅色模式",
- "{0} of {1}": "第{0}步，共{1}步",
- "65 to 145": "65至145",
- "The picture is woven cloth now. Soldiers in good order make a whole mat. Where the order goes, the mat comes apart.": "现在画面是一块织布。队形整齐的士兵织成一整张席子。队形一乱，席子就散开。"
+ "{0} of {1}": "第{0}步，共{1}步"
 }

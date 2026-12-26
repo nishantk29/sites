@@ -18,10 +18,11 @@ const shows = (s) => (s.art && ['booklet', undefined].includes(s.thing) ? placed
 const still = (s, kind, alt) => {
   const own = shows(s);
   const print = own?.light.endsWith('.webp');
-  return `<img class="${kind}${print ? ' print' : ''}" src="${own?.light ?? `/art/${s.host}.webp`}"${alt && (print ? ' width="960" height="640"' : ' width="1200" height="900"')} alt="${esc(alt)}"`;
+  return `<img class="${kind}" src="${own?.light ?? `/art/${s.host}.webp`}"${alt && (print ? ' width="720" height="480"' : ' width="1200" height="900"')} alt="${esc(alt)}"`;
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const url = (h) => `https://${h}.hatethespurs.com/`;
+// `host` names a site's art and anchor here; `address` is its subdomain when that differs.
+const url = (s) => `https://${s.address ?? s.host}.hatethespurs.com/`;
 // One line of recent fact per site, read from each site's own data in this repo at build time (so it is as fresh as the
 // last hub build, not live). A missing or changed file falls back to the static "fact" in data/sites.json.
 const read = (f) => JSON.parse(fs.readFileSync(`../../${f}`, 'utf8'));
@@ -30,22 +31,22 @@ const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { 
 const FACTS = {
   receipts() {
     const count = (dir) => fs.readdirSync(`../../sites/promise-tracker/data/guide/${dir}`).filter((f) => f.endsWith('.json')).length;
-    return `${count('policies')} plans and ${count('parts')} parts of government, each with its sources`;
+    return `New York City only: ${count('policies')} plans and ${count('parts')} parts of government`;
   },
-  nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations on the subway, LIRR and PATH`,
+  nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations in New York City, Long Island and New Jersey`,
   // no number here: the library grows without this page being built again, so pick.js asks Manuals for it
   manuals: () => 'Official manuals, sorted by brand',
   phonehelp() {
     const js = fs.readFileSync('../../sites/phone-help/public/js/fixes.js', 'utf8').split('export const FIXES = {')[1].split('\n};')[0];
-    return `${js.match(/^  [a-z]+: \{/gm).length} fixes, in ${read('sites/phone-help/public/lang/languages.json').length} languages`;
+    return `${js.match(/^  [a-z]+: \{/gm).length} fixes, in ${read('sites/phone-help/public/lang/languages.json').length} languages, some just for India and the Emirates`;
   },
   power() {
     const parts = [...fs.readFileSync('../../sites/power/public/index.html', 'utf8').matchAll(/class="part"[\s\S]*?<h2>([^<]+)<\/h2>/g)].map((m) => m[1].toLowerCase());
-    return parts.length > 1 ? `${parts.length} parts, from ${parts[0]} to ${parts.at(-1)}` : '';
+    return parts.length > 1 ? `The United States grid, from ${parts[0]} to ${parts.at(-1)}` : '';
   },
   battles() {
     const ready = BATTLES.filter((b) => b.ready);
-    return `${ready.length} battles, from ${ready[0].year} to ${ready.at(-1).year}`;
+    return `${ready.length} battles, from ${ready[0].place} in ${ready[0].year} to the ${ready.at(-1).place} in ${ready.at(-1).year}`;
   },
   gamenight() {
     // Games on the Game Night shelf: listed (visible) entries of kind "game".
@@ -65,7 +66,7 @@ const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at
 // The hub has its own top and bottom (scripts/site-identity.json): the name set as a masthead, no bar, and a large sign-off.
 // The class names, the theme button and the help link are the shared ones, so the family's checks still read them.
 const top = ({ h1 = false, current = '' } = {}) => {
-  const brand = `<a class="nk-top__brand" href="/"><img class="nk-top__icon" src="/favicon-dark.svg" alt="" width="32" height="32"><span class="nk-top__name">Hate the Spurs</span></a>`;
+  const brand = `<a class="nk-top__brand" href="/"><span class="nk-top__name">Hate the Spurs</span></a>`;
   const rows = [
     `<a class="nk-nav__home" href="/">${homeIcon('nk-nav__icon')}<span>Home</span></a>`,
     themeButton('nk-'),
@@ -97,8 +98,8 @@ ${description ? `<meta name="description" content="${esc(description)}">\n` : ''
 <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/gabarito-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/shrikhand-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
@@ -109,10 +110,9 @@ ${extra}</head>`;
 
 // What each thing on the stage is, for the still picture's description.
 const ART = {
-  phonehelp: 'A phone in an amber case, its screen full of app buttons, with a green tick.',
   receipts: 'A block of yellow land with a blue river winding through four pairs of open red gates.',
   manuals: 'An instruction booklet on a stand, open at an exploded drawing of a speaker.',
-  gamenight: 'A fanned hand of cards with two dice and stacks of chips.',
+  gamenight: 'Three cards standing in a fan, with two dice, two pawns and two coins in front of them.',
 };
 const section = (s, i) => {
   const f = fact(s);
@@ -123,7 +123,7 @@ ${still(s, 'site__art', own ? s.art.alt : ART[s.host] || '')}${i ? ' loading="la
 <div class="site__words">
 <h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
 <p class="site__desc">${esc(s.desc)}</p>
-${f ? `<p class="site__fact">${esc(f)}</p>\n` : ''}<a class="go" href="${url(s.host)}">Open ${esc(s.name)}</a>
+${f ? `<p class="site__fact">${esc(f)}</p>\n` : ''}<a class="go" href="${url(s)}">Open ${esc(s.name)}</a>
 </div>
 </section>`;
 };
@@ -143,7 +143,7 @@ ${top({ h1: true })}
   <ol class="index">
 ${jumps.join('\n')}
   </ol>
-  <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
+  <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status" data-label="How about {0}?"></p></div>
 </div>
 <div class="walk" id="sites">
 <div class="walk__stage" aria-hidden="true"><canvas id="stage"></canvas></div>

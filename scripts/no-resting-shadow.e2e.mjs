@@ -61,6 +61,8 @@ const SCAN = () => {
 async function scan(page, where, fails) {
   await page.mouse.move(0, 0); // nothing hovered or pressed: this is the rest state
   await page.waitForTimeout(250);
+  // On a busy machine a hover shadow can still be fading then, so let every transition end before calling anything resting.
+  await page.evaluate(() => Promise.race([Promise.allSettled(document.getAnimations().filter((a) => a instanceof CSSTransition).map((a) => a.finished)), new Promise((r) => setTimeout(r, 3000))]));
   const bad = await page.evaluate(SCAN);
   for (const b of bad) fails.push(`${where}: ${b}`);
 }

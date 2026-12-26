@@ -1,4 +1,4 @@
-// Word ladder word list: 1155 common, family-friendly four-letter English words, written for this game.
+// Word Ladder word list: 1155 common, family-friendly four-letter English words, written for this game.
 // Checked against /usr/share/dict/web2 (Webster's Second, public domain) so every entry is a real word.
 // Reviewed for double-meaning and crude words (test/words.test.js holds the blocklist). Sorted and lowercase, no names. test/words.test.js fails on any entry that is not four letters or not sorted.
 export const WORDS = `

@@ -52,7 +52,8 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   assert.equal(await now(), paused, 'Pause holds the moment');
   log(`play, pause and speed (paused at ${paused.toFixed(1)})`);
 
-  // Next and Back walk the seven chapters.
+  // Next and Back walk the seven chapters. From the start again: on a slow machine the stretch above can run past the first one.
+  await page.locator('#scrub').fill('0');
   const seen = [await text('title')];
   for (let i = 0; i < 6; i++) { await page.click('#next'); seen.push(await text('title')); }
   assert.equal(new Set(seen).size, 7, 'seven different chapters');
@@ -70,8 +71,8 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   const before = await now();
   await page.keyboard.press('ArrowLeft');
   assert.ok((await now()) < before, 'the slider steps back with the keyboard');
-  await page.locator('#scrub').fill('74');
-  assert.equal(await now(), 74);
+  await page.locator('#scrub').fill('66');
+  assert.equal(await now(), 66);
   assert.equal(await text('title'), 'The crush');
   log('slider');
 
@@ -79,7 +80,7 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   const picture = () => page.locator('#field').screenshot().then((b) => b.toString('base64'));
   await page.uncheck('#names');
   const views = [];
-  for (const reading of ['curry', 'rogers', 'mortimer']) { await page.check(`input[value="${reading}"]`); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500); assert.equal(await now(), 74); views.push(await picture()); }
+  for (const reading of ['curry', 'rogers', 'mortimer']) { await page.check(`input[value="${reading}"]`); await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(500); assert.equal(await now(), 66); views.push(await picture()); }
   assert.equal(new Set(views).size, 3, 'three different pictures');
   await page.check('#names');
   log('three estimates');
@@ -139,7 +140,7 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   await page.click('#follow');
   assert.equal(await page.getAttribute('#follow', 'aria-pressed'), 'true');
   log('names, drag, zoom, keyboard and follow');
-  await page.locator('#scrub').fill('74');
+  await page.locator('#scrub').fill('66');
   await shot('2-crush');
   if (process.env.QUICK) { await page.close(); continue; }
 

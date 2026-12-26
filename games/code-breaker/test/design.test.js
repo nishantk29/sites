@@ -52,8 +52,8 @@ test('no gradients, no blurred shadows, no pills, no emoji or symbol glyphs', ()
   for (const m of css.matchAll(/box-shadow:([^;}]*)/g)) assert.match(m[1].trim(), /^(none|-?\d+px -?\d+px 0 var\(--f-ink\))$/, `shadow ${m[1]}`);
   assert.doesNotMatch(css, /filter:\s*blur|text-shadow|backdrop-filter/);
   for (const f of shipped) assert.doesNotMatch(read(f), /\p{Extended_Pictographic}/u, `${f} has emoji`);
-  // Every character the UI prints is plain ASCII, so no glyph can fall back from Geist.
-  // 404.html is left out: its not-found sentence is the kit's shared copy (a typographic apostrophe Geist covers).
+  // Every character the UI prints is plain ASCII, so no glyph can fall back from Rubik.
+  // 404.html is left out: its not-found sentence is the kit's shared copy (a typographic apostrophe Rubik covers).
   for (const f of ['public/index.html', 'public/js/app.js', 'public/js/cars.js', 'public/js/faq.js', 'public/styles.css']) assert.doesNotMatch(read(f), /[^\x00-\x7F]/, `${f} has a non-ASCII character`);
   assert.doesNotMatch(read('public/js/engine.js'), /[^\x00-\x7F]/);
 });
@@ -81,7 +81,7 @@ test('surfaces: nothing in the yard is boxed or casts a shadow', () => {
   for (const m of yard.matchAll(/\.ro-(car|sent|log|yard|train)\{([^}]*)\}/g)) assert.ok(!/(^|;)border:(?!0)/.test(m[2]), `.ro-${m[1]} has no frame`);
 });
 
-test('headings are Geist 900, tight', () => {
+test('headings are Rubik 900, tight', () => {
   // the top bar's name is header text, 17/700 on every game and site since the shared foundation (2026-12-10)
   assert.match(read('public/family.css'), /\.f-header--std \.f-header-title\{[^}]*font-weight:var\(--f-w-bold\)/);
   assert.match(css, /\.ro-title\{[^}]*font-weight:900/);
@@ -97,7 +97,7 @@ test('every control is at least 44px: header buttons and links, slots, pegs, lev
 
 test('public/ ships only what is used: no stale font, no theme assets', () => {
   const files = walk('public').map((f) => f.slice('public/'.length));
-  assert.ok(!files.some((f) => /rubik|mafia-deco/i.test(f)), 'old font files removed');
+  assert.ok(!files.some((f) => /geist|mafia-deco/i.test(f)), 'old font files removed');
 });
 
 test('the chosen level is marked by more than colour', () => {

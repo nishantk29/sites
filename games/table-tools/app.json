@@ -6,7 +6,9 @@
   "credits": {
     "title": "Table Tools",
     "inspiredBy": [],
-    "reusedCode": [],
+    "reusedCode": [
+      {"name": "Sometype Mono (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/sometype-mono", "files": ["games/table-tools/public/fonts/sometype-mono.woff2"]}
+    ],
     "note": "Our own helpers: code, pictures and logo are original. The named board games belong to their publishers; no publisher art, card text, rulebook text or logo is used."
   },
   "template": {

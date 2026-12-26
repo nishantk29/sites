@@ -1,10 +1,10 @@
 /* Sites hub. Its own top, bottom and ground (scripts/site-identity.json): a one-row top bar with a menu, one full screen per site
    and a large sign-off. No boxes: type, space and colour do the sorting.
-   Young Serif for names and headings, Familjen Grotesk for everything else, both SIL OFL 1.1 and served from /fonts/. */
-@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/young-serif-400.woff2") format("woff2")}
-@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/familjen-grotesk-var.woff2") format("woff2")}
-:root{--font:"Familjen Grotesk",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
-  --font-display:"Young Serif",Georgia,"Times New Roman",serif;
+   Shrikhand for the title and headings, Gabarito for everything else, both SIL OFL 1.1 and served from /fonts/. */
+@font-face{font-family:"Shrikhand";font-style:normal;font-weight:400;size-adjust:88%;font-display:swap;src:url("/fonts/shrikhand-400.woff2") format("woff2")}
+@font-face{font-family:"Gabarito";font-style:normal;font-weight:400 900;font-display:swap;src:url("/fonts/gabarito-var.woff2") format("woff2")}
+:root{--font:"Gabarito",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Shrikhand",Georgia,"Times New Roman",serif;
   --tr-display:-0.015em;--tr-title1:-0.01em;--tr-title2:-0.005em;--tr-title3:0;--tr-lead:0;--tr-body:0}
 h1,h2,.nk-textpage h1,.nk-textpage h2{font-weight:var(--w-regular)}
 h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
@@ -21,7 +21,7 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .nk-top,.nk-foot{--band:#2b0a16;--ink:#fff4f6;--ink-2:#fff4f6;--bg:var(--band);color:var(--ink);background:var(--band)}
 :root[data-theme="dark"] :is(.nk-top,.nk-foot){--band:#220812}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.nk-top,.nk-foot){--band:#220812}}
-.nk-top{position:static;border:0}
+.nk-top{position:static;border:0;box-shadow:none}
 .nk-top__in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;min-height:56px}
 .nk-top__brand{display:inline-flex;align-items:center;gap:var(--s3);min-height:var(--control-h);min-width:0;font-family:var(--font-display);color:inherit;text-decoration:none}
 .nk-top__name{font-size:var(--fs-title3);line-height:var(--lh-title3);min-width:0;overflow-wrap:anywhere}
@@ -35,17 +35,13 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .jump{display:flex;align-items:center;gap:var(--s4);min-width:0;padding-inline:max(var(--margin),calc((100% - var(--maxw)) / 2));background:var(--tint);color:var(--ink);
   font-family:var(--font-display);font-size:var(--fs-title3);line-height:var(--lh-title3);text-decoration:none}
 .jump__art{display:block;flex:none;width:5.5rem;height:3rem;object-fit:contain}
-/* A whole picture, not a cut-out, has soft corners. */
-.jump__art.print{width:4rem;height:auto;aspect-ratio:3/2;margin-inline:var(--s3);object-fit:cover;border-radius:.375rem}
-.site__art.print{width:auto;max-width:100%;border-radius:.75rem}
 .jump span{min-width:0;text-wrap:balance}
 .jump:hover span{text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.18em;text-underline-offset:.3em}
 @media (min-width:60rem),(orientation:landscape){
   .index{grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));grid-auto-rows:auto;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
   .jump{flex-direction:column;justify-content:center;gap:var(--s3);padding:var(--s3) var(--s2);text-align:center}
-  /* equal room for each picture (a cut-out has clear edges of its own) and two lines for each name */
+  /* equal room for each picture and two lines for each name */
   .jump__art{width:100%;height:auto;aspect-ratio:3/2}
-  .jump__art.print{width:100%;margin:0;border-radius:.5rem;scale:.9}
   .jump span{min-height:2lh}
   @media (max-width:75rem){.jump{padding-inline:var(--s1);font-size:var(--fs-body);line-height:var(--lh-body)}}
 }
@@ -53,7 +49,7 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 @media (max-width:59.99rem) and (orientation:landscape){
   .index{grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr}
   .jump{flex-direction:row;justify-content:start;gap:var(--s2);padding:0 var(--s2);text-align:left}
-  .jump__art,.jump__art.print{width:2.75rem}
+  .jump__art{width:2.75rem}
   .jump span{min-height:0}
   .index li:nth-child(5n+4):last-child{grid-column:span 2}
 }
@@ -62,7 +58,7 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 @media (max-height:36rem) and (orientation:portrait){
   .index{grid-template-columns:1fr 1fr}
   .jump{gap:var(--s2);padding-inline:var(--s2)}
-  .jump__art,.jump__art.print{width:2.9rem;margin:0}
+  .jump__art{width:2.9rem}
   .index li:nth-child(odd):last-child{grid-column:span 2}
 }
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
@@ -112,7 +108,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .go:focus-visible,.tick:focus-visible,.nk-top__brand:focus-visible,.nk-foot a:focus-visible,.pick__go:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
 @media (min-width:60rem),(orientation:landscape){
   .site{grid-template-columns:repeat(2,minmax(0,calc((var(--maxw) - var(--s4)) / 2)));justify-content:center;align-items:center}
-  .site__art{grid-column:2;grid-row:1}
+  .site__art{grid-column:2;grid-row:1;max-height:56svh}
   .site__words{grid-column:1;grid-row:1}
 }
 
@@ -192,3 +188,5 @@ body.home{--page-bottom:0px}
 
 /* Credits and help: lines short enough to read (the design review measured about 90 characters on a laptop). */
 .nk-textpage :is(p,li){max-width:60ch}
+@media(max-width:30rem){html:not([lang=en]) .index{grid-template-columns:1fr}}
+.pick__go{max-width:100%;white-space:normal}

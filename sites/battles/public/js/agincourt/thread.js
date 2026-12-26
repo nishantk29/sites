@@ -1,5 +1,6 @@
 // Draws the stitches: one small quad each, lit as two twisted plies of wool, over a linen ground.
 import { field, FLOATS, HEIGHT } from './mud.js';
+import { settled } from '../engine/parts.js';
 const VERT = `attribute vec2 a_corner;attribute vec4 a_run;attribute vec4 a_dye;attribute float a_seed;uniform vec2 u_view,u_off;varying vec2 v_uv,v_along,v_pos;varying vec4 v_dye;varying float v_long;
 void main(){vec2 d=vec2(cos(a_run.z),sin(a_run.z)),n=vec2(-d.y,d.x);vec2 p=a_run.xy+u_off+d*a_corner.x*(a_run.w*.5+a_dye.x*.25)+n*a_corner.y*a_dye.x*.62;gl_Position=vec4(p/u_view*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);v_uv=a_corner;v_dye=vec4(a_dye.yzw,a_seed);v_along=d;v_long=a_run.w/a_dye.x;v_pos=p;}`;
 const FRAG = `precision mediump float;varying vec2 v_uv,v_along,v_pos;varying vec4 v_dye;varying float v_long;uniform vec2 u_lamp;uniform float u_shade;
@@ -13,11 +14,12 @@ void main(){vec2 s=vec2(v.x,1.-v.y)*u_view,q=s-vec2(u_pan,0.);vec2 w=q*1.55+vec2
   float slub=noise(vec2(w.x*.12,floor(w.y)*3.1))*.5+noise(vec2(floor(w.x)*2.7,w.y*.12))*.5,fold=noise(q*vec2(.018,.03)+3.)*.6+noise(q*.05)*.4;vec2 l=u_lamp-s*.01;float lamp=exp(-dot(l,l)*.55);gl_FragColor=vec4(u_base*(.62+.5*h)*(.8+.4*slub)*(.72+.5*fold)*(.72+.75*lamp),1.);}`;
 
 /** Sews the moment into a canvas. Returns { frame(clock, now) } or null when there is no WebGL. */
-export function needle(canvas, view, { width, height, dpr = 1, ground = [0.30, 0.265, 0.19] }) {
+export function* needle(canvas, view, { width, height, dpr = 1, ground = [0.30, 0.265, 0.19] }) {
   canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
   const gl = canvas.getContext('webgl', { antialias: true }), many = gl?.getExtension('ANGLE_instanced_arrays'); if (!many) return null;
-  const make = (vs, fs) => { const p = gl.createProgram(); for (const [k, text] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(k); gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); } gl.linkProgram(p); return p; };
-  const back = make('attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}', GROUND), sew = make(VERT, FRAG), scene = field(view);
+  const make = (vs, fs) => { const p = gl.createProgram(); for (const [k, text] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(k); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(p, s); } gl.linkProgram(p); return p; };
+  const back = make('attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}', GROUND), sew = make(VERT, FRAG), scene = yield* field(view);
+  if (!(yield* settled(gl, [back, sew]))) return null;
   const buffer = (d, use) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, use); return b; }, tri = buffer(new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW), quad = buffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW), runs = buffer(scene.data.byteLength, gl.DYNAMIC_DRAW);
   const U = (p, n) => gl.getUniformLocation(p, n), bind = (p, n, size, stride, off, each) => { const at = gl.getAttribLocation(p, n); if (at < 0) return; gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, size, gl.FLOAT, false, stride, off); many.vertexAttribDivisorANGLE(at, each); };
   const look = { scene, stitches: 0, frame(clock, now = clock, come = 1) {

@@ -1,14 +1,13 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "health-care",
-  "main": "src/worker.js",
   "compatibility_date": "2026-11-18",
-  // The deployed site is public/ plus the translated pages, built into dist/ (not committed).
+  // The deployed site is public/, copied into dist/ (not committed). Translations are kept in i18n/ and not built.
   "build": { "command": "node ../../scripts/i18n/site.mjs dist" },
+  // Files only, no Worker: file requests are free and keep working when the account's daily Worker requests run out
+  // (docs/deploying.md). Headers are in public/_headers.
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
-    "run_worker_first": true,
     "not_found_handling": "404-page"
   },
   "routes": [{ "pattern": "health.hatethespurs.com", "custom_domain": true }],

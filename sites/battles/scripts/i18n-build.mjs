@@ -5,6 +5,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { translatePage } from '../../../scripts/i18n/lib.mjs';
+import { withPicker } from '../../../scripts/i18n/picker.mjs';
 import { pageHtml, strings } from './i18n-strings.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -37,15 +38,13 @@ export function build(slug, lang, english = pageHtml(slug)) {
   if (note) html = html.replace('<aside class="prose__side">', `<aside class="prose__side">\n<p class="i18n-note">${note.note} <a href="${address(slug, 'en')}?lang=en" hreflang="en">${note.english}</a></p>`);
   // A link to another battle goes to it in the same language, where there is one.
   if (lang.code !== 'en') for (const other of pages()) if (done(other).some((l) => l.code === lang.code)) html = html.replaceAll(`<a href="/${other}/">`, `<a href="${address(other, lang.code)}">`);
-  const switcher = `<details class="langs"><summary>${lang.name}</summary><ul>${all.map((l) => `<li><a href="${address(slug, l.code)}" hreflang="${l.code}" lang="${l.code}" dir="${l.dir}" data-lang="${l.code}"${l.code === lang.code ? ' aria-current="page"' : ''}>${l.name}</a></li>`).join('')}</ul></details>`;
   // The words go in before the battle's own script, so nothing it writes is missed.
   const scripts = `${lang.code === 'en' ? '' : `<script type="module" src="/i18n/${slug}.${lang.code}.js"></script>\n`}<script type="module" src="/i18n/lang.js"></script>\n`;
   html = html
     .replace('<html lang="en">', `<html lang="${lang.code}" dir="${lang.dir}">`)
     .replace('</head>', `${head}\n</head>`)
-    .replace(/(<span class="nk-top__name">[\s\S]*?<\/a>)/, `$1${switcher}`)
     .replace('<script type="module" src="/js/', `${scripts}<script type="module" src="/js/`);
-  return html;
+  return withPicker(html, { languages: all, code: lang.code, address: (code) => address(slug, code) });
 }
 
 export async function write(out) {

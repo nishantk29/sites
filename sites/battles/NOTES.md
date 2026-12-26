@@ -31,6 +31,7 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    - `army` is `buildArmy(UNITS)` from `engine/timeline.js`: each unit with filled `keys` and `figures`
      (`{ u, v, jx, jz, phase, luck, falls }`; `falls` is the moment that figure dies, or Infinity).
    - Return `null` if the browser cannot draw it (the page then shows the words only), or a scene `{ draw(frame) }`.
+     `nameHeight(unit, x, z)` on the scene, if given, says how high a unit's name hangs (3 above sea level otherwise).
    - `frame` is `{ t, clock, viewProj, eye, cam, duration }`. `t` is battle time; draw must depend only on `t` and
      `clock`, so the slider can jump anywhere. `clock` is seconds of real time for idle motion and stands still under
      reduced motion. `viewProj` is a column-major 4x4 Float32Array, `eye` the camera position.
@@ -44,7 +45,10 @@ agincourt, panipat, malta, austerlitz, ayacucho, gettysburg, adwa, midway). Copy
    `mountPlayer({ battle, art, shots, whole })` from `engine/player.js`. `shots` is one camera
    `{ x, z, dist, yaw, pitch }` per chapter; `whole` is the opening view.
    Optional limits for the visitor's own zooming and tilting: `closest` (45), `farthest` (290), `lowest` (0.4) and
-   `highest` (1.5); pass smaller ones if your own shots go nearer or lower. It returns `{ seek(t), setPlaying(on), t, cam, army }`;
+   `highest` (1.5); pass smaller ones if your own shots go nearer or lower. A battle seen
+   from among the men gives its camera as a path and lets `engine/glide.js` work out every frame, with `keen: 60` so the player
+   keeps to it (Adwa, Austerlitz, Gettysburg, Ayacucho and Malta do this). It also passes `wide`, the view over the whole field
+   that the visitor's Farther button draws back and up to, or they would end up looking along the ground from far off. It returns `{ seek(t), setPlaying(on), t, cam, army }`;
    Cannae puts that on `window.battle` so browser tests can jump to a moment.
 4. **Page and headline font**: `pages/<slug>.mjs` calls `page({ file: '<slug>/index.html', title, description, script,
    css: '/css/<slug>.css', preload: '/fonts/<file>.woff2', main })`. The markup must keep the ids the player wires:

@@ -2,6 +2,9 @@
 // coordinate system: the glass is 276 by 596, with 0,0 at its top left. A fix is data (fixes.js); it only names these parts.
 // To follow a new version of a phone's menus, change the row or label in fixes.js, or one screen here.
 
+import { brush } from './pen.js';
+import { DRAWINGS } from './drawings.js';
+
 export const W = 276, H = 596;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -36,13 +39,31 @@ export const icon = (name, x, y, size, color = 'currentColor') => `<svg x="${x}"
 
 // --- Words on the glass ------------------------------------------------------------------------------------------------
 // ctx: { rtl, say(label) } — say() gives the phone maker's own word in the phone's language.
-// Arabic goes in as ordinary page text: Safari's engine sets SVG text letter by letter and jumbles it.
-const text = (s, x, y, size, { weight = 600, fill = 'var(--si)', anchor = 'start', rtl = false, max = 0 } = {}) => {
-  const est = [...s].length * size * 0.56;
+// Arabic, Hebrew, Burmese, Khmer and the Indian scripts go in as ordinary page text: Safari's engine sets SVG text letter by letter and jumbles
+// them (Kannada worst of all).
+export const joined = (s) => /[\u0590-\u06ff\u0900-\u0dff\u0e80-\u0eff\u1000-\u109f\u1780-\u17ff]/.test(s);
+export const wide = (s) => [...s].reduce((n, c) => n + (c > '\u2e7f' ? 1 : (c >= '\u10d0' && c <= '\u10ff') || (c >= '\u0531' && c <= '\u0587') ? 0.66 : 0.56), 0); // about how many letters' height a word takes across
+const lines = (s, max) => { // cut into two or three lines, as even as the words allow
+  const n = Math.min(3, Math.ceil((wide(s) * 13) / max));
+  for (let room = wide(s) / n; ; room += 0.5) {
+    const out = [];
+    for (const w of s.replace(/\/(?=\S{6})/g, '/ ').split(' ')) { // a long word may also break after a slash
+      const longer = `${out[out.length - 1]} ${w}`;
+      if (out.length && wide(longer) <= room) out[out.length - 1] = longer; else out.push(w);
+    }
+    if (out.length <= n) return out;
+  }
+};
+export const text = (s, x, y, size, { weight = 600, fill = 'var(--si)', anchor = 'start', rtl = false, max = 0, halo = false } = {}) => {
+  const est = wide(s) * size;
   const z = max && est > max ? Math.max(12, (size * max) / est) : size;
-  if (rtl || /[\u0600-\u06ff]/.test(s)) {
+  if (max && wide(s) * 12 > max && s.includes(' ') && !rtl && !joined(s)) { // too long even at the smallest size: more lines
+    const l = lines(s, max), z2 = Math.max(11, Math.min(15, size, max / Math.max(...l.map(wide)))), top = y - size * 0.1 - ((l.length - 1) / 2) * z2 * 1.24;
+    return `<text font-size="${z2.toFixed(1)}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${l.map((t, i) => `<tspan x="${x}" y="${(top + i * z2 * 1.24).toFixed(1)}">${esc(t)}</tspan>`).join(' ')}</text>`;
+  }
+  if (rtl || joined(s)) {
     const w = max || 220, left = anchor === 'middle' ? x - w / 2 : rtl ? x - w : x;
-    return `<foreignObject x="${left}" y="${y - z * 1.25}" width="${w}" height="${z * 1.9}"><div xmlns="http://www.w3.org/1999/xhtml" dir="rtl" style="font-size:${z.toFixed(1)}px;line-height:1.8;font-weight:${weight};color:${fill};${fill === '#fff' ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}white-space:nowrap;text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;
+    return `<foreignObject x="${left}" y="${y - z * 1.25}" width="${w}" height="${z * 1.9}"><div xmlns="http://www.w3.org/1999/xhtml" dir="${rtl || /[\u0590-\u06ff]/.test(s) ? 'rtl' : 'ltr'}" style="font-size:${z.toFixed(1)}px;line-height:1.8;font-weight:${weight};color:${fill};${halo ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}white-space:nowrap;text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;
   }
   return `<text x="${x}" y="${y}" font-size="${z.toFixed(1)}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
 };
@@ -55,13 +76,8 @@ const status = (ctx, light) => `<g fill="${light ? '#fff' : 'var(--si)'}" opacit
 const TILE = { iphone: 9, samsung: 13, google: 18 };
 const tile = (ctx, name, x, y, s, color) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${(TILE[ctx.os] * s) / 36}" fill="${color}"/>${icon(name, x + s * 0.17, y + s * 0.17, s * 0.66, '#fff')}`;
 
-// A view from the hills over the sea at first light: the picture a working phone shows.
-export const wallpaper = (id) => `<defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a"/><stop offset=".55" stop-color="#ffd089"/></linearGradient><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb765"/><stop offset=".25" stop-color="#1f9fb8"/><stop offset="1" stop-color="#0c5f86"/></linearGradient></defs>
-<rect width="${W}" height="${H}" fill="url(#${id}s)"/><circle cx="188" cy="268" r="46" fill="#fff3c9"/><rect y="300" width="${W}" height="300" fill="url(#${id}w)"/>
-<path d="M0 262q40-34 84-14t70 52H0z" fill="#d9675c"/><path d="M0 286q46-22 96-4t60 18H0z" fill="#a83f5b"/>
-<g fill="#fff"><path d="M176 316l22-58q14 30 10 58z"/><path d="M172 316l16-38v38z" opacity=".8"/><path d="M166 320h52q-6 14-14 14h-28q-6-4-10-14z" fill="#5a2742"/></g>
-<g stroke="#fff3c9" stroke-width="4" stroke-linecap="round" opacity=".75"><path d="M172 352h44M182 366h28M168 382h36"/></g>
-<path d="M0 470q60-60 130-34t146 6v160H0z" fill="#0b4a5e"/><path d="M0 520q80-46 150-20t126-10v120H0z" fill="#08323f"/>`;
+// The picture behind the apps: plain, so that the apps are what you see.
+export const wallpaper = () => `<rect width="${W}" height="${H}" fill="#285c50"/>`;
 
 // --- Screens. Each returns { svg, at: { name: {x, y} } }: where a finger can go. ------------------------------------------
 let uid = 0;
@@ -70,11 +86,11 @@ const page = (body) => `<rect width="${W}" height="${H}" fill="var(--sp)"/>${bod
 export const screens = {
   home(ctx, { mark = 'settings', app } = {}) {
     const id = `w${++uid}`, cell = (i) => [mx(ctx, 26 + (i % 3) * 82, 60), 92 + Math.floor(i / 3) * 104];
-    const apps = [['phone', '#1fa463'], ['chat', '#2b7de9'], ['photo', '#c2418f'], ['clock', '#1d1b3a'], ['settings', '#6d7480'], ['sun', '#e88a1a']];
+    const apps = [['phone', '#1fa463'], ['chat', '#2b7de9'], ['photo', '#c2418f'], ['clock', '#10161c'], ['settings', '#6d7480'], ['sun', '#e88a1a']];
     if (app) { apps[4] = app; mark = app[0]; if (mark !== 'settings') apps.forEach((a, i) => { if (i !== 4 && a[0] === mark) apps[i] = ['settings', '#6d7480']; }); }
     const [gx, gy] = cell(Math.max(0, apps.findIndex(([n]) => n === mark)));
     return { svg: wallpaper(id) + status(ctx, true) + apps.map(([n, c], i) => { const [x, y] = cell(i); return `<g>${tile(ctx, n, x, y, 60, c)}${n === mark ? '' : `<rect x="${x + 12}" y="${y + 69}" width="36" height="7" rx="3.5" fill="#fff" opacity=".6"/>`}</g>`; }).join('')
-      + (mark ? text(ctx.say(app?.[2] || { phone: 'Phone' }[mark] || 'Settings'), gx + 30, gy + 80, 16, { anchor: 'middle', fill: '#fff', weight: 700, rtl: ctx.rtl, max: 92 }).replace('<text ', '<text stroke="#1c2440" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ') : ''), at: { settings: { x: gx + 46, y: gy + 38 }, app: { x: gx + 46, y: gy + 38 } } };
+      + (mark ? text(ctx.say(app?.[2] || { phone: 'Phone' }[mark] || 'Settings'), gx + 30, gy + 80, 16, { anchor: 'middle', fill: '#fff', weight: 700, rtl: ctx.rtl, max: 92, halo: true }).replace('<text ', '<text stroke="#1c2440" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ') : ''), at: { settings: { x: gx + 46, y: gy + 38, ring: [gx + 30, gy + 40, 54, 62] }, app: { x: gx + 46, y: gy + 38, ring: [gx + 30, gy + 40, 54, 62] } } };
   },
   // rows: ['Label', icon, colour] or null for a row that doesn't matter here (drawn as a quiet bar).
   list(ctx, { title, rows }) {
@@ -82,7 +98,7 @@ export const screens = {
     const body = rows.map((r, i) => {
       const y = 104 + i * 64;
       if (!r) return `<rect x="${mx(ctx, 20, 36)}" y="${y}" width="36" height="36" rx="${TILE[ctx.os]}" fill="var(--si)" opacity=".13"/>${bar(ctx, 70, y + 13, 86 + ((i * 47) % 60), 10)}`;
-      at.row = { x: ctx.rtl ? 60 : 236, y: y + 24 };
+      at.row = { x: ctx.rtl ? 34 : 250, y: y + 34, ring: [138, y + 18, 134, 40] };
       return `<rect data-hit x="8" y="${y - 12}" width="${W - 16}" height="60" rx="14" fill="var(--hit)" opacity="0"/>${r[1] ? tile(ctx, r[1], mx(ctx, 20, 36), y, 36, r[2]) : ''}${r[0] === ' ' ? bar(ctx, 70, y + 11, 118, 14, 0.5) : label(ctx, ctx.say(r[0]), r[1] ? 70 : 24, y + 25, 19, { max: r[1] ? 180 : 226 })}`;
     }).join('');
     return { svg: page(status(ctx) + (title === ' ' ? bar(ctx, 20, 60, 120, 18, 0.5) : label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 196 })) + body), at };
@@ -112,7 +128,7 @@ export const screens = {
       if (p.switch) {
         const x = mx(ctx, 204, 54);
         svg += `<g>${p.icon ? icon(p.icon, mx(ctx, 20, 26), y + 4, 26, 'var(--si)') : ''}${label(ctx, ctx.say(p.switch), p.icon ? 56 : 20, y + 25, 19, { max: 130 })}<rect data-track x="${x}" y="${y + 1}" width="54" height="32" rx="16" fill="${p.on ? 'var(--on)' : 'var(--off)'}"/><circle data-knob cx="${x + (p.on !== ctx.rtl ? 38 : 16)}" cy="${y + 17}" r="13" fill="#fff"/></g>`;
-        at.switch = { on: !!p.on, x: x + 27, y: y + 20, from: x + (p.on !== ctx.rtl ? 38 : 16), to: x + (p.on !== ctx.rtl ? 16 : 38) }; y += 76;
+        at.switch = { on: !!p.on, x: x + 27, y: y + 20, ring: [x + 27, y + 17, 46, 34], from: x + (p.on !== ctx.rtl ? 38 : 16), to: x + (p.on !== ctx.rtl ? 16 : 38) }; y += 76;
       }
       if (p.slider) {
         const x0 = ctx.rtl ? W - 56 : 56, x1 = ctx.rtl ? 40 : W - 40, kx = x0 + (x1 - x0) * p.v;
@@ -123,7 +139,7 @@ export const screens = {
         p.choice.forEach(([lab, ic], i) => {
           const yy = y + i * 60, on = i === p.pick, cx = ctx.rtl ? W - 36 : 36;
           svg += `<g data-choice="${i}"><circle cx="${cx}" cy="${yy + 18}" r="13" fill="none" stroke="${on ? 'var(--on)' : 'var(--off)'}" stroke-width="3" data-ring="${i}"/><circle cx="${cx}" cy="${yy + 18}" r="7" fill="var(--on)" opacity="${on ? 1 : 0}" data-pip="${i}"/>${icon(ic, mx(ctx, 62, 28), yy + 4, 28, 'var(--si)')}${label(ctx, ctx.say(lab), 102, yy + 25, 19, { max: 150 })}</g>`;
-          at[`choice${i}`] = { x: ctx.rtl ? 64 : 226, y: yy + 24 };
+          at[`choice${i}`] = { x: ctx.rtl ? 64 : 226, y: yy + 24, ring: [138, yy + 18, 134, 34] };
         });
         y += p.choice.length * 60 + 16;
       }
@@ -168,11 +184,11 @@ export const screens = {
   },
   // The lesson: a call from someone who says they are the bank.
   call(ctx, { asks, friend = false } = {}) {
-    const code = [0, 1, 2, 3].map((i) => `<circle cx="${92 + i * 26}" cy="272" r="7" fill="#7a1450"/>`).join('');
-    return { svg: `<defs><linearGradient id="${`c${++uid}`}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a7a"/><stop offset="1" stop-color="#141032"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#c${uid}g)"/>${status(ctx, true)}
-      <circle cx="138" cy="122" r="54" fill="#fff" opacity=".12"/><g data-face><circle cx="138" cy="122" r="44" fill="#e9e4ff"/>${icon(friend ? 'person' : 'bank', 112, 96, 52, '#3b2a7a')}</g><circle data-wave cx="138" cy="122" r="54" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+    const code = [0, 1, 2, 3].map((i) => `<circle cx="${92 + i * 26}" cy="272" r="7" fill="#10161c"/>`).join('');
+    return { svg: `<rect width="${W}" height="${H}" fill="#285c50"/>${status(ctx, true)}
+      <circle cx="138" cy="122" r="54" fill="#fff" opacity=".12"/><g data-face><circle cx="138" cy="122" r="44" fill="#fff"/>${icon(friend ? 'person' : 'bank', 112, 96, 52, '#10161c')}</g><circle data-wave cx="138" cy="122" r="54" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
       <g data-ask opacity="${asks ? 1 : 0}"><path d="M66 224h144a26 26 0 0 1 26 26v44a26 26 0 0 1-26 26H66a26 26 0 0 1-26-26v-44a26 26 0 0 1 26-26h54l18-24 18 24z" fill="#fff"/>${code}<g data-clock transform="translate(214 230)"><circle r="22" fill="#ffb81c"/><path d="M0 0V-12" stroke="#231200" stroke-width="4" stroke-linecap="round" data-hand1/><path d="M0 0H9" stroke="#231200" stroke-width="4" stroke-linecap="round"/></g></g>
-      ${friend ? `<circle cx="200" cy="420" r="38" fill="#1fa463"/>${icon('phone', 181, 401, 38, '#fff')}` : ''}<g data-end${friend ? ' transform="translate(-62 0)"' : ''}><circle cx="138" cy="420" r="38" fill="#e3342f"/><g transform="rotate(135 138 420)">${icon('phone', 119, 401, 38, '#fff')}</g></g><g data-over opacity="0"><rect width="${W}" height="${H}" fill="#0f5c43"/><path data-tick d="M94 218l32 32 58-66" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g>`, at: { end: { x: 142, y: 426 } } };
+      ${friend ? `<circle cx="200" cy="420" r="38" fill="#1fa463"/>${icon('phone', 181, 401, 38, '#fff')}` : ''}<g data-end${friend ? ' transform="translate(-62 0)"' : ''}><circle cx="138" cy="420" r="38" fill="#e3342f"/><g transform="rotate(135 138 420)">${icon('phone', 119, 401, 38, '#fff')}</g></g><g data-over opacity="0"><rect width="${W}" height="${H}" fill="#0f5c43"/><path data-tick d="M94 218l32 32 58-66" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g>`, at: { end: { x: 142, y: 426, ring: [138, 420, 54, 54] } } };
   },
   // Money leaves the moment the secret number goes in.
   pay(ctx) {
@@ -193,39 +209,37 @@ export const BUTTONS = {
   samsung: [['r', 128, 92, 'long'], ['r', 244, 52, 'power']],
   google: [['r', 128, 92, 'long'], ['r', 244, 52, 'power']],
 };
-export function phone(ctx, inner, { id = `f${++uid}`, tone = ['#454a63', '#1b1d2c'] } = {}) {
-  const r = ctx.os === 'iphone' ? 44 : ctx.os === 'samsung' ? 26 : 36;
-  const btn = BUTTONS[ctx.os].map(([s, y, h, n]) => `<rect data-btn="${n}" x="${s === 'l' ? -19 : W + 9}" y="${y}" width="10" height="${h}" rx="4" fill="${tone[0]}" stroke="#0a0b14" stroke-width="1"/>`).join('');
-  const eye = ctx.os === 'iphone' ? '<rect x="97" y="12" width="82" height="23" rx="11.5" fill="#05050a"/>' : '<circle cx="138" cy="23" r="8" fill="#05050a"/>';
-  return `<defs><linearGradient id="${id}e" x1="0" y1="0" x2="1" y2=".9"><stop offset="0" stop-color="#8f96b8"/><stop offset=".18" stop-color="${tone[0]}"/><stop offset="1" stop-color="${tone[1]}"/></linearGradient><clipPath id="${id}c"><rect width="${W}" height="${H}" rx="${r}"/></clipPath></defs>
-  <g data-phone>${btn}<rect x="-13" y="-13" width="${W + 26}" height="${H + 26}" rx="${r + 13}" fill="url(#${id}e)"/><rect x="-8" y="-8" width="${W + 16}" height="${H + 16}" rx="${r + 8}" fill="#08090f"/><g clip-path="url(#${id}c)" class="glass">${inner}${eye}</g><path d="M${r} -10H${W * 0.6}" stroke="#fff" stroke-width="1.5" opacity=".5" stroke-linecap="round"/></g>`;
+// The outside of the phone: a rounded shape 12 wider than the glass, drawn by hand, so not quite true.
+function body(r, o = 12) {
+  const at = [[W + o - r, r - o, -90], [W + o - r, H + o - r, 0], [r - o, H + o - r, 90], [r - o, r - o, 180]];
+  const p = at.flatMap(([x, y, a]) => [0, 15, 30, 45, 60, 75, 90].map((d) => { const v = ((a + d) * Math.PI) / 180; return `${(x + Math.cos(v) * r + Math.sin(y / 90) * 1.5).toFixed(1)} ${(y + Math.sin(v) * r + Math.sin(x / 70 + 1) * 1.5).toFixed(1)}`; }));
+  return `M${p.join('L')}Z`;
 }
-export const shadow = () => `<path data-shadow d="M-13 30L${W + 13} 30L${W + 420} 460V1100H407L-13 ${H - 16}z" fill="var(--shade)"/>`;
+export function phone(ctx, inner, { id = `f${++uid}` } = {}) {
+  const r = ctx.os === 'iphone' ? 44 : ctx.os === 'samsung' ? 26 : 36;
+  const btn = BUTTONS[ctx.os].map(([s, y, h, n]) => `<rect data-btn="${n}" x="${s === 'l' ? -19 : W + 5}" y="${y}" width="14" height="${h}" rx="3" fill="var(--shell)"/>`).join('');
+  const eye = ctx.os === 'iphone' ? '<rect x="97" y="12" width="82" height="23" rx="11.5" fill="#05050a"/>' : '<circle cx="138" cy="23" r="8" fill="#05050a"/>';
+  return `<defs><clipPath id="${id}c"><rect width="${W}" height="${H}" rx="${r}"/></clipPath></defs>
+  <g data-phone>${btn}<path d="${body(r + 12)}" fill="#10161c" stroke="var(--shell)" stroke-width="4"/><g clip-path="url(#${id}c)" class="glass">${inner}${eye}</g></g>`;
+}
 
 // --- The hand. The finger tip is at 0,0 and the finger points up. ------------------------------------------------------------
-export const PEOPLE = [
-  { skin: ['#c98a5e', '#a86a42', '#e2ad84'], nail: '#f0c9b0', cuff: 'bangles' },
-  { skin: ['#8a5636', '#6b3f25', '#a87250'], nail: '#d9a98f', cuff: 'shirt', cloth: ['#ffffff', '#cdd3e6'] },
-  { skin: ['#e3ae84', '#c78a60', '#f6cfae'], nail: '#fbe2d3', cuff: 'sleeve', cloth: ['#243a8f', '#182866'] },
-  { skin: ['#6a3e27', '#4e2b19', '#8a5a3e'], nail: '#c79a83', cuff: 'sleeve', cloth: ['#e4572e', '#b13d1b'] },
-];
+const SKIN = ['#c98a5e', '#8a5636', '#e3ae84', '#6a3e27'];
 export function hand(who = 0, { two = false } = {}) {
-  const p = PEOPLE[who % PEOPLE.length], [s, d, l] = p.skin;
-  const cuff = p.cuff === 'bangles'
-    ? `${[0, 1, 2, 3, 4].map((i) => `<path d="M${-9 - i * 1.5} ${284 + i * 15}q50 18 ${112 + i * 3} 0" fill="none" stroke="${['#e0a526', '#c2185b', '#e0a526', '#0e8f6e', '#e0a526'][i]}" stroke-width="${i % 2 ? 11 : 6}"/>`).join('')}<path d="M-20 372q56 20 128 0l14 170H-34z" fill="#c2185b"/><path d="M-20 372q56 20 128 0l1 14q-66 20-130 0z" fill="#e0a526"/>`
-    : `<path d="M-18 292q56 22 126 0l22 250H-40z" fill="${p.cloth[0]}"/><path d="M62 304q26-4 46-12l22 250H70z" fill="${p.cloth[1]}"/><path d="M-19 306q58 22 129 0" fill="none" stroke="${p.cloth[1]}" stroke-width="3"/>`;
-  return `<g class="hand"><path d="M-10 226C-8 262-12 300-14 350H104C102 306 106 270 110 226z" fill="${s}"/><path d="M70 226h40c-4 44-8 80-6 124H76z" fill="${d}"/>
-  ${cuff}
-  <path d="M-16 176C-30 160-46 142-60 132c-14-10-30 2-24 18 8 24 32 52 52 76 10 14 20 24 32 30z" fill="${s}"/><path d="M-60 132c-14-10-30 2-24 18 3 9 8 18 14 27 2-16 4-32 10-45z" fill="${l}" opacity=".55"/>
-  <path d="M84 150c14-6 30 2 32 18 2 20 2 44-6 62l-26 4z" fill="${d}"/>
-  <path d="M54 128c18-8 38 0 40 20 2 26 2 60-4 84l-36 6z" fill="${s}"/><path d="M80 134c10 4 14 10 14 20 2 26 0 56-4 78l-14 2c6-34 8-68 4-100z" fill="${d}"/>
-  ${two ? `<g transform="translate(56 0)"><path d="M-19 20C-19-7 19-7 19 20C20 60 24 100 26 140V230H-20z" fill="${s}"/><path d="M10 2c6 4 9 10 9 18 1 40 5 80 7 120v90H8c6-70 8-150 2-228z" fill="${d}"/><path d="M-12 20C-12 0 12 0 12 20L11 33Q0 39-11 33z" fill="${p.nail}"/><path d="M-12 74q12 6 24 0M-12 82q12 5 23 0" fill="none" stroke="${d}" stroke-width="2.5" stroke-linecap="round"/></g>` : ''}<path d="M20 ${two ? 176 : 116}c20-8 42 0 44 20 2 32 2 74-4 104l-40 4z" fill="${s}"/><path ${two ? 'opacity="0"' : ''} d="M50 120c10 4 14 10 14 20 2 32 0 72-4 100l-12 2c6-42 8-84 2-122z" fill="${d}"/>
-  <path d="M-19 20C-19-7 19-7 19 20C20 60 24 100 26 140C30 190 30 226 20 252H-10C-22 224-24 190-22 150C-21 106-19 62-19 20z" fill="${s}"/>
-  <path d="M10 2c6 4 9 10 9 18 1 40 5 80 7 120 4 50 4 86-6 112H6c14-60 14-160 4-250z" fill="${d}"/><path d="M-19 20C-19 6-9 0-2 0c-8 40-10 100-10 150-6-2-9-2-10 0C-21 106-19 62-19 20z" fill="${l}" opacity=".6"/>
-  <path d="M-12 20C-12 0 12 0 12 20L11 33Q0 39-11 33z" fill="${p.nail}"/><path d="M-9 17C-8 6-2 5 2 5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-  <path d="M-12 74q12 6 24 0M-12 82q12 5 23 0" fill="none" stroke="${d}" stroke-width="2.5" stroke-linecap="round"/><path d="M28 128q14-6 28 2M62 140q12-5 24 2" fill="none" stroke="${l}" stroke-width="4" stroke-linecap="round" opacity=".7"/></g>`;
+  const s = SKIN[who % SKIN.length], line = `4${mix(s)}`;
+  const cuff = who % 4 === 0
+    ? ['o8--paper -30,372! 118,368! 146,560! -58,560!', 'l8--gold -18,300 46,314 114,298', 'l8--gold -20,322 46,337 116,320', 'l8--gold -22,344 46,360 118,342']
+    : ['o9--paper -34,318! 44,328 124,312! 152,560! -62,560!', 'l5 -32,340 44,350 126,334'];
+  return `<g class="hand">${brush([
+    ...(two ? [`o9${s} 32,30 38,4 58,2 72,24 78,150! 60,200! 34,190!`, `l3#fff 44,28 48,12 58,11 62,26`] : []),
+    `o9${s} -20,24 -13,3 1,-2 14,4 21,24 26,118! 44,${two ? 126 : 106} 62,120 66,136! 82,122 98,134 101,152! 116,148 128,164 124,208 110,262 112,350! -12,350! -16,266 -36,228 -64,178 -68,148 -52,136 -36,148 -21,170! -23,96`,
+    `l${line} 26,122 28,164`, `l${line} 66,140 67,176`, `l${line} 101,156 101,182`, `l${line} -11,76 1,80 13,75`,
+    'l3#fff -11,30 -9,14 1,8 11,15 12,30', ...cuff])}</g>`;
 }
+// A crease in the skin: the same colour, darker.
+function mix(hex) { return `#${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.55).toString(16).padStart(2, '0')).join('')}`; }
 
 // A bank card, front and back, 300 by 190, drawn from its middle.
-export const cardFront = () => `<rect x="-150" y="-95" width="300" height="190" rx="18" fill="#17307e"/><path d="M-150 20C-60-60 40 80 150-30V77a18 18 0 0 1-18 18h-264a18 18 0 0 1-18-18z" fill="#2a4fc0"/><rect x="-122" y="-42" width="50" height="38" rx="7" fill="#e6b64c"/><path d="M-122-23h50M-97-42v38" stroke="#a87c22" stroke-width="2"/><g fill="#fff" opacity=".85">${[0, 1, 2, 3].map((g) => [0, 1, 2, 3].map((i) => `<circle cx="${-116 + g * 64 + i * 12}" cy="30" r="4"/>`).join('')).join('')}</g>${icon('bank', 88, -78, 40, '#fff')}`;
-export const cardBack = () => `<rect x="-150" y="-95" width="300" height="190" rx="18" fill="#2a4fc0"/><rect x="-150" y="-72" width="300" height="40" fill="#0d1633"/><rect x="-126" y="-14" width="150" height="30" fill="#fff"/><path d="M-116 2q10-12 18 0t18 0t18 0t18 0" stroke="#17307e" stroke-width="2.5" fill="none"/><g data-number><rect x="-128" y="34" width="190" height="44" rx="22" fill="#ffb81c"/>${icon('phone', -116, 43, 26, '#231200')}<g fill="#231200">${[...Array(8)].map((_, i) => `<rect x="${-78 + i * 15}" y="50" width="9" height="13" rx="2.5"/>`).join('')}</g></g>`;
+const digits = (y) => [0, 1, 2, 3].map((g) => [0, 1, 2, 3].map((i) => `<circle cx="${-116 + g * 64 + i * 12}" cy="${y}" r="4.500" fill="var(--pen)"/>`).join('')).join('');
+export const cardFront = () => `${brush(['o9 -150,-94! 150,-96! 151,94! -149,96!', 'o6--gold -122,-46! -70,-47! -69,-4! -121,-3!', 'l4 -122,-25 -70,-26', 'l5 -112,62 -10,61'])}${digits(26)}<g transform="translate(82 -80) scale(.46)">${brush(DRAWINGS.bank)}</g>`;
+export const cardBack = () => `${brush(['o9 -150,-94! 150,-96! 151,94! -149,96!', 'f--pen -147,-70! 147,-72! 148,-32! -147,-30!', 'l4 -126,2 -110,-8 -92,4 -74,-7 -56,4 -36,-4'])}<g data-number><rect x="-128" y="34" width="190" height="44" fill="var(--paper)" stroke="var(--mark)" stroke-width="6"/>${icon('phone', -116, 43, 26, 'var(--pen)')}<g fill="var(--pen)">${[...Array(8)].map((_, i) => `<rect x="${-78 + i * 15}" y="50" width="9" height="13" rx="2.5"/>`).join('')}</g></g>`;

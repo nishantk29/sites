@@ -5,9 +5,25 @@ import { STREAMS, DYKE } from './land.js';
 import { rng } from '../engine/timeline.js';
 import { SORT } from './trees.js';
 
+const GAP = 4.2, CHURCH = 8.6;   // from the middle of a village to its first houses, and to its church
+// Villages laid by hand, [x, z, turn, church], clear of the men who march past the reader and fight in front of him.
+const LAID = {
+  Augezd: [[-8, 41.5, 0.2], [-5, 44, 1.5], [-9.5, 45.5, 0.4], [-4, 40, 0.1], [-2, 47, 1.2], [-6, 48.5, 0.3, 1], [-4.5, 28.2, 0.5]],
+  Pratzen: [[-4.8, 3.4, 0.9], [-9, 1.4, 0.3], [-7.4, -2.2, 1.1], [-4.4, -0.6, 0.2], [-10.6, -1.6, 1.4], [-1.6, 1.8, 0.8], [-7, 1.2, 0.5, 1]],
+  Kobelnitz: [[-38.2, 13, 0.2], [-31.6, 10.6, 1.4], [-37.8, 9, 0.3], [-32.8, 7.4, 0.1], [-35.6, 6.4, 1.3], [-35.2, 11.4, 1.5, 1]],
+  Satschan: [[-34.4, 62.8, 0.2], [-32, 68.4, 1.3], [-35.4, 68, 0.3], [-30.4, 66.6, 0.1], [-22.6, 60.2, 1.2], [-20, 62.4, 0.2], [-33.2, 65.4, 1.4, 1]],
+};
+// Chapels on the Santon and above Augezd: [x, z, turn].
+const CHAPELS = [[-9, -54.2, 0.4], [-14.9, 32.9, 0.4]];
+// The great house at Austerlitz and Sokolnitz castle, two wings each: [x, z, turn, length].
+const GREAT = [[75, -21, 0.3, 6.4], [71.2, -23.4, 1.87, 4.2], [-37.2, 24.8, 0.1, 3.6], [-38.8, 23, 1.6, 3]];
+// Ground the reader looks across and men cross in front of him, [x, z, how far round]: no house is built there.
+const OPEN = [[10.5, 1, 4], [9.3, 5.5, 1.5], [-22, -9.6, 6], [20, -40, 3.4], [-38.5, 20.1, 1.5]];
+
 /** Draws the pen work and lists what stands on the ground: { pen, trees: [x, z, size, sort], houses, chimneys: [x, y, z, seed], extras }. */
 export function drawCountry(heightAt, isWet) {
   const rand = rng(1805), trees = [], houses = [], chimneys = [];
+  const church = (x, z, angle, k) => { const y = heightAt(x, z) - 0.1; houses.push([x, y, z, angle, 1.7 * k, 2 * k, 3.2 * k, 1, 0.58, 0.34, 0.26], [x - Math.cos(angle) * 2.2 * k, y, z + Math.sin(angle) * 2.2 * k, angle, 0.95 * k, 2.3 * k, 0.95 * k, 0.02, 0.36, 0.38, 0.40]); };
   const pen = document.createElement('canvas'); pen.width = pen.height = 2048;
   const c = pen.getContext('2d'); c.scale(2048 / 200, 2048 / 200); c.translate(100, 100); c.lineCap = c.lineJoin = 'round';
   const line = (pts, colour, w) => { c.beginPath(); pts.forEach(([x, z], i) => (i ? c.lineTo(x, z) : c.moveTo(x, z))); c.strokeStyle = colour; c.lineWidth = w; c.stroke(); };
@@ -24,28 +40,29 @@ export function drawCountry(heightAt, isWet) {
   for (let i = 0; i < highRoad.length; i++) for (const side of [-0.9, 0.9]) if (rand() < 0.9) trees.push([highRoad[i][0], highRoad[i][1] + side, 1.7 + rand() * 0.6, (rand() * 2 | 0) * 2]);
   const blot = (x, z, r, colour) => { c.beginPath(); for (let a = 0; a < 6.28; a += 0.4) c.lineTo(x + Math.cos(a) * r * (0.8 + rand() * 0.4), z + Math.sin(a) * r * (0.8 + rand() * 0.4)); c.closePath(); c.fillStyle = colour; c.fill(); };
 
-  // Villages: houses along a street, a church in the bigger ones, gardens and fruit trees behind.
-  for (const [name, x, z, n, kind] of PLACES) {
-    if (kind === 'hill') continue;
-    const turn = name === 'Austerlitz' ? 0.3 : /nitz/.test(name) && x < -20 ? 1.45 : rand() * 3;
-    const dx = Math.cos(turn), dz = Math.sin(turn);
+  // Villages, drawn to the soldiers' own size, so a few houses stand for each. Two rows with the road through a gap in the
+  // middle, a church in the bigger ones, fruit trees behind. Each has its own dice, so that a change to one moves no other.
+  PLACES.forEach(([name, x, z, n, kind], place) => {
+    if (kind === 'hill') return;
+    const own = rng(1805 + place * 31), turn = name === 'Austerlitz' ? 0.3 : /nitz/.test(name) && x < -20 ? 1.45 : own() * 3, dx = Math.cos(turn), dz = Math.sin(turn);
+    const house = (hx, hz, angle) => {
+      const wide = 1.55 + own() * 0.3, high = 1.35 + own() * 0.25, long = 2.3 + own() * 0.7, tile = own(), smokes = own(), tree = own(), a = own() * 6.3, size = own(), sort = own() * 4 | 0;
+      if (isWet(hx, hz) || OPEN.some(([ox, oz, r]) => Math.hypot(hx - ox, hz - oz) < r)) return;
+      const y = heightAt(hx, hz) - 0.12;
+      houses.push([hx, y, hz, angle, wide, high, long, 1, ...(tile < 0.45 ? [0.62, 0.36, 0.26] : tile < 0.75 ? [0.50, 0.42, 0.33] : [0.66, 0.58, 0.44])]);
+      if (smokes < 0.6) chimneys.push([hx, y + high * 1.7, hz, smokes]);
+      if (tree < 0.8) trees.push([hx + Math.cos(a) * 2.6, hz + Math.sin(a) * 2.6, 1.4 + size * 0.9, sort]);
+    };
     for (let k = -1; k < 2; k++) blot(x + dx * k * n * 0.09, z + dz * k * n * 0.09, 1.6 + n * 0.045, 'rgba(176,152,112,.38)');
-    const homes = Math.round(n * 0.56);
-    for (let i = 0; i < homes; i++) {
-      const along = (Math.floor(i / 2) - homes / 4) * 1.45 + (rand() - 0.5) * 0.4, off = (i % 2 ? 1 : -1) * (1.15 + rand() * 0.4 + (rand() < 0.25 ? 1.5 : 0));
-      const hx = x + dx * along - dz * off, hz = z + dz * along + dx * off;
-      if (isWet(hx, hz)) continue;
-      const long = 1.0 + rand() * 0.7, tile = rand(), y = heightAt(hx, hz) - 0.05, high = 0.55 + rand() * 0.15;
-      houses.push([hx, y, hz, -turn + (rand() < 0.3 ? 1.57 : 0) + (rand() - 0.5) * 0.2, 0.68 + rand() * 0.16, high, long, 1, ...(tile < 0.45 ? [0.62, 0.36, 0.26] : tile < 0.75 ? [0.50, 0.42, 0.33] : [0.66, 0.58, 0.44])]);
-      if (rand() < 0.42) chimneys.push([hx, y + high * 1.7, hz, rand()]);
-      if (rand() < 0.8) trees.push([hx - dz * off * 1.1 + rand() - 0.5, hz + dx * off * 1.1 + rand() - 0.5, 0.9 + rand() * 0.7, rand() * 4 | 0]);
+    if (LAID[name]) { for (const [hx, hz, angle, big] of LAID[name]) if (big) church(hx, hz, angle, big); else house(hx, hz, angle); return; }
+    for (let i = 0; i < Math.max(4, Math.round(n * 0.3)); i++) {
+      const row = i >> 1, side = i % 2 ? 1 : -1, along = (row % 2 ? 1 : -1) * (GAP + (row >> 1) * 3.5) + (own() - 0.5) * 0.5, off = side * (1.7 + own() * 0.5);
+      house(x + dx * along - dz * off, z + dz * along + dx * off, -turn + (own() < 0.3 ? 1.57 : 0) + (own() - 0.5) * 0.2);
     }
-    if (name && n > 15) { const hx = x + dz * 0.3, hz = z - dx * 0.3, y = heightAt(hx, hz); houses.push([hx, y, hz, -turn, 0.85, 0.95, 1.7, 1, 0.58, 0.34, 0.26], [hx - dx * 1.05, y, hz - dz * 1.05, -turn, 0.5, 1.2, 0.5, 0.02, 0.36, 0.38, 0.40]); }
-    if (name === 'Austerlitz') houses.push([x + 2, heightAt(x, z), z - 3.4, 0.3, 1.2, 1.1, 4.2, 1, 0.55, 0.36, 0.28], [x - 0.4, heightAt(x, z), z - 5, 0.3 + 1.57, 1.1, 1, 2.6, 1, 0.55, 0.36, 0.28]);
-    if (name === 'Sokolnitz') houses.push([-36.6, heightAt(-36.6, 24.4), 24.4, 0.1, 0.8, 0.8, 2.2, 1, 0.58, 0.34, 0.26], [-38.2, heightAt(-38.2, 23), 23, 1.6, 0.7, 0.85, 2.4, 1, 0.46, 0.36, 0.30]);
-  }
-  // Chapels on the Santon and above Augezd, the woods the accounts name, and scattered trees.
-  for (const [x, z] of [[-9, -54.2], [-9.5, 34.6]]) houses.push([x, heightAt(x, z) - 0.05, z, 0.4, 0.4, 0.42, 0.6, 1, 0.58, 0.34, 0.26], [x + 0.35, heightAt(x, z), z - 0.2, 0.4, 0.22, 0.8, 0.22, 0.02, 0.38, 0.38, 0.4]);
+    if (name && n > 15) church(x + dx * CHURCH - dz * 0.4, z + dz * CHURCH + dx * 0.4, -turn, 1);
+  });
+  for (const [x, z, angle] of CHAPELS) church(x, z, angle, 0.72);
+  for (const [x, z, angle, long] of GREAT) houses.push([x, heightAt(x, z) - 0.12, z, angle, 2.1, 2.3, long, 1, 0.55, 0.36, 0.28]);
   for (const [x, z, r, n] of [[-36.5, 17.5, 3.4, 70], [-55, -4, 6, 110], [58, -48, 5, 60], [38, 40, 6, 60], [66, 48, 7, 60]]) { for (let i = 0; i < 4; i++) blot(x + (rand() - 0.5) * r, z + (rand() - 0.5) * r, r * 0.8, 'rgba(104,98,74,.34)'); for (let i = 0; i < n; i++) { const a = rand() * 6.3, d = Math.sqrt(rand()) * r; trees.push([x + Math.cos(a) * d, z + Math.sin(a) * d, 1.5 + rand() * 1.1, rand() * 4 | 0]); } }
   for (let i = 0; i < 1500; i++) { const x = rand() * 176 - 88, z = -88 + rand() * 42, h = heightAt(x, z); if (h > 5.1 + rand() * 2) trees.push([x, z, 1.6 + rand() * 1.2, rand() < 0.45 ? 4 + (rand() * 2 | 0) : rand() * 4 | 0]); }
   for (let i = 0; i < 260; i++) trees.push([rand() * 160 - 80, rand() * 150 - 72, 0.9 + rand() * 0.8, rand() * 4 | 0]);

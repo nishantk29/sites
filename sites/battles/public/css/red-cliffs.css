@@ -6,7 +6,7 @@
 @font-face { font-family: "Ma Shan Zheng"; src: url(/fonts/ma-shan-zheng-red-cliffs.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 
 /* Below the picture: vermilion lacquer in the light theme, black lacquer in the dark one. */
-:root:root { --battle-font: "ZCOOL XiaoWei", Literata, serif;
+:root:root { --battle-font: "ZCOOL XiaoWei", Alegreya, serif;
   --bg: #7f170e; --surface: #6d120b; --ink: #fff3e0; --ink-2: #ffe3c2; --ink-3: #f4caa2; --rule: #b4493a; --hairline: #fff3e0; --link: #ffdc92;
   --accent: #c22f16; --accent-ink: #fff6ea; --gold: #f0bd62; }
 :root:root[data-theme="dark"] { --bg: #07050a; --surface: #130d13; --ink: #f4e7d2; --ink-2: #dbc9b0; --ink-3: #b5a18c; --rule: #33232a; --hairline: #f4e7d2; --link: #f2c26c; }
@@ -18,3 +18,22 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1 .han { margin-left: var(--s3); color: #ff6a45; }
 .k--indigo { background: #8f9cf0; } .k--ochre { background: #ff9d47; } .k--cinnabar { background: #ff5232; }
 .tag--allies { border-bottom-color: #ff8a55; }
+/* The eye is that of someone on deck, so the picture is moved down a little: more sky and masts, fewer planks. */
+.theatre .stage { --picture-lift: 0.24; }
+
+/* Where the reader stands, and the small chart, sit in the title band, never on the picture. A phone: the place has a row of its
+   own, so the picture does not move when the words get longer. A laptop: under the title. Where there is height to spare the
+   chart stands beside them, 168px wide like its own drawing, so its two names are as large as they say. */
+.watch svg { display: none; width: 100%; height: auto; }
+.theatre .title .watch p { margin: 0; }
+.theatre .title .watch #where { font-family: Alegreya, serif; font-size: 15px; line-height: 1.4; color: #f0dcc6; }
+.theatre:has(.is-flat) .title .watch #where { display: none; } /* one still picture, which does not follow the steps */
+#chart .land { fill: #1b1216; } #chart .river { fill: #2c3a52; } #chart text { direction: ltr; font-family: Alegreya, serif; font-size: 15px; fill: #f3ead6; }
+#chart #here { fill: none; stroke: #ffd98a; stroke-width: 1.6; }
+.mark { fill: none; stroke-width: 2.2; stroke-linecap: round; } .mark--cao { stroke: #9aa6ff; } .mark--allies { stroke: #ff9d47; } .mark--fire { stroke: #ff5232; stroke-width: 3; }
+@media (max-width: 899px) { .theatre .title .watch { display: contents; } .theatre .title .watch #where { order: 3; flex: 1 0 100%; } }
+@media (min-width: 900px) and (min-height: 560px) { .theatre .title .watch { order: 4; flex: 1 0 100%; margin-top: var(--s2); text-align: left; } }
+@media (min-width: 900px) and (min-height: 900px) {
+  .theatre .title .watch { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 0 var(--s3); align-content: start; margin-top: var(--s3); }
+  .watch svg { display: block; }
+}

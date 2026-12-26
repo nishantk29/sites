@@ -3,7 +3,7 @@
 //   go to the network with a 3 s cap. A new build takes over at the next launch and never reloads an open window.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'bdd475ddbd';
+const VERSION = '283ddc78cd';
 const PREFIX = 'odd-card-';
 const CACHE = PREFIX + VERSION;
 
@@ -15,10 +15,12 @@ const PRECACHE = [
   '/art/table.webp',
   '/table.css',
   '/family.css',
-  '/fonts/LICENSE-geist.txt',
   '/fonts/LICENSE-instrument-serif.txt',
-  '/fonts/geist-var.woff2',
+  '/fonts/LICENSE-ribeye.txt',
+  '/fonts/LICENSE-rubik.txt',
   '/fonts/instrument-serif-400.woff2',
+  '/fonts/ribeye.woff2',
+  '/fonts/rubik-var.woff2',
   '/help.html',
   '/icons/apple-touch-icon.png',
   '/icons/favicon-32.png',

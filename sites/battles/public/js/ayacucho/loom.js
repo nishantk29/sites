@@ -1,6 +1,7 @@
 // The cloth itself: a weft-faced tapestry. The picture arrives as cells (dye, and how undone each crossing is); two
 // neighbouring beats are mixed thread by thread, so nothing slides: it is woven from one place to the next.
 import { draw } from './cloth.js';
+import { settled } from '../engine/parts.js';
 const BEATS = 9;
 const VERT = 'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}';
 const FRAG = `precision highp float;varying vec2 v;uniform sampler2D plan,past;uniform vec2 grid,lamp;uniform float t,mixed,fine;
@@ -23,11 +24,12 @@ void main(){vec2 c=vec2(v.x,1.-v.y)*grid,o=c;c+=vec2(noise(o*.12)-.5,noise(o*vec
   // The strand throws a small shadow on the warp behind it.
   bare*=1.-.45*smoothstep(.75,.2,abs(fy-.25));col=mix(bare,col,body);col*=1.-.08*fold;gl_FragColor=vec4(pow(col*1.22,vec3(.90)),1.);}`;
 
-export function loom(canvas, view, { width, height, dpr = 1 }) {
+export function* loom(canvas, view, { width, height, dpr = 1 }) {
   canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
   const gl = canvas.getContext('webgl', { antialias: false, preserveDrawingBuffer: true }); if (!gl) return null;
-  const program = gl.createProgram(); for (const [k, text] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) { const s = gl.createShader(k); gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(program, s); } gl.linkProgram(program); gl.useProgram(program);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(program, 0, 'p'); gl.linkProgram(program); gl.useProgram(program); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const program = gl.createProgram(); for (const [k, text] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) { const s = gl.createShader(k); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(program, s); }
+  gl.bindAttribLocation(program, 0, 'p'); gl.linkProgram(program); if (!(yield* settled(gl, [program]))) return null;
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.useProgram(program); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const U = (n) => gl.getUniformLocation(program, n), { cols, rows } = view, cells = new Uint8Array(cols * rows * 4), lamp = [0.42, 0.3];
   for (const i of [0, 1]) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, value); }
   const show = (i, t) => { draw(view, t, cells); gl.activeTexture(gl.TEXTURE0 + i); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, cols, rows, 0, gl.RGBA, gl.UNSIGNED_BYTE, cells); };

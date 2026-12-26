@@ -26,7 +26,7 @@ for (const page of ['index.html', '404.html', 'error.html']) {
   test(`${page}: the background colour is inlined in <head> before any stylesheet loads`, () => {
     const html = rd('public/' + page);
     const first = html.search(/<link[^>]+rel="stylesheet"/);
-    assert.match(html.slice(0, first), /<style>html\{background:#EFECFF/);
+    assert.match(html.slice(0, first), /<style>html\{background:#D6CEFF/);
   });
 }
 test('per-site variables are set on :root: violet ground, ink, one ink accent, display font', () => {
@@ -34,8 +34,8 @@ test('per-site variables are set on :root: violet ground, ink, one ink accent, d
     const root = rulesFor(rd(file), /^:root$/).map((r) => r.body).join(';');
     assert.match(root, /--f-accent:#17123A/i, file);
     assert.match(root, /--f-on-accent:#EFECFF/i, file);
-    assert.match(root, /--f-display-font:"Geist"/, file);
-    assert.match(root, /--f-bg:#EFECFF/i, file);
+    assert.match(root, /--f-display-font:"Unbounded","Rubik"/, file);
+    assert.match(root, /--f-bg:#D6CEFF/i, file);
     assert.match(root, /--f-ink:#17123A/i, file);
   }
 });

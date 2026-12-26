@@ -1,4 +1,4 @@
-# Word ladder design
+# Word Ladder design
 
 - Kit home template (`public/js/home.js`), one action panel, Today's ladder first, practice second.
 - Phone first, scales up at 60rem. A step is two taps (the letter, then its new letter) on the game's own A to Z pad, so the phone keyboard never covers the ladder. The pad is seven across to keep 44px keys at 360px.
@@ -11,5 +11,8 @@
 
 ## The table look
 
-Word ladder wears the games' table look (`public/table.css`, the kit's copy) in its own colour, an ocean blue: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
+Word Ladder wears the games' table look (`public/table.css`, the kit's copy) in its own colour, an ocean blue: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
 
+## Title face (2026-12-25)
+
+Titles use Young Serif, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

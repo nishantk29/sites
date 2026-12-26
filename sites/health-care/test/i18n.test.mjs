@@ -2,6 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { redirectFor } from '../../../scripts/static-rules.mjs';
 import { site } from '../../../scripts/i18n/site.mjs';
 
 const health = site(fileURLToPath(new URL('../', import.meta.url)));
@@ -41,5 +45,17 @@ test('every translated page keeps 911 and 988 where the English has them, and sa
     for (const page of health.pages.filter((p) => health.english(p).includes('class="hc-note"'))) {
       assert.match(health.build(page, health.done.find((l) => l.code === code)), /class="hc-note">[^<]*911/, `${page} ${code}`);
     }
+  }
+});
+
+// English only (owner, 2026-12-25): nothing translated is built, and an old translated address goes to the English page.
+test('serves no translation, and sends each old translated address to its English page', async () => {
+  const out = mkdtempSync(join(tmpdir(), 'site-'));
+  health.write(out);
+  for (const code of ['es', 'de', 'zh-Hans', 'ar', 'hi', 'i18n']) assert.ok(!existsSync(join(out, code)), code);
+  assert.doesNotMatch(readFileSync(join(out, 'index.html'), 'utf8'), /hreflang|lang-sheet|\/i18n\//);
+  rmSync(out, { recursive: true, force: true });
+  for (const code of ['es', 'de', 'zh-Hans', 'ar', 'hi']) for (const [from, to] of [[`/${code}/`, '/'], [`/${code}`, '/'], [`/${code}/words/`, '/words/']]) {
+    assert.deepEqual(redirectFor(fileURLToPath(new URL('../public/', import.meta.url)), from), { status: 302, to }, from);
   }
 });

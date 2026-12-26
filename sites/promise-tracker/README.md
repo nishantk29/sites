@@ -9,7 +9,7 @@ The public site is City Hall Explained, a guide to who decides what in New York 
 
 ## The promise tracker (kept, not shown)
 
-A public record of what New York City's mayor has done in office, checked against the City's own published record. It is live at https://receipts.hatethespurs.com.
+A public record of what New York City's mayor has done in office, checked against the City's own published record. It is live at https://cityhall.hatethespurs.com.
 
 The site shows an item only when it has a written rule. There are two kinds.
 
@@ -50,7 +50,8 @@ Nothing runs it on a schedule: run it, then open a pull request with the change.
 
 ## Stack
 
-- One Cloudflare Worker (`src/worker.js`, ES modules, no framework) that renders HTML on the server from bundled JSON.
+- The guide's pages are files: `scripts/build-dist.mjs` writes them to `dist/` with the code the Worker uses, and `public/_headers` holds the security headers. Page views don't count toward the daily request limit (`docs/deploying.md`). A page opened on an old address goes on to the new one from `public/app.js`.
+- One Cloudflare Worker (`src/worker.js`, ES modules, no framework) that renders HTML from bundled JSON. Live, it answers only the review page, photos and the promise tracker's old addresses.
 - `src/visible.js` is the one place that decides what the public sees. Every public route, `data.json` and the share cards go through it.
 - Static assets in `public/`: the family's shared chrome in `public/ds/` (top bar, footer, controls; synced, do not edit), this site's own palette and type in `tokens.css` (Newsreader for headings, Public Sans for text, both OFL, files in `public/fonts/`), layout in `styles.css`, one small script `app.js`, photos in `img/`, generated share cards in `og/`.
 - Light or dark follows the device. The manual choice is on `/settings/`; there is no button in the header.
@@ -281,3 +282,7 @@ Worked example. **This is fictional.** The person, the city and the URLs below d
 ## Corrections
 
 Each item links to its source. To report an error, open an issue on the repository.
+
+## Translations (not served)
+
+The site is English only (owner, 2026-12-25: US-focused sites are). `i18n/<code>.json` holds Spanish, German, Chinese, Arabic and Hindi, keyed by the exact English, unused. The code that served them is in pull request 592's first commit.

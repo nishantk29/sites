@@ -71,7 +71,7 @@ for (const app of process.argv.slice(2)) {
       small: [...document.querySelectorAll('button, a[href], input, select')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && (r.height < 40 || r.width < 40) && getComputedStyle(e).visibility !== 'hidden'; }).length,
       text: document.body.innerText.trim().length,
     }));
-    // Design guide, from computed styles: Geist everywhere, no pill buttons, sentence-case labels, no emoji as UI,
+    // Design guide, from computed styles: Rubik everywhere, no pill buttons, sentence-case labels, no emoji as UI,
     // no gradients on content, and 44px taps.
     const d = await page.evaluate(() => {
       const emoji = /\p{Extended_Pictographic}/u;
@@ -83,7 +83,7 @@ for (const app of process.argv.slice(2)) {
         if (cs.textTransform === 'uppercase' || (label.length > 3 && label === label.toUpperCase() && /[A-Z]/.test(label))) out.caps.push(label);
         if (emoji.test(label)) out.emoji.push(label);
         if (r.height < 44 || r.width < 44) out.tap++;
-        if (!/Geist/i.test(cs.fontFamily)) out.font = cs.fontFamily;
+        if (!/Rubik/i.test(cs.fontFamily)) out.font = cs.fontFamily;
       }
       out.gradient = [...document.querySelectorAll('main *, section *, article *, button')].filter((e) => /gradient/.test(getComputedStyle(e).backgroundImage) && getComputedStyle(e).position !== 'fixed' && getComputedStyle(e).position !== 'absolute').length;
       // Family look: the page ground is light paper in the light scheme, buttons carry a 2px ink outline (owner ask 2026-12-16; was 3px),
@@ -99,10 +99,10 @@ for (const app of process.argv.slice(2)) {
       return out;
     });
     const dz = [];
-    // Sameness rules (Geist, warm paper ground, 2px ink outline, no resting shadow) bind only the Game Night family
+    // Sameness rules (Rubik, warm paper ground, 2px ink outline, no resting shadow) bind only the Game Night family
     // (scripts/design-scope.json, 2026-12-21); the rest are quality floors for every app.
     const fam = sameness(app);
-    if (fam && !/Geist/i.test(d.font)) dz.push(`font is ${d.font.slice(0, 40)}, not Geist`);
+    if (fam && !/Rubik/i.test(d.font)) dz.push(`font is ${d.font.slice(0, 40)}, not Rubik`);
     if (d.pill.length) dz.push(`pill-shaped buttons: ${d.pill.slice(0, 3).join(' | ')}`);
     if (d.caps.length) dz.push(`all-caps labels (use sentence case): ${d.caps.slice(0, 3).join(' | ')}`);
     if (d.emoji.length) dz.push(`emoji used as UI: ${d.emoji.slice(0, 3).join(' | ')}`);

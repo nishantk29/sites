@@ -109,7 +109,7 @@ export const UNITS = [
     { t: 76, x: 15, z: -17, alive: 0.72, wild: 1 }, { t: 86, x: 32, z: -19, alive: 0.67 }, { t: 100, x: 49, z: -19, w: 15, alive: 0.66, wild: 0.8 } ] },
     [{ id: 'imperial1', figures: 24 }, { id: 'castro', figures: 24 }, { id: 'centro', figures: 23 }, { id: 'cantabria', figures: 24 }]),
   { id: 'valdesHorse', division: 'valdes', side: 'royalist', kind: 'horse', figures: 8, keys: [
-    { t: 0, x: 57, z: -25, w: 4, d: 3, a: -90 }, { t: 10 }, { t: 22, x: 33, z: -24.5 }, { t: 34, x: 17, z: -23.5 }, { t: 44, x: 9, z: -22.5 },
+    { t: 0, x: 57, z: -25, w: 4, d: 3, a: -90 }, { t: 10 }, { t: 22, x: 33, z: -24 }, { t: 34, x: 17, z: -23 }, { t: 44, x: 9, z: -22.5 },
     { t: 66, wild: 0.6 }, { t: 78, x: 24, z: -24, alive: 0.8, wild: 1 }, { t: 100, x: 52, z: -25 } ] },
   { id: 'valdesGuns', division: 'valdes', side: 'royalist', kind: 'gun', figures: 3, keys: [
     { t: 0, x: 52, z: -11, w: 6, d: 1.5, a: -90 }, { t: 3 }, { t: 10, x: 35, z: -12 } ] },
@@ -119,7 +119,7 @@ export const UNITS = [
     { t: 100, x: 60, z: -2, wild: 0.7 } ] },
     [{ id: 'monet1', figures: 20 }, { id: 'monet2', figures: 20 }, { id: 'monet3', figures: 20 }, { id: 'monet4', figures: 20 }, { id: 'monet5', figures: 20 }]),
   { id: 'celis', division: 'villalobos', side: 'royalist', kind: 'foot', flag: 'burgundy', figures: 22, label: 'Rubín de Celis', tag: [5, 3], keys: [
-    { t: 0, x: 47, z: 21, w: 7, d: 3.5, a: -90 }, { t: 30 }, { t: 38, x: 6, z: 19, wild: 0.2 }, { t: 40, x: 4.5, alive: 0.6, wild: 0.7 },
+    { t: 0, x: 47, z: 21, w: 7, d: 3.5, a: -90 }, { t: 24 }, { t: 30, x: 37, z: 20.5 }, { t: 38, x: 6, z: 19, wild: 0.2 }, { t: 40, x: 4.5, alive: 0.6, wild: 0.7 },
     { t: 44, x: 6, alive: 0.3, wild: 1 }, { t: 54, x: 24, z: 22, alive: 0.25 }, { t: 100, x: 42, z: 22 } ] },
   ...division({ id: 'villalobos', side: 'royalist', flag: 'burgundy', label: 'Villalobos', who: 'the left', tag: [7, 2], keys: [
     { t: 0, x: 51, z: 13, w: 12, d: 4.5, a: -90 }, { t: 32 }, { t: 42, x: 33, z: 15 }, { t: 47, x: 29, z: 16 }, { t: 54, x: 31, alive: 0.76, wild: 0.8 },
@@ -139,7 +139,7 @@ export const UNITS = [
     { t: 0, x: 57, z: 19, w: 7, d: 2, a: -90 }, { t: 30 }, { t: 42, x: 42, z: 6 } ] },
   { id: 'viceroy', side: 'royalist', kind: 'general', figures: 1, label: 'The viceroy', tag: [5, 0], keys: [
     { t: 0, x: 61, z: 1, w: 1, d: 1, a: -90 }, { t: 58 }, { t: 65, x: 45, z: 3 }, { t: 68, wild: 0.4 }, { t: 100 } ] },
-];
+].map((unit) => ({ ...unit, through: true })); // units march through the points of their way
 
 // The strategy this battle teaches: one short line a side for each chapter, written for someone new to military history.
 export const STRATEGY = "Use the ground";

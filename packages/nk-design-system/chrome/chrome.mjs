@@ -20,8 +20,8 @@ const FAMILY = {
   games: { ...LINKS.games, title: 'All the games on Game Night' },
 };
 
-// name: the app's name. icon: its own icon (default its favicon); darkIcon: the same logo drawn for the dark ground (default
-// the icon with -dark before .svg, which `npm run sync-logos` writes). home: its home path.
+// name: the app's name, in its own lettering. The top bar carries no logo (owner, 2026-12-25: "Yes, take them out"); the logo lives
+// in the tab, the phone's home screen and the homepage list. home: its home path.
 // help: { href, label } for the app's FAQ and instructions ("Help and FAQ" on sites, "How to play" on games).
 // family: 'sites' (default), 'games', or 'none' (the sites hub itself, which would link to itself).
 // current: the path of the page shown.
@@ -32,7 +32,7 @@ const FAMILY = {
 // itself (Manuals; owner ask 2026-12-21). Every other site keeps the default.
 const GEAR = '<path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"/><circle cx="15" cy="7.5" r="2.5"/><circle cx="9" cy="16.5" r="2.5"/>';
 const gearIcon = (cls) => `<svg class="${cls}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${GEAR}</svg>`;
-export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\.svg$/, '-dark.svg'), home = '/', help, family = 'sites', current = '', settings = null, theme = true, menu = true }) {
+export function header({ name, home = '/', help, family = 'sites', current = '', settings = null, theme = true, menu = true }) {
   if (!help?.href) throw new Error('the top bar needs a help link to the app\'s FAQ and instructions');
   const fam = family === 'none' ? null : FAMILY[family];
   if (fam === undefined) throw new Error(`unknown family "${family}"`);
@@ -46,7 +46,7 @@ export function header({ name, icon = '/favicon.svg', darkIcon = icon.replace(/\
     ? navMenu({ p: 'nk-', items: [`<a class="nk-nav__home" href="${esc(home)}">${homeIcon('nk-nav__icon')}<span>Home</span></a>`, famLink, choice, helpLink] })
     : famLink + choice + helpLink;
   return `<header class="nk-top"><div class="nk-top__in">`
-    + `<a class="nk-top__brand" href="${esc(home)}"${current === home ? ' aria-current="page"' : ''}><picture><source media="(prefers-color-scheme: dark)" srcset="${esc(darkIcon)}"><img class="nk-top__icon" src="${esc(icon)}" alt="" width="32" height="32"></picture><span class="nk-top__name">${esc(name)}</span></a>`
+    + `<a class="nk-top__brand" href="${esc(home)}"${current === home ? ' aria-current="page"' : ''}><span class="nk-top__name">${esc(name)}</span></a>`
     + rest
     + `</div></header>`;
 }

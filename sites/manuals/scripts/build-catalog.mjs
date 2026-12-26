@@ -1,7 +1,7 @@
 // Merges data/catalog/*.json into src/generated/catalog.js and refuses to build a bad catalog.
 // Run by `npm run build` (and by tests, so the generated file is never stale).
 // Each entry becomes: { brand, brandSlug, model, modelSlug, aliases, category, supportUrl, docs: [{ slug, type, lang, title, url, bytes?, checked? }] }
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slugify, TYPE_LABEL } from '../src/lib/names.js';
@@ -100,4 +100,14 @@ function main() {
   console.log(`catalog: ${brands} brands, ${entries.length} models, ${docs} documents`);
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) main();
+// The picker's script and styles for the translated pages (src/i18n.js), copied from the shared folder.
+function copyPicker() {
+  const to = join(root, 'public', 'i18n');
+  mkdirSync(to, { recursive: true });
+  for (const f of ['lang.js', 'i18n.css']) copyFileSync(join(root, '../../scripts/i18n/client', f), join(to, f));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main();
+  copyPicker();
+}

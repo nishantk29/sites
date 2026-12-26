@@ -1,13 +1,14 @@
 /* City Hall Explained: the guide's palette and type, laid over /tokens.css by name so the shared top bar, footer and controls pick
    them up. The land is coloured by how far upstream a place is, from Washington down to your street; river.js reads the
-   same --land-* values, so the drawing and the page never disagree. Source Serif 4 Italic for headings, Schibsted Grotesk
+   same --land-* values, so the drawing and the page never disagree. Gloock for headings, Libre Franklin
    for text (both SIL OFL 1.1, licences in /fonts/). */
-@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("/fonts/source-serif-4-italic-var.woff2") format("woff2"); }
-@font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/schibsted-grotesk-var.woff2") format("woff2"); }
+/* Gloock has one weight, so every weight asks for it. */
+@font-face { font-family: "Gloock"; font-style: normal; font-weight: 400 900; size-adjust: 96%; font-display: swap; src: url("/fonts/gloock-400.woff2") format("woff2"); }
+@font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/libre-franklin-var.woff2") format("woff2"); }
 :root {
   --bar-h: 56px; /* this site's bar has no rule under it */
-  --font: "Schibsted Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Gloock", "Iowan Old Style", Georgia, serif;
   --w-serif: 600;
   --w-label: 600;
   --land-washington: #cfdcff;

@@ -5,6 +5,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { parseQuery, findInLibrary, titleFor, brandDocs } from '../src/lib/library.js';
 import { libraryDirectory, mergeBrands, typeSummary, groupForLibraryType } from '../src/lib/directory.js';
 import { GROUPS, groupOf } from '../src/groups.js';
+import { findNear } from '../src/lib/library.js';
+import { kindSummary } from '../src/lib/directory.js';
+import { kindBySlug, kindOfCategory, KINDS } from '../src/lib/kinds.js';
 import { libraryResults, readPage } from '../src/library-pages.js';
 import { toSql } from '../import/sync.mjs';
 
@@ -17,7 +20,7 @@ function d1() {
     prepare: (sql) => ({ all: async () => ({ results: db.prepare(sql).all() }), bind: (...args) => ({ all: async () => ({ results: db.prepare(sql).all(...args) }), first: async () => db.prepare(sql).get(...args) ?? null }) }),
   };
 }
-const add = (d, model, key, url) => d.db.prepare('INSERT INTO docs VALUES (?,?,?,?,?,?,?,?,?,?)').run(url, 'Roland', 'roland', model, key, 'Audio and DJ', 'user-manual', `Roland ${model} user manual`, 'internet-archive', url);
+const add = (d, model, key, url) => d.db.prepare('INSERT INTO docs (id, brand, brand_slug, model, model_key, type, kind, title, source, url) VALUES (?,?,?,?,?,?,?,?,?,?)').run(url, 'Roland', 'roland', model, key, 'Audio and DJ', 'user-manual', `Roland ${model} user manual`, 'internet-archive', url);
 const archive = (docs) => async () => ({ ok: true, json: async () => ({ response: { docs } }) });
 
 test('a model number finds its manuals, with or without the brand', async () => {
@@ -62,7 +65,7 @@ test('the sync adds only new rows, within the day and the total, and the databas
 test('the directory joins catalog and library by brand and type, and a brand lists its manuals by id range', async () => {
   const d = d1();
   assert.equal((await libraryDirectory(d, { fresh: true })).total, 0);
-  const put = (id, brand, slug, type, url) => d.db.prepare('INSERT INTO docs VALUES (?,?,?,?,?,?,?,?,?,?)').run(id, brand, slug, 'M', 'm', type, 'user-manual', `${brand} ${id}`, 'internet-archive', url);
+  const put = (id, brand, slug, type, url) => d.db.prepare('INSERT INTO docs (id, brand, brand_slug, model, model_key, type, kind, title, source, url) VALUES (?,?,?,?,?,?,?,?,?,?)').run(id, brand, slug, 'M', 'm', type, 'user-manual', `${brand} ${id}`, 'internet-archive', url);
   for (let i = 0; i < 3; i += 1) put(`sony/m${i}|user-manual|internet-archive`, 'Sony', 'sony', 'TVs and video', `https://archive.org/details/s${i}`);
   put('sonyx/m|user-manual|internet-archive', 'Sonyx', 'sonyx', 'Everything else', 'https://archive.org/details/x');
   d.db.exec(readFileSync(new URL('../db/stats.sql', import.meta.url), 'utf8'));
@@ -98,4 +101,50 @@ test('the home page shows the one directory; a catalog result lists library file
   assert.match(b.body, /href="\/read\/s0"/);
   assert.match(b.body, /Internet Archive scan/);
   assert.match(b.body, /href="\/b\/sony\?after=sony%2Fm1"/);
+});
+
+test('a half-typed or slightly wrong model number finds the nearest ones and says what it matched', async () => {
+  const d = d1();
+  add(d, 'TR-808', 'tr808', 'https://archive.org/details/a');
+  assert.equal((await findNear(d, 'roland tr8088')).tried, 'TR808');
+  assert.equal((await findNear(d, 'roland tr8088')).rows.length, 1);
+  assert.equal((await findNear(d, 'roland zz9999')).rows.length, 0);
+  const none = await (await libraryResults('zz9999', { db: d, fetchFn: archive([]) })).text();
+  assert.match(none, /Where is the model number\?/);
+  const near = await (await libraryResults('roland tr8088', { db: d, fetchFn: archive([]) })).text();
+  assert.match(near, /Close to what you typed/);
+  assert.match(near, /start with TR808/);
+});
+
+test('kinds: the group lists its kinds by size with the unsorted rest last, and a brand narrows to one kind', async () => {
+  const d = d1();
+  const put = (id, slug, type, device) => d.db.prepare('INSERT INTO docs (id, brand, brand_slug, model, model_key, type, kind, title, source, url, device) VALUES (?,?,?,?,?,?,?,?,?,?,?)').run(id, 'B', slug, 'M', 'm', type, 'user-manual', id, 'internet-archive', `https://archive.org/details/${id}`, device);
+  put('b/1', 'b', 'Kitchen and laundry', 'dishwashers'); put('b/2', 'b', 'Kitchen and laundry', 'dishwashers'); put('b/3', 'b', 'Kitchen and laundry', 'laundry');
+  put('b/4', 'b', 'Kitchen and laundry', null); put('c/1', 'c', 'Kitchen and laundry', 'dishwashers');
+  d.db.exec(readFileSync(new URL('../db/stats.sql', import.meta.url), 'utf8'));
+  const lib = await libraryDirectory(d, { fresh: true });
+  const kinds = kindSummary('kitchen', [{ brandSlug: 'x', brand: 'X', category: 'Espresso Machine' }], groupOf, lib, (e) => kindOfCategory(e.category));
+  assert.deepEqual(kinds.map((k) => [k.slug, k.count]), [['dishwashers', 3], ['espresso-machine', 1], ['laundry', 1], ['', 1]]);
+  assert.equal(kinds[0].brands.size, 2);
+  assert.equal((await brandDocs(d, 'b', '', 50, 'dishwashers')).rows.length, 2);
+  assert.equal((await brandDocs(d, 'b', '', 50, '')).rows.length, 1);
+  assert.equal((await brandDocs(d, 'b', '', 50)).rows.length, 4);
+  assert.equal(kindBySlug('dishwashers').group, 'kitchen');
+  for (const [slug, , group, tip] of KINDS) assert.ok(GROUPS.some((g) => g.slug === group) && tip.length > 10, slug);
+});
+
+test('a brand lists one line per model, with the model\'s other documents under it, and nothing is dropped', async () => {
+  const d = d1();
+  const put = (id, kind, n) => d.db.prepare('INSERT INTO docs (id, brand, brand_slug, model, model_key, type, kind, title, source, url) VALUES (?,?,?,?,?,?,?,?,?,?)').run(id, 'Aiwa', 'aiwa', 'M', 'm', 'Audio and DJ', kind, `Aiwa ${n} ${kind}`, 'internet-archive', `https://archive.org/details/${n}-${kind}`);
+  put('aiwa/a00|service-manual|internet-archive', 'service-manual', 'a00');
+  put('aiwa/a00|user-manual|internet-archive', 'user-manual', 'a00');
+  put('aiwa/a00|spec-sheet|internet-archive', 'spec-sheet', 'a00');
+  for (let i = 2; i <= 60; i += 1) put(`aiwa/a${String(i).padStart(2, '0')}|user-manual|internet-archive`, 'user-manual', `a${i}`);
+  const first = await brandDocs(d, 'aiwa', '', 50);
+  assert.equal(first.rows.length, 50);
+  assert.equal(first.rows[0].kind, 'user-manual');
+  assert.deepEqual(first.rows[0].also.map((x) => x.kind).sort(), ['service-manual', 'spec-sheet']);
+  const rest = await brandDocs(d, 'aiwa', first.next, 50);
+  assert.equal(first.rows.length + rest.rows.length, 60);
+  assert.equal(rest.next, '');
 });

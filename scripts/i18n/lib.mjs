@@ -69,7 +69,7 @@ function pieces(run) {
 // Calls look(key) for every unit and attribute; a returned string replaces it. Titles of sources stay as their authors
 // wrote them: inside the source lists only the notes (span.note) are ours to translate.
 export function translatePage(html, look) {
-  let out = '', run = [], sources = false, note = false;
+  let out = '', run = [], sources = false, note = false, term = false;
   const unit = (piece) => {
     const [a, b] = trimRun(piece);
     const part = piece.slice(a, b);
@@ -90,6 +90,8 @@ export function translatePage(html, look) {
     if (SKIP.has(name) || t.startsWith('<!')) { flush(); out += t; continue; }
     if (sources && name === 'span') { flush(); note = !t.startsWith('</'); out += t; continue; }
     if (sources && name === 'a') { flush(); out += t.startsWith('</') ? t : t.replace('<a ', '<a lang="en" dir="ltr" '); continue; }
+    // A button that is a word of its sentence (Power's machine pages light a part with it) stays inside the sentence.
+    if (name === 'button' && (term || t.includes('class="gt-term"'))) { term = !t.startsWith('</'); run.push(attrs(t)); continue; }
     if (INLINE.has(name)) { run.push(attrs(t)); continue; }
     flush();
     if (name === 'ul') sources = t.includes('class="sources"');

@@ -1,6 +1,7 @@
 // "Fire on the water" as cut lacquer (public/js/red-cliffs/qiangjin.js): the gold must follow the battle's own numbers.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { whole } from '../public/js/engine/parts.js';
 import { buildArmy, poseAt } from '../public/js/engine/timeline.js';
 import { UNITS } from '../public/js/red-cliffs/battle.js';
 import { spread, layoutFor, engrave, boatsAt, LIT } from '../public/js/red-cliffs/qiangjin.js';
@@ -32,7 +33,7 @@ test('the share of the row that is alight is the share of the fleet the battle h
 });
 
 for (const [name, [w, h]] of Object.entries(sizes)) test(`${name}: the row fills the picture, and a phone has fewer, bigger hulls`, () => {
-  const lay = layoutFor(w, h), cut = engrave(lay, army, 0.2);
+  const lay = layoutFor(w, h), cut = whole(engrave(lay, army, 0.2));
   assert.ok(lay.hulls >= 5 && lay.hulls <= 9);
   assert.ok(lay.hulls * lay.pitch > lay.W * 0.9, 'bow to stern from side to side');
   assert.ok(lay.s * lay.unit * 32 >= 60, 'a hull is at least 60 points long');
@@ -48,7 +49,7 @@ for (const [name, [w, h]] of Object.entries(sizes)) test(`${name}: the row fills
 });
 
 test('the fire ships run in to the row and their crews drop back towards the viewer', () => {
-  const lay = layoutFor(860, 740), cut = engrave(lay, army, 0.2), unit = army.find((u) => u.id === 'fireShips');
+  const lay = layoutFor(860, 740), cut = whole(engrave(lay, army, 0.2)), unit = army.find((u) => u.id === 'fireShips');
   for (const i of lay.boats) {
     const f = unit.figures[i], start = boatsAt(lay, cut, unit, f, 60), hit = boatsAt(lay, cut, unit, f, 64), late = boatsAt(lay, cut, unit, f, 66);
     assert.ok(start.ship[1] > hit.ship[1] + 10, 'the ship closes on the row');

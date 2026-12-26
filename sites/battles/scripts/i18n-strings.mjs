@@ -24,6 +24,11 @@ export async function strings(slug) {
   seen.add(b.MOMENT.says);
   if (b.MOMENT.scale && /[a-z]/.test(b.MOMENT.scale)) seen.add(b.MOMENT.scale); // "65 to 145"; a bare figure needs no translation
   for (const u of b.UNITS) for (const v of [u.label, u.who]) if (v) seen.add(v);
+  if (['midway', 'red-cliffs', 'cannae'].includes(slug)) { // The line that says where the reader stands, all through the battle, and the words of the small chart.
+    const { standing } = await import(new URL(`public/js/${slug}/chart.js`, root)); for (let t = 0; t <= b.DURATION; t += 0.5) seen.add(standing(t).where);
+    for (const [, words] of pageHtml(slug).matchAll(/<svg id="chart"[^>]*aria-label="([^"]+)"/g)) seen.add(words); for (const [, drawing] of pageHtml(slug).matchAll(/<svg id="chart"([\s\S]*?)<\/svg>/g)) for (const [, words] of drawing.matchAll(/<text[^>]*>([^<]+)</g)) seen.add(words);
+    if (slug === 'midway') seen.add('{0}:{1} am').add('{0}:{1} pm');
+  }
   for (const s of [...ENGINE, ...(EXTRA[slug] || [])]) seen.add(s);
   return [...seen];
 }

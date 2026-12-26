@@ -1,6 +1,6 @@
 /* Setup carousel, presets page and the compact secret card. The setup pages sit on the kit ground (--f-bg) and use the
    kit's tokens and button looks (family.css): type scale tokens only, 52px controls, one primary per screen, Back below
-   Next. Geist throughout; the accent is a fill, never text. */
+   Next. Rubik throughout; the accent is a fill, never text. */
 body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim);--hair:var(--f-line);--hair2:var(--f-line);
   --divider:color-mix(in oklab,var(--f-ink) 16%,var(--bg));--divider-strong:color-mix(in oklab,var(--f-ink) 35%,var(--bg));
   --acc:var(--f-accent);--on:var(--f-on-accent);--sheet:#17171c;--ease:cubic-bezier(.2,.8,.2,1);

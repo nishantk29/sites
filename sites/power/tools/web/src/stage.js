@@ -12,6 +12,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { makeDust, makePlume, makeSky } from './air.js';
+import { makeArrows, trace } from './arrows.js';
 
 const accent = new Color(0xffa63d), hotMetal = new Color(0xff4a12);
 const STAGE = {
@@ -61,8 +62,8 @@ const labelLayer = document.getElementById('gt-labels');
 const lines = document.getElementById('gt-lines');
 const story = document.querySelector('.gt-story');
 const playBtn = document.getElementById('gt-play');
-const speedIn = document.getElementById('gt-speed');
-const resetBtn = document.getElementById('gt-reset');
+const backBtn = document.getElementById('gt-back');
+const nextBtn = document.getElementById('gt-next');
 const reducedQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 const darkQ = window.matchMedia('(prefers-color-scheme: dark)');
 // the same test as the wide layout in anim.css: a laptop, or a phone on its side
@@ -71,6 +72,7 @@ const steady = new URLSearchParams(location.search).get('quality') === 'high'; /
 // ?plate=<shot> is for tools/web/plates.mjs only: one view of the machine on a clear background, with its shadow
 const plate = new URLSearchParams(location.search).get('plate');
 const plateFar = +new URLSearchParams(location.search).get('far') || 1.4;
+const PACE = 0.6; // slow enough to follow one blade or one dot with your eye
 const IDLE_AFTER = 30; // seconds without a scroll, tap or key before the machine comes to rest by itself
 
 function start(m) {
@@ -218,8 +220,8 @@ function start(m) {
   // ---- state
   const now = { target: new Vector3(), az: 0, el: 0, hw: 1, hh: 1, cover: 0, apart: 0, flow: 0, plume: 0, fill: 0, city: 0, day: 0, charge: 0, send: 0 };
   let shot = null, name = '', hover = null, pointed = null, dark = true, playing = !reducedQ.matches, angle = 0, flowT = 3.2;
-  let speed = 1, yaw = 0, pitch = 0, yawG = 0, pitchG = 0, vYaw = 0, vPitch = 0, track = [], last = 0, lastInput = performance.now(), visible = true, raf = 0, w = 1, h = 1;
-  let first = true, lightUp = reducedQ.matches ? 1 : 0, leftInset = 0, bottomInset = 0, lookX = 0, lookY = 0, wantX = 0, wantY = 0;
+  let yaw = 0, pitch = 0, yawG = 0, pitchG = 0, vYaw = 0, vPitch = 0, track = [], last = 0, lastInput = performance.now(), visible = true, raf = 0, w = 1, h = 1;
+  let first = true, lightUp = reducedQ.matches ? 1 : 0, leftInset = 0, bottomInset = 0;
   let exposure = 1, burnGain = 1;
 
   function theme() {
@@ -272,48 +274,61 @@ function start(m) {
     name = plate || best.dataset.shot; shot = SHOTS[name];
     for (const s of sections) s.classList.toggle('is-on', s === best);
     yawG = 0; pitchG = 0; vYaw = 0; vPitch = 0;
+    const i = sections.indexOf(best);
+    backBtn.disabled = i === 0;
+    nextBtn.textContent = i === sections.length - 1 ? 'Start over' : 'Next';
+    arrows.set(plate ? [] : todo());
     buildLabels();
   }
 
+  // the arrows for the step on screen; an arrow with a word beside it is named like a part
+  const todo = () => (m.arrows && m.arrows[name]) || [];
+  const arrows = makeArrows(lines, flows);
   let labels = [];
   function buildLabels() {
     labelLayer.textContent = ''; lines.textContent = '';
-    labels = shot.label.map(([words, part, p]) => {
+    const said = todo().filter((a) => a.say).map((a) => { const t = trace(a, flows); return [a.say, null, t[Math.round((a.sayAt ?? 0.5) * (t.length - 1))]]; });
+    // a phone has room for the arrows' words and two parts
+    const parts = said.length && w < 520 ? shot.label.slice(0, 2) : shot.label;
+    labels = [...said, ...parts].map(([words, part, p]) => {
       const el = document.createElement('span'); el.className = 'gt-label'; el.textContent = words; labelLayer.appendChild(el);
       const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); lines.appendChild(path);
       const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dot.setAttribute('r', '2.5'); lines.appendChild(dot);
-      return { el, path, dot, part, p, move: m.move({ part, layer: 'core' }) };
+      return { el, path, dot, part, p, move: part ? m.move({ part, layer: 'core' }) : [0, 0, 0] };
     });
     labelLayer.appendChild(tip);
   }
   const tip = document.createElement('span');
   tip.className = 'gt-label gt-tip';
   const v = new Vector3();
+  const toScreen = (p) => { v.fromArray(p).project(camera); return [(v.x + 1) / 2 * w, (1 - v.y) / 2 * h]; };
+  // Each label tries the places round its part and takes the best: never over another label, off the arrows if it can,
+  // and near its part. It keeps its place unless a clearly better one turns up, so labels do not hop about.
+  const SPOTS = [];
+  for (const dy of [-34, -8, -60, 20, -88, 48, 78, -116, 108]) for (const side of [0, 1, 2]) SPOTS.push([side, dy]);
   function placeLabels() {
-    const narrow = w < 520, items = [], x0 = leftInset + 8, lit = hover || pointed, mid = (leftInset + w) / 2;
+    const narrow = w < 520, x0 = leftInset + 6, lit = hover || pointed, mid = (leftInset + w) / 2, reach = narrow ? 16 : 40, busy = arrows.points(), placed = [];
     for (const l of labels) {
       v.set(l.p[0] + l.move[0] * now.apart, l.p[1] + l.move[1] * now.apart, l.p[2] + l.move[2] * now.apart).project(camera);
-      const x = (v.x + 1) / 2 * w, py = (1 - v.y) / 2 * h;
-      const on = v.z < 1 && x > x0 && x < w - 8 && py > 8 && py < h - bottomInset - 8 && (!lit || lit === l.part);
-      l.el.classList.toggle('is-on', on); l.path.classList.toggle('is-on', on); l.dot.classList.toggle('is-on', on);
-      if (on) items.push({ l, x, y: py, left: x < mid });
-    }
-    // Labels are placed from the top down, and each one drops below any label it would cover: on a phone the two sides
-    // meet in the middle, so a label is checked against every label placed before it, not only those on its own side.
-    const placed = [];
-    for (const side of [true, false]) {
-      for (const it of items.filter((i) => i.left === side).sort((a, b) => a.y - b.y)) {
-        const lw = it.l.el.offsetWidth, lh = it.l.el.offsetHeight, reach = narrow ? 18 : 46;
-        const tx = Math.min(w - lw - 6, Math.max(leftInset + 6, side ? it.x - reach - lw : it.x + reach));
-        let ty = Math.max(6, it.y - lh - (narrow ? 8 : 22));
-        for (let tries = 0, hit; tries < 12 && (hit = placed.find((r) => tx < r.x + r.w + 4 && tx + lw + 4 > r.x && ty < r.y + r.h + 4 && ty + lh + 4 > r.y)); tries++) ty = hit.y + hit.h + 4;
-        ty = Math.min(h - lh - 6, ty);
-        placed.push({ x: tx, y: ty, w: lw, h: lh });
-        it.l.el.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
-        const ex = side ? tx + lw + 2 : tx - 2, ey = ty + lh / 2;
-        it.l.path.setAttribute('d', `M${ex.toFixed(1)} ${ey.toFixed(1)}L${it.x.toFixed(1)} ${it.y.toFixed(1)}`);
-        it.l.dot.setAttribute('cx', it.x.toFixed(1)); it.l.dot.setAttribute('cy', it.y.toFixed(1));
-      }
+      const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h;
+      const on = v.z < 1 && x > x0 && x < w - 6 && y > 6 && y < h - bottomInset - 6 && (!lit || lit === l.part);
+      for (const e of [l.el, l.path, l.dot]) e.classList.toggle('is-on', on);
+      if (!on) continue;
+      const lw = l.el.offsetWidth, lh = l.el.offsetHeight;
+      let best = null;
+      SPOTS.forEach(([side, dy], i) => {
+        const left = side === 1 ? x >= mid : x < mid, tx = clamp(side === 2 ? x - lw / 2 : left ? x - reach - lw : x + reach, x0, w - lw - 6), ty = clamp(y + dy, 6, h - bottomInset - lh - 6);
+        let cost = i * 1.2 + (l.spot === i ? -14 : 0) + Math.hypot(Math.max(tx - x, 0, x - tx - lw), Math.max(ty - y, 0, y - ty - lh)) * 0.5;
+        for (const r of placed) if (tx < r.x + r.w + 5 && tx + lw + 5 > r.x && ty < r.y + r.h + 5 && ty + lh + 5 > r.y) cost += 400;
+        for (const [px, py] of busy) if (px > tx - 9 && px < tx + lw + 9 && py > ty - 9 && py < ty + lh + 9) cost += 30;
+        if (!best || cost < best.cost) best = { cost, i, tx, ty };
+      });
+      const { tx, ty } = best;
+      l.spot = best.i; placed.push({ x: tx, y: ty, w: lw, h: lh });
+      l.el.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px)`;
+      const ex = clamp(x, tx, tx + lw), ey = clamp(y, ty, ty + lh);
+      l.path.setAttribute('d', `M${ex.toFixed(1)} ${ey.toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`);
+      l.dot.setAttribute('cx', x.toFixed(1)); l.dot.setAttribute('cy', y.toFixed(1));
     }
   }
 
@@ -335,12 +350,12 @@ function start(m) {
       tip.style.transform = `translate(${Math.min(w - tip.offsetWidth - 6, x + 16).toFixed(1)}px,${Math.max(6, y - 34).toFixed(1)}px)`;
     }
   }
-  function jump(part) {
-    const s = sections.find((x) => x.dataset.shot === STEP_OF[part]);
+  const jump = (part) => goTo(sections.find((x) => x.dataset.shot === STEP_OF[part]));
+  function goTo(s) {
     if (!s) return;
     const r = s.getBoundingClientRect();
-    const top = wideQ.matches ? r.top + window.scrollY - (window.innerHeight - r.height) / 2 : r.top + window.scrollY - window.innerHeight * 0.7;
-    window.scrollTo({ top, behavior: reducedQ.matches ? 'auto' : 'smooth' });
+    const top = wideQ.matches ? r.top + window.scrollY - (window.innerHeight - r.height) / 2 : r.top + window.scrollY - canvas.closest('.gt-stage').getBoundingClientRect().height - parseFloat(getComputedStyle(root).getPropertyValue('--top') || 57);
+    window.scrollTo({ top: s === sections[0] ? 0 : top, behavior: reducedQ.matches ? 'auto' : 'smooth' });
   }
 
   // If the frames come slowly, draw less: fewer pixels first, then fewer streaks and no dust.
@@ -366,7 +381,7 @@ function start(m) {
     const moving = playing && ms - lastInput < IDLE_AFTER * 1000;
     label(moving);
     if (moving) pace(raw);
-    const k = still ? 1 : 1 - Math.exp(-dt * 3.2);
+    const k = still ? 1 : 1 - Math.exp(-dt * 2.6);
     // hovering a word for a part inside the closed machine opens it
     const inside = hover && m.opens(hover);
     // a shot may frame itself differently for an upright picture
@@ -387,7 +402,7 @@ function start(m) {
     // parts are moving, so their shadows need drawing again
     if (Math.abs(goal.apart - now.apart) + Math.abs(goal.cover - now.cover) > 0.002 || lightUp < 1) renderer.shadowMap.needsUpdate = true;
 
-    if (moving) { const way = shot.back ? -1 : 1; angle += dt * 1.15 * speed * way; flowT += dt * speed * way; }
+    if (moving) { const way = shot.back ? -1 : 1; angle += dt * 1.15 * PACE * way; flowT += dt * PACE * way; }
 
     const lit = hover || pointed;
     const focus = hover ? new Set((m.together && m.together[hover]) || [hover]) : shot.focus && new Set(shot.focus);
@@ -401,7 +416,7 @@ function start(m) {
       if (Math.abs(s.tilt - sunTilt) > 0.008) { sunTilt = s.tilt; renderer.shadowMap.needsUpdate = true; }
     }
     for (const p of pieces) {
-      let want = !focus || focus.has(p.part) ? 0 : p.part === 'shaft' ? 0.35 : hover ? 0.86 : 0.72;
+      let want = !focus || focus.has(p.part) ? 0 : p.part === 'shaft' ? 0.5 : 0.9;
       if (pointed && !hover && p.part !== pointed) want = Math.max(want, 0.3);
       delta += Math.abs(want - p.dim); p.dim += (want - p.dim) * k;
       const mark = lit && p.part === lit ? 0.13 : 0;
@@ -453,10 +468,7 @@ function start(m) {
     const kd = still ? 1 : 1 - Math.exp(-dt * 16);
     delta += Math.abs(yawG - yaw) + Math.abs(pitchG - pitch);
     yaw += (yawG - yaw) * kd; pitch += (pitchG - pitch) * kd;
-    lookX += (wantX - lookX) * k; lookY += (wantY - lookY) * k;
-    delta += Math.abs(wantX - lookX) + Math.abs(wantY - lookY);
-    const sway = moving ? Math.sin(flowT * 0.21) * 0.022 : 0;
-    const az = now.az + yaw + lookX + sway, el = clamp(now.el + pitch + lookY, -0.05, 1.2);
+    const az = now.az + yaw, el = clamp(now.el + pitch, -0.05, 1.2);
     camera.position.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)).multiplyScalar(dist).add(now.target);
     camera.lookAt(now.target);
     camera.setViewOffset(w, h, -leftInset / 2, bottomInset / 2, w, h);
@@ -491,6 +503,7 @@ function start(m) {
       if (sunDisc) sunDisc.visible = false;
     }
     composer.render();
+    arrows.draw(toScreen, flowT, w >= 700);
     placeLabels();
     root.dataset.moving = moving ? 'yes' : 'no';
     if (visible && (moving || delta > 0.002 || drag || vYaw || vPitch)) raf = requestAnimationFrame(frame);
@@ -508,7 +521,7 @@ function start(m) {
     leftInset = over ? clamp(sections[1].getBoundingClientRect().right - r.left + 24, 0, w * 0.5) : 0;
     finish.uniforms.shade.value = leftInset / w;
     bottomInset = over ? 76 : 0;
-    lines.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    for (const s of [lines, arrows.svg]) s.setAttribute('viewBox', `0 0 ${w} ${h}`);
     wake();
   }
 
@@ -520,7 +533,6 @@ function start(m) {
     if (!drag) {
       if (e.pointerType !== 'mouse') return;
       pointAt = [e.clientX - r.left, e.clientY - r.top];
-      if (!reducedQ.matches) { wantX = -((e.clientX - r.left) / r.width - 0.5) * 0.07; wantY = ((e.clientY - r.top) / r.height - 0.5) * 0.04; }
       wake();
       return;
     }
@@ -552,7 +564,7 @@ function start(m) {
     drag = null; wake();
   });
   canvas.addEventListener('pointercancel', () => { drag = null; });
-  canvas.addEventListener('pointerleave', () => { pointAt = null; pointed = null; wantX = 0; wantY = 0; tip.classList.remove('is-on'); canvas.classList.remove('is-over'); wake(); });
+  canvas.addEventListener('pointerleave', () => { pointAt = null; pointed = null; tip.classList.remove('is-on'); canvas.classList.remove('is-over'); wake(); });
   canvas.addEventListener('keydown', (e) => {
     const turn = { ArrowLeft: [0.15, 0], ArrowRight: [-0.15, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1] }[e.key];
     if (!turn) return;
@@ -570,8 +582,9 @@ function start(m) {
     playing = !shown;
     label(playing); touched();
   });
-  speedIn.addEventListener('input', () => { speed = Number(speedIn.value) / 100; touched(); });
-  resetBtn.addEventListener('click', () => { yawG = 0; pitchG = 0; vYaw = 0; vPitch = 0; touched(); });
+  const step = (by) => { const i = sections.findIndex((s) => s.dataset.shot === name); goTo(sections[(i + by + sections.length) % sections.length]); touched(); };
+  backBtn.addEventListener('click', () => step(-1));
+  nextBtn.addEventListener('click', () => step(1));
   for (const t of document.querySelectorAll('.gt-term')) {
     const on = () => { hover = t.dataset.part; touched(); }, off = () => { hover = null; touched(); };
     t.addEventListener('pointerenter', on); t.addEventListener('pointerleave', off);
@@ -586,7 +599,7 @@ function start(m) {
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(root);
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   darkQ.addEventListener('change', theme);
-  wideQ.addEventListener('change', resize);
+  wideQ.addEventListener('change', () => { resize(); buildLabels(); });
   reducedQ.addEventListener('change', () => { playing = !reducedQ.matches; wake(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) touched(); });
 

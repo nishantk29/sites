@@ -2,24 +2,21 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
-import worker from '../src/worker.js';
+import { fileURLToPath } from 'node:url';
+import { headersFor } from '../../../scripts/static-rules.mjs';
 
 const pub = new URL('../public/', import.meta.url);
 const pages = readdirSync(pub, { recursive: true }).filter((f) => f.endsWith('.html'));
-const answer = (status = 200) => worker.fetch(new Request('https://health.hatethespurs.com/'), { ASSETS: { fetch: async () => new Response('<p>page</p>', { status }) } });
+const headers = headersFor(fileURLToPath(pub));
 
-test('every answer passes through with the security headers', async () => {
-  for (const status of [200, 404]) {
-    const res = await answer(status);
-    assert.equal(res.status, status);
-    assert.equal(await res.text(), '<p>page</p>');
-    assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
-    assert.match(res.headers.get('content-security-policy'), /frame-ancestors 'none'/);
-  }
+test('every page and file is sent with the security headers', () => {
+  assert.equal(headers['x-content-type-options'], 'nosniff');
+  assert.match(headers['content-security-policy'], /frame-ancestors 'none'/);
+  assert.match(headers['strict-transport-security'], /max-age=\d{8}/);
 });
 
-test('the policy allows what the pages use: the theme script by hash, chart widths, and files from this address', async () => {
-  const policy = (await answer()).headers.get('content-security-policy');
+test('the policy allows what the pages use: the theme script by hash, chart widths, and files from this address', () => {
+  const policy = headers['content-security-policy'];
   assert.match(policy, /style-src 'self'; style-src-attr 'unsafe-inline'/);
   assert.doesNotMatch(policy, /script-src[^;]*unsafe/);
   for (const page of pages) {

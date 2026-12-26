@@ -1,19 +1,46 @@
-/* The language switcher, on every page that has one. Its names use device fonts, so no script is downloaded just to list it. */
-.langs { position: relative; margin-inline-start: auto; font-family: system-ui, sans-serif; }
-.langs ~ .nk-nav-btn { margin-inline-start: 0; }
-.langs summary { display: flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 var(--s2); cursor: pointer; list-style: none; color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; }
-.langs summary::-webkit-details-marker { display: none; }
-.langs summary::after { content: "▾"; margin-inline-start: var(--s2); }
-.langs ul { position: absolute; inset-inline-end: 0; top: 100%; z-index: 5; margin: 0; padding: var(--s2) 0; list-style: none; min-width: 12rem; max-height: 70vh; overflow: auto; background: #241d17; border: 1px solid #6b5a45; }
-.langs li a { display: flex; align-items: center; min-height: 44px; padding: 0 var(--s4); color: #f6e9d4; text-decoration: none; }
-.langs li a:hover, .langs li a:focus-visible, .langs li a[aria-current] { background: #46382b; }
+/* The language picker (../picker.mjs): a row in the site menu, a button in the footer, one sheet. It takes the site's own
+   ink and ground. Names use device fonts, so no script is downloaded just to list it. */
+.lang-row, .lang-foot { display: flex; align-items: center; gap: var(--s3); box-sizing: border-box; min-height: 52px; margin: 0; border: 0; background: none; color: inherit; font: inherit; font-family: system-ui, sans-serif; font-weight: 600; cursor: pointer; }
+.lang-row { width: 100%; padding: 0 var(--s3); border-radius: 8px; text-align: start; }
+.lang-foot { padding: 0 var(--s2); font-size: 15px; }
+.lang-row:hover, .lang-foot:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lang-sheet[popover] { position: fixed; inset: auto 0 0 0; box-sizing: border-box; width: min(36rem, 100%); max-width: 100%; max-height: 85vh; max-height: 85dvh; margin: 0 auto; padding: 0 var(--s4) calc(var(--s4) + env(safe-area-inset-bottom)); border: 0; border-top: 2px solid var(--ink); overflow: auto; overscroll-behavior: contain; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; text-align: start; }
+.lang-sheet::backdrop { background: rgb(0 0 0 / .45); }
+.lang-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; background: var(--bg); }
+.lang-head h2 { margin: 0; font-family: system-ui, sans-serif; font-style: normal; font-size: 20px; }
+.lang-close { display: grid; place-items: center; width: 52px; height: 52px; margin: 0; padding: 0; margin-inline-end: calc(-1 * var(--s3)); border: 0; background: none; color: inherit; cursor: pointer; }
+.lang-find { box-sizing: border-box; width: 100%; height: 52px; margin: 0 0 var(--s2); padding: 0 var(--s4); border: 2px solid var(--ink); border-radius: 8px; background: var(--bg); color: var(--ink); font: 17px system-ui, sans-serif; }
+.lang-find[hidden] { display: none; }
+.lang-sheet ul { margin: 0; padding: 0; list-style: none; }
+.lang-sheet li a { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 52px; padding: 0 var(--s3); border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); color: var(--ink); font-size: 20px; line-height: 1.6; text-decoration: none; }
+.lang-sheet li a:hover, .lang-sheet li a:focus-visible { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.lang-sheet li a[aria-current] { border-inline-start: 4px solid var(--ink); font-weight: 700; }
+.lang-sheet li[hidden] { display: none; }
+.lang-en { font-size: 15px; font-weight: 400; text-align: end; }
+@media (min-width: 700px) {
+  .lang-sheet[popover] { inset: 0; width: 40rem; height: fit-content; margin: auto; border: 2px solid var(--ink); }
+  .lang-sheet ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s5); }
+}
 
 /* Scripts without capitals or slanted forms, and ones that need more room between lines. */
 :lang(zh-Hans) :is(.title p, .prose, .chapter p, em, .tag span), :lang(ar) :is(.title p, .prose, .chapter p, em, .tag span), :lang(hi) :is(.title p, .prose, .chapter p, em, .tag span) { font-style: normal; }
 :lang(ar) * { letter-spacing: 0 !important; }
 :lang(ar) :is(.title p, .prose, .chapter p, .lesson), :lang(hi) :is(.title p, .prose, .chapter p, .lesson) { line-height: 1.75; }
 .prose { overflow-wrap: break-word; }
+/* Indian scripts and Japanese have no slanted or spaced forms either; Nastaliq hangs far below the line. */
+:lang(ur) * { letter-spacing: 0 !important; }
+:is(:lang(ur), :lang(ja), :lang(bn), :lang(pa), :lang(gu), :lang(or), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(mr)) :is(p, em, span) { font-style: normal; }
+:lang(ur) :is(h1, h2, h3, p, li, .go) { line-height: 2.1; }
 :lang(de) :is(.prose, .chapter) { hyphens: auto; }
+/* A translated name leaves the English name's lettering behind (site.mjs). */
+h2.i18n-name.i18n-name { font-family: "Shrikhand", serif; font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; }
+/* The homepage's ten panels are narrow on a laptop: a long name wraps inside its own, smaller where words run long. */
+.jump span { max-width: 100%; hyphens: auto; overflow-wrap: anywhere; }
+@media (min-width: 900px) { :is(:lang(ru), :lang(id), :lang(sw), :lang(de), :lang(ha), :lang(fil), :lang(ta), :lang(ml)) .jump span { font-size: 15px; } }
+/* On a phone the same three scripts' long names keep to one line at this size. */
+@media (max-width: 899px) { :is(:lang(ru), :lang(ta), :lang(ml)) .jump span { font-size: 17px; } }
+/* Long words break rather than push a small phone sideways. */
+:is(:lang(ru), :lang(de)) .site__words > * { hyphens: auto; overflow-wrap: break-word; min-width: 0; }
 
 /* Right to left. */
 [dir="rtl"] .theatre .title :is(.hour, .siege) { text-align: right; }
@@ -37,3 +64,13 @@
 .i18n-note a { display: inline-block; min-width: 44px; padding-block: var(--s3); }
 /* A translated footer link can be a very short word. */
 .nk-foot a { min-width: 44px; }
+/* German words are long; the homepage row of names gives each little room. */
+:lang(de) .jump span, :lang(es) .jump span { font-size: var(--fs-sub, 15px); line-height: 1.3; hyphens: auto; overflow-wrap: anywhere; }
+:lang(de) .jump, :lang(es) .jump { gap: var(--s2); padding-inline: var(--s1); }
+
+/* A long "made by" line wraps under the other footer links instead of pushing a phone sideways. */
+.nk-foot__in { flex-wrap: wrap; }
+.nk-foot__made { max-width: 100%; white-space: normal; }
+/* In right-to-left pages the A to Z index still runs A to Z, and arrows point the way reading goes. */
+[dir="rtl"] .letters { direction: ltr; }
+[dir="rtl"] .icon { transform: scaleX(-1); }

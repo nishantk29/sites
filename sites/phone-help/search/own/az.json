@@ -1,0 +1,1542 @@
+{
+ "phrases": {
+  "ring": [
+   "telefon zəng çalmır",
+   "zəng səsi gəlmir",
+   "zəng edəndə səs çıxmır",
+   "telefonun səsi yoxdur",
+   "zəngləri eşitmirəm",
+   "telefon səssizə keçib",
+   "zəngin səsi azdır",
+   "səsini necə artırım",
+   "zəngləri qaçırıram",
+   "telefon titrəyir amma çalmır"
+  ],
+  "text": [
+   "yazılar kiçikdir",
+   "hərflər çox xırdadır",
+   "yazını oxuya bilmirəm",
+   "yazını böyütmək",
+   "şrifti böyüt",
+   "iri hərflər istəyirəm",
+   "gözüm yazını seçmir",
+   "mesajların yazısı kiçikdir",
+   "eynək olmadan oxunmur",
+   "hərfləri iriləşdirmək",
+   "yazılar xırdadır görmürəm"
+  ],
+  "dark": [
+   "ekran qaranlıqdır",
+   "ekran çox tutqundur",
+   "parlaqlığı artırmaq",
+   "gün işığında ekran görünmür",
+   "ekran işıq vermir",
+   "ekranı parlaq et",
+   "parlaqlıq azdır",
+   "ekran qaralıb görünmür",
+   "ekranın işığı azdır",
+   "ekran zəif işıqlanır",
+   "ekran solğundur"
+  ],
+  "frozen": [
+   "telefon donub",
+   "ekran donub",
+   "telefon toxunuşa cavab vermir",
+   "telefon ilişib",
+   "ekran işləmir",
+   "telefon açılmır",
+   "telefonu yenidən başlatmaq",
+   "heç bir düymə işləmir",
+   "telefon asılıb qalıb",
+   "sensor işləmir"
+  ],
+  "battery": [
+   "batareya tez bitir",
+   "zaryadka tez qurtarır",
+   "telefon tez boşalır",
+   "batareya zəifdir",
+   "gündə bir neçə dəfə zaryadka edirəm",
+   "batareyaya qənaət",
+   "zaryadka saxlamır",
+   "batareya bir gün getmir",
+   "telefon tez sönür zaryadkası bitir",
+   "batareya faizi tez düşür",
+   "batareyanın faizi azalır",
+   "zaryadka axşama qədər çatmır"
+  ],
+  "charge": [
+   "telefon zaryadka yığmır",
+   "zaryadka olmur",
+   "adapter işləmir",
+   "kabel işləmir",
+   "zaryadka yeri xarab olub",
+   "zaryadkaya qoyuram dolmur",
+   "telefon enerji yığmır",
+   "zaryadka çox yavaş gedir",
+   "rozetkaya taxıram yığmır",
+   "gecə zaryadkaya qoydum dolmadı",
+   "telefon boş qalır zaryadka getmir",
+   "bütün gecə zaryadkada qaldı yenə boşdur"
+  ],
+  "storage": [
+   "yaddaş dolub",
+   "telefonda yer yoxdur",
+   "yer boşaltmaq",
+   "yaddaşı təmizləmək",
+   "yaddaş çatmır",
+   "telefon dolub",
+   "heç nə yükləyə bilmirəm yer yoxdur",
+   "yaddaş azdır"
+  ],
+  "slow": [
+   "telefon yavaşdır",
+   "telefon gec işləyir",
+   "telefon ləngiyir",
+   "telefonu sürətləndirmək",
+   "telefon yavaşlayıb",
+   "proqramlar gec açılır",
+   "telefon çox ləng işləyir",
+   "telefon fikirləşir",
+   "telefon tısbağa kimidir",
+   "telefon zülm kimi ləng gedir"
+  ],
+  "wifi": [
+   "wifi işləmir",
+   "vayfay işləmir",
+   "wifiya qoşulmur",
+   "vayfay parolu səhvdir yazır",
+   "evdə internet yoxdur wifi",
+   "wifi kəsilir",
+   "modem işləmir",
+   "wifi görünmür",
+   "vayfaya necə qoşulum",
+   "vayfaya girə bilmirəm",
+   "evdəki internetə qoşula bilmirəm"
+  ],
+  "data": [
+   "çöldə internet yoxdur",
+   "mobil internet işləmir",
+   "internet yoxdur",
+   "internet getmir",
+   "interneti yandırmaq",
+   "küçədə internet işləmir",
+   "səhifələr açılmır",
+   "internet kəsildi",
+   "nömrənin interneti işləmir",
+   "küçədə sayt açılmır",
+   "mobil internet açılmır",
+   "mobil internet qoşulmur"
+  ],
+  "hot": [
+   "telefon qızır",
+   "telefon isinir",
+   "telefon çox istidir",
+   "batareya qızır",
+   "zaryadkada qızır",
+   "telefon od kimidir",
+   "telefonu soyutmaq",
+   "telefon niyə qızır",
+   "telefon əldə tutulmur istidir"
+  ],
+  "sleep": [
+   "ekran tez sönür",
+   "ekran öz-özünə sönür",
+   "oxuyanda ekran sönür",
+   "ekran sönməsin",
+   "ekranın sönmə vaxtı",
+   "ekran tez qaralır",
+   "ekran uzun müddət yansın",
+   "bir neçə saniyəyə ekran bağlanır"
+  ],
+  "torch": [
+   "fənəri yandır",
+   "fənəri söndür",
+   "fənər haradadır",
+   "telefonun işığını yandırmaq",
+   "fənər sönmür",
+   "qaranlıqda işıq lazımdır",
+   "fonarı necə yandırım",
+   "fanar"
+  ],
+  "ear": [
+   "qulaqlıq qoşulmur",
+   "bluetooth işləmir",
+   "qulaqlığı qoşmaq",
+   "qulaqlıqdan səs gəlmir",
+   "airpods qoşmaq",
+   "bluetooth qulaqlıq",
+   "bluetooth kalonka qoşmaq",
+   "naushnik qoşulmur",
+   "naqilsiz qulaqlıq",
+   "naqilsiz qulaqlığı birləşdirmək"
+  ],
+  "language": [
+   "dili dəyişmək",
+   "telefonun dili dəyişib",
+   "telefon ingiliscə olub",
+   "azərbaycan dilinə keçmək",
+   "telefonu azərbaycanca et",
+   "dil başqadır oxuya bilmirəm",
+   "telefon çin dilindədir",
+   "menyu rus dilindədir",
+   "menyunun dilini dəyişmək",
+   "telefonun menyusu ingiliscədir"
+  ],
+  "update": [
+   "telefon güncəlləmə istəyir",
+   "telefonu yeniləmək",
+   "proqram yeniləməsi",
+   "yeniləmə gəlib",
+   "android yeniləmə",
+   "güncəlləmə etməliyəm",
+   "yeni versiya",
+   "ios yeniləmək"
+  ],
+  "block": [
+   "nömrəni bloklamaq",
+   "bir nömrə elə hey zəng edir",
+   "bu nömrədən zəng gəlməsin",
+   "nömrəni qara siyahıya sal",
+   "zəng edib bezdirirlər",
+   "məni narahat edən nömrə",
+   "nömrəni bağlamaq"
+  ],
+  "scam": [
+   "kimsə kod istəyir",
+   "bankdan zəng edib kod istəyirlər",
+   "sms kodunu istəyirlər",
+   "pin kodumu soruşurlar",
+   "polis olduğunu deyib pul istəyir",
+   "kart nömrəmi istəyirlər",
+   "kodu deyim",
+   "zəng edən bankdandır deyir",
+   "fırıldaqçı zəng edir"
+  ],
+  "link": [
+   "mesajda link gəlib",
+   "linkə basım",
+   "bağlama gəlib linkə bas",
+   "şübhəli link",
+   "linkə toxundum",
+   "poçtdan sms gəlib",
+   "cərimə mesajı gəlib link",
+   "bu keçid təhlükəlidir",
+   "bağlamanız var linkə daxil olun",
+   "sms-dəki linkə daxil olum"
+  ],
+  "details": [
+   "bank məlumatımı qorumaq",
+   "kart məlumatını verim",
+   "kartın şəklini istəyirlər",
+   "vəsiqəmin şəklini göndərim",
+   "kartın arxasındakı üç rəqəm",
+   "kart nömrəmi demək olar",
+   "hesabımı necə qoruyum"
+  ],
+  "password": [
+   "yaxşı parol",
+   "güclü şifrə",
+   "parol necə olmalıdır",
+   "yeni şifrə fikirləşmək",
+   "parolu yadda saxlamaq",
+   "hər yerdə eyni şifrə",
+   "şifrə düzəltmək",
+   "parolumu dəyişmək",
+   "yadda qalan parol",
+   "asan yadda qalan şifrə"
+  ],
+  "lost": [
+   "telefonumu itirmişəm",
+   "telefonum itib",
+   "telefonumu oğurlayıblar",
+   "telefonum haradadır",
+   "telefonu tapmaq",
+   "itmiş telefon",
+   "telefonu avtobusda qoydum",
+   "telefonum yoxdur tapa bilmirəm",
+   "telefonum çalınıb",
+   "telefonu taksidə unutmuşam",
+   "telefonum mağazada qalıb"
+  ],
+  "vpn": [
+   "vpn nədir",
+   "pulsuz vpn",
+   "vpn təhlükəsizdir",
+   "vpn yükləyim",
+   "vpn lazımdır",
+   "vpn işlətmək olar",
+   "vpn qanunidir"
+  ],
+  "ai": [
+   "süni intellekt nədir",
+   "chatgpt nədir",
+   "gemini nədir",
+   "süni intellekt nəyə lazımdır",
+   "süni intellekt proqramı",
+   "ai nədir",
+   "si nə edə bilir",
+   "chatgpt haqqında"
+  ],
+  "talk": [
+   "süni intellektlə danışmaq",
+   "chatgpt ilə səsli danışmaq",
+   "gemini ilə söhbət",
+   "süni intellektə səslə sual vermək",
+   "səsli rejim",
+   "chatgpt mikrofon",
+   "süni intellekt məni eşitsin"
+  ],
+  "email": [
+   "e-poçt açmaq",
+   "gmail açmaq",
+   "mail ünvanı almaq",
+   "e-poçtum yoxdur",
+   "yeni mail yaratmaq",
+   "poçt ünvanı lazımdır",
+   "gmail hesabı yaratmaq",
+   "elektron poçt"
+  ],
+  "photosback": [
+   "silinmiş şəkilləri qaytarmaq",
+   "şəkilləri səhvən sildim",
+   "şəkillərim itib",
+   "silinmiş fotonu bərpa etmək",
+   "şəkillərim yoxa çıxdı",
+   "silinmiş video qaytarmaq",
+   "qalereyam boşdur",
+   "silinən şəkli qaytarmaq",
+   "silinən şəkillər geri qayıdır"
+  ],
+  "missing": [
+   "tətbiq yoxa çıxıb",
+   "proqramı tapa bilmirəm",
+   "whatsapp ekranda yoxdur",
+   "tətbiqin işarəsi yoxdur",
+   "proqram itib",
+   "ikon yoxdur",
+   "tətbiq haradadır",
+   "proqram ekrandan gedib"
+  ],
+  "getapp": [
+   "tətbiq yükləmək",
+   "proqram yükləmək",
+   "tətbiq endirmək",
+   "play storedan yükləmək",
+   "yeni tətbiq quraşdırmaq",
+   "oyun yükləmək",
+   "app store",
+   "proqramı necə endirim",
+   "bank tətbiqini yükləmək",
+   "bankın proqramını telefona yükləmək"
+  ],
+  "wet": [
+   "telefon suya düşüb",
+   "telefon islanıb",
+   "telefona su girib",
+   "telefon unitaza düşdü",
+   "telefon yağışda islandı",
+   "telefonun içinə su dolub",
+   "telefonu qurutmaq",
+   "telefona su dağıldı"
+  ],
+  "ai_cook": [
+   "nə bişirim",
+   "yemək resepti",
+   "evdə olanlarla yemək",
+   "asan yemək",
+   "bu gün nə bişirim",
+   "şam yeməyinə nə hazırlayım",
+   "resept tapmaq",
+   "naharda nə hazırlayım"
+  ],
+  "bigger": [
+   "hər şeyi böyütmək",
+   "işarələr kiçikdir",
+   "ikonları böyütmək",
+   "ekrandakı hər şey kiçikdir",
+   "asan rejim",
+   "yaşlılar üçün telefon rejimi",
+   "düymələr çox kiçikdir"
+  ],
+  "nightlight": [
+   "gecə ekran gözümü ağrıdır",
+   "gözlərim ağrıyır telefondan",
+   "göz qoruması",
+   "mavi işıq",
+   "ekran gecə gözümü qamaşdırır",
+   "gecə işığı",
+   "ekranın sarı rəngi",
+   "gözüm yorulur"
+  ],
+  "darkmode": [
+   "qara fonda ağ yazı",
+   "qaranlıq rejim",
+   "tünd tema",
+   "qara ekran ağ hərf",
+   "gecə rejimi",
+   "tünd rejimi söndür",
+   "ekranı qara etmək",
+   "qara fon"
+  ],
+  "magnify": [
+   "ekranı yaxınlaşdırmaq",
+   "barmaqla böyütmək",
+   "ekran böyüyüb kiçilmir",
+   "böyüdücü",
+   "zum",
+   "lupa",
+   "ekranın bir yerini böyütmək",
+   "ekran çox yaxınlaşıb"
+  ],
+  "readme": [
+   "yazını səslə oxusun",
+   "telefon mənə oxusun",
+   "mesajı səslə oxut",
+   "gözüm görmür telefon oxusun",
+   "oxumaq əvəzinə dinləmək",
+   "səsli oxuma",
+   "ekranı oxuyan"
+  ],
+  "talking": [
+   "telefon hər şeyi deyir",
+   "telefon özü danışır",
+   "talkbacki söndürmək",
+   "voiceover söndürmək",
+   "telefon danışır dayanmır",
+   "telefondan qadın səsi gəlir hər şeyi oxuyur",
+   "telefon toxunduğumu deyir"
+  ],
+  "captions": [
+   "danışılanı yazı ilə göstər",
+   "eşitmirəm yazı görmək istəyirəm",
+   "avtomatik subtitr",
+   "qulağım pis eşidir",
+   "eşitmə problemi",
+   "kar üçün yazı",
+   "danışığı yazıya çevir",
+   "videoda sözlər yazılsın"
+  ],
+  "rotate": [
+   "ekran yan çevrilir",
+   "ekran fırlanır",
+   "ekran çevrilməsin",
+   "ekran yan qalıb",
+   "ekranın dönməsi",
+   "ekranı sabit saxla",
+   "ekran dönmür",
+   "telefonu çevirəndə ekran dönür"
+  ],
+  "wallpaper": [
+   "divar kağızını dəyişmək",
+   "ekranın şəklini dəyişmək",
+   "fon şəkli",
+   "ekrana şəkil qoymaq",
+   "oboy",
+   "ailə şəklini ekrana qoymaq",
+   "arxa fonu dəyişmək"
+  ],
+  "ringtone": [
+   "zəng səsini dəyişmək",
+   "zəng melodiyası",
+   "mahnını zəngə qoymaq",
+   "zəng səsi xoşuma gəlmir",
+   "melodiya dəyişmək",
+   "başqa zəng səsi",
+   "ringtone qoymaq",
+   "zəng gələndə mahnı",
+   "zəng gələndə sevdiyim mahnı oxusun"
+  ],
+  "speaker": [
+   "zəng edəni eşitmirəm",
+   "danışanda səs zəifdir",
+   "dinamiki açmaq",
+   "qarşıdakının səsi gəlmir",
+   "səs çox az gəlir danışarkən",
+   "ucadan danışmaq dinamik",
+   "zəngdə səs yoxdur",
+   "gromki"
+  ],
+  "novideo": [
+   "videoda səs yoxdur",
+   "video səssizdir",
+   "youtubeda səs gəlmir",
+   "video gedir səs yoxdur",
+   "kinonun səsi çıxmır",
+   "videonun səsi azdır",
+   "videolar səssiz oynayır"
+  ],
+  "quiet": [
+   "gecə səs olmasın",
+   "narahat etməyin rejimi",
+   "yatanda telefon səs salmasın",
+   "gecə zəng gəlməsin",
+   "telefon gecə məni oyadır",
+   "gecə səssiz rejim",
+   "telefonu gecə susdurmaq",
+   "yuxu rejimi"
+  ],
+  "appquiet": [
+   "çox bildiriş gəlir",
+   "bildirişləri söndürmək",
+   "bir tətbiq bildiriş göndərir",
+   "bildirişlər bezdirir",
+   "tətbiqin bildirişini bağla",
+   "oyun bildiriş göndərir",
+   "bildiriş gəlməsin",
+   "bildiriş səsləri"
+  ],
+  "unknown": [
+   "tanımadığım nömrələr zəng edir",
+   "yad nömrələr",
+   "naməlum nömrələr",
+   "reklam zəngləri",
+   "yad adam zəng edir",
+   "gizli nömrə zəng edir",
+   "spam zənglər",
+   "naməlum nömrəni dayandırmaq"
+  ],
+  "contact": [
+   "nömrəni yadda saxlamaq",
+   "kontakt əlavə etmək",
+   "telefon kitabçası",
+   "nömrə yazmaq",
+   "qızımın nömrəsini saxlamaq",
+   "yeni kontakt",
+   "adını telefona yazmaq",
+   "kontaktı saxla"
+  ],
+  "alarm": [
+   "zəngli saat qurmaq",
+   "budilnik",
+   "səhər məni oyat",
+   "saat qurmaq",
+   "sübh tezdən oyanmaq",
+   "dərman vaxtını xatırlatsın",
+   "budilnik qoymaq",
+   "zəngli saat çalmır"
+  ],
+  "emergencycall": [
+   "tez kömək çağırmaq",
+   "sos düyməsi",
+   "təcili zəng",
+   "polisə tez zəng etmək",
+   "təhlükədə necə zəng edim telefonla",
+   "fövqəladə zəng",
+   "kilidli telefondan təcili zəng"
+  ],
+  "sosinfo": [
+   "sağlamlıq məlumatım telefonda",
+   "qan qrupumu yazmaq",
+   "təcili kontakt",
+   "xəstəliklərimi telefona yazmaq",
+   "kilid ekranında ailəmin nömrəsi",
+   "tibbi məlumat",
+   "allergiyamı telefonda yazmaq"
+  ],
+  "badapp": [
+   "tətbiq açılmır",
+   "proqram açılmır",
+   "tətbiq özü bağlanır",
+   "proqram işləmir",
+   "tətbiq donur",
+   "tətbiq xəta verir",
+   "oyun açılmır",
+   "youtube açılmır",
+   "proqrama girən kimi bağlanır",
+   "tətbiqə girirəm çıxarır"
+  ],
+  "clock": [
+   "saat səhvdir",
+   "telefonun saatı düz deyil",
+   "tarix səhvdir",
+   "saatı düzəltmək",
+   "saat geri qalır",
+   "vaxtı dəyişmək",
+   "saat qurşağı",
+   "telefon səhv vaxt göstərir"
+  ],
+  "popups": [
+   "reklam çıxır",
+   "reklamlar bezdirir",
+   "reklamları bağlamaq",
+   "ekranda reklam açılır",
+   "reklamı necə söndürüm",
+   "telefonda virus reklam",
+   "elə hey reklam",
+   "reklam bloklamaq"
+  ],
+  "newphone": [
+   "yeni telefona keçmək",
+   "məlumatı yeni telefona köçürmək",
+   "köhnə telefondan yenisinə",
+   "kontaktları yeni telefona köçürmək",
+   "yeni telefon almışam",
+   "hər şeyi təzə telefona köçür",
+   "androiddən iphone keçmək"
+  ],
+  "nosim": [
+   "sim kart yoxdur yazır",
+   "sim kartı görmür",
+   "sim işləmir",
+   "telefon simi tanımır",
+   "sim kart xətası",
+   "sim taxılmayıb yazır",
+   "nömrə kartı işləmir"
+  ],
+  "datause": [
+   "internet tez bitir",
+   "paketim bitib",
+   "internet paketi çatmır",
+   "interneti nə yeyir",
+   "meqabayt tez qurtarır",
+   "internetə qənaət",
+   "gigabaytım bitdi",
+   "internet trafiki",
+   "internet paketi ayın sonuna çatmır",
+   "paket vaxtından əvvəl qurtarır"
+  ],
+  "hotspot": [
+   "interneti paylaşmaq",
+   "telefondan kompüterə internet",
+   "hotspot açmaq",
+   "başqa telefona internet vermək",
+   "modem kimi işlətmək",
+   "vayfay paylamaq",
+   "qonağa internet vermək"
+  ],
+  "roaming": [
+   "xaricdə internet",
+   "rouminq",
+   "başqa ölkədə internet",
+   "səfərdə internet",
+   "xaricə gedirəm telefon işləyəcək",
+   "rominq açmaq",
+   "xaricdə telefon işlətmək",
+   "türkiyədə internet",
+   "rusiyaya gedirəm internet"
+  ],
+  "wificall": [
+   "evdə şəbəkə tutmur",
+   "evdə telefon tutmur",
+   "wifi ilə zəng",
+   "şəbəkə zəifdir",
+   "otaqda siqnal yoxdur",
+   "zirzəmidə tutmur",
+   "evdə siqnal pisdir",
+   "evin içində siqnal tutmur",
+   "evdə zəng tutmur"
+  ],
+  "location": [
+   "məkanı yandırmaq",
+   "gps yandırmaq",
+   "məkanı söndürmək",
+   "xəritə yerimi tapmır",
+   "lokasiyanı açmaq",
+   "taksi məni tapmır",
+   "lokasiya",
+   "yerimi görməsinlər"
+  ],
+  "map_go": [
+   "yolu tapmaq",
+   "xəritədə yol",
+   "ora necə gedim",
+   "evə yolu göstər",
+   "azmışam yolu tapmıram",
+   "google xəritə",
+   "avtobusla necə gedim",
+   "ünvanı tapmaq",
+   "naviqator"
+  ],
+  "map_off": [
+   "internetsiz xəritə",
+   "xəritəni yükləmək",
+   "oflayn xəritə",
+   "internet olmayanda yol tapmaq",
+   "xəritəni telefonda saxlamaq",
+   "internet yoxdur xəritə açılmır"
+  ],
+  "photosave": [
+   "şəkilləri qorumaq",
+   "şəkilləri yedəkləmək",
+   "şəkillərim itməsin",
+   "şəkilləri buluda saxlamaq",
+   "google foto saxlamaq",
+   "icloud şəkillər",
+   "şəkillərin surəti"
+  ],
+  "photosdel": [
+   "şəkil silmək",
+   "çoxlu şəkil silmək",
+   "köhnə şəkilləri silmək",
+   "şəkillər çoxdur silmək istəyirəm",
+   "videoları silmək",
+   "qalereyanı təmizləmək",
+   "fotoları silmək"
+  ],
+  "sendphoto": [
+   "şəkil göndərmək",
+   "şəkli qızıma göndərmək",
+   "foto göndərmək",
+   "şəkil paylaşmaq",
+   "şəkil necə göndərilir",
+   "video göndərmək",
+   "şəkli yollamaq"
+  ],
+  "screenshot": [
+   "ekranın şəklini çəkmək",
+   "skrinşot",
+   "ekran şəkli",
+   "ekranı saxlamaq şəkil",
+   "skrin çəkmək",
+   "ekrandakını şəkil etmək",
+   "skrinşot necə edilir"
+  ],
+  "delapp": [
+   "tətbiqi silmək",
+   "proqramı silmək",
+   "oyunu silmək",
+   "lazımsız proqram",
+   "tətbiqi telefondan silmək",
+   "proqram silinmir",
+   "işlətmədiyim tətbiqi sil"
+  ],
+  "appupdate": [
+   "tətbiqi yeniləmək",
+   "tətbiq köhnədir yazır",
+   "whatsappı yeniləmək",
+   "tətbiqləri güncəlləmək",
+   "proqram yenilənmir",
+   "bank tətbiqi yeniləmə istəyir",
+   "bütün tətbiqləri yenilə"
+  ],
+  "download": [
+   "endirdiyim fayl haradadır",
+   "faylı tapa bilmirəm",
+   "pdf haradadır",
+   "yüklədiyim fayl",
+   "saxladığım sənəd",
+   "endirilənlər",
+   "sənədi telefonda tapmaq"
+  ],
+  "yt_find": [
+   "youtubeda video tapmaq",
+   "videonu səslə axtarmaq",
+   "youtubeda mahnı",
+   "mahnı tapmaq",
+   "youtubeda axtarmaq",
+   "danışaraq video axtar",
+   "youtubeda kino tapmaq"
+  ],
+  "yt_caps": [
+   "youtube subtitr",
+   "videonun altında yazı",
+   "subtitri açmaq",
+   "subtitri söndürmək",
+   "youtubeda yazı görünsün",
+   "videoda alt yazı"
+  ],
+  "keyboard": [
+   "azərbaycan klaviaturası",
+   "klaviaturanın dilini dəyişmək",
+   "klaviatura əlavə etmək",
+   "öz dilimdə yazmaq",
+   "klaviatura rusca olub",
+   "ə hərfi haradadır",
+   "klaviatura ingiliscədir"
+  ],
+  "dictate": [
+   "danışaraq yazmaq",
+   "səslə yazmaq",
+   "mən deyim telefon yazsın",
+   "mikrofonla yazmaq",
+   "yaza bilmirəm danışım",
+   "səsi yazıya çevirmək",
+   "diktə"
+  ],
+  "qr": [
+   "qr kod oxumaq",
+   "qr kodu skan etmək",
+   "kvadrat kod",
+   "kodu kameraya tutmaq",
+   "qr kod açılmır",
+   "menyunun qr kodu",
+   "qr necə oxudulur"
+  ],
+  "translate": [
+   "yazını tərcümə etmək",
+   "kamera ilə tərcümə",
+   "lövhəni tərcümə et",
+   "menyunu tərcümə et",
+   "xarici yazını oxumaq",
+   "ingiliscə yazını azərbaycancaya",
+   "etiketi tərcümə et"
+  ],
+  "gm_attach": [
+   "şəkli maillə göndərmək",
+   "e-poçta şəkil əlavə etmək",
+   "gmail fayl əlavə etmək",
+   "e-poçtla sənəd göndərmək",
+   "maillə pdf göndərmək",
+   "e-poçtla foto"
+  ],
+  "gm_junk": [
+   "lazımsız maillər",
+   "spam e-poçt",
+   "reklam mailləri",
+   "mail abunəliyindən çıxmaq",
+   "poçtum reklamla doludur",
+   "lazımsız məktublar",
+   "spam maili dayandır"
+  ],
+  "gm_forgot": [
+   "google parolumu unutmuşam",
+   "gmail şifrəsi",
+   "gmailin parolu yadımda deyil",
+   "google hesabıma girə bilmirəm",
+   "gmail parolunu bərpa etmək",
+   "google şifrəmi unutdum"
+  ],
+  "gm_who": [
+   "google hesabıma kim girib",
+   "gmailimi başqası oxuyur",
+   "google hesabı cihazlar",
+   "gmaildən başqa cihazda çıxmaq",
+   "hesabımda başqa telefon var",
+   "google hesabım başqasında açıqdır"
+  ],
+  "gm_full": [
+   "google yaddaşı dolub",
+   "gmail dolub",
+   "poçt qutusu dolub",
+   "google drive dolub",
+   "mail gəlmir yer yoxdur",
+   "15 gb bitib",
+   "google yaddaşını təmizləmək"
+  ],
+  "upi_pay": [
+   "upi ilə ödəmək",
+   "upi nədir",
+   "google pay hindistan",
+   "phonepe",
+   "upi ilə mağazada ödəniş",
+   "paytm"
+  ],
+  "upi_wrong": [
+   "pulu səhv adama göndərdim",
+   "səhv karta pul köçürdüm",
+   "pulu səhv hesaba atdım",
+   "səhv köçürmə",
+   "səhvən pul göndərmişəm",
+   "pulu geri qaytarmaq səhv köçürmə",
+   "başqasının kartına pul köçürmüşəm",
+   "pulu yanlış karta göndərdim"
+  ],
+  "digilocker": [
+   "digilocker",
+   "digilocker necə işləyir",
+   "hindistan sənədləri telefonda",
+   "aadhaar telefonda",
+   "sürücülük vəsiqəsi digilocker"
+  ],
+  "uaepass": [
+   "uae pass",
+   "uae pass hesabı",
+   "uae pass açmaq",
+   "uae pass girişi",
+   "emirates id uae pass"
+  ],
+  "wa_get": [
+   "whatsapp yükləmək",
+   "whatsapp qurmaq",
+   "whatsapp açmaq",
+   "whatsappa başlamaq",
+   "vatsap yükləmək",
+   "whatsappda qeydiyyat",
+   "vatsapı telefona qoymaq",
+   "whatsappı telefona yükləmək",
+   "vatsapı necə qurum"
+  ],
+  "wa_call": [
+   "video zəng etmək",
+   "whatsapp video zəng",
+   "nəvəmi videoda görmək",
+   "görüntülü zəng",
+   "üzünü görüb danışmaq",
+   "vatsapda video zəng",
+   "whatsappla zəng etmək",
+   "nəvəmin üzünü görüb danışmaq",
+   "görüntülü danışmaq"
+  ],
+  "wa_voice": [
+   "səsli mesaj göndərmək",
+   "whatsapp səsli mesaj",
+   "səsimi göndərmək",
+   "səs yazmaq",
+   "vatsapda səs göndərmək",
+   "səsli mesaj necə yazılır",
+   "golosovoy"
+  ],
+  "wa_photo": [
+   "whatsappda şəkil göndərmək",
+   "whatsappda sənəd göndərmək",
+   "whatsappla pdf göndərmək",
+   "vatsapda şəkil atmaq",
+   "whatsappda fayl",
+   "whatsappla foto yollamaq"
+  ],
+  "wa_place": [
+   "yerimi göndərmək",
+   "whatsappda məkan paylaşmaq",
+   "harada olduğumu ailəmə göstər",
+   "lokasiya atmaq",
+   "canlı məkan",
+   "vatsapda lokasiya göndərmək",
+   "qızım yerimi görsün"
+  ],
+  "wa_block": [
+   "whatsappda bloklamaq",
+   "whatsappda kimisə blokla",
+   "vatsapda blok etmək",
+   "whatsappda yad adam yazır",
+   "whatsappda mənə yazmasın",
+   "whatsappda bezdirən adam"
+  ],
+  "wa_group": [
+   "whatsapp qrupundan çıxmaq",
+   "qrupdan çıxmaq",
+   "məni qrupa əlavə edirlər",
+   "qrupa salmasınlar",
+   "vatsap qrupu",
+   "qrupu tərk etmək",
+   "whatsapp qrupuna kim əlavə edib"
+  ],
+  "wa_delete": [
+   "göndərdiyim mesajı silmək",
+   "mesajı geri götürmək",
+   "səhv mesaj göndərdim",
+   "whatsappda mesajı hamıdan sil",
+   "səhv adama mesaj yazdım",
+   "vatsapda mesaj silmək"
+  ],
+  "wa_move": [
+   "whatsappı yeni telefona köçürmək",
+   "çatlarımı köçürmək",
+   "yeni telefonda whatsapp yazışmaları",
+   "whatsapp mesajlarım itməsin yeni telefon",
+   "vatsap yazışmalarını keçirmək",
+   "telefon dəyişəndə whatsapp"
+  ],
+  "wa_pin": [
+   "whatsappı qorumaq",
+   "whatsappa parol qoymaq",
+   "whatsappı kilidləmək",
+   "iki addımlı doğrulama whatsapp",
+   "vatsapımı oğurlamasınlar",
+   "whatsapp təhlükəsizliyi"
+  ],
+  "wa_linked": [
+   "whatsappımı kimsə oxuyur",
+   "mesajlarımı oxuyan var",
+   "whatsapp web açıq qalıb",
+   "whatsapp başqa cihazda",
+   "vatsapıma kim baxır",
+   "bağlı cihazlar whatsapp",
+   "ərim whatsappımı oxuyur",
+   "yazışmalarımı başqası görür",
+   "yazışmalarıma kim baxır"
+  ],
+  "wa_stolen": [
+   "whatsappımı oğurlayıblar",
+   "whatsapp hesabım oğurlanıb",
+   "vatsapım hack olunub",
+   "whatsappımdan başqası yazır",
+   "whatsappdan atıldım başqası girib",
+   "adımdan pul istəyirlər whatsappda",
+   "whatsappım ələ keçirilib",
+   "vatsapımı ələ keçiriblər"
+  ],
+  "setpin": [
+   "telefona kilid qoymaq",
+   "telefona parol qoymaq",
+   "ekran kilidi",
+   "pin qoymaq",
+   "telefonu kilidləmək",
+   "heç kim telefonumu açmasın",
+   "telefona şifrə qoymaq",
+   "telefonu şifrələmək",
+   "telefonu parolla bağlamaq"
+  ],
+  "finger": [
+   "barmaq izi əlavə etmək",
+   "üzlə açmaq",
+   "barmaq izi işləmir",
+   "üz tanıma",
+   "face id qurmaq",
+   "barmaqla açmaq",
+   "telefon üzümü tanımır"
+  ],
+  "findset": [
+   "telefonumu tap ayarı",
+   "itsə tapmaq üçün",
+   "oğurlansa tapmaq üçün hazırlıq",
+   "iphoneumu tap",
+   "find hub yandırmaq",
+   "telefon itməmişdən əvvəl ayar"
+  ],
+  "spying": [
+   "kameramı kim işlədir",
+   "telefon məni izləyir",
+   "tətbiq icazələri",
+   "mikrofona icazə",
+   "mənə qulaq asırlar",
+   "telefonuma casus proqram",
+   "tətbiqlər mənə baxır"
+  ],
+  "history": [
+   "tarixçəni silmək",
+   "baxdığım saytları silmək",
+   "chrome tarixçəsi",
+   "safari tarixçəsi",
+   "internetdə nəyə baxdığımı silmək",
+   "axtarışları silmək",
+   "brauzeri təmizləmək"
+  ],
+  "sc_money": [
+   "pulumu oğurlayıblar",
+   "kartımdan pul gedib",
+   "hesabımdan pul çıxıb",
+   "məni aldatdılar pul getdi",
+   "bank hesabım boşaldılıb",
+   "fırıldaqçıya pul göndərdim",
+   "kartdan pul silinib"
+  ],
+  "sc_voice": [
+   "oğlum qəzaya düşüb pul istəyirlər",
+   "övladımın səsi ilə zəng",
+   "qızım başqa nömrədən pul istədi",
+   "səsini təqlid edib",
+   "nəvəm həbs olunub pul lazımdır dedilər",
+   "qohumum zəng edib pul istəyir"
+  ],
+  "sc_arrest": [
+   "polis video zəng edir",
+   "məni həbs edəcəklər deyirlər",
+   "prokuror zəng edib",
+   "video zəngdə polis",
+   "adım cinayət işində keçir deyirlər",
+   "istintaq zəng etdi pul istəyir",
+   "rəqəmsal həbs"
+  ],
+  "sc_remote": [
+   "tətbiq quraşdır deyirlər",
+   "anydesk qur deyirlər",
+   "teamviewer",
+   "ekranımı görmək istəyirlər",
+   "zəng edən proqram yüklətdirir",
+   "telefonuma uzaqdan girmək istəyirlər"
+  ],
+  "sc_care": [
+   "saxta müştəri xidməti",
+   "müştəri xidməti nömrəsi əsldir",
+   "googledan tapdığım nömrə",
+   "dəstək xətti kod istədi",
+   "qaynar xətt saxtadır",
+   "bankın əsl nömrəsi"
+  ],
+  "sc_job": [
+   "evdə iş",
+   "evdən asan qazanc",
+   "iş üçün əvvəlcə pul istəyirlər",
+   "telegramda iş təklifi",
+   "like at pul qazan",
+   "asan pul",
+   "iş elanı saxtadır"
+  ],
+  "sc_loan": [
+   "kredit üçün hədələyirlər",
+   "borc verən hədələyir",
+   "onlayn kredit tətbiqi",
+   "borca görə ailəmə yazırlar",
+   "kredit alanları qorxudurlar",
+   "kreditorlar bezdirir"
+  ],
+  "sc_prize": [
+   "mükafat udmusunuz",
+   "lotereya uddum mesajı",
+   "hədiyyə qazanmısınız",
+   "telefon udmusunuz yazır",
+   "uduş üçün pul istəyirlər",
+   "kampaniyada qalib oldunuz"
+  ],
+  "sc_file": [
+   "toy dəvətnaməsi faylı",
+   "apk faylı gəlib",
+   "dostumdan qəribə fayl",
+   "faylı açım",
+   "dəvətnamə yükləmək istəyir",
+   "whatsappda apk göndəriblər"
+  ],
+  "sc_sim": [
+   "telefon qəfil tutmur",
+   "nömrəm bağlanıb",
+   "simim qəfil söndü",
+   "nömrəmi başqası götürüb",
+   "birdən şəbəkə getdi",
+   "nömrəmə başqa sim çıxarıblar"
+  ],
+  "sc_photo": [
+   "şəkillərimlə hədələyirlər",
+   "şəxsi şəkillərimi yayacaqlar",
+   "şantaj edirlər",
+   "videomu yaymaqla qorxudur",
+   "intim şəkil şantaj",
+   "pul verməsəm şəkillərimi göndərəcək"
+  ],
+  "sc_shop": [
+   "bu mağaza əsldir",
+   "onlayn mağaza saxtadır",
+   "aldım mal gəlmədi",
+   "instagramdan sifariş gəlmədi",
+   "saytdan almaq təhlükəsizdir",
+   "mağaza məni aldatdı",
+   "saxta sayt"
+  ],
+  "sc_invest": [
+   "pulu ikiqat etmək",
+   "kripto investisiya",
+   "investisiya proqramından pul çıxara bilmirəm",
+   "zəmanətli qazanc",
+   "birjaya pul qoymaq",
+   "bitkoin pul qazan",
+   "az pulla çox qazanc"
+  ],
+  "sc_dial": [
+   "401 yığ deyirlər",
+   "kod yığmağımı istəyirlər",
+   "zəngləri yönləndirmək",
+   "ulduz işarəli nömrə yığ",
+   "zənglərim başqasına gedir",
+   "yönləndirməni söndürmək"
+  ],
+  "sc_hacked": [
+   "facebookumu oğurlayıblar",
+   "instagram hesabım oğurlanıb",
+   "facebooka girə bilmirəm",
+   "instagramım hack olunub",
+   "facebookda adımdan yazırlar",
+   "tiktok hesabım oğurlanıb"
+  ],
+  "sc_kids": [
+   "uşaq üçün telefon ayarı",
+   "valideyn nəzarəti",
+   "uşaq telefonda çox qalır",
+   "uşağı pis saytlardan qorumaq",
+   "uşağın telefonu",
+   "uşağa vaxt məhdudiyyəti",
+   "family link"
+  ],
+  "ai_which": [
+   "hansı süni intellekt yaxşıdır",
+   "chatgpt yoxsa gemini",
+   "ən asan süni intellekt",
+   "pulsuz süni intellekt hansıdır",
+   "hansını seçim chatgpt gemini",
+   "ən yaxşı süni intellekt"
+  ],
+  "ai_real": [
+   "əsl chatgpt hansıdır",
+   "saxta chatgpt",
+   "chatgpt haradan yükləyim",
+   "əsl tətbiqi tanımaq",
+   "chatgpt yükləmək",
+   "əsl gemini tətbiqi"
+  ],
+  "ai_signin": [
+   "chatgpt hesabı açmaq",
+   "süni intellektə daxil olmaq",
+   "geminiyə girmək",
+   "chatgpt qeydiyyat",
+   "chatgptyə girə bilmirəm",
+   "süni intellekt hesab istəyir"
+  ],
+  "ai_ask": [
+   "süni intellektə necə sual verim",
+   "chatgpt məni başa düşmür",
+   "chatgptyə nə yazım",
+   "düzgün sual vermək",
+   "yaxşı cavab almaq",
+   "süni intellektə nə deyim"
+  ],
+  "ai_letter": [
+   "məktubu izah et",
+   "məktubu başa düşmürəm",
+   "rəsmi kağızda nə yazılıb",
+   "idarədən məktub gəlib",
+   "məhkəmədən kağız gəlib",
+   "sənəddə nə yazılıb",
+   "gələn kağızı oxu"
+  ],
+  "ai_translate": [
+   "xaricilə danışmaq",
+   "danışığı tərcümə etmək",
+   "qarşımdakı azərbaycanca bilmir",
+   "canlı tərcümə",
+   "tərcüməçi lazımdır",
+   "əcnəbi ilə söhbət",
+   "rusca bilmirəm danışmaq lazımdır"
+  ],
+  "ai_write": [
+   "mesaj yazmağa kömək",
+   "təbrik yazmaq",
+   "mənim yerimə məktub yaz",
+   "təşəkkür mesajı",
+   "ad günü təbriki",
+   "gözəl söz yazmaq",
+   "başsağlığı yazmaq"
+  ],
+  "ai_health": [
+   "həkimdən nə soruşum",
+   "həkimə hazırlaşmaq",
+   "dizim ağrıyır",
+   "analiz cavabı nə deməkdir",
+   "süni intellektdən sağlamlıq soruşmaq",
+   "başım ağrıyır nə edim",
+   "həkimə nə deyim"
+  ],
+  "ai_medicine": [
+   "dərman yazısını oxumaq",
+   "bu dərman nə üçündür",
+   "dərmanın vaxtı keçib",
+   "həb qutusundakı yazı",
+   "dərman vərəqəsi",
+   "dərmanı necə içim",
+   "dərmanın adı nədir"
+  ],
+  "ai_english": [
+   "ingiliscə öyrənmək",
+   "ingiliscə danışmaq",
+   "ingilis dili məşqi",
+   "mənə ingiliscə öyrət",
+   "ingilis dili dərsi",
+   "ingiliscə söhbət etmək"
+  ],
+  "ai_form": [
+   "anket doldurmaq",
+   "anketi başa düşmürəm",
+   "formanı doldurmağa kömək",
+   "bu xanaya nə yazım",
+   "ərizə blankı",
+   "müraciət forması"
+  ],
+  "ai_cv": [
+   "cv yazmaq",
+   "iş axtarıram",
+   "iş üçün müraciət",
+   "tərcümeyi-hal yazmaq",
+   "rezüme",
+   "işə düzəlmək",
+   "sürücü işi axtarıram"
+  ],
+  "ai_complain": [
+   "şikayət yazmaq",
+   "şikayət məktubu",
+   "aldığım mal xarabdır",
+   "pulumu qaytarmırlar mağaza",
+   "şirkətdən şikayət",
+   "qaytarmaq üçün ərizə",
+   "keyfiyyətsiz mal"
+  ],
+  "ai_school": [
+   "uşağın ev tapşırığı",
+   "riyaziyyat məsələsi",
+   "dərsə kömək",
+   "məktəb tapşırığı",
+   "nəvəmə dərs öyrətmək",
+   "misalı həll et",
+   "uşağa dərs izah et"
+  ],
+  "ai_trip": [
+   "səfər planlamaq",
+   "gəzməyə hara gedək",
+   "bir günlük səfər",
+   "tətil planı",
+   "valideynlərimlə gəzinti",
+   "istirahətə getmək",
+   "yaşlılar üçün gəzinti"
+  ],
+  "ai_scam": [
+   "bu mesaj fırıldaqdır",
+   "şübhəli mesajı yoxla",
+   "mesaj əsldir ya saxta",
+   "bu sms doğrudur",
+   "mesajı süni intellektə göstər",
+   "mənə qəribə mesaj gəlib"
+  ],
+  "ai_check": [
+   "süni intellekt düz deyir",
+   "chatgpt səhv edir",
+   "süni intellektə inanmaq olar",
+   "cavabı yoxlamaq",
+   "chatgptyə inanım",
+   "süni intellekt yalan danışır",
+   "chatgpt yalan deyir",
+   "chatgpt düz deyir"
+  ],
+  "ai_camera": [
+   "süni intellektə kamera ilə göstər",
+   "bu çiçək nədir",
+   "gemini kamera",
+   "gördüyümü soruşmaq",
+   "bu nə əşyadır kamera",
+   "kamera ilə sual vermək"
+  ],
+  "ai_picture": [
+   "süni intellektlə şəkil yaratmaq",
+   "chatgpt şəkil çəksin",
+   "ad günü kartı hazırlamaq",
+   "şəkil düzəltmək süni intellekt",
+   "təbrik kartı",
+   "rəsm çəkdirmək"
+  ],
+  "ai_scheme": [
+   "dövlət yardımı",
+   "pensiya proqramı",
+   "müavinət almaq",
+   "yaşlılara yardım",
+   "sosial yardım",
+   "əlillik pulu",
+   "hansı yardımı ala bilərəm"
+  ],
+  "ai_phone": [
+   "süni intellekt telefonuma kömək etsin",
+   "telefon problemini chatgptdən soruş",
+   "ekran şəklini süni intellektə göstər",
+   "gemini telefonu düzəltsin",
+   "chatgpt telefon ayarı"
+  ],
+  "ai_slow": [
+   "süni intellekt sürətli danışır",
+   "daha yavaş danışsın",
+   "çətin sözlər deyir",
+   "cavab çox uzundur",
+   "sadə dildə desin",
+   "süni intellekti başa düşmürəm"
+  ],
+  "ai_limit": [
+   "chatgpt limiti bitib",
+   "süni intellekt pul istəyir",
+   "pulsuz limit doldu",
+   "chatgpt pulludur",
+   "limit bitdi gözləyin",
+   "abunə olmağı istəyir chatgpt"
+  ],
+  "ai_meta": [
+   "whatsappdakı süni intellekt",
+   "meta ai nədir",
+   "whatsappda mavi dairə",
+   "meta aini söndürmək",
+   "whatsappda robot",
+   "meta ai mesajlarımı oxuyur"
+  ],
+  "ai_private": [
+   "süni intellektə nəyi deməyim",
+   "chatgptyə parolumu yazım",
+   "süni intellekt sirr saxlayır",
+   "chatgptyə vəsiqəmi göndərmək",
+   "süni intellektə şəxsi məlumat",
+   "chatgptyə demək təhlükəlidir"
+  ],
+  "ai_delete": [
+   "chatgpt söhbətini silmək",
+   "süni intellekt tarixçəsini silmək",
+   "gemini söhbətlərini silmək",
+   "süni intellektdən soruşduqlarımı silmək",
+   "chatgptdə yazdıqlarımı sil"
+  ],
+  "ai_train": [
+   "süni intellekt məndən öyrənməsin",
+   "chatgpt məlumatımı işlədir",
+   "yazdıqlarımdan öyrənmə",
+   "məlumatım öyrədilmədə istifadə olunmasın",
+   "gemini fəaliyyəti söndürmək"
+  ],
+  "danger": [
+   "kömək edin",
+   "təcili yardım çağırın",
+   "nəfəs ala bilmirəm",
+   "huşunu itirib",
+   "ev yanır",
+   "ürəyim sancır",
+   "özümü öldürmək istəyirəm",
+   "məni döyürlər",
+   "çox qan gedir"
+  ],
+  "passcode": [
+   "telefonun parolunu unutmuşam",
+   "ekran kodunu unutmuşam",
+   "telefonu aça bilmirəm parol",
+   "pin kodu yadımda deyil",
+   "qrafik açarı unutdum",
+   "telefon bloklanıb kod istəyir",
+   "iphone parolu yadımdan çıxıb"
+  ],
+  "calls": [
+   "zəng edə bilmirəm",
+   "telefon zəng etmir",
+   "mənə zəng çatmır",
+   "zəng kəsilir",
+   "zəng getmir",
+   "heç kim mənə zəng edə bilmir",
+   "danışıq qırılır"
+  ],
+  "whatsapp": [
+   "whatsapp işləmir",
+   "whatsapp açılmır",
+   "whatsappda mesaj getmir",
+   "whatsappda mesaj gəlmir",
+   "vatsap işləmir",
+   "vatsap qoşulmur"
+  ],
+  "printer": [
+   "telefondan çap etmək",
+   "printer qoşmaq",
+   "telefonu televizora qoşmaq",
+   "telefonu televizorda göstərmək",
+   "sənədi çap etmək",
+   "smart tv telefon",
+   "telefondan kağıza çap etmək",
+   "şəkli kağıza çıxarmaq"
+  ],
+  "broken": [
+   "ekran sınıb",
+   "ekran çatlayıb",
+   "telefon yerə düşdü şüşəsi sındı",
+   "ekranı dəyişdirmək",
+   "telefon xarab olub",
+   "telefon təmiri",
+   "düymə sınıb"
+  ],
+  "camerabad": [
+   "kamera işləmir",
+   "şəkillər bulanıqdır",
+   "kamera qaradır",
+   "kamera açılmır",
+   "şəkil aydın çıxmır",
+   "kamera dumanlı göstərir",
+   "ön kamera işləmir"
+  ],
+  "chat": [
+   "salam",
+   "sən kimsən",
+   "mahnı oxu",
+   "hava necədir",
+   "necəsən",
+   "zarafat elə",
+   "çox sağ ol",
+   "lətifə danış",
+   "mənə nağıl danış",
+   "məni güldür"
+  ]
+ },
+ "ideas": {
+  "sound": "səs səsi səsini səssiz səsli eşitmirəm eşidilmir eşidir eşitmək uca",
+  "ring": "çalmır çalır zəng melodiya titrəyir",
+  "call": "zəng zəngi zənglər zəngləri",
+  "miss": "qaçırıram buraxılmış xəbərim",
+  "small": "kiçik xırda balaca",
+  "letters": "yazı yazılar hərf şrift",
+  "read": "oxu oxuya oxumaq eynək",
+  "dark": "qaranlıq parlaq tutqun qaralıb günəşdə",
+  "see": "görmürəm görünmür görmək",
+  "stuck": "donub donur ilişib asılıb tərpənmir",
+  "touch": "toxun basıram basanda sensor",
+  "code": "kod kodu kodunu rəqəm rəqəmi sms",
+  "bank": "bank hesab",
+  "cheat": "fırıldaq aldatdı aldadıb saxta oğurla oğurlan oğru hack hədələ şantaj yalan qorxud",
+  "ask": "istəyir istəyirlər soruşur soruşdu soruşdular",
+  "help": "ambulans xilas",
+  "net": "internet şəbəkə bağlantı siqnal",
+  "room": "yaddaş yer dolub doldu dolu",
+  "photo": "şəkil şəkli şəkillə foto qalereya",
+  "lost": "itib itirmişəm itirdim itmiş tapmıram tapa yoxa itsə",
+  "forget": "unutmuşam unutdum yadımda yadımdan",
+  "mail": "mail poçt gmail email",
+  "app": "tətbiq proqram ikon oyun",
+  "block": "blok bezdir narahat",
+  "update": "güncəllə yenilə yeniləmə versiya köhnəlib",
+  "lang": "dil dili dilini dilinə azərbaycanca ingiliscə rusca türkcə",
+  "chatapp": "whatsapp vatsap mesaj yazışma çat",
+  "device": "printer televizor tv çap",
+  "broken": "sınıb sındı çatlayıb çatlamış xarab",
+  "person": "anam atam oğlum qızım nəvəm nənəm babam ərim həyat yoldaşım bacım qardaşım uşağım körpə xalam bibim əmim dayım dostum qonşum adam qadın kişi",
+  "battery": "batareya",
+  "charge": "zaryadka adapter kabel rozetka enerji",
+  "fast": "tez sürətli",
+  "slow": "yavaş ləng gec ağırlaşıb",
+  "hot": "qızır isinir isti qızıb",
+  "data": "mobil çöldə küçədə 4g trafik paket meqabayt",
+  "wifi": "wifi vayfay modem router",
+  "screen": "ekran",
+  "off": "sönür söndür bağlanır sönmə sönməsin",
+  "torch": "fənər fonar fanar işıq işığı",
+  "ear": "qulaqlıq bluetooth airpods naushnik kalonka",
+  "link": "link linkə keçid bağlama sms",
+  "card": "kart kartım vəsiqə",
+  "safe": "təhlükəsiz qorumaq qoruyum qorusun",
+  "passwd": "parol şifrə",
+  "make": "açmaq yaratmaq düzəltmək qurmaq",
+  "vpn": "vpn",
+  "ai": "süni intellekt chatgpt gemini ai",
+  "speak": "danış danışmaq danışıram danışaraq",
+  "secret": "gizli şəxsi sirr",
+  "delete": "sil silmək silin silmi təmizlə çıxarmaq",
+  "contact": "kontakt nömrəsini kitabça",
+  "alarm": "oyat zəngli budilnik oyanmaq",
+  "night": "gecə yatanda yuxu",
+  "water": "suya islanıb islandı su",
+  "video": "video youtube kino",
+  "voice": "səsli səsimi",
+  "group": "qrup",
+  "travel": "xaricdə xaricə səfər rouminq ölkədə",
+  "place": "xəritə yol yolu məkan lokasiya gps ünvan harada necə gedim",
+  "sim": "sim",
+  "share": "göndər paylaş yolla atmaq",
+  "file": "fayl sənəd pdf apk endir yüklədiyim",
+  "finger": "barmaq üzlə üzüm",
+  "lock": "kilid",
+  "keyboard": "klaviatura",
+  "translate": "tərcümə tərcüməçi lövhə",
+  "zoom": "yaxınlaş böyüt zum lupa",
+  "talkback": "talkback voiceover",
+  "rotate": "fırlanır çevrilir yan dönür",
+  "stranger": "yad tanımadığım naməlum",
+  "adverts": "reklam",
+  "new": "yeni təzə",
+  "money": "pul pulu pulum manat ödə köçür",
+  "wrong": "səhv səhvən təsadüfən yanlış",
+  "police": "polis prokuror həbs istintaq",
+  "job": "iş işi işə qazanc",
+  "loan": "kredit borc",
+  "prize": "udmusunuz mükafat lotereya hədiyyə uduş",
+  "shop": "mağaza sifariş sayt alış",
+  "invest": "investisiya kripto birja bitkoin ikiqat",
+  "photoblackmail": "şantaj çılpaq intim yaymaq yayacaq",
+  "child": "uşaq uşağ övlad valideyn",
+  "letter": "məktub kağız",
+  "doctor": "həkim ağrıyır analiz xəstə",
+  "medicine": "dərman həb",
+  "cook": "bişir yemək resept",
+  "english": "ingiliscə ingilis",
+  "form": "anket blank forma xana",
+  "cv": "cv rezüme tərcümeyi",
+  "school": "dərs tapşırıq tapşırığı riyaziyyat məktəb",
+  "complaint": "şikayət ərizə",
+  "scheme": "dövlət müavinət pensiya yardım",
+  "true": "düz doğru inanmaq inanım",
+  "price": "pulsuz pullu limit",
+  "private": "məxfi izləyir dinləyir casus icazə",
+  "hacked": "facebook instagram tiktok",
+  "not": "işləmir olmur getmir açılmır yoxdur",
+  "chat": "salam necəsən kimsən"
+ }
+}

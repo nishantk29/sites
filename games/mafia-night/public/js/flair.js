@@ -4,7 +4,7 @@
 // It sits in one red box with the hub's 3px ink outline and hard shadow: the single accent shape in the header.
 export const mafiaMarkSvg = (cls = 'mafia-mark') => `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 3L29 27H19Z"/><rect x="14" y="27" width="20" height="4" rx="2"/><rect x="21" y="31" width="6" height="14" rx="3"/></svg>`;
 
-// The home header: the mark box, then the name in Geist. No display face, no drips, no animation.
+// The home header: the mark box, then the name in Rubik. No display face, no drips, no animation.
 export const wordmark = () => `<span class="mark-box" aria-hidden="true">${mafiaMarkSvg()}</span><span class="wordmark-text">Mafia Night</span>`;
 
 // A short splatter behind the "Killed" card: a burst, a few spots and two runs. ~1s, transform and opacity.

@@ -2,14 +2,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildArmy, poseAt } from '../public/js/engine/timeline.js';
-import { view, project } from '../public/js/engine/camera.js';
-import { UNITS, BATTERIES, CHAPTERS, DURATION } from '../public/js/malta/battle.js';
-import { heightAt } from '../public/js/malta/harbour.js';
+import { UNITS, BATTERIES, DURATION, PACE, nightAt } from '../public/js/malta/battle.js';
 import { DO, stepTable, stepsAt } from '../public/js/malta/limbs.js';
 import { HITS, RUINS, TOPS, buildWorks, stands } from '../public/js/malta/works.js';
 import { ASSAULTS, makeCrowd } from '../public/js/malta/crowd.js';
-import { GUNS, sinceShot } from '../public/js/malta/smoke.js';
-import { VIEWS, viewAt } from '../public/js/malta/views.js';
+import { GUNS, layStones, makeSmoke, sinceShot } from '../public/js/malta/smoke.js';
+import { makeScenes } from '../public/js/malta/scenes.js';
+import { makeSteady } from '../public/js/malta/steady.js';
+import { eyeAt } from '../public/js/malta/views.js';
+import { BRAND } from '../public/js/malta/beasts.js';
+import { carve } from '../public/js/malta/near.js';
+import { TOWER } from '../public/js/malta/battle.js';
 
 buildWorks(); // fills TOPS, the places along the walls
 const army = buildArmy(UNITS), unit = (id) => army.find((u) => u.id === id);
@@ -52,14 +55,46 @@ test('guns fire only inside the spans the battle gives them', () => {
   }
 });
 
-test('what a step speaks of is on the picture, on a phone and on a small one', () => {
-  const seen = (t, x, z, aspect) => { const p = project(view(viewAt(t), aspect).viewProj, x, heightAt(x, z) + 0.6, z); return p && p[0] > 0 && p[0] < 1 && p[1] > 0 && p[1] < 1; };
-  const told = [[2, 'fleet'], [71, 'fleet'], [76, 'boats'], [80.5, 'littleRelief'], [86, 'boats'], [90, 'boats'], [93.5, 'hasan'], [97, 'tenBoats'], [112, 'janissaries'], [115.5, 'mdina'], [128, 'janissaries'], [147.8, 'sipahis'], [152, 'janissaries'], [157, 'fleet'], [163, 'sortie']];
-  for (const [t, id] of told) { const p = poseAt(unit(id).keys, t); for (const aspect of [390 / 344, 375 / 220]) assert.ok(seen(t, p.x, p.z, aspect), `${id} is off the picture at ${t}s`); }
+test('nobody near the reader jumps from one job, place or facing to another, and nobody sprints past him', () => {
+  layStones();
+  const steady = makeSteady(), e = {}, most = { place: 0.3, turn: 0.32, gait: 0.35, job: 0.12, fall: 0.35 }; let men, was = new Map(), leg = -1, clock = 0, seen = 0, changes = 0;
+  const no = () => {}, far = (x, z) => Math.hypot(x - e.x, z - e.z), cast = { close: (x, z, d) => far(x, z) < Math.min(d, 26), depth: far, prop: no, puff: no, glow: no, blaze: no, torch: no, shot: no,
+    man(kind, x, y, z, turn, size, what, beat, gait, { id = 0, fall = 0 } = {}) {
+      const dx = x - e.x, dz = z - e.z, d = Math.hypot(dx, dz); if (!id || kind === 'rider' || kind === 'bearer' || d > 20 || (dx * Math.sin(e.look) + dz * Math.cos(e.look)) / d < 0.7) return;
+      const m = steady.man(id, x, y, z, turn, what, beat, gait); men.set(`${kind} ${id}`, { x: m.x, z: m.z, turn: m.turn, gait: m.gait, what, old: m.old, mix: m.mix, fall });
+    } };
+  const people = makeCrowd(army, cast), scenes = makeScenes(cast), smoke = makeSmoke(cast), share = (m, job) => (m.what === job ? 1 - m.mix : 0) + (m.old === job ? m.mix : 0);
+  for (const [from, to] of [[10.6, 27], [38.6, 41.4], [48, 58], [60, 69], [92, 95], [103, 118], [119, 156]]) {
+    was = new Map();
+    for (let t = from; t < to; t += (PACE.find((p) => t >= p.t0 && t < p.t1)?.rate ?? 1) / 30) {
+      clock += 1 / 30; eyeAt(t, e); men = new Map(); steady.begin(t, clock); people(t, clock); scenes(t, clock, nightAt(t)); smoke(t, clock); seen += men.size;
+      if (e.leg !== leg) { was = new Map(); leg = e.leg; }
+      for (const [who, b] of men) {
+        const a = was.get(who); if (!a) continue; if (a.what !== b.what) changes++;
+        const by = { place: Math.hypot(a.x - b.x, a.z - b.z), turn: Math.abs(a.turn - b.turn), gait: Math.abs(a.gait - b.gait), job: Math.abs(share(a, b.what) - share(b, b.what)), fall: Math.abs(a.fall - b.fall) };
+        for (const k in most) assert.ok(by[k] <= most[k], `${who} at ${t.toFixed(2)}s: ${k} changes by ${by[k].toFixed(2)} at once`);
+      }
+      was = men;
+    }
+  }
+  assert.ok(seen > 5e4 && changes > 500, `${seen} men looked at, ${changes} changes of job`);
 });
 
-test('the camera path covers every step and stays near the ground', () => {
-  VIEWS.reduce((a, b) => (assert.ok(b[0] >= a[0]), b));
-  assert.equal(VIEWS[0][0], 0); assert.equal(VIEWS.at(-1)[0], DURATION);
-  for (const c of CHAPTERS) if (c.t < 24 || c.t > 69) assert.ok(VIEWS.some(([t, , , dist]) => t === c.t && dist <= 30), `${c.title} opens close to its men`);
+test('a man who walks is drawn where he is, not behind it, and one who is set down elsewhere runs there', () => {
+  const steady = makeSteady(); let m;
+  for (let i = 0; i < 90; i++) { steady.begin(i / 30, i / 30); m = steady.man(1, i < 30 ? 0 : ((i - 30) / 30) * 4, 0, 0, 0, DO.march, i, 1); }
+  assert.ok(Math.abs(m.x - (59 / 30) * 4) < 0.05, `lags by ${((59 / 30) * 4 - m.x).toFixed(2)}`);
+  let was = m.x, far = 0;
+  for (let i = 90; i < 150; i++) { steady.begin(i / 30, i / 30); m = steady.man(1, 11, 0, 0, 0, DO.fight, i, 0); far = Math.max(far, Math.abs(m.x - was)); was = m.x; }
+  assert.ok(far < 0.3 && Math.abs(m.x - 11) < 0.05, `${far.toFixed(2)} at once, ends at ${m.x.toFixed(2)}`);
+});
+
+test('a rider’s torch burns at the end of a stick he is holding', () => {
+  const { v } = carve('bearer'); let top = null, hand = false;
+  for (let i = 0; i < v.length; i += 12) {
+    if (!top || v[i + 1] > top[1]) top = [v[i], v[i + 1], v[i + 2]];
+    if (Math.hypot(v[i] - 0.13, v[i + 1] - 1.36, v[i + 2] + 0.19) < 0.06 && v[i + 10] === 17) hand = true;
+  }
+  assert.ok(Math.hypot(top[0] - BRAND[0], top[1] - BRAND[1], top[2] - BRAND[2]) < 0.05, `the stick ends at ${top.map((n) => n.toFixed(2))}`);
+  assert.ok(hand, 'his hand is round it');
 });

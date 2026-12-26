@@ -115,5 +115,5 @@ export function makeFlow(count, path = gasPath, seed = 7) {
     heads.changed();
     if (trail) trail.changed();
   }
-  return { mesh, material: mat, heads, trail, update };
+  return { path, mesh, material: mat, heads, trail, update };
 }

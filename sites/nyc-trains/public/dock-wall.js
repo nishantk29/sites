@@ -13,7 +13,7 @@ export async function dockWall(box, dock) {
   laid.set(dock.id, { key, canvas });
   try {
     const { tileWall } = await import('./wall/wall.js');
-    await document.fonts.load('100px "Chau Philomene One"');
+    await document.fonts.load('100px "Righteous"');
     const wall = await tileWall(canvas, { name: String(bikes), night: dark(), dock: { bikes, electric: dock.e, free: dock.free } });
     was?.wall?.destroy();
     if (!wall) { canvas.remove(); return; }

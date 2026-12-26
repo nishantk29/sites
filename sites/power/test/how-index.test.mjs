@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { redirectFor } from '../../../scripts/static-rules.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(here, '../public');
@@ -92,7 +93,7 @@ test('the dead atb.nrel.gov address and the hand-copied Lazard figures are gone'
 
 test('the home page shows the five parts in order, each with a way in, and has one primary button', () => {
   const home = read('index.html');
-  assert.deepEqual([...home.matchAll(/<li class="part" id="([a-z]+)"/g)].map((m) => m[1]), ['make', 'move', 'keep', 'pay', 'run']);
+  assert.deepEqual([...home.matchAll(/<section class="band" id="([a-z]+)"/g)].map((m) => m[1]), ['make', 'move', 'keep', 'pay', 'run']);
   for (const h of ['/how/', '/grid/', '/keep/', '/cost/compare/', '/cost/', '/cost/invest/', '/run/']) assert.ok(home.includes(`href="${h}"`), h);
   assert.equal([...home.matchAll(/nk-btn--primary/g)].length, 1);
 });
@@ -151,15 +152,10 @@ test('every plant picture sits on a colour of its own, in light and dark', () =>
   assert.equal([...read('cost/compare/index.html').matchAll(/<li class="plant"[^>]*data-tint="/g)].length, 7, 'prices');
 });
 
-test('the old Prices address goes to the home page, where the prices are now', async () => {
-  const { default: worker } = await import('../src/worker.js');
-  const env = { ASSETS: { fetch: async () => new Response('page') } };
-  for (const p of ['/prices', '/prices/', '/prices/index.html']) {
-    const res = await worker.fetch(new Request(`https://power.hatethespurs.com${p}`), env);
-    assert.equal(res.status, 302, p);
-    assert.equal(res.headers.get('location'), 'https://power.hatethespurs.com/', p);
-  }
-  assert.equal((await worker.fetch(new Request('https://power.hatethespurs.com/pricesx'), env)).status, 200);
+test('the old Prices address goes to the home page, where the prices are now', () => {
+  const pub = fileURLToPath(new URL('../public/', import.meta.url));
+  for (const p of ['/prices', '/prices/', '/prices/index.html']) assert.deepEqual(redirectFor(pub, p), { status: 302, to: '/' }, p);
+  assert.equal(redirectFor(pub, '/pricesx'), null);
 });
 
 // The sign-off is set in Power's heading face here, not the serif the other footers use (owner's choice).

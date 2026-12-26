@@ -1,6 +1,6 @@
 # Imposter Night design
 
-Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root. The look is the hub's **flat paper**: warm paper ground, ink type, 3px ink outlines, hard offset ink shadows with no blur, and one accent. `games/hub/DESIGN.md` is the reference.
+Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Rubik font here; run `npm run sync-kit` from the repo root. The look is the hub's **flat paper**: warm paper ground, ink type, 3px ink outlines, hard offset ink shadows with no blur, and one accent. `games/hub/DESIGN.md` is the reference.
 
 ## What this game sets
 
@@ -8,7 +8,7 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 | --- | --- |
 | `--f-accent` | `#D81E78` (magenta, with white text; a fill only: the imposter card, the room code card, the timer bar, a picked option) |
 | `--f-on-accent` | `#1B1A17` (ink on the accent, 5.6:1) |
-| `--f-display-font` | `"Geist"` |
+| `--f-display-font` | `"Rubik"` |
 | `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`. Follows the phone, no toggle |
 
 Also set, as the hub does: `--f-line`, `--f-danger`, `--paper-2` and `--muted`. The accent is pink so it stays clear of every other box on the hub shelf (the test checks the colour distance).
@@ -35,7 +35,7 @@ Presses (120ms in, 90ms out, scale .97, one ease), and one arrival per new scree
 
 ## Accessibility
 
-Text is 4.5:1 or better in light and dark (`test/design.test.js`). Taps are at least 44px. Focus rings are 3px ink. The canvas is focusable: in sticker mode the arrow keys move the sticker and Enter places it. "Read the drawing as text" describes every mark by position. Status text is `role="status"`; errors are `role="alert"`. Names are inserted as text, never HTML. Every non-ASCII character is checked against Geist's glyphs.
+Text is 4.5:1 or better in light and dark (`test/design.test.js`). Taps are at least 44px. Focus rings are 3px ink. The canvas is focusable: in sticker mode the arrow keys move the sticker and Enter places it. "Read the drawing as text" describes every mark by position. Status text is `role="status"`; errors are `role="alert"`. Names are inserted as text, never HTML. Every non-ASCII character is checked against Rubik's glyphs.
 
 ## Exceptions
 
@@ -53,3 +53,7 @@ Imposter Night wears the games' table look (`public/table.css`, the kit's copy) 
 - **A moment** (`.is-moment`: passing the phone, a role, a guess) is all field, buttons too. The crew and the imposter get the same field on purpose: a different colour would light the player's face and give them away across the table.
 - **Pawns** (`pawn()` in board.js) are the flat cousins of the front picture's pieces. Everyone's is the same, on a base in their own colour with their number. The masked pink pawn is only drawn where the screen already says who it is.
 - **The dock** (`.dock`) holds the button for the next step and stays at the foot of an upright phone.
+
+## Title face (2026-12-25)
+
+Titles use Metamorphous, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

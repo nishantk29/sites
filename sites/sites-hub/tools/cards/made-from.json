@@ -3,11 +3,11 @@
     "files": [
       "sites/nyc-trains/public/wall/lay.js",
       "sites/nyc-trains/public/wall/wall.js",
-      "sites/sites-hub/tools/cards/fonts/chau-letters.woff2",
+      "sites/sites-hub/tools/cards/fonts/righteous-letters.woff2",
       "sites/sites-hub/tools/cards/src/kit.js",
       "sites/sites-hub/tools/cards/src/nyc-trains.js"
     ],
-    "mark": "8130a4e65521db71"
+    "mark": "fcfccb6c5374d94b"
   },
   "reelmap": {
     "files": [
@@ -18,7 +18,7 @@
       "sites/sites-hub/tools/cards/src/off-page.js",
       "sites/sites-hub/tools/cards/src/reelmap.js"
     ],
-    "mark": "afa459e6e3dcd15e"
+    "mark": "9a0655f3415032c9"
   },
   "battles": {
     "files": [
@@ -28,7 +28,7 @@
       "sites/sites-hub/tools/cards/src/battles.js",
       "sites/sites-hub/tools/cards/src/kit.js"
     ],
-    "mark": "27550fdf67d6de84"
+    "mark": "a0f73fdb2e021252"
   },
   "power": {
     "files": [
@@ -37,7 +37,7 @@
       "sites/sites-hub/tools/cards/src/kit.js",
       "sites/sites-hub/tools/cards/src/power.js"
     ],
-    "mark": "6e073761395c6ac5"
+    "mark": "3b655f18a7f201e1"
   },
   "over-the-line": {
     "files": [
@@ -45,6 +45,16 @@
       "sites/sites-hub/tools/cards/src/kit.js",
       "sites/sites-hub/tools/cards/src/over-the-line.js"
     ],
-    "mark": "b413382c23cf7a59"
+    "mark": "c5409c204b5ca0a9"
+  },
+  "phone-help": {
+    "files": [
+      "sites/phone-help/public/js/draw.js",
+      "sites/phone-help/public/js/drawings.js",
+      "sites/phone-help/public/js/pen.js",
+      "sites/sites-hub/tools/cards/src/kit.js",
+      "sites/sites-hub/tools/cards/src/phone-help.js"
+    ],
+    "mark": "826150bdffbd3aa4"
   }
 }

@@ -8,12 +8,11 @@
     { "pattern": "twotruths.hatethespurs.com", "custom_domain": true },
     { "pattern": "truths.hatethespurs.com", "custom_domain": true }
   ],
-  // No not_found_handling: the Worker must see /api and /ws, and serves 404.html itself. It also sees the front
-  // page first, so a page load on the old address can be sent to the new one (packages/hosts).
-  // run_worker_first must name /api/* and /ws/*: with a list, a request reaches the Worker only on a path it names.
   // The service-worker version is stamped at build time into dist/public (scripts/stamp-assets.mjs), never committed.
   "build": { "command": "node ../../scripts/stamp-assets.mjs", "watch_dir": ["./public"] },
-  "assets": { "directory": "./dist/public", "binding": "ASSETS", "run_worker_first": ["/", "/index.html", "/api/*", "/ws/*"] },
+  // Only these paths run the Worker (and count toward the daily request limit, docs/deploying.md); everything else is
+  // a file or the 404 page. A room game that leaves one out loses its rooms.
+  "assets": { "directory": "./dist/public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/ws/*"] },
   "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
 }

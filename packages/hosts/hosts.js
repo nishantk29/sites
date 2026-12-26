@@ -1,6 +1,7 @@
 // Every app's public address, in one place. Each app's canonical host matches its name (Nishant, 2026-12-09).
 // The old hosts stay attached to the same Worker so saved links, QR codes and installed home-screen apps keep
-// working: a page load on an old host gets a 301 to the same path on the new host, while room, API and
+// working: a page load on an old host goes to the same path on the new host (a line in the page itself where the page
+// is served as a file, a 301 from redirectOldHost where the Worker answers), while room, API and
 // WebSocket calls are still served on the old host so a game already running there doesn't drop.
 
 export const APPS = {
@@ -13,6 +14,7 @@ export const APPS = {
   'games/code-breaker': { canonical: 'codebreaker.hatethespurs.com', old: [] },
   'games/council-night': { canonical: 'gildedchamber.hatethespurs.com', old: ['gilded.hatethespurs.com'] },
   'games/cribbage': { canonical: 'cribbage.hatethespurs.com', old: [] },
+  'games/early-round': { canonical: 'earlyround.hatethespurs.com', old: [] },
   'games/eights-wild': { canonical: 'eightswild.hatethespurs.com', old: [] },
   'games/four-groups': { canonical: 'fourgroups.hatethespurs.com', old: [] },
   'games/front-room': { canonical: 'frontroom.hatethespurs.com', old: [] },
@@ -26,13 +28,15 @@ export const APPS = {
   'games/number-path': { canonical: 'numberpath.hatethespurs.com', old: [] },
   'games/odd-card': { canonical: 'oddcard.hatethespurs.com', old: [] },
   'games/on-the-hour': { canonical: 'onthehour.hatethespurs.com', old: [] },
-  'games/property-deal': { canonical: 'propertydeal.hatethespurs.com', old: [] },
+  'games/property-deal': { canonical: 'rooftops.hatethespurs.com', old: ['propertydeal.hatethespurs.com'] },
   'games/quest-night': { canonical: 'questnight.hatethespurs.com', old: ['avalon.hatethespurs.com'] },
+  'games/right-of-way': { canonical: 'rightofway.hatethespurs.com', old: [] },
   'games/slack-tide': { canonical: 'slacktide.hatethespurs.com', old: [] },
   'games/spades': { canonical: 'spades.hatethespurs.com', old: [] },
   'games/table-questions': { canonical: 'tablequestions.hatethespurs.com', old: ['table.hatethespurs.com'] },
   'games/table-tools': { canonical: 'tabletools.hatethespurs.com', old: [] },
   'games/two-truths': { canonical: 'twotruths.hatethespurs.com', old: ['truths.hatethespurs.com'] },
+  'games/wards': { canonical: 'wards.hatethespurs.com', old: [] },
   'games/waystone': { canonical: 'waystone.hatethespurs.com', old: [] },
   'games/whodunit-grid': { canonical: 'whodunit.hatethespurs.com', old: [] },
   'games/word-ladder': { canonical: 'wordladder.hatethespurs.com', old: [] },
@@ -42,7 +46,7 @@ export const APPS = {
   'sites/over-the-line': { canonical: 'overtheline.hatethespurs.com', old: [] },
   'sites/phone-help': { canonical: 'phonehelp.hatethespurs.com', old: [] },
   'sites/power': { canonical: 'power.hatethespurs.com', old: [] },
-  'sites/promise-tracker': { canonical: 'receipts.hatethespurs.com', old: ['promises.hatethespurs.com'] },
+  'sites/promise-tracker': { canonical: 'cityhall.hatethespurs.com', old: ['receipts.hatethespurs.com', 'promises.hatethespurs.com'] },
   'sites/reelmap': { canonical: 'reelmap.hatethespurs.com', old: ['watch.hatethespurs.com'] },
   'sites/sites-hub': { canonical: 'sites.hatethespurs.com', old: [] },
 };

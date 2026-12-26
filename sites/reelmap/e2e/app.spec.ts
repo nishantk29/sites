@@ -39,6 +39,8 @@ test.describe('first run', () => {
     // An iPhone SE with the browser's bars showing, a phone, and two short laptops, with how many services stand clear.
     await page.goto('/');
     await expect(page.locator('.setup-services-q .tile').first()).toBeVisible();
+    // A fully solid bar over the foot of the sign's canvas makes Chrome drop the top of the sign.
+    expect(Number(await page.locator('.setup-bar').evaluate((e) => getComputedStyle(e).opacity))).toBeLessThan(1);
     await page.evaluate(() => document.getElementById('banner')?.remove()); // only the preview build has this line
     for (const [width, height, least] of [[375, 548, 4], [375, 667, 6], [430, 739, 6], [1280, 640, 12], [1280, 720, 12]] as const) {
       await page.setViewportSize({ width, height });
@@ -263,7 +265,7 @@ test.describe('title page', () => {
     const cta = page.getByTestId('watch-primary');
     await expect(cta).toHaveText(/^Watch on Netflix via [A-Z][A-Za-z ]+$/);
     const country = (await cta.textContent())!.replace('Watch on Netflix via ', '');
-    await expect(page.locator('#watch-h')).toHaveText(`Netflix has it in ${country}`);
+    await expect(page.locator('#watch-h')).toHaveText(new RegExp(`^Netflix has it in (the )?${country}$`));
     const steps = page.getByTestId('watch-steps').locator('li');
     await expect(steps.first()).toContainText('NordVPN');
     await expect(steps.first()).toContainText(country);
@@ -430,8 +432,20 @@ test.describe('title page', () => {
   });
 });
 
+test('a service is a dark case on the wall until you tick it, then it is lit like the sign', async ({ page }) => {
+  test.skip(!preview, 'uses sample services');
+  await page.evaluate(() => localStorage.clear());
+  await page.goto('/');
+  const tile = page.locator('.tile').filter({ hasText: 'Netflix' }), lit = () => tile.evaluate((e) => getComputedStyle(e).backgroundColor);
+  await expect(tile).toBeVisible();
+  const before = await lit();
+  await tile.getByRole('checkbox').check({ force: true });
+  await expect.poll(lit).toBe('rgb(255, 243, 214)');
+  expect(before).not.toBe('rgb(255, 243, 214)');
+});
+
 test.describe('settings', () => {
-  const GROUND = { light: 'rgb(255, 255, 255)', dark: 'rgb(12, 17, 19)' } as const;
+  const GROUND = { light: 'rgb(219, 234, 234)', dark: 'rgb(13, 37, 41)' } as const;
   const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
 
   test('no header switch: the page follows the device until you choose on Settings', async ({ page }) => {
@@ -514,8 +528,8 @@ test('security headers and input validation', async ({ request }) => {
   expect(h['referrer-policy']).toBe('strict-origin-when-cross-origin');
   expect((await request.get('/api/title/movie/abc')).status()).toBe(400);
   expect((await request.get('/settings')).status()).toBe(200);
-  expect((await request.get('/fonts/instrument-sans-latin-var.woff2')).headers()['content-type']).toContain('font/woff2');
-  expect((await request.get('/fonts/big-shoulders-latin-var.woff2')).headers()['content-type']).toContain('font/woff2');
+  expect((await request.get('/fonts/josefin-sans-var.woff2')).headers()['content-type']).toContain('font/woff2');
+  expect((await request.get('/fonts/stint-ultra-condensed.woff2')).headers()['content-type']).toContain('font/woff2');
 });
 
 test.describe('look and layout', () => {
@@ -527,7 +541,7 @@ test.describe('look and layout', () => {
   const pages = ['/', '/search?q=the', TITLE, '/settings', '/about', '/nowhere'];
   const widths = [320, 360, 390, 430, 768, 1024, 1280, 1920];
 
-  test('its own look: Instrument Sans text under Big Shoulders headings, colour bands, no boxes or rules, no offset shadows', async ({ page }) => {
+  test('its own look: Josefin Sans text under Stint Ultra Condensed headings, one wall behind the whole page, posters in the red frame of the sign', async ({ page }) => {
     await setUp(page, [NETFLIX]);
     await page.goto(TITLE);
     await expect(page.getByTestId('watch-primary')).toBeVisible();
@@ -537,15 +551,15 @@ test.describe('look and layout', () => {
       return {
         font: cs('body').fontFamily.split(',')[0]!.replace(/["']/g, ''),
         heading: cs('[data-testid="title-heading"]').fontFamily.split(',')[0]!.replace(/["']/g, ''),
-        loaded: document.fonts.check('16px "Instrument Sans"') && document.fonts.check('700 40px "Big Shoulders"'),
+        loaded: document.fonts.check('16px "Josefin Sans"') && document.fonts.check('700 40px "Stint Ultra Condensed"'),
         cta: { radius: cs('[data-testid="watch-primary"]').borderRadius, shadow: cs('[data-testid="watch-primary"]').boxShadow },
         card: { border: cs('.watch-card').borderTopWidth, fill: cs('.watch-card').backgroundColor, shadow: cs('.watch-card').boxShadow },
-        band: cs('.title-band').backgroundColor !== cs('html').backgroundColor,
+        wall: ['html', '.title-band'].map((sel) => cs(sel).backgroundImage.includes('/img/wall-')),
         rules: [cs('.nk-top').borderBottomWidth, cs('.nk-foot').borderTopWidth],
-        poster: cs('.title-art .poster').boxShadow,
+        frame: cs('.title-art .poster').boxShadow.startsWith('rgb(165, 16, 28) 0px 0px 0px 5px'),
       };
     });
-    expect(look).toEqual({ font: 'Instrument Sans', heading: 'Big Shoulders', loaded: true, cta: { radius: '20px', shadow: 'none' }, card: { border: '0px', fill: 'rgba(0, 0, 0, 0)', shadow: 'none' }, band: true, rules: ['0px', '0px'], poster: 'none' });
+    expect(look).toEqual({ font: 'Josefin Sans', heading: 'Stint Ultra Condensed', loaded: true, cta: { radius: '20px', shadow: 'none' }, card: { border: '0px', fill: 'rgba(0, 0, 0, 0)', shadow: 'none' }, wall: [true, false], rules: ['0px', '0px'], frame: true });
   });
 
   test('controls are 52px, no text is under 15px, weights are 400, 600 or 700, and nothing scrolls sideways from 320 to 1920', async ({ page }) => {
