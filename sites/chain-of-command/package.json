@@ -1,0 +1,11 @@
+{
+  "name": "chain-of-command",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "How the armed forces and paramilitary forces of different countries are organised.",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
