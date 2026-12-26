@@ -1,0 +1,8 @@
+{
+  "rule": "Play always moves on: a game's first button shows the next screen even when the browser refuses or never answers history, sound, full screen, screen lock or service workers",
+  "source": "owner report 2026-12-26",
+  "scope": "games",
+  "check": "scripts/home-buttons.e2e.mjs",
+  "status": "enforced",
+  "note": "Council, Mafia and Quest have their own start screens and are not covered"
+}

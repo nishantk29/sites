@@ -6,9 +6,14 @@
 @font-face{font-family:"B612 Mono";font-style:normal;font-weight:400 900;size-adjust:92%;font-display:block;unicode-range:U+2C,U+2E,U+3A,U+3B,U+2019;src:url("/fonts/b612-700.woff2") format("woff2")}
 @font-face{font-family:"B612";font-style:normal;font-weight:400 500;size-adjust:92%;font-display:block;src:url("/fonts/b612-400.woff2") format("woff2")}
 @font-face{font-family:"B612";font-style:normal;font-weight:600 900;size-adjust:92%;font-display:block;src:url("/fonts/b612-700.woff2") format("woff2")}
+/* Until those files arrive the page is laid out with the phone's own faces at the same width, so the lines break in the same places
+   and nothing below them moves when the real letters come in. */
+@font-face{font-family:"Stand-in";font-weight:400 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:101.5%}
+@font-face{font-family:"Stand-in";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:95.3%}
+@font-face{font-family:"Stand-in Mono";font-weight:400 900;src:local("Courier New Bold"),local("CourierNewPS-BoldMT"),local("Liberation Mono Bold");size-adjust:91.6%}
 
 :root{
-  --font:"B612",system-ui,sans-serif;--font-display:"B612 Mono",system-ui,sans-serif;
+  --font:"B612","Stand-in",system-ui,sans-serif;--font-display:"B612 Mono","Stand-in Mono",system-ui,sans-serif;
   --bg:#eef2fb;--surface:#eef2fb;--bg-alt:#e2e8f6;--ink:#10122e;--ink-2:#2c2f54;--ink-3:#45496e;--rule:#c5cde4;--fill:#d9e0f2;
   --nk-ground:#eef2fb;--nk-ground-ink:#10122e;--accent:#2f3a8f;--accent-ink:#fff;--link:#10122e;
   --film:#1c1a5a;--bone:#f1f3ff;--bone-2:#d5d4f4;
@@ -39,6 +44,8 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 .hc-sections{background:var(--film)}
 .hc-sections ul{display:flex;gap:var(--s5);list-style:none;margin:0 auto;padding:0 var(--margin);box-sizing:border-box;width:min(var(--maxw) + 2 * var(--margin),100%);overflow-x:auto;scrollbar-width:none;position:relative}
 .hc-sections ul::-webkit-scrollbar{display:none}
+/* a name at the edge fades out, so the strip reads as one that swipes and no word is chopped */
+@media (max-width:899px){.hc-sections ul{mask-image:linear-gradient(to right,transparent,#000 var(--margin),#000 calc(100% - var(--s7)),transparent);padding-inline-end:var(--s7)}}
 .hc-sections li{flex:none}
 .hc-sections li:first-child a{justify-content:flex-start} /* the first name starts on the page's left edge */
 .hc-sections a{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);min-width:var(--tap);color:var(--bone-2);text-decoration:none;border-bottom:3px solid transparent;font-weight:600}
@@ -50,7 +57,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 .hc-in>*{min-width:0;margin:0}
 .hc-in>h2,.hc-in>h3{text-wrap:balance}
 .hc-hero{background:var(--film);color:var(--bone);padding:var(--s5) var(--margin) var(--s7);overflow:hidden}
-.hc-hero h1{font-size:var(--fs-title1);line-height:1.04;font-weight:800;max-width:19ch;margin:0}
+.hc-hero h1{font-size:var(--fs-title1);line-height:1.04;font-weight:800;max-width:10.65em;margin:0} /* em, not ch: a ch changes size when the letters arrive */
 .hc-hero p{color:var(--bone-2)}
 .hc-hero p a{color:#fff}
 .hc .hc-lede{font-size:var(--fs-lead);line-height:var(--lh-lead);max-width:34rem;text-wrap:pretty}
@@ -112,6 +119,8 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 .hc a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .hc .hc-src{font-size:var(--fs-sub);max-width:52rem;color:var(--ink-3)}
 .hc p.hc-src,.hc-src>p{display:flex;flex-wrap:wrap;gap:0 var(--s4);align-items:baseline}
+/* on a phone the links stand under each other in one column, beside the word "Sources" */
+@media (max-width:699.98px){.hc p.hc-src{display:grid;grid-template-columns:auto minmax(0,1fr)}.hc p.hc-src a{grid-column:2;justify-self:start}.hc-src>p{display:grid;justify-items:start}}
 .hc .hc-src p{margin:0;max-width:none;color:inherit;font-size:inherit}
 .hc-src a{display:inline-flex;align-items:center;min-height:var(--tap);min-width:var(--tap)}
 .hc-src>summary{color:var(--ink-3)}
@@ -147,6 +156,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 /* the bill */
 .hc-pick{display:flex;flex-wrap:wrap;gap:var(--s3)}
 @media (max-width:30rem){.hc-pick{display:grid}} /* one choice a row, never two and a stray */
+@media (max-width:30rem){.hc-pick-short{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s2)}.hc-pick-short button{padding:0}} /* six short names: two rows of three, so the picture they change stays in view */
 .hc-pick button{font:inherit;font-weight:600;font-size:var(--fs-body);min-height:52px;padding:0 var(--s4);background:none;color:var(--ink);border:2px solid var(--bar);border-radius:4px;cursor:pointer}
 .hc-pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 [data-example]>*+*{margin-top:var(--s5)}
@@ -211,6 +221,11 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 .hc .hc-jump a{display:inline-flex;align-items:center;min-height:var(--tap);color:#fff;font-weight:600}
 [hidden]{display:none!important}
 .nk-textpage{padding-bottom:var(--s8)}
+.nk-textpage h1{font-size:var(--fs-title1)}
+.nk-textpage h2{font-size:var(--fs-title3)}
+.nk-textpage p a{text-decoration:underline;text-underline-offset:3px}
+.nk-textpage .nk-notfound__list{padding:0}
+.nk-notfound .nk-btn{border-radius:4px}
 
 /* openable rows, and the deeper layer for people inside the system */
 .hc summary{cursor:pointer;list-style:none;min-height:var(--tap);display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-family:var(--font-display);font-weight:700;font-size:var(--fs-lead);line-height:1.3}
@@ -252,6 +267,6 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 .hc .hc-next{font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);font-weight:750}
 .hc-next a{display:inline-block;min-height:var(--tap)}
 .hc .hc-note{color:var(--ink-2);max-width:42rem}
-@media (max-width:740px){.hc-hero h1{font-size:var(--fs-title2)}}
+@media (max-width:740px){.hc-hero h1,.nk-textpage h1{font-size:var(--fs-title2)}}
 @media (prefers-reduced-motion:reduce){.hc-ribbons path{transition:none}}
 header.nk-top{box-shadow:none}

@@ -69,7 +69,7 @@ const wideWrap = (s) => (s.startsWith('Nursing') ? ['Nursing homes', 'and home c
 export function moneyPicture() {
   return `<figure class="hc-money" data-money>
 <figcaption>Payers are on the left, and what they paid for is on the right. A wider band is more money. Pick a payer to follow it.</figcaption>
-<div class="hc-pick" role="group" aria-label="Show one payer">${[['', 'Everyone'], ['priv', 'Private'], ['care', 'Medicare'], ['caid', 'Medicaid'], ['oop', 'Patients'], ['oth', 'Other']].map(([id, name]) => `<button type="button" data-from="${id}" aria-pressed="${id ? 'false' : 'true'}">${name}</button>`).join('')}</div>
+<div class="hc-pick hc-pick-short" role="group" aria-label="Show one payer">${[['', 'Everyone'], ['priv', 'Private'], ['care', 'Medicare'], ['caid', 'Medicaid'], ['oop', 'Patients'], ['oth', 'Other']].map(([id, name]) => `<button type="button" data-from="${id}" aria-pressed="${id ? 'false' : 'true'}">${name}</button>`).join('')}</div>
 ${svg({ cls: 'hc-wide', w: 820, h: 480, x0: 170, x1: 600, labelL: 148, labelR: 626, wrap: wideWrap })}
 ${svg({ cls: 'hc-narrow', w: 360, h: 500, x0: 104, x1: 240, labelL: 88, labelR: 256, wrap: narrowWrap })}
 </figure>`;
