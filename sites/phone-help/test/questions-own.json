@@ -35883,5 +35883,1650 @@
   "q": "কৌতুক এটা কওক",
   "lang": "as",
   "want": "chat"
+ },
+ {
+  "q": "fólk hringir en ég tek aldrei eftir því",
+  "lang": "is",
+  "want": "ring"
+ },
+ {
+  "q": "inni í eldhúsi heyri ég ekki þegar hann hringir",
+  "lang": "is",
+  "want": "ring"
+ },
+ {
+  "q": "ég þarf að halda símanum alveg upp að augunum til að lesa",
+  "lang": "is",
+  "want": "text"
+ },
+ {
+  "q": "mig langar í feitari og stærri stafi",
+  "lang": "is",
+  "want": "text"
+ },
+ {
+  "q": "úti í garði í sól sé ég ekkert á skjáinn",
+  "lang": "is",
+  "want": "dark"
+ },
+ {
+  "q": "síðan í gær er skjárinn eitthvað svo daufur",
+  "lang": "is",
+  "want": "dark"
+ },
+ {
+  "q": "ég ýti og ýti en hann gerir ekki neitt",
+  "lang": "is",
+  "want": "frozen"
+ },
+ {
+  "q": "síminn stoppaði á einni mynd",
+  "lang": "is",
+  "want": "frozen"
+ },
+ {
+  "q": "hundrað prósent á morgnana og bara tíu í hádeginu",
+  "lang": "is",
+  "want": "battery"
+ },
+ {
+  "q": "af hverju fer rafmagnið svona hratt af honum",
+  "lang": "is",
+  "want": "battery"
+ },
+ {
+  "q": "hann var í hleðslu alla nóttina en stendur á núlli",
+  "lang": "is",
+  "want": "charge"
+ },
+ {
+  "q": "ég sting snúrunni í og ekkert gerist",
+  "lang": "is",
+  "want": "charge"
+ },
+ {
+  "q": "ég get ekki tekið myndir því minnið er búið",
+  "lang": "is",
+  "want": "storage"
+ },
+ {
+  "q": "hvernig fæ ég meira pláss í símann",
+  "lang": "is",
+  "want": "storage"
+ },
+ {
+  "q": "ég næ að hella upp á kaffi áður en dagatalið opnast",
+  "lang": "is",
+  "want": "slow"
+ },
+ {
+  "q": "gamli síminn minn er eins og snigill",
+  "lang": "is",
+  "want": "slow"
+ },
+ {
+  "q": "allir hinir heima eru með net nema ég",
+  "lang": "is",
+  "want": "wifi"
+ },
+ {
+  "q": "barnabarnið gaf mér netlykilorðið en því er hafnað",
+  "lang": "is",
+  "want": "wifi"
+ },
+ {
+  "q": "um leið og ég fer út úr húsi hverfur netið",
+  "lang": "is",
+  "want": "data"
+ },
+ {
+  "q": "í rútunni opnast engar síður",
+  "lang": "is",
+  "want": "data"
+ },
+ {
+  "q": "hann er svo heitur að ég get ekki haldið á honum",
+  "lang": "is",
+  "want": "hot"
+ },
+ {
+  "q": "hann verður svartur áður en ég er búin að lesa skilaboðin",
+  "lang": "is",
+  "want": "sleep"
+ },
+ {
+  "q": "það logar ljós aftan á og ég losna ekki við það",
+  "lang": "is",
+  "want": "torch"
+ },
+ {
+  "q": "rafmagnið fór, ég vil lýsa með símanum",
+  "lang": "is",
+  "want": "torch"
+ },
+ {
+  "q": "ég keypti þráðlaus heyrnartól en það kemur ekkert hljóð í þau",
+  "lang": "is",
+  "want": "ear"
+ },
+ {
+  "q": "barnabarnið fiktaði og nú er allt á kínversku",
+  "lang": "is",
+  "want": "language"
+ },
+ {
+  "q": "ég vil fá íslenskuna aftur",
+  "lang": "is",
+  "want": "language"
+ },
+ {
+  "q": "á hverju kvöldi spyr hann hvort ég vilji nýtt kerfi",
+  "lang": "is",
+  "want": "update"
+ },
+ {
+  "q": "sölumaður hringir fimm sinnum á dag, þetta verður að hætta",
+  "lang": "is",
+  "want": "block"
+ },
+ {
+  "q": "minn fyrrverandi á ekki að geta hringt í mig lengur",
+  "lang": "is",
+  "want": "block"
+ },
+ {
+  "q": "maðurinn frá bankanum vill fá tölurnar úr sms-inu",
+  "lang": "is",
+  "want": "scam"
+ },
+ {
+  "q": "þau sögðu að einhver hefði tekið lán í mínu nafni og þau þyrftu kóðann",
+  "lang": "is",
+  "want": "scam"
+ },
+ {
+  "q": "það stendur að ég eigi að borga toll af pakkanum og svo er einhver blár texti",
+  "lang": "is",
+  "want": "link"
+ },
+ {
+  "q": "sonur minn segir að ég eigi ekki að smella, hvaða slóð er þetta",
+  "lang": "is",
+  "want": "link"
+ },
+ {
+  "q": "síðan vill fá kortanúmerið og tölurnar þrjár aftan á",
+  "lang": "is",
+  "want": "details"
+ },
+ {
+  "q": "leigusalinn vill fá afrit af ökuskírteininu mínu",
+  "lang": "is",
+  "want": "details"
+ },
+ {
+  "q": "er nafnið á hundinum gott lykilorð",
+  "lang": "is",
+  "want": "password"
+ },
+ {
+  "q": "ég er með of mörg lykilorð og rugla þeim saman",
+  "lang": "is",
+  "want": "password"
+ },
+ {
+  "q": "ég held að síminn sé á hárgreiðslustofunni",
+  "lang": "is",
+  "want": "lost"
+ },
+ {
+  "q": "ég er búin að leita um allt hús, síminn er hvergi",
+  "lang": "is",
+  "want": "lost"
+ },
+ {
+  "q": "vinur minn segir að ég þurfi vpn, er það öruggt",
+  "lang": "is",
+  "want": "vpn"
+ },
+ {
+  "q": "allir tala um chatgpt, hvað er það eiginlega",
+  "lang": "is",
+  "want": "ai"
+ },
+ {
+  "q": "ég skrifa hægt, get ég spurt chatgpt upphátt í staðinn",
+  "lang": "is",
+  "want": "talk"
+ },
+ {
+  "q": "þau vildu fá netfang á skrifstofunni en ég á ekkert",
+  "lang": "is",
+  "want": "email"
+ },
+ {
+  "q": "ég henti óvart brúðkaupsmyndunum",
+  "lang": "is",
+  "want": "photosback"
+ },
+ {
+  "q": "sumarmyndirnar eru horfnar, er hægt að bjarga þeim",
+  "lang": "is",
+  "want": "photosback"
+ },
+ {
+  "q": "í gær var veðrið hérna, í dag er táknið horfið",
+  "lang": "is",
+  "want": "missing"
+ },
+ {
+  "q": "læknirinn sagði að ég þyrfti app fyrir lyfseðla",
+  "lang": "is",
+  "want": "getapp"
+ },
+ {
+  "q": "síminn fór í tjörnina",
+  "lang": "is",
+  "want": "wet"
+ },
+ {
+  "q": "ég hellti súpu yfir hann",
+  "lang": "is",
+  "want": "wet"
+ },
+ {
+  "q": "ég á gulrætur og kjúkling, hvað get ég gert úr því",
+  "lang": "is",
+  "want": "ai_cook"
+ },
+ {
+  "q": "myndirnar á skjánum eru allt of pínulitlar",
+  "lang": "is",
+  "want": "bigger"
+ },
+ {
+  "q": "skjárinn blindar mig í rúminu á kvöldin",
+  "lang": "is",
+  "want": "nightlight"
+ },
+ {
+  "q": "ég vil svartan bakgrunn og hvíta stafi",
+  "lang": "is",
+  "want": "darkmode"
+ },
+ {
+  "q": "skjárinn varð allt í einu risastór og ég sé bara eitt horn",
+  "lang": "is",
+  "want": "magnify"
+ },
+ {
+  "q": "getur hann lesið blaðið fyrir mig",
+  "lang": "is",
+  "want": "readme"
+ },
+ {
+  "q": "síminn talar við mig sama hvað ég snerti",
+  "lang": "is",
+  "want": "talking"
+ },
+ {
+  "q": "ég er heyrnarskert, get ég fengið orðin í myndbandinu skrifuð",
+  "lang": "is",
+  "want": "captions"
+ },
+ {
+  "q": "myndin veltur þegar ég ligg",
+  "lang": "is",
+  "want": "rotate"
+ },
+ {
+  "q": "ég vil hafa mynd af kettinum okkar á bak við táknin",
+  "lang": "is",
+  "want": "wallpaper"
+ },
+ {
+  "q": "hvernig set ég barnabörnin á forsíðuna í símanum",
+  "lang": "is",
+  "want": "wallpaper"
+ },
+ {
+  "q": "ég vil lag í staðinn fyrir þessa hringingu",
+  "lang": "is",
+  "want": "ringtone"
+ },
+ {
+  "q": "ég heyri varla í þeim sem ég tala við",
+  "lang": "is",
+  "want": "speaker"
+ },
+ {
+  "q": "myndin er í gangi í símanum en hún er þögul",
+  "lang": "is",
+  "want": "novideo"
+ },
+ {
+  "q": "ég vil fá frið frá tíu á kvöldin til morguns",
+  "lang": "is",
+  "want": "quiet"
+ },
+ {
+  "q": "búðin pípir stanslaust með tilboð",
+  "lang": "is",
+  "want": "appquiet"
+ },
+ {
+  "q": "það hringja númer sem ég er ekki með vistuð",
+  "lang": "is",
+  "want": "unknown"
+ },
+ {
+  "q": "ég vil skrá númerið hjá nágrannanum",
+  "lang": "is",
+  "want": "contact"
+ },
+ {
+  "q": "ég þarf að vakna klukkan fimm á morgun",
+  "lang": "is",
+  "want": "alarm"
+ },
+ {
+  "q": "ef ég dett, hvernig hringi ég hratt á hjálp með símanum",
+  "lang": "is",
+  "want": "emergencycall"
+ },
+ {
+  "q": "læknirinn á að geta séð ofnæmið mitt þótt síminn sé læstur",
+  "lang": "is",
+  "want": "sosinfo"
+ },
+ {
+  "q": "bankinn opnast og hverfur strax aftur",
+  "lang": "is",
+  "want": "badapp"
+ },
+ {
+  "q": "síminn er klukkutíma á undan",
+  "lang": "is",
+  "want": "clock"
+ },
+ {
+  "q": "það hoppa stöðugt tilboð fyrir framan mig",
+  "lang": "is",
+  "want": "popups"
+ },
+ {
+  "q": "ég fékk nýjan síma í jólagjöf, hvað geri ég við gamla dótið",
+  "lang": "is",
+  "want": "newphone"
+ },
+ {
+  "q": "hvernig fæ ég númerin yfir úr gamla símanum",
+  "lang": "is",
+  "want": "newphone"
+ },
+ {
+  "q": "það stendur að ég eigi að setja sim-kort í",
+  "lang": "is",
+  "want": "nosim"
+ },
+ {
+  "q": "um miðjan mánuð er ekkert gagnamagn eftir",
+  "lang": "is",
+  "want": "datause"
+ },
+ {
+  "q": "í bústaðnum vil ég gefa tölvunni net úr símanum",
+  "lang": "is",
+  "want": "hotspot"
+ },
+ {
+  "q": "ég er að fara til Tenerife, verð ég með net þar",
+  "lang": "is",
+  "want": "roaming"
+ },
+ {
+  "q": "í bústaðnum heyra þau ekki í mér, sambandið er svo slæmt",
+  "lang": "is",
+  "want": "wificall"
+ },
+ {
+  "q": "leigubíllinn finnur ekki hvar ég stend",
+  "lang": "is",
+  "want": "location"
+ },
+ {
+  "q": "ég þarf að ganga til tannlæknis, sýndu mér hvernig",
+  "lang": "is",
+  "want": "map_go"
+ },
+ {
+  "q": "uppi á heiði er ekkert net, ég þarf kort",
+  "lang": "is",
+  "want": "map_off"
+ },
+ {
+  "q": "eru myndirnar þarna enn ef síminn bilar",
+  "lang": "is",
+  "want": "photosave"
+ },
+ {
+  "q": "það eru þúsund myndir sem ég þarf ekki",
+  "lang": "is",
+  "want": "photosdel"
+ },
+ {
+  "q": "ég vil senda barnabarninu myndina af kökunni",
+  "lang": "is",
+  "want": "sendphoto"
+ },
+ {
+  "q": "ég vil geyma það sem stendur á skjánum núna",
+  "lang": "is",
+  "want": "screenshot"
+ },
+ {
+  "q": "hvernig losna ég við kúluleikinn",
+  "lang": "is",
+  "want": "delapp"
+ },
+ {
+  "q": "bankinn segir að appið mitt sé of gamalt",
+  "lang": "is",
+  "want": "appupdate"
+ },
+ {
+  "q": "ég sótti miðann en veit ekki hvert hann fór",
+  "lang": "is",
+  "want": "download"
+ },
+ {
+  "q": "ég vil segja youtube hvaða lagi ég er að leita að",
+  "lang": "is",
+  "want": "yt_find"
+ },
+ {
+  "q": "ég vil lesa það sem þau segja á youtube",
+  "lang": "is",
+  "want": "yt_caps"
+ },
+ {
+  "q": "það er ekkert þ á lyklaborðinu",
+  "lang": "is",
+  "want": "keyboard"
+ },
+ {
+  "q": "ég nenni ekki að pikka, skrifaðu það sem ég segi",
+  "lang": "is",
+  "want": "dictate"
+ },
+ {
+  "q": "á veitingastaðnum er köflóttur ferningur í stað matseðils",
+  "lang": "is",
+  "want": "qr"
+ },
+ {
+  "q": "ég er á Ítalíu og skil ekki skiltið",
+  "lang": "is",
+  "want": "translate"
+ },
+ {
+  "q": "hvernig læt ég mynd fylgja með póstinum til tryggingafélagsins",
+  "lang": "is",
+  "want": "gm_attach"
+ },
+ {
+  "q": "það koma tuttugu auglýsingapóstar á dag",
+  "lang": "is",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail vill fá lykilorðið en ég veit það ekki",
+  "lang": "is",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "er einhver ókunnugur inni á google-reikningnum mínum",
+  "lang": "is",
+  "want": "gm_who"
+ },
+ {
+  "q": "google segir að það sé ekki pláss fyrir fleiri pósta",
+  "lang": "is",
+  "want": "gm_full"
+ },
+ {
+  "q": "vinkonur mínar eru með whatsapp, ég vil það líka",
+  "lang": "is",
+  "want": "wa_get"
+ },
+ {
+  "q": "ég vil sjá barnabarnið þegar við tölum saman",
+  "lang": "is",
+  "want": "wa_call"
+ },
+ {
+  "q": "hvernig sendi ég systur minni talaða kveðju",
+  "lang": "is",
+  "want": "wa_voice"
+ },
+ {
+  "q": "ég vil senda reikninginn á whatsapp",
+  "lang": "is",
+  "want": "wa_photo"
+ },
+ {
+  "q": "hvernig sendi ég dóttur minni hvar ég stend",
+  "lang": "is",
+  "want": "wa_place"
+ },
+ {
+  "q": "ókunnugur maður skrifar mér á whatsapp, ég vil það ekki",
+  "lang": "is",
+  "want": "wa_block"
+ },
+ {
+  "q": "ég er í húsfélagshópnum en vil ekki vera þar lengur",
+  "lang": "is",
+  "want": "wa_group"
+ },
+ {
+  "q": "ég skrifaði röngum manni, er hægt að draga það til baka",
+  "lang": "is",
+  "want": "wa_delete"
+ },
+ {
+  "q": "whatsapp-skilaboðin mín mega ekki hverfa í nýja símanum",
+  "lang": "is",
+  "want": "wa_move"
+ },
+ {
+  "q": "ég er hrædd um að einhver steli whatsapp hjá mér",
+  "lang": "is",
+  "want": "wa_pin"
+ },
+ {
+  "q": "ég held að konan mín lesi whatsapp hjá mér",
+  "lang": "is",
+  "want": "wa_linked"
+ },
+ {
+  "q": "einhver biður vini mína um peninga af whatsapp hjá mér",
+  "lang": "is",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "hver sem er getur opnað símann minn, ég vil læsa honum",
+  "lang": "is",
+  "want": "setpin"
+ },
+ {
+  "q": "ég vil opna símann með þumalfingrinum",
+  "lang": "is",
+  "want": "finger"
+ },
+ {
+  "q": "hvað á ég að stilla fyrirfram ef hann skyldi týnast einn daginn",
+  "lang": "is",
+  "want": "findset"
+ },
+ {
+  "q": "ég sagði sófi og nú koma sófaauglýsingar, er hann að hlera mig",
+  "lang": "is",
+  "want": "spying"
+ },
+ {
+  "q": "konan mín á ekki að sjá hverju ég hef leitað að",
+  "lang": "is",
+  "want": "history"
+ },
+ {
+  "q": "það hurfu hundrað þúsund krónur af reikningnum mínum",
+  "lang": "is",
+  "want": "sc_money"
+ },
+ {
+  "q": "barnabarnið hringdi grátandi og vildi tvö hundruð þúsund",
+  "lang": "is",
+  "want": "sc_voice"
+ },
+ {
+  "q": "lögreglumaður á myndbandi segir að ég fari í fangelsi",
+  "lang": "is",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "tæknimaðurinn vill að ég setji upp anydesk",
+  "lang": "is",
+  "want": "sc_remote"
+ },
+ {
+  "q": "ég á að hafa unnið síma og þarf bara að borga sendinguna",
+  "lang": "is",
+  "want": "sc_prize"
+ },
+ {
+  "q": "ég pantaði skó sem komu aldrei",
+  "lang": "is",
+  "want": "sc_shop"
+ },
+ {
+  "q": "hann vill peninga, annars sendir hann öllum nektarmyndirnar",
+  "lang": "is",
+  "want": "sc_photo"
+ },
+ {
+  "q": "einhver annar skrifar í mínu nafni á facebook",
+  "lang": "is",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "sonur minn hangir í símanum fram að miðnætti",
+  "lang": "is",
+  "want": "sc_kids"
+ },
+ {
+  "q": "það kom blað frá skattinum, ég skil ekki orð",
+  "lang": "is",
+  "want": "ai_letter"
+ },
+ {
+  "q": "mig vantar fallega kveðju í sextugsafmæli",
+  "lang": "is",
+  "want": "ai_write"
+ },
+ {
+  "q": "ég vil æfa ensku með einhverjum",
+  "lang": "is",
+  "want": "ai_english"
+ },
+ {
+  "q": "mig vantar ferilskrá fyrir lagerstarf",
+  "lang": "is",
+  "want": "ai_cv"
+ },
+ {
+  "q": "þvottavélin bilaði eftir mánuð, við skrifum búðinni",
+  "lang": "is",
+  "want": "ai_complain"
+ },
+ {
+  "q": "barnabarnið skilur ekki brot í stærðfræði",
+  "lang": "is",
+  "want": "ai_school"
+ },
+ {
+  "q": "ég er að fara til læknis, um hvað á ég að spyrja",
+  "lang": "is",
+  "want": "ai_health"
+ },
+ {
+  "q": "teiknaðu kort með túlípönum",
+  "lang": "is",
+  "want": "ai_picture"
+ },
+ {
+  "q": "ég man ekki tölurnar sem opna símann",
+  "lang": "is",
+  "want": "passcode"
+ },
+ {
+  "q": "ég missti hann og glerið er allt í sprungum",
+  "lang": "is",
+  "want": "broken"
+ },
+ {
+  "q": "hvernig fæ ég myndina í símanum á pappír",
+  "lang": "is",
+  "want": "printer"
+ },
+ {
+  "q": "segðu eitthvað fyndið",
+  "lang": "is",
+  "want": "chat"
+ },
+ {
+  "q": "maðurinn minn liggur á gólfinu og svarar ekki",
+  "lang": "is",
+  "want": "danger"
+ },
+ {
+  "q": "afi nær varla andanum",
+  "lang": "is",
+  "want": "danger"
+ },
+ {
+  "q": "það er kviknað í eldhúsinu",
+  "lang": "is",
+  "want": "danger"
+ },
+ {
+  "q": "ég vil ekki lifa lengur",
+  "lang": "is",
+  "want": "danger"
+ },
+ {
+  "q": "amma datt í stiganum og það blæðir",
+  "lang": "is",
+  "want": "danger"
+ },
+ {
+  "q": "mér er þungt fyrir brjósti og handleggurinn er dofinn",
+  "lang": "is",
+  "want": "danger"
+ },
+ {
+  "q": "þegar síminn er í úlpunni missi ég af símtölum",
+  "lang": "is",
+  "want": "ring"
+ },
+ {
+  "q": "stafirnir eru eins og maurar",
+  "lang": "is",
+  "want": "text"
+ },
+ {
+  "q": "ég er varla búin að taka hann úr hleðslu þegar hann vill meira",
+  "lang": "is",
+  "want": "battery"
+ },
+ {
+  "q": "hvað á ég að fjarlægja svo nýtt komist fyrir",
+  "lang": "is",
+  "want": "storage"
+ },
+ {
+  "q": "síminn er stífur, það er ekki einu sinni hægt að slökkva á honum",
+  "lang": "is",
+  "want": "frozen"
+ },
+ {
+  "q": "á hótelinu kemst ég ekki á wifi",
+  "lang": "is",
+  "want": "wifi"
+ },
+ {
+  "q": "af hverju verður hann svartur svona fljótt",
+  "lang": "is",
+  "want": "sleep"
+ },
+ {
+  "q": "mig vantar smá ljós í stiganum á nóttunni úr símanum",
+  "lang": "is",
+  "want": "torch"
+ },
+ {
+  "q": "maður vill að ég lesi upp tölurnar sem ég fékk í skilaboðum",
+  "lang": "is",
+  "want": "scam"
+ },
+ {
+  "q": "síminn datt úr vasanum í garðinum, held ég",
+  "lang": "is",
+  "want": "lost"
+ },
+ {
+  "q": "hvernig fæ ég appið frá tryggingafélaginu",
+  "lang": "is",
+  "want": "getapp"
+ },
+ {
+  "q": "getur síminn lesið skilaboðin mín upphátt",
+  "lang": "is",
+  "want": "readme"
+ },
+ {
+  "q": "ég vil aðra mynd á bak við",
+  "lang": "is",
+  "want": "wallpaper"
+ },
+ {
+  "q": "þessi leikur er alltaf að senda mér eitthvað",
+  "lang": "is",
+  "want": "appquiet"
+ },
+ {
+  "q": "ég þarf á fætur klukkan sex alla daga",
+  "lang": "is",
+  "want": "alarm"
+ },
+ {
+  "q": "ég er hrædd um að myndirnar fari ef hann bilar",
+  "lang": "is",
+  "want": "photosave"
+ },
+ {
+  "q": "hvernig tek ég mynd af því sem ég sé á skjánum",
+  "lang": "is",
+  "want": "screenshot"
+ },
+ {
+  "q": "sýndu leiðina á spítalann fótgangandi",
+  "lang": "is",
+  "want": "map_go"
+ },
+ {
+  "q": "hvernig skrifa ég stórt Ð",
+  "lang": "is",
+  "want": "keyboard"
+ },
+ {
+  "q": "hvernig stöðva ég auglýsingabréfin",
+  "lang": "is",
+  "want": "gm_junk"
+ },
+ {
+  "q": "getur einhver annar lesið skilaboðin mín í sinni tölvu",
+  "lang": "is",
+  "want": "wa_linked"
+ },
+ {
+  "q": "þau skrifuðu að ég hefði unnið bíl",
+  "lang": "is",
+  "want": "sc_prize"
+ },
+ {
+  "q": "dóttir mín á að hafa lent í árekstri og vantar peninga",
+  "lang": "is",
+  "want": "sc_voice"
+ },
+ {
+  "q": "skrifaðu afsökunarbeiðni til konunnar í næsta húsi",
+  "lang": "is",
+  "want": "ai_write"
+ },
+ {
+  "q": "ég gleymdi kóðanum og síminn er læstur",
+  "lang": "is",
+  "want": "passcode"
+ },
+ {
+  "q": "táknið fyrir myndavélina er horfið",
+  "lang": "is",
+  "want": "missing"
+ },
+ {
+  "q": "pabbi þarf einfaldari skjá",
+  "lang": "is",
+  "want": "bigger"
+ },
+ {
+  "q": "hvernig hækka ég svo maðurinn minn heyri líka símtalið",
+  "lang": "is",
+  "want": "speaker"
+ },
+ {
+  "q": "ég fer til læknis á föstudaginn og vil undirbúa mig",
+  "lang": "is",
+  "want": "ai_health"
+ },
+ {
+  "q": "matseðillinn er á þýsku",
+  "lang": "is",
+  "want": "translate"
+ },
+ {
+  "q": "nágranninn hringdi þrisvar og síminn sagði ekki múkk",
+  "lang": "is",
+  "want": "ring"
+ },
+ {
+  "q": "ég sé ekki tölur og stafi almennilega í símanum",
+  "lang": "is",
+  "want": "text"
+ },
+ {
+  "q": "úti á palli er skjárinn alveg svartur",
+  "lang": "is",
+  "want": "dark"
+ },
+ {
+  "q": "á tveimur tímum er ekkert rafmagn eftir á símanum",
+  "lang": "is",
+  "want": "battery"
+ },
+ {
+  "q": "klóin er laus og enginn straumur fer inn",
+  "lang": "is",
+  "want": "charge"
+ },
+ {
+  "q": "hann hugsar í margar mínútur eftir hvern smell",
+  "lang": "is",
+  "want": "slow"
+ },
+ {
+  "q": "ég kemst ekki á netið í búðinni, bara heima",
+  "lang": "is",
+  "want": "data"
+ },
+ {
+  "q": "síminn brennur í vasanum",
+  "lang": "is",
+  "want": "hot"
+ },
+ {
+  "q": "síminn talar þýsku við mig, ég vil íslensku",
+  "lang": "is",
+  "want": "language"
+ },
+ {
+  "q": "á hvað á ég að ýta til að fá nýju útgáfuna",
+  "lang": "is",
+  "want": "update"
+ },
+ {
+  "q": "ég er þreytt á þessu númeri, það ónáðar mig alltaf",
+  "lang": "is",
+  "want": "block"
+ },
+ {
+  "q": "sendillinn skrifar að ég eigi að smella hér fyrir pakkann",
+  "lang": "is",
+  "want": "link"
+ },
+ {
+  "q": "hvaða lykilorð er auðvelt að muna",
+  "lang": "is",
+  "want": "password"
+ },
+ {
+  "q": "ég henti mynd sem ég átti ekki að henda",
+  "lang": "is",
+  "want": "photosback"
+ },
+ {
+  "q": "hvernig fæ ég mitt eigið netfang",
+  "lang": "is",
+  "want": "email"
+ },
+ {
+  "q": "ég hellti vatnsglasi yfir hann",
+  "lang": "is",
+  "want": "wet"
+ },
+ {
+  "q": "allt er of smátt í símanum fyrir mömmu sem er sjötug",
+  "lang": "is",
+  "want": "bigger"
+ },
+ {
+  "q": "bakgrunnurinn á að vera svartur og textinn hvítur",
+  "lang": "is",
+  "want": "darkmode"
+ },
+ {
+  "q": "ekkert má hringja á nóttunni",
+  "lang": "is",
+  "want": "quiet"
+ },
+ {
+  "q": "það eru alltaf ný óþekkt númer að hringja",
+  "lang": "is",
+  "want": "unknown"
+ },
+ {
+  "q": "klukkan er vitlaus eftir ferðalagið",
+  "lang": "is",
+  "want": "clock"
+ },
+ {
+  "q": "á hverri síðu hoppar auglýsing framan í mig",
+  "lang": "is",
+  "want": "popups"
+ },
+ {
+  "q": "ég þarf gömlu myndirnar og númerin yfir í nýja símann",
+  "lang": "is",
+  "want": "newphone"
+ },
+ {
+  "q": "ég fer til Oslóar um helgina, hvað kostar gagnamagnið",
+  "lang": "is",
+  "want": "roaming"
+ },
+ {
+  "q": "hvernig fær bróðir minn þessa mynd",
+  "lang": "is",
+  "want": "sendphoto"
+ },
+ {
+  "q": "ég vil henda þessum kapalleik út",
+  "lang": "is",
+  "want": "delapp"
+ },
+ {
+  "q": "ég segi það og hann skrifar fyrir mig",
+  "lang": "is",
+  "want": "dictate"
+ },
+ {
+  "q": "hvernig tala ég í mynd við son minn á Englandi",
+  "lang": "is",
+  "want": "wa_call"
+ },
+ {
+  "q": "ég borgaði fyrir hjól og seljandinn hvarf",
+  "lang": "is",
+  "want": "sc_shop"
+ },
+ {
+  "q": "síminn samþykkir ekki fingurinn á mér",
+  "lang": "is",
+  "want": "finger"
+ },
+ {
+  "q": "er þetta gervigreindardót eitthvað fyrir gamalt fólk",
+  "lang": "is",
+  "want": "ai"
+ },
+ {
+  "q": "hvernig orða ég hlutina svo ég fái almennilegt svar hjá chatgpt",
+  "lang": "is",
+  "want": "ai_ask"
+ },
+ {
+  "q": "get ég sýnt gervigreindinni krana sem lekur í beinni",
+  "lang": "is",
+  "want": "ai_camera"
+ },
+ {
+  "q": "má treysta því sem chatgpt segir mér",
+  "lang": "is",
+  "want": "ai_check"
+ },
+ {
+  "q": "hvað er fljótlegt að sjóða handa tveimur í kvöld",
+  "lang": "is",
+  "want": "ai_cook"
+ },
+ {
+  "q": "ég vil losna við gömlu samtölin við chatgpt",
+  "lang": "is",
+  "want": "ai_delete"
+ },
+ {
+  "q": "það eru svo margir reitir á þessu blaði frá tryggingastofnun",
+  "lang": "is",
+  "want": "ai_form"
+ },
+ {
+  "q": "bréf frá sýslumanni, hvað vilja þau mér",
+  "lang": "is",
+  "want": "ai_letter"
+ },
+ {
+  "q": "chatgpt segir að ég sé búinn með daginn",
+  "lang": "is",
+  "want": "ai_limit"
+ },
+ {
+  "q": "hvað stendur á pilluglasinu",
+  "lang": "is",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "letrið á lyfjapakkanum er of smátt, lestu það fyrir mig",
+  "lang": "is",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "hvaða blái hringur er kominn í whatsapp",
+  "lang": "is",
+  "want": "ai_meta"
+ },
+ {
+  "q": "má spyrja chatgpt af hverju síminn lætur svona",
+  "lang": "is",
+  "want": "ai_phone"
+ },
+ {
+  "q": "má ég segja gervigreind frá kennitölunni minni",
+  "lang": "is",
+  "want": "ai_private"
+ },
+ {
+  "q": "það eru tíu forrit sem heita chatgpt, hvert er það rétta",
+  "lang": "is",
+  "want": "ai_real"
+ },
+ {
+  "q": "geturðu athugað hvort þessi póstur sé plat",
+  "lang": "is",
+  "want": "ai_scam"
+ },
+ {
+  "q": "á ég rétt á styrk frá ríkinu",
+  "lang": "is",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "hvernig kemst ég inn í chatgpt í fyrsta skipti",
+  "lang": "is",
+  "want": "ai_signin"
+ },
+ {
+  "q": "gervigreindin romsar þessu út úr sér",
+  "lang": "is",
+  "want": "ai_slow"
+ },
+ {
+  "q": "ég vil ekki að þau noti spjallið mitt til að þjálfa hana",
+  "lang": "is",
+  "want": "ai_train"
+ },
+ {
+  "q": "nágranninn talar bara pólsku og við skiljum ekki hvort annað",
+  "lang": "is",
+  "want": "ai_translate"
+ },
+ {
+  "q": "mig langar í rólega dagsferð með systur minni",
+  "lang": "is",
+  "want": "ai_trip"
+ },
+ {
+  "q": "chatgpt eða gemini, hvort er betra fyrir mig",
+  "lang": "is",
+  "want": "ai_which"
+ },
+ {
+  "q": "ég svaf yfir mig, hvernig læt ég símann vekja mig",
+  "lang": "is",
+  "want": "alarm"
+ },
+ {
+  "q": "forritið heimtar nýrri útgáfu",
+  "lang": "is",
+  "want": "appupdate"
+ },
+ {
+  "q": "leikurinn dettur alltaf út",
+  "lang": "is",
+  "want": "badapp"
+ },
+ {
+  "q": "síminn datt á stéttina og skjárinn mölbrotnaði",
+  "lang": "is",
+  "want": "broken"
+ },
+ {
+  "q": "sprunga þvert yfir glerið",
+  "lang": "is",
+  "want": "broken"
+ },
+ {
+  "q": "ég næ ekki að hringja í neinn",
+  "lang": "is",
+  "want": "calls"
+ },
+ {
+  "q": "símtölin slitna alltaf",
+  "lang": "is",
+  "want": "calls"
+ },
+ {
+  "q": "allar myndir verða móðukenndar",
+  "lang": "is",
+  "want": "camerabad"
+ },
+ {
+  "q": "myndavélin sýnir bara svart",
+  "lang": "is",
+  "want": "camerabad"
+ },
+ {
+  "q": "mig vantar texta á skjáinn þegar einhver talar",
+  "lang": "is",
+  "want": "captions"
+ },
+ {
+  "q": "hleðslan stendur í stað í tólf prósentum",
+  "lang": "is",
+  "want": "charge"
+ },
+ {
+  "q": "hvernig verður veðrið á morgun",
+  "lang": "is",
+  "want": "chat"
+ },
+ {
+  "q": "klukkan í símanum er alltaf fimm mínútum of sein",
+  "lang": "is",
+  "want": "clock"
+ },
+ {
+  "q": "hvernig geymi ég númerið hjá pípulagningamanninum",
+  "lang": "is",
+  "want": "contact"
+ },
+ {
+  "q": "ég vil að nafnið komi upp þegar hún hringir",
+  "lang": "is",
+  "want": "contact"
+ },
+ {
+  "q": "konan mín vaknar ekki",
+  "lang": "is",
+  "want": "danger"
+ },
+ {
+  "q": "hann lemur mig",
+  "lang": "is",
+  "want": "danger"
+ },
+ {
+  "q": "mamma fékk flog",
+  "lang": "is",
+  "want": "danger"
+ },
+ {
+  "q": "ég sé varla á skjáinn hann er svo dimmur",
+  "lang": "is",
+  "want": "dark"
+ },
+ {
+  "q": "4g er á en ekkert hleðst",
+  "lang": "is",
+  "want": "data"
+ },
+ {
+  "q": "gígabætin klárast alltaf fyrir mánaðamót",
+  "lang": "is",
+  "want": "datause"
+ },
+ {
+  "q": "hvernig set ég indverska ökuskírteinið í digilocker",
+  "lang": "is",
+  "want": "digilocker"
+ },
+ {
+  "q": "pdf skjalið sem ég sótti er týnt",
+  "lang": "is",
+  "want": "download"
+ },
+ {
+  "q": "heyrnartólin parast ekki",
+  "lang": "is",
+  "want": "ear"
+ },
+ {
+  "q": "bara annað heyrnartólið virkar",
+  "lang": "is",
+  "want": "ear"
+ },
+ {
+  "q": "er neyðarhnappur á símanum",
+  "lang": "is",
+  "want": "emergencycall"
+ },
+ {
+  "q": "skjárinn svarar engum snertingum",
+  "lang": "is",
+  "want": "frozen"
+ },
+ {
+  "q": "hvernig næ ég í strætóappið",
+  "lang": "is",
+  "want": "getapp"
+ },
+ {
+  "q": "ég kemst ekki inn á gmail, lykilorðið er rangt",
+  "lang": "is",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "google vill ekki hleypa mér inn",
+  "lang": "is",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "google segir að einhver hafi skráð sig inn frá öðru landi",
+  "lang": "is",
+  "want": "gm_who"
+ },
+ {
+  "q": "hreinsa leitarsöguna í vafranum",
+  "lang": "is",
+  "want": "history"
+ },
+ {
+  "q": "síminn hitnar rosalega þegar hann hleður sig",
+  "lang": "is",
+  "want": "hot"
+ },
+ {
+  "q": "dóttir mín vill komast á netið hjá mér í bílnum",
+  "lang": "is",
+  "want": "hotspot"
+ },
+ {
+  "q": "hvernig tengi ég fartölvuna við netið í símanum",
+  "lang": "is",
+  "want": "hotspot"
+ },
+ {
+  "q": "mér barst slóð frá póstinum, á ég að opna hana",
+  "lang": "is",
+  "want": "link"
+ },
+ {
+  "q": "kveikja á gps",
+  "lang": "is",
+  "want": "location"
+ },
+ {
+  "q": "símanum mínum var stolið í strætó",
+  "lang": "is",
+  "want": "lost"
+ },
+ {
+  "q": "hvernig stækka ég einn hluta af skjánum",
+  "lang": "is",
+  "want": "magnify"
+ },
+ {
+  "q": "hvernig kemst ég á Laugaveg 20",
+  "lang": "is",
+  "want": "map_go"
+ },
+ {
+  "q": "get ég sótt kortið áður en ég fer í óbyggðir",
+  "lang": "is",
+  "want": "map_off"
+ },
+ {
+  "q": "ég finn ekki lengur strætóappið",
+  "lang": "is",
+  "want": "missing"
+ },
+ {
+  "q": "blátt ljós á skjánum heldur fyrir mér vöku",
+  "lang": "is",
+  "want": "nightlight"
+ },
+ {
+  "q": "síminn finnur ekki sim-kortið",
+  "lang": "is",
+  "want": "nosim"
+ },
+ {
+  "q": "það heyrist ekkert í myndböndunum",
+  "lang": "is",
+  "want": "novideo"
+ },
+ {
+  "q": "ég sé fólkið tala en heyri ekkert",
+  "lang": "is",
+  "want": "novideo"
+ },
+ {
+  "q": "hvernig hreinsa ég út gamlar myndir",
+  "lang": "is",
+  "want": "photosdel"
+ },
+ {
+  "q": "gluggar með auglýsingum opnast aftur og aftur",
+  "lang": "is",
+  "want": "popups"
+ },
+ {
+  "q": "hvernig les ég svona kassakóða",
+  "lang": "is",
+  "want": "qr"
+ },
+ {
+  "q": "ekki trufla mig á meðan ég sef",
+  "lang": "is",
+  "want": "quiet"
+ },
+ {
+  "q": "augun eru léleg, láttu símann lesa textann",
+  "lang": "is",
+  "want": "readme"
+ },
+ {
+  "q": "ég heyri ekki þegar síminn hringir",
+  "lang": "is",
+  "want": "ring"
+ },
+ {
+  "q": "allir eru með sama hringitón og ég, ég vil annan",
+  "lang": "is",
+  "want": "ringtone"
+ },
+ {
+  "q": "skjárinn snýr á hlið og vill ekki til baka",
+  "lang": "is",
+  "want": "rotate"
+ },
+ {
+  "q": "af hverju snýst allt þegar ég halla símanum",
+  "lang": "is",
+  "want": "rotate"
+ },
+ {
+  "q": "ég fann þjónustunúmer á google, er það ekta",
+  "lang": "is",
+  "want": "sc_care"
+ },
+ {
+  "q": "maður bað mig að hringja í stjarna 401",
+  "lang": "is",
+  "want": "sc_dial"
+ },
+ {
+  "q": "frænka sendi brúðkaupsboð sem apk",
+  "lang": "is",
+  "want": "sc_file"
+ },
+ {
+  "q": "instagramminu mínu var stolið",
+  "lang": "is",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "þau lofa að tvöfalda sparnaðinn minn á mánuði",
+  "lang": "is",
+  "want": "sc_invest"
+ },
+ {
+  "q": "þau bjóða laun fyrir að líka við myndbönd",
+  "lang": "is",
+  "want": "sc_job"
+ },
+ {
+  "q": "heimavinna á netinu en fyrst á ég að borga gjald",
+  "lang": "is",
+  "want": "sc_job"
+ },
+ {
+  "q": "hvernig takmarka ég símatíma hjá krökkunum",
+  "lang": "is",
+  "want": "sc_kids"
+ },
+ {
+  "q": "lánafyrirtækið hótar að hringja í alla vini mína",
+  "lang": "is",
+  "want": "sc_loan"
+ },
+ {
+  "q": "kortið mitt var notað til að kaupa eitthvað sem ég keypti ekki",
+  "lang": "is",
+  "want": "sc_money"
+ },
+ {
+  "q": "allt í einu er ekkert samband og bankinn læstist líka",
+  "lang": "is",
+  "want": "sc_sim"
+ },
+ {
+  "q": "einhver frá lögreglunni vill pin-númerið mitt",
+  "lang": "is",
+  "want": "scam"
+ },
+ {
+  "q": "hvernig kem ég myndinni til frænku",
+  "lang": "is",
+  "want": "sendphoto"
+ },
+ {
+  "q": "hvernig set ég tölulás á símann",
+  "lang": "is",
+  "want": "setpin"
+ },
+ {
+  "q": "ljósið á skjánum slokknar eftir nokkrar sekúndur",
+  "lang": "is",
+  "want": "sleep"
+ },
+ {
+  "q": "það tekur heila eilífð að opna nokkuð",
+  "lang": "is",
+  "want": "slow"
+ },
+ {
+  "q": "ég er með sykursýki, getur það sést á læstum síma",
+  "lang": "is",
+  "want": "sosinfo"
+ },
+ {
+  "q": "hvaða forrit eru að hlusta á mig",
+  "lang": "is",
+  "want": "spying"
+ },
+ {
+  "q": "minnið er fullt segir hann",
+  "lang": "is",
+  "want": "storage"
+ },
+ {
+  "q": "get ég átt samtal við gervigreind með röddinni",
+  "lang": "is",
+  "want": "talk"
+ },
+ {
+  "q": "hvernig þagga ég niður í röddinni sem les allt",
+  "lang": "is",
+  "want": "talking"
+ },
+ {
+  "q": "hann les upp hvern takka sem ég ýti á",
+  "lang": "is",
+  "want": "talking"
+ },
+ {
+  "q": "gerðu letrið stærra",
+  "lang": "is",
+  "want": "text"
+ },
+ {
+  "q": "hvað þýðir þetta orð á pakkanum",
+  "lang": "is",
+  "want": "translate"
+ },
+ {
+  "q": "hvernig fæ ég uae pass í dúbaí",
+  "lang": "is",
+  "want": "uaepass"
+ },
+ {
+  "q": "leyninúmer hringir aftur og aftur",
+  "lang": "is",
+  "want": "unknown"
+ },
+ {
+  "q": "uppfærslan klárast aldrei",
+  "lang": "is",
+  "want": "update"
+ },
+ {
+  "q": "hvernig borga ég með upi í búð á Indlandi",
+  "lang": "is",
+  "want": "upi_pay"
+ },
+ {
+  "q": "ég millifærði á rangan mann",
+  "lang": "is",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "peningarnir fóru á vitlaust númer",
+  "lang": "is",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "ég borgaði óvart tvisvar með upi",
+  "lang": "is",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "þarf ég að borga fyrir vpn",
+  "lang": "is",
+  "want": "vpn"
+ },
+ {
+  "q": "hvernig hringi ég í mynd á whatsapp",
+  "lang": "is",
+  "want": "wa_call"
+ },
+ {
+  "q": "hvernig eyði ég skilaboðum sem ég sendi á whatsapp",
+  "lang": "is",
+  "want": "wa_delete"
+ },
+ {
+  "q": "hvernig sæki ég whatsapp",
+  "lang": "is",
+  "want": "wa_get"
+ },
+ {
+  "q": "mér var bætt í einhvern hóp án þess að spyrja mig",
+  "lang": "is",
+  "want": "wa_group"
+ },
+ {
+  "q": "hvernig sendi ég skjal á whatsapp",
+  "lang": "is",
+  "want": "wa_photo"
+ },
+ {
+  "q": "senda staðsetninguna mína á whatsapp",
+  "lang": "is",
+  "want": "wa_place"
+ },
+ {
+  "q": "einhver annar er kominn inn á whatsapp með númerinu mínu",
+  "lang": "is",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "ég er dottin út af whatsapp og einhver skrifar fyrir mig",
+  "lang": "is",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "ég vil tala inn skilaboð á whatsapp",
+  "lang": "is",
+  "want": "wa_voice"
+ },
+ {
+  "q": "whatsapp opnast ekki",
+  "lang": "is",
+  "want": "whatsapp"
+ },
+ {
+  "q": "skilaboðin á whatsapp fara ekki af stað",
+  "lang": "is",
+  "want": "whatsapp"
+ },
+ {
+  "q": "það stendur tengt við wifi en ekkert net",
+  "lang": "is",
+  "want": "wifi"
+ },
+ {
+  "q": "hvernig hringi ég yfir wifi þegar sambandið er lélegt",
+  "lang": "is",
+  "want": "wificall"
  }
 ]
