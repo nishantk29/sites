@@ -10,7 +10,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readCsv } from './csv.mjs';
 import { forecast } from './forecast.mjs';
-import { CAREER, BOOTS } from './known.mjs';
+import { CAREER, BOOTS, club } from './known.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const raw = process.argv[2] || join(here, '../.raw');
@@ -19,8 +19,6 @@ const FIRST = 1992;
 const EVENTS_FROM = 2010; // the first season in which every goal has a named scorer
 const need = (ok, what) => { if (!ok) throw new Error(what); };
 
-const RENAME = { 'AFC Bournemouth': 'Bournemouth', 'Brighton & Hove Albion': 'Brighton', 'Brighton and Hove Albion': 'Brighton' };
-const club = (n) => RENAME[n] || n;
 const yearOf = (season) => +season.slice(0, 4);
 const day = (date, season) => Math.round((Date.parse(date) - Date.UTC(season, 7, 1)) / 864e5); // days since 1 August
 

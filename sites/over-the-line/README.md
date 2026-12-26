@@ -10,6 +10,7 @@ Everything runs in the reader's browser. There is no server code (`public/_heade
 - `public/js/league.js` and `people.js` count from the files in `public/data/`.
 - `public/js/charts.js` draws the charts, `scene.js` the goal line, `rows.js` the claims whose balls roll to their answers, `glossary.js` the football words. `app.js` lays out the page.
 - `public/data/` is built. `node scripts/sources.mjs` downloads the open data into `.raw/`, then `node scripts/build-data.mjs` rebuilds league, people and forecast. `pitch.json` (2017/18 touches) is built once by `build-pitch.mjs`.
+- `public/js/model.js` is the forecast's arithmetic. The build runs it 10,000 times for `forecast.json`; `/simulations/` (`public/js/sims.js`) runs the same code with the same ratings and seed in the reader's browser, so it lands on the same chances.
 - `scripts/backtest.mjs` runs the forecast on past seasons and writes `record.json`, which `/method/` quotes.
 - `.github/workflows/over-the-line-refresh.yml` does the download, build and tests, and opens a pull request.
 

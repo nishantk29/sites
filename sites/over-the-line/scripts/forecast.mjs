@@ -1,5 +1,5 @@
-// The rest of this season, played out 10,000 times (scripts/model.mjs has the arithmetic, scripts/backtest.mjs its record).
-import { fit, playOut, poisson, normal, rng, SETTINGS } from './model.mjs';
+// The rest of this season, played out 10,000 times (public/js/model.js has the arithmetic, scripts/backtest.mjs its record).
+import { fit, playOut, poisson, normal, rng, SETTINGS } from '../public/js/model.js';
 
 const RUNS = 10000, SEED = 1886;
 const permille = (n) => Math.round((n / RUNS) * 1000);
@@ -21,8 +21,7 @@ export function forecast({ results, teams, club, matches, docked, now, through, 
   return {
     through, season: now, runs: RUNS, teams: ids,
     pos: pos.map((p) => p.map(permille)), pts: pts.map(spread), above: above.map((r) => r.map(permille)),
-    base: +ratings.base.toFixed(3), home: +ratings.home.toFixed(3),
-    att: clubs.map((c) => +ratings.att.get(c).toFixed(3)), def: clubs.map((c) => +ratings.def.get(c).toFixed(3)),
+    base: ratings.base, home: ratings.home, att: clubs.map((c) => ratings.att.get(c)), def: clubs.map((c) => ratings.def.get(c)), // unrounded, so /simulations/ replays exactly these seasons
     boot: goldenBoot({ now, ids, M, goals, players }),
   };
 }

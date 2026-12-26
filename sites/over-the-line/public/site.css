@@ -195,3 +195,31 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .goal{fill:var(--ink);stroke:var(--ball);stroke-width:4}
 .said{border-collapse:collapse;font-variant-numeric:tabular-nums}
 .said th,.said td{text-align:left;padding:var(--s2) var(--s7) var(--s2) 0}
+
+/* the simulations: one stripe of grass for each club, and a ball that leaves a chalk line */
+.sims h1{font-size:var(--fs-display)}
+.sims .stack>p,.sims .stack>ul{max-width:var(--measure)}
+.sims{container-type:inline-size}
+.race{--edge:max(var(--margin),(100cqw - var(--maxw))/2);padding-inline:var(--edge);--ink:var(--chalk);--ink-2:var(--chalk-2);color:var(--ink);background:var(--turf) 0 0/400px var(--grass)}
+.race h2{font-size:var(--fs-title3);padding:var(--s6) 0 var(--s4)}
+.race__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s5) 0 var(--s7)}
+.count{min-height:1.5em;font-variant-numeric:tabular-nums}
+.lanes{list-style:none;margin:0 calc(-1*var(--edge));padding:0}
+.lanes li{--d:36px;position:relative;display:grid;grid-template-columns:1fr auto;gap:var(--s2);padding:var(--s3) var(--edge) var(--s4)}
+.lanes li::before{content:"";position:absolute;inset:0;background:var(--mown);opacity:.55}
+.lanes li:nth-child(even)::before{opacity:0}
+.lanes li>*{position:relative}
+.lane__t{font-weight:700}
+.lane__n{font-family:var(--font-display);font-variant-numeric:tabular-nums}
+.track{grid-column:1/-1;height:var(--d)}
+.trail{position:absolute;left:0;right:0;top:calc(50% - 4px);height:8px;background:var(--line-paint);transform-origin:0 50%;transform:scaleX(0)}
+.track .ball{position:absolute;left:0;top:0}
+.score{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2) var(--s4);font-family:var(--font-display);font-size:var(--fs-title3)}
+.score b{font-size:var(--fs-title1);font-variant-numeric:tabular-nums}
+.pick{display:grid;gap:var(--s2);justify-items:start}
+.pick select{min-height:var(--control-h);padding:0 var(--s4);border:0;border-radius:var(--r-control);background:var(--field);color:var(--on-field);font:inherit}
+.sims .fig+h3{margin-top:var(--s5)}
+.sims h3{font-size:var(--fs-title3)}
+.misses,.plainlist{display:grid;gap:var(--s2);margin:0;padding:0;list-style:none}
+.misses b{font-weight:700}
+.plainlist{list-style:disc;padding-left:var(--s5)}

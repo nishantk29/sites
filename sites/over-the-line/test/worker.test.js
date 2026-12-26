@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { headersFor } from '../../../scripts/static-rules.mjs';
 
-const pages = ['index.html', 'help/index.html', 'method/index.html', '404.html'].map((p) => readFileSync(new URL(`../public/${p}`, import.meta.url), 'utf8'));
+const pages = ['index.html', 'help/index.html', 'method/index.html', 'simulations/index.html', '404.html'].map((p) => readFileSync(new URL(`../public/${p}`, import.meta.url), 'utf8'));
 const csp = headersFor(fileURLToPath(new URL('../public/', import.meta.url)))['content-security-policy'];
 
 test('the only inline script on every page is the one the security policy allows', () => {

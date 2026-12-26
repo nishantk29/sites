@@ -32,11 +32,11 @@ const D = {
   },
   // chance of each finishing place
   finish(c, x, w) {
-    const h = 250, base = h - 52, head = 56, max = Math.max(...c.probs), k = w / 20, b = Math.min(k - 3, 40), in100 = (p) => (p >= 10 ? Math.round(p / 10) : p > 0 ? 'under 1' : 0), g = [], tips = [];
-    const need = `The claim needs ${c.from === c.to ? nth(c.from) : `${nth(c.from)} to ${nth(c.to)}`}`, x0 = k * (c.from - 1), x1 = k * c.to;
-    g.push(rect(x0, 24, x1 - x0, base - 24, 'band'), x0 + wide(need, 700) < w ? text(x0, 15, need, 'b') : text(x1, 15, need, 'b', 'end'));
+    const h = c.from ? 250 : 220, base = h - 52, head = c.from ? 56 : 26, max = Math.max(...c.probs), k = w / 20, b = Math.min(k - 3, 40), in100 = (p) => (p >= 10 ? Math.round(p / 10) : p > 0 ? 'under 1' : 0), g = [], tips = [];
+    const free = !c.from, need = free ? '' : `The claim needs ${c.from === c.to ? nth(c.from) : `${nth(c.from)} to ${nth(c.to)}`}`, x0 = k * (c.from - 1), x1 = k * c.to;
+    if (!free) g.push(rect(x0, 24, x1 - x0, base - 24, 'band'), x0 + wide(need, 700) < w ? text(x0, 15, need, 'b') : text(x1, 15, need, 'b', 'end'));
     c.probs.forEach((p, i) => {
-      const cx = k * i + k / 2, y = p ? Math.max(2, (p / max) * (base - head)) : 0, on = i + 1 >= c.from && i + 1 <= c.to;
+      const cx = k * i + k / 2, y = p ? Math.max(2, (p / max) * (base - head)) : 0, on = free ? p === max : i + 1 >= c.from && i + 1 <= c.to;
       g.push(rect(cx - b / 2, base - y, b, y, on ? 'hi' : 'mark'));
       if (p === max) { const t = `${in100(p)} in 100`, half = wide(t, 700) / 2; g.push(text(Math.min(w - half, Math.max(half, cx)), base - y - 8, t, 'b', 'middle')); }
       if ([1, 4, 10, 17, 20].includes(i + 1)) g.push(text(i ? Math.min(cx, w - 14) : 0, base + 20, nth(i + 1), '', i ? 'middle' : 'start'));
@@ -44,7 +44,7 @@ const D = {
     });
     const nx = k * (c.now - 0.5), t = `${nth(c.now)} today`, tw = wide(t, 700) / 2;
     g.push(line(0, base, w, base), s('path', { d: `M${nx} ${base + 27}l6 8h-12z`, class: 'mark' }), text(Math.min(w - tw, Math.max(tw, nx)), base + 50, t, 'b', 'middle'));
-    return { svg: board(w, h, g), tips, say: `Most likely finish: ${nth(c.probs.indexOf(max) + 1)}, ${in100(max)} times in 100. ${nth(c.now)} today. ${need}.`, how: 'Left is the top of the table. The taller the column, the more often they finish there.' };
+    return { svg: board(w, h, g), tips, say: `Most likely finish: ${nth(c.probs.indexOf(max) + 1)}, ${in100(max)} times in 100. ${nth(c.now)} today.${need && ` ${need}.`}`, how: 'Left is the top of the table. The taller the column, the more often they finish there.' };
   },
   table(c, x, w, o) {
     const n = c.rows.length, hi = new Set(c.hi || []), keep = new Set(), all = o.detail > 2;
@@ -67,6 +67,23 @@ const D = {
       g.push(text(0, y + 15, cut(label, w), on ? 'b' : ''), rect(0, y + 21, len, rh - 28, on ? 'hi' : 'soft'), text(len + 8, y + 21 + (rh - 28) / 2 + 6, fmt(r.n), on ? 'b' : ''));
     });
     return { svg: board(w, rh * c.rows.length, g), unit: c.unit, note: c.note, say: c.rows.map((r) => `${name(r)}${r.tail ? ` ${r.tail}` : ''} ${fmt(r.n)}`).join(', ') + ` ${c.unit || ''}` };
+  },
+  // two numbers for each club on one scale: goals scored and goals let in
+  gap(c, x, w) {
+    const lab = Math.min(150, Math.max(...c.rows.map((r) => wide(x.N(r.t), 700))) + 14), max = Math.ceil(Math.max(...c.rows.flatMap((r) => [r.a, r.b])) * 2) / 2, px = (v) => lab + 8 + (v / max) * (w - lab - 18), rh = 28, top = 26, h = top + rh * c.rows.length, g = [];
+    for (let v = 0; v <= max; v += 1) g.push(line(px(v), top - 4, px(v), h, 'grid'), text(px(v), 14, v, 'dim', 'middle'));
+    c.rows.forEach((r, i) => {
+      const y = top + rh * i + rh / 2;
+      g.push(text(lab, y + 5, cut(x.N(r.t), lab), '', 'end'), line(px(r.a), y, px(r.b), y, r.a > r.b ? 'run a' : 'run'), dot(px(r.b), y, 6, 'mark'), dot(px(r.a), y, 7, 'hi rim'));
+    });
+    return { svg: board(w, h, g), key: [['hi', c.a], ['mark', c.b]], say: c.rows.map((r) => `${x.N(r.t)} ${fmt(+r.a.toFixed(1))} and ${fmt(+r.b.toFixed(1))}`).join(', '), how: 'The further the orange dot is to the right of the white one, the stronger the club.' };
+  },
+  // one ball for each past season: orange where the favourite won
+  past(c, x, w) {
+    const n = c.rows.length, across = w < 520 ? 7 : 8, k = Math.min(w / across, 76), r = 11, rh = 54, g = [];
+    c.rows.forEach(([s, ok], i) => { const cx = k * (i % across) + k / 2, y = rh * Math.floor(i / across); g.push(dot(cx, y + 14, r, ok ? 'hi' : 'ring'), text(cx, y + 43, short(s), '', 'middle')); });
+    const yes = c.rows.filter((q) => q[1]).length;
+    return { svg: board(w, rh * Math.ceil(n / across), g), key: [['hi', `Its favourite won: ${yes}`], ['ring', `Somebody else won: ${n - yes}`]], say: `Its favourite won ${yes} of ${n} seasons.` };
   },
   // where clubs finished, season by season
   seasons(c, x, w, o) {
@@ -142,7 +159,7 @@ const D = {
   split(c, x, w) {
     let at = 0; const g = [], h = 64, in100 = (p) => Math.round(p.n * 100);
     c.parts.forEach((p, i) => { const len = p.n * w; g.push(rect(at + (i ? 1.5 : 0), 0, len - 1.5, h, p.hi ? 'hi' : i % 2 ? 'soft' : 'mark')); if (len > 34) g.push(text(at + 10, 40, in100(p), 'big on')); at += len; });
-    return { svg: board(w, h, g), key: c.parts.map((p, i) => [p.hi ? 'hi' : i % 2 ? 'soft' : 'mark', `${p.label}: ${in100(p)}`]), say: `In every 100: ${c.parts.map((p) => `${p.label} ${in100(p)}`).join(', ')}.`, note: 'In every 100.' };
+    return { svg: board(w, h, g), key: c.parts.map((p, i) => [p.hi ? 'hi' : i % 2 ? 'soft' : 'mark', `${p.label}: ${in100(p)}`]), say: `In every 100: ${c.parts.map((p) => `${p.label} ${in100(p)}`).join(', ')}.`, note: c.note ?? 'In every 100.' };
   },
   versus(c, x, w) {
     const g = [], mid = w / 2, rh = 58; let y = 26;
