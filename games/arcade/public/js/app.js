@@ -28,7 +28,6 @@ const ICONS = {
 const star = (full, i) => { const s = document.createElement('span'); s.className = 'ar-star'; s.dataset.full = String(full); s.style.setProperty('--i', i); s.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.500 14.900 8.600 21.500 9.500 16.700 14.100 17.900 20.700 12 17.500 6.100 20.700 7.300 14.100 2.500 9.500 9.100 8.600Z" fill="currentColor" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/></svg>'; return s; };
 
 let run = null; // { def, mod, g, loop, opts, state: 'ready' | 'playing' | 'paused' | 'over', canvas, ctx, overlay }
-let updateWaiting = null;
 
 const stack = backStack({ onBack: () => { leaveRun(); show('home'); } });
 const toHome = () => { leaveRun(); stack.reset(); show('home'); };
@@ -70,7 +69,7 @@ function home() {
     primary: lastDef ? { label: `Continue with ${lastDef.name}`, act: 'continue' } : { label: 'Pick a game for me', act: 'continue' },
   }), 'text/html').body.firstElementChild);
   hero.querySelector('[data-act="continue"]').addEventListener('click', () => (lastDef ? openGame(lastDef.id) : pick()));
-  hero.querySelector('.f-home__actions').after(status, h('div', { class: 'ar-update', id: 'ar-update', hidden: true }));
+  hero.querySelector('.f-home__actions').after(status);
   return h('div', { class: 'ar-home' }, hero, grid);
 }
 
@@ -270,7 +269,7 @@ function finish() {
       g.cleared ? null : h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-again', onclick: begin }, 'Try again'),
       h('div', { class: 'ar-panel__row' },
         g.cleared ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', id: 'ar-again', onclick: begin }, 'Replay') : null,
-        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(Math.floor((n - 1) / 30)) }, 'Choose level')), updateWaiting ? updateBar() : null));
+        h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => levelSelect(Math.floor((n - 1) / 30)) }, 'Choose level'))));
     return;
   }
   const record = db.submit(key, g.score);
@@ -278,7 +277,7 @@ function finish() {
   setOverlay(poster(), panel(h('h2', { class: 'ar-panel__title' }, g.won === true ? 'You win' : g.won === false ? 'You lose' : 'Game over'),
     h('p', { class: 'ar-panel__score' }, fmt(g.score)), h('p', { class: 'ar-panel__best' }, record ? 'New best score' : `Best ${fmt(db.best(key))}`),
     h('button', { type: 'button', class: 'f-btn f-btn--primary', id: 'ar-again', onclick: ready }, 'Play again'),
-    h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: toHome }, 'Back to the arcade'), updateWaiting ? updateBar() : null));
+    h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: toHome }, 'Back to the arcade')));
 }
 
 // The level map: 30 levels a page in a 5-wide grid. Cleared levels show stars; the next level is open; the rest are locked.
@@ -366,7 +365,7 @@ function putPieces() {
 const afterLoad = (then) => (document.readyState === 'complete' ? then() : addEventListener('load', () => (window.requestIdleCallback || setTimeout)(then), { once: true }));
 
 function show(name) {
-  if (name === 'home') { leaveRun(); app.replaceChildren(home()); afterLoad(putPieces); paintUpdate(); polls = 0; refreshStatus(); window.scrollTo(0, 0); }
+  if (name === 'home') { leaveRun(); app.replaceChildren(home()); afterLoad(putPieces); polls = 0; refreshStatus(); window.scrollTo(0, 0); }
 }
 
 // Offline status: asks the Cache API what is really saved; never assumes.
@@ -397,24 +396,7 @@ async function refreshStatus() {
   if (polls < 120) setTimeout(refreshStatus, 1000);
 }
 
-function updateBar() {
-  return h('p', { class: 'ar-update__in' }, 'New version ready, reload ', h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: () => updateWaiting.postMessage({ type: 'skip-waiting' }) }, 'Reload'));
-}
-function paintUpdate() {
-  const el = document.getElementById('ar-update');
-  if (el && updateWaiting) { el.replaceChildren(updateBar()); el.hidden = false; }
-}
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').then((reg) => {
-    const watch = (w) => w.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) { updateWaiting = w; if (!run) paintUpdate(); } });
-    if (reg.waiting && navigator.serviceWorker.controller) updateWaiting = reg.waiting;
-    if (reg.installing) watch(reg.installing);
-    reg.addEventListener('updatefound', () => watch(reg.installing));
-    paintUpdate();
-  }).catch(() => {});
-  let reloading = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => { if (updateWaiting && !reloading) { reloading = true; location.reload(); } });
-}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 
 show('home');
 const first = location.hash.replace(/^#\/?/, '');

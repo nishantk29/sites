@@ -55,35 +55,6 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <link rel="stylesheet" href="/setup.css">
 <link rel="stylesheet" href="/rooms/rooms.css">
 <link rel="stylesheet" href="/chamber.css">
-<link rel="modulepreload" href="/js/app.js">
-<link rel="modulepreload" href="/js/art.js">
-<link rel="modulepreload" href="/js/back-sheet.js">
-<link rel="modulepreload" href="/js/card_art.js">
-<link rel="modulepreload" href="/js/config-defaults.js">
-<link rel="modulepreload" href="/js/error-screen.js">
-<link rel="modulepreload" href="/js/faq.js">
-<link rel="modulepreload" href="/js/flair.js">
-<link rel="modulepreload" href="/js/fx.js">
-<link rel="modulepreload" href="/js/host-nav.js">
-<link rel="modulepreload" href="/js/more-pill.js">
-<link rel="modulepreload" href="/js/morph.js">
-<link rel="modulepreload" href="/js/phone.js">
-<link rel="modulepreload" href="/js/presets.js">
-<link rel="modulepreload" href="/js/play.js">
-<link rel="modulepreload" href="/js/prefetch.js">
-<link rel="modulepreload" href="/js/egg.js">
-<link rel="modulepreload" href="/js/qr.js">
-<link rel="modulepreload" href="/rooms/views.js">
-<link rel="modulepreload" href="/rooms/qr.js">
-<link rel="modulepreload" href="/js/roles_sheet.js">
-<link rel="modulepreload" href="/js/rules.js">
-<link rel="modulepreload" href="/js/setup_flow.js">
-<link rel="modulepreload" href="/js/setup_ui.js">
-<link rel="modulepreload" href="/js/sheets.js">
-<link rel="modulepreload" href="/js/steppers.js">
-<link rel="modulepreload" href="/js/table_ui.js">
-<link rel="modulepreload" href="/js/ui_icons.js">
-<link rel="modulepreload" href="/js/wake.js">
 <!-- pwa:start -->
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#103F27" media="(prefers-color-scheme: light)">
@@ -96,7 +67,7 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<script>if('serviceWorker'in navigator){var hadSW=!!navigator.serviceWorker.controller,swReloaded=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadSW||swReloaded)return;swReloaded=true;location.reload()});addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})})}</script>
+<script>if('serviceWorker'in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js',{scope:'/',updateViaCache:'none'}).then(function(r){r.update()}).catch(function(){})})}</script>
 <!-- pwa:end -->
 <link rel="stylesheet" href="/table.css">
 </head>
