@@ -1468,6 +1468,7 @@
   "true": "вистин точен лаже верува",
   "price": "бесплатн огранич",
   "private": "следи шпион прислуш дозвол",
-  "hacked": "facebook instagram tiktok фејсбук"
+  "hacked": "facebook instagram tiktok фејсбук",
+  "_far": "0.35"
  }
 }
