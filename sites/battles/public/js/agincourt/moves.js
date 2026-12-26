@@ -2,7 +2,7 @@
 // check them with no browser. Nothing here is a new claim: it reads the units' own speed, `alive`, `wild` and `falls`, and
 // the stretches in which the sources have the archers planting stakes and shooting.
 import { poseAt, place, smooth } from '../engine/timeline.js';
-import { holding, onwards, STEP, act, clamp, clear, falling, fresh, gait, lagOf, pose as p, posed, ramp, read } from '../engine/pace.js';
+import { STEP, act, clamp, clear, falling, fresh, gait, holding, lagOf, onwards, pose as p, posed, posesAt, ramp, read } from '../engine/pace.js';
 import { TOOL } from './figures.js';
 
 export { clear, falling, fresh, gait, lagOf, posesAt, read, LAGS } from '../engine/pace.js';
@@ -103,9 +103,10 @@ export function figureMove(unit, f, tb, poses, t, clock, m = fresh()) {
  */
 export function riderOf(unit, f, tb, t, n) {
   const at = f.phase < Math.PI && unit.kind === 'knight' ? Math.min(rears(f) + 1.1, f.falls) : f.falls; if (t < at) return null;
-  if (!f.seat) { const was = (q) => figureMove(unit, f, tb, posesAt(unit, q), q, q, fresh()), a = was(at - 0.11), b = was(at - 0.01); f.seat = [b.x, b.z, b.yaw, (b.x - a.x) * 10, (b.z - a.z) * 10]; }
-  const P = POSE, pick = Math.floor(f.luck * 997), side = f.jx > 0 ? 1 : -1, fall = falling(t - at, pick % 2 ? 1 : -1), [x, z, yaw, dx, dz] = f.seat, on = onwards(t - at); clear(n);
-  n.x = x + dx * on + side * 2.2 * fall.down; n.z = z + dz * on + (1.2 + f.jz) * fall.down; n.yaw = yaw + 70 * fall.down; n.tilt = fall.tilt; n.faded = fall.faded; n.sunk = 0.2 * fall.down; n.drop = -44 * (1 - fall.down); n.mud = 0.3 * fall.down;
+  if (!f.seat) { const was = (q) => figureMove(unit, f, tb, posesAt(unit, q), q, q, fresh()), a = was(at - 0.11), b = was(at - 0.01); const r = b.rear, back = (40 + 81 * Math.sin(r) - 40 * Math.cos(r)) * MAN, way = (b.yaw * Math.PI) / 180; // a rearing horse has its saddle behind and above the place it stands on (engine/bones.js)
+    f.seat = [b.x - Math.sin(way) * back, b.z + Math.cos(way) * back, b.yaw, (b.x - a.x) * 10, (b.z - a.z) * 10, r]; }
+  const P = POSE, pick = Math.floor(f.luck * 997), side = f.jx > 0 ? 1 : -1, fall = falling(t - at, pick % 2 ? 1 : -1), [x, z, yaw, dx, dz, r] = f.seat, on = onwards(t - at); clear(n);
+  n.x = x + dx * on + side * 2.2 * fall.down; n.z = z + dz * on + (1.2 + f.jz) * fall.down; n.yaw = yaw + 70 * fall.down; n.tilt = r > 0.2 ? -(r + (1.5 - r) * fall.down) : fall.tilt; n.faded = fall.faded; n.sunk = 0.2 * fall.down; n.drop = -(14 + 34 * Math.cos(r) + 31 * Math.sin(r)) * (1 - fall.down); n.mud = 0.3 * fall.down;
   n.a = n.b = [P.deadA, P.deadB, P.deadC][pick % 3]; n.c = P.ride; n.w = fall.down; n.state = 'dead'; return n;
 }
 function doing(unit, f, tb, poses, t, clock, m) {

@@ -182,9 +182,11 @@ export function figureMove(unit, i, path, t, clock, m = fresh()) {
   if (t < f.falls) { const k = holding(f, t); m.w *= k; m.turn *= k; m.neck *= k; m.rear *= k; }
   return m;
 }
+// How hard a unit is pressed is asked once for all its men.
+function wildness(unit, path, t) { if (path.at !== t) { path.at = t; path.wild = poseAt(unit.keys, t).wild; } return path.wild; }
 function doing(unit, i, path, t, clock, m) {
   clear(m); const P = POSE, f = unit.figures[i], w = path[i], kind = unit.kind, up = rides(kind), big = towers(kind), dead = t >= f.falls, at = dead ? f.falls : t, idle = sin(clock * (0.5 + f.luck * 0.4) + f.phase), slow = smooth(clamp(idle * 1.5 + 0.5));
-  m.x = along(w.x, at); m.z = along(w.z, at); m.yaw = along(w.yaw, at) + f.jx * (up ? 12 : 20); const speed = along(w.speed, at), go = gait(speed), wild = poseAt(unit.keys, at).wild;
+  m.x = along(w.x, at); m.z = along(w.z, at); m.yaw = along(w.yaw, at) + f.jx * (up ? 12 : 20); const speed = along(w.speed, at), go = gait(speed), wild = dead ? 0 : wildness(unit, path, t);
   m.phase = along(w.dist, at) / (big ? STRIDE.elephant : up ? STRIDE.horse : STRIDE.foot) + f.phase / TAU; m.stride = go; m.state = go > 0.02 ? 'walking' : 'standing'; m.c = up || big ? P.ride : P.stand; m.wild = wild; m.aboard = 1;
   if (up) m.gallop = smooth(clamp((speed - 1.15) / 1.5));
   if (dead) return fallen(unit, f, i, m, t - f.falls, up, big, w);

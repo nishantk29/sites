@@ -2475,6 +2475,15 @@
       "check": "sites/battles/test/cannae-stages.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-277",
+      "rule": "Battles: near the reader nobody jumps from one pose to another, starts, stops, turns or falls in a single frame, and a rider who is hit comes off his saddle instead of vanishing (Cannae, Midway, Red Cliffs, Agincourt, Panipat)",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/snaps.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

@@ -5,7 +5,7 @@ import { buildArmy, poseAt } from '../public/js/engine/timeline.js';
 import { UNITS, DURATION, MOMENT } from '../public/js/agincourt/battle.js';
 import { eyeAt } from '../public/js/agincourt/views.js';
 import { nearby, nobodySnaps } from './snaps.mjs';
-import { tables, posesAt, figureMove, fresh, looseTime, POSE, POSES, STRIDE, VOLLEY, STAKES, read, MAN } from '../public/js/agincourt/moves.js';
+import { tables, posesAt, figureMove, riderOf, fresh, looseTime, POSE, POSES, STRIDE, VOLLEY, STAKES, read, MAN } from '../public/js/agincourt/moves.js';
 import { flights, stakes, SHAFT } from '../public/js/agincourt/shafts.js';
 import { trodden } from '../public/js/agincourt/ground.js';
 import { walk } from '../public/js/agincourt/extras.js';
@@ -61,6 +61,18 @@ test('every pose is finite, and the people outside the armies walk no faster tha
   assert.equal(walk([[0, 0, 0], [10, 5, 0], [20, 5, 0]], 15).stride, 0);
   assert.ok(walk([[0, 0, 0], [10, 5, 0], [20, 5, 0]], 5).stride > 0.5);
   assert.ok(poseAt(army[0].keys, 0).z > 0);
+});
+
+test('a rider who is hit, or thrown at the stakes, comes off his saddle where his horse is and lies there', () => {
+  let hit = 0, thrown = 0;
+  for (const id of ['horseWest', 'horseEast']) for (const f of army[index(id)].figures) {
+    const i = index(id), man = (t) => { const n = riderOf(army[i], f, paced[i], t, fresh()); return n && { ...n }; }; let at = 0; while (at < DURATION && !man(at)) at += 0.05; if (at >= DURATION) continue;
+    if (at > f.falls - 0.01) hit++; else thrown++;
+    const horse = ask(id, f, at), first = man(at), last = man(DURATION); assert.equal(horse.rider, 0, 'nobody sits in the saddle he fell from'); assert.equal(ask(id, f, at - 0.1).rider, 1);
+    const back = Math.hypot(first.x - horse.x, first.z - horse.z); assert.ok(at > f.falls - 0.01 ? back < 0.6 : back > 2 && back < 3.6 && first.tilt < -0.6, `${id}: he starts from the saddle, which is tipped back when the horse rears`); assert.ok(first.drop < -40 && first.w < 0.05);
+    assert.ok(Math.abs(last.tilt) > 1.4 && last.drop === 0); const a = man(at + 2); assert.deepEqual([a.x, a.z], [last.x, last.z]);
+  }
+  assert.ok(hit > 3 && thrown > 3, `${hit} hit, ${thrown} thrown`);
 });
 
 test('nobody near the reader snaps from one pose to another: hands and feet go no faster than a blow, and nobody starts, stops or turns at once', () => {
