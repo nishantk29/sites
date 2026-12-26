@@ -91,13 +91,13 @@ ${BATTLES.map(row).join('\n')}
   </div>
   </div>
 </section>
-<section class="works" aria-labelledby="works-h">
+${PIECES.some((p) => p.ready) ? `<section class="works" aria-labelledby="works-h">
   <h2 id="works-h">How it worked</h2>
   <p>Short pieces on the weapons and methods behind the battles.</p>
   <ul class="line">
-${PIECES.map(({ slug, name, ready }) => `  <li class="${ready ? 'is-open' : ''}">${ready ? `<a href="/${slug}/">${name}</a>` : `<span class="line__name">${name}</span> <span class="line__place">Planned</span>`}</li>`).join('\n')}
+${PIECES.filter((p) => p.ready).map(({ slug, name }) => `  <li class="is-open"><a href="/${slug}/">${name}</a></li>`).join('\n')}
   </ul>
-</section>
+</section>` : ''}
 </div>
 </main>`,
 });

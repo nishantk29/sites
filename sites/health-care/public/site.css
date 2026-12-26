@@ -145,6 +145,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 
 /* the bill */
 .hc-pick{display:flex;flex-wrap:wrap;gap:var(--s3)}
+@media (max-width:30rem){.hc-pick{display:grid}} /* one choice a row, never two and a stray */
 .hc-pick button{font:inherit;font-weight:600;font-size:var(--fs-body);min-height:52px;padding:0 var(--s4);background:none;color:var(--ink);border:2px solid var(--bar);border-radius:4px;cursor:pointer}
 .hc-pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 [data-example]>*+*{margin-top:var(--s5)}
