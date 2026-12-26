@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { checkApp, judge, visibleText } from './check-checklist.mjs';
+import { checkApp, judge, unitFaults, visibleText } from './check-checklist.mjs';
 
 function makeApp(files) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'checklist-'));
@@ -69,4 +69,9 @@ test('the known list only shrinks: a fixed gap left on it fails', () => {
 test('a new gap that is not on the known list fails', () => {
   const { fail } = judge(new Map([['games/a', [{ check: 'text', detail: 'shows "NaN"' }]]]), []);
   assert.equal(fail.length, 1);
+});
+
+test('money and units written wrongly are found, and correct ones are not', () => {
+  for (const bad of ['<p>$ 5</p>', '<p>$10000</p>', '<p>12000 MW</p>', '<p>5MWh</p>', '<p>5 Mwh</p>', '<p>$5 dollars</p>']) assert.equal(unitFaults(bad).length, 1, bad);
+  assert.deepEqual(unitFaults('<p>$<b>1,521</b> per kW, 5 MWh, 80 km, $2.5 million, $<span>40</span>, 25000 people</p>'), []);
 });
