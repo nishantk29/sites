@@ -478,54 +478,55 @@ body[data-tint] .nk-top{background:var(--tint);color:#0f141b;--ink:#0f141b;--ink
 .who--over li+li::before{content:none}
 @media (min-width:740px){.who{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--s5)}.dash__head>.who{max-width:none}.who li+li{margin-top:0}.who li+li::before{left:auto;right:100%;bottom:auto;top:50%;width:var(--s5);height:0;border:0;border-top:3px solid var(--on-brand)}.who--over li+li::before{content:none}}
 
-.filings-said{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font-weight:600}
 .bal input:focus-visible{outline-color:var(--on-brand)}
 /* Narrow links keep a full tap width. */
 .pw-sections a,.pw-steps a,.leg__pages a{min-width:var(--tap)}
-/* The front page is one line of current: five parts and a wall socket on one copper cable (js/line.js), words beside them.
-   By day the plate is pale steel and the filings are dark iron; at night it is the other way round. */
-:root{--plate:#cfdfd7}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--plate:#0a2a22}}
-:root[data-theme="dark"]{--plate:#0a2a22}
-.dash>.line{position:relative;display:grid;gap:var(--s7);padding-block:var(--s5) var(--s7);background:var(--plate);color:var(--ink);--art:min(74vw,20rem);--accent:var(--brand);--accent-ink:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dash>.line{--accent:#f0a468;--accent-ink:#1d120a}}
-:root[data-theme="dark"] .dash>.line{--accent:#f0a468;--accent-ink:#1d120a}
-.line__art{position:absolute;left:0;pointer-events:none}
-.line>*:not(.line__art,.filings-socket,.filings-said){position:relative}
-.line .dash__head{gap:var(--s2);max-width:36rem}
-.line .dash__lede{color:var(--ink-2)}
-.leg{display:grid;gap:var(--s5);justify-items:center;scroll-margin-top:var(--bar-h)}
-.line__open{display:grid;gap:var(--s5)}
-.line__open .leg{display:contents}
-.line__open .leg__pic{justify-self:center}
-.leg__pic,.leg__pic img{display:block;width:var(--art);height:var(--art)}
-.is-live .leg__pic img{visibility:hidden}
-.leg__words{display:grid;gap:var(--s3);justify-self:stretch;margin-left:calc(var(--s5) + var(--s4));transition:opacity .4s}
-.leg__words>*{margin:0;max-width:30rem}
-.leg h2{font-size:var(--fs-title1);line-height:var(--lh-title1);text-wrap:balance}
-.leg h2 a{color:inherit;text-decoration:none}
-.leg h2 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-.leg p{font-size:var(--fs-lead);line-height:var(--lh-lead);text-wrap:pretty}
-.leg__pages{display:flex;flex-wrap:wrap;gap:0 var(--s5);list-style:none;padding:0}
-.leg .nk-btn{justify-self:start}
-.leg__pages a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.line a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.line[data-egg] .leg__words{opacity:0}
-.leg--end .leg__pic,.leg--end .leg__pic img{width:calc(var(--art) * .6);height:calc(var(--art) * .6)}
-.filings-said{font-size:var(--fs-lead)}
-@media (min-width:760px){
-  .dash>.line{--art:clamp(20rem,36vw,28rem);gap:var(--s8)}
-  .leg{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;column-gap:var(--s7)}
-  .leg__words{margin-left:0}
-  .line>.leg:nth-of-type(even) .leg__pic{order:2}
-  /* the title and the first part share one screen, with the magnet beside both */
-  .line__open{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;column-gap:var(--s7)}
-  .line__open .dash__head{grid-column:1/-1;max-width:none}
-  .line__open .leg__pic{grid-column:2;justify-self:center}
-  .line__open .leg__words{grid-column:1;grid-row:2}
+/* The front page is one small landscape with one light running through it (js/town.js, drawn by tools/web/front), then a band
+   of colour for each part. The words sit above the picture and the names on open ground, so nothing covers what moves. */
+.dash>.town{display:grid;gap:var(--s4);padding-top:var(--s5);padding-bottom:var(--s6);--ground:#114e40;background:var(--ground);color:var(--on-brand)}
+.town__head{display:grid;gap:var(--s3)}
+.town .dash__title{font-size:var(--fs-title2);line-height:var(--lh-title2)}
+.town__bar{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;gap:var(--s4);align-items:center;min-height:3.5rem}
+.town .dash__lede{margin:0;font-size:var(--fs-body);line-height:var(--lh-body);color:inherit;text-wrap:balance}
+.town__play{padding-inline:var(--s2);color:var(--on-brand);border-color:var(--on-brand);background:none}
+.town__pic{position:relative;justify-self:center;width:clamp(20rem,(100svh - 14rem) * .769,100% + 2 * var(--side));margin-inline:calc(-1 * var(--side));aspect-ratio:1170/1521}
+.town__pic img,.town__pic canvas{position:absolute;inset:0;width:100%;height:100%}
+.town__pic img,.band__pic{mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.town__pic canvas{pointer-events:none}
+.town__names{list-style:none;margin:0;padding:0}
+.town__names a,.town__ground{position:absolute}
+.town__names a{display:flex;align-items:flex-end;justify-content:center;color:var(--on-brand);font-weight:600;font-size:var(--fs-body);line-height:var(--lh-title2);text-decoration:none;white-space:nowrap}
+.town__names span{padding:var(--s2)}
+.town__names a:hover span,.town__names .is-now span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.town__names .is-now{color:#ffd27a}
+.town a:focus-visible,.town button:focus-visible{outline:3px solid var(--on-brand);outline-offset:-3px}
+.town__ground{background:none;border:0;padding:0;cursor:pointer}
+.town__names [data-part="make"]{left:0.3%;top:9.8%;width:48.5%;height:30.1%}.town__names [data-part="move"]{left:52.8%;top:17.1%;width:42.4%;height:33.1%}.town__names [data-part="keep"]{left:0.3%;top:39.1%;width:46.4%;height:26.9%}.town__names [data-part="pay"]{left:62.0%;top:65.8%;width:37.7%;height:30.9%}.town__names [data-part="run"]{left:0.3%;top:65.4%;width:43.4%;height:33.9%}.town__ground{left:73.8%;top:49.1%;width:22.5%;height:13.5%}
+@media (min-width:640px){
+  .dash>.town{gap:var(--s2);padding-bottom:var(--s7)}
+  .town .dash__title{font-size:var(--fs-title1);line-height:var(--lh-title1)}
+  .town .dash__lede{font-size:var(--fs-lead)}
+  .town__bar{grid-template-columns:auto 6.5rem;justify-content:start;gap:var(--s5);min-height:0}
+  .town__pic{aspect-ratio:2200/946;width:clamp(min(44rem,100%),(100svh - 15.5rem) * 2.325,100%)}
+  .town__names [data-part="run"]{justify-content:flex-start}
+  .town__names [data-part="make"]{left:0.3%;top:17.1%;width:33.5%;height:60.7%}.town__names [data-part="move"]{left:32.1%;top:28.2%;width:29.3%;height:41.5%}.town__names [data-part="keep"]{left:52.2%;top:40.0%;width:26.8%;height:42.6%}.town__names [data-part="pay"]{left:76.9%;top:43.5%;width:22.8%;height:42.8%}.town__names [data-part="run"]{left:58.6%;top:13.7%;width:29.9%;height:24.4%}.town__ground{left:28.0%;top:66.8%;width:13.6%;height:22.7%}
 }
-@media (min-width:1100px){.line__open .dash__head{grid-column:1}.line__open .leg__pic{grid-row:1/span 2}}
-@media (prefers-reduced-motion:reduce){.leg__words{transition:none}}
+.dash>.band{display:grid;gap:var(--s4);padding-top:var(--s6);padding-bottom:var(--s7);scroll-margin-top:var(--bar-h);background:var(--tint);--accent:var(--brand);--accent-ink:#fff}
+#make{--tint:#f8cd74}#move{--tint:#b3d6ea}#keep{--tint:#ace0cb}#pay{--tint:#f5bfa9}#run{--tint:#d9ccf0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .town{--ground:#0b3028}:root:not([data-theme="light"]) .band{--accent:#f8cd74;--accent-ink:#1d120a}:root:not([data-theme="light"]) #make{--tint:#4a3208}:root:not([data-theme="light"]) #move{--tint:#14344a}:root:not([data-theme="light"]) #keep{--tint:#0f4038}:root:not([data-theme="light"]) #pay{--tint:#52281c}:root:not([data-theme="light"]) #run{--tint:#332a4d}}
+:root[data-theme="dark"] .town{--ground:#0b3028}:root[data-theme="dark"] .band{--accent:#f8cd74;--accent-ink:#1d120a}:root[data-theme="dark"] #make{--tint:#4a3208}:root[data-theme="dark"] #move{--tint:#14344a}:root[data-theme="dark"] #keep{--tint:#0f4038}:root[data-theme="dark"] #pay{--tint:#52281c}:root[data-theme="dark"] #run{--tint:#332a4d}
+.band__pic{display:block;width:100%;height:auto;max-width:34rem;justify-self:center}
+.band__words{display:grid;gap:var(--s3)}
+.band__words>*{margin:0;max-width:32rem}
+.band h2{font-size:var(--fs-title1);line-height:var(--lh-title1);text-wrap:balance}
+.band h2 a{display:inline-block;padding-block:var(--s1);color:inherit;text-decoration:none}
+.band h2 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.band p{font-size:var(--fs-lead);line-height:var(--lh-lead);text-wrap:pretty}
+.leg__pages{display:flex;flex-wrap:wrap;gap:0 var(--s5);list-style:none;padding:0}
+.leg__pages a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.band .nk-btn{justify-self:start}
+.band a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (min-width:760px){.dash>.band{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;column-gap:var(--s7);padding-top:var(--s7)}.band:nth-of-type(odd) .band__pic{order:2}}
 /* On a phone the front picture is the way in, so the section tabs step aside and it starts on the first screen. */
 @media (max-width:759px){.dash.start>.pw-sections{display:none}}
 
