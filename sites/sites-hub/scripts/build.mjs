@@ -18,7 +18,7 @@ const shows = (s) => (s.art && ['booklet', undefined].includes(s.thing) ? placed
 const still = (s, kind, alt) => {
   const own = alt ? shows(s) : shows(s)?.list ?? shows(s);
   const print = own?.light.endsWith('.webp');
-  return `<img class="${kind}" src="${own?.light ?? `/art/${s.host}.webp`}"${alt && (print ? ' width="960" height="640"' : ' width="1200" height="900"')} alt="${esc(alt)}"`;
+  return `<img class="${kind}" src="${own?.light ?? `/art/${s.host}${alt ? '' : '-list'}.webp`}"${alt && (print ? ' width="960" height="640"' : ' width="1200" height="900"')} alt="${esc(alt)}"`;
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // `host` names a site's art and anchor here; `address` is its subdomain when that differs.

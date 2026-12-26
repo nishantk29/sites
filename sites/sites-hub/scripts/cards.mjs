@@ -134,7 +134,6 @@ export function cardsCss(sites, placed = new Map()) {
   const auto = ':root:not([data-theme="light"])', chosen = ':root[data-theme="dark"]';
   // A one-colour ink drawing is black in its file, so on a deep ground it is turned over.
   const turned = (scope, mode) => sites.filter((s) => s.art?.ink && s.thing === 'booklet').map(({ host: h, [mode]: c }) => `${scope}.site--${h} .site__art,${scope}.jump--${h} .jump__art{filter:${c.deep ? 'invert(1)' : 'none'}}\n`).join('');
-  // "crop" in data/sites.json: [scale, right, down], for a still with empty margins: it is drawn larger and centred in the first screen's list, to match the rest.
   // Art with a picture of its own for the dark.
   const swapped = (scope) => sites.flatMap(({ host: h }) => {
     const own = placed.get(h), small = own?.list ?? own, into = (at, file) => (file ? [`${scope} ${at}{content:url("${file}")}\n`] : []);
@@ -146,7 +145,7 @@ ${sites.filter((s) => s.font?.file && lettered(s)).map((s) => `@font-face{font-f
 @media (prefers-color-scheme:dark){${auto}{${set('dark')}}}
 ${chosen}{${set('dark')}}
 ${sites.map(({ host: h }) => `.site--${h},.jump--${h},:root[data-showing="${h}"] .walk{--tint:var(--t-${h});--ink:var(--i-${h});--ink-2:var(--i2-${h});--ink-3:var(--i3-${h});--mark:var(--m-${h});--stage-dark:var(--d-${h})}\n.tick--${h}{--mark:var(--m-${h})}`).join('\n')}
-${sites.filter((s) => s.crop).map(({ host: h, crop: [k, x, y] }) => `.jump--${h} .jump__art{transform:scale(${k}) translate(${x}%,${y}%)}\n`).join('')}${turned('', 'light')}@media (prefers-color-scheme:dark){${turned(`${auto} `, 'dark')}${swapped(auto)}}
+${turned('', 'light')}@media (prefers-color-scheme:dark){${turned(`${auto} `, 'dark')}${swapped(auto)}}
 ${turned(`${chosen} `, 'dark')}${swapped(chosen)}${sites.filter((s) => s.font && (!s.font.file || lettered(s))).map((s) => `.site--${s.host} .site__name{font-family:${s.font.file ? `"${s.host} name",` : ''}${s.font.family};font-weight:${s.font.weight};font-style:${s.font.style}}\n`).join('')}.home .nk-foot__in::before{background-image:url("/art/cards/stripe.svg")}
 `;
 }

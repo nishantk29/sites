@@ -65,4 +65,19 @@ for (const site of wanted) {
     if (list) save(site, `list${tail}`, await shoot(site, dark, list.second ?? second, 0.8, list.size, list));
   }
 }
+// The other small pictures are the big ones without their empty margins, so that all ten come out the same size.
+const trim = async (from, to) => {
+  const url = await tab.evaluate(async (data) => {
+    const img = new Image(); img.src = data; await img.decode();
+    const all = document.createElement('canvas'), c = all.getContext('2d'); all.width = img.width; all.height = img.height; c.drawImage(img, 0, 0);
+    const d = c.getImageData(0, 0, all.width, all.height).data; let [l, t, r, b] = [all.width, all.height, 0, 0];
+    for (let y = 0; y < all.height; y++) for (let x = 0; x < all.width; x++) if (d[(y * all.width + x) * 4 + 3] > 16) { l = Math.min(l, x); r = Math.max(r, x + 1); t = Math.min(t, y); b = Math.max(b, y + 1); }
+    const out = document.createElement('canvas'); out.width = 360; out.height = Math.round((360 * (b - t)) / (r - l));
+    const o = out.getContext('2d'); o.imageSmoothingQuality = 'high'; o.drawImage(img, l, t, r - l, b - t, 0, 0, out.width, out.height);
+    return out.toDataURL('image/webp', 0.84);
+  }, `data:image/webp;base64,${fs.readFileSync(at(from)).toString('base64')}`);
+  fs.writeFileSync(at(to), Buffer.from(url.split(',')[1], 'base64'));
+};
+for (const site of wanted.filter((s) => !LIST[s])) for (const tail of SHOTS[site][1] ? ['', '-dark'] : ['']) await trim(`../../../${site}/public/art/card${tail}.webp`, `../../../${site}/public/art/list${tail}.webp`);
+for (const thing of ['receipts', 'gamenight']) await trim(`../../public/art/${thing}.webp`, `../../public/art/${thing}-list.webp`); // from tools/stage/stills.mjs
 await browser.close(); server.close();
