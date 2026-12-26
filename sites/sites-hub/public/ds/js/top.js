@@ -10,10 +10,14 @@ export function away(was, last, y, max, height) {
 }
 
 const bar = globalThis.document?.querySelector('header.nk-top');
-if (bar && getComputedStyle(bar).position === 'sticky' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (bar && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   let last = scrollY;
   let gone = false;
+  let sticks = false;
   addEventListener('scroll', () => {
+    // asked while scrolling, not at load: on a slow line this can run before the stylesheet that makes the bar stick
+    sticks ||= getComputedStyle(bar).position === 'sticky';
+    if (!sticks) return;
     const y = scrollY;
     gone = away(gone, last, y, document.documentElement.scrollHeight - innerHeight, bar.offsetHeight);
     if (Math.abs(y - last) >= 8) last = y;
