@@ -2538,6 +2538,15 @@
       "check": "sites/power/test/tidy.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-284",
+      "rule": "NYC Trains: the station list starts from Times Square until someone sorts it by nearest, and on a laptop the map stays beside the list",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/order.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
