@@ -1,0 +1,8 @@
+{
+  "rule": "Dark colours apply only when the device is dark or the visitor chose dark, never on a light phone (dropdown arrows included)",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/dark-by-device.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
