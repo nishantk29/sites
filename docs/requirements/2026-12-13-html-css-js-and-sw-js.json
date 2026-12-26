@@ -5,5 +5,5 @@
   "scope": "all",
   "check": "scripts/cache-policy.test.mjs",
   "status": "enforced",
-  "note": ""
+  "note": "2026-12-26: a new build opens whole or not at all; proven in WebKit by scripts/cache-stale.e2e.mjs"
 }

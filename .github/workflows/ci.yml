@@ -352,6 +352,11 @@ jobs:
         run: |
           PW_DIR="$RUNNER_TEMP/pw" node scripts/home-buttons.e2e.mjs ${CHECK_APPS//,/ }
           case ",$CHECK_APPS," in ,,|*,games/property-deal,*) for t in new-game moved; do PW_DIR="$RUNNER_TEMP/pw" node "games/property-deal/test/e2e/$t.e2e.mjs"; done;; esac
+      # A phone holding an old copy gets the new one whole, never a mix of the two (scripts/cache-stale.e2e.mjs), in Safari's engine.
+      - name: An old copy updates by itself, the changed games
+        run: |
+          games=$(echo "${CHECK_APPS//,/ }" | tr ' ' '\n' | grep '^games/' | while read -r g; do [ -f "$g/public/sw.js" ] && echo "$g"; done | head -12 | tr '\n' ' ' || true)
+          if [ -n "$games" ]; then BROWSER=webkit PW_DIR="$RUNNER_TEMP/pw" node scripts/cache-stale.e2e.mjs $games; elif [ -z "$CHECK_APPS" ]; then BROWSER=webkit PW_DIR="$RUNNER_TEMP/pw" node scripts/cache-stale.e2e.mjs games/hub games/property-deal games/lines-down games/quest-night games/mafia-night games/hearts; fi
       - name: No resting shadow, the changed apps
         if: ${{ needs.plan.outputs.shadow_apps != '' }}
         run: PW_DIR="$RUNNER_TEMP/pw" node scripts/no-resting-shadow.e2e.mjs ${{ needs.plan.outputs.shadow_apps }}

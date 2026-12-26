@@ -35,7 +35,6 @@ body.f-std{--f-band:#14163A}
 /* ---- Arcade. Phone first: 390px portrait, thumb-reachable controls at the bottom, safe-area insets, dvh. ---- */
 .ar-home{width:100%;margin:0;box-sizing:border-box;display:grid;gap:0}
 .ar-status{margin:0;font-size:var(--f-fs-sm);font-weight:var(--f-w-regular);text-align:center;color:var(--f-muted)}
-.ar-update__in{margin:0;font-size:17px;display:flex;flex-wrap:wrap;gap:var(--f-s2);align-items:center;justify-content:center}
 .ar-grid{list-style:none;box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:0;display:grid;gap:var(--f-s6) var(--f-s4);grid-template-columns:repeat(2,minmax(0,1fr))}
 .ar-tile{position:relative;display:grid;gap:var(--f-s1);align-content:start}
 /* each game's own board is its picture */

@@ -4,11 +4,12 @@
 //   html, css, js, webmanifest, sw.js   revalidate on every load (Cloudflare static assets already send "max-age=0, must-revalidate";
 //                                       a worker that sets its own header must say "no-cache"). The ETag makes that a cheap 304.
 //   hashed /assets/*-HASH.*, fonts, icons  may be held long.
-//   service workers                    Nishant 2026-12-17: playable on a very slow or absent link outranks always-fresh. A cached page, CSS
-//                                      or JS is answered from the cache at once and revalidated in the background (the next visit gets
-//                                      the new copy); uncached requests go to the network with a 3 s cap. A new build installs in the
-//                                      background and applies at the next launch, and never reloads an open window. Cache names come
-//                                      from the stamped VERSION. The shared logic is packages/game-kit/sw-core.js (npm run sync-sw).
+//   service workers                    Playable on a very slow or absent link (Nishant 2026-12-17), and a phone that holds an old copy
+//                                      gets the new one by itself, never a mix of two (2026-12-26). One cache is one whole build:
+//                                      it installs with every page, script and stylesheet or not at all, and nothing writes into it
+//                                      later. A page comes from it unless the server has a newer build that arrives whole in
+//                                      time; then the page comes from that one. A finished build takes over at once and never reloads an
+//                                      open window. The shared logic is packages/game-kit/sw-core.js (npm run sync-sw).
 // The e2e that proves it in a browser is scripts/cache-stale.e2e.mjs.
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -25,19 +26,22 @@ test('there are service workers to check', () => assert.ok(swFiles.length >= 10,
 
 for (const sw of swFiles) {
   const src = rd(sw);
-  test(`${sw}: cached pages, CSS and JS are answered from the cache, revalidated in the background, with a network cap`, () => {
+  test(`${sw}: one cache holds one whole build, and a page asks which build is live, with caps`, () => {
     assert.match(src, /shared core: packages\/game-kit\/sw-core\.js/, 'run npm run sync-sw');
     assert.match(src, /const NET_CAP = \d+;/);
-    assert.match(src, /const hit = await lookup\(path\);\s*if \(hit\) \{ event\.waitUntil\(revalidate\(path\)\); return hit; \}/, 'a cached copy must be returned before any network wait');
-    assert.match(src, /cache: 'no-cache'/, 'the background revalidate must bypass the HTTP cache');
+    assert.match(src, /const ASK_CAP = 1500;/, 'a slow link waits this long at most before the saved copy opens');
+    assert.match(src, /const OPEN_CAP = 3000;/, 'and this long for a newer build to arrive');
+    assert.match(src, /throw new Error\('build incomplete'\); \}\s*await cache\.put\(WHOLE/, 'half a build must never take over');
+    assert.match(src, /if \(!isCode\(path\) && name === CACHE\) save\(path/, 'a page, script or stylesheet must never be written into a build that is already installed');
+    assert.equal(src.match(/cache\.put\(|c\.put\(/g).length, 4, 'only the install, the pictures and the two notes about open pages write to the cache');
+    assert.match(src, /cache: 'no-cache'/, 'what the network is asked for must bypass the HTTP cache');
   });
-  test(`${sw}: a new build never reloads an open window or skips waiting on its own`, () => {
+  test(`${sw}: a new build never reloads an open window`, () => {
     assert.doesNotMatch(src, /\.navigate\(/, 'clients.navigate reloads a round in progress');
-    assert.doesNotMatch(src, /install[\s\S]{0,900}skipWaiting\(\)[\s\S]*addEventListener\('activate'/, 'skipWaiting at install swaps the build under an open round');
   });
   test(`${sw}: every cache name comes from the stamped VERSION`, () => {
     assert.match(src, /const VERSION = '[^']+'/);
-    for (const [, arg] of src.matchAll(/caches\.open\(([^)]*)\)/g)) assert.match(arg, /^(VERSION|CACHE)$/, `caches.open(${arg}) is not versioned`);
+    for (const [, arg] of src.matchAll(/caches\.open\(([^)]*)\)/g)) assert.match(arg, /^(VERSION|CACHE|name|cacheOf\(\w+)$/, `caches.open(${arg}) is not versioned`);
     if (!sw.startsWith('packages/')) assert.doesNotMatch(src.match(/const VERSION = '([^']+)'/)[1], /^__|-v1$/, 'VERSION is still the template placeholder: run the stamp script');
   });
 }
