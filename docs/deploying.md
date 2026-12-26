@@ -125,6 +125,8 @@ The CI `layout` job starts each changed app and opens its pages on an iPhone (39
 
 The full-size iPhone pictures are in the run's `layout-*` artifacts. Passing is not enough: open the picture of every screen you changed. It is a simulated phone: it has no notch and no real Safari bars.
 
+After a release, "Deploy on merge" runs the same check on the live front page of each app it deployed (`layout-ci.mjs --live`): iPhone and WebKit only, one page load an app, pictures in the `live-layout` artifact. A finding that is not on the list turns the run red; nothing is rolled back.
+
 ## Audits (report-only)
 
 `.github/workflows/audits.yml` runs `scripts/audits.mjs` every night (or by hand from the Actions tab) over every app: unslop-anything over the source (version pinned in the script; rules listed in `scripts/unslop-known.json` are counted as known noise) and Lighthouse, mobile and desktop, against each app under `wrangler dev --local` (performance, accessibility, best practices, SEO, LCP, CLS, TBT; budgets in `scripts/audit-budgets.json`). Results are in the job summary and the `audits-*` artifacts. It runs on no pull request, so it never blocks a merge or takes a runner from one.
