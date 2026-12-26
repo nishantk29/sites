@@ -150,7 +150,7 @@ function agree(route, h, more = () => '') {
 
 const tally = (route) => {
   const yes = route.filter((r) => r.yes === true).length;
-  return yes < route.length ? `${yes} of ${route.length} ${yes === 1 ? 'has' : 'have'} said yes` : `All ${route.length} have said yes`;
+  return yes < route.length ? `${yes}\u00a0of\u00a0${route.length} ${yes === 1 ? 'has' : 'have'} said yes` : `All ${route.length} have said yes`;
 };
 
 /** One plan's answer on the front page. */
