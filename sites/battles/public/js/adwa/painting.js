@@ -354,7 +354,7 @@ export function create(canvas, soldiers) {
           if (man.flash > 0) put(UV.flash, x + rx * reach + ux * high, y + uy * high - 1.35 * big, z + rz * reach + uz * high, 1.5 * big, 2.25 * big, 0, 0, 0, 0, 1, deep - 0.2, p * 9, 1);
           const size = (0.7 + 1.6 * Math.sqrt(p)) * big * Math.min(1, (1 - p) * 3), out = reach - look.side * (0.3 + p * 1.1) * big;
           // A puff grows upwards from the ground rather than into it.
-          if (near > 0) put(UV.smoke, x + rx * out + ux * high, Math.max(y + uy * high - size * 0.75 + p * 0.5, y + 0.1 - size * 0.4), z + rz * out + uz * high, size, size * 1.5, fi & 1, 0, 0, 0, near, deep - 0.15);
+          if (near > 0) put(UV.smoke, x + rx * out + ux * high, Math.max(y + uy * high - size * 0.75 + p * 0.5, (gun ? Math.max(y, heightAt(x + rx * out, z + rz * out)) : y) + 0.1 - size * 0.34), z + rz * out + uz * high, size, size * 1.5, fi & 1, 0, 0, 0, near, deep - 0.15);
         }
       });
       if (PEACEFUL.includes(unit.kind) || pose.alive < 0.02) return;

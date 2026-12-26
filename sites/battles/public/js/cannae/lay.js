@@ -1,5 +1,6 @@
 // Lays the stones: one instanced square each, cut, chipped and polished in the shader, over a bed of mortar.
 import { FLOATS, MOST, men, plain } from './pocket.js';
+import { settled } from '../engine/parts.js';
 const VERT = `attribute vec2 a_corner;attribute vec4 a_from,a_to,a_time;attribute vec3 a_size;attribute vec4 a_dye;uniform vec4 u_view;uniform float u_t,u_pass,u_come;varying vec2 v_at,v_half,v_pos;varying vec4 v_dye;varying float v_round,v_turn,v_live;
 float ease(float u){u=clamp(u,0.,1.);return u*u*(3.-2.*u);}
 void main(){float k=ease((u_t-a_time.x)/a_time.y),gone=clamp((u_t-a_time.z)/.8,0.,1.);vec2 mid=mix(a_from.xy,a_to.xy,k);float a=mix(a_from.z,a_to.z,k),up=sin(k*3.14159);v_live=a_from.w*(1.-gone);if(u_pass<.5)v_live=step(.001,gone)*step(a_time.z,9e5);
@@ -22,12 +23,13 @@ float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract
 void main(){vec2 p=u_view.xy+vec2(v.x,1.-v.y)*u_view.zw,q=(p-u_view.xy)/u_view.w,l=u_lamp-q;float pool=exp(-dot(l,l)*1.5);gl_FragColor=vec4(vec3(.15,.10,.07)*(.7+.35*noise(p*3.1)+.25*noise(p*.4))*(.7+.55*pool),1.);}`;
 
 /** Lays the moment into a canvas. Returns { frame(clock, now) } or null when there is no WebGL. */
-export function floor(canvas, view, { width, height, dpr = 1 }) {
+export function* floor(canvas, view, { width, height, dpr = 1 }) {
   canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
   const gl = canvas.getContext('webgl', { antialias: false }), many = gl?.getExtension('ANGLE_instanced_arrays'); if (!many) return null;
-  const make = (vs, fs) => { const p = gl.createProgram(); for (const [k, text] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(k); gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); } gl.linkProgram(p); return p; };
-  const bed = make('attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}', BED), stone = make(VERT, FRAG), stones = plain(view), fixed = new Float32Array(stones.length * 19), live = new Float32Array(MOST * FLOATS);
-  stones.forEach((s, i) => fixed.set([s.x, s.z, s.a, 1, s.to.x, s.to.z, s.to.a, 0, s.start, s.long, s.out, s.shade ?? 0, s.w, s.h, 0.05, ...s.dye, s.seed], i * 19));
+  const make = (vs, fs) => { const p = gl.createProgram(); for (const [k, text] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(k); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(p, s); } gl.linkProgram(p); return p; };
+  const bed = make('attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;gl_Position=vec4(p,0.,1.);}', BED), stone = make(VERT, FRAG), stones = yield* plain(view), fixed = new Float32Array(stones.length * 19), live = new Float32Array(MOST * FLOATS);
+  for (let i = 0; i < stones.length; i++) { const s = stones[i]; if (i % 500 === 0) yield; fixed.set([s.x, s.z, s.a, 1, s.to.x, s.to.z, s.to.a, 0, s.start, s.long, s.out, s.shade ?? 0, s.w, s.h, 0.05, ...s.dye, s.seed], i * 19); }
+  if (!(yield* settled(gl, [bed, stone]))) return null;
   const buffer = (d, use) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, use); return b; }, tri = buffer(new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW), quad = buffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW), ground = buffer(fixed, gl.STATIC_DRAW), troops = buffer(live.byteLength, gl.DYNAMIC_DRAW);
   const U = (p, n) => gl.getUniformLocation(p, n), bind = (p, n, size, stride, off, each) => { const at = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, size, gl.FLOAT, false, stride * 4, off * 4); many.vertexAttribDivisorANGLE(at, each); };
   const box = [-view.wide / 2, view.top, view.wide, view.high];

@@ -16,6 +16,7 @@ import { ESCORT, DECKS, SHIPS, ship } from './ships.js';
 import { eyeAt, stageAt } from './stages.js';
 import { PLANES, STANCE, plane } from './wings.js';
 import * as W from './woodblock.js';
+import { room } from '../engine/room.js';
 
 const { sin, cos, floor, max, min, sqrt } = Math, WHITE = [1, 1, 1], HELD = Object.fromEntries(Object.entries(TOOL).map(([k, v]) => [v, k]));
 const FLYERS = new Set(PLANES), HULL = new Set(SHIPS), GROUND = new Set(['ground', 'sidedeck']), MADE = (name, near) => (FLYERS.has(name) ? plane(name, near) : HULL.has(name) ? ship(name, near) : prop(name, near));
@@ -87,7 +88,7 @@ export function create(canvas) {
     // A new sheet for a new picture, and for each new place the reader is set down in within one.
     if (shown !== null && shown !== leg && !still.matches) { sheet = shop.keep(ink, (at) => { gl.uniform1f(at.uWipe, 1); bind(3, clouds, at.uOld); }); wiped = now; } shown = leg;
     const h = hourAt(t), inks = inksAt(stage.hour ? stage.hour(h) : h), sun = stage.indoors?.(eye) ? [0.16, 0.97, 0.18] : sunAt(stage.hour ? stage.hour(h) : h, stage.turn), inside = stage.indoors?.(eye) ? 1 : 0;
-    k.clear(canvas.clientHeight || 340, { t, clock, eye, hour: h, inside, on: stage.on }); shop.start(viewProj); stage.draw(k);
+    k.clear(room(canvas).tall || 340, { t, clock, eye, hour: h, inside, on: stage.on }); shop.start(viewProj); stage.draw(k);
     const day = (at) => { gl.uniform3fv(at.uSun, sun); for (const [name, n] of [['uZen', 'zen'], ['uMid', 'mid'], ['uHor', 'hor'], ['uDeep', 'deep'], ['uSea', 'sea'], ['uFar', 'far'], ['uFoam', 'foam'], ['uSunCol', 'sun'], ['uShade', 'shade'], ['uLight', 'light']]) if (at[name]) gl.uniform3fv(at[name], inks[n]); if (at.uLamp) gl.uniform4fv(at.uLamp, lamps); gl.uniform1f(at.uIn, inside); gl.uniform1f(at.uNight, ramp(h, 19, 20.4) + 0.7 * (1 - ramp(h, 4.6, 5.0))); gl.uniform1f(at.uClear, stage.clear ?? 320); if (at.uView) gl.uniformMatrix4fv(at.uView, false, viewProj); gl.uniform3fv(at.uEye, eye); gl.uniform1f(at.uClock, clock); gl.uniform1f(at.uFloor, stage.floor ?? 1e5); gl.uniform4fv(at.uDeck, stage.deck ?? [-1e5, 1e5, -1e5, 1e5]); };
     shop.lay(sky, (at) => { day(at); bind(0, clouds, at.uClouds); gl.uniform2fv(at.uWay, stage.way ?? [0, 0]); gl.uniform1f(at.uCloud, stage.cloud ?? 1); gl.uniform1f(at.uShoal, stage.shoal ?? 0); gl.uniform4fv(at.uHull, hulls); gl.uniform4fv(at.uTrail, trails); });
     shop.hand(); gl.useProgram(men.p); day(men.at); gl.uniform4fv(men.at.uPose, poses); bind(0, dye, men.at.uDye); gl.useProgram(things.p); day(things.at);

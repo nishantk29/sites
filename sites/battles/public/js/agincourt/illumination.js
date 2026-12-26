@@ -16,6 +16,7 @@ import { NAMED, paintMud, paintNames, paintWater, trodden } from './ground.js';
 import { SHAFT, flights, stakes } from './shafts.js';
 import { company, crows } from './extras.js';
 import * as T from './tempera.js';
+import { room } from '../engine/room.js';
 
 let reading = 1; // which of the three modern estimates is on the field
 export const setReading = (i) => { reading = Math.max(0, Math.min(ESTIMATES.length - 1, i)); };
@@ -134,7 +135,7 @@ export function create(canvas, army) {
   const scene = { draw, nameHeight }, rigs = [foot, horse]; shop.onchange = () => scene.onchange?.();
   function draw({ t, clock, viewProj, eye, cam }) {
     if (gl.isContextLost()) return;
-    tallness = canvas.clientHeight || 340; stood = eye; hour(t); shop.start(viewProj);
+    tallness = room(canvas).tall || 340; stood = eye; hour(t); shop.start(viewProj);
     people(t, clock, 0.3); company((kind, look, p) => add(kind, look, p, t), t, clock); standing(t, clock);
     const wood = (at) => { gl.uniform3fv(at.uSun, day.sun); gl.uniform1f(at.uRain, day.rain); gl.uniform1f(at.uDusk, day.dusk); gl.uniform1f(at.uSunny, day.sunny); if (at.uView) gl.uniformMatrix4fv(at.uView, false, viewProj); if (at.uEye) gl.uniform3fv(at.uEye, eye); if (at.uClock) gl.uniform1f(at.uClock, clock); };
     const field = (at) => { bind(0, trod, at.uTrod); gl.uniform4f(at.uBox, -PICTURE.x, PICTURE.hinge, PICTURE.x, PICTURE.foot); gl.uniform1f(at.uT, t); gl.uniform1f(at.uLong, DURATION); };

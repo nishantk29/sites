@@ -15,6 +15,7 @@ import { kites, plant, shape } from './country.js';
 import { GUNS, STANDARDS, bearersOf, company, dust, recoil, smoke } from './extras.js';
 import { NAMED, PLANTS, paintBand, paintClouds, paintNames, paintPlants } from './backdrop.js';
 import * as G from './gouache.js';
+import { room } from '../engine/room.js';
 
 const rad = Math.PI / 180, { max, min, hypot, sin, cos, floor } = Math, BOX = { x: 78, north: -58, south: 78 };
 const GEAR = { [TOOL.lance]: ['lance'], [TOOL.bow]: ['bow'], [TOOL.drawn]: ['bow', 'arrow'], [TOOL.spear]: ['spear'], [TOOL.matchlock]: ['matchlock'], [TOOL.sabre]: ['sabre'], [TOOL.linstock]: ['linstock'], [TOOL.goad]: ['goad'], [TOOL.parasol]: ['parasol'], [TOOL.ramrod]: ['ramrod'], [TOOL.stick]: ['stick'] };
@@ -105,7 +106,7 @@ export function create(canvas, army) {
 
   const scene = { draw, nameHeight }; shop.onchange = () => scene.onchange?.();
   function draw({ t, clock, viewProj, eye, cam }) {
-    if (gl.isContextLost()) return; tallness = canvas.clientHeight || 340; stood = eye; hour(t); shop.start(viewProj); people(t, clock); standing(t, clock);
+    if (gl.isContextLost()) return; tallness = room(canvas).tall || 340; stood = eye; hour(t); shop.start(viewProj); people(t, clock); standing(t, clock);
     const tell = (at) => { gl.uniform3fv(at.uSun, day.sun); if (at.uMorn) gl.uniform1f(at.uMorn, day.morn); if (at.uView) gl.uniformMatrix4fv(at.uView, false, viewProj); if (at.uEye) gl.uniform3fv(at.uEye, eye); if (at.uClock) gl.uniform1f(at.uClock, clock); };
     const field = (at) => { bind(0, trod, at.uTrod); gl.uniform4f(at.uBox, -BOX.x, BOX.north, BOX.x, BOX.south); gl.uniform1f(at.uT, t); gl.uniform1f(at.uLong, DURATION); gl.uniform4f(at.uDitch, DITCH.from, DITCH.to, DITCH.z, DITCH.back); };
     shop.lay(sky, (at) => { tell(at); bind(1, clouds, at.uClouds); bind(2, band, at.uBand); });

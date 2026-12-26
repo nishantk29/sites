@@ -1,6 +1,7 @@
 // Pours the enamel in two passes. First every drop is drawn as a cone, so that the depth test alone finds whose glass
 // each point belongs to. Then the glass is lit: gold wire where two drops meet, engraving glinting up through the colour.
 import { MOST, arrows, drops, frameAt, shots } from './press.js';
+import { settled } from '../engine/parts.js';
 const CONE = `attribute vec2 a_corner;attribute vec4 a_drop;attribute vec2 a_id;uniform vec4 u_view;varying vec2 v_id;varying vec2 v_d;varying vec2 v_shape;varying float v_turn;
 void main(){vec2 p=a_drop.xy+a_corner*(a_drop.w*1.75);v_d=p-a_drop.xy;v_id=a_id;v_shape=vec2(a_drop.w,0.);v_turn=a_drop.z;vec2 q=(p-u_view.xy)/u_view.zw;gl_Position=vec4(q*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);}`;
 const SHAPE = `float field(vec2 d,float turn,float r,float kind){float c=cos(turn),s=sin(turn);vec2 e=vec2(d.x*c-d.y*s,d.x*s+d.y*c);if(kind>.5&&kind<1.5)e*=vec2(1.5,.84);else if(kind>1.5&&kind<2.5)e*=vec2(1.2,.86);else if(kind>2.5&&kind<4.5)e*=vec2(.96,1.06);return length(e)-r;}`;
@@ -52,15 +53,16 @@ const DART = `attribute vec2 a_corner;attribute vec4 a_dart;uniform vec4 u_view;
 const DARTS = `precision mediump float;varying vec2 v_c;varying float v_k;void main(){float shaft=smoothstep(.42,.2,abs(v_c.y)),head=smoothstep(.0,-.1,abs(v_c.y)-(1.-v_c.x)*3.2)*step(.7,v_c.x),tail=smoothstep(.95,.8,abs(v_c.y))*step(v_c.x,-.72);float a=max(max(shaft*step(v_c.x,.75),head),tail);vec3 c=mix(vec3(1.,.93,.74),vec3(.98,.98,1.),head);if(v_c.x<-.72)c=vec3(.95,.97,1.);gl_FragColor=vec4(c,a*v_k);}`;
 
 /** Pours the moment into a canvas. Returns { frame(clock, now) } or null when it can't be drawn. */
-export function enamel(canvas, view, { width, height, dpr = 1 }) {
+export function* enamel(canvas, view, { width, height, dpr = 1 }) {
   canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
   const gl = canvas.getContext('webgl', { antialias: false }), many = gl?.getExtension('ANGLE_instanced_arrays'); if (!many || !gl.getExtension('EXT_frag_depth') || !gl.getExtension('OES_texture_float')) return null;
-  const make = (vs, fs) => { const p = gl.createProgram(); for (const [k, text] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(k); gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); } gl.linkProgram(p); return p; };
+  const make = (vs, fs) => { const p = gl.createProgram(); for (const [k, text] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(k); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(p, s); } gl.linkProgram(p); return p; };
   const cone = make(CONE, MARK), pour = make(FLAT, POUR), dart = make(DART, DARTS), list = [], flying = [], W = canvas.width, H = canvas.height;
   const texture = (unit, w, h, format, type) => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, x); for (const [k, value] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, value); gl.texImage2D(gl.TEXTURE_2D, 0, format, w, h, 0, format, type, null); return x; };
   const whose = texture(0, W, H, gl.RGBA, gl.UNSIGNED_BYTE); texture(1, 4, MOST, gl.RGBA, gl.FLOAT); const frame = gl.createFramebuffer(), depth = gl.createRenderbuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, frame); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, whose, 0); gl.bindRenderbuffer(gl.RENDERBUFFER, depth); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, W, H); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
   const buffer = (d, use) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, use); return b; }, tri = buffer(new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW), quad = buffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW), cones = new Float32Array(MOST * 6), data = new Float32Array(MOST * 16), conesAt = buffer(cones.byteLength, gl.DYNAMIC_DRAW), dartsAt = buffer(400 * 16, gl.DYNAMIC_DRAW);
   const U = (p, n) => gl.getUniformLocation(p, n), bind = (p, n, size, stride, off, each) => { const at = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, size, gl.FLOAT, false, stride * 4, off * 4); many.vertexAttribDivisorANGLE(at, each); };
+  if (!(yield* settled(gl, [cone, pour, dart]))) return null;
   return { list, frame(clock, now = clock, come = 1) {
     const near = frameAt(view, clock), box = [near.x - near.wide / 2, near.top, near.wide, near.high];
     drops(view, clock, list); if (come < 1) list.forEach((d, i) => { d[3] *= Math.min(1, Math.max(0, come * 1.8 - (i / list.length) * 0.8)); }); list.forEach((d, i) => { cones.set([d[0], d[1], d[2], d[3], (i % 256) / 255, (d[4] * 16 + Math.floor(i / 256)) / 255], i * 6); data.set([d[0], d[1], d[2], d[3], d[4], d[5], 0, 0, d[6], d[7], d[8], d[9]], i * 16); });

@@ -4,6 +4,7 @@
 // to carve, who stands where and how to paint it.
 import { FIGURE } from './bones.js';
 import { PIN } from './anatomy.js';
+import { room } from './room.js';
 
 // Four carvings of everything: for the few beside the reader, for those behind them, for a crowd, for a crowd far off.
 export const GRAINS = [1, 0.6, 0.36, 0.2];
@@ -117,7 +118,7 @@ export function studio(canvas, { carve, carved, shape }) {
   // Drawn at the screen's own size, and at less on a device that cannot keep up.
   function pace() { const now = performance.now(), gap = now - before; before = now; slow = gap > 40 && gap < 1500 ? slow + Math.min(gap, 200) : Math.max(0, slow - 80); if (slow > 1200) { share = Math.max(least, share - 0.25); slow = 0; } }
   function size() {
-    const point = canvas.width / Math.max(1, canvas.clientWidth), over = point < 1.5 ? 1.5 : 1, boost = over * share; least = Math.min(1, Math.max(0.5, 1 / (point * over))); // never less than one dot for each screen point
+    const point = canvas.width / Math.max(1, room(canvas).wide), over = point < 1.5 ? 1.5 : 1, boost = over * share; least = Math.min(1, Math.max(0.5, 1 / (point * over))); // never less than one dot for each screen point
     const w = Math.round(canvas.width * boost), h = Math.round(canvas.height * boost); if (w === tw && h === th) return; tw = w; th = h; unit = point * boost;
     for (const t of [colour, form]) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); }
     gl.bindTexture(gl.TEXTURE_2D, depth); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH24_STENCIL8, w, h, 0, gl.DEPTH_STENCIL, gl.UNSIGNED_INT_24_8, null); gl.bindFramebuffer(gl.FRAMEBUFFER, target);

@@ -2,6 +2,7 @@
 // are thin red lines on polished black. Where the fire touches a moored ship the lacquer is cut open and gold leaf
 // fills the cut, and because the ships lie bow to stern the gold runs from hull to hull along the row.
 // The picture looks north from the river: Cao Cao's row along the far bank, the wind blowing away and to the left.
+import { settled } from '../engine/parts.js';
 import { poseAt, place, smooth, rng } from '../engine/timeline.js';
 import { NEVER, STRIDE, sheet, towerShip, fireShip, skiff, hills, tent, river, wind, flake } from './engrave.js';
 
@@ -118,36 +119,37 @@ void main(){
   gl_FragColor=vec4((col+(hash(gl_FragCoord.xy)-.5)/255.)*a,a);
 }`;
 
-/** Cuts the whole picture once. Returns the corners and where each part lies in them. */
-export function engrave(lay, army, thin) {
+/** Cuts the whole picture once, a ship at a time. Returns the corners and where each part lies in them. */
+export function* engrave(lay, army, thin) {
   const { W, hulls, edge, pitch, s, water } = lay, fire = spread(army), rand = rng(208), page = sheet(thin), parts = {};
   const X = (x) => edge + ((x - fire.x0) / (fire.x1 - fire.x0)) * (W - edge * 2), back = (px) => fire.x0 + ((px - edge) / (W - edge * 2)) * (fire.x1 - fire.x0);
-  const part = (name, draw) => { const from = page.count; draw(); parts[name] = [from, page.count - from]; };
+  const part = function* (name, draw) { const from = page.count; yield* draw(); parts[name] = [from, page.count - from]; yield; };
   page.pen.order = (x) => clamp(x / W) * 0.9;
   const row = Array.from({ length: hulls }, (_, i) => {
     const x = edge + (i + 0.5) * pitch, span = Array.from({ length: 9 }, (_, k) => fire.at(back(x + (k / 8 - 0.5) * pitch)));
     return { x, t: Math.min(...span), world: back(x) };
   });
-  part('back', () => {
+  yield; yield* part('back', function* () {
     wind(page, W, 5, water - lay.hill - 2, 9, 5.2, rand);
     page.poly(Array.from({ length: 28 }, (_, i) => [W * 0.84 + Math.cos(i / 28 * 6.2832) * (3.6 + s * 2), 13 + Math.sin(i / 28 * 6.2832) * (3.6 + s * 2)]), 8, NEVER);
     hills(page, -4, W + 8, water - 5 * s, lay.hill, rand);
     // The camp stands behind the row and shows between the ships. The fire reaches a tent by the same rule as in the usual picture.
     for (let i = 0; i <= hulls; i++) for (let k = 0; k < 2; k++) {
+      yield;
       const x = edge + i * pitch + (k - 0.5) * 4.6 * s, world = back(x), at = 67 + Math.abs(world + 6) * 0.16 + k * 4.5 + rand() * 4;
       tent(page, x, water - (19 + k * 5) * s, (1.7 - k * 0.3) * s, at, rand);
     }
   });
-  part('row', () => row.forEach((hull) => {
+  yield* part('row', function* () { for (const hull of row) {
     // Once a hull has caught the fire runs its length quickly, then waits at the next bow: that is the jump.
     const when = (px, py) => { const at = fire.at(back(px)); return at >= NEVER && hull.t >= NEVER ? NEVER : hull.t + Math.min(1.3, at - hull.t) + Math.max(0, water - py) / s * 0.045; };
-    towerShip(page, hull.x, water, s, when, rand);
-  }));
-  part('water', () => { river(page, W, water + 2.5 * s, 2.6 + s * 2.2, rand); wind(page, W, water + 8, 96, 7, 5.5, rand, false); });
-  part('flakes', () => { for (const hull of row) if (hull.t < NEVER) for (let i = 0; i < 16; i++) flake(page, hull.x + (rand() - 0.5) * pitch * 0.8, water - (7 + rand() * 20) * s, (0.34 + rand() * 0.5) * (0.7 + s * 0.5), hull.t + 1.2 + rand() * 3, rand()); });
+    towerShip(page, hull.x, water, s, when, rand); yield;
+  } });
+  yield* part('water', function* () { river(page, W, water + 2.5 * s, 2.6 + s * 2.2, rand); yield; wind(page, W, water + 8, 96, 7, 5.5, rand, false); });
+  yield* part('flakes', function* () { for (const hull of row) if (hull.t < NEVER) for (let i = 0; i < 16; i++) flake(page, hull.x + (rand() - 0.5) * pitch * 0.8, water - (7 + rand() * 20) * s, (0.34 + rand() * 0.5) * (0.7 + s * 0.5), hull.t + 1.2 + rand() * 3, rand()); });
   page.pen.order = () => 0;
-  part('boat', () => fireShip(page));
-  part('skiff', () => skiff(page));
+  yield* part('boat', function* () { fireShip(page); });
+  yield* part('skiff', function* () { skiff(page); });
   return { data: new Float32Array(page.out), parts, row, fire, X };
 }
 
@@ -162,7 +164,7 @@ export function boatsAt(lay, cut, unit, f, t) {
 
 function program(gl, vert, frag, names) {
   const p = gl.createProgram();
-  for (const [kind, text] of [[gl.VERTEX_SHADER, vert], [gl.FRAGMENT_SHADER, frag]]) { const sh = gl.createShader(kind); gl.shaderSource(sh, text); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(sh)); return null; } gl.attachShader(p, sh); }
+  for (const [kind, text] of [[gl.VERTEX_SHADER, vert], [gl.FRAGMENT_SHADER, frag]]) { const sh = gl.createShader(kind); gl.shaderSource(sh, text); gl.compileShader(sh); gl.attachShader(p, sh); }
   names.forEach((n, i) => gl.bindAttribLocation(p, i, n));
   gl.linkProgram(p);
   const at = {};
@@ -170,13 +172,13 @@ function program(gl, vert, frag, names) {
 }
 
 /** Lays the picture into a canvas: { frame({ t, clock, k }), light(x, y), destroy } or null when it cannot be drawn. */
-export function qiangjin(canvas, { width, height, dpr = 1, army }) {
+export function* qiangjin(canvas, { width, height, dpr = 1, army }) {
   canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true });
   if (!gl) return null;
-  const lay = layoutFor(width, height), cut = engrave(lay, army, 1.25 / (lay.unit * dpr));
+  const lay = layoutFor(width, height), cut = yield* engrave(lay, army, 1.25 / (lay.unit * dpr));
   const ground = program(gl, GROUND_VERT, GROUND, ['p']), lines = program(gl, VERT, FRAG, ['p', 'a', 'q', 'r']);
-  if (!ground || !lines) return null;
+  if (!(yield* settled(gl, [ground.p, lines.p]))) return null;
   const full = gl.createBuffer(), mesh = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, full); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.bindBuffer(gl.ARRAY_BUFFER, mesh); gl.bufferData(gl.ARRAY_BUFFER, cut.data, gl.STATIC_DRAW);
