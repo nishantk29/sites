@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildArmy } from '../public/js/engine/timeline.js';
+import { buildArmy, place, poseAt } from '../public/js/engine/timeline.js';
 import { UNITS, DURATION } from '../public/js/ayacucho/battle.js';
 import { pathTable, pathAt, gait, drill, fall, FIRE, CYCLE } from '../public/js/ayacucho/drill.js';
+import { house, tree, trodden, sideOf, roundFarm, FARM } from '../public/js/ayacucho/country.js';
 import { closeSoldier, closeMount } from '../public/js/ayacucho/carving.js';
 import { footSoldier, lowSoldier, lowMount, mount, fieldGun, tuft, maguey, rock, tent, flagCloth, LIMB, FLOATS } from '../public/js/ayacucho/figures.js';
 
@@ -103,4 +104,36 @@ test('every carved face is lit from the outside', () => {
 test('the officers, drummers and camp are scenery: the armies are counted as before', () => {
   const men = (side) => army.filter((u) => u.side === side && u.kind !== 'gun').reduce((n, u) => n + u.figures.length, 0);
   assert.ok(Math.abs(men('patriot') * 20 - 5780) < 200 && Math.abs(men('royalist') * 20 - 6906) < 200);
+});
+
+test('the farmhouse and the pepper trees are whole meshes, and the many trees far off are light', () => {
+  const meshes = { farm: [house(false), 6500], church: [house(true), 6500], near: [tree(true), 9000], far: [tree(false), 1000] };
+  for (const [name, [mesh, most]] of Object.entries(meshes)) {
+    assert.equal(mesh.length % (FLOATS * 3), 0, `${name} is whole triangles`);
+    assert.ok(mesh.every(Number.isFinite), `${name} has no NaN`);
+    assert.ok(mesh.length / FLOATS < most, `${name}: ${mesh.length / FLOATS} corners`);
+  }
+});
+
+test('nobody walks through the farmhouse at the gully: his file bends round it without a jump', () => {
+  const [hx, hz, turn, size] = FARM, c = Math.cos(turn), s = Math.sin(turn); let passed = 0;
+  for (const u of army) for (const f of u.figures) {
+    let was = null;
+    for (let t = 0; t <= DURATION; t += 0.25) {
+      const p = poseAt(u.keys, t), raw = place(p, f.u, f.v);
+      if (Math.hypot(raw[0] - hx, raw[1] - hz) > 16) { was = null; continue; }
+      const now = roundFarm(raw[0], raw[1], sideOf(u, f), []), dx = now[0] - hx, dz = now[1] - hz;
+      const inside = Math.abs(dx * c - dz * s) < size * 0.85 && Math.abs(dx * s + dz * c) < size * 0.625;
+      assert.ok(!inside, `${u.id} is in the house at ${t} s`); passed++;
+      if (was) { const own = Math.hypot(raw[0] - was.raw[0], raw[1] - was.raw[1]), step = Math.hypot(now[0] - was.now[0], now[1] - was.now[1]); assert.ok(step < own * 2.4 + 0.15, `${u.id} jumps ${step.toFixed(2)} at ${t} s`); }
+      was = { raw, now };
+    }
+  }
+  assert.ok(passed > 1000, 'Valdés comes this way, so the test has something to look at');
+});
+
+test('no tree is left standing where a battalion marches', () => {
+  const over = trodden(army), p = poseAt(unit('centro').keys, 25);
+  assert.ok(over(p.x, p.z), 'the middle of the road Valdés takes');
+  assert.ok(!over(-60, 40), 'the edge of the field');
 });
