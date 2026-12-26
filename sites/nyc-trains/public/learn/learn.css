@@ -16,9 +16,18 @@
 .learn h2 { font-size: var(--fs-title2); line-height: var(--lh-title2); margin: var(--s7) 0 var(--s3); }
 .learn h3 { font-size: var(--fs-title3); margin: 0 0 var(--s2); }
 .learn p { margin: 0 0 var(--s3); max-width: 62ch; }
-.learn-nav, .jump { display: flex; flex-wrap: wrap; gap: 0 var(--s5); margin: 0 0 var(--s4); }
-.learn-nav a, .jump a { display: inline-flex; align-items: center; min-height: 52px; color: var(--ink); font-weight: 700; }
-.learn-nav a[aria-current="page"] { text-decoration-thickness: 4px; }
+.learn { padding-top: var(--s5); }
+.jump { display: flex; flex-wrap: wrap; gap: 0 var(--s5); margin: 0 0 var(--s4); }
+.jump a { display: inline-flex; align-items: center; min-height: 52px; color: var(--ink); font-weight: 700; }
+/* The learn pages' own tabs, on the header's black band like the front page's: one row that swipes on a phone and fades at its edges. */
+.learn-nav { background: #101010; }
+.learn-nav__in { display: flex; gap: var(--s5); box-sizing: border-box; width: min(var(--maxw) + 2 * var(--margin), 100%); margin: 0 auto; padding: 0 var(--margin); overflow-x: auto; scrollbar-width: none; }
+.learn-nav__in::-webkit-scrollbar { display: none; }
+.learn-nav a { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: var(--control-h); color: #d5d8de; font-weight: 700; text-decoration: none; box-shadow: inset 0 -3px 0 transparent; }
+.learn-nav a:hover, .learn-nav a[aria-current] { color: #fff; }
+.learn-nav a[aria-current] { box-shadow: inset 0 -3px 0 #fff; }
+.learn-nav a:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+@media (max-width: 59.99rem) { .learn-nav__in { padding-right: var(--s7); mask-image: linear-gradient(to right, transparent, #000 var(--margin), #000 calc(100% - var(--s7)), transparent); } }
 .learn-hero p { font-size: var(--fs-lead); }
 .hero__wall { margin: var(--s4) 0; }
 .hero__wall .car__body { animation: arrive 1.4s cubic-bezier(.2,.7,.2,1) both; }
@@ -32,7 +41,13 @@
 .learn .note, .sources { color: var(--ink-3); font-size: var(--fs-sub); }
 .sources ul { padding-left: var(--s5); margin: 0; }
 .sources li { margin-bottom: var(--s2); }
-.sources li a { display: inline-flex; align-items: center; min-height: 44px; }
+.sources li a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+/* A long list of sources folds away, so it never outweighs what it supports. */
+details.sources { margin: var(--s7) 0 0; }
+.sources summary { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; }
+.sources summary::-webkit-details-marker { display: none; }
+.sources summary::after { content: '+'; font-size: var(--fs-body); }
+.sources[open] summary::after { content: '\2212'; }
 @media (min-width: 60rem) {
   .lead { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s6); align-items: center; }
   .lead .hero__wall { margin: 0; }

@@ -17,6 +17,18 @@ describe('learn pages', () => {
     for (const [file, html] of Object.entries(pages())) expect(fs.readFileSync(new URL(file, root), 'utf8'), file).toBe(html);
   });
 
+  it('share one row of tabs above the page, marked where you are, on a station too', () => {
+    for (const [file, html] of Object.entries(pages()).filter(([f]) => f.endsWith('.html'))) {
+      expect(html.indexOf('class="learn-nav"'), file).toBeLessThan(html.indexOf('<main'));
+      expect((html.match(/<nav class="learn-nav".*?<\/nav>/s)[0].match(/aria-current/g) || []).length, file).toBe(1);
+      expect(html, file).toContain('/learn/strip.js');
+    }
+  });
+
+  it('fold their sources away, however many there are', () => {
+    expect(pages()['public/learn/history.html']).toMatch(/<details class="sources"><summary>\d+ sources<\/summary>/);
+  });
+
   it('give every train and every station paragraph a source', () => {
     for (const t of GROUPS.flatMap((g) => g.trains)) {
       expect(t.src.length, t.id).toBeGreaterThan(0);
