@@ -313,8 +313,8 @@ export const LABELS = {
 export const WORD_ICONS = { Battery: 'battery', 'Wi-Fi': 'wifi', Bluetooth: 'blue', Apps: 'apps', 'Airplane Mode': 'plane', 'Airplane mode': 'plane', 'Device care': 'care', Restart: 'again', Archive: 'box', 'Mobile Data': 'bars', 'Mobile data': 'bars', Settings: 'settings', 'Sounds & Haptics': 'sound', 'Sounds and vibration': 'sound', 'Silent mode': 'belloff', Ringtone: 'bell', Ring: 'bell', 'Ring volume': 'bell', Sound: 'sound', 'Display & touch': 'sun', Display: 'sun', Appearance: 'letters', 'Text Size': 'size', 'Display size and text': 'size', 'Font size and style': 'size' };
 
 export const COUNTRIES = {
-  in: { emergency: '112', report: '1930', zones: /Asia\/(Kolkata|Calcutta)/, store: { iphone: 'in' } },
-  ae: { emergency: '999', report: '999', zones: /Asia\/(Dubai|Muscat)/, store: { iphone: 'ae' } },
+  in: { report: '1930', store: { iphone: 'in' } },
+  ae: { report: '999', store: { iphone: 'ae' } },
 };
 // Where a free email address is made, on the makers' own pages.
 export const MAIL = [{ name: 'Gmail', maker: 'Google', url: 'https://accounts.google.com/signup' }, { name: 'Yahoo Mail', maker: 'Yahoo', url: 'https://login.yahoo.com/account/create' }];

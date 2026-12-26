@@ -54,3 +54,10 @@ test('the front and path pictures are built from the machine pages\' own models,
   const blades = scene.match(/BLADES = ([\d.]+)/)[1];
   assert.ok(fs.readFileSync(path.join(PUBLIC, 'js/town.js'), 'utf8').includes(`u * ${blades};`), 'the turning blades are the size of the drawn ones');
 });
+
+test('with larger text the front page still fits a phone', () => {
+  const css = fs.readFileSync(new URL('../public/site.css', import.meta.url), 'utf8');
+  // A plain rem floor grows with the reader's text size and pushed the picture and its names off the side.
+  assert.match(css, /\.town__pic\{[^}]*width:clamp\(min\(20rem,100%\)/);
+  assert.match(css, /\.town__bar\{display:flex;flex-wrap:wrap/);
+});
