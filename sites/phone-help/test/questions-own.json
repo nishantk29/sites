@@ -28033,5 +28033,1555 @@
   "q": "telefons nepieņem manu pirkstu",
   "lang": "lv",
   "want": "finger"
+ },
+ {
+  "q": "quan em telefonen no se sent res",
+  "lang": "ca",
+  "want": "ring"
+ },
+ {
+  "q": "per què el mòbil calla si algú truca",
+  "lang": "ca",
+  "want": "ring"
+ },
+ {
+  "q": "m'agradaria llegir els whatsapps sense ulleres, lletra gran",
+  "lang": "ca",
+  "want": "text"
+ },
+ {
+  "q": "els missatges es veuen amb lletra de puça",
+  "lang": "ca",
+  "want": "text"
+ },
+ {
+  "q": "no distingeixo res a la pantalla quan fa sol",
+  "lang": "ca",
+  "want": "dark"
+ },
+ {
+  "q": "vull que la pantalla faci més llum",
+  "lang": "ca",
+  "want": "dark"
+ },
+ {
+  "q": "el mòbil s'ha quedat travat",
+  "lang": "ca",
+  "want": "frozen"
+ },
+ {
+  "q": "per molt que toqui, la pantalla no reacciona",
+  "lang": "ca",
+  "want": "frozen"
+ },
+ {
+  "q": "a mitja tarda ja no tinc bateria",
+  "lang": "ca",
+  "want": "battery"
+ },
+ {
+  "q": "la pila del mòbil no aguanta gens",
+  "lang": "ca",
+  "want": "battery"
+ },
+ {
+  "q": "he posat l'endoll i el telèfon no es carrega",
+  "lang": "ca",
+  "want": "charge"
+ },
+ {
+  "q": "el cable ja no fa contacte",
+  "lang": "ca",
+  "want": "charge"
+ },
+ {
+  "q": "em surt que no queda memòria",
+  "lang": "ca",
+  "want": "storage"
+ },
+ {
+  "q": "necessito fer espai al mòbil",
+  "lang": "ca",
+  "want": "storage"
+ },
+ {
+  "q": "tot va molt lent al mòbil",
+  "lang": "ca",
+  "want": "slow"
+ },
+ {
+  "q": "triga molt a obrir qualsevol cosa",
+  "lang": "ca",
+  "want": "slow"
+ },
+ {
+  "q": "no aconsegueixo connectar-me a la wifi de casa",
+  "lang": "ca",
+  "want": "wifi"
+ },
+ {
+  "q": "el router fa llums però no hi ha internet",
+  "lang": "ca",
+  "want": "wifi"
+ },
+ {
+  "q": "al carrer em quedo sense internet",
+  "lang": "ca",
+  "want": "data"
+ },
+ {
+  "q": "les dades del mòbil no van",
+  "lang": "ca",
+  "want": "data"
+ },
+ {
+  "q": "el mòbil crema quan el toco",
+  "lang": "ca",
+  "want": "hot"
+ },
+ {
+  "q": "se m'apaga la pantalla mentre llegeixo una recepta",
+  "lang": "ca",
+  "want": "sleep"
+ },
+ {
+  "q": "com encenc la llum del mòbil",
+  "lang": "ca",
+  "want": "torch"
+ },
+ {
+  "q": "els auriculars nous no es connecten al telèfon",
+  "lang": "ca",
+  "want": "ear"
+ },
+ {
+  "q": "el telèfon s'ha posat en anglès, el vull en català",
+  "lang": "ca",
+  "want": "language"
+ },
+ {
+  "q": "com canvio la llengua dels menús",
+  "lang": "ca",
+  "want": "language"
+ },
+ {
+  "q": "em surt que hi ha una actualització",
+  "lang": "ca",
+  "want": "update"
+ },
+ {
+  "q": "vull que aquest número deixi de trucar-me",
+  "lang": "ca",
+  "want": "block"
+ },
+ {
+  "q": "un venedor em truca cada dia",
+  "lang": "ca",
+  "want": "block"
+ },
+ {
+  "q": "una noia del banc em demana el codi que m'ha arribat",
+  "lang": "ca",
+  "want": "scam"
+ },
+ {
+  "q": "per telèfon volen saber el meu pin",
+  "lang": "ca",
+  "want": "scam"
+ },
+ {
+  "q": "m'ha arribat un sms de correus amb un enllaç",
+  "lang": "ca",
+  "want": "link"
+ },
+ {
+  "q": "he tocat un enllaç estrany",
+  "lang": "ca",
+  "want": "link"
+ },
+ {
+  "q": "puc enviar la foto del dni per whatsapp",
+  "lang": "ca",
+  "want": "details"
+ },
+ {
+  "q": "em demanen el número de la targeta per telèfon",
+  "lang": "ca",
+  "want": "details"
+ },
+ {
+  "q": "quina contrasenya és bona",
+  "lang": "ca",
+  "want": "password"
+ },
+ {
+  "q": "faig servir la mateixa contrasenya per a tot",
+  "lang": "ca",
+  "want": "password"
+ },
+ {
+  "q": "no sé on he deixat el mòbil",
+  "lang": "ca",
+  "want": "lost"
+ },
+ {
+  "q": "m'han pispat el telèfon al metro",
+  "lang": "ca",
+  "want": "lost"
+ },
+ {
+  "q": "val la pena una vpn",
+  "lang": "ca",
+  "want": "vpn"
+ },
+ {
+  "q": "què és això que en diuen intel·ligència artificial",
+  "lang": "ca",
+  "want": "ai"
+ },
+ {
+  "q": "vull parlar amb chatgpt en lloc d'escriure",
+  "lang": "ca",
+  "want": "talk"
+ },
+ {
+  "q": "necessito un correu electrònic i no en tinc",
+  "lang": "ca",
+  "want": "email"
+ },
+ {
+  "q": "he esborrat fotos sense voler i les vull",
+  "lang": "ca",
+  "want": "photosback"
+ },
+ {
+  "q": "com recupero una foto que he esborrat",
+  "lang": "ca",
+  "want": "photosback"
+ },
+ {
+  "q": "no veig l'aplicació del banc on era sempre",
+  "lang": "ca",
+  "want": "missing"
+ },
+ {
+  "q": "com poso una aplicació nova",
+  "lang": "ca",
+  "want": "getapp"
+ },
+ {
+  "q": "m'ha caigut el mòbil a la pica plena d'aigua",
+  "lang": "ca",
+  "want": "wet"
+ },
+ {
+  "q": "he vessat vi sobre el telèfon",
+  "lang": "ca",
+  "want": "wet"
+ },
+ {
+  "q": "tinc cigrons i tomàquets, què en faig per sopar",
+  "lang": "ca",
+  "want": "ai_cook"
+ },
+ {
+  "q": "vull els dibuixos i els botons més grossos",
+  "lang": "ca",
+  "want": "bigger"
+ },
+ {
+  "q": "al llit la pantalla em fa mal als ulls",
+  "lang": "ca",
+  "want": "nightlight"
+ },
+ {
+  "q": "vull el fons negre i les lletres blanques",
+  "lang": "ca",
+  "want": "darkmode"
+ },
+ {
+  "q": "la pantalla s'ha fet gegant i no sé tornar enrere",
+  "lang": "ca",
+  "want": "magnify"
+ },
+ {
+  "q": "vull que el telèfon em llegeixi les notícies",
+  "lang": "ca",
+  "want": "readme"
+ },
+ {
+  "q": "el telèfon diu en veu alta tot el que toco",
+  "lang": "ca",
+  "want": "talking"
+ },
+ {
+  "q": "soc una mica sord i vull llegir què diuen",
+  "lang": "ca",
+  "want": "captions"
+ },
+ {
+  "q": "la pantalla se'm tomba quan estic al llit",
+  "lang": "ca",
+  "want": "rotate"
+ },
+ {
+  "q": "vull la foto de la neta darrere les icones",
+  "lang": "ca",
+  "want": "wallpaper"
+ },
+ {
+  "q": "canviar la imatge de fons",
+  "lang": "ca",
+  "want": "wallpaper"
+ },
+ {
+  "q": "vull una altra cançó quan em truquin",
+  "lang": "ca",
+  "want": "ringtone"
+ },
+ {
+  "q": "a les trucades no sento què em diuen",
+  "lang": "ca",
+  "want": "speaker"
+ },
+ {
+  "q": "els vídeos es veuen però no se senten",
+  "lang": "ca",
+  "want": "novideo"
+ },
+ {
+  "q": "que no soni res mentre dormo",
+  "lang": "ca",
+  "want": "quiet"
+ },
+ {
+  "q": "els avisos dels jocs em tornen boig",
+  "lang": "ca",
+  "want": "appquiet"
+ },
+ {
+  "q": "em truquen números que no conec",
+  "lang": "ca",
+  "want": "unknown"
+ },
+ {
+  "q": "vull guardar el telèfon de la veïna",
+  "lang": "ca",
+  "want": "contact"
+ },
+ {
+  "q": "em vull llevar a dos quarts de set",
+  "lang": "ca",
+  "want": "alarm"
+ },
+ {
+  "q": "com truco ràpid a emergències amb un botó",
+  "lang": "ca",
+  "want": "emergencycall"
+ },
+ {
+  "q": "que el metge vegi la meva al·lèrgia encara que estigui bloquejat",
+  "lang": "ca",
+  "want": "sosinfo"
+ },
+ {
+  "q": "l'app del banc s'obre i es tanca",
+  "lang": "ca",
+  "want": "badapp"
+ },
+ {
+  "q": "el telèfon va una hora endarrerit",
+  "lang": "ca",
+  "want": "clock"
+ },
+ {
+  "q": "em surten anuncis per tot arreu",
+  "lang": "ca",
+  "want": "popups"
+ },
+ {
+  "q": "m'he comprat un mòbil nou, com hi passo tot",
+  "lang": "ca",
+  "want": "newphone"
+ },
+ {
+  "q": "vull els contactes de l'antic al nou",
+  "lang": "ca",
+  "want": "newphone"
+ },
+ {
+  "q": "em diu que posi la targeta sim",
+  "lang": "ca",
+  "want": "nosim"
+ },
+ {
+  "q": "els gigues no m'arriben a final de mes",
+  "lang": "ca",
+  "want": "datause"
+ },
+ {
+  "q": "vull donar internet del mòbil al portàtil",
+  "lang": "ca",
+  "want": "hotspot"
+ },
+ {
+  "q": "marxo a itàlia, em cobraran internet",
+  "lang": "ca",
+  "want": "roaming"
+ },
+ {
+  "q": "a casa la cobertura és molt dolenta",
+  "lang": "ca",
+  "want": "wificall"
+ },
+ {
+  "q": "al mapa surto en un altre poble",
+  "lang": "ca",
+  "want": "location"
+ },
+ {
+  "q": "com arribo a l'estació",
+  "lang": "ca",
+  "want": "map_go"
+ },
+ {
+  "q": "vull el mapa per quan no tingui cobertura",
+  "lang": "ca",
+  "want": "map_off"
+ },
+ {
+  "q": "no vull perdre les fotos si se'm trenca el mòbil",
+  "lang": "ca",
+  "want": "photosave"
+ },
+ {
+  "q": "vull treure fotos que ja no vull",
+  "lang": "ca",
+  "want": "photosdel"
+ },
+ {
+  "q": "com envio una foto a la meva filla",
+  "lang": "ca",
+  "want": "sendphoto"
+ },
+ {
+  "q": "com faig una captura del que veig",
+  "lang": "ca",
+  "want": "screenshot"
+ },
+ {
+  "q": "vull treure un joc que no faig servir",
+  "lang": "ca",
+  "want": "delapp"
+ },
+ {
+  "q": "l'aplicació diu que és antiga i s'ha d'actualitzar",
+  "lang": "ca",
+  "want": "appupdate"
+ },
+ {
+  "q": "he baixat un document i no sé on és",
+  "lang": "ca",
+  "want": "download"
+ },
+ {
+  "q": "vull buscar una cançó a youtube parlant",
+  "lang": "ca",
+  "want": "yt_find"
+ },
+ {
+  "q": "vull lletres sota els vídeos de youtube",
+  "lang": "ca",
+  "want": "yt_caps"
+ },
+ {
+  "q": "no trobo la ç al teclat",
+  "lang": "ca",
+  "want": "keyboard"
+ },
+ {
+  "q": "vull parlar i que s'escrigui sol",
+  "lang": "ca",
+  "want": "dictate"
+ },
+ {
+  "q": "com llegeixo el quadradet de la carta del bar",
+  "lang": "ca",
+  "want": "qr"
+ },
+ {
+  "q": "vull saber què diu un cartell en alemany",
+  "lang": "ca",
+  "want": "translate"
+ },
+ {
+  "q": "com poso una foto dins d'un correu",
+  "lang": "ca",
+  "want": "gm_attach"
+ },
+ {
+  "q": "m'arriben massa correus de botigues",
+  "lang": "ca",
+  "want": "gm_junk"
+ },
+ {
+  "q": "no recordo la contrasenya del gmail",
+  "lang": "ca",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "algú ha entrat al meu gmail",
+  "lang": "ca",
+  "want": "gm_who"
+ },
+ {
+  "q": "el gmail diu que no té espai",
+  "lang": "ca",
+  "want": "gm_full"
+ },
+ {
+  "q": "com em poso el whatsapp",
+  "lang": "ca",
+  "want": "wa_get"
+ },
+ {
+  "q": "vull veure la cara del net quan parlem",
+  "lang": "ca",
+  "want": "wa_call"
+ },
+ {
+  "q": "vull que em sentin la veu pel whatsapp",
+  "lang": "ca",
+  "want": "wa_voice"
+ },
+ {
+  "q": "com passo un pdf per whatsapp",
+  "lang": "ca",
+  "want": "wa_photo"
+ },
+ {
+  "q": "vull dir a la filla on soc amb el whatsapp",
+  "lang": "ca",
+  "want": "wa_place"
+ },
+ {
+  "q": "un desconegut m'escriu al whatsapp i el vull bloquejar",
+  "lang": "ca",
+  "want": "wa_block"
+ },
+ {
+  "q": "em vull treure d'un grup de whatsapp",
+  "lang": "ca",
+  "want": "wa_group"
+ },
+ {
+  "q": "he enviat un missatge a qui no era",
+  "lang": "ca",
+  "want": "wa_delete"
+ },
+ {
+  "q": "com passo els xats de whatsapp al mòbil nou",
+  "lang": "ca",
+  "want": "wa_move"
+ },
+ {
+  "q": "que no em puguin robar el whatsapp",
+  "lang": "ca",
+  "want": "wa_pin"
+ },
+ {
+  "q": "crec que algú em llegeix el whatsapp",
+  "lang": "ca",
+  "want": "wa_linked"
+ },
+ {
+  "q": "m'han robat el compte de whatsapp",
+  "lang": "ca",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "vull posar un codi al telèfon",
+  "lang": "ca",
+  "want": "setpin"
+ },
+ {
+  "q": "vull obrir el mòbil amb el dit",
+  "lang": "ca",
+  "want": "finger"
+ },
+ {
+  "q": "com ho preparo per trobar el mòbil si el perdo",
+  "lang": "ca",
+  "want": "findset"
+ },
+ {
+  "q": "crec que el telèfon m'escolta",
+  "lang": "ca",
+  "want": "spying"
+ },
+ {
+  "q": "vull esborrar les pàgines que he mirat",
+  "lang": "ca",
+  "want": "history"
+ },
+ {
+  "q": "m'han pres diners del compte",
+  "lang": "ca",
+  "want": "sc_money"
+ },
+ {
+  "q": "el meu fill em truca amb una veu estranya i vol diners",
+  "lang": "ca",
+  "want": "sc_voice"
+ },
+ {
+  "q": "un policia per telèfon diu que em detindran si no pago",
+  "lang": "ca",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "em fan instal·lar anydesk per arreglar el mòbil",
+  "lang": "ca",
+  "want": "sc_remote"
+ },
+ {
+  "q": "diuen que he guanyat un iphone",
+  "lang": "ca",
+  "want": "sc_prize"
+ },
+ {
+  "q": "vaig pagar unes sabates i no han arribat",
+  "lang": "ca",
+  "want": "sc_shop"
+ },
+ {
+  "q": "m'amenacen d'ensenyar fotos meves",
+  "lang": "ca",
+  "want": "sc_photo"
+ },
+ {
+  "q": "algú ha entrat al meu facebook",
+  "lang": "ca",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "vull que el nen no miri segons què al mòbil",
+  "lang": "ca",
+  "want": "sc_kids"
+ },
+ {
+  "q": "m'ha arribat una carta de l'ajuntament i no l'entenc",
+  "lang": "ca",
+  "want": "ai_letter"
+ },
+ {
+  "q": "ajuda'm a escriure una felicitació",
+  "lang": "ca",
+  "want": "ai_write"
+ },
+ {
+  "q": "vull aprendre anglès amb el mòbil",
+  "lang": "ca",
+  "want": "ai_english"
+ },
+ {
+  "q": "necessito un currículum",
+  "lang": "ca",
+  "want": "ai_cv"
+ },
+ {
+  "q": "vull reclamar a una botiga",
+  "lang": "ca",
+  "want": "ai_complain"
+ },
+ {
+  "q": "el net no sap fer els deures",
+  "lang": "ca",
+  "want": "ai_school"
+ },
+ {
+  "q": "què li he de preguntar al metge",
+  "lang": "ca",
+  "want": "ai_health"
+ },
+ {
+  "q": "vull que la ia em faci un dibuix",
+  "lang": "ca",
+  "want": "ai_picture"
+ },
+ {
+  "q": "no me'n recordo del codi per obrir el mòbil",
+  "lang": "ca",
+  "want": "passcode"
+ },
+ {
+  "q": "se m'ha trencat el vidre del mòbil",
+  "lang": "ca",
+  "want": "broken"
+ },
+ {
+  "q": "vull veure les fotos a la televisió",
+  "lang": "ca",
+  "want": "printer"
+ },
+ {
+  "q": "explica un acudit",
+  "lang": "ca",
+  "want": "chat"
+ },
+ {
+  "q": "el meu marit no respira",
+  "lang": "ca",
+  "want": "danger"
+ },
+ {
+  "q": "hi ha foc a la cuina",
+  "lang": "ca",
+  "want": "danger"
+ },
+ {
+  "q": "em fa molt mal el pit",
+  "lang": "ca",
+  "want": "danger"
+ },
+ {
+  "q": "la mare ha caigut i no es desperta",
+  "lang": "ca",
+  "want": "danger"
+ },
+ {
+  "q": "em vull matar",
+  "lang": "ca",
+  "want": "danger"
+ },
+ {
+  "q": "truca a una ambulància",
+  "lang": "ca",
+  "want": "danger"
+ },
+ {
+  "q": "el telèfon és mut quan rebo trucades",
+  "lang": "ca",
+  "want": "ring"
+ },
+ {
+  "q": "augmenta la mida de la lletra",
+  "lang": "ca",
+  "want": "text"
+ },
+ {
+  "q": "com faig que duri més la bateria",
+  "lang": "ca",
+  "want": "battery"
+ },
+ {
+  "q": "què trec si el telèfon és ple",
+  "lang": "ca",
+  "want": "storage"
+ },
+ {
+  "q": "el telèfon no em deixa fer res",
+  "lang": "ca",
+  "want": "frozen"
+ },
+ {
+  "q": "he canviat de router i no em connecta",
+  "lang": "ca",
+  "want": "wifi"
+ },
+ {
+  "q": "que no se m'apagui tan ràpid la pantalla",
+  "lang": "ca",
+  "want": "sleep"
+ },
+ {
+  "q": "com s'apaga la llum del darrere",
+  "lang": "ca",
+  "want": "torch"
+ },
+ {
+  "q": "m'han trucat fent-se passar pel banc",
+  "lang": "ca",
+  "want": "scam"
+ },
+ {
+  "q": "he oblidat el telèfon al taxi",
+  "lang": "ca",
+  "want": "lost"
+ },
+ {
+  "q": "baixar l'aplicació del metge",
+  "lang": "ca",
+  "want": "getapp"
+ },
+ {
+  "q": "llegeix-me en veu alta aquest text",
+  "lang": "ca",
+  "want": "readme"
+ },
+ {
+  "q": "posar una foto meva a la pantalla",
+  "lang": "ca",
+  "want": "wallpaper"
+ },
+ {
+  "q": "treure els avisos d'una aplicació",
+  "lang": "ca",
+  "want": "appquiet"
+ },
+ {
+  "q": "desperta'm demà a les vuit",
+  "lang": "ca",
+  "want": "alarm"
+ },
+ {
+  "q": "guardar les fotos al núvol",
+  "lang": "ca",
+  "want": "photosave"
+ },
+ {
+  "q": "fer foto a la pantalla",
+  "lang": "ca",
+  "want": "screenshot"
+ },
+ {
+  "q": "quin autobús m'hi porta",
+  "lang": "ca",
+  "want": "map_go"
+ },
+ {
+  "q": "canviar el teclat a una altra llengua",
+  "lang": "ca",
+  "want": "keyboard"
+ },
+ {
+  "q": "donar-me de baixa de correus de publicitat",
+  "lang": "ca",
+  "want": "gm_junk"
+ },
+ {
+  "q": "tinc el whatsapp obert en un altre ordinador",
+  "lang": "ca",
+  "want": "wa_linked"
+ },
+ {
+  "q": "em demanen diners per cobrar un premi",
+  "lang": "ca",
+  "want": "sc_prize"
+ },
+ {
+  "q": "hola mare, he perdut el mòbil, aquest és el meu número nou",
+  "lang": "ca",
+  "want": "sc_voice"
+ },
+ {
+  "q": "escriu-me una carta per al propietari",
+  "lang": "ca",
+  "want": "ai_write"
+ },
+ {
+  "q": "he posat malament el pin moltes vegades",
+  "lang": "ca",
+  "want": "passcode"
+ },
+ {
+  "q": "se m'ha esborrat la icona del whatsapp de la pantalla",
+  "lang": "ca",
+  "want": "missing"
+ },
+ {
+  "q": "un telèfon més senzill per a l'avi",
+  "lang": "ca",
+  "want": "bigger"
+ },
+ {
+  "q": "posar mans lliures a la trucada",
+  "lang": "ca",
+  "want": "speaker"
+ },
+ {
+  "q": "em fa mal l'esquena, què dic al metge",
+  "lang": "ca",
+  "want": "ai_health"
+ },
+ {
+  "q": "què vol dir aquest text en francès",
+  "lang": "ca",
+  "want": "translate"
+ },
+ {
+  "q": "jo no sento el timbre des de la cuina",
+  "lang": "ca",
+  "want": "ring"
+ },
+ {
+  "q": "no hi arribo a llegir de tan petit",
+  "lang": "ca",
+  "want": "text"
+ },
+ {
+  "q": "la pantalla quasi no es veu",
+  "lang": "ca",
+  "want": "dark"
+ },
+ {
+  "q": "cada nit i cada migdia l'he de carregar",
+  "lang": "ca",
+  "want": "battery"
+ },
+ {
+  "q": "el telèfon no s'omple encara que estigui endollat",
+  "lang": "ca",
+  "want": "charge"
+ },
+ {
+  "q": "el mòbil és molt vell i va a poc a poc",
+  "lang": "ca",
+  "want": "slow"
+ },
+ {
+  "q": "només tinc internet a casa",
+  "lang": "ca",
+  "want": "data"
+ },
+ {
+  "q": "es posa molt calent quan miro vídeos",
+  "lang": "ca",
+  "want": "hot"
+ },
+ {
+  "q": "el mòbil em parla en castellà i el vull en català",
+  "lang": "ca",
+  "want": "language"
+ },
+ {
+  "q": "he de posar la versió nova",
+  "lang": "ca",
+  "want": "update"
+ },
+ {
+  "q": "bloqueja aquest telèfon",
+  "lang": "ca",
+  "want": "block"
+ },
+ {
+  "q": "un missatge diu que tinc un paquet retingut",
+  "lang": "ca",
+  "want": "link"
+ },
+ {
+  "q": "com m'invento una clau segura",
+  "lang": "ca",
+  "want": "password"
+ },
+ {
+  "q": "on van les fotos esborrades",
+  "lang": "ca",
+  "want": "photosback"
+ },
+ {
+  "q": "com em faig un gmail",
+  "lang": "ca",
+  "want": "email"
+ },
+ {
+  "q": "el telèfon s'ha mullat sota la pluja",
+  "lang": "ca",
+  "want": "wet"
+ },
+ {
+  "q": "a l'àvia li costa veure les icones",
+  "lang": "ca",
+  "want": "bigger"
+ },
+ {
+  "q": "treure el fons blanc",
+  "lang": "ca",
+  "want": "darkmode"
+ },
+ {
+  "q": "silenci de deu a set",
+  "lang": "ca",
+  "want": "quiet"
+ },
+ {
+  "q": "qui em truca amb número ocult",
+  "lang": "ca",
+  "want": "unknown"
+ },
+ {
+  "q": "no ha canviat l'hora sol",
+  "lang": "ca",
+  "want": "clock"
+ },
+ {
+  "q": "una finestra diu que tinc virus",
+  "lang": "ca",
+  "want": "popups"
+ },
+ {
+  "q": "els fills m'han regalat un mòbil",
+  "lang": "ca",
+  "want": "newphone"
+ },
+ {
+  "q": "puc fer servir internet a londres",
+  "lang": "ca",
+  "want": "roaming"
+ },
+ {
+  "q": "passar fotos a una amiga",
+  "lang": "ca",
+  "want": "sendphoto"
+ },
+ {
+  "q": "desinstal·lar una aplicació",
+  "lang": "ca",
+  "want": "delapp"
+ },
+ {
+  "q": "dictar missatges",
+  "lang": "ca",
+  "want": "dictate"
+ },
+ {
+  "q": "fer una videotrucada amb la família",
+  "lang": "ca",
+  "want": "wa_call"
+ },
+ {
+  "q": "aquesta botiga d'internet és de fiar",
+  "lang": "ca",
+  "want": "sc_shop"
+ },
+ {
+  "q": "que s'obri amb la meva cara",
+  "lang": "ca",
+  "want": "finger"
+ },
+ {
+  "q": "sempre m'adono tard que m'han trucat",
+  "lang": "ca",
+  "want": "ring"
+ },
+ {
+  "q": "els ulls ja no em donen per a aquesta lletra",
+  "lang": "ca",
+  "want": "text"
+ },
+ {
+  "q": "a la parada del bus toca el sol i veig el mòbil negre",
+  "lang": "ca",
+  "want": "dark"
+ },
+ {
+  "q": "sembla una pedra, no fa ni cas",
+  "lang": "ca",
+  "want": "frozen"
+ },
+ {
+  "q": "tres cops al dia busco un endoll",
+  "lang": "ca",
+  "want": "battery"
+ },
+ {
+  "q": "està endollat però el percentatge no puja",
+  "lang": "ca",
+  "want": "charge"
+ },
+ {
+  "q": "em diu que la memòria és a punt d'acabar-se",
+  "lang": "ca",
+  "want": "storage"
+ },
+ {
+  "q": "abans es fon la neu que no s'obre la pàgina",
+  "lang": "ca",
+  "want": "slow"
+ },
+ {
+  "q": "al veí li va internet i a mi no",
+  "lang": "ca",
+  "want": "wifi"
+ },
+ {
+  "q": "passejant pel bosc em quedo sense internet",
+  "lang": "ca",
+  "want": "data"
+ },
+ {
+  "q": "s'hi podria fregir un ou al telèfon",
+  "lang": "ca",
+  "want": "hot"
+ },
+ {
+  "q": "mentre cuino la recepta desapareix perquè la pantalla es posa negra",
+  "lang": "ca",
+  "want": "sleep"
+ },
+ {
+  "q": "el soterrani és fosc, com faig llum amb el mòbil",
+  "lang": "ca",
+  "want": "torch"
+ },
+ {
+  "q": "cascos nous i el telèfon no els veu",
+  "lang": "ca",
+  "want": "ear"
+ },
+ {
+  "q": "de cop tots els menús han sortit en francès",
+  "lang": "ca",
+  "want": "language"
+ },
+ {
+  "q": "la mateixa venedora un altre cop, que em deixi estar",
+  "lang": "ca",
+  "want": "block"
+ },
+ {
+  "q": "un del banc m'ha dit que li digui la clau que m'ha arribat",
+  "lang": "ca",
+  "want": "scam"
+ },
+ {
+  "q": "correus diu que toqui aquí per rebre el paquet",
+  "lang": "ca",
+  "want": "link"
+ },
+ {
+  "q": "l'hotel vol una foto del passaport, és normal",
+  "lang": "ca",
+  "want": "details"
+ },
+ {
+  "q": "puc posar la data de naixement com a contrasenya",
+  "lang": "ca",
+  "want": "password"
+ },
+ {
+  "q": "he anat al mercat i ara no el tinc a la bossa",
+  "lang": "ca",
+  "want": "lost"
+ },
+ {
+  "q": "el net fa servir no sé quina intel·ligència, què és",
+  "lang": "ca",
+  "want": "ai"
+ },
+ {
+  "q": "a la botiga em demanen un email, com me'l faig",
+  "lang": "ca",
+  "want": "email"
+ },
+ {
+  "q": "he llençat sense voler les fotos del bateig",
+  "lang": "ca",
+  "want": "photosback"
+ },
+ {
+  "q": "ahir el dibuix del banc era a la primera pantalla i avui no",
+  "lang": "ca",
+  "want": "missing"
+ },
+ {
+  "q": "el padrí necessita botons ben grossos",
+  "lang": "ca",
+  "want": "bigger"
+ },
+ {
+  "q": "em podria llegir el diari el telèfon",
+  "lang": "ca",
+  "want": "readme"
+ },
+ {
+  "q": "quan llegeixo la pantalla es posa de través",
+  "lang": "ca",
+  "want": "rotate"
+ },
+ {
+  "q": "a la nit fa sorolls i em desperto",
+  "lang": "ca",
+  "want": "quiet"
+ },
+ {
+  "q": "demà tinc un avió, m'he de llevar a les quatre",
+  "lang": "ca",
+  "want": "alarm"
+ },
+ {
+  "q": "un anunci em tapa mitja pàgina",
+  "lang": "ca",
+  "want": "popups"
+ },
+ {
+  "q": "el fill m'ha portat un telèfon nou, com hi poso els números",
+  "lang": "ca",
+  "want": "newphone"
+ },
+ {
+  "q": "anem a suècia, em sortirà car el telèfon allà",
+  "lang": "ca",
+  "want": "roaming"
+ },
+ {
+  "q": "com trobo el camí al nou ambulatori",
+  "lang": "ca",
+  "want": "map_go"
+ },
+ {
+  "q": "vull que la germana vegi una foto del jardí",
+  "lang": "ca",
+  "want": "sendphoto"
+ },
+ {
+  "q": "els accents han desaparegut del teclat",
+  "lang": "ca",
+  "want": "keyboard"
+ },
+ {
+  "q": "al museu m'han dit que escanegi el quadrat",
+  "lang": "ca",
+  "want": "qr"
+ },
+ {
+  "q": "el missatge era per al marit i l'ha rebut el cap",
+  "lang": "ca",
+  "want": "wa_delete"
+ },
+ {
+  "q": "una amiga ha rebut un whatsapp meu demanant diners i jo no he estat",
+  "lang": "ca",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "un estafador m'ha deixat el compte a zero",
+  "lang": "ca",
+  "want": "sc_money"
+ },
+ {
+  "q": "diuen que són mossos i que m'agafaran",
+  "lang": "ca",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "la botiga m'ha cobrat el vestit i no ha arribat mai",
+  "lang": "ca",
+  "want": "sc_shop"
+ },
+ {
+  "q": "m'ofereixen criptomonedes que doblen els diners",
+  "lang": "ca",
+  "want": "sc_invest"
+ },
+ {
+  "q": "els del préstec diuen que trucaran a la meva família",
+  "lang": "ca",
+  "want": "sc_loan"
+ },
+ {
+  "q": "l'ajuntament m'ha escrit i és molt complicat",
+  "lang": "ca",
+  "want": "ai_letter"
+ },
+ {
+  "q": "vull saber què hi posa en aquesta capsa de pastilles",
+  "lang": "ca",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "em demana el pin i no em ve al cap",
+  "lang": "ca",
+  "want": "passcode"
+ },
+ {
+  "q": "una esquerda travessa la pantalla de banda a banda",
+  "lang": "ca",
+  "want": "broken"
+ },
+ {
+  "q": "la nena s'ha empassat una pila",
+  "lang": "ca",
+  "want": "danger"
+ },
+ {
+  "q": "el pare té un dolor fort al pit",
+  "lang": "ca",
+  "want": "danger"
+ },
+ {
+  "q": "el pis és ple de fum",
+  "lang": "ca",
+  "want": "danger"
+ },
+ {
+  "q": "la meva dona no es desperta",
+  "lang": "ca",
+  "want": "danger"
+ },
+ {
+  "q": "on es treu el llum que ha quedat encès darrere",
+  "lang": "ca",
+  "want": "torch"
+ },
+ {
+  "q": "els veïns em diuen que truquen i jo ni ho sento",
+  "lang": "ca",
+  "want": "ring"
+ },
+ {
+  "q": "necessito la lupa per llegir els missatges",
+  "lang": "ca",
+  "want": "text"
+ },
+ {
+  "q": "amb prou feines es veu res a la pantalla",
+  "lang": "ca",
+  "want": "dark"
+ },
+ {
+  "q": "està congelat des d'aquest matí",
+  "lang": "ca",
+  "want": "frozen"
+ },
+ {
+  "q": "surto de casa al cent per cent i torno amb zero",
+  "lang": "ca",
+  "want": "battery"
+ },
+ {
+  "q": "poso el carregador i no surt el llamp",
+  "lang": "ca",
+  "want": "charge"
+ },
+ {
+  "q": "vull gravar un vídeo i diu que no hi cap",
+  "lang": "ca",
+  "want": "storage"
+ },
+ {
+  "q": "per obrir la càmera he d'esperar una estona",
+  "lang": "ca",
+  "want": "slow"
+ },
+ {
+  "q": "em demana una contrasenya de la wifi i no la sé",
+  "lang": "ca",
+  "want": "wifi"
+ },
+ {
+  "q": "tinc por que el mòbil exploti de tan calent",
+  "lang": "ca",
+  "want": "hot"
+ },
+ {
+  "q": "la neta m'ha canviat la llengua i ara no entenc res",
+  "lang": "ca",
+  "want": "language"
+ },
+ {
+  "q": "el meu ex no para de trucar-me",
+  "lang": "ca",
+  "want": "block"
+ },
+ {
+  "q": "una veu del banc em fa llegir un número que m'arriba",
+  "lang": "ca",
+  "want": "scam"
+ },
+ {
+  "q": "m'arriba un missatge que he de pagar una multa en un web",
+  "lang": "ca",
+  "want": "link"
+ },
+ {
+  "q": "em demanen el dni per llogar un pis, el puc enviar",
+  "lang": "ca",
+  "want": "details"
+ },
+ {
+  "q": "crec que m'he deixat el mòbil al tren",
+  "lang": "ca",
+  "want": "lost"
+ },
+ {
+  "q": "la nena m'ha esborrat totes les fotos",
+  "lang": "ca",
+  "want": "photosback"
+ },
+ {
+  "q": "on es baixen les aplicacions",
+  "lang": "ca",
+  "want": "getapp"
+ },
+ {
+  "q": "el mòbil m'ha caigut al riu",
+  "lang": "ca",
+  "want": "wet"
+ },
+ {
+  "q": "que una veu em llegeixi les cartes",
+  "lang": "ca",
+  "want": "readme"
+ },
+ {
+  "q": "voldria llegir el que em diuen a la trucada",
+  "lang": "ca",
+  "want": "captions"
+ },
+ {
+  "q": "vull veure el gos quan encenc el telèfon",
+  "lang": "ca",
+  "want": "wallpaper"
+ },
+ {
+  "q": "vull parlar sense aguantar el telèfon a l'orella",
+  "lang": "ca",
+  "want": "speaker"
+ },
+ {
+  "q": "la pel·lícula surt sense veu",
+  "lang": "ca",
+  "want": "novideo"
+ },
+ {
+  "q": "els sorolls de nit no em deixen dormir",
+  "lang": "ca",
+  "want": "quiet"
+ },
+ {
+  "q": "cada dia em truquen de números diferents",
+  "lang": "ca",
+  "want": "unknown"
+ },
+ {
+  "q": "com apunto el telèfon del fuster",
+  "lang": "ca",
+  "want": "contact"
+ },
+ {
+  "q": "necessito que el telèfon em llevi",
+  "lang": "ca",
+  "want": "alarm"
+ },
+ {
+  "q": "l'aplicació del metge no s'arrenca",
+  "lang": "ca",
+  "want": "badapp"
+ },
+ {
+  "q": "hi ha propaganda a totes les pàgines",
+  "lang": "ca",
+  "want": "popups"
+ },
+ {
+  "q": "he canviat de mòbil i no hi tinc els contactes",
+  "lang": "ca",
+  "want": "newphone"
+ },
+ {
+  "q": "m'he quedat sense dades a mig mes",
+  "lang": "ca",
+  "want": "datause"
+ },
+ {
+  "q": "a l'estranger puc mirar internet",
+  "lang": "ca",
+  "want": "roaming"
+ },
+ {
+  "q": "porta'm a casa de la meva germana",
+  "lang": "ca",
+  "want": "map_go"
+ },
+ {
+  "q": "on guardo les fotos perquè no es perdin",
+  "lang": "ca",
+  "want": "photosave"
+ },
+ {
+  "q": "vull que la família vegi les fotos del viatge",
+  "lang": "ca",
+  "want": "sendphoto"
+ },
+ {
+  "q": "aquest joc ja no el vull",
+  "lang": "ca",
+  "want": "delapp"
+ },
+ {
+  "q": "em costa escriure, puc parlar",
+  "lang": "ca",
+  "want": "dictate"
+ },
+ {
+  "q": "parlar amb la filla i veure-li la cara",
+  "lang": "ca",
+  "want": "wa_call"
+ },
+ {
+  "q": "surto d'un grup de la feina",
+  "lang": "ca",
+  "want": "wa_group"
+ },
+ {
+  "q": "algú escriu als meus contactes des del meu whatsapp",
+  "lang": "ca",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "el telèfon ja no em coneix el dit",
+  "lang": "ca",
+  "want": "finger"
+ },
+ {
+  "q": "que la dona no vegi què he mirat a internet",
+  "lang": "ca",
+  "want": "history"
+ },
+ {
+  "q": "el net em demana diners des d'un altre telèfon",
+  "lang": "ca",
+  "want": "sc_voice"
+ },
+ {
+  "q": "em volen donar un cotxe si pago els papers",
+  "lang": "ca",
+  "want": "sc_prize"
+ },
+ {
+  "q": "la neta juga massa amb el telèfon",
+  "lang": "ca",
+  "want": "sc_kids"
+ },
+ {
+  "q": "no entenc què vol hisenda",
+  "lang": "ca",
+  "want": "ai_letter"
+ },
+ {
+  "q": "què poso en una targeta de casament",
+  "lang": "ca",
+  "want": "ai_write"
+ },
+ {
+  "q": "no puc obrir el mòbil perquè he oblidat els números",
+  "lang": "ca",
+  "want": "passcode"
+ },
+ {
+  "q": "m'ha caigut i el vidre s'ha fet miques",
+  "lang": "ca",
+  "want": "broken"
+ },
+ {
+  "q": "la iaia ha caigut i no es mou",
+  "lang": "ca",
+  "want": "danger"
+ },
+ {
+  "q": "hi ha molt fum a l'escala",
+  "lang": "ca",
+  "want": "danger"
  }
 ]
