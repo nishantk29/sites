@@ -1,0 +1,6 @@
+[
+ "/help | one word on the last line | li \"A thick bar is a wall. The path cannot c\" (\"it.\")",
+ "/help | one word on the last line | p \"Drag from the end of your path, or tap t\" (\"Backspace.\")",
+ "/help | one word on the last line | p \"Every puzzle has exactly one solution. T\" (\"puzzle.\")",
+ "/help | one word on the last line | p.f-textpage__lede \"Draw one path over every square, steppin\" (\"again.\")"
+]

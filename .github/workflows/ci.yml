@@ -240,7 +240,7 @@ jobs:
         run: node scripts/check-impeccable.mjs --rendered ${{ matrix.sites }}
 
   # Layout (scripts/layout-ci.mjs): each changed app on an iPhone (Safari's bars showing) and a laptop, in WebKit and Chromium.
-  # New findings stop the merge; old ones are in scripts/layout-known.json. The full-size pictures are kept to be looked at.
+  # New findings stop the merge; old ones are in scripts/layout-known/. The full-size pictures are kept to be looked at.
   layout:
     needs: [plan, quick]
     if: ${{ needs.plan.outputs.layout != '' }}

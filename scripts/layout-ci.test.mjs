@@ -1,9 +1,9 @@
 // scripts/layout-ci.mjs: what counts as a new fault, which pages are opened, and that the list holds real apps only.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { compare, keyOf, pagesFor } from './layout-ci.mjs';
+import { compare, keyOf, knownFile, pagesFor } from './layout-ci.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 
@@ -20,8 +20,13 @@ test('a game opens its home and How to play; a site opens its listed pages', () 
   assert.deepEqual(pagesFor('sites/x', { 'sites/x': ['/a'] }), ['/a']);
 });
 
-test('the known list names only apps that exist', () => {
-  for (const app of Object.keys(JSON.parse(readFileSync(join(ROOT, 'scripts/layout-known.json'), 'utf8')).apps)) assert.ok(existsSync(join(ROOT, app, 'wrangler.jsonc')), app);
+test('each known list belongs to an app that exists and is not empty', () => {
+  const apps = ['games', 'sites'].flatMap((d) => readdirSync(join(ROOT, d)).map((a) => `${d}/${a}`)).filter((a) => existsSync(join(ROOT, a, 'wrangler.jsonc')));
+  const files = apps.map(knownFile);
+  for (const f of readdirSync(join(ROOT, 'scripts/layout-known'))) {
+    assert.ok(files.includes(`scripts/layout-known/${f}`), f);
+    assert.ok(JSON.parse(readFileSync(join(ROOT, 'scripts/layout-known', f), 'utf8')).length, `${f} is empty: delete it`);
+  }
 });
 
 test('CI runs the layout check and the merge waits for it', () => {

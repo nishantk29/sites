@@ -1,7 +1,7 @@
 // The layout check on every change (owner ask 2026-12-26): each changed app is started with `wrangler dev --local` and its
 // pages are opened by scripts/layout-check.mjs on an iPhone (Safari's bars showing) and then a laptop, in WebKit and
-// Chromium. A finding that is not in scripts/layout-known.json fails the run. So does a listed finding that is gone:
-// the list only shrinks.
+// Chromium. A finding that is not in the app's list in scripts/layout-known/ fails the run. So does a listed finding that
+// is gone: the lists only shrink. One file per app, so two changes to two apps never touch the same file.
 //   PW_DIR=<dir with playwright> node scripts/layout-ci.mjs [--out DIR] games/<name> sites/<name> [...]
 // Live data is off, so the same code gives the same answer twice.
 // Pages per app: scripts/impeccable-pages.json for sites, / and /help for games. SHARD=i/n takes every n-th app.
@@ -18,6 +18,9 @@ export const pagesFor = (app, listed = readJson('scripts/impeccable-pages.json')
 
 // One key per fault: the page, the kind and the element. Sizes and counts differ between engines, so numbers become N.
 export const keyOf = (page, kind, what) => `${page} | ${kind} | ${what.replace(/\d+(\.\d+)?/g, 'N')}`;
+
+export const knownFile = (app) => `scripts/layout-known/${app.replace('/', '-')}.json`;
+export const knownFor = (app) => (fs.existsSync(path.join(ROOT, knownFile(app))) ? readJson(knownFile(app)) : []);
 
 export function compare(found, known) {
   return { fresh: found.filter((k) => !known.includes(k)), gone: known.filter((k) => !found.includes(k)) };
@@ -58,7 +61,6 @@ async function main(args) {
   const out = path.resolve(i < 0 ? 'layout-shots' : args.splice(i, 2)[1]);
   const [shard, shards] = (process.env.SHARD || '0/1').split('/').map(Number);
   const apps = args.filter((a) => fs.existsSync(path.join(ROOT, a, 'wrangler.jsonc'))).filter((_, n) => n % shards === shard);
-  const known = readJson('scripts/layout-known.json').apps;
   let failed = 0;
   for (const app of apps) {
     console.log(`\n== ${app}`);
@@ -66,12 +68,12 @@ async function main(args) {
     fs.mkdirSync(dir, { recursive: true });
     let found;
     try { found = await findings(app, dir); } catch (e) { console.log(`::error title=Layout::${app}: ${e.message.split('\n')[0]}`); failed++; continue; }
-    const { fresh, gone } = compare([...new Set(found.map((f) => f.key))], known[app] || []);
+    const { fresh, gone } = compare([...new Set(found.map((f) => f.key))], knownFor(app));
     for (const key of fresh) {
       const f = found.find((x) => x.key === key);
       console.log(`::error title=Layout ${app}::${key} (${f.what}; ${f.where.join(', ')})`);
     }
-    for (const key of gone) console.log(`::error title=Layout ${app}::fixed but still listed, remove it from scripts/layout-known.json: ${key}`);
+    for (const key of gone) console.log(`::error title=Layout ${app}::fixed but still listed, remove it from ${knownFile(app)}: ${key}`);
     // The lines to paste into the list, printed so a run's log is enough.
     if (fresh.length || gone.length) console.log(`LAYOUT-FOUND ${JSON.stringify({ app, keys: [...new Set(found.map((f) => f.key))].sort() })}`);
     failed += fresh.length + gone.length;
