@@ -1,0 +1,40 @@
+{
+  "credits": {
+    "title": "Chain of Command",
+    "attribution": "Each page links its sources. The dot pictures are drawn by the site's own code from published figures.",
+    "inspiredBy": [],
+    "note": "Not linked to any government or armed force.",
+    "reusedCode": [
+      {
+        "name": "Zilla Slab (typeface for headings)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fontsource.org/fonts/zilla-slab",
+        "files": [
+          "public/fonts/zilla-slab-latin-600-normal.woff2",
+          "public/fonts/zilla-slab-latin-700-normal.woff2",
+          "public/fonts/zilla-slab-OFL.txt"
+        ]
+      },
+      {
+        "name": "Public Sans (typeface for text)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fontsource.org/fonts/public-sans",
+        "files": [
+          "public/fonts/public-sans-latin-400-normal.woff2",
+          "public/fonts/public-sans-latin-600-normal.woff2",
+          "public/fonts/public-sans-latin-700-normal.woff2",
+          "public/fonts/public-sans-OFL.txt"
+        ]
+      },
+      {
+        "name": "Instrument Serif (footer sign-off, via the nk design system)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Instrument/instrument-serif",
+        "files": [
+          "public/ds/fonts/instrument-serif-400.woff2",
+          "public/ds/fonts/instrument-serif-OFL.txt"
+        ]
+      }
+    ]
+  }
+}

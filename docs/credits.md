@@ -632,6 +632,22 @@ Reused code, fonts and data:
 
 Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work.
 
+## Chain of Command
+
+`sites/chain-of-command`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Zilla Slab (typeface for headings)](https://fontsource.org/fonts/zilla-slab), SIL Open Font License 1.1. Files: `public/fonts/zilla-slab-latin-600-normal.woff2`, `public/fonts/zilla-slab-latin-700-normal.woff2`, `public/fonts/zilla-slab-OFL.txt`
+- [Public Sans (typeface for text)](https://fontsource.org/fonts/public-sans), SIL Open Font License 1.1. Files: `public/fonts/public-sans-latin-400-normal.woff2`, `public/fonts/public-sans-latin-600-normal.woff2`, `public/fonts/public-sans-latin-700-normal.woff2`, `public/fonts/public-sans-OFL.txt`
+- [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+
+Not linked to any government or armed force.
+
 ## Health Care
 
 `sites/health-care`
