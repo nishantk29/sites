@@ -7,6 +7,7 @@ import { LOOK, COATED } from './gas.js';
 import { N, ST, CROSS, PLANT_LOOK } from './cc-scene.js';
 import { NU, AT, BLD, RPV, SG, TOWER, HOTLEG, COLDLEG, STEAM, FEED, COOL_OUT, COOL_BACK, buildNuclear } from './nu-scene.js';
 import { SHOTS } from './nu-shots.js';
+import { ARROWS } from './nu-arrows.js';
 
 // what a part is called when you point at it, and the step that explains it
 const NAMES = {
@@ -136,7 +137,7 @@ run({
   heat: { [NU.FUEL]: 0.75, [NU.UTUBE]: 0.07, [NU.HOT]: 0.09 },
   glow: { [NU.FUEL]: 0x2f9dff }, // fuel under water glows blue, not orange
   glows: new Set([NU.FUEL, NU.UTUBE, NU.HOT]),
-  names: NAMES, stepOf: STEP_OF, shots: SHOTS, pieces,
+  names: NAMES, stepOf: STEP_OF, shots: SHOTS, arrows: ARROWS, pieces,
   move(p) {
     if (p.part === 'contain') return p.layer === 'case' ? [-1.5, 11.5, -3] : [0, 0, 0];
     return APART[p.part] || [0, 0, 0];
@@ -151,7 +152,7 @@ run({
     { at: [SG.x, 2.4, SG.z + 2.2], hex: 0xff8a40, reach: 8, power: 4, always: true },
     { at: [BLD.x, 8, 4], hex: 0xbfd4ff, reach: 16, power: 6, always: true },
   ],
-  flows: (small) => [makeFlow(small ? 800 : 2200, reactor), makeFlow(small ? 650 : 1800, steamLoop, 13), makeFlow(small ? 450 : 1300, coolLoop, 29)],
+  flows: (small) => [makeFlow(small ? 240 : 660, reactor), makeFlow(small ? 195 : 540, steamLoop, 13), makeFlow(small ? 135 : 390, coolLoop, 29)],
   plume: { at: [TOWER.x, TOWER.h, TOWER.z], part: 'tower', pale: true, wide: 2.8 },
   light: { at: [-12, 54, 42], to: [14, 0, -2], angle: 0.8, far: 170 },
   span: [-44, 66],

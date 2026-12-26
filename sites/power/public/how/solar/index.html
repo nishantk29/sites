@@ -69,10 +69,10 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
         <p class="gt-flat">This is a still picture. The moving 3D plant needs a browser with 3D graphics. The steps describe the whole plant.</p>
       </div>
       <figcaption class="gt-bar">
-        <button type="button" class="nk-btn nk-btn--primary" id="gt-play" aria-label="Pause the machine">Pause</button>
-        <label class="gt-speed">Speed <input type="range" id="gt-speed" min="20" max="200" step="10" value="100"></label>
-        <button type="button" class="nk-btn nk-btn--secondary" id="gt-reset" aria-label="Reset the view">Reset</button>
-        <span class="gt-note">Shown in slow motion. Real shafts turn 60 times a second.</span>
+        <button type="button" class="nk-btn nk-btn--secondary" id="gt-back" aria-label="Back one step" disabled>Back</button>
+        <button type="button" class="nk-btn nk-btn--primary" id="gt-next">Next</button>
+        <button type="button" class="nk-btn nk-btn--secondary" id="gt-play" aria-label="Pause the machine">Pause</button>
+        <span class="gt-note">Shown in slow motion.</span>
       </figcaption>
     </figure>
     <div class="gt-story">
@@ -80,41 +80,48 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
         <p class="nu-crumb"><a href="/how/">Making power</a> · 3 of 7</p>
         <h1 class="gt-title" id="gt-title">Solar power</h1>
         <p class="gt-lede">Sunlight knocks electrons loose in silicon cells, the panels push that current down a wire, and an inverter turns it into the kind of power the grid uses. There is no fuel and almost nothing moves.</p>
-        <p class="gt-hint">Scroll to take it apart. Drag the picture to turn it, or press a part to go to its step.</p>
+        <p class="gt-hint">Press Next to go through it one step at a time, or scroll. Drag the picture to turn it.</p>
       </section>
       <section class="gt-step" data-shot="whole" aria-labelledby="gt-whole">
         <p class="gt-step__n">The whole plant</p>
         <h2 id="gt-whole">Rows, a box and a line out</h2>
+        <p class="gt-watch"><strong>Watch:</strong> sunlight comes down, and electricity goes along the cable.</p>
         <p>Long <button type="button" class="gt-term" data-part="rows">rows of panels</button> feed an <span class="gt-nb"><button type="button" class="gt-term" data-part="inverter">inverter</button>,</span> and a <button type="button" class="gt-term" data-part="grid">transformer</button> sends the power away. <button type="button" class="gt-term" data-part="panel">One panel</button> stands in front.</p>
       </section>
       <section class="gt-step" data-shot="apart" aria-labelledby="gt-apart">
         <p class="gt-step__n">Taken apart</p>
         <h2 id="gt-apart">Inside one panel</h2>
+        <p class="gt-watch"><strong>Watch:</strong> the panel opens into its layers, glass on top.</p>
         <p>From the top: <span class="gt-nb"><button type="button" class="gt-term" data-part="glass">glass</button>,</span> a <span class="gt-nb"><button type="button" class="gt-term" data-part="film">clear film</button>,</span> the <span class="gt-nb"><button type="button" class="gt-term" data-part="cells">silicon cells</button>,</span> and a <span class="gt-nb"><button type="button" class="gt-term" data-part="back">backing with a junction box</button>,</span> held in a <span class="gt-nb"><button type="button" class="gt-term" data-part="panel">frame</button>.</span></p>
       </section>
       <section class="gt-step" data-shot="shine" aria-labelledby="gt-shine">
         <p class="gt-step__n">Step 1 of 5</p>
         <h2 id="gt-shine">Sunlight arrives</h2>
+        <p class="gt-watch"><strong>Watch:</strong> the rows tilt to face the sun as it moves.</p>
         <p>Light from the sun lands on the <span class="gt-nb"><button type="button" class="gt-term" data-part="rows">panels</button>.</span> Brighter light means more power, so output follows the sun and the weather.</p>
       </section>
       <section class="gt-step" data-shot="dc" aria-labelledby="gt-dc">
         <p class="gt-step__n">Step 2 of 5</p>
         <h2 id="gt-dc">Cells make direct current</h2>
+        <p class="gt-watch"><strong>Watch:</strong> the dots on the wire all run one way.</p>
         <p>Light frees electrons in the <span class="gt-nb"><button type="button" class="gt-term" data-part="cells">silicon cells</button>,</span> and they flow one way down the <button type="button" class="gt-term" data-part="cable">wire</button>: direct current, or DC. Big plants tilt the rows through the day to face the sun.</p>
       </section>
       <section class="gt-step" data-shot="ac" aria-labelledby="gt-ac">
         <p class="gt-step__n">Step 3 of 5</p>
         <h2 id="gt-ac">The inverter makes AC</h2>
+        <p class="gt-watch"><strong>Watch:</strong> one way current goes in. Current that swings back and forth comes out.</p>
         <p>The grid runs on alternating current, which swings back and forth many times a second. The <button type="button" class="gt-term" data-part="inverter">inverter</button> switches the DC to match it.</p>
       </section>
       <section class="gt-step" data-shot="volt" aria-labelledby="gt-volt">
         <p class="gt-step__n">Step 4 of 5</p>
         <h2 id="gt-volt">The transformer raises the voltage</h2>
+        <p class="gt-watch"><strong>Watch:</strong> the power goes in at low voltage and out at high voltage.</p>
         <p>Higher voltage loses less power over long lines, so a <button type="button" class="gt-term" data-part="grid">transformer</button> at the plant steps it up before it leaves.</p>
       </section>
       <section class="gt-step" data-shot="grid" aria-labelledby="gt-grid">
         <p class="gt-step__n">Step 5 of 5</p>
         <h2 id="gt-grid">Power reaches the grid</h2>
+        <p class="gt-watch"><strong>Watch:</strong> electricity leaves along the line.</p>
         <p>Transmission <button type="button" class="gt-term" data-part="grid">lines</button> carry it to the grid, where it mixes with power from every other plant on its way to homes and businesses.</p>
       </section>
     </div>

@@ -7,6 +7,7 @@ import { makeFlow } from './flow.js';
 import { LOOK, COATED } from './gas.js';
 import { BT, LEVELS, IN, FEED, OUT, sunAt, buildBattery } from './bt-scene.js';
 import { SHOTS } from './bt-shots.js';
+import { ARROWS } from './bt-arrows.js';
 
 const NAMES = { racks: 'Battery containers', cells: 'Racks of cells', cooling: 'Cooling units', cable: 'Cables', inverter: 'Inverter', grid: 'Transformer and power lines', solar: 'Solar farm', town: 'Town', ground: 'Battery site' };
 const STEP_OF = { solar: 'charge', racks: 'hold', cells: 'charge', cooling: 'hold', cable: 'charge', inverter: 'peak', grid: 'peak', town: 'peak' };
@@ -55,7 +56,7 @@ run({
   lit,
   coated: new Set([...COATED, BT.BOX]),
   heat: {},
-  names: NAMES, stepOf: STEP_OF, shots: SHOTS, pieces,
+  names: NAMES, stepOf: STEP_OF, shots: SHOTS, arrows: ARROWS, pieces,
   sun: sunAt,
   move: () => [0, 0, 0],
   lift: 0, floor: FLOOR - 0.3, floorDrop: 0,
@@ -65,7 +66,7 @@ run({
   solid: true,
   flames: [],
   lamps: [{ at: [0, 3, 6], hex: 0xdfe6ff, reach: 12, power: 3, always: true }, { at: [13, 3, 4], hex: 0xffc58a, reach: 9, power: 5, always: true }],
-  flows: (small) => [Object.assign(makeFlow(small ? 110 : 190, charging), { when: 'charge' }), Object.assign(makeFlow(small ? 110 : 190, sending, 11), { when: 'send' })],
+  flows: (small) => [Object.assign(makeFlow(small ? 33 : 57, charging), { when: 'charge' }), Object.assign(makeFlow(small ? 33 : 57, sending, 11), { when: 'send' })],
   light: { at: [10, 34, 20], to: [1, -2, -3], angle: 0.85, far: 130 },
   span: [-30, 36],
 });

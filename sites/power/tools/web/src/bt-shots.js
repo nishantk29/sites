@@ -17,5 +17,5 @@ export const SHOTS = {
     label: [['Racks empty out', 'cells', [-3, -0.6, 2.8]], ['Inverter', 'inverter', [13.4, 1, 0]], ['Transformer', 'grid', [18.5, 0.5, -9]], ['Evening demand', 'town', [24, 4, -31]]] },
   round: { target: [3, 0, -3], az: -0.5, el: 0.3, box: [21, 14], cover: 1, apart: 0, flow: 1, day: 21, fill: 0, city: 1, send: 0.35, focus: null,
     tall: { target: [4, 0, -3], az: -0.66, el: 0.4, box: [16, 21] },
-    label: [['100 MWh went in', 'cable', [-11, -2.4, 3]], ['About 82 MWh came out', 'grid', [18.5, 2, -9]]] },
+    label: [] },
 };
