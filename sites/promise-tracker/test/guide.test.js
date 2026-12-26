@@ -4,7 +4,6 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './helpers.js';
 import guide from '../src/generated/guide.js';
-import { start, today } from '../public/flow.js';
 import { renderHome, renderPolicy } from '../src/guide/render.js';
 import { createApp } from '../src/app.js';
 
@@ -76,25 +75,28 @@ describe('city guide', () => {
     }
   });
 
-  it('puts a gate on the river for every body on a plan, furthest first', async () => {
-    const levels = ['washington', 'albany', 'authority', 'city', 'neighborhood', 'voters'];
+  it('lists every body a plan needs on its page', async () => {
     for (const p of Object.values(guide.policyPages)) {
       const text = await (await get(`/policies/${p.id}/`)).text();
-      const gates = [...text.matchAll(/data-gate(?: data-yes)? data-zone="([a-z]+)"/g)].map((m) => levels.indexOf(m[1]));
-      expect(gates.length, p.id).toBe(p.route.length);
-      expect(gates, p.id).toEqual([...gates].sort((a, b) => a - b));
+      expect((text.match(/<li><h3>/g) || []).length, p.id).toBeGreaterThanOrEqual(p.route.length);
+      for (const r of p.route) expect(text.replace(/\u00a0/g, ' '), p.id).toContain(`<h3>${guide.bodies.find((x) => x.id === r.body).name}</h3>`);
     }
   });
 
-  it('links the front page to every plan and every part once in its lists, and each page to another', async () => {
+  it('names each plan and each part once on the front page, and links each page to another', async () => {
     const home = await (await get('/')).text();
-    const lists = home.slice(home.indexOf('id="policies"'));
+    const lists = [...home.matchAll(/<ul class="up-(?:picks|plans|parts)"[^>]*>[\s\S]*?<\/ul>/g)].map((m) => m[0]).join('');
     for (const [path] of written) {
       expect(lists.split(`href="${path}"`).length - 1, path).toBe(1);
       const to = /class="up-next"[\s\S]*?href="([^"]+)"/.exec(await (await get(path)).text())?.[1];
       expect(to, path).not.toBe(path);
       expect((await get(to)).status, path).toBe(200);
     }
+  });
+
+  it('keeps a source number on the line of the word before it', async () => {
+    const text = await (await get('/policies/free-buses/')).text();
+    expect(text.match(/<span class="up-cite">/g).length).toBe(text.match(/<span class="up-tie">[^<\s]+<span class="up-cite">/g).length);
   });
 
   it('keeps inline styles out, which the security policy would drop', async () => {
@@ -113,25 +115,32 @@ describe('city guide', () => {
   });
 });
 
-describe('the gates explain themselves', () => {
-  it('says what the river and the gates are before drawing them, and names every gate and where it ends', async () => {
-    const html = await (await get('/')).text();
-    expect(html).toContain('<h1>Who has to say\u00a0yes?</h1>');
-    expect(html).toContain('Each red gate is someone who has to agree');
-    expect(html).toContain('<b>Your street</b>');
-    // The compass is out of the gate drawing, below the plans and the pages.
-    expect(html.indexOf('data-north')).toBeGreaterThan(html.indexOf('id="government"'));
+describe('the front page answers in plain words', () => {
+  const home = renderHome(guide);
+
+  it('opens with plain questions that each lead somewhere, and keeps the compass out of the way', () => {
+    expect(home).toMatch(/What do you want to\sknow\?/);
+    for (const href of ['#government', '/government/budget/', '/government/laws-and-rules/', '#promises', '/government/borough-neighborhood/']) expect(home, href).toMatch(new RegExp(`up-questions">[\\s\\S]*?href="${href}"`));
+    expect(home).toMatch(/see who else has to\sagree/);
+    expect(home.indexOf('data-north')).toBeGreaterThan(home.indexOf('id="government"'));
+  });
+  it('has the same menu on every page, marked where you are', async () => {
+    for (const [path, label] of [['/policies/jails/', 'Promises'], ['/government/budget/', 'Money'], ['/government/schools/', 'Who runs it'], ['/government/laws-and-rules/', 'Laws']]) {
+      const text = await (await get(path)).text();
+      expect(/<a href="[^"]*" aria-current="(?:page|true)">([^<]+)<\/a>/.exec(text.slice(text.indexOf('class="up-nav"')))?.[1].replace(/\u00a0/g, ' '), path).toBe(label);
+    }
+    expect(home).toContain('class="up-nav"');
   });
 });
 
-describe('the river shows where each plan stands', () => {
+describe('each promise shows where it stands', () => {
   const read = (p) => JSON.parse(readFileSync(new URL(`../data/guide/${p}`, import.meta.url), 'utf8'));
   const status = read('status.json');
   const home = renderHome(guide);
-  const drawn = JSON.parse(/<script type="application\/json" id="plans-data">([\s\S]*?)<\/script>/.exec(home)[1]);
+  const answers = Object.fromEntries(home.split('data-answer="').slice(1).map((part) => [part.slice(0, part.indexOf('"')), part.split('class="up-more"')[0]]));
 
-  it('has a gate for every step of every plan the river draws, and no other', () => {
-    expect(Object.keys(status.plans)).toEqual(Object.keys(drawn));
+  it('has an entry for every body on every plan it answers for, and no other', () => {
+    expect(Object.keys(status.plans)).toEqual(Object.keys(answers));
     for (const [id, plan] of Object.entries(status.plans)) {
       expect(Object.keys(plan.gates).sort(), id).toEqual(read(`policies/${id}.json`).route.map((r) => r.body).sort());
       for (const [body, g] of Object.entries(plan.gates)) {
@@ -142,16 +151,19 @@ describe('the river shows where each plan stands', () => {
     }
   });
 
-  it('draws open exactly the gates with a yes on record, and holds the water at the first other one', () => {
-    for (const [id, plan] of Object.entries(drawn)) {
+  it('lists under Said yes exactly the bodies with a yes on record, on the front page and the plan page', () => {
+    for (const [id, html] of Object.entries(answers)) {
       const gates = Object.values(status.plans[id].gates);
-      expect(plan.route.map((s) => s.yes).sort(), id).toEqual(gates.map((g) => g.yes).sort());
-      expect(start(plan.route), id).toEqual(plan.route.map((s) => s.yes === true));
+      const yes = gates.filter((g) => g.yes === true);
+      const [said, waiting = ''] = html.split('up-group is-wait');
+      expect((said.match(/<li>/g) || []).length, id).toBe(yes.length);
+      expect(html, id).not.toMatch(/Source: <\/a>/);
+      expect((waiting.match(/<li>/g) || []).length, id).toBe(gates.length - yes.length);
       const page = renderPolicy(guide, id);
-      expect((page.match(/data-gate data-yes/g) || []).length, id).toBe(gates.filter((g) => g.yes === true).length);
-      for (const g of gates.filter((x) => x.yes)) expect(page, id).toContain(g.url.replace(/&/g, '&amp;'));
+      expect((page.split('up-group is-yes')[1].split('</ul>')[0].match(/<li>/g) || []).length, id).toBe(yes.length);
+      for (const g of yes) for (const text of [said, page]) expect(text, id).toContain(g.url.replace(/&/g, '&amp;'));
     }
-    expect(today(drawn['free-buses'].route)).toEqual({ title: 'Waiting on the State Legislature', also: 'Already said yes: Mayor.' });
-    expect(today(drawn['rent-freeze'].route).title).toBe('Every gate has said yes');
+    expect(answers['free-buses']).toMatch(/1 of 5 has said\syes/);
+    expect(answers['rent-freeze']).toMatch(/All 3 have said\syes/);
   });
 });
