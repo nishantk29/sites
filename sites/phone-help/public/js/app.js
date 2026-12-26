@@ -4,7 +4,7 @@ import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
 import { loadIndex, scriptsIn, decide, blend, rank, urgent, setConcepts, clean, latin, normalise, RISKY } from './search.js';
 import { picker } from './picker.js';
-import { phrases, thai, particle } from './phrases.js';
+import { phrases, thai, burmese, closed, particle } from './phrases.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
@@ -31,12 +31,13 @@ const t = (key, vars = {}) => (words[key] ?? english[key] ?? key).replace(/\{(\w
 // A step's own words. Many steps share a sentence ("Tap …") and bring the word (w) with them.
 const told1 = (s) => t(s.say, { w: s.w?.[kind] || s.w });
 const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] || []).flatMap((s) => [...told1(s).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
+const BURMESE = /[\u1000-\u109f]/, kept = (s) => (BURMESE.test(s) ? burmese(s) : s);
 function glass(fix) {
   const own = words._phone ? { ...words._phone.all, ...words._phone[kind] } : LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
-  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), doubt: (w) => ok && own[w] !== w && !!words._phone?.unsure?.[kind]?.includes(w), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
+  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: kept(t('end.good')), doubt: (w) => ok && own[w] !== w && !!words._phone?.unsure?.[kind]?.includes(w), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
 }
 // No word alone on the last line, and no number split in two. The last two words are tied together, and mend() unties them where the column is too narrow for both.
-const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html.split(/(\[\[.+?\]\]|&\w+;)/).map((x, i) => (i % 2 ? x : phrases(x, lang) + (/[\p{L}\p{N}、。]$/u.test(x) ? '\u200b' : ''))).join('') : /[\u0e01-\u0e5b]/.test(html) ? thai(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>')); // Chinese and Japanese have no spaces: phrases.js. Thai has them only between phrases, and the browser knows its words
+const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html.split(/(\[\[.+?\]\]|&\w+;)/).map((x, i) => (i % 2 ? x : phrases(x, lang) + (/[\p{L}\p{N}、。]$/u.test(x) ? '\u200b' : ''))).join('') : /[\u0e01-\u0e5b]/.test(html) ? thai(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : BURMESE.test(html) ? kept(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>')); // Chinese and Japanese have no spaces: phrases.js. Thai has them only between phrases, and the browser knows its words; Burmese the same, but there the browser needs help
 const head = (s) => tie(esc(s));
 function mend() {
   const ties = [...main.querySelectorAll('.tie, .untied')];
@@ -53,8 +54,8 @@ function mend() {
 }
 // [[Word]] becomes the word as printed on that phone, with its small picture. A name no maker's page confirmed (unsure) has the English one beside it.
 const NAME = /\[\[(.+?)\]\](을\(를\)|은\(는\)|이\(가\)|\(이\)라고|\(으\)로)?/g; // in Korean, with the particle after it
-const rich = (s, g) => head(s).replace(NAME, (_, w, both) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length * (/[가-힣]/.test(v) ? 1.6 : 1) + (WORD_ICONS[raw] ? 2 : 0) > 16 ? 'long' : ''}"><bdi>${WORD_ICONS[raw] ? ico(WORD_ICONS[raw]) : ''}${/[\u3040-\u9fff]/.test(v) ? phrases(esc(v), lang) : esc(v)}</bdi></b>${g.doubt(raw) ? ` <span class="en" lang="en"><bdi>(${w})</bdi></span>` : ''}${particle(v, both)}`; });
-const spoken = (s, g) => s.replace(NAME, (_, w, both) => g.say(w) + (g.doubt(w) ? ` (${w})` : '') + particle(g.say(w), both));
+const rich = (s, g) => head(s).replace(NAME, (_, w, both) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length * (/[가-힣]/.test(v) ? 1.6 : 1) + (WORD_ICONS[raw] ? 2 : 0) > 16 ? 'long' : ''}"><bdi>${WORD_ICONS[raw] ? ico(WORD_ICONS[raw]) : ''}${/[\u3040-\u9fff]/.test(v) ? phrases(esc(v), lang) : kept(esc(v))}</bdi></b>${g.doubt(raw) ? ` <span class="en" lang="en"><bdi>(${w})</bdi></span>` : ''}${particle(v, both)}`; });
+const spoken = (s, g) => s.replaceAll('\u2060', '').replace(NAME, (_, w, both) => g.say(w) + (g.doubt(w) ? ` (${w})` : '') + particle(g.say(w), both));
 
 // --- Reading aloud ------------------------------------------------------------------------------------------------------------
 const synth = window.speechSynthesis;
@@ -238,7 +239,7 @@ function ask() {
     <p><a class="link" href="#danger">${esc(t('danger.title'))}</a></p></div></div>`;
   roll(main.querySelector('.stage'), { on: ['chat', {}], do: 'voice' }, ASK, glass('ask'));
   const b = main.querySelector('#copy');
-  b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(q); b.innerHTML = `${YES}${esc(t('ask.copied'))}`; } catch { getSelection().selectAllChildren(main.querySelector('#yours')); b.textContent = t('ask.copyfail'); } });
+  b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(q.replaceAll('\u2060', '')); b.innerHTML = `${YES}${esc(t('ask.copied'))}`; } catch { getSelection().selectAllChildren(main.querySelector('#yours')); b.textContent = t('ask.copyfail'); } });
 }
 function place() {
   const opt = (k, v, name, on, extra = '') => `<li><button type="button" data-${k}="${v}" aria-pressed="${on}" ${extra}>${esc(name)}</button></li>`;
@@ -284,6 +285,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) film?
 async function speak(code) {
   lang = langs.some((l) => l.code === code) ? code : 'en';
   words = lang === 'en' ? english : await json(`lang/${lang}.json`).catch(() => ({}));
+  if (lang === 'my') words = JSON.parse(closed(JSON.stringify(words)));
   root.lang = lang; root.dir = L().dir;
   said({ code: lang, name: L().name, language: t('place.language'), search: t('place.search'), close: t('place.close') });
 }
