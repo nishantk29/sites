@@ -57,7 +57,8 @@ for (const [width, height] of [[394, 859], [394, 700], [375, 548], [320, 568], [
           const over = box(name).top - box(document.querySelector('.walk__stage')).bottom;
           must(over >= 0 && over <= 28, `${over} between the picture's band and the name`);
           const under = box(document.querySelector('.where')).top - box(go).bottom;
-          must(under >= 0 && under <= 80, `${under} between the link and the count`);
+          must(under >= 0 && under <= (innerWidth < 360 ? 104 : 80), // on the narrowest phone one name takes a second line, and all leave room for it
+            `${under} between the link and the count`);
         }
       }
       return out;
