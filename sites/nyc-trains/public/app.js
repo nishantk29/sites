@@ -1,11 +1,11 @@
 // NYC Trains front end. No dependencies, no build step.
 import { initTips } from './tip.js';
-import { initNearby, MSG } from './near.js';
+import { initNearby } from './near.js';
 import { initBrowse } from './browse.js';
 import { tripBlock, setTripFrom, wireHandoff } from './handoff.js';
 import { initStationWall } from './station-wall.js';
 import { initDockCards } from './docks.js';
-import { orderStops, orderNote } from './order.js';
+import { orderStops, orderNote, isAway, FALLBACK_ID } from './order.js';
 import { lirrModel } from './learn/which-train.js';
 import { bulletHtml, esc, readStops, writeStops, loadJson, MAX_STOPS, SYS_WORD, bulletLink, railLink, lineName, paint } from './shared.js';
 
@@ -33,7 +33,7 @@ const state = {
   receivedAt: 0,          // client clock (s) when payload arrived
   failed: false,
   here: null,              // { lat, lon } once someone taps a locate button; lives in this page only
-  orderProblem: '',       // why we are not ordering by location (denied, unavailable)
+  instead: '',             // why Times Square stands in for where you are: 'away', 'denied' or 'unavailable'
   expanded: new Set(),    // arrival lists opened with Show all, by "scope:station id"; survives refreshes
   rejected: false,        // the server answered with an error (not a connection problem)
   pathLines: new Map(),   // PATH station id -> [{ color, name }], from lines.json once the picker has loaded it
@@ -492,16 +492,18 @@ let locating = null;
 function locate() {
   if (locating) return locating;
   locating = new Promise((resolve) => {
-    const fail = (code) => { state.here = null; state.orderProblem = code === 1 ? MSG.denied : MSG.unavailable; resolve({ error: state.orderProblem }); };
+    const done = (here, instead = '') => { Object.assign(state, { here, instead }); resolve({ here, instead }); };
+    const fail = (code) => done(null, code === 1 ? 'denied' : 'unavailable');
     if (!navigator.geolocation) { fail(0); return; }
     navigator.geolocation.getCurrentPosition((pos) => {
-      state.here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-      state.orderProblem = '';
-      resolve({ here: state.here });
+      const here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      if (isAway([...state.stations.values()], here)) done(null, 'away'); else done(here);
     }, (err) => fail(err && err.code), { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
   }).finally(() => { locating = null; });
   return locating;
 }
+// Where the lists are sorted from: you, or Times Square once you have asked and we can't use where you are.
+const sortFrom = () => state.here || (state.instead && state.stations.get(FALLBACK_ID)) || null;
 async function sortNearest() {
   const r = await locate();
   browse.rebuild();
@@ -618,9 +620,9 @@ const browse = initBrowse({
   stations: () => [...state.stations.values()],
   stops: () => state.stops,
   full: () => state.stops.length >= MAX_STOPS,
-  here: () => state.here,
-  note: () => orderNote(state.here, state.orderProblem),
-  problem: () => state.orderProblem,
+  here: sortFrom,
+  note: () => orderNote(state.here, state.instead),
+  instead: () => state.instead,
   toggle: (id) => toggleStop(id),
   sortNearest: () => sortNearest(),
   bullets: (s) => lineBulletsFor(s),
