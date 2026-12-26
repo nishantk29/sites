@@ -14,6 +14,7 @@
       "light": "public/art/card.webp",
       "dark": "public/art/card-dark.webp"
     },
+    "list": { "light": "public/art/list.webp", "dark": "public/art/list-dark.webp" },
     "motion": "public/art/card.js",
     "alt": "A finger presses the bell on a phone, ringed in red pen."
   }

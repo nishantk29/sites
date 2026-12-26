@@ -1,19 +1,34 @@
-# Over the Line: bring the results, scorers and forecast up to date and open a pull request with them. Started by hand.
-# No model is involved. sources.mjs downloads two open data sets (CC BY 4.0), build-data.mjs rebuilds public/data/, and the
-# tests check past seasons against the record books. A failed download or test changes nothing.
+# Over the Line: after each round of Premier League matches, bring the results, the forecast, the latest round and the
+# predictions up to date and put them live (Nishant, 2026-12-26: "Yes, every round").
+# Every morning it asks scripts/due.mjs whether a round has finished that the site does not have. Most days the answer is no
+# and it stops there. When the answer is yes it rebuilds, tests, opens a pull request, starts CI on it, and merges only when
+# the required check is green. Anything that fails leaves the site as it was, with its date of latest results, and shows as a
+# failed run. No model is involved. The two data sets are open (CC BY 4.0).
 name: Over the Line data refresh
 on:
+  schedule:
+    - cron: '40 5 * * *' # the results are published at about 03:00 UTC
   workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild even when no round has finished
+        type: boolean
+        default: false
 permissions:
   contents: write
   pull-requests: write
+  actions: write
+  checks: read
 concurrency:
   group: over-the-line-refresh
   cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
     defaults:
       run:
         working-directory: sites/over-the-line
@@ -22,20 +37,59 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Download and rebuild
-        run: node scripts/sources.mjs && node scripts/build-data.mjs
-      - name: Test
-        run: npm test
-      - name: Open a pull request if anything changed
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Download the open data
+        run: node scripts/sources.mjs
+      - name: Has a round finished?
+        id: due
+        run: node scripts/due.mjs
+      - name: Rebuild and test
+        if: ${{ steps.due.outputs.go == 'true' || inputs.force }}
+        run: node scripts/build-data.mjs && npm test
+      - name: Open a pull request
+        id: pr
+        if: ${{ steps.due.outputs.go == 'true' || inputs.force }}
         run: |
-          if git diff --quiet -- public/data; then echo "No change."; exit 0; fi
-          branch="over-the-line-data-$(date -u +%Y-%m-%d)"
+          git add public/data
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          base=$(git rev-parse HEAD); branch="over-the-line-data-$(date -u +%Y-%m-%d)-$GITHUB_RUN_ID"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add -u public/data
           git commit -m "Over the Line: new results"
           git push origin "$branch"
-          gh pr create --base main --head "$branch" --title "Over the Line: new results" --body "Written by .github/workflows/over-the-line-refresh.yml with no model involved. It rebuilds sites/over-the-line/public/data/ from the two open data sets."
+          # A refresh that failed on an earlier day is replaced by this one.
+          gh pr list --repo "$REPO" --state open --json number,headRefName,author --jq '.[] | select((.headRefName | startswith("over-the-line-data-")) and .author.is_bot) | .number' | while read -r old; do gh pr close "$old" --repo "$REPO" --comment "Replaced by a newer refresh."; done
+          url=$(gh pr create --repo "$REPO" --base main --head "$branch" --title "Over the Line: new results" --body "Written by .github/workflows/over-the-line-refresh.yml with no model involved. It rebuilds sites/over-the-line/public/data/ from the two open data sets, and merges by itself when CI is green.")
+          { echo "url=$url"; echo "branch=$branch"; echo "base=$base"; echo "sha=$(git rev-parse HEAD)"; } >> "$GITHUB_OUTPUT"
+      - name: Run CI and wait for it
+        if: ${{ steps.pr.outputs.url }}
+        env:
+          BRANCH: ${{ steps.pr.outputs.branch }}
+          BASE: ${{ steps.pr.outputs.base }}
+          SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          gh workflow run ci.yml --repo "$REPO" --ref "$BRANCH" -f base="$BASE"
+          for _ in $(seq 80); do
+            sleep 60
+            got=$(gh api "repos/$REPO/commits/$SHA/check-runs?check_name=test" --jq '[.check_runs[] | select(.app.slug == "github-actions")][0].conclusion // "running"' || echo running)
+            case "$got" in running) ;; success) echo "CI is green."; exit 0 ;; *) echo "::error::CI finished with $got, so the site stays as it is."; exit 1 ;; esac
+          done
+          echo "::error::CI did not finish in 80 minutes, so the site stays as it is."; exit 1
+      - name: Merge and deploy
+        if: ${{ steps.pr.outputs.url }}
+        env:
+          URL: ${{ steps.pr.outputs.url }}
+          SHA: ${{ steps.pr.outputs.sha }}
+        run: |
+          before=$(gh api "repos/$REPO/commits/main" --jq .sha)
+          gh pr merge "$URL" --squash --match-head-commit "$SHA"
+          # A merge made with the workflow token does not start the deploy (see automerge.yml).
+          gh workflow run deploy-on-merge.yml --repo "$REPO" --ref main -f before="$before"
+      - name: Check that the new data is live
+        if: ${{ steps.pr.outputs.url }}
+        run: |
+          for _ in $(seq 20); do
+            sleep 60
+            if curl -fsS https://overtheline.hatethespurs.com/data/predictions.json | cmp -s - public/data/predictions.json; then echo "Live." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          done
+          echo "::error::The new data was merged but is not live after 20 minutes."; exit 1

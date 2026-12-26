@@ -179,8 +179,10 @@ export function play(stage, step, look, ctx, { still = false, onstate = () => {}
     rest() { running = false; cancelAnimationFrame(raf); t = 0; loops = 0; sc.frame(sc.pose); onstate('resting'); },
     seek(ms) { running = false; cancelAnimationFrame(raf); sc.frame(ms); },
     fit: sc.fit, dur: sc.dur, pose: sc.pose, get running() { return running; },
-    stop() { running = false; cancelAnimationFrame(raf); },
+    stop() { running = false; cancelAnimationFrame(raf); size?.disconnect(); },
   };
+  // The picture can be drawn before the stylesheet has given its box a size, so it is fitted again whenever the box changes.
+  const size = globalThis.ResizeObserver && new ResizeObserver(() => sc.fit()); size?.observe(stage);
   if (still) api.rest(); else { sc.frame(0); api.start(true); }
   return api;
 }

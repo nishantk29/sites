@@ -1,6 +1,6 @@
 /* Cannae: Cinzel, capitals drawn from Roman inscriptions, for the battle's name and headings. The reading section below the
    picture is burnt sienna in the light theme and deep umber in the dark one. */
-@font-face { font-family: Cinzel; src: url(/fonts/cinzel-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Cinzel; src: url(/fonts/cinzel-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: block; }
 :root:root { --battle-font: Cinzel, serif; --deep: #150c06; --gold: #f2c25e;
   --bg: #7d3416; --surface: #6b2b11; --ink: #fff1e0; --ink-2: #ffe0c0; --ink-3: #f0c3a0; --rule: #b06640; --hairline: #fff1e0; --link: #ffd98a;
   --accent: #b3392a; --accent-ink: #fff6ea; }

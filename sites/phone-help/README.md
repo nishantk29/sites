@@ -55,3 +55,13 @@ Each added language has its own search file, so adding one never changes how the
 ## Add a fix
 
 Check the steps on the maker's help page first, then add it to `more.js` with the page. Give it a place in `GROUPS`, a name, `ask.q.<id>`, a `tile` (one or two drawings) and example questions in `search/phrases.json`, then run `npm run train`. Never add a step that erases the phone.
+
+## Countries
+
+- `public/js/countries.js`: every country and territory where people live, with its place, emergency number and the site's languages spoken there, and the clock settings used to guess it. `public/js/world.json`: the shapes on the globe.
+- Sources: borders from Natural Earth (public domain, simplified; they show who runs a place and take no side), languages from Unicode CLDR, time zones from the public domain zone database, emergency numbers from Android's own list, Google's libphonenumber, Microsoft's list and Wikipedia. A number needs two that agree. Checked 2026-12-26.
+- A country's name comes from the visitor's own browser, in the page's language.
+- `public/js/local.js`: where to report a scam (154 countries), the phone companies (230) and the countries where an AI app is not offered. Where a country is missing the page says that nothing was found, so leave one out rather than guess.
+  - Scams: each address was opened on 2026-12-26 (Moldova's was only seen in search results) and is the police's, a ministry's or the national cyber security team's own. A number is there only when that page shows it or two lists agree. Most links go to the front page of the service, in the country's own language.
+  - Phone companies: Wikipedia's lists of mobile network operators, read 2026-12-26, biggest first where they give the number of customers. For small countries those lists can be some years old.
+  - AI apps: the lists of countries that Google, OpenAI and Anthropic publish, read 2026-12-26. Microsoft publishes none, so Copilot is not named on the country page; it is left off the "ask" page only where Microsoft does not sell.

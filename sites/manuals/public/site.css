@@ -1,8 +1,8 @@
 /* Manuals: a reference book you search. A safety-yellow band with the search in it, a thumb index of letters,
    and one ink drawing per device type. Dark is a deep shade of the same yellow. See DESIGN.md. Headings are Jost, like an
    old instruction book; the rest is Atkinson Hyperlegible Mono, which keeps 0 and O apart in model numbers. */
-@font-face{font-family:'Jost';src:url(/fonts/jost-700.woff2) format('woff2');font-weight:100 900;font-display:swap;size-adjust:104%}
-@font-face{font-family:'Atkinson Hyperlegible Mono';src:url(/fonts/atkinson-mono-var.woff2) format('woff2');font-weight:200 800;font-display:swap;size-adjust:92%}
+@font-face{font-family:'Jost';src:url(/fonts/jost-700.woff2) format('woff2');font-weight:100 900;font-display:block;size-adjust:104%}
+@font-face{font-family:'Atkinson Hyperlegible Mono';src:url(/fonts/atkinson-mono-var.woff2) format('woff2');font-weight:200 800;font-display:block;size-adjust:92%}
 :root{
   --system:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --font:'Atkinson Hyperlegible Mono',var(--system);

@@ -2235,7 +2235,7 @@
     },
     {
       "id": "R-250",
-      "rule": "Phone Help says near the top, and on its scam, email and country pages, that phone numbers and government services cover India and the UAE only",
+      "rule": "Phone Help says on its scam and country pages that bank and government services cover India and the UAE only; emergency numbers cover every country, and one that two lists do not confirm says so",
       "source": "owner ask 2026-12-25",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
@@ -2514,7 +2514,7 @@
     },
     {
       "id": "R-281",
-      "rule": "NYC Trains: when a visitor's live location is outside New York, or can't be used, Times Square stands in and the page says so",
+      "rule": "NYC Trains: when a visitor's live location is outside New York, or can't be used, Times Square stands in and the page says so; the station list starts there until someone sorts it by nearest",
       "source": "owner ask 2026-12-26",
       "scope": "all",
       "check": "sites/nyc-trains/test/unit/order.test.js",
@@ -2541,10 +2541,10 @@
     },
     {
       "id": "R-284",
-      "rule": "Over the Line's front page shows how to read the ball, says what the answers are based on (match records for the past, the site's own 10,000 simulations for the future) and who runs the simulations, and heads each group of claims with what it holds",
+      "rule": "No paragraph, list line or summary ends on one word, and an amount, date or unit is never split from its number",
       "source": "owner ask 2026-12-26",
       "scope": "all",
-      "check": "sites/over-the-line/test/rows.test.js",
+      "check": "scripts/layout-check.mjs",
       "status": "enforced",
       "note": ""
     },
@@ -2590,6 +2590,69 @@
       "source": "owner ask 2026-12-26",
       "scope": "all",
       "check": "sites/over-the-line/test/rounds.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-290",
+      "rule": "Game Night's front page: each section stands on its own colour, says how much it holds, and facts never leave one alone on a line",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "games/hub/test/shelf.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-291",
+      "rule": "Phone Help covers every country: a globe, a list and a search to pick one, then only the languages spoken there, with every other language one tap away",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-292",
+      "rule": "Phone Help guesses the country from the phone's own time zone to save a step, asks no permission and sends or keeps nothing about where a person is",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-293",
+      "rule": "Phone Help shows local information for each country: where to report a scam, the phone companies and the AI apps offered there; a gap says that nothing was found and is never filled by a guess",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-294",
+      "rule": "Over the Line refreshes its results, forecast, latest round and predictions by itself after every round, and keeps the old numbers when a check fails",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/refresh.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-295",
+      "rule": "Over the Line answers claims about current players from this season's numbers, and says who was compared, on what, and up to when",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/roles.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-296",
+      "rule": "Over the Line's grass and goal line run on without a seam from the picture into the page, and the text box has the same corners as its button",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/look.test.js",
       "status": "enforced",
       "note": ""
     }
