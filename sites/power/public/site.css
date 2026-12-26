@@ -5,13 +5,17 @@
    Sizes stay on the shared type scale and spacing on the shared tokens. */
 @font-face{font-family:"Archivo";font-style:normal;font-weight:500 800;font-display:block;src:url("/fonts/archivo-latin-wdth112-wght.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:block;src:url("/fonts/ibm-plex-sans-latin-wght.woff2") format("woff2")}
+/* Until those two arrive, the page is laid out with the phone's own face at the same width, so lines break in the same places and nothing moves when the real letters come in. */
+@font-face{font-family:"Stand-in";font-weight:400 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:100.6%}
+@font-face{font-family:"Stand-in";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:97%}
+@font-face{font-family:"Stand-in Wide";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:111.2%}
 
 :root{
-  --font:"IBM Plex Sans",system-ui,sans-serif;
-  --font-display:"Archivo",system-ui,sans-serif;
+  --font:"IBM Plex Sans","Stand-in",system-ui,sans-serif;
+  --font-display:"Archivo","Stand-in Wide",system-ui,sans-serif;
   --bg:#fff;--bg-alt:#f2f4f7;--surface:#fff;--ink:#0f141b;--ink-2:#36404d;--ink-3:#576070;--hairline:#0f141b;--rule:#e4e8ee;--fill:#e8ecf2;
   --glass:#fff;--glass-line:#e4e8ee;--nk-ground:#fff;--nk-ground-ink:#0f141b;
-  --accent:#23406e;--accent-ink:#fff;--link:#0f141b;
+  --accent:var(--brand);--accent-ink:#fff;--link:#0f141b;
   --line:1px;--measure:40rem;
   --tr-display:-0.02em;--tr-title1:-0.015em;--tr-title2:-0.01em;--tr-title3:0;--tr-lead:0;--tr-body:0;
   /* the four parts of a breakeven price, the same colours on every chart */
@@ -20,12 +24,12 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#14161a;--bg-alt:#20242b;--surface:#1c1f25;--ink:#eceae4;--ink-2:#c9c6bd;--ink-3:#a4a199;--hairline:#eceae4;--rule:#383d46;--fill:#2b3038;
   --glass:#14161a;--glass-line:#383d46;--nk-ground:#14161a;--nk-ground-ink:#eceae4;
-  --accent:#9dbdf2;--accent-ink:#10151d;--link:#eceae4;
+  --accent:#f8cd74;--accent-ink:#1d120a;--link:#eceae4;
   --c-capital:#8fb0ea;--c-fixed:#5cc2b6;--c-variable:#e3bd62;--c-fuel:#ee8b72}}
 :root[data-theme="dark"]{
   --bg:#14161a;--bg-alt:#20242b;--surface:#1c1f25;--ink:#eceae4;--ink-2:#c9c6bd;--ink-3:#a4a199;--hairline:#eceae4;--rule:#383d46;--fill:#2b3038;
   --glass:#14161a;--glass-line:#383d46;--nk-ground:#14161a;--nk-ground-ink:#eceae4;
-  --accent:#9dbdf2;--accent-ink:#10151d;--link:#eceae4;
+  --accent:#f8cd74;--accent-ink:#1d120a;--link:#eceae4;
   --c-capital:#8fb0ea;--c-fixed:#5cc2b6;--c-variable:#e3bd62;--c-fuel:#ee8b72}
 
 /* the shared top bar, in this site's hand: a thin rule under it and the name in the serif */
@@ -187,6 +191,13 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .inputs .nk-field input,.inputs .nk-field select{height:var(--control-h);min-height:var(--control-h);border:0;border-bottom:2px solid var(--ink-3);border-radius:0;background:transparent;color:var(--ink);font-family:inherit;font-size:var(--fs-title3);font-weight:600;width:100%;min-width:0;box-sizing:border-box;padding:0}
 .inputs .nk-field input:focus-visible,.inputs .nk-field select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .inputs .nk-field select option{background:var(--surface)}
+/* The market list and the numbers are drawn the same way: a value on a line, with no browser box or stepper buttons. */
+.inputs .nk-field select{appearance:none;padding-inline-end:var(--s5)}
+.inputs .nk-field:has(select){position:relative}
+.inputs .nk-field:has(select)::after{content:"";position:absolute;inset-inline-end:var(--s1);bottom:var(--s5);width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.inputs .nk-field input{appearance:textfield}
+.inputs .nk-field input::-webkit-inner-spin-button,.inputs .nk-field input::-webkit-outer-spin-button{appearance:none;margin:0}
+.inputs__note a{display:inline;min-height:0;padding-block:var(--s3)}
 /* heat rate means nothing for a plant that burns no fuel */
 .inputs .nk-field:has(input:disabled){display:none}
 .inputs__note{grid-column:1/-1;display:grid;gap:var(--s3);justify-items:start;font-size:var(--fs-sub);color:var(--ink-3)}
@@ -759,3 +770,4 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 :is(.web__pick,.disp__pick) input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 .web__pick{gap:var(--s2)}
 .disp__pick{gap:var(--s2)}
+.nk-notfound .nk-notfound__list{padding:0}

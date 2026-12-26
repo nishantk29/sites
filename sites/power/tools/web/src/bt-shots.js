@@ -1,7 +1,7 @@
 // The battery page's camera and clock, one entry per section of the story, in page order. Same form as shots.js, with
 // the hour of the day, how full the battery is, whether power is flowing in or out, and the town's lights.
 export const SHOTS = {
-  intro: { target: [2.4, 0, -4], az: -0.42, el: 0.2, box: [20, 14], cover: 0, apart: 0, flow: 1, day: 16.6, fill: 0.85, city: 0.5, send: 1, focus: null, label: [],
+  intro: { target: [2.4, 0, -4], az: -0.42, el: 0.2, box: [20, 14], cover: 0, apart: 0, flow: 1, day: 16.6, fill: 0.85, city: 0.5, send: 1, focus: null, away: 'solar', label: [],
     tall: { target: [2, 0, -3], az: -0.6, el: 0.3, box: [15, 20] } },
   night: { target: [2, -0.4, -2], az: -0.3, el: 0.26, box: [17, 11], cover: 1, apart: 0, flow: 0, day: 3, fill: 0, city: 0.25, focus: null,
     tall: { target: [1, -0.4, -1], az: -0.5, el: 0.34, box: [13, 17] },

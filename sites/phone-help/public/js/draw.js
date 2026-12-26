@@ -147,9 +147,9 @@ export const screens = {
     return { svg: page(status(ctx) + label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 196 }) + svg), at };
   },
   // The letter-size slider under words that grow with it.
-  letters(ctx, { title, v = 0.08 }) {
-    const x0 = ctx.rtl ? W - 44 : 44, x1 = ctx.rtl ? 44 : W - 44, y = 330;
-    return { svg: page(status(ctx) + label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 196 }) + `<foreignObject x="18" y="100" width="${W - 36}" height="190"><div xmlns="http://www.w3.org/1999/xhtml" data-sample style="font-size:11px;line-height:1.3;font-weight:600;color:var(--si);overflow-wrap:break-word" dir="${ctx.uiRtl ? 'rtl' : 'ltr'}">${esc(ctx.sample)}</div></foreignObject>
+  letters(ctx, { title, v = 0.08, y = 330 }) { // y: the height of the slider. The words end above it.
+    const x0 = ctx.rtl ? W - 44 : 44, x1 = ctx.rtl ? 44 : W - 44, high = y < 330 ? 58 : 100;
+    return { svg: page(status(ctx) + label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 196 }) + `<foreignObject x="18" y="${high}" width="${W - 36}" height="${y - 40 - high}"><div xmlns="http://www.w3.org/1999/xhtml" data-sample style="font-size:11px;line-height:1.3;font-weight:600;color:var(--si);overflow-wrap:break-word" dir="${ctx.uiRtl ? 'rtl' : 'ltr'}">${esc(ctx.sample)}</div></foreignObject>
       <path d="M${x0} ${y}H${x1}" stroke="var(--off)" stroke-width="9" stroke-linecap="round"/><path data-fill d="M${x0} ${y}H${x0 + (x1 - x0) * v}" stroke="var(--on)" stroke-width="9" stroke-linecap="round"/><circle data-dot cx="${x0 + (x1 - x0) * v}" cy="${y}" r="15" fill="#fff" stroke="var(--on)" stroke-width="3"/>${text('A', x0, y + 46, 15, { anchor: 'middle' })}${text('A', x1, y + 50, 30, { anchor: 'middle' })}`), at: { slider: { x0, x1, y, v } } };
   },
   // The panel that comes down from the top, over a screen that is too dark.
