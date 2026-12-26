@@ -23,3 +23,20 @@ test('only keyboard focus keeps the bar from sliding away', () => {
   const css = readFileSync(new URL('../packages/nk-design-system/css/chrome.css', import.meta.url), 'utf8');
   assert.match(css, /\.nk-top--away:not\(:has\(:focus-visible\)\)/);
 });
+
+// Found on the live site: the script ran before the stylesheet had made the bar stick, gave up, and the bar never slid.
+test('a bar that only starts to stick after the script has run still slides', async (t) => {
+  const classes = new Set();
+  const bar = { offsetHeight: H, querySelector: () => null, classList: { toggle: (n, on) => (on ? classes.add(n) : classes.delete(n)) } };
+  let position = 'static';
+  let scroll;
+  const fake = { document: { querySelector: () => bar, documentElement: { scrollHeight: MAX } }, scrollY: 0, innerHeight: 600,
+    getComputedStyle: () => ({ position }), matchMedia: () => ({ matches: false }), addEventListener: (_, f) => { scroll = f; } };
+  Object.assign(globalThis, fake);
+  t.after(() => { for (const k of Object.keys(fake)) delete globalThis[k]; });
+  await import('../packages/nk-design-system/js/top.js?late-styles');
+  position = 'sticky';
+  globalThis.scrollY = 300;
+  scroll();
+  assert.ok(classes.has('nk-top--away'));
+});
