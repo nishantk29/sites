@@ -24,7 +24,7 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 /* One row, one solid band in the site's deep colour: the name in the battle's own face, and one menu button. */
 body .nk-top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; border: 0; box-shadow: none; background: #07050a; --ink: #f6ead6; --bg: #07050a; color: #f6ead6; }
 body .nk-top a, body .nk-top button { color: #f6ead6; }
-body .nk-top__name { font-family: var(--battle-font); font-size: 22px; font-weight: 400; }
+body .nk-top__name { font-family: var(--battle-font); font-size: 1.375rem; font-weight: 400; }
 body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #f6ead6; }
 
 .scene { --ink: #f6ead6; --ink-2: #f6ead6; --ink-3: #e2d2bb; color: #f6ead6; position: relative; display: grid; grid-template-rows: minmax(40svh, 1fr) auto; min-height: max(600px, 92svh); overflow: hidden; }
@@ -38,7 +38,7 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
 .plays .scene__plate img { opacity: 0; }
 .scene__plate canvas { opacity: 0; transition: opacity 0.4s ease-out; }
 .scene__plate.is-live canvas { opacity: 1; }
-.scene__words .scene__made { font-size: 15px; margin-top: 0; }
+.scene__words .scene__made { font-size: 0.9375rem; margin-top: 0; }
 /* The opening: a strip cut from each of the ten, side by side. */
 .strips { position: absolute; grid-area: 1 / 1 / 2 / 2; inset: var(--bar-h, 60px) 0 0; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; }
 .strips a { position: relative; overflow: hidden; min-width: 0; }
@@ -50,12 +50,12 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
   .strips a:hover, .strips a:focus-visible { flex-grow: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .strips a, .scene__plate canvas { transition: none; } }
-.scene__words { grid-area: 2 / 1; background: inherit; width: 100%; padding: var(--s5) max(var(--margin), calc((100% - var(--maxw)) / 2)) var(--s6); font-family: Alegreya, serif; font-size: 17px; line-height: 1.5; }
+.scene__words { grid-area: 2 / 1; background: inherit; width: 100%; padding: var(--s5) max(var(--margin), calc((100% - var(--maxw)) / 2)) var(--s6); font-family: Alegreya, serif; font-size: 1.0625rem; line-height: 1.5; }
 .scene__words > * { margin: 0; max-width: 28em; }
 .scene__words > nav { max-width: 44em; }
-.scene__words h1, .scene__words h2 { font-family: var(--face, var(--battle-font)); font-size: 44px; line-height: 1.05; font-weight: var(--weight, 400); margin: var(--s1) 0 var(--s2); }
-.scene__words .scene__when { font-size: 15px; }
-.scene__words .scene__plan { font-size: 22px; color: var(--glint, #ffd27c); margin-bottom: var(--s2); }
+.scene__words h1, .scene__words h2 { font-family: var(--face, var(--battle-font)); font-size: 2.75rem; line-height: 1.05; font-weight: var(--weight, 400); margin: var(--s1) 0 var(--s2); }
+.scene__words .scene__when { font-size: 0.9375rem; }
+.scene__words .scene__plan { font-size: 1.375rem; color: var(--glint, #ffd27c); margin-bottom: var(--s2); }
 .scene__words p:last-child, .scene__words p:nth-last-child(2) { margin-top: var(--s3); }
 .scene__go { display: inline-flex; align-items: center; min-height: 52px; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .scene__go:hover { text-decoration-color: var(--glint, #ffd27c); }
@@ -91,14 +91,14 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
 .atlas, .works { width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin: 0 auto; padding: var(--s6) 0 0; }
 .atlas { padding: 0 0 var(--s7); min-height: 100svh; } /* a full screen even when one battle is left, so choosing a filter never makes the page jump */
 .works { padding-bottom: var(--s8); }
-.home .find h2 { font-size: 28px; font-weight: 400; color: var(--pop); }
-.works p { font-family: Alegreya, serif; font-size: 17px; line-height: 1.55; margin: 0; }
+.home .find h2 { font-size: 1.75rem; font-weight: 400; color: var(--pop); }
+.works p { font-family: Alegreya, serif; font-size: 1.0625rem; line-height: 1.55; margin: 0; }
 .works .line li { grid-template-columns: minmax(0, 1fr); }
 .atlas__filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin: var(--s3) 0 var(--s5); }
 /* The filters are words in three named rows, their left edge on the page's. The one chosen has the colour and a thick line under it,
    and keeps its weight, so choosing never moves the words beside it. On a phone each row is one line that swipes sideways to the
    screen's edge, where it fades, so the map and the list stay close under the filters. */
-.filter__name { margin: 0; font-size: 15px; color: var(--ink-3); }
+.filter__name { margin: 0; font-size: 0.9375rem; color: var(--ink-3); }
 .chips { display: flex; column-gap: var(--s3); margin-inline: calc(-1 * var(--s2)); }
 @media (max-width: 899px) {
   .chips { margin-inline: calc(-1 * var(--margin)); padding-inline: calc(var(--margin) - var(--s2)) var(--s7); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
@@ -129,14 +129,14 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
 .line li.has-still { position: relative; grid-template-columns: 64px minmax(0, 1fr); column-gap: var(--s4); align-items: center; }
 .line li.has-still a::after { content: ""; position: absolute; inset: 0; }
 .line__still { grid-column: 1; grid-row: 1 / span 3; display: block; width: 64px; height: 64px; object-fit: cover; border-radius: 999px; }
-.line li.has-still .line__year { grid-column: 2; grid-row: auto; font-size: 15px; }
-.atlas__night { font-family: Alegreya, serif; font-size: 17px; line-height: 1.55; margin: var(--s3) 0; padding: var(--s4); background: #b3101c; color: #fff; }
+.line li.has-still .line__year { grid-column: 2; grid-row: auto; font-size: 0.9375rem; }
+.atlas__night { font-family: Alegreya, serif; font-size: 1.0625rem; line-height: 1.55; margin: var(--s3) 0; padding: var(--s4); background: #b3101c; color: #fff; }
 .atlas__night[hidden] { display: none; }
-.atlas__none { font-family: Alegreya, serif; font-size: 17px; margin: var(--s3) 0; }
+.atlas__none { font-family: Alegreya, serif; font-size: 1.0625rem; margin: var(--s3) 0; }
 @media (min-width: 900px) {
   .atlas__panes { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
   .atlas__map { position: sticky; top: var(--s4); }
-  .scene__words h1, .scene__words h2 { font-size: 64px; }
+  .scene__words h1, .scene__words h2 { font-size: 4rem; }
 }
 /* A laptop: the name on the left and what happened on the right, so the band is low and the picture tall. */
 @media (min-width: 900px) and (min-height: 560px) {
@@ -153,7 +153,7 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
   .scene__words { grid-area: 1 / 2; align-self: center; padding-inline: var(--s5) var(--margin); }
   .scene--open .scene__words { padding-top: var(--s8); }
 }
-@media (max-height: 559px) { .scene, .scene--open { min-height: 100svh; } .scene__words { padding-block: var(--s4) var(--s3); } .scene__words h1, .scene__words h2 { font-size: 40px; } }
+@media (max-height: 559px) { .scene, .scene--open { min-height: 100svh; } .scene__words { padding-block: var(--s4) var(--s3); } .scene__words h1, .scene__words h2 { font-size: 2.5rem; } }
 
 /* Help and the page for a wrong address: the same header, colours and footer as the front page, the text starting under the bar. */
 .nk-textpage { padding-top: calc(var(--bar-h) + var(--s6)); min-height: 100svh; }
@@ -165,5 +165,5 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
    rule in the battle's colour. No art. */
 body .nk-foot { border: 0; border-top: 2px solid #c22f16; background: #07050a; color: #f6ead6; margin-top: 0; padding-block: var(--s5); }
 body .nk-foot a { color: #f6ead6; }
-body .nk-foot .nk-foot__made { font-family: var(--battle-font); font-size: 17px; }
+body .nk-foot .nk-foot__made { font-family: var(--battle-font); font-size: 1.0625rem; }
 body .nk-foot .nk-foot__credit-link { color: #cbb59c; }

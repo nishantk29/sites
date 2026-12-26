@@ -12,7 +12,7 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1, .chapter h2, .prose h2 { font-weight: 700; }
 .theatre .lesson dt { color: #ffa08a; }
 .theatre .lesson div:first-child dt { color: #9fc0ff; }
-.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 0.9375rem; color: #f0d9b8; margin: 0 0 var(--s2); }
 .theatre .chapter .lesson__where a { color: #ffd98a; }
 .tag { border-bottom-color: #8fb0ff; }
 .tag--confederate { border-bottom-color: #ff7a60; }

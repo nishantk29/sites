@@ -531,7 +531,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .bal__made{background:#ffdf70}
 .bal__used{background:#9ce0c8}
 .bal svg{display:block;width:100%;max-width:15rem;margin-inline:auto;fill:none;stroke-linecap:round}
-.bal text{fill:var(--on-brand);font:400 22px var(--font);text-anchor:middle}
+.bal text{fill:var(--on-brand);font:400 1.375rem var(--font);text-anchor:middle}
 .bal__arc{stroke:var(--on-brand-2);stroke-width:8}
 .bal__ok{stroke:#9ce0c8;stroke-width:14}
 .bal__needle{stroke:var(--on-brand);stroke-width:6;transform-origin:150px 150px;transition:transform .9s var(--ease)}
@@ -569,7 +569,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .town__names{list-style:none;margin:0;padding:0}
 .town__names a,.town__ground{position:absolute}
 .town__names a{display:flex;align-items:flex-end;justify-content:center;color:var(--on-brand);font-weight:600;font-size:var(--fs-body);line-height:var(--lh-title2);text-decoration:none;white-space:nowrap}
-@media (max-width:639px){.town__names a{font-size:17px}} /* the names sit on a picture, so they stop growing where they would run into each other; the full-size ones are in the parts below */
+@media (max-width:639px){.town__names a{font-size:1.0625rem}} /* the names sit on a picture, so they stop growing where they would run into each other; the full-size ones are in the parts below */
 .town__names span{padding:var(--s2)}
 .town__names a:hover span,.town__names .is-now span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .town__names .is-now{color:#ffd27a}
@@ -658,8 +658,8 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .d-need{stroke:#fff;stroke-width:4;fill:none}
 .d-price{stroke:#fff;stroke-width:4;stroke-dasharray:4 10;stroke-linecap:round;fill:none}
 .d-floor{stroke:var(--on-brand-2);stroke-width:2}
-.d-tag{fill:#fff;font:600 28px var(--font)}
-@media (max-width:599px){.d-tag{font-size:40px}.split text{font-size:28px}.split .split__n{font-size:40px}}
+.d-tag{fill:#fff;font:600 1.75rem var(--font)}
+@media (max-width:599px){.d-tag{font-size:2.5rem}.split text{font-size:1.75rem}.split .split__n{font-size:2.5rem}}
 .disp__key{list-style:none;margin:0;padding:0;display:grid;font-variant-numeric:tabular-nums}
 .disp__key li{display:grid;grid-template-columns:1rem minmax(0,1fr) 3.75rem 3.25rem;gap:var(--s2);align-items:center;margin:0;padding:var(--s1) 0}
 .mix__heads{margin-bottom:calc(-1 * var(--s3));display:grid;grid-template-columns:minmax(0,1fr) 3.75rem 5rem;gap:var(--s2);font-size:var(--fs-sub);color:var(--on-brand-2);text-align:right}
@@ -677,8 +677,8 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .split label{font-weight:600}
 .split input{accent-color:var(--ink)}
 .split svg{width:100%;height:auto}
-.split text{text-anchor:middle;font:600 22px var(--font);fill:var(--ink)}
-.split .split__n{font:800 28px var(--font-display)}
+.split text{text-anchor:middle;font:600 1.375rem var(--font);fill:var(--ink)}
+.split .split__n{font:800 1.75rem var(--font-display)}
 .split circle+text,.split circle~text{fill:#10201a}
 .split__w,.split__e{fill:#9ce0c8}
 .split__e.is-dear{fill:#ffab7a}
@@ -697,7 +697,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .web svg{display:block;width:100%;max-width:30rem;height:auto;margin-inline:auto}
 .web__n circle{fill:rgb(255 255 255 / .1)}
 .web__n path{fill:none;stroke:var(--on-brand-2);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-.web__n text{fill:var(--on-brand-2);font:400 15px var(--font);text-anchor:middle}
+.web__n text{fill:var(--on-brand-2);font:400 0.9375rem var(--font);text-anchor:middle}
 .web__n.is-from circle{fill:#ffdf70}
 .web__n.is-to circle{fill:#9ce0c8}
 .web__n:is(.is-from,.is-to) path{stroke:#10201a}

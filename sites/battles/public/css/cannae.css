@@ -11,16 +11,16 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .theatre .title h1 { letter-spacing: 0.06em; }
 .theatre .lesson dt { color: #ffa08a; }
 .theatre .lesson div:first-child dt { color: #7fe0d4; }
-.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 0.9375rem; color: #f0d9b8; margin: 0 0 var(--s2); }
 
 /* Where the reader stands, and the small plan of the field, sit in the title band, never on the picture. A phone: the place has a
    row of its own, so the picture does not move when the words get longer. A laptop: under the title. Where there is height to
    spare the plan stands beside them, 168px wide like its own drawing, so the river's name is as large as it says. */
 .watch svg { display: none; width: 100%; height: auto; }
 .theatre .title .watch p { margin: 0; }
-.theatre .title .watch #where { font-family: Alegreya, serif; font-size: 15px; line-height: 1.4; color: #f3dcbd; }
+.theatre .title .watch #where { font-family: Alegreya, serif; font-size: 0.9375rem; line-height: 1.4; color: #f3dcbd; }
 .theatre:has(.is-flat) .title .watch #where { display: none; } /* no picture, so nowhere to stand */
-#chart .land { fill: #33220f; } #chart .river { fill: #1f6474; } #chart text { direction: ltr; font-family: Alegreya, serif; font-size: 15px; fill: #f6e7d2; }
+#chart .land { fill: #33220f; } #chart .river { fill: #1f6474; } #chart text { direction: ltr; font-family: Alegreya, serif; font-size: 0.9375rem; fill: #f6e7d2; }
 #chart #here { fill: none; stroke: #ffe08a; stroke-width: 1.8; }
 .mark { fill: none; stroke-width: 1.5; stroke-linecap: square; } .mark--rome { stroke: #ff6d52; } .mark--centre { stroke: #d99bff; } .mark--wings { stroke: #5fd9cd; }
 @media (max-width: 899px) { .theatre .title .watch { display: contents; } .theatre .title .watch #where { order: 3; flex: 1 0 100%; } }

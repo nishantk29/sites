@@ -11,7 +11,7 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1, .battle h2 { font-weight: 400; }
 .theatre .lesson dt { color: #a9d3ea; }
 .theatre .lesson div:first-child dt { color: #ffb4a3; }
-.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 0.9375rem; color: #f0d9b8; margin: 0 0 var(--s2); }
 .theatre .chapter .lesson__where a { color: #ffd98a; }
 .prose td { white-space: normal; }
 .tag { border-bottom-color: #ff8f78; }
@@ -22,16 +22,16 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 /* The date and the whole island sit in the title band, never on the picture. A phone: the date, to the right of the name. A
    laptop: under the title, the map beside the date, the day and the news. */
 .siege svg { display: none; width: 100%; height: auto; }
-.siege p { margin: 0; font-family: Alegreya, serif; font-size: 15px; line-height: 1.4; color: #f6e9d4; }
-.siege #date { font-family: var(--battle-font); font-size: 20px; line-height: 1.2; }
+.siege p { margin: 0; font-family: Alegreya, serif; font-size: 0.9375rem; line-height: 1.4; color: #f6e9d4; }
+.siege #date { font-family: var(--battle-font); font-size: 1.25rem; line-height: 1.2; }
 .siege #day, .siege #news { display: none; }
 #island .sea { fill: #a9bbaf; stroke: var(--umber); stroke-width: 4; }
-.siege p { margin: 0; font-family: Alegreya, serif; font-size: 15px; line-height: 1.4; color: #f6e9d4; }
-.siege #date { font-family: var(--battle-font); font-size: 20px; line-height: 1.2; }
+.siege p { margin: 0; font-family: Alegreya, serif; font-size: 0.9375rem; line-height: 1.4; color: #f6e9d4; }
+.siege #date { font-family: var(--battle-font); font-size: 1.25rem; line-height: 1.2; }
 .siege #day, .siege #news { display: none; }
 #island .land { fill: #e2c48d; stroke: #5d3a28; stroke-width: 2.5; stroke-linejoin: round; }
 #island .window { fill: none; stroke: var(--chalk); stroke-width: 3; }
-#island text { font-family: Alegreya, serif; font-size: 22px; fill: #2b1a13; }
+#island text { font-family: Alegreya, serif; font-size: 1.375rem; fill: #2b1a13; }
 #island .dot { fill: #5d3a28; }
 .mark { stroke: #fbf3df; stroke-width: 2; }
 .mark--ottoman { fill: #2f566e; } .mark--order { fill: #a6301d; }

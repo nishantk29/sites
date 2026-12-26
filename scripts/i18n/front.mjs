@@ -23,9 +23,6 @@ export function addLanguages(app, out) {
       let html = readFileSync(page, 'utf8');
       const note = /\n<p class="i18n-note">.*<\/p>/.exec(html)?.[0];
       if (note) html = html.replace(note, '').replace('</main>', () => `${note.replace('">', `">${words[IN_ENGLISH] ?? IN_ENGLISH} `)}\n</main>`);
-      // The menu's light/dark row is worded by the kit's stylesheet, so its words are set here.
-      const css = (w) => JSON.stringify(words[w] ?? w);
-      html = html.replace('</head>', () => `<style>.f-nav > .f-theme-toggle::after{content:${css('Dark mode')}}.f-nav > .f-theme-toggle[aria-pressed="true"]::after{content:${css('Light mode')}}</style>\n</head>`);
       writeFileSync(join(out, code, 'index.html'), html);
     }
   } finally { rmSync(tmp, { recursive: true, force: true }); }

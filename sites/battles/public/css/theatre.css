@@ -5,7 +5,7 @@
 /* One row, one solid band in the site's deep colour: the name in the battle's own face, and one menu button. */
 body .nk-top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; border: 0; box-shadow: none; background: var(--deep); --ink: #f6e9d4; --bg: var(--deep); color: #f6e9d4; }
 body .nk-top a, body .nk-top button { color: #f6e9d4; }
-body .nk-top__name { font-family: var(--battle-font); font-size: 22px; font-weight: 400; }
+body .nk-top__name { font-family: var(--battle-font); font-size: 1.375rem; font-weight: 400; }
 body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #f6e9d4; }
 
 main.battle { padding: 0; }
@@ -20,17 +20,17 @@ main.battle { padding: 0; }
 .theatre > .title, .theatre > .chapter, .theatre > .controls { position: relative; width: auto; max-width: none; margin: 0; background: var(--deep); text-shadow: none;
   padding-inline: var(--pad); }
 .theatre > .title { padding-block: var(--s2); }
-.theatre .title h1 { font-size: 28px; letter-spacing: 0.02em; line-height: 1.15; }
-.theatre .title > p:not(.hour) { display: none; font-size: 15px; color: #e8d5bb; max-width: 30em; }
+.theatre .title h1 { font-size: 1.75rem; letter-spacing: 0.02em; line-height: 1.15; }
+.theatre .title > p:not(.hour) { display: none; font-size: 0.9375rem; color: #e8d5bb; max-width: 30em; }
 .theatre > .chapter { flex: 1 0 auto; min-height: 0; padding-block: var(--s3) var(--s2); }
-.theatre .chapter h2 { font-size: 22px; color: var(--gold); margin: 0; }
+.theatre .chapter h2 { font-size: 1.375rem; color: var(--gold); margin: 0; }
 .theatre .chapter p { max-width: 36em; }
-.theatre .chapter .chapter__count { display: none; margin: 0 0 var(--s1); color: #d7c2a8; font-size: 15px; }
+.theatre .chapter .chapter__count { display: none; margin: 0 0 var(--s1); color: #d7c2a8; font-size: 0.9375rem; }
 /* The clock or the date of the picture sits in the title band, at the right end of the name's line, or on a line of its own under
    the name (lined up with it on the left) when the two do not fit side by side; never on the picture. */
 .theatre > .title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: var(--s4); row-gap: var(--s1); }
 .theatre .title h1 { order: 1; margin: 0; }
-.theatre .title .watch, .theatre .title .hour, .theatre .title .siege { order: 2; margin: 0; text-align: left; font-family: var(--battle-font); font-size: 20px; line-height: 1.2; color: #f6e9d4; }
+.theatre .title .watch, .theatre .title .hour, .theatre .title .siege { order: 2; margin: 0; text-align: left; font-family: var(--battle-font); font-size: 1.25rem; line-height: 1.2; color: #f6e9d4; }
 .theatre .title > p:not(.hour) { order: 3; flex: 1 0 100%; }
 .theatre .title .hour[hidden], .is-flat .hour { display: none; }
 
@@ -68,7 +68,7 @@ main.battle { padding: 0; }
   .theatre .controls__row--small:has(#follow[aria-pressed="false"]) { position: relative; padding-bottom: var(--control-h); }
   .theatre .controls__row--small #follow[aria-pressed="false"] { position: absolute; inset: auto 0 0; }
 }
-.theatre .pick { color: #e8d5bb; font-size: 15px; }
+.theatre .pick { color: #e8d5bb; font-size: 0.9375rem; }
 /* Safari and iPhone paint a native dropdown white and ignore its colours, which left cream words on a white box. The page draws it. */
 .theatre .pick select { appearance: none; -webkit-appearance: none; border-radius: 0; color: #f6e9d4; border: 0; border-bottom: 2px solid var(--gold);
   background: var(--deep) url("/caret.svg") no-repeat right var(--s1) center / 0.7em; }
@@ -77,7 +77,7 @@ main.battle { padding: 0; }
 .theatre .pick input { appearance: none; -webkit-appearance: none; display: inline-grid; place-items: center; width: 22px; height: 22px; margin: 0; border: 2px solid #f6e9d4; border-radius: 4px; background: transparent; }
 .theatre .pick input:checked { border-color: var(--gold); background: var(--gold); }
 .theatre .pick input:checked::after { content: ""; width: 6px; height: 11px; border: solid #07050a; border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); }
-.theatre .controls__row--small .nk-btn { min-width: 0; padding-inline: var(--s2); font-size: 15px; }
+.theatre .controls__row--small .nk-btn { min-width: 0; padding-inline: var(--s2); font-size: 0.9375rem; }
 .theatre .pick select { max-width: 9em; padding-inline: 0 var(--s5); }
 .theatre .nk-btn:focus-visible, .theatre select:focus-visible, .theatre input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .stage canvas:focus-visible { outline-color: var(--gold); }
@@ -94,7 +94,7 @@ main.battle { padding: 0; }
 
 /* The reading keeps to plain columns: no panel behind the key or the numbers. */
 .prose { padding-top: var(--s7); }
-.prose h2 { color: var(--gold); font-size: 28px; }
+.prose h2 { color: var(--gold); font-size: 1.75rem; }
 .prose__side { position: static; }
 @media (min-width: 900px) { .prose__side { border: 0; background: transparent; padding: 0; position: static; } }
 .prose__side td { white-space: normal; }
@@ -106,39 +106,39 @@ main.battle { padding: 0; }
    rule in the battle's colour. No art. */
 body .nk-foot { border: 0; border-top: 2px solid var(--accent); background: var(--deep); color: #f6e9d4; margin-top: 0; padding-block: var(--s5); }
 body .nk-foot a { color: #f6e9d4; }
-body .nk-foot .nk-foot__made { font-family: var(--battle-font); font-size: 17px; }
+body .nk-foot .nk-foot__made { font-family: var(--battle-font); font-size: 1.0625rem; }
 body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 
 /* The lesson: short lines. What each side wants, one under the other, and why it worked. */
 .theatre .lesson { display: grid; gap: var(--s1) var(--s5); margin: var(--s2) 0 0; font-family: Alegreya, serif; }
 .theatre .lesson div { display: block; }
-.theatre .lesson dt, .theatre .lesson dd { display: inline; font-size: 17px; }
+.theatre .lesson dt, .theatre .lesson dd { display: inline; font-size: 1.0625rem; }
 .theatre .lesson dt { font-family: var(--battle-font); color: #ff9a6a; margin-right: var(--s2); }
 .theatre .lesson div:first-child dt { color: #aab4ff; }
 .theatre .lesson dd { margin: 0; line-height: 1.4; }
 .theatre .lesson { gap: var(--s2); }
 /* The opening, in the first step only: when and where, who is fighting, why it matters, what to watch for. */
 .theatre .opening { margin: var(--s2) 0 0; font-family: Alegreya, serif; }
-.theatre .chapter .opening p, .theatre .chapter .opening__watch { margin: 0; font-size: 17px; line-height: 1.4; }
+.theatre .chapter .opening p, .theatre .chapter .opening__watch { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
 .theatre .chapter .opening__watch { margin-top: var(--s2); color: #ffe2a8; }
 .theatre .opening strong { color: #fff4e2; font-weight: 700; }
 .theatre .chapter .opening__watch strong { color: var(--gold); }
 .theatre .opening__sides { list-style: none; padding: 0; margin: var(--s2) 0 0; display: grid; gap: var(--s1); }
-.theatre .opening__sides li { display: grid; grid-template-columns: var(--s5) minmax(0, 1fr); gap: var(--s2); font-size: 17px; line-height: 1.4; max-width: 36em; }
+.theatre .opening__sides li { display: grid; grid-template-columns: var(--s5) minmax(0, 1fr); gap: var(--s2); font-size: 1.0625rem; line-height: 1.4; max-width: 36em; }
 .theatre .opening__sides .k { margin-top: var(--s1); }
 .theatre .chapter .opening .opening__why { margin-top: var(--s2); }
 .opening[hidden], .opening__watch[hidden] { display: none; }
-.theatre .chapter .lesson__why, .theatre .chapter .moment-says { margin: var(--s2) 0 0; color: #ffe2a8; font-size: 17px; line-height: 1.4; }
-.theatre .chapter .lesson__note { font-size: 15px; color: #07050a; background: var(--gold); display: table; padding: 0 var(--s2); margin-top: var(--s1); }
+.theatre .chapter .lesson__why, .theatre .chapter .moment-says { margin: var(--s2) 0 0; color: #ffe2a8; font-size: 1.0625rem; line-height: 1.4; }
+.theatre .chapter .lesson__note { font-size: 0.9375rem; color: #07050a; background: var(--gold); display: table; padding: 0 var(--s2); margin-top: var(--s1); }
 .lesson__note[hidden], .lesson__try[hidden], .lesson__end[hidden] { display: none; }
 .lesson__try { display: flex; flex-wrap: nowrap; gap: var(--s2) var(--s5); margin-top: var(--s2); }
 .lesson__end { margin-top: var(--s3); }
-.theatre .chapter .lesson__end p { font-family: var(--battle-font); font-size: 20px; line-height: 1.3; margin-bottom: var(--s2); color: #fff4e2; }
-.theatre .lesson__try .nk-btn, .theatre .lesson__end .nk-btn { font-size: 15px; color: #ffd27c; padding-inline: 0; text-align: left; justify-content: flex-start; }
+.theatre .chapter .lesson__end p { font-family: var(--battle-font); font-size: 1.25rem; line-height: 1.3; margin-bottom: var(--s2); color: #fff4e2; }
+.theatre .lesson__try .nk-btn, .theatre .lesson__end .nk-btn { font-size: 0.9375rem; color: #ffd27c; padding-inline: 0; text-align: left; justify-content: flex-start; }
 .theatre .lesson__try .nk-btn { flex: 1 1 0; min-width: 0; height: auto; min-height: 52px; padding-inline: var(--s2); white-space: normal; line-height: 1.2; }
 .theatre .lesson__try .nk-btn[aria-pressed="true"] { background: var(--gold); color: #07050a; text-decoration: none; padding-inline: var(--s3); }
-.lesson__more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 15px; color: #e8d5bb; text-decoration: underline; text-underline-offset: 4px; width: max-content; }
-.theatre .chapter #text { min-height: 0; font-size: 17px; }
+.lesson__more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 0.9375rem; color: #e8d5bb; text-decoration: underline; text-underline-offset: 4px; width: max-content; }
+.theatre .chapter #text { min-height: 0; font-size: 1.0625rem; }
 
 /* A laptop, or a phone on its side: the picture on the left, pinned and as tall as the screen; the panel in a column on the right.
    The column is as long as the telling needs, the buttons at its foot; on a short screen the page scrolls under the pinned
@@ -156,22 +156,22 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
   .theatre > .title { padding-block: var(--s4) var(--s2); }
 }
 @media (min-width: 900px) and (min-height: 560px) {
-  .theatre .title h1 { font-size: 40px; }
+  .theatre .title h1 { font-size: 2.5rem; }
   .theatre .title > p:not(.hour) { display: block; }
   /* The title line already says when and where, so the opening does not say it twice. */
   .theatre .chapter .opening__when { display: none; }
-  .theatre .chapter .lesson__end p { font-size: 22px; }
-  .theatre .title .hour { font-size: 22px; }
+  .theatre .chapter .lesson__end p { font-size: 1.375rem; }
+  .theatre .title .hour { font-size: 1.375rem; }
 }
 /* On a tall laptop screen there is room for the larger heading and the step count. */
 @media (min-width: 900px) and (min-height: 860px) {
-  .theatre .chapter h2 { font-size: 28px; }
+  .theatre .chapter h2 { font-size: 1.75rem; }
   .theatre .chapter .chapter__count { display: block; }
 }
 /* A phone on its side has little height: the title is one line and the type a step smaller. */
 @media (min-width: 600px) and (max-height: 559px) {
-  .theatre .title h1 { font-size: 22px; }
-  .theatre .chapter h2 { font-size: 20px; }
+  .theatre .title h1 { font-size: 1.375rem; }
+  .theatre .chapter h2 { font-size: 1.25rem; }
   .theatre > .title { padding-block: var(--s2); }
 }
 /* A phone on its side: the page scrolls under the pinned picture, so the three buttons are a bar pinned to the foot of the column,

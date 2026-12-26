@@ -65,7 +65,9 @@ export function shorthandSize(value) {
 }
 
 export function fontSizes(file, text) {
-  const css = strip(styleText(file, text));
+  // The Text size setting (owner ask 2026-12-26) scales the root by a percentage. That is not a size on the type scale:
+  // the scale's own rem sizes grow with it. Only that selector is left out.
+  const css = strip(styleText(file, text)).replace(/:root\[data-text="\w+"\]\s*\{\s*font-size:\s*1\d\d(?:\.\d+)?%\s*\}/g, '');
   let offScale = 0, small = 0;
   for (const m of css.matchAll(/(?:^|[;{\s])(font-size|font)\s*:\s*([^;}]+)/g)) {
     const size = m[1] === 'font' ? shorthandSize(m[2]) : m[2];
@@ -127,7 +129,7 @@ const attr = (html, re) => { const m = re.exec(html); return m ? unesc(m[1]) : u
 // The one app whose top bar may carry a settings link where the sun/moon button would be (owner, 2026-12-21: Reelmap follows the
 // device and keeps the manual light/dark choice on its Settings page). Every other app's header must still be exactly the
 // default one, button included. Add an app here only on an owner decision.
-const SETTINGS_LINK_APPS = new Set(['sites/reelmap']);
+const SETTINGS_LINK_APPS = new Set(['sites/reelmap', 'sites/power']);
 
 // Re-renders a header or footer from the arguments it shows; shared markup is exactly what chrome.mjs writes for them.
 export function isSharedChrome(el, app = '') {
@@ -149,7 +151,7 @@ export function isSharedChrome(el, app = '') {
       const sHref = !SETTINGS_LINK_APPS.has(app) ? undefined : attr(el, /<a class="nk-top__icon-link nk-top__settings" href="([^"]*)"/);
       const settings = sHref ? { href: sHref, label: attr(el, /<a class="nk-top__icon-link nk-top__settings" href="[^"]*" aria-label="([^"]*)"/) } : null;
       const args = { name: attr(el, /<span class="nk-top__name">([^<]*)<\/span>/), home, help, current, settings,
-        family: fam === sites.SITES_URL ? 'sites' : fam === sites.GAMES_URL ? 'games' : 'none', theme: el.includes('data-theme-toggle'), menu: el.includes('popovertarget="nk-nav"') };
+        family: fam === sites.SITES_URL ? 'sites' : fam === sites.GAMES_URL ? 'games' : 'none', theme: el.includes('data-theme-settings'), menu: el.includes('popovertarget="nk-nav"') };
       return sites.header(args) === el;
     }
     if (el.startsWith('<footer class="nk-foot">')) {
@@ -167,7 +169,7 @@ export const ownChrome = (app, root = ROOT) => {
   return existsSync(f) && JSON.parse(readFileSync(f, 'utf8')).sites?.[app]?.chrome === 'own';
 };
 export function isOwnChrome(el) {
-  if (el.startsWith('<header class="nk-top">')) return el.includes('data-theme-toggle') && el.includes('href="/help/"');
+  if (el.startsWith('<header class="nk-top">')) return el.includes('data-theme-settings') && el.includes('href="/help/"');
   if (el.startsWith('<footer class="nk-foot">')) return /\/credits\/#[a-z-]+"[^>]*>Credits</.test(el) && el.includes('>Made by hatethespurs<');
   return false;
 }

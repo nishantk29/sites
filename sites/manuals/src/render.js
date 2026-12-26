@@ -33,7 +33,7 @@ function head(theme) {
 // The family's one-row top bar: the name and one menu. Light or dark is a page here, not a button, so no script is needed.
 // Away from the front page a search row sits under it, in the same band.
 function top({ current, q = '', front = false }) {
-  const bar = header({ name: SITE, help: { href: '/help' }, current, theme: false, settings: { href: '/settings', label: 'Light or dark' }, menu: true });
+  const bar = header({ name: SITE, help: { href: '/help' }, current, theme: false, settings: { href: '/settings', label: 'Settings' }, menu: true });
   return front ? bar : `${bar}\n<div class="finder">${searchForm({ q, compact: true })}</div>`;
 }
 
@@ -369,6 +369,8 @@ export function brandsPage({ brands, letter = '' }) {
   return { title: `${letter ? `Brands: ${name}` : 'All brands'} | ${SITE}`, description: 'Every brand, by first letter.', body, current: letter ? '' : '/brands' };
 }
 
+const TEXT_SIZES = [['standard', 'Standard'], ['large', 'Large'], ['largest', 'Largest']];
+
 const THEMES = [
   ['auto', 'Automatic', 'Follows your device'],
   ['light', 'Light', ''],
@@ -376,7 +378,8 @@ const THEMES = [
 ];
 
 // theme: the saved choice ('light', 'dark' or null for automatic). saved: true right after a save.
-export function settings({ theme = null, saved = false } = {}) {
+export function settings({ theme = null, text = null, saved = false } = {}) {
+  const sizes = TEXT_SIZES.map(([value, label]) => `<label class="choice"><input type="radio" name="text" value="${value}"${value === (text ?? 'standard') ? ' checked' : ''}><span class="choice__label">${label}</span></label>`).join('\n      ');
   const picked = theme ?? 'auto';
   const options = THEMES.map(([value, label, hint]) => `<label class="choice"><input type="radio" name="theme" value="${value}"${value === picked ? ' checked' : ''}><span class="choice__label">${label}</span>${hint ? `<span class="choice__hint">${hint}</span>` : ''}</label>`).join('\n      ');
   const body = `<section class="top">
@@ -387,6 +390,10 @@ export function settings({ theme = null, saved = false } = {}) {
     <fieldset class="choices">
       <legend>Light or dark</legend>
       ${options}
+    </fieldset>
+    <fieldset class="choices">
+      <legend>Text size</legend>
+      ${sizes}
     </fieldset>
     <button class="nk-btn nk-btn--primary" type="submit">Save</button>
     ${saved ? '<p class="sub" role="status">Saved.</p>' : ''}

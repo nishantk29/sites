@@ -11,6 +11,27 @@ import { setTheme, themeChoice, type ThemeChoice } from '../theme';
 import { mergeProviders } from '../../shared/normalize';
 import { isMineProvider } from '../../shared/types';
 
+const SIZES: [string, string][] = [
+  ['standard', 'Standard'],
+  ['large', 'Large'],
+  ['largest', 'Largest'],
+];
+
+// The shared head script (packages/foundation/theme.mjs) saves and applies a click on data-text-choice.
+function textSize(): HTMLElement {
+  const current = document.documentElement.getAttribute('data-text') ?? 'standard';
+  return h(
+    'fieldset',
+    { class: 'tiles-set', 'data-testid': 'text-options' },
+    h('legend', null, 'Text size'),
+    h(
+      'div',
+      { class: 'tiles tiles-radio tiles-3' },
+      SIZES.map(([id, name]) => h('label', { class: 'tile' }, h('input', { type: 'radio', name: 'text', class: 'tile-input', 'data-text-choice': id, checked: id === current }), h('span', { class: 'tile-name' }, name), icon('check', 'icon tile-check'))),
+    ),
+  );
+}
+
 const THEMES: [ThemeChoice, string, string][] = [
   ['auto', 'Automatic', 'Follows your device'],
   ['light', 'Light', ''],
@@ -40,7 +61,8 @@ function appearance(): HTMLElement {
         }),
       ),
     ),
-    h('p', { class: 'small' }, 'Your choice applies to every Hate the Spurs site.'),
+    textSize(),
+    h('p', { class: 'small' }, 'Your choices apply to every Hate the Spurs site.'),
   );
 }
 

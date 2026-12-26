@@ -22,8 +22,8 @@ h1, h2, h3 { text-wrap: balance; }
 }
 /* The side panel stays in view only on a screen tall enough to show all of it. */
 @media (min-width: 900px) and (min-height: 760px) { .prose__side { position: sticky; top: var(--s4); } }
-.battle h1, .home h1 { font-family: var(--battle-font, Alegreya, serif); font-size: 40px; margin: 0; line-height: 1.1; }
-.title p, .prose, .chapter p { font-family: Alegreya, serif; font-size: 17px; line-height: 1.55; }
+.battle h1, .home h1 { font-family: var(--battle-font, Alegreya, serif); font-size: 2.5rem; margin: 0; line-height: 1.1; }
+.title p, .prose, .chapter p { font-family: Alegreya, serif; font-size: 1.0625rem; line-height: 1.55; }
 .title p, .chapter p { max-width: 68ch; }
 .title p { margin: var(--s2) 0 0; }
 
@@ -40,8 +40,8 @@ h1, h2, h3 { text-wrap: balance; }
 .stage.has-moment #labels { visibility: hidden; }
 .tag { position: absolute; left: 0; top: 0; padding: 0 var(--s2); background: #f1e8d2; color: #1b1a17; border-left: 4px solid #8e2a1d; line-height: 1.3; white-space: nowrap; }
 .tag--carthage { border-left-color: #17474a; }
-.tag b { display: block; font-family: Alegreya, serif; font-weight: 600; font-size: 15px; }
-.tag span { display: block; font-family: Alegreya, serif; font-style: italic; font-size: 15px; }
+.tag b { display: block; font-family: Alegreya, serif; font-weight: 600; font-size: 0.9375rem; }
+.tag span { display: block; font-family: Alegreya, serif; font-style: italic; font-size: 0.9375rem; }
 .tag[hidden] { display: none; }
 @media (max-width: 600px) { .tag span { display: none; } }
 /* Shown only when the browser cannot draw the picture. Its colour and inset are set here, not only when shown, so the
@@ -51,7 +51,7 @@ h1, h2, h3 { text-wrap: balance; }
 .is-flat .flat-note { display: block; }
 .chapter h2 { margin: 0; }
 .chapter p { margin: 0; }
-.chapter__count { color: var(--ink-3); font-size: 15px; }
+.chapter__count { color: var(--ink-3); font-size: 0.9375rem; }
 .chapter .chapter__count { margin-bottom: var(--s2); }
 .controls__row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
 .controls__row .nk-btn { height: 52px; box-shadow: none; }
@@ -62,7 +62,7 @@ h1, h2, h3 { text-wrap: balance; }
 .pick select { height: 52px; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--ink); }
 .pick input { width: 24px; height: 24px; accent-color: var(--accent); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.chapter h2, .prose h2, .home h2 { font-family: var(--battle-font, Alegreya, serif); font-size: 22px; }
+.chapter h2, .prose h2, .home h2 { font-family: var(--battle-font, Alegreya, serif); font-size: 1.375rem; }
 .prose h2, .home h2 { margin: var(--s2) 0; }
 .chapter__count { margin: 0; }
 .prose h2 { margin-top: var(--s6); }
@@ -71,23 +71,23 @@ h1, h2, h3 { text-wrap: balance; }
    its swatches up; "points" are short labelled paragraphs (the label on its own line); a table that holds sentences becomes one
    block per row on a phone; the sources are a name and, under it, what it is. */
 .prose h2 { margin-top: var(--s7); }
-.prose h3 { margin: var(--s5) 0 var(--s2); font-family: Alegreya, serif; font-size: 17px; font-weight: 600; color: var(--ink-2); }
+.prose h3 { margin: var(--s5) 0 var(--s2); font-family: Alegreya, serif; font-size: 1.0625rem; font-weight: 600; color: var(--ink-2); }
 .key { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s3); }
 .prose .key li { display: grid; grid-template-columns: var(--s5) minmax(0, 1fr); gap: var(--s2); margin: 0; }
 .k { display: block; width: 14px; height: 14px; margin-top: var(--s1); border: 1px solid var(--ink); }
 .points { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s4); }
 .prose .points li { margin: 0; }
 .points strong { display: block; }
-.prose .takeaway { margin-top: var(--s5); padding-left: var(--s4); border-left: 4px solid var(--link); font-size: 20px; line-height: 1.4; }
+.prose .takeaway { margin-top: var(--s5); padding-left: var(--s4); border-left: 4px solid var(--link); font-size: 1.25rem; line-height: 1.4; }
 .prose .note { color: var(--ink-2); }
-.compare .note { display: block; margin-top: var(--s1); font-size: 15px; color: var(--ink-3); }
+.compare .note { display: block; margin-top: var(--s1); font-size: 0.9375rem; color: var(--ink-3); }
 .prose .points li > p { margin-top: var(--s2); }
 .prose p + .points, .prose .takeaway + .points { margin-top: var(--s4); }
 .compare .none .note { font-style: normal; }
 .prose .table-wrap { max-width: none; margin-top: var(--s3); }
 .compare { width: 100%; max-width: none; margin: 0; }
 .compare th, .compare td { padding: var(--s3) var(--s4) var(--s3) 0; white-space: normal; }
-.compare thead th { font-size: 15px; font-weight: 400; color: var(--ink-3); border-bottom-width: 2px; }
+.compare thead th { font-size: 0.9375rem; font-weight: 400; color: var(--ink-3); border-bottom-width: 2px; }
 .compare tbody th { font-weight: 600; }
 .compare .num { font-weight: 600; font-variant-numeric: tabular-nums; }
 .compare .none { color: var(--ink-3); font-style: italic; }
@@ -100,8 +100,8 @@ h1, h2, h3 { text-wrap: balance; }
 .compare--cards tr, .compare--panel tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
 .compare--cards th, .compare--cards td.wide, .compare--panel th, .compare--panel td.wide { grid-column: 1 / -1; }
 .compare--cards th, .compare--cards td, .compare--panel th, .compare--panel td { padding: var(--s1) 0; border: 0; }
-.compare--cards tbody th, .compare--panel tbody th { font-size: 20px; padding-bottom: var(--s2); }
-.compare--cards td[data-label]::before, .compare--panel td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 15px; font-weight: 400; font-style: normal; }
+.compare--cards tbody th, .compare--panel tbody th { font-size: 1.25rem; padding-bottom: var(--s2); }
+.compare--cards td[data-label]::before, .compare--panel td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 0.9375rem; font-weight: 400; font-style: normal; }
 @media (min-width: 640px) { .compare--cards tr { grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); } .compare--cards th { grid-column: auto; } .compare--cards td.wide { grid-row: 2; } }
 /* On a phone only: */
 @media (max-width: 639px) {
@@ -110,8 +110,8 @@ h1, h2, h3 { text-wrap: balance; }
   .compare--stack tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
   .compare--stack th, .compare--stack td.wide { grid-column: 1 / -1; }
   .compare--stack th, .compare--stack td { padding: var(--s1) 0; border: 0; }
-  .compare--stack tbody th { font-size: 20px; padding-bottom: var(--s2); }
-  .compare--stack td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 15px; font-weight: 400; font-style: normal; }
+  .compare--stack tbody th { font-size: 1.25rem; padding-bottom: var(--s2); }
+  .compare--stack td[data-label]::before { content: attr(data-label); display: block; color: var(--ink-3); font-size: 0.9375rem; font-weight: 400; font-style: normal; }
 }
 .sources { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s3); }
 .prose .sources li { margin: 0; }
@@ -122,15 +122,15 @@ table { border-collapse: collapse; width: 100%; max-width: 560px; }
 td { white-space: nowrap; }
 .prose__side td:first-child { white-space: normal; }
 th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--rule); vertical-align: top; }
-.line { list-style: none; padding: 0; font-family: Alegreya, serif; font-size: 17px; }
+.line { list-style: none; padding: 0; font-family: Alegreya, serif; font-size: 1.0625rem; }
 .line li { display: grid; grid-template-columns: 5.5em 1fr; gap: 0 var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
 .line__year { grid-row: span 2; font-family: var(--battle-font, Alegreya, serif); }
-.line__name, .line li a { font-size: 20px; }
+.line__name, .line li a { font-size: 1.25rem; }
 .line li a { color: var(--link); min-height: 44px; display: inline-flex; align-items: center; }
 .line__place { color: var(--ink-3); }
 @media (max-width: 639px) { .compare--stack td:empty { display: none; } }
 .compare--panel td:empty { display: none; }
-.compare--panel tbody th { font-size: 17px; }
+.compare--panel tbody th { font-size: 1.0625rem; }
 /* No single word alone on a last line: short lines are evened out, longer ones only keep their last words together. */
 main p, main li, main dd, main .note { text-wrap: pretty; }
 .line li p, .line li span, .opening__sides li > span, .theatre .title > p, .prose .note, .key li > span { text-wrap: balance; }
