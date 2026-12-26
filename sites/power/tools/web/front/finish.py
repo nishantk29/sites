@@ -21,6 +21,8 @@ for name in ['tall', 'wide']:
     points[name] = {k: p[k] for k in ['size', 'span', 'line', 'stops', 'hubs', 'lit', 'floods']}
 for name in ['rotor', 'make', 'move', 'keep', 'pay', 'run']:
     Image.open(src / f'{name}.png').convert('RGBA').save(out / f'{name}.webp', quality=84, alpha_quality=80, method=6)
+for name in ['make', 'up', 'carry', 'down', 'deliver', 'use']:  # the path page's six stops
+    Image.open(src / f'stop-{name}.png').convert('RGBA').save(out / f'stop-{name}.webp', quality=82, alpha_quality=80, method=6)
 (public / 'js/town-points.js').write_text(
     '// Where things are in the front page\'s picture, in hundredths of its width and height. Written by tools/web/front/finish.py.\n'
     f'export default {json.dumps(points, separators=(",", ":"))};\n')
