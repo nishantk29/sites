@@ -108,7 +108,7 @@ Many committed files are generated: the kit, design-system and foundation copies
 
 ## Precheck: run the quick checks before you push
 
-`npm run precheck` runs exactly what CI's `quick` job runs, for the apps you changed against `origin/main` (commits, staged, unstaged and new files), in a few seconds:
+`npm run precheck` runs what CI's `quick` and `unit` jobs run, for the apps you changed against `origin/main` (commits, staged, unstaged and new files), in a few seconds:
 
 - service-worker stamps of the changed games (the hub included): a build-time-stamped game must stamp cleanly, any other must be fresh,
 - kit, design-system, foundation and logo copies (drift),
@@ -117,7 +117,7 @@ Many committed files are generated: the kit, design-system and foundation copies
 
 It runs every check even after one fails and ends with a list: each problem and the command that fixes it (`npm run sync-kit`, `npm run sync-ds`, `npm run precheck -- --fix-stamps` and so on). `--base <ref>` compares with another ref and `--apps "games/hub sites/power"` names the apps. It changes no file unless you pass `--fix-stamps`.
 
-In CI the `quick` job runs first and every browser job waits for it, so a PR with a stale stamp or kit drift goes red in about a minute instead of after the full run. The required check `test` fails when `quick` did not pass.
+In CI the `quick` job (everything above but the unit tests, `--checks-only`) runs first and every browser job waits for it, so a PR with a stale stamp or kit drift goes red in about a minute instead of after the full run. The `unit` job (`--unit-only`) runs the changed apps' unit tests beside the browser jobs. The required check `test` fails when `quick` or `unit` did not pass.
 
 ## Layout check (every change)
 
@@ -127,13 +127,13 @@ The full-size iPhone pictures are in the run's `layout-*` artifacts. Passing is 
 
 ## Audits (report-only)
 
-The `audits` job in `ci.yml` runs `scripts/audits.mjs` for the same apps as the basics check: unslop-anything over the source (version pinned in the script; rules listed in `scripts/unslop-known.json` are counted as known noise) and Lighthouse, mobile and desktop, against each app under `wrangler dev --local` (performance, accessibility, best practices, SEO, LCP, CLS, TBT; budgets in `scripts/audit-budgets.json`). Results are in the job summary and the `audits-*` artifacts. The job is not part of `test` and is `continue-on-error`, so it never blocks a merge.
+`.github/workflows/audits.yml` runs `scripts/audits.mjs` every night (or by hand from the Actions tab) over every app: unslop-anything over the source (version pinned in the script; rules listed in `scripts/unslop-known.json` are counted as known noise) and Lighthouse, mobile and desktop, against each app under `wrangler dev --local` (performance, accessibility, best practices, SEO, LCP, CLS, TBT; budgets in `scripts/audit-budgets.json`). Results are in the job summary and the `audits-*` artifacts. It runs on no pull request, so it never blocks a merge or takes a runner from one.
 
 To make one of these checks blocking:
 
 1. Bring the apps to zero findings for that rule or under that budget, and remove the rule from `scripts/unslop-known.json`.
 2. Make the check exit non-zero on a finding: in `scripts/audits.mjs`, collect the misses for that rule or budget and `process.exit(1)` when there are any.
-3. Move that step to a job that `test` needs (or add `audits` to `test`'s `needs` and drop `continue-on-error`), and say so in the PR. Then a failure blocks the merge like any other check.
+3. Move that step into a job in `ci.yml` that `test` needs, and say so in the PR. Then a failure blocks the merge like any other check.
 
 ## Keeping this page in step
 
@@ -163,7 +163,7 @@ conflict there with `npm install` at the root. The hub's `public/sw.js` no longe
 
 Two workflows run entirely on GitHub, so nothing depends on anyone's computer.
 
-- **CI** (`.github/workflows/ci.yml`): every pull request gets a real check. The `quick` job (the same set as `npm run precheck`) runs first; the repo tests, basics, design and browser jobs wait for it. It deploys nothing.
+- **CI** (`.github/workflows/ci.yml`): every pull request gets a real check. The `quick` job (`npm run precheck` without the unit tests) runs first; the repo tests, basics, design and browser jobs wait for it, and the `unit` job runs beside them. It deploys nothing.
   - Jobs, side by side: `plan` (which apps each check covers), `checks` (repo tests, checklist, app tests, basics, design scan, browser smoke; two halves when it covers more than six apps), `rendered` (rendered design scan of changed sites, up to two groups), `browser-states` (interaction states and dark mode, plus no resting shadow for the changed apps), `no-resting-shadow` (every app, two shards, only when a shared file changed) and `test`.
   - `test` is the one required check. It waits for the others and fails if any failed or was cancelled; a job skipped because the PR does not touch what it checks counts as passed.
   - A PR whose changed files all sit inside `games/<app>/` or `sites/<app>/` (docs, root `.md` files and the deploy workflows aside) runs the browser checks for those apps only. Any other change (packages/, scripts/, `ci.yml`, root files) runs them on every app. Editing a deploy workflow does not make every app run.
