@@ -65,7 +65,8 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .rule{list-style:none;margin:0;padding:0 0 var(--s6)}
 .rule li{--d:36px;position:relative;display:grid;gap:var(--s1);padding:var(--s3) calc(100cqw - var(--at) + var(--paint)/2 + var(--s3)) var(--s3) var(--side)}
 .rule .ball{position:absolute;left:var(--side);top:var(--s4)}
-.rule li[data-v="no"]{padding-top:calc(var(--s4) + var(--d) + var(--s2))}
+/* its ball lies on this side of the line, so it sits level with the word */
+.rule li[data-v="no"] .ball{top:var(--s2)}
 .rule b{display:block;font-family:var(--font-display);font-size:var(--fs-title2);line-height:1.1;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:4px;text-underline-offset:.2em}
 .rule .on b{text-decoration-color:var(--ball)}
 .eg{color:var(--ink-2)}
@@ -157,7 +158,8 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .fig__s{min-width:0;touch-action:pan-y}
 .fig__s svg{overflow:visible;max-width:none}
 .fig__s[role="slider"]{cursor:crosshair}
-.fig__r{font-weight:600;min-height:1.5em}
+/* the line a finger fills as it slides comes last, so while it is empty it leaves no hole in the middle */
+.fig__r{order:1;font-weight:600;min-height:1.5em}
 .fig__n{color:var(--ink-2);max-width:34em}
 .fig__k{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5)}
 .fig__k li{display:inline-flex;align-items:center;gap:var(--s2)}
@@ -197,6 +199,13 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .goal{fill:var(--ink);stroke:var(--ball);stroke-width:4}
 .said{border-collapse:collapse;font-variant-numeric:tabular-nums}
 .said th,.said td{text-align:left;padding:var(--s2) var(--s7) var(--s2) 0}
+
+/* the parts under a page's title wait for the numbers, so nothing on the screen moves when they arrive */
+@media (scripting:enabled){.sims:not([data-ready])>section~section{visibility:hidden}.sims:not([data-ready]){min-height:100svh}}
+#when:empty{min-height:3lh}
+/* a shared answer opens on the answer: the front page stays away while it is worked out (js/asked.js) */
+.asked #home{display:none}
+.asked main{min-height:100svh;background:var(--grass)}
 
 /* the simulations: one stripe of grass for each club, and a ball that leaves a chalk line */
 .sims h1{font-size:var(--fs-display)}
