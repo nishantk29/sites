@@ -1,9 +1,0 @@
-{
-  "id": "R-250",
-  "rule": "Phone Help says near the top, and on its scam, email and country pages, that phone numbers and government services cover India and the UAE only",
-  "source": "owner ask 2026-12-25",
-  "scope": "all",
-  "check": "sites/phone-help/test/site.test.mjs",
-  "status": "enforced",
-  "note": ""
-}
