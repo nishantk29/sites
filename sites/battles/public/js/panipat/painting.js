@@ -62,10 +62,10 @@ export function create(canvas, army) {
   const crew = new Float32Array(FIGURE);
   function tower(kind, pick, p, g, seed) {
     const d = one, up = p.rider > 0; send('elephant', 2, g, d); send('housing', 2, g, d, false); if (kind === 'sultan') send('canopy', 2, g, d); if (!up) return;
-    crew.set(d); crew[22] = 0.25 * sin(seed * 30); crew[25] = 1; crew[16] = ROW.elephant + (pick % LOOKS.elephant.length); send('foot', 2, g, crew, false); send('turbanHead', 2, g, crew, false); send('goad', 2, g, crew, false);
-    if (kind === 'sultan') { crew.set(d); crew[25] = 4; crew[8] = crew[9] = crew[11] = POSE.rest; crew[17] = TOOL.sabre; crew[22] = 0.3 * sin(crew[13]); send('coat', 2, g, crew); send('sultanHead', 2, g, crew); if (g < 3) send('sabre', 2, g, crew); return; }
-    for (const seat of [2, 3]) { const look = (pick + seat) % LOOKS.crew.length, l = LOOKS.crew[look], archer = seat === 3 && p.wild > 0.15, c = (p.beat + seat * 0.4) % 1; crew[25] = seat; crew[16] = ROW.crew + look; crew[22] = 0; crew[17] = archer ? (c < 0.62 ? TOOL.drawn : TOOL.bow) : TOOL.spear; crew[11] = POSE.ride;
-      if (archer) { crew[8] = c < 0.62 ? POSE.nock : POSE.loosedA; crew[9] = c < 0.62 ? POSE.fullA : POSE.nock; crew[10] = c < 0.62 ? smooth(clamp((c - 0.2) / 0.28)) : ramp(c, 0.75, 1); crew[12] = 1; } else { crew[8] = POSE.level; crew[9] = POSE.thrust; crew[10] = c < 0.5 ? smooth(c * 2) : 1 - smooth(c * 2 - 1); crew[12] = ramp(p.wild, 0.1, 0.3); }
+    crew.set(d); crew[21] *= p.aboard; if (crew[21] <= 0.02) return; crew[22] = 0.25 * sin(seed * 30); crew[25] = 1; crew[16] = ROW.elephant + (pick % LOOKS.elephant.length); send('foot', 2, g, crew, false); send('turbanHead', 2, g, crew, false); send('goad', 2, g, crew, false);
+    if (kind === 'sultan') { crew.set(d); crew[21] *= p.aboard; crew[25] = 4; crew[8] = crew[9] = crew[11] = POSE.rest; crew[17] = TOOL.sabre; crew[22] = 0.3 * sin(crew[13]); send('coat', 2, g, crew); send('sultanHead', 2, g, crew); if (g < 3) send('sabre', 2, g, crew); return; }
+    for (const seat of [2, 3]) { const look = (pick + seat) % LOOKS.crew.length, l = LOOKS.crew[look], bow = seat === 3, archer = bow && p.wild > 0.15, c = (p.beat + seat * 0.4) % 1; crew[25] = seat; crew[16] = ROW.crew + look; crew[22] = 0; crew[17] = archer ? (c < 0.62 ? TOOL.drawn : TOOL.bow) : bow ? TOOL.bow : TOOL.spear; crew[11] = POSE.ride;
+      if (archer) { crew[8] = c < 0.62 ? POSE.nock : POSE.loosedA; crew[9] = c < 0.62 ? POSE.fullA : POSE.nock; crew[10] = c < 0.62 ? smooth(clamp((c - 0.2) / 0.28)) : ramp(c, 0.75, 1); crew[12] = ramp(p.wild, 0.15, 0.3); } else { crew[8] = POSE.level; crew[9] = POSE.thrust; crew[10] = c < 0.5 ? smooth(c * 2) : 1 - smooth(c * 2 - 1); crew[12] = bow ? 0 : ramp(p.wild, 0.1, 0.3); }
       send(l.body, 2, g, crew); send(`${l.head}Head`, 2, g, crew, false); for (const q of GEAR[crew[17]]) send(q, 2, g, crew, false); }
   }
 
@@ -83,7 +83,7 @@ export function create(canvas, army) {
         if (!up) { add(unit.kind, pick, m, size, f.luck, 1, tone); return; }
         // A fallen rider lies where he was hit, thrown clear of his horse.
         if (horseOf(m, f, n)) { add(unit.kind, pick, n, size, f.luck, 1, tone, 'horse'); if (m.horse === 'loose') { dust(put, n, f.luck); } }
-        const r = m.yaw * rad, out = m.thrown * (0.35 + 0.75 * m.down.down); m.x += cos(r) * out; m.z += sin(r) * out; m.drop = -40 * (1 - m.down.down); m.stride = 0; add(unit.kind, pick, m, size, f.luck, 1, tone, 'man');
+        const r = m.yaw * rad, out = m.thrown * 1.1 * m.down.down; m.x += cos(r) * out; m.z += sin(r) * out; m.drop = -40 * (1 - m.down.down); m.stride = 0; add(unit.kind, pick, m, size, f.luck, 1, tone, 'man');
       });
     });
     company((kind, look, p) => add(kind, look, p), t, clock, babur);

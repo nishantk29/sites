@@ -2,8 +2,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildArmy, poseAt } from '../public/js/engine/timeline.js';
-import { UNITS, DURATION } from '../public/js/agincourt/battle.js';
-import { tables, posesAt, figureMove, fresh, looseTime, POSE, POSES, STRIDE, VOLLEY, STAKES, read } from '../public/js/agincourt/moves.js';
+import { UNITS, DURATION, MOMENT } from '../public/js/agincourt/battle.js';
+import { eyeAt } from '../public/js/agincourt/views.js';
+import { nearby, nobodySnaps } from './snaps.mjs';
+import { tables, posesAt, figureMove, fresh, looseTime, POSE, POSES, STRIDE, VOLLEY, STAKES, read, MAN } from '../public/js/agincourt/moves.js';
 import { flights, stakes, SHAFT } from '../public/js/agincourt/shafts.js';
 import { trodden } from '../public/js/agincourt/ground.js';
 import { walk } from '../public/js/agincourt/extras.js';
@@ -59,4 +61,10 @@ test('every pose is finite, and the people outside the armies walk no faster tha
   assert.equal(walk([[0, 0, 0], [10, 5, 0], [20, 5, 0]], 15).stride, 0);
   assert.ok(walk([[0, 0, 0], [10, 5, 0], [20, 5, 0]], 5).stride > 0.5);
   assert.ok(poseAt(army[0].keys, 0).z > 0);
+});
+
+test('nobody near the reader snaps from one pose to another: hands and feet go no faster than a blow, and nobody starts, stops or turns at once', () => {
+  const m = fresh(); let now = -1, poses = [];
+  const move = (ui, i, t) => { if (t !== now) { now = t; poses = army.map((u) => posesAt(u, t)); } return figureMove(army[ui], army[ui].figures[i], paced[ui], poses[ui], t, t, m); };
+  nobodySnaps({ men: nearby({ army, eye: eyeAt, metres: 0.0175 / MAN, move }), poses: POSES, man: 0.0175, until: DURATION, cuts: (t) => t >= MOMENT.from && t < MOMENT.to, where: () => 'Agincourt' });
 });

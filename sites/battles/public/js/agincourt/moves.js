@@ -2,7 +2,7 @@
 // check them with no browser. Nothing here is a new claim: it reads the units' own speed, `alive`, `wild` and `falls`, and
 // the stretches in which the sources have the archers planting stakes and shooting.
 import { poseAt, place, smooth } from '../engine/timeline.js';
-import { STEP, act, clamp, clear, falling, fresh, gait, lagOf, pose as p, posed, ramp, read } from '../engine/pace.js';
+import { holding, onwards, STEP, act, clamp, clear, falling, fresh, gait, lagOf, pose as p, posed, ramp, read } from '../engine/pace.js';
 import { TOOL } from './figures.js';
 
 export { clear, falling, fresh, gait, lagOf, posesAt, read, LAGS } from '../engine/pace.js';
@@ -94,18 +94,33 @@ function shooting(m, c) {
 }
 // Where each man of a unit is and what he does at time t. `clock` runs even while the battle is paused, for small idle movements.
 export function figureMove(unit, f, tb, poses, t, clock, m = fresh()) {
+  doing(unit, f, tb, poses, t, clock, m); if (t < f.falls && unit.kind !== 'prisoner') { const k = holding(f, t); m.w *= k; m.turn *= k; m.neck *= k; m.rear *= k; }
+  return m;
+}
+/**
+ * A rider without his horse, once he is off it: hit, or thrown when it reared at the stakes. He comes off the saddle, falls beside
+ * it and lies there. Nothing before that. `n` is filled in like a figure.
+ */
+export function riderOf(unit, f, tb, t, n) {
+  const at = f.phase < Math.PI && unit.kind === 'knight' ? Math.min(rears(f) + 1.1, f.falls) : f.falls; if (t < at) return null;
+  if (!f.seat) { const was = (q) => figureMove(unit, f, tb, posesAt(unit, q), q, q, fresh()), a = was(at - 0.11), b = was(at - 0.01); f.seat = [b.x, b.z, b.yaw, (b.x - a.x) * 10, (b.z - a.z) * 10]; }
+  const P = POSE, pick = Math.floor(f.luck * 997), side = f.jx > 0 ? 1 : -1, fall = falling(t - at, pick % 2 ? 1 : -1), [x, z, yaw, dx, dz] = f.seat, on = onwards(t - at); clear(n);
+  n.x = x + dx * on + side * 2.2 * fall.down; n.z = z + dz * on + (1.2 + f.jz) * fall.down; n.yaw = yaw + 70 * fall.down; n.tilt = fall.tilt; n.faded = fall.faded; n.sunk = 0.2 * fall.down; n.drop = -44 * (1 - fall.down); n.mud = 0.3 * fall.down;
+  n.a = n.b = [P.deadA, P.deadB, P.deadC][pick % 3]; n.c = P.ride; n.w = fall.down; n.state = 'dead'; return n;
+}
+function doing(unit, f, tb, poses, t, clock, m) {
   clear(m);
   const P = POSE, lag = lagOf(f), tt = t - lag * 0.2, pick = Math.floor(f.luck * 997), pose = poses[lag], horsed = unit.kind === 'knight' || unit.kind === 'rider';
   const speed = read(tb.speed, tt), go = gait(speed), about = read(tb.about, tt), idle = Math.sin(clock * (0.5 + f.luck * 0.4) + f.phase), slow = smooth(clamp(idle * 1.5 + 0.5)), still = smooth(clamp(1 - 2 * read(tb.busy, tt)));
   if (t >= f.falls) {
     // The dead keep the place and the way they faced when they were hit.
-    if (!f.spot) { const q = poseAt(unit.keys, f.falls), then = f.falls - lag * 0.2; f.spot = [...standing(q, f, unit.kind, [0, 0]), q.a + f.jx * (16 + q.wild * 50) + read(tb.about, then) * 180 * (pick % 2 ? 1 : -1), gait(read(tb.speed, then)), read(tb.dist, then)]; }
+    if (!f.spot) { const then = f.falls - lag * 0.2, q = poseAt(unit.keys, then), before = standing(poseAt(unit.keys, then - 0.1), f, unit.kind, [0, 0]), here = standing(q, f, unit.kind, [0, 0]); f.spot = [...here, q.a + f.jx * (16 + q.wild * 50) + read(tb.about, then) * 180 * (pick % 2 ? 1 : -1), gait(read(tb.speed, then)), read(tb.dist, then), (here[0] - before[0]) * 10, (here[1] - before[1]) * 10]; }
     const since = t - f.falls, prisoner = unit.kind === 'prisoner', way = prisoner || pick % 3 === 0 ? 1 : -1, fall = falling(since * (prisoner ? 0.55 : 1), way);
     const across = ((pick % 2 ? 90 : -90) + f.jx * 95) * (way > 0 ? 1 : 1); // most lie across the reader's view, as painters lay them
-    m.state = 'dead'; [m.x, m.z] = f.spot; m.yaw = f.spot[2] + (across - (f.spot[2] % 180)) * fall.down;
+    const on = onwards(since); m.state = 'dead'; m.x = f.spot[0] + f.spot[5] * on; m.z = f.spot[1] + f.spot[6] * on; m.yaw = f.spot[2] + (across - (f.spot[2] % 180)) * fall.down;
     m.tilt = fall.tilt; m.faded = fall.faded; m.sunk = 0.25 * fall.down; m.mud = 0.1 + 0.16 * f.luck;
-    m.a = m.b = [P.deadA, P.deadB, P.deadC][pick % 3]; m.c = prisoner ? P.kneel : P.stand; m.w = fall.down; m.tool = TOOL.none; m.turn = f.jz * 1.1 * fall.down; m.stride = f.spot[3] * (1 - fall.down); m.phase = f.spot[4] / (horsed ? STRIDE.horse : STRIDE.foot) + f.phase / TAU;
-    if (horsed) { m.rider = 0; m.tilt = 0; m.roll = fall.down * 1.5 * (pick % 2 ? 1 : -1); m.sunk = 0; m.neck = 0.7 * fall.down; m.mud = 0.35; m.a = m.b = m.c = P.ride; }
+    m.a = m.b = [P.deadA, P.deadB, P.deadC][pick % 3]; m.c = prisoner ? P.kneel : P.stand; m.w = fall.down; m.tool = TOOL.none; m.turn = f.jz * 1.1 * fall.down; m.stride = f.spot[3] * (1 - fall.down); m.phase = (f.spot[4] + Math.hypot(f.spot[5], f.spot[6]) * on) / (horsed ? STRIDE.horse : STRIDE.foot) + f.phase / TAU;
+    if (horsed) { m.rider = 0; m.tilt = 0; m.gallop = f.spot[3] * (1 - fall.down); m.roll = fall.down * 1.5 * (pick % 2 ? 1 : -1); m.sunk = 0; m.neck = 0.7 * fall.down; m.mud = 0.35; m.a = m.b = m.c = P.ride; }
     return m;
   }
   [m.x, m.z] = standing(pose, f, unit.kind);
@@ -127,12 +142,10 @@ export function figureMove(unit, f, tb, poses, t, clock, m = fresh()) {
     if (wade > 0.02) return act(m, P.wade, P.wade, 0, wade);
     if (t < 38) { const rest = pick % 5; return rest === 0 ? act(m, P.sit, P.sit, 0, still * (1 - ramp(t, 33 + f.luck * 3, 35 + f.luck * 3))) : act(m, P.ease, P.drink, rest === 1 ? slow : 0, still * (1 - ramp(t, 37, 38)) * (rest < 4 ? 0.35 + 0.65 * slow : slow * 0.3)); }
   }
+  // After the fight some bend over the fallen, and the rest stand with bowed heads.
+  if (unit.side === 'england' && t > 86 && pick % 3 === 0) { m.tool = TOOL.none; return act(m, P.stoop, P.bow, slow, ramp(t, 90, 92) * (1 - ramp(go, 0, 0.3))); }
   if (fight > 0.005) { const c = (t * 0.75 + f.phase) % 1, up = c < 0.55 ? smooth(c / 0.55) : 1 - smooth((c - 0.55) / 0.45), chop = pick % 2; return act(m, chop ? P.raise : P.level, chop ? P.chop : P.thrust, chop ? 1 - up : up, fight * (unit.kind === 'frenchArms' ? still : 1)); }
-  if (unit.side === 'england' && t > 86) {
-    // After the fight some bend over the fallen, and the rest stand with bowed heads.
-    const kind = pick % 3; if (kind === 0 && go < 0.3) { m.tool = TOOL.none; return act(m, P.stoop, P.bow, slow, ramp(t, 90, 92) * (1 - go)); }
-    return act(m, P.bow, P.bow, 0, (1 - go) * ramp(t, 90, 93));
-  }
+  if (unit.side === 'england' && t > 86) return act(m, P.bow, P.bow, 0, (1 - go) * ramp(t, 90, 93));
   return act(m, P.ease, P.drink, unit.kind === 'servant' && pick % 4 === 0 ? slow : 0, (unit.kind === 'frenchArms' ? still * ramp(t, 38, 39) : 1 - go) * calm * (0.25 + 0.75 * slow));
 }
 
@@ -145,28 +158,30 @@ function archer(unit, f, m, t, tt, clock, go, slow, pose) {
     if (t > 99.5) m.tool = TOOL.bow;
     return act(m, f.luck < 0.3 ? P.ease : P.bow, P.bow, 0, (1 - go) * 0.9 * (1 - ramp(pose.wild, 0.02, 0.2)) * (t < 80 ? ramp(t, 62, 63) : 1));
   }
-  if (shot) { m.state = 'shooting'; shooting(m, shot.c); m.w = ramp(shot.n * VOLLEY.cycle + shot.c, 0, 0.5) * (1 - ramp(t, VOLLEY.to - 0.5, VOLLEY.to)); m.c = front ? P.carry : P.nock; m.turn = 0; m.yaw = pose.a + f.jx * 8; return m; }
+  if (shot) { m.state = 'shooting'; shooting(m, shot.c); m.w = ramp(shot.n * VOLLEY.cycle + shot.c, 0, 0.5) * (1 - ramp(t, VOLLEY.to - 0.5, VOLLEY.to)); m.c = front ? P.carry : P.nock; m.turn *= 1 - m.w; m.yaw += (pose.a + f.jx * 8 - m.yaw) * m.w; return m; }
   m.c = P.carry; if (t > VOLLEY.to) { m.tool = TOOL.bow; return act(m, P.nock, P.nock, 0, front ? 0 : 1 - ramp(t, VOLLEY.to + 0.2, 62)); }
   m.tool = TOOL.stake;
-  const at = STAKES.from + lagOf(f) * 0.12;
-  if (tt > at && front) { m.state = 'hammering'; m.tool = TOOL.mallet; const c = blow(t, f); return act(m, P.hammerUp, P.hammerDown, c, ramp(t, at + 0.2, at + 0.8) * (1 - ramp(t, STAKES.to - 0.4, STAKES.to))); }
-  if (tt > at + 0.3) { m.tool = TOOL.bow; return act(m, P.nock, P.nock, 0, ramp(t, at + 0.5, at + 1.1)); }
+  const at = STAKES.from + lagOf(f) * 0.12, done = Math.min(STAKES.to, VOLLEY.from + beatOf(unit, f)); // the hammers are down before the first arrow is nocked
+  if (tt > at && front) { m.state = 'hammering'; m.tool = TOOL.mallet; const c = blow(t, f); return act(m, P.hammerUp, P.hammerDown, c, ramp(tt, at, at + 0.6) * (1 - ramp(t, done - 0.5, done))); }
+  if (tt > at + 0.3) { m.tool = TOOL.bow; return act(m, P.nock, P.nock, 0, ramp(tt, at + 0.3, at + 0.9)); }
   return act(m, P.carry, P.ease, 0, slow * 0.3 * (1 - go));
 }
 // One blow of the mallet: a slow lift and a fast fall. The stakes go down on the same beat.
-export const blow = (t, f) => { const c = (t * 1.35 + f.phase / TAU * 0.4) % 1; return c < 0.7 ? 1 - smooth(c / 0.7) : smooth(clamp((c - 0.7) / 0.16)); };
+export const blow = (t, f) => { const c = (t * 1.35 + f.phase / TAU * 0.4) % 1; return c < 0.66 ? 1 - smooth(c / 0.66) : smooth(clamp((c - 0.66) / 0.22)); };
 
+// When a knight's horse rears before the stakes: each in its own time.
+const rears = (f) => 35.4 + f.v * 1.6 + f.luck * 1.3;
 function ride(unit, f, m, t, tt, clock, speed, go, still, pose, pick) {
   const P = POSE, charge = unit.kind === 'knight' ? ramp(tt, 28, 30) * (1 - ramp(tt, 37.5, 39)) : 0;
   m.tool = TOOL.spear; m.c = P.ride; m.gallop = smooth(clamp((speed - 1.6) / 2.4)); m.neck = 0.12 * Math.sin(clock * 0.8 + f.phase) + (pick % 4 === 0 ? 0.5 * still : 0) - 0.1 * m.gallop;
   act(m, P.couch, P.couch, 0, charge); m.state = m.gallop > 0.3 ? 'galloping' : m.state;
   if (unit.kind === 'knight' && t > 35) {
     // At the stakes the horses rear, wheel and bolt, each in its own time; half of them have lost their riders.
-    const at = 35.4 + f.v * 1.6 + f.luck * 1.3, up = ramp(t, at, at + 0.55) * (1 - ramp(t, at + 1.35, at + 2.1));
+    const at = rears(f), up = holding(f, t) * ramp(t, at, at + 0.55) * (1 - ramp(t, at + 1.35, at + 2.1));
     m.rear = up * (0.7 + 0.3 * f.luck); m.roll = 0; m.tilt = 0; m.neck -= up * 0.35;
     m.yaw += up * f.jx * 70; m.stride *= 1 - up; m.gallop *= 1 - up; if (up > 0.2) m.state = 'rearing';
     if (t > 38.5) m.tool = TOOL.none;
-    if (f.phase < Math.PI && t > at + 1.1) m.rider = 0;
+    if (f.phase < Math.PI) { m.w *= 1 - ramp(t, at + 0.8, at + 1.1); if (t >= at + 1.1) m.rider = 0; }
   }
   return m;
 }

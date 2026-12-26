@@ -1,6 +1,6 @@
 // Does anybody jump from one pose to another? A still picture never shows it and a film does, so this looks at every man near
 // the reader 30 times a second and measures how far his hands and feet go between two frames, and whether his legs, his head or
-// the way he faces change at once. Used by the tests of the battles that are told as separate pictures.
+// the way he faces change at once. Used by the tests of the battles seen from among the men.
 import assert from 'node:assert/strict';
 
 const STEP = 1 / 30, mix = (a, b, k) => a + (b - a) * k;
@@ -26,4 +26,10 @@ export function nobodySnaps({ men, poses, man, until, cuts, where }) {
     }
     was = now;
   }
+}
+
+/** For a battle fought on one field: everybody within `reach` metres of the reader, as the list above. `metres`: how long a unit of the field is. */
+export function nearby({ army, eye, move, metres, reach = 25 }) {
+  const list = [], put = (id, m) => { const d = (list[id] ??= new Array(28).fill(0)); [d[X], d[Y], d[Z], d[YAW], d[TILT], d[REAR], d[A], d[B], d[K], d[REST], d[W], d[STRIDE], d[SEED], d[LOOK], d[TURN], d[NECK]] = [m.x * metres, 0, m.z * metres, (m.yaw * Math.PI) / 180, m.tilt, m.rear, m.a, m.b, m.k, m.c, m.w, m.stride, id, 0, m.turn, m.neck]; return [...d]; };
+  return (t) => { const e = eye(t), out = []; army.forEach((u, ui) => u.figures.forEach((f, i) => { const m = move(ui, i, t, e, reach / metres); if (m && Math.hypot(m.x - e.x, m.z - e.z) * metres < reach) out.push(put(ui * 1000 + i, m)); })); return out; };
 }
