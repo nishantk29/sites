@@ -224,6 +224,7 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .dt caption{caption-side:top;text-align:left;font-size:var(--fs-sub);color:var(--ink-3);padding-bottom:var(--s2);text-wrap:pretty}
 .dt th,.dt td{padding:var(--s2) var(--s3) var(--s2) 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
 .dt th:last-child,.dt td:last-child{padding-right:0}
+.dt tbody th{text-wrap:balance}
 .dt thead th{font-weight:400;color:var(--ink-3);vertical-align:bottom;border-bottom-color:var(--rule)}
 .dt tbody th{font-weight:600}
 .dt .n{text-align:right;white-space:nowrap}
@@ -428,8 +429,8 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 
 /* The grid pages: one full band of colour per stop along the way, words on the measure. */
 .dash>.stop{display:grid;gap:var(--s3);justify-items:start;background:var(--tint);padding-top:var(--s7);padding-bottom:var(--s7);scroll-margin-top:var(--bar-h)}
-.stop>*{max-width:min(44rem,100%);margin:0;text-wrap:pretty}
-.stop h2{font-size:var(--fs-title2);line-height:var(--lh-title2)}
+.stop>*{max-width:min(44rem,100%);margin:0}.stop>:not(h2){text-wrap:pretty}
+.stop h2{font-size:var(--fs-title2);line-height:var(--lh-title2);text-wrap:balance}
 .stop a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 /* every source sits at the foot of the page, under the name of the section that uses it */
 .dash>.src-list{padding-block:var(--s4);border:0}

@@ -119,6 +119,12 @@ It runs every check even after one fails and ends with a list: each problem and 
 
 In CI the `quick` job runs first and every browser job waits for it, so a PR with a stale stamp or kit drift goes red in about a minute instead of after the full run. The required check `test` fails when `quick` did not pass.
 
+## Layout check (every change)
+
+The CI `layout` job starts each changed app and opens its pages on an iPhone (393x659, what Safari leaves) and then a laptop, in WebKit and Chromium (`scripts/layout-ci.mjs`, which runs `scripts/layout-check.mjs`). Live data is switched off, so a run does not change with the trains. A new finding stops the merge. Faults that were already there are listed in `scripts/layout-known/`, one file per app; a list only shrinks, and the run fails when a listed fault is gone but still listed. A run that fails prints a `LAYOUT-FOUND` line per app with its current keys.
+
+The full-size iPhone pictures are in the run's `layout-*` artifacts. Passing is not enough: open the picture of every screen you changed. It is a simulated phone: it has no notch and no real Safari bars.
+
 ## Audits (report-only)
 
 The `audits` job in `ci.yml` runs `scripts/audits.mjs` for the same apps as the basics check: unslop-anything over the source (version pinned in the script; rules listed in `scripts/unslop-known.json` are counted as known noise) and Lighthouse, mobile and desktop, against each app under `wrangler dev --local` (performance, accessibility, best practices, SEO, LCP, CLS, TBT; budgets in `scripts/audit-budgets.json`). Results are in the job summary and the `audits-*` artifacts. The job is not part of `test` and is `continue-on-error`, so it never blocks a merge.
@@ -163,7 +169,7 @@ Two workflows run entirely on GitHub, so nothing depends on anyone's computer.
   - A PR whose changed files all sit inside `games/<app>/` or `sites/<app>/` (docs, root `.md` files and the deploy workflows aside) runs the browser checks for those apps only. Any other change (packages/, scripts/, `ci.yml`, root files) runs them on every app. Editing a deploy workflow does not make every app run.
   - npm (`~/.npm`) and the Playwright browsers (`~/.cache/ms-playwright`, keyed on the Playwright version) are cached.
   - CI can also be started on a branch by hand or by a workflow, with `base` set to the commit it was cut from. A pull request opened by a workflow does not start CI by itself, so **Over the Line data refresh** (`.github/workflows/over-the-line-refresh.yml`, every morning) does this, waits for `test`, then merges and starts the deploy.
-- **Deploy on merge** (`.github/workflows/deploy-on-merge.yml`): when a change lands on `main`, each game folder it changed (and the hub) is tested, deployed and checked live at its own address. Merging the pull request is the approval. Games run in parallel and one app's failure does not stop the others.
+- **Deploy on merge** (`.github/workflows/deploy-on-merge.yml`): when a change lands on `main`, each game folder it changed (and the hub) is tested, deployed and checked live at its own address. An app built from a changed shared file (`packages/`, `scripts/i18n`, `scripts/stamp-assets.mjs`) is redeployed too (`scripts/deploy-apps.mjs`). Merging the pull request is the approval. Games run in parallel and one app's failure does not stop the others.
 - Sites with a `wrangler.jsonc` deploy on merge too (battles, nyc-trains, over-the-line, promise-tracker, sites-hub). Not covered on purpose: Mafia Night (its own workflow with a live smoke test, which also runs on merge) and reelmap (`wrangler.toml`, needs its own decision). The manual **Deploy game**, **Deploy hub** and **Deploy site** workflows still work for a redeploy.
 - A failed live check turns the run red. It does not roll back; redeploy the last good commit from the Actions tab.
 - Every game with rooms then gets a room check (`scripts/room-smoke.mjs`): it makes a room and seats a host and a guest on each of the game's addresses, old ones included. The deployed game's check fails its own deploy, and a last step checks every game with rooms, so a room that broke anywhere turns the run red. Mafia Night's workflow runs the same check. To run it by hand: `node scripts/room-smoke.mjs --all`.

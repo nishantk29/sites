@@ -647,6 +647,8 @@ Reused code, fonts and data:
 - [Abril Fatface (typeface for Chelsea headings)](https://fontsource.org/fonts/abril-fatface), SIL Open Font License 1.1. Files: `public/fonts/abril-fatface-400.woff2`, `public/fonts/abril-fatface-OFL.txt`
 - [Alfa Slab One (typeface for Liverpool headings)](https://fontsource.org/fonts/alfa-slab-one), SIL Open Font License 1.1. Files: `public/fonts/alfa-slab-one-400.woff2`, `public/fonts/alfa-slab-one-OFL.txt`
 - [Yeseva One (typeface for Manchester City headings)](https://fontsource.org/fonts/yeseva-one), SIL Open Font License 1.1. Files: `public/fonts/yeseva-one-400.woff2`, `public/fonts/yeseva-one-OFL.txt`
+- [Arvo (typeface for Manchester United headings)](https://fontsource.org/fonts/arvo), SIL Open Font License 1.1. Files: `public/fonts/arvo-700.woff2`, `public/fonts/arvo-OFL.txt`
+- [Old Standard TT (typeface for Tottenham headings)](https://fontsource.org/fonts/old-standard-tt), SIL Open Font License 1.1. Files: `public/fonts/old-standard-tt-700.woff2`, `public/fonts/old-standard-tt-OFL.txt`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 

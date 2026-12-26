@@ -158,3 +158,52 @@ ${rect(-2400, 494, 6000, 4, 'mr-line')}
 ${many(70, (i) => `<path d="M${(i * 137) % 1200} ${50 + ((i * 89) % 400)}l-9 26" class="mr-rain"/>`)}
 </svg>`;
 }
+
+// Old Trafford beside the railway: Leitch's long stand with its row of gables, and an engine going past behind it.
+const otHeads = (x, y, cols, rows) => many(rows, (r) => many(cols, (c) => `<circle cx="${x + c * 21 + (r % 2) * 10}" cy="${y + r * 22}" r="5" class="u-head${(c * 3 + r * 5) % 4 === 0 ? ' u-head--red' : ''}"/>`));
+const wheel = (x, r) => `<circle cx="${x}" cy="${232 - r}" r="${r}" class="u-engine"/><circle cx="${x}" cy="${232 - r}" r="${r / 3}" class="u-brass"/>`;
+const train = `${rect(-2400, 232, 6000, 6, 'u-engine')}
+<circle cx="262" cy="96" r="26" class="u-smoke"/><circle cx="216" cy="76" r="34" class="u-smoke"/><circle cx="160" cy="62" r="24" class="u-smoke"/>
+${rect(196, 166, 120, 42, 'u-engine', 20)}${rect(284, 122, 22, 48, 'u-engine')}${rect(278, 116, 34, 10, 'u-brass')}${rect(128, 134, 74, 74, 'u-engine', 4)}${rect(142, 148, 34, 28, 'u-sky')}${rect(196, 180, 120, 5, 'u-brass')}
+${wheel(160, 24)}${wheel(226, 20)}${wheel(284, 20)}
+${[0, 1].map((i) => rect(-4 - i * 132, 158, 124, 52, 'u-wall', 8) + many(3, (j) => rect(8 - i * 132 + j * 38, 168, 26, 20, 'u-sky')) + wheel(22 - i * 132, 14) + wheel(94 - i * 132, 14)).join('')}`;
+
+// White Hart Lane: a gas lamp on the High Road and a long stand with a timbered gable. No cockerel, which is the badge.
+export function whiteHartLane(label) {
+  const window_ = (x) => rect(x, 436, 30, 40, 't-glass') + rect(x + 13.5, 436, 3, 40, 't-post') + rect(x, 454, 30, 3, 't-post');
+  return `<svg class="stand" viewBox="0 40 1200 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
+${rect(-2400, -1000, 6000, 1600, 't-sky')}
+${rect(360, 262, 700, 26, 't-roof')}
+${rect(370, 288, 680, 132, 't-shade')}
+${many(96, (i) => `<circle cx="${384 + (i % 32) * 21 + (Math.floor(i / 32) % 2) * 9}" cy="${328 + Math.floor(i / 32) * 30}" r="7" class="t-head${i % 3 ? ' t-head--white' : ''}"/>`)}
+${many(8, (i) => rect(370 + i * 96, 288, 8, 132, 't-post'))}
+${rect(360, 420, 700, 68, 't-wall')}${many(12, (i) => window_(388 + i * 56))}
+<path d="M570 288l140-140 140 140z" class="t-plaster"/>
+<path d="M570 288l140-140 140 140M614 288v-44M662 288v-92M710 288V160M758 288v-92M806 288v-44M596 262h228M640 218h140" class="t-beam"/>
+<path d="M556 292l154-154 154 154" class="t-eave"/>
+${rect(-2400, 488, 6000, 82, 't-grass')}
+${many(30, (i) => rect(-2400 + i * 200, 488, 100, 82, 't-grass2'))}
+${rect(-2400, 496, 6000, 4, 't-line')}
+<circle cx="190" cy="214" r="92" class="t-glow"/>
+${rect(184, 250, 12, 238, 't-iron')}${rect(168, 468, 44, 20, 't-iron', 4)}${rect(156, 252, 68, 8, 't-iron', 3)}
+<path d="M168 192h44l-10 50h-24z" class="t-light"/>
+<path d="M168 192h44l-10 50h-24zM190 192v50M160 192l30-26 30 26z" class="t-frame"/>
+</svg>`;
+}
+
+export function oldTrafford(label) {
+  return `<svg class="stand" viewBox="0 40 1200 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
+${rect(-2400, -1000, 6000, 1600, 'u-sky')}
+${train}
+${many(5, (i) => `<path d="M${350 + i * 140} 262l70-84 70 84z" class="u-roof"/><path d="M${388 + i * 140} 262l32-40 32 40z" class="u-ridge"/>`)}
+${rect(340, 258, 720, 26, 'u-roof')}${rect(340, 280, 720, 6, 'u-post')}
+${rect(350, 286, 700, 154, 'u-shade')}
+${otHeads(366, 310, 32, 6)}
+${many(8, (i) => rect(350 + i * 99, 286, 8, 154, 'u-post'))}
+${rect(350, 440, 700, 46, 'u-wall')}${many(14, (i) => rect(372 + i * 49, 452, 18, 34, 'u-shade', 9))}
+${rect(-2400, 486, 6000, 6, 'u-post')}
+${rect(-2400, 492, 6000, 78, 'u-grass')}
+${many(30, (i) => rect(-2400 + i * 200, 492, 100, 78, 'u-grass2'))}
+${rect(-2400, 498, 6000, 4, 'u-line')}
+</svg>`;
+}
