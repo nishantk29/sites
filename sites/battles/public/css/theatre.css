@@ -3,7 +3,7 @@
    one-row header, short footer. A battle sets --deep (its darkest colour), --gold, --accent and --battle-font in its own
    stylesheet. */
 /* One row, one solid band in the site's deep colour: the name in the battle's own face, and one menu button. */
-body .nk-top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; border: 0; background: var(--deep); --ink: #f6e9d4; --bg: var(--deep); color: #f6e9d4; }
+body .nk-top { position: absolute; left: 0; right: 0; top: 0; z-index: 3; border: 0; box-shadow: none; background: var(--deep); --ink: #f6e9d4; --bg: var(--deep); color: #f6e9d4; }
 body .nk-top a, body .nk-top button { color: #f6e9d4; }
 body .nk-top__name { font-family: var(--battle-font); font-size: 22px; font-weight: 400; }
 body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #f6e9d4; }

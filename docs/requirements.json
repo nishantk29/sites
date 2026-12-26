@@ -2433,10 +2433,10 @@
     },
     {
       "id": "R-272",
-      "rule": "Glass header and footer on every site, a different kind of glass for each",
-      "source": "owner ask 2026-12-25",
+      "rule": "No glass: every site has a solid header in its own colour and lettering, and a plain solid footer that matches",
+      "source": "owner ask 2026-12-26 (I like the solid headers better than glass / No glass)",
       "scope": "all",
-      "check": "scripts/glass.test.mjs",
+      "check": "scripts/solid-chrome.test.mjs",
       "status": "enforced",
       "note": ""
     },

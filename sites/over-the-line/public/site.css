@@ -25,7 +25,7 @@
 .nk-top,.nk-foot,.line,.tune,.band{--ink:var(--chalk);--ink-2:var(--chalk-2);--ink-3:var(--chalk-3);--hairline:var(--chalk);--link:var(--chalk);--nk-ground-ink:var(--chalk);color:var(--ink)}
 
 h1,h2,h3,.verdict{font-family:var(--font-display);font-weight:850;line-height:1.02}
-.nk-top,.nk-foot{background:var(--far);--bg:var(--far)}
+.nk-top,.nk-foot{background:var(--far);--bg:var(--far);box-shadow:none}
 .nk-foot .nk-foot__made{font-family:var(--font-display);font-weight:700}
 body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .nk-foot{margin-top:0}

@@ -216,6 +216,7 @@ a {
   --ink-2: #f2f8f8;
   --bg: var(--band);
   border: 0;
+  box-shadow: none;
   background: var(--band);
   color: var(--ink);
 }

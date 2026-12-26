@@ -42,7 +42,7 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
 :root:lang(vi),:root:lang(ha){--font:var(--system);--font-display:var(--system)}
 
 /* Top: the shared one-row bar in the site's yellow, then the search. On the front page the yellow is the first screen. */
-.nk-top{position:static;border:0;background:var(--band);color:var(--band-ink);backdrop-filter:none}
+.nk-top{position:static;border:0;box-shadow:none;background:var(--band);color:var(--band-ink);backdrop-filter:none}
 .nk-top__brand,.nk-top .nk-nav-btn{color:var(--band-ink)}
 .finder{background:var(--band);color:var(--band-ink);padding-bottom:var(--s4)}
 .finder .find{width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
