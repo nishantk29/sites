@@ -131,7 +131,7 @@ function summaryTable() {
     const v = total(m.parts(plant, mk, state));
     return v === null ? NF : `${fmt(v, 2)}${m.estimated(plant, mk) ? ' <span class="est">est.</span>' : ''}`;
   };
-  const rows = Object.entries(data.cases).map(([plant, pc]) => `<tr><th scope="row">${esc(pc.name)}</th>${Object.keys(MARKETS).map((mk) => `<td class="n be">${cell(plant, mk)}</td>`).join('')}</tr>`).join('');
+  const rows = Object.entries(data.cases).map(([plant, pc]) => `<tr><th scope="row">${esc(pc.name).replace(/ (\S+)$/, '&nbsp;$1')}</th>${Object.keys(MARKETS).map((mk) => `<td class="n be">${cell(plant, mk)}</td>`).join('')}</tr>`).join('');
   return `<div class="tw"><table class="dt dt--sum"><caption>Breakeven price in $ per MWh, at the midpoint of the sources with your cost of capital, life and gas&nbsp;price.</caption><thead><tr><th scope="col">Plant type</th>${Object.values(MARKETS).map((n) => `<th scope="col" class="n">${esc(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="note scroll-hint">Scroll sideways to see all eight markets.</p>${DASH_NOTE}`;
 }
 
