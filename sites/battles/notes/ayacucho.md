@@ -61,6 +61,10 @@ renderer: the figure vertex shader moves the limbs, so a soldier is still one me
   firing (inside a `VOLLEYS` window and region: raise, hold, fire with a flash and recoil, lower, reload, each man on his
   own offset so the fire ripples), serving a gun (recoil and flash). A man who is hit is thrown, his knees go and he falls
   forwards or backwards (a horse rolls on its side), and he loses his paint as before.
+- Nobody jumps from one job to the next. `ready` in `drill.js` works out once, for every tenth of a second, how fast each unit walks
+  and which way it faces, and whether it charges, runs or fires, each eased over about half a second; `stance` mixes the poses by those numbers,
+  and a man who is hit falls from the stance he was in (`f.was`). Units march through the points of their way (`through` in `battle.js`)
+  and halt only where two points stand in one place. Two tests hold limbs, headings and speeds to believable ones near the reader.
 - Ragged lines: each man sets off and stops up to a third of a second after his neighbour, stands a little out of true,
   and is a few per cent taller or shorter, in a slightly different shade of coat.
 - Officers (bicorne, sabre), drummers and standard-bearers walk with each battalion. They are carvings for the eye and

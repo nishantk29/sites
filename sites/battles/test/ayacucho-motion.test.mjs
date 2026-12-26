@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildArmy, place, poseAt } from '../public/js/engine/timeline.js';
-import { UNITS, DURATION } from '../public/js/ayacucho/battle.js';
-import { pathTable, pathAt, gait, drill, fall, FIRE, CYCLE } from '../public/js/ayacucho/drill.js';
+import { UNITS, DURATION, MOMENT } from '../public/js/ayacucho/battle.js';
+import { eyeAt } from '../public/js/ayacucho/views.js';
+import { pathTable, pathAt, gait, drill, fall, ready, spot, stance, FIRE, CYCLE } from '../public/js/ayacucho/drill.js';
 import { house, tree, trodden, sideOf, roundFarm, FARM } from '../public/js/ayacucho/country.js';
 import { closeSoldier, closeMount } from '../public/js/ayacucho/carving.js';
 import { footSoldier, lowSoldier, lowMount, mount, fieldGun, tuft, maguey, rock, tent, flagCloth, LIMB, FLOATS } from '../public/js/ayacucho/figures.js';
@@ -136,4 +137,41 @@ test('no tree is left standing where a battalion marches', () => {
   const over = trodden(army), p = poseAt(unit('centro').keys, 25);
   assert.ok(over(p.x, p.z), 'the middle of the road Valdés takes');
   assert.ok(!over(-60, 40), 'the edge of the field');
+});
+
+test('nobody near the reader jumps from one pose to another: he turns, falls in, levels his musket and is hit over several frames', () => {
+  // The most each thing may change in a thirtieth of a second. `axis` is the way a man falls, which only shows once he is falling.
+  const most = { x: 0.2, z: 0.2, ground: 0.25, spin: 0.22, axis: 0.6, leg: 0.12, swing: 0.15, weapon: 0.35, arm: 0.35, right: 0.4, tilt: 0.12, bend: 0.2, y: 0.06, step: 0.9 };
+  const men = buildArmy(UNITS, 1824); let was = new Map(), seen = 0;
+  for (const u of men) ready(u, DURATION);
+  for (let t = 0; t < DURATION; t += 1 / 30) {
+    if (t >= MOMENT.from && t < MOMENT.to) { was = new Map(); continue; } // the close-up covers it
+    const e = eyeAt(t, men), now = new Map();
+    for (const u of men) u.figures.forEach((f, i) => {
+      const m = spot(u, f, t, t, {}); if (Math.hypot(m.x - e.x, m.z - e.z) > 16) return;
+      stance(u, f, t, t, m); now.set(`${u.id} man ${i}`, m); seen++;
+    });
+    for (const [id, b] of now) {
+      const a = was.get(id); if (!a) continue;
+      for (const k in most) {
+        if (k === 'axis' && Math.abs(b.tilt) < 0.12) continue;
+        const by = k === 'spin' || k === 'axis' ? Math.acos(Math.min(1, Math.cos(a[k] - b[k]))) : Math.abs(a[k] - b[k]);
+        assert.ok(by <= most[k], `${id} at ${t.toFixed(2)} s: ${k} changes by ${by.toFixed(2)} at once`);
+      }
+    }
+    was = now;
+  }
+  assert.ok(seen > 1e5, 'the reader stands among the men');
+});
+
+test('units march through the points of their way: every point is reached, none is overshot, and nobody halts at one or sprints on foot', () => {
+  for (const u of army) u.keys.forEach((key, i) => {
+    const at = poseAt(u.keys, key.t), next = u.keys[i + 1], last = u.keys[i - 1];
+    for (const f of ['x', 'z', 'w', 'd', 'a']) assert.ok(Math.abs(at[f] - key[f]) < 1e-9, `${u.id} at ${key.t}`);
+    if (!next) return;
+    for (let k = 0.05; k < 1; k += 0.05) { const p = poseAt(u.keys, key.t + (next.t - key.t) * k); for (const f of ['x', 'z', 'w', 'd']) assert.ok(p[f] >= Math.min(key[f], next[f]) - 1e-9 && p[f] <= Math.max(key[f], next[f]) + 1e-9, `${u.id} ${f} after ${key.t}`); }
+    const pace = (a, b) => (b.x - a.x) / Math.max(0.1, b.t - a.t);
+    if (last && pace(last, key) * pace(key, next) > 0.05) { const a = poseAt(u.keys, key.t - 0.05), b = poseAt(u.keys, key.t + 0.05); assert.ok(Math.hypot(a.x - b.x, a.z - b.z) > 0.01, `${u.id} halts at ${key.t}`); }
+    if (u.kind === 'foot') assert.ok(Math.hypot(next.x - key.x, next.z - key.z) / (next.t - key.t) < 5, `${u.id} sprints from ${key.t}: ${(Math.hypot(next.x - key.x, next.z - key.z) / (next.t - key.t)).toFixed(1)}`);
+  });
 });

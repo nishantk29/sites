@@ -67,14 +67,20 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
       el.firstChild.textContent = u.label;
       el.lastChild.textContent = u.who || '';
       labelBox.append(el);
-      return { u, el };
+      // Everyone who falls, in order, so that counting who is left does not go through the whole army in every frame.
+      return { u, el, lost: u.figures.map((f) => f.falls).filter(Number.isFinite).sort((a, b) => a - b), size: null, push: null };
     });
+    // Sizes are asked of the page once and kept: asking in every frame makes it lay itself out in every frame.
+    let stageW = 0, stageH = 0;
+    const forget = () => { for (const tag of tags) tag.size = null; dirty = true; };
+    document.fonts?.ready.then(forget); document.fonts?.addEventListener?.('loadingdone', forget);
 
     function resize() {
       // Heavier art asks for fewer points to draw, so that it keeps moving smoothly on a phone.
       const r = Math.min(scene.maxRatio || 2, devicePixelRatio || 1);
-      canvas.width = Math.round(stage.clientWidth * r);
-      canvas.height = Math.round(stage.clientHeight * r);
+      stageW = stage.clientWidth; stageH = stage.clientHeight; forget();
+      canvas.width = Math.round(stageW * r);
+      canvas.height = Math.round(stageH * r);
       shift = Number(getComputedStyle(stage).getPropertyValue('--picture-shift')) || 0;
       lift = Number(getComputedStyle(stage).getPropertyValue('--picture-lift')) || 0;
       dirty = true;
@@ -118,26 +124,24 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
     }
 
     function label(m) {
-      const w = stage.clientWidth, h = stage.clientHeight;
-      const placed = [];
-      const focus = CHAPTERS[chapterAt(CHAPTERS, t)].focus;
-      for (const { u, el } of tags) {
-        const pose = poseAt(u.keys, t);
-        const left = u.figures.filter((f) => f.falls > t).length / u.figures.length;
-        const named = names.checked && left > (scene.nameAt ? 0 : 0.3) && (!focus || focus.includes(u.id));
+      const w = stageW, h = stageH, placed = [], focus = CHAPTERS[chapterAt(CHAPTERS, t)].focus;
+      for (const tag of tags) {
+        const { u, el, lost } = tag;
+        let gone = 0; while (gone < lost.length && lost[gone] <= t) gone++;
+        const left = 1 - gone / u.figures.length, named = names.checked && left > (scene.nameAt ? 0 : 0.3) && (!focus || focus.includes(u.id));
         // A scene whose places are not those of the map says itself where a name goes, or null for a unit out of the picture.
-        const spot = named && scene.nameAt ? scene.nameAt(u, t) : null, x0 = spot ? spot[0] : pose.x + u.tag[0], z0 = spot ? spot[2] : pose.z + u.tag[1];
+        const spot = named && scene.nameAt ? scene.nameAt(u, t) : null, pose = named && !spot ? poseAt(u.keys, t) : null, x0 = spot ? spot[0] : named ? pose.x + u.tag[0] : 0, z0 = spot ? spot[2] : named ? pose.z + u.tag[1] : 0;
         const high = !named || (scene.nameAt && !spot) ? null : spot ? spot[1] : scene.nameHeight ? scene.nameHeight(u, x0, z0) : 3;   // null: a scene may leave a unit unnamed
         const p = high !== null && project(m, x0, high, z0);
-        const shown = p && p[0] > 0.02 && p[0] < 0.98 && p[1] > 0.04 && p[1] < 0.97;
-        el.hidden = !shown;
-        if (!shown) continue;
-        const bw = el.offsetWidth, bh = el.offsetHeight;
-        let x = Math.min(w - bw - 4, Math.max(4, p[0] * w - bw / 2));
-        let y = p[1] * h - bh;
-        y = clearOf(placed, { x, y, w: bw, h: bh });
+        const shown = Boolean(p && p[0] > 0.02 && p[0] < 0.98 && p[1] > 0.04 && p[1] < 0.97);
+        if (el.hidden === shown) el.hidden = !shown;
+        if (!shown) { tag.push = null; continue; }
+        const [bw, bh] = tag.size ??= [el.offsetWidth, el.offsetHeight];
+        const x = Math.min(w - bw - 4, Math.max(4, p[0] * w - bw / 2)), own = p[1] * h - bh, y = clearOf(placed, { x, y: own, w: bw, h: bh });
         placed.push({ x, y, w: bw, h: bh });
-        el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+        // A name that has to step out of another's way slides there while the battle runs.
+        tag.push = tag.push === null || !playing ? y - own : tag.push + (y - own - tag.push) * 0.15;
+        el.style.transform = `translate(${Math.round(x)}px, ${Math.round(own + tag.push)}px)`;
       }
     }
 
