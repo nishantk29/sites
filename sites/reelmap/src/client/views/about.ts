@@ -9,7 +9,7 @@ function section(id: string, title: string, ...body: Child[]): HTMLElement {
 const howItWorks = () =>
   section(
     'how',
-    'How it works',
+    'Three steps',
     h(
       'ol',
       { class: 'steps' },

@@ -83,10 +83,11 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
   let status: HTMLElement | null = null;
 
   if (q) {
-    status = h('p', { class: 'page-status', role: 'status' }, 'Searching…');
+    // The heading over the posters says the same, so this line is for screen readers only.
+    status = h('p', { class: 'sr-only', role: 'status' }, 'Searching…');
     const results = h('section', { class: 'block', 'aria-labelledby': 'results-h' });
-    const title = () => h('h2', { id: 'results-h', class: 'section-h' }, `Results for "${q}"`);
-    clear(results, title(), skeletonGrid(6));
+    const title = (text: string) => h('h2', { id: 'results-h', class: 'section-h' }, text);
+    clear(results, title(`Looking for “${q}”`), skeletonGrid(6));
     below.push(results);
     api
       .search(q, ctrl.signal)
@@ -94,14 +95,14 @@ export function renderHome(main: HTMLElement, route: Route): () => void {
         status!.textContent = items.length ? `${items.length} ${items.length === 1 ? 'title' : 'titles'} found.` : 'No titles found.';
         clear(
           results,
-          title(),
-          items.length ? titleGrid(items, 'results-grid') : h('p', { class: 'empty' }, 'Nothing matches. Check the spelling, or try the original title or the release year.'),
+          title(items.length ? `${items.length} ${items.length === 1 ? 'title' : 'titles'} for “${q}”` : `Nothing found for “${q}”`),
+          items.length ? titleGrid(items, 'results-grid') : h('p', { class: 'lede' }, 'Check the spelling, or try the original title.'),
         );
       })
       .catch((err: Error) => {
         if (err.name === 'AbortError') return;
         status!.textContent = "Search isn't working right now.";
-        clear(results, title(), h('p', { class: 'empty' }, "Search isn't working right now. Try again in a moment."));
+        clear(results, title("Search isn't working right now"), h('p', { class: 'lede' }, 'Check your connection, then search again.'));
       });
   } else {
     below.push(recentSection());
