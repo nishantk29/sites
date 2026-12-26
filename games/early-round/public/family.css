@@ -254,7 +254,9 @@
 .f-std .f-btn--primary,.f-std .f-btn--secondary{border-color:var(--f-ink)}
 .f-std .f-btn--secondary{color:var(--f-ink)}
 .f-std .f-btn--danger{color:var(--f-danger-ink);border-color:var(--f-danger-ink)}
-.f-std .f-btn[aria-pressed="true"]{background:var(--f-ink);border-color:var(--f-ink);color:var(--f-bg)}
+/* a chosen option: the game's accent with an ink outline. The main button is solid ink, so the two never look alike. */
+.f-std .f-btn:is([aria-pressed],[aria-checked],[aria-selected],[aria-current]){border:var(--f-border) solid transparent}
+.f-std .f-btn:is([aria-pressed="true"],[aria-checked="true"],[aria-selected="true"],[aria-current="page"]){background:var(--f-accent);border-color:var(--f-ink);color:var(--f-on-accent);text-decoration:none}
 
 /* card: a box (.f-box) or the page's one hero (.f-hero) with standard padding and spacing inside: class="f-box f-card". */
 .f-card{box-sizing:border-box;padding:var(--f-s4);display:grid;gap:var(--f-s3);align-content:start;min-width:0}
@@ -266,7 +268,8 @@
 .f-field{display:grid;gap:var(--f-s2);min-width:0}
 .f-input,.f-select,.f-textarea{box-sizing:border-box;width:100%;min-height:var(--f-btn-h);padding:0 var(--f-s4);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font:400 var(--f-fs-md)/1.2 var(--f-ui-font);box-shadow:none;-webkit-appearance:none;appearance:none}
 .f-textarea{padding:var(--f-s3) var(--f-s4);min-height:6rem;line-height:1.4;resize:vertical}
-.f-select{-webkit-appearance:menulist;appearance:auto;padding-right:var(--f-s3)}
+/* one dropdown: the arrow is drawn in the text colour, so it follows light and dark by itself */
+.f-select,.f-std select{-webkit-appearance:none;appearance:none;padding-right:var(--f-s7);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:7px 7px;background-position:right calc(var(--f-s4) + 7px) center,right var(--f-s4) center;background-repeat:no-repeat}
 .f-input::placeholder{color:var(--f-muted)}
 .f-input[aria-invalid="true"],.f-select[aria-invalid="true"]{border-color:var(--f-danger-ink)}
 .f-error-text{color:var(--f-danger-ink);font-size:var(--f-fs-sm);font-weight:700;margin:0}
@@ -290,7 +293,7 @@
 .f-seg__opt{flex:1 1 0;position:relative;display:grid;place-items:center;min-height:var(--f-btn-h);padding:0 var(--f-s3);font-size:var(--f-fs-sm);font-weight:700;text-align:center;cursor:pointer}
 .f-seg__opt + .f-seg__opt{border-left:var(--f-border) solid var(--f-ink)}
 .f-seg__opt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.f-seg__opt:has(input:checked){background:var(--f-ink);color:var(--f-bg)}
+.f-seg__opt:has(input:checked){background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .f-seg__opt:has(input:focus-visible){outline:3px solid var(--f-ink);outline-offset:-6px}
 
 /* help text: a short line under a control, with an optional "?" toggle for the longer explanation (no JavaScript). */
@@ -337,12 +340,12 @@
 /* rules and FAQ page template: one narrow column, short grouped lists, one <details> per question. */
 .f-faq{display:grid;gap:var(--f-s3)}
 /* setup: optional fields (names, skins) tucked under one disclosure so the common case fits a phone without scrolling */
-.f-more{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset)}
-.f-more > summary{display:flex;align-items:center;gap:var(--f-s2);min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s4);font-weight:700;cursor:pointer;list-style:none}
+.f-more{border:0}
+.f-more > summary{display:flex;align-items:center;gap:var(--f-s2);min-height:var(--f-btn-h);padding:var(--f-s2) 0;font-weight:700;cursor:pointer;list-style:none}
 .f-more > summary::-webkit-details-marker{display:none}
 .f-more > summary::after{content:"+";margin-left:auto;font-size:var(--f-fs-lg);line-height:1}
 .f-more[open] > summary::after{content:"\2212"}
-.f-more > :not(summary){margin:0;padding:0 var(--f-s4) var(--f-s4)}
+.f-more > :not(summary){margin:0;padding:0 0 var(--f-s4)}
 .f-faq details{border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg)}
 .f-faq summary{display:flex;align-items:center;min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s4);font-weight:700;cursor:pointer}
 .f-faq details > :not(summary){margin:0;padding:0 var(--f-s4) var(--f-s4);font-size:var(--f-fs-body);line-height:var(--f-lh-body)}

@@ -28,7 +28,7 @@ body.f-std{--f-band:#3A0F08}
 .tt-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
 .tt-btn{min-height:52px;min-width:44px;padding:0 var(--f-s3);white-space:normal}
 .tt-tabs .tt-btn{padding:0 var(--f-s1)}
-.f-std .tt-tabs .f-btn--secondary,.f-std .tt-sheet .f-btn--secondary:not(:disabled):not([aria-pressed="true"]){text-decoration:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
+.f-std .tt-tabs .f-btn--secondary:not([aria-current]),.f-std .tt-sheet .f-btn--secondary:not(:disabled):not([aria-pressed="true"]){text-decoration:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .tt-side,.tt-main{display:grid;gap:var(--f-s3);align-content:start;min-width:0}
 .tt-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
 .tt-label{display:grid;gap:var(--f-s2);font-size:var(--f-fs-small)}

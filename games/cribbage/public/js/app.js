@@ -146,7 +146,7 @@ function paintLevels(box) {
   box.replaceChildren(
     h('p', { class: 'f-text cb-level__label', id: 'level-label' }, 'Computer level'),
     h('div', { class: 'cb-level__row', role: 'group', 'aria-labelledby': 'level-label' },
-      ...LEVELS.map((l) => btn(LEVEL_NAMES[l], () => { saveLevel(GAME_KEY, l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
+      ...LEVELS.map((l) => btn(LEVEL_NAMES[l], () => { saveLevel(GAME_KEY, l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
 }
 const levelBox = () => { const box = h('div', { class: 'cb-level' }); paintLevels(box); return box; };
 

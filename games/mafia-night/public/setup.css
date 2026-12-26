@@ -247,7 +247,6 @@ html[data-shell="host"] .night-progress{position:relative!important;width:min(va
 /* the day vote on each phone */
 .now-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(8rem,100%),1fr));width:100%;gap:var(--f-s2);margin-top:var(--f-s4);max-width:36rem}
 .now-picks .f-btn{width:100%;padding-inline:var(--f-s2);min-height:var(--f-btn-h);overflow-wrap:anywhere}
-.f-std .now-picks .f-btn[aria-pressed="true"]{background:var(--f-ink);border-color:var(--f-ink);color:var(--f-bg)}
 .now-tally{list-style:none;margin:var(--f-s3) 0 0;padding:0;display:grid;gap:var(--f-s2)}
 .now-tally li{display:flex;flex-wrap:wrap;gap:var(--f-s2);align-items:baseline;font-size:var(--f-fs-md)}
 .now-count{font-weight:900;font-variant-numeric:tabular-nums}

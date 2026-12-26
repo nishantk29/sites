@@ -42,10 +42,10 @@
 .pd-btn{min-height:52px;min-width:44px;padding:0 var(--f-s4);font-size:17px;font-weight:700;border:2px solid transparent;border-radius:var(--f-r-card);cursor:pointer;box-sizing:border-box;color:var(--f-ink);background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .pd-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-accent)}
 .pd-btn.f-btn--secondary{background:var(--f-bg);color:var(--f-ink)}
-.pd-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
+.pd-btn[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .pd-btn:disabled,.pd-btn.f-btn--primary:disabled{background:var(--f-bg);color:var(--pd-muted);border:3px solid var(--pd-muted);border-style:solid;cursor:not-allowed;opacity:1}
-.pd-btn:focus-visible,.pd-input:focus-visible,.pd-select:focus-visible,.pd-face:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 .pd-btn:not(:disabled):hover{box-shadow:none}
+.pd-btn:focus-visible,.pd-input:focus-visible,.pd-select:focus-visible,.pd-face:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 .pd-btn:not(:disabled):active{transform:translate(1px,1px)}
 .pd-counter{margin:0;font-size:17px;font-weight:700}
 
@@ -198,7 +198,7 @@
 }
 .pd-panel{display:grid;gap:var(--f-s2)}
 .pd-panel p{margin:0}
-.pd-pick[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
+.pd-pick[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .pd-result .pd-opps{width:100%;max-width:40rem}
 
 /* On a phone the town above the hand stays short, so the cards are on screen: each quarter is a name over one line. */

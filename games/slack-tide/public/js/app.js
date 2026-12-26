@@ -127,7 +127,7 @@ const screens = {
     const inputs = [];
     const box = h('div', { class: 'sl-setup' });
     const row = (label, options, key) => h('fieldset', {}, h('legend', {}, label), h('div', { class: 'sl-options' }, options.map(([v, text]) =>
-      btn(text, () => { pick[key] = v; pick.total = Math.max(pick.total, pick.people, 2); paint(); }, pick[key] === v ? 'primary' : 'secondary', { 'aria-pressed': String(pick[key] === v), 'data-key': `${key}-${v}` }))));
+      btn(text, () => { pick[key] = v; pick.total = Math.max(pick.total, pick.people, 2); paint(); }, 'secondary', { 'aria-pressed': String(pick[key] === v), 'data-key': `${key}-${v}` }))));
     const paint = () => {
       const bots = pick.total - pick.people;
       while (inputs.length < pick.people) inputs.push(h('input', { type: 'text', maxlength: 16, autocomplete: 'off', 'aria-label': `Name of player ${inputs.length + 1}`, placeholder: `Player ${inputs.length + 1}` }));
@@ -217,7 +217,7 @@ function tableSize(node) {
   if (status) status.textContent = view.me.host ? 'Everyone in? Tap Start.' : 'The Host starts the game when everyone is in.';
   if (!view.me.host) return;
   status?.before(h('div', { class: 'sl-options', role: 'group', 'aria-label': 'Pools in all' }, h('span', {}, 'Pools'),
-    [2, 3, 4].map((n) => btn(String(n), () => setPools(n), size === n ? 'primary' : 'secondary', { 'aria-pressed': String(size === n), disabled: n < view.lobby.players.length }))));
+    [2, 3, 4].map((n) => btn(String(n), () => setPools(n), 'secondary', { 'aria-pressed': String(size === n), disabled: n < view.lobby.players.length }))));
 }
 
 // The shared lobby cannot send a game's own setting, so this goes to the room with this phone's saved seat.

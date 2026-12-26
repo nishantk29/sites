@@ -102,6 +102,8 @@ test('public/ ships only what is used: no stale font, no theme assets', () => {
 
 test('the chosen level is marked by more than colour', () => {
   assert.match(read('public/js/app.js'), /'aria-pressed': l === game\.level \? 'true' : 'false'/);
-  assert.match(css, /\.ro-levels \.f-btn\[aria-pressed="true"\]\{background:var\(--f-ink\);color:var\(--f-bg\)/);
+  // the kit's chosen look: the accent and an ink outline, which no other button has
+  assert.match(read('public/family.css'), /\.f-std \.f-btn:is\(\[aria-pressed="true"\][^{]*\{background:var\(--f-accent\);border-color:var\(--f-ink\);color:var\(--f-on-accent\)/);
+  assert.doesNotMatch(css, /\.ro-levels \.f-btn\[aria-pressed="true"\]/);
   assert.ok(!/Mastermind/.test(read('public/js/engine.js') + read('public/help.html')));
 });
