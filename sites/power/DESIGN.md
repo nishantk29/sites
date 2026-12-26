@@ -14,7 +14,8 @@ How electricity gets from the plant to your plug, shown as things you can see wo
 | Front page landscape | `#114e40` | `#0b3028` |
 | Reading pages | `#ffffff`, ink `#0f141b` | `#14161a`, ink `#eceae4` |
 
-- The five parts of the site each have a band colour: making `#f8cd74`, moving `#b3d6ea`, keeping it on `#ace0cb`, paying `#f5bfa9`, running `#d9ccf0` (deeper shades in dark).
+- Each of the five parts has one colour, on its front-page band and on every page inside it: making `#f8cd74`, moving `#b3d6ea`, keeping it on `#ace0cb`, paying `#f5bfa9`, running `#d9ccf0` (deeper shades in dark).
+- On the front page's landscape the Play button is `#ffdf70`.
 - The four parts of a price always use the same four colours: capital `#27457a`, fixed `#23867d`, variable `#b98420`, fuel `#c2513a` (lighter in dark).
 
 ## Fonts
