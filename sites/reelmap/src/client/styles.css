@@ -906,7 +906,7 @@ kbd {
 }
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); /* room for "Crunchyroll" beside its badge */
   gap: var(--s3);
   list-style: none;
   margin: 0;
@@ -1065,7 +1065,7 @@ kbd {
     padding-block: var(--s5) 0;
   }
   .setup .hero-words {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: max-content minmax(0, 34rem); /* the words stand beside their title, not a column away */
     align-items: center;
     column-gap: var(--s7);
     max-width: none;

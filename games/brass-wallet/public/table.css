@@ -41,7 +41,8 @@
 .f-std .f-home__mascot{width:100%;max-width:34rem;height:auto;aspect-ratio:6 / 5;margin:0;background:url(/art/table.webp) center / contain no-repeat}
 .f-std .f-home__mascot > *{display:none}
 /* A phone held upright: the picture gives up height so every way to start shows without scrolling. */
-@media (max-width:40rem) and (orientation:portrait){.f-std .f-home__mascot{width:auto;height:21svh}}
+@media (max-width:40rem){.f-std .f-home__mascot{width:auto;height:21svh}}
+@media (max-width:40rem) and (max-height:36rem){.f-std .f-home__mascot{height:16svh}}
 .f-std .f-home__tagline{font-weight:var(--f-w-regular);max-width:34ch}
 .f-std .f-home__facts{justify-content:center;gap:var(--f-s1) var(--f-s5)}
 .f-std .f-home__fact{border:0;background:none;padding:0;color:var(--f-ink);font-weight:var(--f-w-regular)}
