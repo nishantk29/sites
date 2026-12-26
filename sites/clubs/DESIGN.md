@@ -1,10 +1,10 @@
-# The Big Six design
+# Football History design
 
 Read this before changing how the site looks. If a change alters anything here, update this page in the same pull request.
 
 ## The idea
 
-Each club is told from its own past and old ground. Arsenal: cannons and Highbury.
+Football history, told from where it happened. Clubs are the first section, and each club is told from its own past and old ground. Arsenal: cannons and Highbury. Other kinds of history get their own section once there is something to put in it, never an empty "coming soon".
 
 ## Colours
 

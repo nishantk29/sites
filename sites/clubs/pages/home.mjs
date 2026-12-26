@@ -1,13 +1,14 @@
-// The front: the clubs told so far. A new club adds its own pages beside arsenal.mjs and a button here.
+// The front. Clubs are one section; another kind of football history gets a section of its own when there is something in it.
 import { facade, cannon } from './art.mjs';
 
 export default {
   file: 'index.html',
   path: '/',
-  title: 'The Big Six: English club histories',
-  description: 'The histories of England\'s biggest football clubs, told from their own ground and their own times. Arsenal first.',
+  title: 'Football History: stories from the grounds',
+  description: 'Football history told from the grounds where it happened, with sources. It starts with Arsenal and the rivalry with Tottenham.',
   main: `<div class="hero">
-<div class="hero__say"><h1>England’s big six</h1><p class="lead">Each club’s history, told from its own ground. Arsenal comes first, and the other five will follow.</p></div>
+<div class="hero__say"><h1>Football history</h1><p class="lead">Told from the grounds where it happened, with sources on every page.</p></div>
+<h2 class="section-name" id="clubs">Clubs: Arsenal</h2>
 <div class="scene">${facade('An Art Deco stadium front lettered Arsenal Stadium, with floodlights behind it')}<div class="scene__gun">${cannon}</div></div>
 <div class="hero__do"><a class="nk-btn nk-btn--primary" href="/arsenal/">The Arsenal story</a><a class="nk-btn nk-btn--secondary" href="/arsenal/spurs/">Why hate the Spurs?</a></div>
 </div>`,

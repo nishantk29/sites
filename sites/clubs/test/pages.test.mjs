@@ -42,3 +42,7 @@ test('words use curly quotes, and a score or a season never breaks across two li
     assert.doesNotMatch(words, /['"]|\d-\d/, p.file);
   }
 });
+
+test('the site is named for football history, not for six clubs', () => {
+  for (const p of PAGES) assert.doesNotMatch(read(p.file), /big six/i, p.file);
+});
