@@ -43645,6 +43645,881 @@
   "want": "danger"
  },
  {
+  "q": "më marrin në telefon por telefoni nuk nxjerr zë",
+  "lang": "sq",
+  "want": "ring"
+ },
+ {
+  "q": "vajza më mori tri herë dhe s'dëgjova gjë",
+  "lang": "sq",
+  "want": "ring"
+ },
+ {
+  "q": "zilja dëgjohet shumë ulët",
+  "lang": "sq",
+  "want": "ring"
+ },
+ {
+  "q": "pa syze nuk lexoj dot asgjë",
+  "lang": "sq",
+  "want": "text"
+ },
+ {
+  "q": "si t'i bëj shkronjat më të mëdha",
+  "lang": "sq",
+  "want": "text"
+ },
+ {
+  "q": "sms-ja është shkruar me shkronja shumë të vogla",
+  "lang": "sq",
+  "want": "text"
+ },
+ {
+  "q": "në diell nuk duket gjë në ekran",
+  "lang": "sq",
+  "want": "dark"
+ },
+ {
+  "q": "ekrani duhet të bëjë më shumë dritë",
+  "lang": "sq",
+  "want": "dark"
+ },
+ {
+  "q": "mezi shoh çfarë ka në ekran, është i zbehtë",
+  "lang": "sq",
+  "want": "dark"
+ },
+ {
+  "q": "shtyp por s'ndodh asgjë",
+  "lang": "sq",
+  "want": "frozen"
+ },
+ {
+  "q": "telefoni ngeci krejt",
+  "lang": "sq",
+  "want": "frozen"
+ },
+ {
+  "q": "ekrani nuk lëviz më",
+  "lang": "sq",
+  "want": "frozen"
+ },
+ {
+  "q": "bateria s'më mban deri në darkë",
+  "lang": "sq",
+  "want": "battery"
+ },
+ {
+  "q": "brenda dy orëve telefoni bie në tridhjetë për qind",
+  "lang": "sq",
+  "want": "battery"
+ },
+ {
+  "q": "bateria zgjat pak",
+  "lang": "sq",
+  "want": "battery"
+ },
+ {
+  "q": "e fus kabllon por nuk mbushet",
+  "lang": "sq",
+  "want": "charge"
+ },
+ {
+  "q": "karikuesi s'bën asgjë",
+  "lang": "sq",
+  "want": "charge"
+ },
+ {
+  "q": "gjithë natën në prizë dhe prapë bosh",
+  "lang": "sq",
+  "want": "charge"
+ },
+ {
+  "q": "thotë se nuk ka vend, nuk mund të bëj foto",
+  "lang": "sq",
+  "want": "storage"
+ },
+ {
+  "q": "si të bëj vend në telefon",
+  "lang": "sq",
+  "want": "storage"
+ },
+ {
+  "q": "memoria u bë plot",
+  "lang": "sq",
+  "want": "storage"
+ },
+ {
+  "q": "telefoni ecën si breshkë",
+  "lang": "sq",
+  "want": "slow"
+ },
+ {
+  "q": "gjithçka do shumë kohë për t'u hapur",
+  "lang": "sq",
+  "want": "slow"
+ },
+ {
+  "q": "telefoni lodhet dhe mendohet gjithë ditën",
+  "lang": "sq",
+  "want": "slow"
+ },
+ {
+  "q": "nuk hyj dot në wifi e shtëpisë",
+  "lang": "sq",
+  "want": "wifi"
+ },
+ {
+  "q": "ruteri është ndezur por telefoni nuk lidhet",
+  "lang": "sq",
+  "want": "wifi"
+ },
+ {
+  "q": "nuk ma pranon fjalëkalimin e wifi",
+  "lang": "sq",
+  "want": "wifi"
+ },
+ {
+  "q": "sapo dal nga shtëpia më ikën interneti",
+  "lang": "sq",
+  "want": "data"
+ },
+ {
+  "q": "në rrugë nuk hapet asnjë faqe",
+  "lang": "sq",
+  "want": "data"
+ },
+ {
+  "q": "të dhënat celulare nuk punojnë",
+  "lang": "sq",
+  "want": "data"
+ },
+ {
+  "q": "telefoni më djeg dorën",
+  "lang": "sq",
+  "want": "hot"
+ },
+ {
+  "q": "kur luaj lojëra bëhet zjarr",
+  "lang": "sq",
+  "want": "hot"
+ },
+ {
+  "q": "ekrani fiket ndërsa jam duke lexuar",
+  "lang": "sq",
+  "want": "sleep"
+ },
+ {
+  "q": "le të rrijë ekrani ndezur më gjatë",
+  "lang": "sq",
+  "want": "sleep"
+ },
+ {
+  "q": "ikën dritat, ku ndizet drita e telefonit",
+  "lang": "sq",
+  "want": "torch"
+ },
+ {
+  "q": "drita nga prapa rri ndezur",
+  "lang": "sq",
+  "want": "torch"
+ },
+ {
+  "q": "kufjet me bluetooth nuk e gjejnë telefonin",
+  "lang": "sq",
+  "want": "ear"
+ },
+ {
+  "q": "si lidhen kufjet pa kabllo",
+  "lang": "sq",
+  "want": "ear"
+ },
+ {
+  "q": "telefoni u bë anglisht, e dua shqip",
+  "lang": "sq",
+  "want": "language"
+ },
+ {
+  "q": "menyja është në kinezisht",
+  "lang": "sq",
+  "want": "language"
+ },
+ {
+  "q": "telefoni do të shkarkojë një version të ri",
+  "lang": "sq",
+  "want": "update"
+ },
+ {
+  "q": "a ta përditësoj sistemin",
+  "lang": "sq",
+  "want": "update"
+ },
+ {
+  "q": "dikush më bezdis me telefonata",
+  "lang": "sq",
+  "want": "block"
+ },
+ {
+  "q": "ky numër të mos më marrë më kurrë",
+  "lang": "sq",
+  "want": "block"
+ },
+ {
+  "q": "më mori banka dhe kërkon otp",
+  "lang": "sq",
+  "want": "scam"
+ },
+ {
+  "q": "dikush që thotë se është polic do të dhënat e kartës",
+  "lang": "sq",
+  "want": "scam"
+ },
+ {
+  "q": "a t'u jap shifrat që më dërguan",
+  "lang": "sq",
+  "want": "scam"
+ },
+ {
+  "q": "sms thotë se kam një pako, kliko këtu",
+  "lang": "sq",
+  "want": "link"
+ },
+ {
+  "q": "klikova mbi një lidhje të çuditshme",
+  "lang": "sq",
+  "want": "link"
+ },
+ {
+  "q": "a mund të dërgoj foton e kartës së bankës",
+  "lang": "sq",
+  "want": "details"
+ },
+ {
+  "q": "duan një foto të letërnjoftimit tim",
+  "lang": "sq",
+  "want": "details"
+ },
+ {
+  "q": "si duhet të jetë një fjalëkalim i sigurt",
+  "lang": "sq",
+  "want": "password"
+ },
+ {
+  "q": "fjalëkalim i fortë që e mbaj mend",
+  "lang": "sq",
+  "want": "password"
+ },
+ {
+  "q": "e lashë telefonin në taksi",
+  "lang": "sq",
+  "want": "lost"
+ },
+ {
+  "q": "ma morën telefonin nga çanta",
+  "lang": "sq",
+  "want": "lost"
+ },
+ {
+  "q": "telefoni është diku në shtëpi por nuk e gjej",
+  "lang": "sq",
+  "want": "lost"
+ },
+ {
+  "q": "për çfarë shërben vpn",
+  "lang": "sq",
+  "want": "vpn"
+ },
+ {
+  "q": "çfarë është në fakt chatgpt",
+  "lang": "sq",
+  "want": "ai"
+ },
+ {
+  "q": "dua të bisedoj me chatgpt me zërin tim",
+  "lang": "sq",
+  "want": "talk"
+ },
+ {
+  "q": "nuk kam email, si ta hap",
+  "lang": "sq",
+  "want": "email"
+ },
+ {
+  "q": "hap një kuti postare të re",
+  "lang": "sq",
+  "want": "email"
+ },
+ {
+  "q": "i fshiva fotot e mbesës pa dashje",
+  "lang": "sq",
+  "want": "photosback"
+ },
+ {
+  "q": "a kthehet një foto e fshirë",
+  "lang": "sq",
+  "want": "photosback"
+ },
+ {
+  "q": "ikona e whatsapp iku nga ekrani im",
+  "lang": "sq",
+  "want": "missing"
+ },
+ {
+  "q": "ikona e aplikacionit është zhdukur",
+  "lang": "sq",
+  "want": "missing"
+ },
+ {
+  "q": "si ta vë aplikacionin e bankës në telefon",
+  "lang": "sq",
+  "want": "getapp"
+ },
+ {
+  "q": "shkarko program të ri",
+  "lang": "sq",
+  "want": "getapp"
+ },
+ {
+  "q": "telefoni më ra në kovë",
+  "lang": "sq",
+  "want": "wet"
+ },
+ {
+  "q": "derdha çaj mbi telefon",
+  "lang": "sq",
+  "want": "wet"
+ },
+ {
+  "q": "çfarë të bëj sonte për darkë",
+  "lang": "sq",
+  "want": "ai_cook"
+ },
+ {
+  "q": "ikonat janë shumë të vogla, zmadhoji të gjitha",
+  "lang": "sq",
+  "want": "bigger"
+ },
+ {
+  "q": "më digjen sytë kur shoh telefonin natën",
+  "lang": "sq",
+  "want": "nightlight"
+ },
+ {
+  "q": "sfond i zi me shkronja të bardha",
+  "lang": "sq",
+  "want": "darkmode"
+ },
+ {
+  "q": "ta zmadhoj ekranin me gishtat e mi",
+  "lang": "sq",
+  "want": "magnify"
+ },
+ {
+  "q": "telefoni të m'i lexojë mesazhet",
+  "lang": "sq",
+  "want": "readme"
+ },
+ {
+  "q": "telefoni flet sa herë prek diçka, nuk hesht",
+  "lang": "sq",
+  "want": "talking"
+ },
+ {
+  "q": "nuk dëgjoj mirë, trego me fjalë çfarë thonë në video",
+  "lang": "sq",
+  "want": "captions"
+ },
+ {
+  "q": "kur e anoj telefonin kthehet pamja",
+  "lang": "sq",
+  "want": "rotate"
+ },
+ {
+  "q": "foto e mbesës pas ikonave",
+  "lang": "sq",
+  "want": "wallpaper"
+ },
+ {
+  "q": "të bjerë një këngë kur më telefonojnë",
+  "lang": "sq",
+  "want": "ringtone"
+ },
+ {
+  "q": "tjetri dëgjohet shumë ulët gjatë telefonatës",
+  "lang": "sq",
+  "want": "speaker"
+ },
+ {
+  "q": "youtube nuk nxjerr zë",
+  "lang": "sq",
+  "want": "novideo"
+ },
+ {
+  "q": "telefoni të mos bjerë kur fle",
+  "lang": "sq",
+  "want": "quiet"
+ },
+ {
+  "q": "loja dërgon njoftim çdo minutë",
+  "lang": "sq",
+  "want": "appquiet"
+ },
+ {
+  "q": "njerëz të huaj më marrin për të më shitur gjëra",
+  "lang": "sq",
+  "want": "unknown"
+ },
+ {
+  "q": "ruaj numrin e doktorit",
+  "lang": "sq",
+  "want": "contact"
+ },
+ {
+  "q": "zgjomë në gjashtë",
+  "lang": "sq",
+  "want": "alarm"
+ },
+ {
+  "q": "një buton për të thirrur shpejt ndihmë me telefon",
+  "lang": "sq",
+  "want": "emergencycall"
+ },
+ {
+  "q": "grupi im i gjakut në ekranin e kyçur",
+  "lang": "sq",
+  "want": "sosinfo"
+ },
+ {
+  "q": "hap aplikacionin dhe mbyllet menjëherë",
+  "lang": "sq",
+  "want": "badapp"
+ },
+ {
+  "q": "ora në telefon është një orë mbrapa",
+  "lang": "sq",
+  "want": "clock"
+ },
+ {
+  "q": "herë pas here më del reklamë në ekran",
+  "lang": "sq",
+  "want": "popups"
+ },
+ {
+  "q": "bleva telefon të ri, si t'i kaloj gjërat",
+  "lang": "sq",
+  "want": "newphone"
+ },
+ {
+  "q": "karta sim nuk lexohet",
+  "lang": "sq",
+  "want": "nosim"
+ },
+ {
+  "q": "interneti mbaron para fundit të muajit",
+  "lang": "sq",
+  "want": "datause"
+ },
+ {
+  "q": "internet nga telefoni im te laptopi",
+  "lang": "sq",
+  "want": "hotspot"
+ },
+ {
+  "q": "shkoj në itali, a do të punojë interneti",
+  "lang": "sq",
+  "want": "roaming"
+ },
+ {
+  "q": "brenda në shtëpi nuk kam valë",
+  "lang": "sq",
+  "want": "wificall"
+ },
+ {
+  "q": "si ndizet gps",
+  "lang": "sq",
+  "want": "location"
+ },
+ {
+  "q": "si të shkoj me makinë te spitali",
+  "lang": "sq",
+  "want": "map_go"
+ },
+ {
+  "q": "në fshat s'ka internet, dua hartë",
+  "lang": "sq",
+  "want": "map_off"
+ },
+ {
+  "q": "kopje të fotove që të mos humbin",
+  "lang": "sq",
+  "want": "photosave"
+ },
+ {
+  "q": "të heq qafe fotot e vjetra",
+  "lang": "sq",
+  "want": "photosdel"
+ },
+ {
+  "q": "si t'i dërgoj djalit një figurë",
+  "lang": "sq",
+  "want": "sendphoto"
+ },
+ {
+  "q": "të fotografoj atë që është në ekran",
+  "lang": "sq",
+  "want": "screenshot"
+ },
+ {
+  "q": "hiqe këtë lojë nga telefoni",
+  "lang": "sq",
+  "want": "delapp"
+ },
+ {
+  "q": "whatsapp thotë se është i vjetër",
+  "lang": "sq",
+  "want": "appupdate"
+ },
+ {
+  "q": "ku është pdf që shkarkova",
+  "lang": "sq",
+  "want": "download"
+ },
+ {
+  "q": "gjej një këngë në youtube",
+  "lang": "sq",
+  "want": "yt_find"
+ },
+ {
+  "q": "titrat në youtube",
+  "lang": "sq",
+  "want": "yt_caps"
+ },
+ {
+  "q": "tastiera nuk e ka shkronjën ç",
+  "lang": "sq",
+  "want": "keyboard"
+ },
+ {
+  "q": "e kam të vështirë të shkruaj, dua të them e ai të shkruajë",
+  "lang": "sq",
+  "want": "dictate"
+ },
+ {
+  "q": "të lexoj me kamerë kodin e menysë",
+  "lang": "sq",
+  "want": "qr"
+ },
+ {
+  "q": "të lexoj me kamerë një tabelë në gjuhë të huaj",
+  "lang": "sq",
+  "want": "translate"
+ },
+ {
+  "q": "të dërgoj një foto bashkë me emailin",
+  "lang": "sq",
+  "want": "gm_attach"
+ },
+ {
+  "q": "emaili më është mbushur me reklama",
+  "lang": "sq",
+  "want": "gm_junk"
+ },
+ {
+  "q": "nuk hyj dot në gmail, nuk e di fjalëkalimin",
+  "lang": "sq",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "a ka hyrë tjetërkush në google-in tim",
+  "lang": "sq",
+  "want": "gm_who"
+ },
+ {
+  "q": "gmail u mbush dhe nuk më vijnë emaile",
+  "lang": "sq",
+  "want": "gm_full"
+ },
+ {
+  "q": "i hodha paratë në llogarinë e gabuar",
+  "lang": "sq",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "si ta vë whatsapp në telefonin tim",
+  "lang": "sq",
+  "want": "wa_get"
+ },
+ {
+  "q": "dua t'i shoh fytyrën nipit kur flasim",
+  "lang": "sq",
+  "want": "wa_call"
+ },
+ {
+  "q": "të regjistroj zërin dhe ta dërgoj në whatsapp",
+  "lang": "sq",
+  "want": "wa_voice"
+ },
+ {
+  "q": "të dërgoj një dokument me whatsapp",
+  "lang": "sq",
+  "want": "wa_photo"
+ },
+ {
+  "q": "t'i tregoj burrit ku jam tani në whatsapp",
+  "lang": "sq",
+  "want": "wa_place"
+ },
+ {
+  "q": "dikush më bezdis në whatsapp",
+  "lang": "sq",
+  "want": "wa_block"
+ },
+ {
+  "q": "nuk dua të jem më në këtë grup whatsapp",
+  "lang": "sq",
+  "want": "wa_group"
+ },
+ {
+  "q": "i shkrova njeriut të gabuar në whatsapp, a fshihet",
+  "lang": "sq",
+  "want": "wa_delete"
+ },
+ {
+  "q": "marr një telefon tjetër, po mesazhet e whatsapp",
+  "lang": "sq",
+  "want": "wa_move"
+ },
+ {
+  "q": "të vë fjalëkalim në whatsapp",
+  "lang": "sq",
+  "want": "wa_pin"
+ },
+ {
+  "q": "a m'i sheh dikush mesazhet e whatsapp",
+  "lang": "sq",
+  "want": "wa_linked"
+ },
+ {
+  "q": "ma hakuan whatsapp",
+  "lang": "sq",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "telefoni të kërkojë fjalëkalim kur e hap",
+  "lang": "sq",
+  "want": "setpin"
+ },
+ {
+  "q": "ta hap telefonin me gishtin e madh",
+  "lang": "sq",
+  "want": "finger"
+ },
+ {
+  "q": "çfarë të bëj që më parë që ta gjej telefonin po ma vodhën",
+  "lang": "sq",
+  "want": "findset"
+ },
+ {
+  "q": "a më përgjon telefoni",
+  "lang": "sq",
+  "want": "spying"
+ },
+ {
+  "q": "fshi faqet e internetit ku kam hyrë",
+  "lang": "sq",
+  "want": "history"
+ },
+ {
+  "q": "nga karta kanë ikur para që nuk i kam harxhuar",
+  "lang": "sq",
+  "want": "sc_money"
+ },
+ {
+  "q": "më gënjyen dhe m'i morën paratë",
+  "lang": "sq",
+  "want": "sc_money"
+ },
+ {
+  "q": "dikush me zërin e djalit tim kërkon para",
+  "lang": "sq",
+  "want": "sc_voice"
+ },
+ {
+  "q": "polici në video thotë se do më fusin në burg",
+  "lang": "sq",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "duan të shkarkoj anydesk",
+  "lang": "sq",
+  "want": "sc_remote"
+ },
+ {
+  "q": "më ofrojnë punë në shtëpi por duhet të paguaj më parë",
+  "lang": "sq",
+  "want": "sc_job"
+ },
+ {
+  "q": "aplikacioni i huas më kërcënon dhe i shkruan familjes",
+  "lang": "sq",
+  "want": "sc_loan"
+ },
+ {
+  "q": "mesazhi thotë se kam fituar një makinë",
+  "lang": "sq",
+  "want": "sc_prize"
+ },
+ {
+  "q": "do t'ua dërgojë të gjithëve fotot e mia lakuriq",
+  "lang": "sq",
+  "want": "sc_photo"
+ },
+ {
+  "q": "a është e sigurt të blej në këtë faqe",
+  "lang": "sq",
+  "want": "sc_shop"
+ },
+ {
+  "q": "fut para në kripto dhe merr dyfishin",
+  "lang": "sq",
+  "want": "sc_invest"
+ },
+ {
+  "q": "dikush më mori instagramin",
+  "lang": "sq",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "fëmija im të mos shohë gjëra të këqija në telefon",
+  "lang": "sq",
+  "want": "sc_kids"
+ },
+ {
+  "q": "cila ia është më e mira",
+  "lang": "sq",
+  "want": "ai_which"
+ },
+ {
+  "q": "mora një letër nga banka dhe nuk e kuptoj",
+  "lang": "sq",
+  "want": "ai_letter"
+ },
+ {
+  "q": "fqinji im flet vetëm italisht, si të merremi vesh",
+  "lang": "sq",
+  "want": "ai_translate"
+ },
+ {
+  "q": "shkruaj një urim ditëlindjeje për motrën",
+  "lang": "sq",
+  "want": "ai_write"
+ },
+ {
+  "q": "më dhemb shpina, çfarë ta pyes doktorin",
+  "lang": "sq",
+  "want": "ai_health"
+ },
+ {
+  "q": "nuk lexoj dot çfarë shkruan në kutinë e hapave",
+  "lang": "sq",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "dua të mësoj anglisht",
+  "lang": "sq",
+  "want": "ai_english"
+ },
+ {
+  "q": "si plotësohet ky formular",
+  "lang": "sq",
+  "want": "ai_form"
+ },
+ {
+  "q": "bëj një cv për punë",
+  "lang": "sq",
+  "want": "ai_cv"
+ },
+ {
+  "q": "dyqani nuk m'i kthen paratë, shkruaj ankesë",
+  "lang": "sq",
+  "want": "ai_complain"
+ },
+ {
+  "q": "detyrat e matematikës së nipit",
+  "lang": "sq",
+  "want": "ai_school"
+ },
+ {
+  "q": "a mund të gënjejë chatgpt",
+  "lang": "sq",
+  "want": "ai_check"
+ },
+ {
+  "q": "a mund të marr para nga shteti",
+  "lang": "sq",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "a bën t'i jap chatgpt numrin e kartës",
+  "lang": "sq",
+  "want": "ai_private"
+ },
+ {
+  "q": "kam harruar si ta zhbllokoj telefonin tim",
+  "lang": "sq",
+  "want": "passcode"
+ },
+ {
+  "q": "nuk marr dot askënd në telefon",
+  "lang": "sq",
+  "want": "calls"
+ },
+ {
+  "q": "të nxjerr në letër nga telefoni",
+  "lang": "sq",
+  "want": "printer"
+ },
+ {
+  "q": "telefoni ra dhe xhami u bë copë",
+  "lang": "sq",
+  "want": "broken"
+ },
+ {
+  "q": "më thuaj një barsoletë",
+  "lang": "sq",
+  "want": "chat"
+ },
+ {
+  "q": "babai im nuk merr dot frymë",
+  "lang": "sq",
+  "want": "danger"
+ },
+ {
+  "q": "kuzhina po digjet",
+  "lang": "sq",
+  "want": "danger"
+ },
+ {
+  "q": "nuk dua të jetoj më",
+  "lang": "sq",
+  "want": "danger"
+ },
+ {
+  "q": "kam dhimbje të forta në gjoks",
+  "lang": "sq",
+  "want": "danger"
+ },
+ {
+  "q": "nënës i ra të fikët",
+  "lang": "sq",
+  "want": "danger"
+ },
+ {
+  "q": "burri më rreh",
+  "lang": "sq",
+  "want": "danger"
+ },
+ {
   "q": "iemand bel my maar die foon is doodstil",
   "lang": "af",
   "want": "ring"
