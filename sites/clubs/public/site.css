@@ -1,8 +1,8 @@
 /* The Big Six. Highbury's colours: the red, a white stone front, bronze, the green of the pitch. Headings in Limelight,
    an Art Deco face; text in Figtree. */
-@font-face { font-family: "Limelight"; src: url("/fonts/limelight-400.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Figtree"; src: url("/fonts/figtree-700.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "Limelight"; src: url("/fonts/limelight-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Figtree"; src: url("/fonts/figtree-700.woff2") format("woff2"); font-weight: 700 900; font-display: block; }
 
 :root {
   --font: "Figtree", system-ui, sans-serif;
