@@ -60,8 +60,8 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
 .scene__go { display: inline-flex; align-items: center; min-height: 52px; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .scene__go:hover { text-decoration-color: var(--glint, #ffd27c); }
 .scene__words .nk-btn { height: 52px; box-shadow: none; text-decoration: none; text-shadow: none; border-radius: var(--r-button); border-color: #c22f16; background: #c22f16; color: #fff6ea; }
-.plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0 var(--s5); list-style: none; padding: 0; margin: var(--s2) 0 0; } /* even columns, so no plan is left alone on a row */
-.plans a { display: inline-flex; align-items: center; min-height: 44px; color: #f6ead6; text-underline-offset: 5px; }
+.plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: 0 var(--s5); list-style: none; padding: 0; margin: var(--s2) 0 0; } /* even columns, so no plan is left alone on a row */
+.plans a { display: inline-flex; align-items: center; min-height: 44px; color: #f6ead6; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 
 .scene--red-cliffs { --face: "ZCOOL XiaoWei", serif; }
 .scene--cannae { --face: Cinzel, serif; --weight: 700; }
@@ -89,15 +89,30 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
 /* Finding one: strategy, age and place, a map and the list. */
 .find { padding: var(--s7) 0 0; }
 .atlas, .works { width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin: 0 auto; padding: var(--s6) 0 0; }
+.atlas { padding: 0 0 var(--s7); min-height: 100svh; } /* a full screen even when one battle is left, so choosing a filter never makes the page jump */
 .works { padding-bottom: var(--s8); }
 .home .find h2 { font-size: 28px; font-weight: 400; color: var(--pop); }
 .works p { font-family: Alegreya, serif; font-size: 17px; line-height: 1.55; margin: 0; }
 .works .line li { grid-template-columns: minmax(0, 1fr); }
-.atlas__filters { display: grid; gap: var(--s2); margin: var(--s3) 0 var(--s5); }
-/* The filters are words; the one chosen is filled. */
-.chips { display: flex; flex-wrap: wrap; column-gap: var(--s2); }
-.chips .nk-btn { height: 52px; min-width: 44px; padding: 0 var(--s2); box-shadow: none; border: 0; border-radius: var(--r-button); background: transparent; color: var(--ink-2); font-weight: 400; }
-.chips [aria-pressed="true"] { padding: 0 var(--s4); background: var(--pop); color: var(--pop-ink); font-weight: 700; }
+.atlas__filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin: var(--s3) 0 var(--s5); }
+/* The filters are words in three named rows, their left edge on the page's. The one chosen has the colour and a thick line under it,
+   and keeps its weight, so choosing never moves the words beside it. On a phone each row is one line that swipes sideways to the
+   screen's edge, where it fades, so the map and the list stay close under the filters. */
+.filter__name { margin: 0; font-size: 15px; color: var(--ink-3); }
+.chips { display: flex; column-gap: var(--s3); margin-inline: calc(-1 * var(--s2)); }
+@media (max-width: 899px) {
+  .chips { margin-inline: calc(-1 * var(--margin)); padding-inline: calc(var(--margin) - var(--s2)) var(--s7); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    mask-image: linear-gradient(to right, transparent, #000 var(--margin), #000 calc(100% - var(--s7)), transparent); }
+  .chips::-webkit-scrollbar { display: none; }
+}
+.chips .nk-btn { height: 52px; min-width: 44px; padding: 0 var(--s2); flex: none; box-shadow: none; border: 0; border-radius: 0; background: transparent; color: var(--ink-2); font-weight: 600; }
+.chips .nk-btn[aria-pressed="true"] { color: var(--pop); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.chips .nk-btn:not(:disabled):not([aria-disabled="true"]):hover { transform: none; box-shadow: none; color: var(--pop); }
+@media (min-width: 900px) {
+  .atlas__filters { gap: var(--s1); }
+  .chips { flex-wrap: wrap; }
+  .filter { display: grid; grid-template-columns: 6rem minmax(0, 1fr); align-items: baseline; }
+}
 .atlas__panes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4) var(--s6); }
 .atlas__map svg { display: block; width: 100%; aspect-ratio: 2 / 1; overflow: hidden; }
 .land { fill: color-mix(in srgb, var(--ink) 14%, var(--bg)); }
@@ -139,6 +154,12 @@ body .nk-top .nk-nav[popover] a, body .nk-top .nk-nav[popover] button { color: #
   .scene--open .scene__words { padding-top: var(--s8); }
 }
 @media (max-height: 559px) { .scene, .scene--open { min-height: 100svh; } .scene__words { padding-block: var(--s4) var(--s3); } .scene__words h1, .scene__words h2 { font-size: 40px; } }
+
+/* Help and the page for a wrong address: the same header, colours and footer as the front page, the text starting under the bar. */
+.nk-textpage { padding-top: calc(var(--bar-h) + var(--s6)); min-height: 100svh; }
+.nk-textpage h1, .nk-textpage h2 { font-family: var(--battle-font); font-weight: 400; }
+.nk-textpage h2 { color: var(--pop); }
+.nk-textpage .nk-notfound__list { padding: 0; }
 
 /* The footer is short and quiet: one band, the sign-off small in the battle's own face, Credits beside it, and one thin
    rule in the battle's colour. No art. */
