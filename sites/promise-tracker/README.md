@@ -3,8 +3,8 @@
 The public site is City Hall Explained, a guide to who decides what in New York City and what the mayor's plans would take. The promise tracker described further down is kept, with its data and tests, but `src/worker.js` passes the guide to `createApp`, so its pages only forward to the guide.
 
 - Words and sources: `data/guide/` (`outline.json`, `parts/`, `policies/`). `npm run build` bundles them; `test/guide.test.js` fails on a statement with no source.
-- Pages: `src/guide/render.js` writes the words and marks where the gates (`data-gate`), the land (`data-zone`) and a divided cost (`data-share`) are.
-- The river: `public/river.js` draws it (one WebGL shader), `public/guide.js` reads those marks. Without WebGL or JavaScript a flat blue channel stands in and every page still reads in full.
+- Pages: `src/guide/render.js` writes every page. The front page opens with five plain questions, then lists for six plans who has said yes (`data/guide/status.json`). Every page carries the same four-item menu. Nothing needs the drawing to be understood.
+- The river: `public/river.js` draws it (one WebGL shader) down the left of the inside pages, as decoration; `public/guide.js` reads the land (`data-zone`) and a divided cost (`data-share`). Without WebGL or JavaScript a flat blue channel stands in.
 - Look: `public/upstream.css` (colours, type) and `public/guide.css` (layout). The land is coloured by how far upstream a place is: Washington, Albany, State authorities, City Hall, your street. The water rests after 25 seconds without input and does not move under reduced motion.
 
 ## The promise tracker (kept, not shown)

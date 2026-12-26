@@ -1,5 +1,5 @@
 // Keeps line breaks tidy in the pages' own words: dates and numbers stay with what they belong to, and no paragraph ends on
-// one stray word. Lists each section's sources one to a line. node tools/breaks.mjs rewrites the pages; a test runs tidy()
+// one stray word. node tools/breaks.mjs rewrites the pages; a test runs tidy()
 // over them and fails if anything would change.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,18 +33,11 @@ export function tail(html) {
   return `${m[1]}${words.join(' ')} ${third ? `${third}${NB}` : ''}${before}${NB}${last}`;
 }
 
-const sources = (inner) => {
-  const list = inner.replace(/^Source: /, '').replace(/\.$/, '').split(/;\s+(?=<a )/);
-  const one = (s) => s.replace(/ (\([^()<]{1,28}\))/g, (_, p) => ` ${p.replace(/ /g, NB)}`);
-  return `<b>${list.length > 1 ? 'Sources' : 'Source'}</b>${list.map((s) => `<span>${one(s)}</span>`).join('')}`;
-};
-
 export function tidy(page) {
   const from = page.indexOf('<main'), to = page.indexOf('</main>');
   let main = page.slice(from, to);
-  main = main.replace(/<p class="src">(Source: [\s\S]*?)<\/p>/g, (_, s) => `<p class="src">${sources(s)}</p>`);
   main = main.replace(/>([^<]+)</g, (_, t) => `>${tie(t)}<`);
-  main = main.replace(/(<(p|li|figcaption)\b(?![^>]*class="src")[^>]*>)([^\n]*?)(<\/\2>)/g, (all, open, tag, inner, close) => (/<(p|li|ul|ol|div|h\d)\b/.test(inner) ? all : `${open}${tail(inner)}${close}`));
+  main = main.replace(/(<(p|li|figcaption)\b[^>]*>)([^\n]*?)(<\/\2>)/g, (all, open, tag, inner, close) => (/<(p|li|ul|ol|div|h\d)\b/.test(inner) ? all : `${open}${tail(inner)}${close}`));
   return page.slice(0, from) + main + page.slice(to);
 }
 
