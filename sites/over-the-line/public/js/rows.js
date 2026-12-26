@@ -30,6 +30,14 @@ function roll(li, t) {
   });
 }
 
+/** The key on the front page: three balls that lie where a yes, an it depends and a no lie. */
+export function rule(list) {
+  const settle = () => { for (const li of list.children) { const o = lane(li); if (o.r) place(li, o.zero + offset(+li.dataset.t, o), o.r); } };
+  for (const li of list.children) { li.ball = el('canvas', 'ball'); li.ball.setAttribute('aria-hidden', 'true'); li.prepend(li.ball); }
+  let wide = 0;
+  new ResizeObserver(() => { if (list.clientWidth !== wide) { wide = list.clientWidth; settle(); } }).observe(list);
+}
+
 /** Turns a list of links into rows with balls. `ask(claim)` gives the answer; the link stays as the way to the whole of it. */
 export function rows(list, ask) {
   for (const li of list.querySelectorAll('li')) {

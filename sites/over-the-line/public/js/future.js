@@ -1,7 +1,7 @@
 // Claims about how this season ends, answered from 10,000 plays of the matches still to come (public/data/forecast.json).
 import { answer, byChance, chance, count, cap, sn, nth, pct, fix } from './tools.js';
 
-const PLAY = 'Play out the rest of the season and';
+const PLAY = 'In our simulations of the rest of the season,';
 export function future(ctx) {
   const { c, L, P, F, N } = ctx, t = c.t;
   if (!F || c.scope.kind === 'season' || c.scope.kind === 'year' || c.scope.kind === 'range') return null;
@@ -10,9 +10,9 @@ export function future(ctx) {
   const says = (p) => (c.neg ? 1 - p : p);
   const sum = (team, a, b) => F.pos[at(team)].slice(a, b).reduce((x, y) => x + y, 0) / 1000;
   const lead = (p) => ({ verdict: byChance(says(p)), x: says(p), p: says(p) });
-  const finish = (team, from, to, title) => ({ type: 'finish', title, team, probs: F.pos[at(team)], now: L.row(s, team).pos, from, to });
-  const standing = (hi, title = 'The table today') => ({ type: 'table', title, rows: L.table(s).map((r) => ({ t: r.t, n: r.pts, p: r.p })), hi });
-  const hundred = (p, yes, no) => ({ type: 'hundred', title: 'The rest of the season, played 100 times', p, yes, no });
+  const finish = (team, from, to) => ({ type: 'finish', title: `${N(team)} most often finish ${nth(F.pos[at(team)].indexOf(Math.max(...F.pos[at(team)])) + 1)}`, team, probs: F.pos[at(team)], now: L.row(s, team).pos, from, to });
+  const standing = (hi, title = 'Points so far') => ({ type: 'table', title, rows: L.table(s).map((r) => ({ t: r.t, n: r.pts, p: r.p })), hi });
+  const hundred = (p, yes, no) => ({ type: 'hundred', title: `${yes} in ${p > 0 && p < 0.005 ? 'fewer than 1' : pct(p)} of 100 simulated seasons`, p, yes, no });
   const read = (what) => `${cap(what)} in the ${name} season.`;
   const club = c.clubs[0], out = club !== undefined && at(club) < 0;
   const relegation = /\b(relegat\w*|go(ing)? down|goes down|drop|bottom 3|championship|stay(ing)? up|stays up|survive|survival|beat the drop|safe)\b/.test(t);
@@ -82,7 +82,7 @@ export function future(ctx) {
     const ever = L.done.filter((x) => L.down(x).includes(club)).length;
     return answer({ kind: 'future', ...lead(q), say: stay ? `${PLAY} ${N(club)} stay up ${chance(1 - p)}.` : `${PLAY} ${N(club)} go down ${chance(p)}.`, read: read(`${N(club)} ${stay ? 'stay out of' : 'finish in'} the bottom three`), terms: ['relegation', 'forecast'],
       facts: [[1, `They are ${nth(r.pos)} with ${r.pts} points from ${r.p} matches. The bottom three go down.`], [2, ever ? `They have gone down from the Premier League ${ever === 1 ? 'once' : `${ever} times`}.` : 'They have never gone down from the Premier League.'], [3, `They have scored ${r.gf} and let in ${r.ga}.`]],
-      charts: [finish(club, 18, 20, `Where ${N(club)} finish`), standing([club]), hundred(p, 'Go down', 'Stay up')], tries: ['Teams bottom at Christmas always go down', 'Promoted teams always go straight back down'] });
+      charts: [finish(club, 18, 20), standing([club]), hundred(p, `${N(club)} go down`, 'They stay up')], tries: ['Teams bottom at Christmas always go down', 'Promoted teams always go straight back down'] });
   }
   if (saysTitle && (c.future || c.scope.kind === 'now') && !/christmas/.test(t)) {
     const p = sum(club, 0, 1), lead1 = L.table(s)[0], gap = lead1.pts - r.pts, best = Math.max(...F.teams.map((_, i) => F.pos[i][0])), fav = F.teams[F.pos.findIndex((x) => x[0] === best)];
@@ -92,7 +92,7 @@ export function future(ctx) {
         ...(club !== fav ? [[1, `The favourites are ${N(fav)}, who win it ${chance(best / 1000)}.`]] : []),
         ...(gap > 0 ? [[2, back ? `${back === 1 ? 'One champion has' : `${back} champions have`} been ${count(gap, 'point')} or more behind at Christmas since 1992.` : `No champion since 1992 has been ${count(gap, 'point')} behind at Christmas.`]] : []),
         [3, `They have won the Premier League ${L.titles(club).length ? `in ${L.titles(club).length} of 34 seasons` : 'in none of its 34 finished seasons'}.`]],
-      charts: [finish(club, 1, 1, `Where ${N(club)} finish`), standing([club, fav]), hundred(p, `${N(club)} champions`, 'Someone else')], tries: [club === fav ? 'The team top at Christmas always wins the league' : `${N(club)} will finish in the top 4`, `${N(club)} have never won the league`, 'Defence wins titles'] });
+      charts: [finish(club, 1, 1), standing([club, fav]), hundred(p, `${N(club)} champions`, 'Someone else')], tries: [club === fav ? 'The team top at Christmas always wins the league' : `${N(club)} will finish in the top 4`, `${N(club)} have never won the league`, 'Defence wins titles'] });
   }
   // a range of places
   const topN = t.match(/\btop (\d+)\b/), europe = /\b(champions league|ucl)\b/.test(t) ? 4 : /\b(europe|european football|qualify for europe)\b/.test(t) ? 6 : 0, half = /\btop half\b/.test(t) ? 10 : 0, bottomHalf = /\bbottom half\b/.test(t);
@@ -103,7 +103,7 @@ export function future(ctx) {
     const p = sum(club, a - 1, b), word = a === b ? (a === 20 ? 'finish bottom' : `finish ${nth(a)}`) : a === 1 ? `finish in the top ${b}` : a === 11 ? 'finish in the bottom half' : 'finish between 8th and 14th';
     return answer({ kind: 'future', ...lead(p), say: `${PLAY} ${N(club)} ${word} ${chance(p)}.`, read: read(`${N(club)} ${word}`), terms: ['forecast', ...(b === 4 ? ['top four'] : [])],
       facts: [[1, `They are ${nth(r.pos)} with ${r.pts} points from ${r.p} matches.`], ...(europe === 4 ? [[1, 'Fourth place always qualifies for the Champions League. Fifth has too in some seasons, which this answer leaves out.']] : europe ? [[1, 'Places below fifth depend on who wins the cups, so this uses the top six.']] : []), [2, `They have done it in ${L.played(club).filter((x) => x < s && L.row(x, club).pos >= a && L.row(x, club).pos <= b).length} of ${L.played(club).filter((x) => x < s).length} finished Premier League seasons.`]],
-      charts: [finish(club, a, b, `Where ${N(club)} finish`), standing([club]), { type: 'seasons', title: `${N(club)} since 1992`, teams: [club], to: b }], tries: [`${N(club)} will win the league`, `${N(club)} have the best defence in the league`] });
+      charts: [finish(club, a, b), standing([club]), { type: 'seasons', title: `${N(club)} since 1992`, teams: [club], to: b }], tries: [`${N(club)} will win the league`, `${N(club)} have the best defence in the league`] });
   }
   return null;
 }

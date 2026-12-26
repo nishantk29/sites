@@ -55,7 +55,7 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
   <canvas id="cam1" class="cam" role="slider" tabindex="0" aria-label="The ball and the goal line" aria-valuemin="-75" aria-valuemax="62" aria-valuenow="0"></canvas>
   <div class="top__say">
     <h1>Is that football claim true?</h1>
-    <p class="lead">Type a claim about England’s Premier League. Every result since 1992 decides it.</p>
+    <p class="lead">Type a claim about England’s Premier League. Every result since 1992 decides it. If the ball crosses the line, it is true.</p>
     <form class="ask" id="ask1">
       <label for="q1" class="visually-hidden">The claim</label>
       <div class="ask__row"><input id="q1" name="q" type="text" maxlength="160" autocomplete="off" autocapitalize="sentences" enterkeyhint="go" placeholder="City will win the league"><button class="nk-btn nk-btn--primary" type="submit">Check it</button></div>
@@ -65,9 +65,19 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 </section>
 <section class="line line--claims">
   <i class="paint"></i>
-  <p id="call" class="call"></p>
-  <p class="tip">Press a claim to roll its ball.</p>
-  <h2>This season</h2>
+  <h2>How to read the ball</h2>
+  <ul class="rule">
+    <li data-t="1" data-v="yes"><p><b>Yes</b> The ball is over the line.</p><p class="eg"><a href="/?q=Klopp+won+the+league+with+Liverpool">“Klopp won the league with Liverpool.”</a> He did, in 2019/20.</p></li>
+    <li data-t="0.5" data-v="depends"><p><b>It depends</b> The ball is on the line.</p><p class="eg"><a href="/?q=Chelsea+have+won+more+titles+than+Arsenal">“Chelsea have won more titles than Arsenal.”</a> Since 1992, yes. Since 1889, no.</p></li>
+    <li data-t="0" data-v="no"><p><b>No</b> The ball is short of the line.</p><p class="eg"><a href="/?q=Home+advantage+is+a+myth">“Home advantage is a myth.”</a> Home teams win far more often.</p></li>
+  </ul>
+  <div class="board"><div class="in based">
+    <h2>What the answers are based on</h2>
+    <div><h3>The past is counted</h3><p>The site holds every Premier League result since 1992, from free public records. It counts them to check the claim.</p></div>
+    <div><h3>The future is simulated</h3><p>This site’s own program plays the rest of the season 10,000 times. The answer is how often the claim comes true.</p></div>
+    <a class="plain" href="/method/">Sources, and how the simulations work</a>
+  </div></div>
+  <div class="board"><div class="in"><h2>This season</h2><p>Still being played, so these answers come from the simulations. Press a claim and watch its ball.</p></div></div>
   <ul class="rows">
     <li><a href="/?q=Man+United+will+win+the+league">Man United will win the league</a></li>
     <li><a href="/?q=Arsenal+will+win+the+league">Arsenal will win the league</a></li>
@@ -75,49 +85,40 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
     <li><a href="/?q=Ipswich+will+be+relegated">Ipswich will be relegated</a></li>
     <li><a href="/?q=Liverpool+will+finish+above+Man+United">Liverpool will finish above Man United</a></li>
   </ul>
-  <h2>Winning the league</h2>
+  <div class="board"><div class="in"><h2>Winning it and going down</h2><p>What it has taken in every season since 1992.</p></div></div>
   <ul class="rows">
     <li><a href="/?q=The+team+top+at+Christmas+always+wins+the+league">The team top at Christmas always wins the league</a></li>
     <li><a href="/?q=You+need+90+points+to+win+the+league">You need 90 points to win the league</a></li>
-    <li><a href="/?q=Man+United+have+won+the+most+league+titles">Man United have won the most league titles</a></li>
     <li><a href="/?q=Defence+wins+titles">Defence wins titles</a></li>
-  </ul>
-  <h2>Going down</h2>
-  <ul class="rows">
     <li><a href="/?q=Teams+bottom+at+Christmas+go+down">Teams bottom at Christmas go down</a></li>
     <li><a href="/?q=40+points+keeps+you+up">40 points keeps you up</a></li>
     <li><a href="/?q=Promoted+teams+go+straight+back+down">Promoted teams go straight back down</a></li>
-    <li><a href="/?q=Leicester+were+bottom+at+Christmas">Leicester were bottom at Christmas</a></li>
   </ul>
-  <h2>Rivals</h2>
+  <div class="board"><div class="in"><h2>Clubs, players and managers</h2><p>Who did what, from the match records.</p></div></div>
   <ul class="rows">
+    <li><a href="/?q=Man+United+have+won+the+most+league+titles">Man United have won the most league titles</a></li>
     <li><a href="/?q=Arsenal+always+beat+Spurs">Arsenal always beat Spurs</a></li>
-    <li><a href="/?q=Chelsea+have+won+more+titles+than+Arsenal">Chelsea have won more titles than Arsenal</a></li>
     <li><a href="/?q=Man+City+beat+Man+United+6-1">Man City beat Man United 6-1</a></li>
-  </ul>
-  <h2>Players</h2>
-  <ul class="rows">
+    <li><a href="/?q=Leicester+were+bottom+at+Christmas">Leicester were bottom at Christmas</a></li>
     <li><a href="/?q=Kane+has+scored+more+goals+than+Rooney">Kane has scored more goals than Rooney</a></li>
     <li><a href="/?q=Salah+stays+on+the+right+wing">Salah stays on the right wing</a></li>
-    <li><a href="/?q=Salah+scores+against+everyone">Salah scores against everyone</a></li>
-  </ul>
-  <h2>Managers</h2>
-  <ul class="rows">
-    <li><a href="/?q=Klopp+won+the+league+with+Liverpool">Klopp won the league with Liverpool</a></li>
     <li><a href="/?q=Ferguson+won+13+Premier+League+titles">Ferguson won 13 Premier League titles</a></li>
-    <li><a href="/?q=Fergie+time+was+real">Fergie time was real</a></li>
-    <li><a href="/?q=A+new+manager+bounce+is+real">A new manager bounce is real</a></li>
   </ul>
-  <h2>Old sayings</h2>
+  <div class="board"><div class="in"><h2>Things people always say</h2><p>Old sayings, tested on real matches.</p></div></div>
   <ul class="rows">
     <li><a href="/?q=2-0+is+the+most+dangerous+lead">2-0 is the most dangerous lead</a></li>
-    <li><a href="/?q=Home+advantage+is+a+myth">Home advantage is a myth</a></li>
     <li><a href="/?q=The+first+goal+wins+the+game">The first goal wins the game</a></li>
+    <li><a href="/?q=Fergie+time+was+real">Fergie time was real</a></li>
+    <li><a href="/?q=A+new+manager+bounce+is+real">A new manager bounce is real</a></li>
     <li><a href="/?q=VAR+has+led+to+more+penalties">VAR has led to more penalties</a></li>
   </ul>
   <i class="corner"></i>
 </section>
-<section class="band beyond"><div class="in band__in band__in--two" id="now"></div></section>
+<section class="band beyond"><div class="in stack">
+  <h2>Who will win the league?</h2>
+  <p class="under" id="asof"></p>
+  <div class="band__in band__in--two" id="now"></div>
+</div></section>
 </div>
 <div id="answer" class="answer" hidden>
 <section class="line top">
@@ -133,9 +134,9 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
   </div>
 </section>
 <section class="tune" aria-label="How to tell it"><div class="in">
-  <p class="read" id="read"></p>
-  <fieldset><legend>Football</legend><label><input type="radio" name="football" value="1"><span>New to it</span></label><label><input type="radio" name="football" value="2"><span>I follow it</span></label><label><input type="radio" name="football" value="3"><span>Obsessed</span></label></fieldset>
-  <fieldset><legend>Detail</legend><label><input type="radio" name="detail" value="1"><span>Short</span></label><label><input type="radio" name="detail" value="2"><span>Normal</span></label><label><input type="radio" name="detail" value="3"><span>Everything</span></label></fieldset>
+  <p class="read"><span id="means"></span> <span id="read"></span></p>
+  <fieldset><legend>How well do you know football?</legend><label><input type="radio" name="football" value="1"><span>New to it</span></label><label><input type="radio" name="football" value="2"><span>I follow it</span></label><label><input type="radio" name="football" value="3"><span>Obsessed</span></label></fieldset>
+  <fieldset><legend>How much do you want to see?</legend><label><input type="radio" name="detail" value="1"><span>Short</span></label><label><input type="radio" name="detail" value="2"><span>Normal</span></label><label><input type="radio" name="detail" value="3"><span>Everything</span></label></fieldset>
 </div></section>
 <div id="body"></div>
 </div>
