@@ -50,6 +50,7 @@ const PRECACHE = [
   '/js/skins.js',
   '/js/story.js',
   '/js/street.js',
+  '/js/trace.js',
   '/manifest.webmanifest',
   '/signature.css',
   '/styles.css',

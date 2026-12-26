@@ -5,6 +5,8 @@
 // The same goes for the extras a browser inside another app may refuse or never answer: history, full screen, sound, screen
 // lock, view transitions, service workers (owner report 2026-12-26: Play moved nothing on until a reload). There the tap
 // must also run to its end: a game that shows its board and then stops on an error is as stuck as a dead button.
+// And when all else fails, the safety net (packages/game-kit/trace.js) must catch the player: a tap the game never answers, or
+// a picture that stays frozen, ends in a reload that presses the button again; if that is lost too, in a message, not a loop.
 //   node scripts/home-buttons.e2e.mjs [games/hearts ...]     default: every game with a home screen
 // Env: PW_DIR, BROWSERS=chromium,webkit.
 import fs from 'node:fs';
@@ -50,6 +52,14 @@ const noExtras = (how) => {
   set(navigator, 'serviceWorker', { register: act.later, ready: new Promise(() => {}), getRegistration: act.later, controller: null, addEventListener() {} });
   delete Document.prototype.startViewTransition;
 };
+// Broken until the page is loaded again, as on the owner's phone. lost: the game never hears the tap (dead: not after the reload either). frozen: nothing is drawn.
+const brokenOnce = (how) => {
+  if (how !== 'dead' && sessionStorage.getItem('test:broken')) return;
+  addEventListener('DOMContentLoaded', () => document.body.addEventListener('click', (e) => {
+    if (how !== 'frozen' && e.target.textContent !== 'Load again') e.stopImmediatePropagation(); else window.requestAnimationFrame = () => 0;
+    sessionStorage.setItem('test:broken', '1');
+  }, true));
+};
 // Notes when a game starts to build its picture before the screen the tap asked for has been drawn: on a slow phone the old
 // screen stays up all that time and Play looks dead (On the Hour took over 8 s on a slow machine, 2026-12-26).
 const watchOrder = () => {
@@ -78,8 +88,10 @@ for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
     const page = await context.newPage();
     let error = '';
     page.on('pageerror', (e) => { error ||= e.message; });
-    await page.addInitScript(watchOrder);
+    const net = /^(tap|picture) /.test(missing);
+    if (!net) await page.addInitScript(watchOrder);
     if (blocked) await page.addInitScript(blockStorage);
+    else if (net) await page.addInitScript(brokenOnce, missing.split(' ')[1]);
     else if (missing) await page.addInitScript(noExtras, missing.split(' ')[1]);
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
     let why = '';
@@ -97,9 +109,15 @@ for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
       if (!at) why = 'has no main button';
       else {
         const before = await page.evaluate(look);
+        const again = net && page.waitForEvent('load', { timeout: 30000 }).then(() => true).catch(() => false);
         await page.touchscreen.tap(at.x, at.y);
+        if (missing === 'tap dead') {
+          if (!(await again)) why = 'the page is not loaded again';
+          else if (!(await page.waitForSelector('#gk-stuck', { timeout: 15000 }).catch(() => null))) why = 'a second lost tap says nothing';
+          else if (await page.waitForEvent('load', { timeout: 5000 }).catch(() => null)) why = 'it goes on loading by itself';
+        } else if (net && !(await again)) why = 'the page is not loaded again';
         const moved = await page.waitForFunction(({ fn, before }) => (0, eval)(`(${fn})()`) !== before, { fn: String(look), before }, { timeout: 30000 }).then(() => true).catch(() => false);
-        if (!moved) why = `a tap on "${at.label}" does nothing`;
+        if (why || missing === 'tap dead') { /* already judged */ } else if (!moved) why = `a tap on "${at.label}" does nothing`;
         else if (await page.evaluate(() => window.builtTooSoon)) why = `a tap on "${at.label}" builds the picture before showing the next screen`;
         else if (missing) {
           await page.waitForTimeout(700); // what follows the tap: the map, the sound, the first frame
@@ -112,7 +130,7 @@ for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
     await context.close();
     srv.close();
   };
-  const jobs = apps.flatMap((app) => ['', 'storage blocked', 'extras refused', 'extras silent'].map((missing) => [app, missing]));
+  const jobs = apps.flatMap((app) => ['', 'storage blocked', 'extras refused', 'extras silent', 'tap lost', 'tap dead', 'picture frozen'].map((missing) => [app, missing]));
   await Promise.all([0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) await check(...j); }));
   await browser.close();
 }

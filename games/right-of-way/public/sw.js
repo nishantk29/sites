@@ -36,6 +36,7 @@ const PRECACHE = [
   '/js/home.js',
   '/js/play.js',
   '/js/prefetch.js',
+  '/js/trace.js',
   '/manifest.webmanifest',
   '/signature.css',
   '/styles.css',

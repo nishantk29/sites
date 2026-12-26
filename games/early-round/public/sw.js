@@ -67,6 +67,7 @@ const PRECACHE = [
   '/js/progress.js',
   '/js/room.js',
   '/js/sound.js',
+  '/js/trace.js',
   '/js/tracks/first.js',
   '/js/tracks/index.js',
   '/js/tracks/second.js',
