@@ -1601,7 +1601,29 @@
    "Manage your Google Account": "Manage your Google Account",
    "Security & sign-in": "Security & sign-in",
    "Manage all devices": "Manage all devices",
-   "Sign out": "Sign out"
+   "Sign out": "Sign out",
+   "Google Maps": "Google Maps",
+   "Google Translate": "Google Translate",
+   "Directions": "Directions",
+   "Offline maps": "Offline maps",
+   "Select your own map": "Select your own map",
+   "Agree & Continue": "Agree & Continue",
+   "Call": "Call",
+   "Transfer complete": "Transfer complete",
+   "Log back in": "Log back in",
+   "Parental controls": "Parental controls",
+   "Get Google Family Link": "Get Google Family Link",
+   "Family": "Family",
+   "Manage subscriptions": "Manage subscriptions",
+   "Unsubscribe": "Unsubscribe",
+   "Report spam": "Report spam",
+   "Compose": "Compose",
+   "Continue with Google": "Continue with Google",
+   "Sign in": "Sign in",
+   "Data controls": "Data controls",
+   "Improve the model for everyone": "Improve the model for everyone",
+   "Gemini History": "Gemini History",
+   "Chat content": "Chat content"
   },
   "google": {
    "Settings": "Iestatījumi",
@@ -1682,21 +1704,7 @@
    "Sign out": "Izrakstīties"
   },
   "unsure": {
-   "iphone": [
-    "Google Translate",
-    "Agree & Continue",
-    "Transfer complete",
-    "Log back in",
-    "Parental controls",
-    "Get Google Family Link",
-    "Family",
-    "Manage subscriptions",
-    "Unsubscribe",
-    "Report spam",
-    "Continue with Google",
-    "Data controls",
-    "Improve the model for everyone"
-   ],
+   "iphone": [],
    "google": [
     "Software updates",
     "Use TalkBack",
