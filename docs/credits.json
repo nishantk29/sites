@@ -1799,6 +1799,16 @@
      ]
     },
     {
+     "name": "Noto Sans Georgian (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/georgian",
+     "files": [
+      "public/fonts/noto-georgian.woff2",
+      "public/fonts/names-ka.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
      "name": "Noto Sans Kannada (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/kannada",

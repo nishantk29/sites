@@ -288,6 +288,7 @@ async function speak(code) {
   if (lang === 'my') words = JSON.parse(closed(JSON.stringify(words)));
   if (lang === 'km') words = JSON.parse(khmer(JSON.stringify(words)));
   if (lang === 'lo') words = JSON.parse(lao(JSON.stringify(words)));
+  if (lang === 'ka') words = JSON.parse(JSON.stringify(words).replace(/-(?=[ა-ჰ])/g, '-\u2060')); // Google-ის stays in one piece
   root.lang = lang; root.dir = L().dir;
   said({ code: lang, name: L().name, language: t('place.language'), search: t('place.search'), close: t('place.close') });
 }
