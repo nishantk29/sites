@@ -45,11 +45,7 @@
       "sites/sites-hub/tools/cards/src/kit.js",
       "sites/sites-hub/tools/cards/src/over-the-line.js"
     ],
-<<<<<<< HEAD
-    "mark": "3f4b7efd261ace92"
-=======
-    "mark": "bba99ec731455b3f"
->>>>>>> origin/main
+    "mark": "06937ed02e386d62"
   },
   "phone-help": {
     "files": [
