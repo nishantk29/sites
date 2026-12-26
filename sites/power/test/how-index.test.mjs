@@ -160,7 +160,7 @@ test('the old Prices address goes to the home page, where the prices are now', (
 
 // The sign-off is set in Power's heading face here, not the serif the other footers use (owner's choice).
 test('the footer signature uses the heading font', () => {
-  assert.match(read('glass.css'), /\.nk-foot__made\) \{[^}]*font-family: var\(--font-display\)/);
+  assert.match(css, /\.nk-foot \.nk-foot__made\{[^}]*font-family:var\(--font-display\)/);
 });
 
 test('the footer is one quiet row: no picture strip, no large sign-off, no extra link row', () => {
