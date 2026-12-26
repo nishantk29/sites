@@ -12,6 +12,7 @@ page({
 <div class="theatre">
 <div class="title"><h1>Austerlitz</h1><p>2 December 1805, Moravia, now in the Czech Republic. The strategy: set a trap.</p><p class="hour" id="hour">7:00 am</p></div>
 <div class="stage" id="stage">
+  <picture><source media="(max-width: 599px)" srcset="/openings/austerlitz-small.webp"><img class="stage__still" src="/openings/austerlitz.webp" alt="" fetchpriority="high"></picture>
   <canvas id="field" tabindex="0" role="img" aria-label="A watercolour of the battle seen from among the soldiers. Mist lies in the valleys and three armies move across the hills. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving watercolour. The battle is still told here, step by step.</p>
@@ -71,7 +72,7 @@ page({
 <div class="table-wrap"><table class="compare">
   <thead><tr><th scope="col"><span class="vh">What is counted</span></th><th scope="col">France</th><th scope="col">Allies</th></tr></thead>
   <tbody>
-    <tr><th scope="row">Soldiers</th><td>73,000</td><td>73,000 to 85,000</td></tr>
+    <tr><th scope="row">Soldiers</th><td>73,000</td><td>73,000 to&nbsp;85,000</td></tr>
     <tr><th scope="row">Killed</th><td>1,300</td><td rowspan="2">16,000 together</td></tr>
     <tr><th scope="row">Wounded</th><td>6,900</td></tr>
     <tr><th scope="row">Taken prisoner</th><td>570</td><td>11,500</td></tr>
