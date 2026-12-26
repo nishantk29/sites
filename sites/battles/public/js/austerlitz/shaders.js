@@ -210,17 +210,32 @@ export const HOUSE_VS = `#version 300 es
 layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 b; layout(location=3) in vec4 at; layout(location=4) in vec4 size; layout(location=5) in vec3 roof;
 uniform mat4 vp; uniform sampler2D shade;
 ${AIR.replace('vec4 mist', NOISE + 'vec4 mist')}
-out vec3 N; out vec3 B; out vec3 C; out vec4 fog; out float sh; out vec3 pos;
+out vec3 N; out vec3 B; out vec3 C; out vec4 fog; out float sh; out vec3 pos; out vec3 own; flat out vec3 side; flat out vec4 made;
 void main(){
   float c=cos(at.w), s=sin(at.w); vec3 q=p; if(p.y>1.01) q.z*=size.w; // a ridge, or a point for a steeple
-  q.y=p.y>1.01?1.+(p.y-1.)*(size.w<.5?3.2:1.):p.y; q*=size.xyz; mat3 r=mat3(c,0.,-s,0.,1.,0.,s,0.,c);
+  q.y=p.y>1.01?1.+(p.y-1.)*(size.w<.5?3.2:1.):p.y; q*=size.xyz; if(p.y<.01) q.y=-.5; own=q; // walls go into the ground, so none hangs over a slope
+  side=n; made=size; mat3 r=mat3(c,0.,-s,0.,1.,0.,s,0.,c);
   pos=r*q+at.xyz; N=normalize(r*(n/size.xyz)); B=b; C=(p.y>1.01||n.y>.2)?roof:vec3(.93,.90,.82); sh=texture(shade,at.xz/200.+.5).r; fog=mist(pos); gl_Position=vp*vec4(pos,1.);
 }`;
 export const HOUSE_FS = `#version 300 es
-precision highp float; in vec3 N; in vec3 B; in vec3 C; in vec4 fog; in float sh; in vec3 pos; out vec4 o; uniform vec3 sun; uniform vec3 sunTint; uniform vec3 shadeTint; uniform float day;
+precision highp float; in vec3 N; in vec3 B; in vec3 C; in vec4 fog; in float sh; in vec3 pos; in vec3 own; flat in vec3 side; flat in vec4 made; out vec4 o; uniform vec3 sun; uniform vec3 sunTint; uniform vec3 shadeTint; uniform float day;
 ${NOISE}${AIR}
+float in1(float x, float half_, float soft){ return 1.-smoothstep(half_-soft,half_+soft,abs(x)); }
+// Whitewash over stone, small windows with shutters and a plank door; the roof is laid in rows.
+vec3 built(vec3 c){
+  float near=1.-smoothstep(28.,75.,length(eye-pos)), s=.012+length(fwidth(own))*.6; if(near<=0.) return c;
+  if(side.y>.2){ float row=own.y*6.5, k=floor(row), up=fract(row), a=fract(own.z*3.1+k*.5); c*=mix(1.,mix(.72,1.08,smoothstep(0.,.35,up))*(.88+.24*hash(vec2(k,floor(own.z*3.1+k*.5))))*(a<.07?.86:1.),near); return c; }
+  bool longWall=abs(side.x)>.5; float x=longWall?own.z:own.x, end=(longWall?made.z:made.x)*.5, y=own.y;
+  c*=mix(1.,.90+.16*noise(vec2(x*5.+made.x*9.,y*5.)),near); c=mix(c,vec3(.52,.49,.46)*(.85+.3*hash(floor(vec2(x*4.,y*7.)))),near*(1.-smoothstep(.17-s,.17+s,y)));
+  if(y>made.y||made.w<.5) return c;
+  float id=floor(x/.78+.5), f=x-id*.78; if(abs(id*.78)>end-.3) return c;
+  vec3 paint=hash(vec2(made.z*7.,made.x))<.5?vec3(.30,.40,.33):vec3(.50,.35,.24);
+  if(longWall&&id==0.){ float door=in1(f,.21,s)*(1.-smoothstep(1.08-s,1.08+s,y)); c=mix(c,vec3(.36,.29,.23),near*door); c=mix(c,paint*(fract(f*12.)<.12?.7:1.),near*in1(f,.17,s)*(1.-smoothstep(1.03-s,1.03+s,y))); return c; }
+  float h=y-.80; c=mix(c,paint,near*in1(f,.25,s)*in1(h,.19,s)); c=mix(c,vec3(.80,.76,.68),near*in1(f,.135,s)*in1(h,.20,s));
+  return mix(c,vec3(.20,.23,.29),near*in1(f,.11,s)*in1(h,.17,s)*(1.-in1(f,.012,s*.5))*(1.-in1(h,.012,s*.5)));
+}
 void main(){
-  float d=max(dot(normalize(N),sun),0.)*sh*day; vec3 c=C*mix(shadeTint*1.05,sunTint*1.08,smoothstep(.05,.6,d));
+  float d=max(dot(normalize(N),sun),0.)*sh*day; vec3 c=built(C)*mix(shadeTint*1.05,sunTint*1.08,smoothstep(.05,.6,d));
   vec3 w=fwidth(B); vec3 e=smoothstep(vec3(0.),w*1.3,B); float line=1.-min(e.x,min(e.y,e.z)); c=mix(c,vec3(.24,.19,.17),line*.6*(1.-smoothstep(130.,260.,length(eye-pos))));
   c=far(c,pos); o=vec4(mix(c,fog.rgb,fog.a*.94),1.);
 }`;

@@ -72,20 +72,34 @@ export function track(unit, duration) {
   }
   return out;
 }
+/** The value of a table at a moment. */
 export function walked(table, t) {
   const x = Math.min(table.length - 1.001, Math.max(0, t / STEP)), i = Math.floor(x);
   return table[i] + (table[i + 1] - table[i]) * (x - i);
 }
 // How hard the legs work at a speed in units a second: not at all standing, a full step from a steady march, more at a run.
-export const gait = (speed) => (speed < 0.06 ? 0 : Math.min(1.6, Math.sqrt((speed - 0.06) / 0.85)));
+export const gait = (speed) => { const s = (speed - 0.06) / 0.85; return s <= 0 ? 0 : Math.min(1.6, Math.sqrt(s) * smooth(Math.min(1, s / 0.3))); };
 
 // Which way a man faces. On the march he looks where he goes; stepping back slowly he still faces the enemy; driven off, he turns round.
 export function heading(a, dx, dz, speed, luck) {
   if (speed < 0.12) return a;
   let turn = Math.atan2(dx, -dz) - a; turn = Math.atan2(Math.sin(turn), Math.cos(turn));
-  const back = Math.abs(turn) > 1.9, k = smooth(Math.min(1, Math.max(0, (speed - (back ? 0.55 : 0.12)) / 0.5)));
+  const back = smooth(Math.min(1, Math.max(0, (Math.abs(turn) - 1.6) / 0.6))), k = smooth(Math.min(1, Math.max(0, (speed - 0.12 - back * 0.43) / 0.5)));
   if (Math.abs(turn) > 2.6 && (luck > 0.5) !== turn > 0) turn -= Math.sign(turn) * Math.PI * 2;
   return a + turn * k;
+}
+
+// A unit goes or halts, limbers up or unlimbers at a word, but its men take a moment over it. Worked out once for every fifth of a
+// second: which way it is bound (`way`, never wrapped round) and how far its guns are hitched to their teams (`hitch`, 0 to 1).
+export function manner(unit, duration) {
+  const n = Math.ceil(duration / STEP) + 1, bound = new Float32Array(n), rolls = new Float32Array(n); let last = null;
+  for (let i = 0; i < n; i++) {
+    const p = orders(unit, i * STEP).pose, q = orders(unit, Math.min(duration, i * STEP + 0.25)).pose, dx = q.x - p.x, dz = q.z - p.z, speed = Math.hypot(dx, dz) * 4;
+    const to = heading((p.a * Math.PI) / 180, dx, dz, speed, 0.6); last = last === null ? to : last + Math.atan2(Math.sin(to - last), Math.cos(to - last));
+    bound[i] = last; rolls[i] = speed > 0.12 ? 1 : 0;
+  }
+  const eased = (list, by) => list.map((_, i) => { let sum = 0; for (let k = -by; k <= by; k++) sum += list[Math.min(n - 1, Math.max(0, i + k))]; return sum / (2 * by + 1); });
+  return { way: eased(eased(bound, 2), 2), hitch: eased(rolls, 5) };
 }
 
 // Volley and reload, one round. `c` is seconds into it. up: musket at the shoulder; load: the ramrod's stroke; kick: the recoil.

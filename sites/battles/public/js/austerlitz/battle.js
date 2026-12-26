@@ -45,8 +45,8 @@ const k = (hour, rest) => ({ t: Math.round(at(hour) * 100) / 100, ...rest });
 export const UNITS = [
   // The French, from their right (south) to their left (north).
   { id: 'telnitz', side: 'france', kind: 'light', figures: 40, keys: [
-    k(7, { x: -39.5, z: 42, w: 8, d: 2.4, a: 95 }), k(7.8, { alive: 0.86, wild: 0.3 }), k(8.1, { x: -47, z: 41 }), k(8.8, {}),
-    k(9, { x: -42, z: 41 }), k(9.3, { x: -49, z: 40, alive: 0.76 }), k(12.5, {}), k(13.5, { x: -51, z: 38, wild: 0 }),
+    k(7, { x: -39.5, z: 41.8, w: 6.6, d: 2.9, a: 95 }), k(7.8, { alive: 0.86, wild: 0.2 }), k(8, { x: -46.6, z: 41.6 }), k(8.5, { alive: 0.82 }),
+    k(8.72, { x: -41.5, z: 41.2, w: 6, wild: 0.4 }), k(9, { x: -42, z: 41, alive: 0.8, wild: 0.3 }), k(9.3, { x: -49, z: 40, alive: 0.76 }), k(12.5, {}), k(13.5, { x: -51, z: 38, wild: 0 }),
     k(14.5, { x: -48, z: 39 }), k(15.6, { x: -43, z: 43, a: 130 }), k(16.6, { alive: 0.74 }) ] },
   { id: 'sokolnitz', side: 'france', kind: 'light', figures: 44, keys: [
     k(7, { x: -37, z: 26, w: 11, d: 2.2, a: 95 }), k(9.2, {}), k(9.9, { x: -45, z: 26, alive: 0.84, wild: 0.4 }), k(13, { x: -46, z: 25 }),
@@ -57,7 +57,7 @@ export const UNITS = [
   { id: 'margaron', side: 'france', kind: 'horse', figures: 22, keys: [
     k(7, { x: -47, z: 34, w: 8, d: 2.4, a: 100 }), k(8.8, {}), k(9.8, { x: -53, z: 32 }), k(14, {}), k(15, { x: -45, z: 33, alive: 0.9 }), k(16.6, {}) ] },
   { id: 'friant', side: 'france', kind: 'foot', figures: 70, label: 'Friant', who: 'Davout’s corps', tag: [0, 0], keys: [
-    k(7, { x: -66, z: 40, w: 3, d: 15, a: 90 }), k(8.4, { x: -57, z: 38 }), k(9, { x: -48, z: 39, w: 9, d: 5 }), k(9.4, { x: -51, z: 34, alive: 0.92 }),
+    k(7, { x: -66, z: 40, w: 3, d: 15, a: 90 }), k(8.3, { x: -63, z: 41.5 }), k(8.5, { x: -55, z: 41.4, w: 3.6, d: 12 }), k(8.74, { x: -45.5, z: 41.4, wild: 0.5 }), k(9, { x: -45, z: 41, w: 9, d: 5 }), k(9.4, { x: -51, z: 34, alive: 0.92 }),
     k(10, { x: -46, z: 30, w: 12, d: 4, wild: 0.4 }), k(10.8, { x: -42, z: 30, alive: 0.8 }), k(12, { x: -45, z: 30, alive: 0.74 }), k(13.2, { x: -48, z: 30, wild: 0 }),
     k(14.2, { x: -45, z: 30 }), k(15, { x: -39, z: 32, a: 120, alive: 0.7 }), k(16.6, { x: -38, z: 37 }) ] },
   { id: 'bourcier', side: 'france', kind: 'horse', figures: 17, keys: [
@@ -70,7 +70,7 @@ export const UNITS = [
     k(7, { x: -13, z: -22, w: 10, d: 10, a: 130 }), k(8.65, {}), k(9.2, { x: -7, z: -13 }), k(9.7, { x: -3, z: -9, w: 14, d: 6.5, a: 105, alive: 0.97, wild: 0.2 }),
     k(10.5, { x: 1, z: -10, alive: 0.92, wild: 0.5 }), k(11, { x: 5, z: -10, a: 95, alive: 0.89, wild: 0.1 }), k(12.5, { a: 80 }), k(13.1, { x: 5, z: -10, alive: 0.84, wild: 0.6 }),
     k(13.6, { x: 3, z: -6, wild: 0.1, a: 170 }), k(14.2, { x: -1, z: 20, w: 12, d: 7, a: 185 }), k(14.6, { x: -8, z: 32, a: 200 }), k(15, { x: -14, z: 37, w: 14, d: 5, a: 215, alive: 0.8, wild: 0.3 }),
-    k(15.8, { x: -15, z: 38 }), k(16.6, { wild: 0, alive: 0.79 }) ] },
+    k(15.8, { x: -16.6, z: 39.2 }), k(16.6, { wild: 0, alive: 0.79 }) ] },
   { id: 'rivaud', side: 'france', kind: 'foot', figures: 108, label: 'Bernadotte', tag: [0, 0], keys: [
     k(7, { x: -19, z: -36, w: 8, d: 7, a: 110 }), k(9, {}), k(10.5, { x: -4, z: -25, w: 12, d: 4.6, a: 100 }), k(11.5, { x: 3, z: -21, alive: 0.97 }),
     k(13, { x: 7, z: -19, alive: 0.94 }), k(14.2, { x: 16, z: -14, a: 105 }), k(16.6, { x: 21, z: -10 }) ] },
@@ -95,9 +95,9 @@ export const UNITS = [
   { id: 'oudinot', side: 'france', kind: 'foot', figures: 92, keys: [
     k(7, { x: -34, z: -45, w: 8, d: 6, a: 120 }), k(10.8, {}), k(12.2, { x: -14, z: -14 }), k(13.6, { x: -10, z: 2, a: 160 }), k(14.6, { x: -15, z: 13, a: 210 }), k(16.6, { x: -19, z: 20, alive: 0.98 }) ] },
   { id: 'guardFoot', side: 'france', kind: 'guardFoot', figures: 78, label: 'Imperial Guard', who: 'Bessières', tag: [0, 0], keys: [
-    k(7, { x: -29, z: -46, w: 7, d: 6, a: 120 }), k(11, {}), k(12.2, { x: -8, z: -13, a: 110 }), k(12.9, { x: -3, z: -8 }), k(13.6, { x: -2, z: 0, a: 180 }), k(14.6, { x: -8, z: 24, a: 190 }), k(16.6, { x: -9, z: 29 }) ] },
+    k(7, { x: -29, z: -46, w: 7, d: 6, a: 120 }), k(11, {}), k(12.2, { x: -8, z: -13, a: 110 }), k(12.9, { x: -3, z: -8 }), k(13.2, {}), k(13.6, { x: -2, z: 0, a: 180 }), k(14.6, { x: -8, z: 24, a: 190 }), k(16.6, { x: -9, z: 29 }) ] },
   { id: 'guardHorse', side: 'france', kind: 'guardHorse', figures: 24, keys: [
-    k(7, { x: -31, z: -40, w: 6, d: 3, a: 120 }), k(11, {}), k(12.3, { x: -4, z: -16, a: 90 }), k(13.15, { x: 0, z: -13 }), k(13.4, { x: 13, z: -10, wild: 1, a: 95 }), k(13.8, { x: 18, z: -8, alive: 0.88 }),
+    k(7, { x: -31, z: -40, w: 8, d: 4.2, a: 120 }), k(11, {}), k(12.3, { x: -4, z: -16, a: 90 }), k(13.15, { x: 0, z: -13 }), k(13.4, { x: 12, z: -11, wild: 0.8, a: 95 }), k(13.8, { x: 18, z: -9, alive: 0.88 }),
     k(14.6, { x: 7, z: 8, a: 200, wild: 0.2 }), k(15.4, { x: -5, z: 31 }), k(16.6, {}) ] },
   { id: 'santonGuns', side: 'france', kind: 'gun', figures: 6, keys: [ k(7, { x: -8.5, z: -54.5, w: 4, d: 1, a: 80 }), k(16.6, {}) ] },
   { id: 'guardGuns', side: 'france', kind: 'gun', figures: 8, keys: [
@@ -107,8 +107,8 @@ export const UNITS = [
 
   // The Allies, from their left (south) to their right (north).
   { id: 'kienFoot', side: 'austria', kind: 'foot', figures: 49, label: 'Kienmayer', who: 'Austrian advance guard', tag: [0, 0], keys: [
-    k(7, { x: -30, z: 42, w: 7, d: 3, a: -90 }), k(7.8, { x: -36, z: 42, alive: 0.86, wild: 0.4 }), k(8.2, { x: -40, z: 44 }), k(9, { x: -37, z: 45, alive: 0.8 }), k(9.4, { x: -41, z: 46, wild: 0 }),
-    k(13.6, {}), k(14.6, { x: -43, z: 50, a: 180 }), k(15.2, { x: -39, z: 57.9, w: 1, d: 11, a: 98 }), k(15.8, { x: -28, z: 66, w: 5, d: 5, a: 120 }), k(16.6, { x: -20, z: 69, alive: 0.76 }) ] },
+    k(7, { x: -30, z: 42, w: 5.4, d: 3.8, a: -90 }), k(7.8, { x: -36, z: 42, alive: 0.86, wild: 0.4 }), k(8.1, { x: -39.5, z: 42 }), k(8.5, { x: -39.2, wild: 0.6 }), k(8.72, { x: -32.5, z: 41.8, alive: 0.8 }), k(9, { x: -33, z: 45, alive: 0.8 }), k(9.4, { x: -41, z: 46, wild: 0 }),
+    k(13.6, {}), k(14.6, { x: -43, z: 50, a: 180 }), k(15.2, { x: -39, z: 57.9, w: 1, d: 11, a: 98 }), k(15.8, { x: -26, z: 62.6, w: 5, d: 5, a: 110 }), k(16.6, { x: -20, z: 69, alive: 0.76 }) ] },
   { id: 'kienHorse', side: 'austria', kind: 'horse', figures: 45, keys: [
     k(7, { x: -28, z: 46, w: 8, d: 3.4, a: -90 }), k(9.2, {}), k(9.6, { x: -46, z: 47, alive: 0.94 }), k(13.6, {}), k(14.7, { x: -44, z: 49, a: 180 }), k(15, { x: -44, z: 53, a: 160 }),
     k(15.9, { x: -42, z: 55, w: 5, a: 0, alive: 0.8 }), k(16.3, { x: -39, z: 57.9, w: 1.2, d: 11, a: 98 }), k(16.6, { x: -35, z: 58.4, alive: 0.77 }) ] },
@@ -140,7 +140,7 @@ export const UNITS = [
     k(7, { x: 33, z: -7, w: 9, d: 7, a: -70 }), k(8.4, {}), k(9.6, { x: 19, z: -22, a: -70 }), k(11, { x: 19, z: -24, alive: 0.96 }), k(12, { x: 22, z: -15, a: -90 }), k(12.9, { x: 13, z: -12, w: 12, d: 5, wild: 0.4, alive: 0.92 }),
     k(13.2, { x: 15, z: -11, alive: 0.86 }), k(13.8, { x: 26, z: -6, a: 95, wild: 0.8, alive: 0.8 }), k(14.6, { x: 37, z: -2, wild: 0.3 }), k(16.6, { x: 54, z: -4, alive: 0.78, wild: 0 }) ] },
   { id: 'tsarHorse', side: 'russia', kind: 'guardHorse', figures: 52, keys: [
-    k(7, { x: 38, z: -9, w: 8, d: 5, a: -70 }), k(8.6, {}), k(10, { x: 26, z: -18 }), k(12.5, { x: 22, z: -16, a: -85 }), k(13.05, { x: 9, z: -13, w: 9, d: 4, wild: 0.7, alive: 0.95 }), k(13.4, { x: 13, z: -10, wild: 1 }),
+    k(7, { x: 38, z: -9, w: 11, d: 6.4, a: -70 }), k(8.6, {}), k(10, { x: 26, z: -18 }), k(12.5, { x: 22, z: -16, a: -85 }), k(13.05, { x: 9, z: -14, w: 12, d: 6, wild: 0.7, alive: 0.95 }), k(13.4, { x: 13, z: -11.4, wild: 0.8 }),
     k(13.9, { x: 25, z: -8, a: 95, alive: 0.8 }), k(14.6, { x: 36, z: -6, wild: 0.4 }), k(16.6, { x: 53, z: -8, wild: 0 }) ] },
   { id: 'bagration', side: 'russia', kind: 'foot', figures: 155, label: 'Bagration', tag: [0, 0], keys: [
     k(7, { x: 28, z: -51, w: 14, d: 6, a: -90 }), k(9.4, {}), k(10.6, { x: 19, z: -51 }), k(12.5, { x: 20, z: -50, alive: 0.95 }), k(13.4, { x: 25, z: -51, wild: 0.4, alive: 0.84 }), k(14.4, { x: 35, z: -53, alive: 0.76, wild: 0.5 }),
@@ -154,7 +154,7 @@ export const UNITS = [
   { id: 'fugitives', side: 'russia', kind: 'foot', figures: 26, taken: 14.8, tag: [0, 0], keys: [
     k(7, { x: 3, z: 33, w: 3, d: 5, a: -120 }), k(7.8, { x: -14, z: 39, a: -95 }), k(8.6, { x: -27, z: 40, a: -90, w: 5, d: 4 }), k(14, { a: 90 }), k(14.7, { x: -20, z: 42, alive: 0.9 }), k(15.1, { x: -22, z: 45, a: 190, wild: 1 }),
     k(15.8, { x: -26, z: 53, w: 11, d: 5, alive: 0.72 }), k(16.2, { x: -27, z: 60, a: 170, alive: 0.68 }), k(16.6, { x: -26, z: 67, w: 6, wild: 0.4 }) ] },
-];
+].map((unit) => ({ ...unit, through: true })); // they march through the points of their way (engine/timeline.js)
 
 // Where muskets and cannon are firing: from, to (hours), place, spread in units, and how thick the smoke is (puffs).
 export const FIRE = [
