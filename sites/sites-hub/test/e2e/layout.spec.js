@@ -90,3 +90,21 @@ test('home with reduced motion: the pictures are shown and the 3D scene is never
   expect(asked).not.toContain('/stage-3d.js');
   await context.close();
 });
+
+// Balanced lines and names that stay together: nothing ends with one word alone on a line, at phone, tablet or laptop width.
+for (const [width, height] of [[375, 548], [430, 739], [820, 1100], [1280, 720]]) {
+  test(`home at ${width}x${height}: no word is left alone at the end of a site's lines, and the pick button is on the first screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto(`${ORIGIN}/`);
+    await page.evaluate(() => document.fonts.ready);
+    const alone = await page.evaluate(() => [...document.querySelectorAll('.site__desc,.site__fact')].flatMap((e) => {
+      const words = [...e.firstChild.data.matchAll(/\S+/g)], range = document.createRange();
+      const top = (w) => { range.setStart(e.firstChild, w.index); range.setEnd(e.firstChild, w.index + 1); return range.getBoundingClientRect().top; };
+      const tops = words.map(top);
+      return Math.abs(tops.at(-1) - tops.at(-2)) > 8 ? [e.textContent] : [];
+    }));
+    expect(alone).toEqual([]);
+    const pick = await page.locator('#pick').boundingBox();
+    expect(pick.y + pick.height).toBeLessThanOrEqual(height);
+  });
+}
