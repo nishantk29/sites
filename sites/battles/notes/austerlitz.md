@@ -55,6 +55,7 @@
 - Houses are drawn to the soldiers' own size (they were half as high), so six or eight stand for a village, with windows, doors and laid roofs near to
   (`built` in `shaders.js`). `country.js` lays them clear of the marching men: `LAID` for villages set by hand, `OPEN` for ground kept empty. A test fails when a
   house blocks the eye or a man near it stands in a wall, so move the house, not the test, after changing a unit's way or a view.
+  Walls go 1.5 into the ground, or a house on a steep slope hangs in the air on its low side.
 - Telnitz from 20 to 41 s: the French hold the gap between the houses, Kienmayer's Austrians come at it, and Friant's men run in past the reader at about half
   past eight and push them out. The accounts put his counter-attack between eight and nine and let him hold the village only for minutes.
 - The two Guards' horse stand about 1.4 units apart. Closer than that the horses ride through each other in front of the reader.

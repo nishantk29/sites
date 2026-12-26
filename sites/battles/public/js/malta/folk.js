@@ -91,13 +91,14 @@ function beast({ body, tall, long, thick, legs, neck, head, horn, hump, tail = t
   return m;
 }
 const horse = () => { const m = beast({ body: HORSE, mat: 2, tall: 0.66, long: 0.84, thick: 0.24, legs: 0.045, neck: [0, 1.08, -0.62], head: [0, 0.93, -0.86] }); m.style(DARK, 0, L.neck, 0.66).bar([0, 0.8, -0.34], [0, 1.16, -0.58], 0.04, 0.12); return m; };
-function rider(cloth, hat) {
+function rider(cloth, hat, brand = false) {
   const m = horse();
   m.style(RED, 2, L.body).turned(0, 0.02, [[0.76, 0.17], [0.82, 0.13]], 6);
   for (const s of [-1, 1]) m.style(LINEN, 0, L.body).bar([s * 0.09, 0.86, 0], [s * 0.17, 0.66, -0.14], 0.1).bar([s * 0.17, 0.66, -0.14], [s * 0.17, 0.42, -0.02], 0.075);
   m.style(cloth, 1, L.body).turned(0, 0.02, [[0.8, 0.13], [0.95, 0.1], [1.12, 0.14], [1.2, 0.05]], 7, 0.75); m.style(CREAM, 0, L.body).bar([0, 0.88, -0.08], [0, 1.15, -0.1], 0.04, 0.02).bar([-0.09, 1.05, -0.09], [0.09, 1.05, -0.09], 0.04, 0.02);
   m.style(SKIN, 0, L.body).turned(0, 0.02, [[1.19, 0.035], [1.26, 0.055], [1.33, 0.035]], 6); m.style(hat, 0, L.body).turned(0, 0.02, [[1.29, 0.1], [1.32, 0.064], [1.42, 0.02]], 7, 1.2);
-  m.style(cloth, 1, L.body).bar([-0.14, 1.12, 0], [-0.1, 0.9, -0.24], 0.07).bar([0.14, 1.12, 0], [0.24, 0.98, -0.12], 0.07);
+  m.style(cloth, 1, L.body).bar([-0.14, 1.12, 0], [-0.1, 0.9, -0.24], 0.07).bar([0.14, 1.12, 0], brand ? [0.13, 1.36, -0.19] : [0.24, 0.98, -0.12], 0.07);
+  if (brand) { m.style(WOOD, 0, L.body).bar([0.12, 1.2, -0.155], [0.165, 1.64, -0.285], 0.035, 0.06); return m; }
   m.style(WOOD, 0, L.body).bar([0.24, 0.92, 0.5], [0.24, 1.06, -1.0], 0.03); m.style(STEEL, 0, L.body).bar([0.24, 1.06, -1.0], [0.24, 1.075, -1.16], 0.055, 0.02, 0.1);
   return m;
 }
@@ -107,7 +108,7 @@ const pair = (k) => [kinds[k](true), kinds[k](false)];
 export const FOLK = {
   ...Object.fromEntries(Object.keys(kinds).map((k) => [k, pair(k)])),
   mason: [load(kinds.hand(true), false), load(kinds.hand(false), false)], water: [load(kinds.woman(true), true), load(kinds.woman(false), true)],
-  rider: [rider(RED, STEEL)], horse: [horse()], camel: [camel()],
+  rider: [rider(RED, STEEL)], bearer: [rider(RED, STEEL, true)], horse: [horse()], camel: [camel()],
   ox: [beast({ body: OX, mat: 1, tall: 0.6, long: 0.95, thick: 0.34, legs: 0.05, neck: [0, 0.78, -0.62], head: [0, 0.6, -0.86], horn: true })],
   mule: [(() => { const m = beast({ body: hex('#8b7a68'), tall: 0.5, long: 0.66, thick: 0.22, legs: 0.036, neck: [0, 0.82, -0.48], head: [0, 0.68, -0.68] }); m.style(LINEN, 1, L.body).bar([-0.17, 0.56, -0.16], [-0.17, 0.56, 0.18], 0.17, 0.26).bar([0.17, 0.56, -0.16], [0.17, 0.56, 0.18], 0.17, 0.26); return m; })()],
   goat: [beast({ body: CREAM, tall: 0.28, long: 0.42, thick: 0.15, legs: 0.024, neck: [0, 0.46, -0.28], head: [0, 0.4, -0.4], tail: false })],

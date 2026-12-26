@@ -12,7 +12,7 @@ float grain(vec2 w){ float px=sqrt(length(dFdx(w))*length(dFdy(w)))*1.5; float l
   return mix(noise(w*exp2(a)),noise(w*exp2(a+1.)+17.),f); }
 // Distance pales everything towards the colour of the far hills, as a printer's blue tint stone did.
 // Morning mist lies in the low ground and thins as you climb out of it.
-vec3 air(vec3 c, vec3 p){ float d=length(p-eye); c=mix(c,haze*mix(vec3(1.),vec3(.74,.84,1.02),smoothstep(100.,320.,d)),smoothstep(fogd.x,fogd.y,d)*.9);
+vec3 air(vec3 c, vec3 p){ float d=length(p-eye); c=mix(c,haze*mix(vec3(1.),vec3(.93,.97,.90),smoothstep(100.,320.,d)),smoothstep(fogd.x,fogd.y,d)*.9);
   return mix(c,mix(haze,vec3(.95,.96,.96),.75),mist*smoothstep(6.,36.,d)*(1.-smoothstep(1.,4.2,p.y))*(.45+.45*noise(p.xz*.1))); }
 vec3 crayon(vec3 colour, vec3 N, vec2 w, float bare){
   float flatLight=max(sun.y,.2), light=dot(N,sun);
@@ -38,11 +38,12 @@ void main(){ vec3 d=normalize(ray); float az=atan(d.x,-d.z), y=d.y;
   float under=smoothstep(.45,.8,fbm(u+vec2(sun.x,sun.z)*.09+vec2(.0,.05))+.25*rain), g=grain(gl_FragCoord.xy*.6);
   vec3 cloud=mix(vec3(1.,.985,.95),mix(vec3(.74,.75,.80),low,.3),under*.8); cloud=mix(cloud,vec3(.45,.45,.5),smoothstep(g-.1,g+.3,under*.5)*.2);
   c=mix(c,vec3(.66,.68,.72),rain*.8); c=mix(c,cloud*mix(vec3(1.),wash,.6),puff*.9);
-  float far=.016+.030*noise(vec2(az*4.,3.))+.012*noise(vec2(az*11.,9.))+.02*smoothstep(.6,2.2,-az)*smoothstep(3.,2.2,-az);
-  float nearer=.004+.016*noise(vec2(az*7.,21.));
-  c=mix(c,haze*vec3(.72,.82,1.02),(1.-smoothstep(far-.004,far+.004,y))*.85);
-  c=mix(c,haze*vec3(.74,.86,.96),1.-smoothstep(nearer-.003,nearer+.003,y));
-  c=mix(c,haze*vec3(.74,.84,1.0),1.-smoothstep(-.004,.0,y));
+  // Two ranges of wooded hills. Trees roughen their crests, crayon runs down their sides, and the air pales them towards the foot: a flat blue band would be a lake.
+  float far=.012+.044*noise(vec2(az*3.4,3.))+.020*noise(vec2(az*9.,9.))+.003*noise(vec2(az*70.,2.))+.02*smoothstep(.6,2.2,-az)*smoothstep(3.,2.2,-az);
+  float nearer=.003+.026*noise(vec2(az*6.,21.))+.007*noise(vec2(az*17.,4.))+.003*noise(vec2(az*110.,5.)), slope=noise(vec2(az*46.+y*90.,y*60.)), tooth=(g-.5)*.10;
+  c=mix(c,mix(haze*vec3(.94,.98,1.0),haze*vec3(.66,.74,.84),smoothstep(0.,far,y))+(slope-.5)*.07+tooth,(1.-smoothstep(far-.002,far+.002,y))*.9);
+  c=mix(c,mix(haze*vec3(.93,.97,.90),haze*vec3(.62,.73,.62),smoothstep(-.004,nearer,y))+(slope-.5)*.09+tooth,1.-smoothstep(nearer-.0015,nearer+.0015,y));
+  c=mix(c,haze*vec3(.93,.97,.90)+tooth,1.-smoothstep(-.004,.0,y));
   c=mix(c,haze,mist*(1.-smoothstep(.0,.16,y))*.7);
   o=vec4(c,1.); }`;
 

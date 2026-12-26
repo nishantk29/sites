@@ -143,6 +143,7 @@ const jar = (m) => { m.round([[0, 0.99, 0, 0.045, 0.045], [0, 1.05, 0, 0.09, 0.0
 const spade = (m) => { m.pipe([[0, -0.15, 0, 0.012], [0, 0.55, 0, 0.012]], 7, WOOD, L.weapon, { cap: true, foot: true }).pipe([[0, 0.53, 0.1, 0.014, 0.014], [0, 0.545, 0, 0.018, 0.018], [0, 0.53, -0.1, 0.016, 0.01], [0, 0.5, -0.17, 0.004, 0.004]], 7, STEEL, L.weapon, { cap: true, foot: true }); };
 
 const labourer = { coat: TAN, low: 0, legs: LINEN, shin: TAN, chest: TAN, sleeve: TAN, belt: RED, skin: TAN, baggy: 0.012, hat: 'cloth', bare: true };
+const horseman = () => person({ coat: WAR, low: 0.3, wide: 0.165, belt: DARK, sleeve: PLATE, legs: PLATE, hat: 'morion', more: harness });
 const MAKE = {
   janissary: () => person({ low: 0.24, wide: 0.185, front: 0.17, legs: LINEN, shin: LINEN, boot: OCHRE, cuff: RED, belt: GOLD, baggy: 0.016, face: FACE.moustache, hat: 'felt', tool: musket, more: (m) => { slung(m); flask(m); } }),
   swimmer: () => person({ low: 0.3, wide: 0.15, cuff: SKIN, belt: RED, hat: 'turban' }),
@@ -158,7 +159,7 @@ const MAKE = {
   hand: () => person(labourer), digger: () => person({ ...labourer, tool: spade }), mason: () => person({ ...labourer, tool: basket }),
   woman: () => person({ low: 0.04, wide: 0.19, legs: LINEN, shin: SKIN, belt: DARK, chest: SECOND, sleeve: CREAM, cuff: SKIN, face: FACE.bare, hat: 'veil' }),
   water: () => person({ low: 0.04, wide: 0.19, legs: LINEN, shin: SKIN, belt: DARK, chest: SECOND, sleeve: CREAM, cuff: SKIN, face: FACE.bare, hat: 'veil', tool: jar }),
-  rider: () => mounted(person({ coat: WAR, low: 0.3, wide: 0.165, belt: DARK, sleeve: PLATE, legs: PLATE, hat: 'morion', more: harness })), ...BEASTS,
+  rider: () => mounted(horseman()), bearer: () => mounted(horseman(), true), ...BEASTS,
 };
 export const CARVED = Object.keys(MAKE);
 /** One kind of man or beast drawn round. Made when he is first needed. `fine`: 1 for the nearest, less for the crowd. */

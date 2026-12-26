@@ -4,6 +4,7 @@ import { place, poseAt } from '../engine/timeline.js';
 import { ground, heightAt, keepTo } from './harbour.js';
 import { RUINS, TOPS, stands } from './works.js';
 import { DO, stepTable, stepsAt } from './limbs.js';
+import { BRAND } from './beasts.js';
 import { nightAt, ruinAt } from './battle.js';
 import { ROWS } from './vessels.js';
 import { clamp, ease, set } from './tools.js';
@@ -160,7 +161,12 @@ export function makeCrowd(army, cast) {
           if (!seat) { afloat(cast, x, Math.sin(clock + i) * 0.04, z, turn, BOAT * grow, { phase: clock * 4 + i * 0.3, stride: Math.max(go, 0.4), a: coat, b: SECOND.militia[0] }, null, i); cast.prop('wake', x, 0.05, z, turn, BOAT * 0.8, { phase: i }); cast.torch(x + Math.sin(turn) * 1.2, 1.3, z - Math.cos(turn) * 1.2, 0.2, i, nightAt(t) * 0.55); }
           const along = (seat - 2) * 0.42, off = seat % 2 ? 0.13 : -0.13; cast.man(kindOf(u, f), x - Math.sin(turn) * along - Math.cos(turn) * off, y0 - 0.12, z + Math.cos(turn) * along - Math.sin(turn) * off, turn, size * 0.92, seat % 2 ? DO.sit : DO.stand, 0, 0, look); continue;
         }
-        if (u.kind === 'rider') { const run = clock * 9 + f.phase; cast.man('rider', x + Math.sin(clock * 0.9 + f.phase) * 1.2 * pose.wild, y0 + Math.abs(Math.sin(run)) * 0.12, z + Math.cos(clock * 0.8 + f.phase * 2) * pose.wild, turn + Math.sin(clock * 0.7 + f.phase) * 0.7 * pose.wild, 1.42 * grow, DO.march, run, Math.max(go, 0.75 * pose.wild), look); if (i % 2) cast.torch(x + 0.4, y0 + 2.1, z, 0.34, i, 1); continue; }
+        if (u.kind === 'rider') { // every other one holds up a torch, and its flame goes where his hand goes
+          const run = clock * 9 + f.phase, hx = x + Math.sin(clock * 0.9 + f.phase) * 1.2 * pose.wild, hy = y0 + Math.abs(Math.sin(run)) * 0.12, hz = z + Math.cos(clock * 0.8 + f.phase * 2) * pose.wild, way = turn + Math.sin(clock * 0.7 + f.phase) * 0.7 * pose.wild, size = 1.42 * grow, brand = i % 2 === 1;
+          cast.man(brand ? 'bearer' : 'rider', hx, hy, hz, way, size, DO.march, run, Math.max(go, 0.75 * pose.wild), look);
+          if (brand) { const [a, b, c] = BRAND, u = Math.cos(way), v = Math.sin(way); cast.torch(hx + (u * a - v * c) * size, hy + b * size, hz + (v * a + u * c) * size, 0.26 * grow, i, grow); }
+          continue;
+        }
         const climbs = toLadder(storm, f, t);
         if (climbs > 0) {
           // Up the ladder. Six in ten are struck at the top, fall, lie a moment and get up to try again; the others trade blows there and come back down.
