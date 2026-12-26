@@ -10,6 +10,8 @@ const LANDSCAPE = 'https://education.asianart.org/resources/the-development-of-l
 const WU = 'https://theme.npm.edu.tw/selection/Article.aspx?lang=2&sNo=04000971';
 const ARTWAR = 'https://classics.mit.edu/Tzu/artwar.html';
 const ARMADA = 'https://www.rmg.co.uk/stories/royal-history/elizabeth-i-spanish-armada';
+const CLOUDS = 'https://www.metmuseum.org/art/collection/search/36449';
+const BOATS = 'https://nw.guangzhoumuseum.cn/website_cn/Web/Resource/findingsDetail.aspx?id=76';
 const SCRIPT = 'https://asia-archive.si.edu/learn/chinas-calligraphic-arts/clerical-script';
 
 page({
@@ -21,9 +23,14 @@ page({
   preload: '/fonts/zcool-xiaowei-latin.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Red Cliffs <span class="han" lang="zh-Hans">赤壁</span></h1><p>Winter of 208, on the Yangzi in central China. The strategy: attack with fire.</p></div>
+<div class="title"><h1>Red Cliffs <span class="han" lang="zh-Hans">赤壁</span></h1><p>Winter of 208, on the Yangzi in central China. The strategy: attack with fire.</p><div class="watch">
+  <svg id="chart" viewBox="-84 -72 168 104" role="img" aria-label="A small chart of the river from above, with Cao Cao’s bank at the top. Blue dots are his men, orange dots the allies, red dots the fire ships, and a ring shows where you are.">
+    <rect class="land" x="-84" y="-72" width="168" height="104"/><circle id="here" r="6"/><text x="-80" y="-56">Wulin</text><text x="-80" y="29">Red Cliffs</text>
+  </svg>
+  <p id="where">On Cao Cao’s ship, going down the Yangzi</p>
+</div></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A wide river at night, seen from low over the water, with a camp and dark hills on the far bank. Fleets sail across it and one of them burns. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A river at night, painted like black lacquer with lines of gold. It follows the battle from the decks of the ships, the banks and a small boat, until dawn on the road through the marsh. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving picture. The battle is still told here, step by step.</p>
 </div>
@@ -75,13 +82,13 @@ page({
 <div class="prose">
 <aside class="prose__side">
 <h2>Reading the picture</h2>
-<p>You start on the allied side of the river, looking north-west. Cao Cao’s bank, Wulin, is across the water, with his camp and the hills behind it.</p>
-<p>The south-east wind blows away from you, from the allies towards Cao Cao. The camera moves with the action; drag to look round for yourself.</p>
-<p>Each ship or knot of soldiers stands for roughly <span id="scale">1000</span> men, going by Zhou Yu’s own estimate of his enemy. Nobody recorded how many ships there were.</p>
-<p>The ten fire ships are the exception: they are drawn one for one. A ship that burns and goes under is lost, and so is a group of soldiers that falls and is not drawn again.</p>
+<p>You see the battle from the decks, the banks, a small boat and the road through the marsh. The line by the title says where you are standing. Ships, horses and people are at their true size next to each other.</p>
+<p>On a large screen a small chart by the title shows the river from above, with Cao Cao’s bank at the top. The south-east wind blows up the chart, towards him. The ring marks where you are.</p>
+<p>On the chart each dot stands for roughly <span id="scale">1000</span> men, going by Zhou Yu’s own estimate of his enemy. It goes out when they are lost. The ten red dots are the fire ships, one for one.</p>
+<p>Nobody recorded how many ships there were. In the carved picture of the fire, each ship stands for 16,000 to 22,000 men.</p>
 <ul class="key">
   <li><i class="k k--indigo"></i><span>Indigo sails, banners and coats: Cao Cao</span></li>
-  <li><i class="k k--ochre"></i><span>Orange sails and red coats: Sun Quan’s fleet under Zhou Yu, and Liu Bei’s men</span></li>
+  <li><i class="k k--ochre"></i><span>Orange coats and painted sides: Sun Quan’s fleet under Zhou Yu, and Liu Bei’s men</span></li>
   <li><i class="k k--cinnabar"></i><span>Red sails: Huang Gai’s fire ships, once they are loaded</span></li>
 </ul>
 <p>The battle is named for the cliffs on the south bank, <span class="han" lang="zh-Hans">赤壁</span>.</p>
@@ -130,10 +137,11 @@ page({
 </ul>
 <h2>About the art</h2>
 <ul class="points">
-  <li><strong>The picture.</strong> The picture is our own moving scene. It is <em>not</em> how anyone in 208 would have painted this battle, and nobody then drew a battle like this, from low over the water.</li>
-  <li><strong>The colours.</strong> Its colours are borrowed from the time: lacquer ware of the Han dynasty, which was just ending, was black with red painting and touches of gold. Black is the night and the river here, vermilion the fire and the cliff, gold the trim and the lettering.</li>
+  <li><strong>The picture.</strong> The picture is our own moving scene. It is <em>not</em> how anyone in 208 would have painted this battle, and nobody then drew a battle like this, from among the men.</li>
+  <li><strong>The colours.</strong> Its colours are borrowed from the time: lacquer ware of the Han dynasty, which was just ending, was black with red painting and touches of gold. Black is the night and the river here, vermilion the fire and the red sails, and gold the line round everything. The curling clouds follow the “cloud energy” that Han painters put on lacquer.</li>
   <li><strong>The carved picture.</strong> When the fire takes hold, the picture changes to black lacquer, cut and filled with gold. A few ships stand for the whole fleet there. The order in which they catch fire is ours.</li>
-  <li><strong>The shapes.</strong> The ships, tents and soldiers are simple shapes, not reconstructions. The moon, the stars and the mist are for the mood: the histories do not say when in the day the fire ships crossed.</li>
+  <li><strong>The ships.</strong> The histories of the time name three kinds of warship: tall tower ships, covered ships for attack and open ships for fighting. None has been found. The ones here are built from those words, from later descriptions and from clay models of river boats buried in Han tombs, so they are a best guess.</li>
+  <li><strong>What is arranged.</strong> Nobody wrote down where anyone stood, so the crews are placed by us. The sick men, the reeds and oil hidden under cloths, the soldiers pointing at the sails, the drums and the grass laid in the mud are all in the histories. The hooks thrown across in the first clash, and Cao Cao looking back, are not. The moon and the dawn are for the mood: the histories do not say when in the day the fire ships crossed.</li>
   <li><strong>The painters of the time.</strong> Painters of that time worked on tomb walls, lacquer, silk banners and moulded bricks. Landscape painting in its own right came centuries later, and the Red Cliffs became a subject for painters only after the poet Su Shi wrote about a boat trip there in 1082.</li>
   <li><strong>The lettering.</strong> The headings use a typeface drawn from Chinese printed books, much later than the battle. The Chinese characters are in today’s simplified forms; the everyday script of 208 was the squarer clerical script.</li>
 </ul>
@@ -156,6 +164,8 @@ page({
 <h3>The art</h3>
 <ul class="sources">
   <li><a href="${HAN_ART}">Encyclopaedia Britannica, Chinese painting in the Han dynasty</a><span class="note">On lacquer painting and its colours.</span></li>
+  <li><a href="${CLOUDS}">Metropolitan Museum of Art, a Han lacquer bowl</a><span class="note">On the “cloud energy” design.</span></li>
+  <li><a href="${BOATS}">Guangzhou Museum, model boats from Han tombs</a><span class="note">In Chinese.</span></li>
   <li><a href="${LANDSCAPE}">Asian Art Museum, the development of landscape painting in China</a></li>
   <li><a href="${WU}">National Palace Museum, Taipei: Wu Yuanzhi, The Red Cliff</a><span class="note">A painting of Su Shi’s boat trip.</span></li>
   <li><a href="${SCRIPT}">Smithsonian National Museum of Asian Art, clerical script</a></li>
