@@ -14,7 +14,12 @@ function sheaf(m, a, b, r, near, rand) {
   const at = (u, k = 1) => [0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * u).concat(r * k); m.pipe([at(-0.05, 0.86), at(0.10, 1.0), at(0.27, 0.80), at(0.5, 1.02), at(0.73, 0.80), at(0.90, 1.0), at(1.05, 0.9)], near ? 9 : 5, REED, S.reed, { cap: true, foot: true });
   if (near) { for (const u of [0.27, 0.73]) m.pipe([at(u - 0.02, 0.87), at(u + 0.02, 0.87)], 8, ROPE, S.rope); for (let i = 0; i < 9; i++) { const q = i * 2.4, e = i % 2 ? -0.05 : 1.05, d = i % 2 ? -1 : 1, p = at(e), o = [cos(q) * r * 0.7, sin(q) * r * 0.7, sin(q * 1.7) * r * 0.7], g = [0, 1, 2].map((k) => p[k] + o[k]), f = [0, 1, 2].map((k) => g[k] + (b[k] - a[k]) * d * (0.10 + 0.10 * rand()) + o[k] * 0.4); m.pipe([[...g, 0.018], [...f, 0.004]], 3, REED, S.reed); } }
 }
-const lattice = (m, x0, x1, z0, z1, w, d, f, colour, stuff) => { for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) { const P = (a, b) => { const x = x0 + (x1 - x0) * (a / w), z = z0 + (z1 - z0) * (b / d); return [x, f(x, z), z]; }, a = P(i, j), b = P(i + 1, j), c = P(i + 1, j + 1), e = P(i, j + 1), n = (p) => { const h = 0.4; return [(f(p[0] - h, p[2]) - f(p[0] + h, p[2])) / (2 * h), 1, (f(p[0], p[2] - h) - f(p[0], p[2] + h)) / (2 * h)]; }; m.face(a, b, c, n(a), n(b), n(c), colour, stuff).face(a, c, e, n(a), n(c), n(e), colour, stuff); } };
+/** Ground: `w` by `d` squares over a stretch of country, as high as f says. Each corner and its facing are worked out once, for the squares that share it. */
+const lattice = (m, x0, x1, z0, z1, w, d, f, colour, stuff) => {
+  const h = 0.4, P = [], N = [];
+  for (let i = 0; i <= w; i++) for (let j = 0; j <= d; j++) { const x = x0 + (x1 - x0) * (i / w), z = z0 + (z1 - z0) * (j / d); P.push([x, f(x, z), z]); N.push([(f(x - h, z) - f(x + h, z)) / (2 * h), 1, (f(x, z - h) - f(x, z + h)) / (2 * h)]); }
+  for (let i = 0; i < w; i++) for (let j = 0; j < d; j++) { const a = i * (d + 1) + j, b = a + d + 1, c = b + 1, e = a + 1; m.face(P[a], P[b], P[c], N[a], N[b], N[c], colour, stuff).face(P[a], P[c], P[e], N[a], N[c], N[e], colour, stuff); }
+};
 const hum = (x, z) => sin(x * 0.31 + z * 0.17) * 0.5 + sin(x * 0.13 - z * 0.29 + 2) * 0.6 + sin(x * 0.71 + z * 0.53 + 1) * 0.22;
 /** The ground behind the water: how high the bank stands `back` metres from its edge, and the marsh with its pools. */
 export const bankAt = (x, back) => max(-0.6, min(1.5, -0.35 + back * 0.22) + min(1, max(0, back) / 12) * 0.22 * hum(x, back));

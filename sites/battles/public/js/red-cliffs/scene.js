@@ -3,10 +3,12 @@
 // (stages.js) is a small world of its own in metres. This file gives it what it needs to place ships, crews, lights, fire and
 // smoke, lays the colours in order, and passes from one picture to the next. A frame depends only on the moment (t), the idle
 // clock and which of the "what if" versions is on.
+import { toCome } from '../engine/ahead.js';
 import { FIGURE } from '../engine/bones.js';
 import { clamp, fresh } from '../engine/pace.js';
 import { grainFor, studio } from '../engine/studio.js';
 import { smooth } from '../engine/timeline.js';
+import { DURATION } from './battle.js';
 import { BOATS, SAIL, SHIPS, SIDE, boat, sideAt } from './boats.js';
 import { CARVED, LOOKS, ROW, TOOL, carve, dyeTable } from './crew.js';
 import { MAN, POSES, moveMan, stroke } from './drill.js';
@@ -90,6 +92,9 @@ export function kit({ near, put, send, small }) {
   return k;
 }
 
+/** A moment's stage and what its kit is told, for engine/ahead.js to look through before the reader gets there. */
+export function picture(t, eye) { const { stage } = stageAt(t); return { stage, now: { t, clock: t, eye, mode: null, wind: nightAt(stage, t, null).wind } }; }
+
 export function create(canvas) {
   const shop = studio(canvas, { carve, carved: CARVED, shape: MADE }); if (!shop) return null;
   const { gl, small, program, texture, painted, bind, send, put, near } = shop;
@@ -113,6 +118,7 @@ export function create(canvas) {
     const u = wiped < 0 ? 1 : min(1, (now - wiped) / 700); if (u >= 1) wiped = -1; else scene.onchange?.();
     shop.finish(ink, (a) => { pen(a); gl.uniform1f(a.uWipe, smooth(u)); bind(3, u < 1 ? sheet : scrolls, a.uOld); });
   }
+  shop.expect(toCome({ kit, small, until: DURATION, eyeAt, picture }));
   const scene = { draw, nameAt: (u, t) => stageAt(t).stage.names?.(t, lesson.mode)[u.id] ?? null }; shop.onchange = () => scene.onchange?.();
   return scene;
 }

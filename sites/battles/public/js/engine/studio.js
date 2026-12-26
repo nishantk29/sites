@@ -81,26 +81,32 @@ export function studio(canvas, { carve, carved, shape }) {
     return b;
   };
   const vaoOf = (b, list, g) => (list.vaos[g] ??= dress(part(b.name, g), BODY, list.buffer, FIGURE));
-  // What the picture is waiting for comes first, then the rest. On a device with no idle moments one part is still carved now and then.
+  // What the picture is waiting for comes first, then the things of the pictures to come, then the rest. On a device with no idle
+  // moments one of them is still made now and then.
   const quiet = globalThis.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 250 }) : (f) => setTimeout(f, 40);
-  const next = () => { for (const [key, w] of soon) { soon.delete(key); if (!part(...w)) return w; } while (later.length) { const w = later.pop(); if (!part(...w)) return w; } return null; };
-  let busy = false, first = true;
+  const waited = () => { for (const [key, w] of soon) { soon.delete(key); if (!part(...w)) return w; } return null; }, rest = () => { while (later.length) { const w = later.pop(); if (!part(...w)) return w; } return null; };
+  let busy = false, first = true, coming = null;
+  const foretold = () => { // makes the next thing to come, or looks for one for a moment; false when there are no more
+    const till = performance.now() + 4; while (coming) { const { value, done } = coming.next(); if (done) coming = null; else if (value && !things[value]) { make(value); return true; } else if (performance.now() > till) return true; } return false;
+  };
   const ahead = (idle) => {
     busy = false; if (gl.isContextLost()) return; let shown = false;
-    do { const w = next(); if (!w) break; cut(...w); shown ||= [0, 1, 2].some((r) => bins.has(w[0] + '+'.repeat(r))); } while (idle?.timeRemaining?.() > 7);
+    do { let w = waited(); if (!w && foretold()) continue; w ??= rest(); if (!w) break; cut(...w); shown ||= [0, 1, 2].some((r) => bins.has(w[0] + '+'.repeat(r))); } while (idle?.timeRemaining?.() > 7);
     if (shown) self.onchange?.(); more();
   };
-  const more = () => { if (!busy && (soon.size || later.length)) { busy = true; quiet(ahead); } };
+  const more = () => { if (!busy && (soon.size || coming || later.length)) { busy = true; quiet(ahead); } };
   /** One more figure's part, at this grain. `one` holds the figure's numbers; `shades` is false for a part whose shadow nobody would miss. */
   const send = (name, rig, g, one, shades = true) => {
     const list = bin(name, rig).lists[shades ? g : g + GRAINS.length]; if ((list.n + 1) * FIGURE > list.data.length) { const d = new Float32Array(list.data.length * 2); d.set(list.data); list.data = d; }
     list.data.set(one, list.n++ * FIGURE);
   };
 
-  // Things that do not breathe: two carvings of each, near and far.
-  const things = {}, thing = (name, nearly = true) => { const key = nearly ? name : name + '-'; return (things[key] ??= { mesh: load(shape(name, nearly), PIN), key, data: new Float32Array(PROP * 16), n: 0, buffer: gl.createBuffer(), vao: null }); };
+  // Things that do not breathe: two carvings of each, near and far. The far one is known by a `-` after its name.
+  const things = {}, make = (key) => (things[key] ??= { mesh: load(shape(key.replace('-', ''), !key.endsWith('-')), PIN), key, data: new Float32Array(PROP * 16), n: 0, buffer: gl.createBuffer(), vao: null });
+  /** Which things are coming, in order (engine/ahead.js finds them out). They are made in idle moments; one that comes sooner is made on the spot. */
+  const expect = (keys) => { coming = keys; };
   const put = (name, x, y, z, size, turn = 0, lean = 0, phase = 0, tall = 1, tint = NONE, spare = 0, nearly = true) => {
-    const b = thing(name, nearly); if ((b.n + 1) * PROP > b.data.length) { const d = new Float32Array(b.data.length * 2); d.set(b.data); b.data = d; }
+    const b = make(nearly ? name : name + '-'); if ((b.n + 1) * PROP > b.data.length) { const d = new Float32Array(b.data.length * 2); d.set(b.data); b.data = d; }
     const d = b.data; let o = b.n++ * PROP; d[o++] = x; d[o++] = y; d[o++] = z; d[o++] = size; d[o++] = turn; d[o++] = lean; d[o++] = phase; d[o++] = tall; d[o++] = tint[0]; d[o++] = tint[1]; d[o++] = tint[2]; d[o] = spare;
   };
 
@@ -171,6 +177,6 @@ export function studio(canvas, { carve, carved, shape }) {
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.useProgram(ink.p); bind(0, colour, ink.at.uColour); bind(1, form, ink.at.uForm); bind(2, depth, ink.at.uDepth);
     gl.uniform2f(ink.at.uPx, 1 / tw, 1 / th); gl.uniform1f(ink.at.uUnit, unit); also?.(ink.at); gl.bindVertexArray(whole); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
   }
-  const self = { gl, small, program, texture, form, painted, buffer, quad, bind, send, put, near, start, lay, hand, everyone, everything, shadows, finish, keep, tall: () => th, onchange: null };
+  const self = { gl, small, program, texture, form, painted, buffer, quad, bind, send, put, near, expect, start, lay, hand, everyone, everything, shadows, finish, keep, tall: () => th, onchange: null };
   return self;
 }
