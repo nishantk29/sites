@@ -1,5 +1,4 @@
-/* Sites hub (scripts/site-identity.json).
-   Shrikhand for the title and headings, Gabarito for everything else, both SIL OFL 1.1 and served from /fonts/. */
+/* Sites hub (scripts/site-identity.json). Fonts are SIL OFL 1.1. */
 @font-face{font-family:"Shrikhand";font-style:normal;font-weight:400;size-adjust:88%;font-display:block;src:url("/fonts/shrikhand-400.woff2") format("woff2")}
 @font-face{font-family:"Gabarito";font-style:normal;font-weight:400 900;font-display:block;src:url("/fonts/gabarito-var.woff2") format("woff2")}
 :root{--font:"Gabarito",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
@@ -28,7 +27,6 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 
 /* First screen: a band per site, rows on a phone, columns when wide. */
 .intro{display:flex;flex-direction:column;gap:var(--s3);min-height:calc(100vh - var(--top-h));min-height:calc(100svh - var(--top-h))}
-/* A translated page has a note above this. */
 .i18n-note+.intro{min-height:calc(100svh - var(--top-h) - 6.75rem)}
 .intro__line{margin:0;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);text-wrap:balance;color:var(--ink)}
 .index{flex:1;display:grid;grid-auto-rows:minmax(var(--control-h),1fr);margin:0;padding:0;list-style:none}
@@ -45,7 +43,6 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
   .jump span{min-height:2lh}
   @media (max-width:75rem){.jump{padding-inline:var(--s1);font-size:var(--fs-body);line-height:var(--lh-body)}}
 }
-/* A phone on its side: two rows of five. */
 @media (max-width:59.99rem) and (orientation:landscape){
   .index{grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr}
   .jump{flex-direction:row;justify-content:start;gap:var(--s2);padding:0 var(--s2);text-align:left}
@@ -54,7 +51,6 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
   .index li:nth-child(5n+4):last-child{grid-column:span 2}
 }
 @media (max-width:50rem) and (orientation:landscape){.jump{justify-content:center;text-align:center}.jump__art{display:none}}
-/* The smallest phones: two columns, so the pick button stays on the screen. */
 @media (max-height:36rem) and (orientation:portrait){
   .index{grid-template-columns:1fr 1fr}
   .jump{gap:var(--s2);padding-inline:var(--s2)}
@@ -74,7 +70,6 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .home .nk-foot{scroll-snap-align:end}
 .home .nk-foot{box-sizing:border-box;min-height:var(--foot-h)}
 
-/* One screen per site. Without the stage: its still picture and its words on its own tint. */
 .walk{display:grid;position:relative;background:var(--tint,var(--bg))}
 .walk__stage{display:none}
 .walk__sites{grid-area:1/1;min-width:0}
@@ -89,7 +84,6 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .go:hover{color:var(--ink);text-decoration-thickness:.34em}
 .jump:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:calc(-1 * var(--nk-ix-ring))}
 
-/* Where you are: a mark for each site and "2 of 7". */
 .where{min-width:0;position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:var(--where-h);
   box-sizing:border-box;padding:0 max(var(--margin),calc((100% - var(--maxw)) / 2)) env(safe-area-inset-bottom,0px);grid-area:1/1;align-self:end;background:var(--tint,var(--bg));color:var(--ink)}
 .where ol{display:flex;max-width:100%;margin:0;padding:0;list-style:none}
@@ -141,12 +135,10 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .has-stage .site__words>*{pointer-events:auto;max-width:min(24rem,100%)}
 }
 
-/* The first words run the full width; the bands under them reach both edges. */
 .home .intro{width:100%}
 .intro__line{padding:var(--s4) max(var(--margin),calc((100% - var(--maxw)) / 2)) 0}
 .intro .pick{padding:0 max(var(--margin),calc((100% - var(--maxw)) / 2)) calc(var(--s3) + env(safe-area-inset-bottom,0px))}
 
-/* Short screens: tighter, so each screen still holds a whole site. */
 @media (max-height:44rem){
   .intro{gap:var(--s2)}
   .intro__line{padding-top:var(--s2);font-size:var(--fs-title3);line-height:var(--lh-title3)}
@@ -184,7 +176,6 @@ html:has(body.home){scroll-snap-type:y mandatory}
 body.home{--page-bottom:0px}
 .home main{padding-bottom:0}
 
-/* Credits and help: lines short enough to read. */
 .nk-textpage :is(p,li){max-width:60ch}
 @media(max-width:30rem){html:not([lang=en]) .index{grid-template-columns:1fr}}
 .pick__go{max-width:100%;white-space:normal}
