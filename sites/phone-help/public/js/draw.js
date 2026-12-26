@@ -42,12 +42,12 @@ export const icon = (name, x, y, size, color = 'currentColor') => `<svg x="${x}"
 // Arabic, Hebrew, Burmese, Khmer and the Indian scripts go in as ordinary page text: Safari's engine sets SVG text letter by letter and jumbles
 // them (Kannada worst of all).
 export const joined = (s) => /[\u0590-\u06ff\u0900-\u0dff\u0e80-\u0eff\u1000-\u109f\u1780-\u17ff]/.test(s);
-export const wide = (s) => [...s].reduce((n, c) => n + (c > '\u2e7f' ? 1 : 0.56), 0); // about how many letters' height a word takes across
+export const wide = (s) => [...s].reduce((n, c) => n + (c > '\u2e7f' ? 1 : c >= '\u10d0' && c <= '\u10ff' ? 0.66 : 0.56), 0); // about how many letters' height a word takes across
 const lines = (s, max) => { // cut into two or three lines, as even as the words allow
   const n = Math.min(3, Math.ceil((wide(s) * 13) / max));
   for (let room = wide(s) / n; ; room += 0.5) {
     const out = [];
-    for (const w of s.split(' ')) {
+    for (const w of s.replace(/\/(?=\S{6})/g, '/ ').split(' ')) { // a long word may also break after a slash
       const longer = `${out[out.length - 1]} ${w}`;
       if (out.length && wide(longer) <= room) out[out.length - 1] = longer; else out.push(w);
     }
