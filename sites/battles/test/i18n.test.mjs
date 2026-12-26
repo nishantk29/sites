@@ -16,17 +16,22 @@ test('the list is 50 languages, each with its own name and direction', () => {
   for (const l of languages) assert.ok(l.name && /^(ltr|rtl)$/.test(l.dir), l.code);
 });
 
-// A sentence whose English has changed shows in English until it is translated again. That is reported, not failed,
-// so editing a battle never waits on five translations.
-test('every translation keeps the links and number slots of its English', async (t) => {
+// English left on a translated page fails (owner ask 2026-12-26), as Phone Help's test does: change a sentence, translate it.
+test('no translated page is left with English on it', async () => {
   assert.ok(pages().length);
   for (const slug of pages()) {
     const keys = await strings(slug);
     for (const { code } of done(slug).filter((l) => l.code !== 'en')) {
       const words = dictionary(slug, code);
-      const behind = keys.filter((k) => !words[k]).length;
-      if (behind) t.diagnostic(`${slug} ${code}: ${behind} lines show in English until translated`);
-      for (const [en, to] of Object.entries(words)) assert.equal(marks(to), marks(en), `${slug} ${code}: ${en}`);
+      assert.deepEqual(keys.filter((k) => !words[k]), [], `${slug} ${code}: these lines would show in English`);
+    }
+  }
+});
+
+test('every translation keeps the links and number slots of its English', () => {
+  for (const slug of pages()) {
+    for (const { code } of done(slug).filter((l) => l.code !== 'en')) {
+      for (const [en, to] of Object.entries(dictionary(slug, code))) assert.equal(marks(to), marks(en), `${slug} ${code}: ${en}`);
     }
   }
 });
