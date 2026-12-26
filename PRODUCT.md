@@ -9,7 +9,7 @@ web
 ## Users
 
 - **Game Night (games/*):** Nishant and his friends, together in one room on a game night. One person hosts on a phone or laptop and everyone joins on their own phone.
-- **Sites (sites/*):** anyone on the internet. Policy Receipts (what NYC politicians promised and what got done), NYC Trains (live arrivals for saved stops), Reelmap, Manuals (find a device manual and save it with the right file name) and the sites hub.
+- **Sites (sites/*):** anyone on the internet. City Hall Explained (who decides what in New York City, and what the mayor's plans would take), NYC Trains (live arrivals for saved stops), Reelmap, Manuals (find a device manual and save it with the right file name) and the sites hub.
 
 ## Product Purpose
 
@@ -30,7 +30,7 @@ A family of hand-made sites by one person, sharing one design language across ga
 - Vanilla HTML, CSS and JS; no framework and mostly no build step. Installable and offline where it makes sense.
 - Games share `packages/game-kit`; sites share `packages/nk-design-system`. Rules in `AGENTS.md` and `docs/design-standard.md`; wording in `docs/voice.md`.
 - Every app has a shared header with a link to the family (games: the Game Night icon and a help icon; sites: "All sites"; the sites hub: "Game Night") and a shared footer with credits ("Made by hatethespurs" on the games).
-- Policy Receipts shows one status per promise and no numeric score. A politician whose term has ended never shows a promise as still in progress.
+- City Hall Explained (cityhall.hatethespurs.com) explains who decides what in New York City and what each plan would take. It has no scoreboard and takes no side.
 
 ## Brand Commitments
 
@@ -40,7 +40,7 @@ A family of hand-made sites by one person, sharing one design language across ga
 ## Evidence on Hand
 
 - Credits for every app: `docs/credits.json` (built into `docs/credits.md`).
-- Policy Receipts sources every status with official documents; never invent a status or a source.
+- City Hall Explained sources every statement; never invent a fact or a source.
 - No testimonials, user counts or press exist; do not fabricate them.
 
 ## Product Principles

@@ -6,47 +6,47 @@ import { notFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-sy
 import { themeButton } from '../../../packages/foundation/theme.mjs';
 import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
-import { STATUS_ORDER, STATUS_LABEL } from '../../promise-tracker/src/score.js';
-const sites = JSON.parse(fs.readFileSync('data/sites.json', 'utf8'));
+import { cardsCss, loadSites, placeArt, stripe } from './cards.mjs';
+// Which sites, and in what order, from data/sites.json; their words, colours, lettering and art from each site's own card.json.
+const sites = loadSites();
+const placed = placeArt(sites);
+fs.writeFileSync('public/art/cards/stripe.svg', stripe(sites));
+fs.writeFileSync('public/cards.css', cardsCss(sites, placed));
+// The booklet and the panel show the site's own art, so that is also their still picture. The other things have a photograph.
+const shows = (s) => (s.art && ['booklet', undefined].includes(s.thing) ? placed.get(s.host) : null);
+// The list's small pictures have no words of their own and get their size from site.css.
+const still = (s, kind, alt) => {
+  const own = shows(s);
+  const print = own?.light.endsWith('.webp');
+  return `<img class="${kind}" src="${own?.light ?? `/art/${s.host}.webp`}"${alt && (print ? ' width="720" height="480"' : ' width="1200" height="900"')} alt="${esc(alt)}"`;
+};
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const url = (h) => `https://${h}.hatethespurs.com/`;
+// `host` names a site's art and anchor here; `address` is its subdomain when that differs.
+const url = (s) => `https://${s.address ?? s.host}.hatethespurs.com/`;
 // One line of recent fact per site, read from each site's own data in this repo at build time (so it is as fresh as the
 // last hub build, not live). A missing or changed file falls back to the static "fact" in data/sites.json.
 const read = (f) => JSON.parse(fs.readFileSync(`../../${f}`, 'utf8'));
 const num = (n) => n.toLocaleString('en-US');
 const day = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-// The current mayor's platform pledges and promises (recorded actions are not promises), as the Receipts scorecard counts them.
-function scorecard() {
-  const dir = '../../sites/promise-tracker/data/politicians';
-  const people = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => read(`sites/promise-tracker/data/politicians/${f}`));
-  const now = people.reduce((a, p) => (p.termStart > a.termStart ? p : a));
-  const items = now.items.filter((i) => i.section === 'platform' || i.section === 'promise');
-  // one row for each status the Receipts site knows, so the blocks and the words always add up to the total
-  const stray = items.find((i) => !STATUS_ORDER.includes(i.status));
-  if (stray) throw new Error(`Policy Receipts has a promise with the status "${stray.status}", which the homepage has no row for`);
-  const rows = STATUS_ORDER.map((k) => [STATUS_LABEL[k], items.filter((i) => i.status === k).length]);
-  return { who: `${now.name}, Mayor`, name: now.name, total: String(items.length), rows, checked: now.reviewedThrough };
-}
-// Outside the try blocks below, so a status with no row stops the build instead of quietly dropping the words.
-scorecard();
 const FACTS = {
   receipts() {
-    const c = scorecard();
-    return `${c.total} promises tracked for ${c.name}, last checked ${day(c.checked)}`;
+    const count = (dir) => fs.readdirSync(`../../sites/promise-tracker/data/guide/${dir}`).filter((f) => f.endsWith('.json')).length;
+    return `New York City only: ${count('policies')} plans and ${count('parts')} parts of government`;
   },
-  nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations on the subway, LIRR and PATH`,
-  manuals() {
-    const dir = '../../sites/manuals/data/catalog';
-    const all = fs.readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => read(`sites/manuals/data/catalog/${f}`));
-    return `${num(all.length)} models from ${new Set(all.map((d) => d.brand)).size} brands so far`;
+  nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations in New York City, Long Island and New Jersey`,
+  // no number here: the library grows without this page being built again, so pick.js asks Manuals for it
+  manuals: () => 'Official manuals, sorted by brand',
+  phonehelp() {
+    const js = fs.readFileSync('../../sites/phone-help/public/js/fixes.js', 'utf8').split('export const FIXES = {')[1].split('\n};')[0];
+    return `${js.match(/^  [a-z]+: \{/gm).length} fixes, in ${read('sites/phone-help/public/lang/languages.json').length} languages, some just for India and the Emirates`;
   },
   power() {
-    const d = read('sites/power/public/data/inputs.json');
-    return `${Object.keys(d.cases).length} plant types, costs last checked ${day(d.checked)}`;
+    const parts = [...fs.readFileSync('../../sites/power/public/index.html', 'utf8').matchAll(/class="part"[\s\S]*?<h2>([^<]+)<\/h2>/g)].map((m) => m[1].toLowerCase());
+    return parts.length > 1 ? `The United States grid, from ${parts[0]} to ${parts.at(-1)}` : '';
   },
   battles() {
     const ready = BATTLES.filter((b) => b.ready);
-    return `${ready.length} battles, from ${ready[0].year} to ${ready.at(-1).year}`;
+    return `${ready.length} battles, from ${ready[0].place} in ${ready[0].year} to the ${ready.at(-1).place} in ${ready.at(-1).year}`;
   },
   gamenight() {
     // Games on the Game Night shelf: listed (visible) entries of kind "game".
@@ -66,7 +66,7 @@ const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at
 // The hub has its own top and bottom (scripts/site-identity.json): the name set as a masthead, no bar, and a large sign-off.
 // The class names, the theme button and the help link are the shared ones, so the family's checks still read them.
 const top = ({ h1 = false, current = '' } = {}) => {
-  const brand = `<a class="nk-top__brand" href="/"><img class="nk-top__icon" src="/favicon-dark.svg" alt="" width="32" height="32"><span class="nk-top__name">Hate the Spurs</span></a>`;
+  const brand = `<a class="nk-top__brand" href="/"><span class="nk-top__name">Hate the Spurs</span></a>`;
   const rows = [
     `<a class="nk-nav__home" href="/">${homeIcon('nk-nav__icon')}<span>Home</span></a>`,
     themeButton('nk-'),
@@ -84,7 +84,7 @@ const arc = (cx, cy, r, from, to) => {
   return `M${at(from)}A${r} ${r} 0 ${(to - from + 360) % 360 > 180 ? 1 : 0} 1 ${at(to)}`;
 };
 const COYG = [arc(50, 50, 42, 40, 320), 'M162 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84z', 'M226 4L262 42L298 4M262 42V100', `${arc(374, 50, 42, 0, 318)}M416 50H378`].join('');
-const WHY = `<p class="why"><svg viewBox="-4 -5 432 110" role="img" aria-label="COYG">${['a', 'b', 'c'].map((k) => `<path class="why__${k}" d="${COYG}"/>`).join('')}</svg></p>`;
+const WHY = `<p class="why"><svg viewBox="-4 -5 432 110" role="img" aria-label="COYG"><path id="coyg" class="why__a" d="${COYG}"/>${['b', 'c'].map((k) => `<use href="#coyg" class="why__${k}"/>`).join('')}</svg></p>`;
 
 const head = ({ title, description, extra = '' }) => `<!doctype html>
 <html lang="en">
@@ -98,42 +98,40 @@ ${description ? `<meta name="description" content="${esc(description)}">\n` : ''
 <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/fonts/familjen-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/gabarito-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/shrikhand-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/cards.css">
+<link rel="stylesheet" href="/glass.css">
+<script type="module" src="/glass.js"></script>
 ${extra}</head>`;
 
 // What each thing on the stage is, for the still picture's description.
 const ART = {
-  receipts: 'A wall of small blocks, one for each promise, coloured by where it stands.',
-  nyctrains: 'A stainless steel 7 train car on a length of track, lights on.',
-  reelmap: 'A globe on a brass stand with a loop of film around it.',
+  receipts: 'A block of yellow land with a blue river winding through four pairs of open red gates.',
   manuals: 'An instruction booklet on a stand, open at an exploded drawing of a speaker.',
-  power: 'The rotor of a gas turbine on two bearings, with rows of steel and copper blades.',
-  gamenight: 'A fanned hand of cards with two dice and stacks of chips.',
-  battles: 'Two armies of small pieces, one closing round the other in a crescent.',
+  gamenight: 'Three cards standing in a fan, with two dice, two pawns and two coins in front of them.',
 };
-const printed = (s) => { if (s.host !== 'receipts') return ''; try { const { who, total, rows } = scorecard(); return ` data-print="${esc(JSON.stringify({ who, total, rows }))}"`; } catch { return ''; } };
-// The words that go with the wall of blocks: a count and a colour for each status (site.css .key).
-const key = (s) => { if (s.host !== 'receipts') return ''; try { return `<ul class="key">${scorecard().rows.map(([label, n]) => `<li>${n} ${esc(label.toLowerCase())}${label === STATUS_LABEL.unknown ? '<span class="key__why">: an AI found no record either way</span>' : ''}</li>`).join('')}</ul>\n    `; } catch { return ''; } };
 const section = (s, i) => {
   const f = fact(s);
-  return `<section class="site site--${s.host}" id="${s.host}" data-site="${s.host}" aria-labelledby="${s.host}-name"${printed(s)}>
-  <img class="site__art" src="/art/${s.host}.webp" width="1200" height="900" alt="${esc(ART[s.host] || '')}"${i ? ' loading="lazy"' : ''}>
-  <div class="site__words">
-    <h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
-    <p class="site__desc">${esc(s.desc)}</p>
-    ${f ? `<p class="site__fact">${esc(f)}</p>\n    ` : ''}${key(s)}<a class="go" href="${url(s.host)}" data-name="${esc(s.name)}" data-desc="${esc(s.desc)}">Open ${esc(s.name)}</a>
-  </div>
+  // data-art says what the site's own art comes with: a dark picture, a moving one, or neither. The stage finds them beside the picture.
+  const own = shows(s), art = own ? ` data-art="${[own.dark && 'dark', own.motion && 'moves'].filter(Boolean).join(' ')}"` : '';
+  return `<section class="site site--${s.host}" id="${s.host}" aria-labelledby="${s.host}-name"${s.thing ? ` data-thing="${s.thing}"` : ''}${art}>
+${still(s, 'site__art', own ? s.art.alt : ART[s.host] || '')}${i ? ' loading="lazy"' : ''}>
+<div class="site__words">
+<h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
+<p class="site__desc">${esc(s.desc)}</p>
+${f ? `<p class="site__fact">${esc(f)}</p>\n` : ''}<a class="go" href="${url(s)}">Open ${esc(s.name)}</a>
+</div>
 </section>`;
 };
 // The first screen lists every site at once, each a band of its own colour with its picture, so the count is plain before any scrolling.
 const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][sites.length] ?? String(sites.length);
-const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.host}"><img class="jump__art" src="/art/${s.host}.webp" width="1200" height="900" alt=""><span>${esc(s.name)}</span></a></li>`);
+const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.host}">${still(s, 'jump__art', '')}><span>${esc(s.name)}</span></a></li>`);
 // Stays at the foot of the screen while the sites pass: which one you are on, and a way to any of them.
 const ticks = sites.map((s) => `<li><a class="tick tick--${s.host}" href="#${s.host}" aria-label="${esc(s.name)}" title="${esc(s.name)}"></a></li>`);
 
@@ -147,7 +145,7 @@ ${top({ h1: true })}
   <ol class="index">
 ${jumps.join('\n')}
   </ol>
-  <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status"></p></div>
+  <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status" data-label="How about {0}?"></p></div>
 </div>
 <div class="walk" id="sites">
 <div class="walk__stage" aria-hidden="true"><canvas id="stage"></canvas></div>

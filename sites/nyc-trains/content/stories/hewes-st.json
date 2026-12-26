@@ -1,0 +1,50 @@
+{
+ "id": "sub:M14",
+ "story": [
+  [
+   "The name",
+   "Joseph Hewes of North Carolina signed the Declaration of Independence in 1776. When Brooklyn laid out new streets here in the 1840s, it named them for the signers. That is why Hewes, Hooper, Rodney and Penn are all close together in this part of Williamsburg.",
+   [
+    "fny",
+    "bk",
+    "natl"
+   ]
+  ],
+  [
+   "Closed for decades",
+   "The stairs at Hewes Street itself were shut in the 1980s because of crime. For years they were only emergency exits. They opened again on November 16, 2018, when the city expected crowds of L train riders to switch to this line during repairs to the L’s tunnel.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Dress patterns",
+   "Mara Held based her glass panels on the paper shapes used to cut out dresses. She laid the shapes over one another and let the colors change with the light. The work is from 2002, and its title is El in 16 Notes.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Williamsburg to Bedford-Stuyvesant, 2011",
+   "https://forgotten-ny.com/2011/01/williamsburg-to-bedford-stuyvesant-brooklyn"
+  ],
+  "bk": [
+   "Brooklyn 11211, Patriot Names, 2022",
+   "https://brooklyn11211.com/2022/12/george_wythe_wasnt_mayor_here"
+  ],
+  "natl": [
+   "National Archives, Declaration of Independence (1776)",
+   "https://www.archives.gov/milestone-documents/declaration-of-independence"
+  ],
+  "wiki": [
+   "Wikipedia, Hewes Street station",
+   "https://en.wikipedia.org/wiki/Hewes_Street_station"
+  ],
+  "art": [
+   "MTA Arts & Design, El in 16 Notes",
+   "https://mta.info/agency/arts-design/collection/el-in-16-notes"
+  ]
+ }
+}

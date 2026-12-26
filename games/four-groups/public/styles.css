@@ -2,7 +2,7 @@
 :root{
   --f-accent:#7A2A6B;
   --f-on-accent:#FFFFFF;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Fredoka","Rubik",system-ui,sans-serif;
   --f-bg:#F8EAF6;
   --f-ink:#350D2E;
   color-scheme:light;
@@ -26,88 +26,129 @@
   color-scheme:dark;
 }
 
-/* family.css's .f-wrap sets width + padding without border-box, so it overflowed the viewport by its own padding. */
-.f-wrap{box-sizing:border-box}
+/* The table look: Gather wears a mulberry at the top and the foot (table.css). */
+body.f-std{--f-band:#491D41}
 
+/* The table: the mulberry runs on from the top bar and fills the screen. The words are blocks on it, and they gather into
+   four coloured trays. The buttons are on the page under it. It is the same by day and in the dark theme. */
+main.fg-play{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;min-height:calc(100svh - var(--f-header-h));max-width:none;margin:0;padding:0}
 .fg-play .f-btn{min-height:52px}
-/* One centred column at every size: the words need the width, and the buttons sit right under them. */
-.fg-play .fg-layout{display:flex;flex-direction:column;gap:var(--f-s4);max-width:52rem;padding-top:var(--f-s4)}
-.fg-play .fg-layout > .f-pane{position:static;min-height:0}
-.fg-lead{gap:var(--f-s3)}
+.fg-stage{--f-ink:#FBF3FA;--fg-wide:72rem;--fg-block:#F6E6F3;box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:var(--f-s2);background:var(--f-band);color:var(--f-ink);padding:0 max(var(--f-margin),env(safe-area-inset-left),env(safe-area-inset-right),calc((100% - var(--fg-wide)) / 2)) var(--f-s3)}
 .fg-bar{justify-content:space-between}
-.fg-label{font-size:17px;font-weight:700;margin:0}
-.fg-status{font-size:17px;font-weight:700;margin:0;min-height:2.8em}
-.fg-board{display:grid;gap:var(--f-s2)}
+.fg-label,.fg-status,.fg-mistakes{font-size:15px;font-weight:700;margin:0;color:var(--f-ink)}
+.fg-line{display:grid;gap:var(--f-s1)}
+.fg-status{min-height:1.4em}
+.fg-end{margin:0;font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.02em;animation:fg-rise .28s var(--f-ease) 1 backwards}
 
-/* Groups found so far. Each has a shape, the tier name and the category as well as its colour. */
-.fg-group{border:0;border-radius:var(--f-r-card);padding:var(--f-s3) var(--f-s4);color:var(--fg-on-tier);box-sizing:border-box}
-.fg-group p{margin:0}
+/* Links so far against par, and misses left: filled dots are left, rings are used. Both are written too. */
+.fg-mistakes{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s4)}
+.fg-dots{display:inline-flex;gap:var(--f-s1)}
+.fg-dot{width:14px;height:14px;border:3px solid var(--f-ink);border-radius:50%;box-sizing:border-box}
+.fg-dot.is-left{background:var(--f-ink)}
+.fg-left{display:inline-flex;align-items:center;gap:var(--f-s2)}
+
+.fg-table{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--f-s2)}
+
+/* The trays. Each set has a shape as well as its colour, and its name once it is whole. */
 .fg-t0{background:var(--fg-t0)}
 .fg-t1{background:var(--fg-t1)}
 .fg-t2{background:var(--fg-t2)}
 .fg-t3{background:var(--fg-t3)}
-.fg-group__head{display:flex;align-items:center;gap:var(--f-s2);flex-wrap:wrap;font-size:17px;font-weight:700}
-.fg-group__title{font-weight:700}
-.fg-group__words{font-size:17px;line-height:1.4;overflow-wrap:anywhere;margin-top:var(--f-s1)}
+.fg-trays{display:grid;gap:var(--f-s1)}
+.fg-tray{box-sizing:border-box;width:100%;min-width:0;min-height:44px;margin:0;padding:var(--f-s1) var(--f-s3);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;align-content:center;gap:0 var(--f-s2);border:0;border-radius:var(--f-r-card);color:var(--fg-on-tier);font:700 15px/1.3 var(--f-ui-font);text-align:left}
+.fg-tray p{margin:0}
+.fg-tray.is-empty{display:none;background:color-mix(in srgb,#000 22%,var(--f-band));justify-content:center;grid-template-columns:auto}
+.fg-tray.is-empty .fg-shape{fill:none;stroke:color-mix(in srgb,var(--f-ink) 45%,var(--f-band))}
 .fg-shape{flex:none;width:20px;height:20px;fill:var(--fg-on-tier);stroke:var(--fg-on-tier);stroke-width:2}
+.fg-tray__title{font-size:17px;font-weight:800}
+.fg-tray__list{grid-column:2 / -1}
+.fg-tray__words{display:flex;flex-wrap:wrap;gap:0 var(--f-s2);min-width:0}
+.fg-word{display:inline-block;font-weight:600;overflow-wrap:anywhere}
+.fg-bunch{cursor:pointer;touch-action:manipulation}
+.fg-bunch__more{font-weight:400}
+.fg-bunch.is-on{outline:4px solid var(--f-ink);outline-offset:-4px;background-clip:padding-box}
+.fg-bunch:focus-visible{outline:4px solid var(--f-ink);outline-offset:2px}
 
-/* Words linked so far: one wide button per bunch, in its set's colour. */
-.fg-bunch{display:flex;align-items:center;gap:var(--f-s2);min-height:52px;width:100%;box-sizing:border-box;padding:var(--f-s2) var(--f-s3);border:4px solid transparent;border-radius:var(--f-r-card);color:var(--fg-on-tier);font:700 15px/1.3 var(--f-ui-font);text-align:left;cursor:pointer;touch-action:manipulation}
-.fg-bunch__words{flex:1;min-width:0;overflow-wrap:anywhere}
-.fg-bunch__more{flex:none;font-weight:400}
-.fg-bunch.is-on{border-color:var(--f-ink)}
-.fg-bunch:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
-
-/* The loose words: three across on a phone, six across from 36rem. A word wider than its tile is shrunk to fit
-   (app.js, fitTiles) instead of breaking mid-word. */
-.fg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s1)}
-.fg-tile{min-width:0;min-height:56px;letter-spacing:-0.01em;padding:var(--f-s1);box-sizing:border-box;font:700 15px/1.15 var(--f-ui-font);text-align:center;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere;word-break:normal;color:var(--f-ink);border:2px solid transparent;border-radius:var(--f-r-card);cursor:pointer;touch-action:manipulation;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
-.fg-tile.is-long{padding-inline:calc(var(--f-s1) / 2);font-weight:600;letter-spacing:-0.02em}
-.fg-tile.is-on{background:var(--f-ink);color:var(--f-bg)}
-.fg-tile:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
-@media (hover:hover){.fg-tile:not(.is-on):hover{background:color-mix(in srgb,var(--f-ink) 10%,var(--f-bg))}}
+/* The loose words: three across, filling the table. A long word is shrunk to fit (app.js, fitTiles). */
+.fg-grid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(44px,1fr);gap:var(--f-s1);max-height:calc(var(--fg-rows) * 6rem)}
+.fg-tile{min-width:0;margin:0;padding:0 var(--f-s1);box-sizing:border-box;font:700 15px/1.1 var(--f-ui-font);text-align:center;color:#350D2E;background:var(--fg-block);border:0;border-radius:var(--f-r-card);cursor:pointer;touch-action:manipulation}
+.fg-tile.is-on{background:#A3278F;color:#FFFFFF;border:3px solid #FFFFFF}
+.fg-tile:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
+@media (hover:hover){.fg-tile:not(.is-on):hover{background:#FFFFFF}}
+.fg-tile:active{transform:scale(var(--f-press-scale))}
 .fg-tile.is-wrong,.fg-bunch.is-wrong{animation:fg-shake .3s var(--f-ease,ease-out) 1}
 @keyframes fg-shake{20%{transform:translateX(-4px)}60%{transform:translateX(4px)}100%{transform:none}}
+@keyframes fg-rise{from{opacity:0;transform:translateY(16px)}}
 
-/* Links so far against par, and misses left: filled dots are left, rings are used. Both are written too. */
-.fg-mistakes{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--f-s2) var(--f-s4);margin:0;font-size:17px;font-weight:700}
-.fg-dots{display:inline-flex;gap:var(--f-s2)}
-.fg-dot{width:16px;height:16px;border:3px solid var(--f-ink);border-radius:50%;box-sizing:border-box}
-.fg-dot.is-left{background:var(--f-ink)}
-.fg-left{display:inline-flex;align-items:center;gap:var(--f-s2)}
-.fg-side{gap:var(--f-s3)}
-.fg-actions{width:100%;max-width:30rem;margin-inline:auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--f-s2)}
+/* The end: the four trays fill the table as four blocks of colour, like the ones on the front page. */
+.is-over .fg-trays{flex:1;grid-auto-rows:auto;gap:var(--f-s2)}
+.is-over .fg-tray{padding:var(--f-s2) var(--f-s4);animation:fg-rise .28s var(--f-ease) 1 backwards}
+.is-over .fg-tray:nth-child(2){animation-delay:.04s}
+.is-over .fg-tray:nth-child(3){animation-delay:.08s}
+.is-over .fg-tray:nth-child(4){animation-delay:.12s}
+.is-over .fg-tray__title{font-size:20px;line-height:1.2}
+@media (max-height:36rem){.is-over .fg-trays{gap:var(--f-s1)}.is-over .fg-tray{padding-block:var(--f-s1)}.fg-end{font-size:28px}.is-over .fg-bar{display:none}.is-over .fg-stage{padding-top:var(--f-s1)}}
+
+.fg-side{box-sizing:border-box;position:sticky;bottom:0;z-index:2;background:var(--f-bg);padding:var(--f-s2) max(var(--f-margin),env(safe-area-inset-right),env(safe-area-inset-left)) calc(var(--f-s2) + env(safe-area-inset-bottom,0px))}
+.fg-side > *{max-width:32rem;margin-inline:auto}
+.fg-actions{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--f-s2)}
+.is-over .fg-actions{grid-template-columns:1fr 1fr}
 .fg-actions .f-btn{padding-inline:var(--f-s2)}
-.fg-share{margin:0;padding:var(--f-s3) 0;border:0;border-radius:var(--f-r-card);font:400 15px/1.4 var(--f-ui-font);white-space:pre-wrap;overflow-wrap:anywhere}
+.fg-side .f-help{display:none;margin-block:var(--f-s2) 0;text-align:center}
+.fg-share{margin-block:var(--f-s2) 0;font:400 15px/1.4 var(--f-ui-font);white-space:pre-wrap;overflow-wrap:anywhere}
 
-@media (min-width:24rem){
+@media (min-height:40rem) and (orientation:portrait){
+  .fg-label,.fg-status,.fg-mistakes{font-size:17px}
+  .fg-tray{min-height:52px}
   .fg-grid{gap:var(--f-s2)}
 }
-@media (min-width:36rem){
+/* Tablets and laptops: all four trays are on the table from the start. */
+@media (min-width:44rem) and (min-height:36.01rem){
+  .fg-stage{gap:var(--f-s3);padding-bottom:var(--f-s5)}
+  .fg-line{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .fg-status{font-size:20px}
+  .fg-table{gap:var(--f-s5)}
+  .fg-tray{padding:var(--f-s3) var(--f-s4);gap:var(--f-s1) var(--f-s3);font-size:17px}
+  .fg-tray.is-empty{display:grid}
+  .fg-tray.is-empty .fg-shape{width:40px;height:40px}
+  .fg-shape{width:28px;height:28px}
+  .fg-tray__title{font-size:22px;line-height:1.2}
+  .fg-trays{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(8rem,auto);gap:var(--f-s2)}
+  .fg-tile{font-size:20px}
+  .fg-side{position:static;padding-block:var(--f-s4)}
+  .fg-side .f-help{display:block}
+  .fg-end{font-size:64px}
+  .is-over .fg-trays{gap:var(--f-s3)}
+  .is-over .fg-tray{padding:var(--f-s5)}
+  .is-over .fg-tray,.is-over .fg-tray__title{font-size:28px;line-height:1.25}
+  .is-over .fg-shape{width:64px;height:64px}
+  .is-over .fg-tray__words{font-size:20px}
+}
+/* A laptop: the trays stand beside the words. */
+@media (min-width:60rem) and (min-height:36.01rem){
+  .fg-play:not(.is-over) .fg-table{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:stretch}
+  .fg-play:not(.is-over) .fg-trays{order:2;grid-template-columns:1fr;grid-auto-rows:minmax(0,1fr)}
+}
+/* A phone on its side: words six across, the four trays in a row above them. A whole set shows its name alone. */
+@media (orientation:landscape) and (max-height:36rem){
+  .fg-stage{gap:var(--f-s1);padding-bottom:var(--f-s1)}
+  .fg-bar{display:none}
+  .fg-line{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding-top:var(--f-s1)}
+  .fg-tray.is-empty{display:grid;min-height:32px}
+  .fg-table{gap:var(--f-s1)}
+  .fg-play:not(.is-over) .fg-trays{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fg-play:not(.is-over) .fg-tray{padding-inline:var(--f-s2)}
+  .fg-play:not(.is-over) .fg-tray__list,.fg-bunch__more{display:none}
   .fg-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .fg-bunch{font-size:17px}
-}
-@media (min-width:36rem){
-  .fg-tile{min-height:72px;padding:var(--f-s2);font-size:17px;letter-spacing:normal}
-  .fg-tile.is-long{padding:var(--f-s2);font-size:15px;font-weight:700;letter-spacing:normal}
-}
-@media (min-width:60rem){
-  .fg-tile{min-height:80px}
-  .fg-group__head,.fg-group__words{font-size:20px}
+  .fg-end{font-size:28px}
+  .is-over .fg-trays{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){
-  .fg-tile.is-wrong,.fg-bunch.is-wrong{animation:none}
-  .fg-tile{transition:none}
+  .fg-play *{animation:none!important}
+  .fg-tile:active{transform:none}
 }
+[data-fx="off"] .fg-play *{animation:none!important}
+[data-fx="off"] .fg-tile:active{transform:none}
 
-/* The table look: Four groups wears a mulberry at the top and the foot (table.css). */
-body.f-std{--f-band:#491D41}
-
-/* A phone on its side is short: less air, so the board and its buttons fit together. */
-@media (orientation:landscape) and (max-height:36rem){
-  .fg-play .fg-layout{padding-top:var(--f-s2);gap:var(--f-s2)}
-  .fg-play .fg-tile{min-height:52px}
-  .fg-status{min-height:0}
-  .fg-play .fg-side:has(.fg-actions){flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
-  .fg-actions{margin-inline:0;flex:1 1 20rem}
-}
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Fredoka";src:url("/fonts/fredoka.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

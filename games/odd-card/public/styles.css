@@ -1,11 +1,11 @@
-/* The Odd Card. family.css (linked first) gives Geist, the spacing and radius tokens and the three button looks.
+/* The Odd Card. family.css (linked first) gives Rubik, the spacing and radius tokens and the three button looks.
    This file sets the game's five per-site variables, a light and a dark palette that follow the phone, and the game's
    own card colours (felt, gold, teal, red, spy), which stay the same in both modes. */
 :root{
   /* the five per-site hooks (game-kit README). Light is the default; dark follows the phone (blocks below). */
   --f-accent:#0E7C7B;           /* the primary: fills only, never text (3.7:1 on black) */
   --f-on-accent:#F0FCFA;
-  --f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display-font:"Ribeye","Rubik",system-ui,sans-serif;
   --f-bg:#E4F5F3;
   --f-ink:#05292A;
   --f-line:rgba(17,17,20,.5);   /* outlines of secondary buttons: 3:1 or better on the page */
@@ -45,38 +45,67 @@ noscript p{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--pad-r
 .iconbtn{width:48px;height:48px;border:2px solid var(--f-line);border-radius:var(--f-r-field);background:transparent;color:var(--f-ink);display:grid;place-items:center;font-size:22px;font-weight:600}
 .iconbtn svg{width:22px;height:22px}
 
-/* stage cards: each keeps its own colour in both modes */
-.screen{flex:1;display:flex;flex-direction:column;gap:14px;min-height:0}
-.stack3{position:relative;margin-bottom:var(--s3)}
-.stage{--c:var(--felt);--k:var(--ivory);position:relative;border-radius:var(--f-r-card);padding:var(--s5) 20px 28px;background:var(--c);color:var(--k);
-  animation:popin .18s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 100%}
-.stage.felt{--c:var(--felt)}
-.stage.spy{--c:var(--spy);--k:var(--ivory)}
-.stage.teal{--c:var(--teal);--k:var(--ink)}
-.stage.gold{--c:var(--gold);--k:var(--ink)}
-.stage.red{--c:var(--red-deep);--k:var(--ivory)}
+/* ---- the play screens. One colour fills the page between the top bar and the foot; the picture (cards that walk, the secret
+   card, the word face up) leads and the words sit under it, or beside it on a laptop. Nothing sits in a box. ---- */
+.play{--bg:#0A4A49;--f-bg:#0A4A49;--f-ink:#F0FCFA;--f-accent:#F0FCFA;--f-on-accent:#05292A;--f-line:rgba(240,252,250,.7);--f-danger:#FFB0AA;--dim:#F0FCFA;--well:rgba(240,252,250,.14);
+  max-width:none;min-height:calc(100dvh - 4rem);padding:var(--s2) max(var(--pad-r),calc((100% - 34rem) / 2)) 0 max(var(--pad-l),calc((100% - 34rem) / 2));background:var(--bg);color:var(--f-ink)}
+.play[data-field="teal"]{--bg:#1FB6B0;--f-bg:#1FB6B0;--f-ink:#05292A;--f-accent:#05292A;--f-on-accent:#F0FCFA;--f-line:rgba(5,41,42,.7);--f-danger:#5E0F0A;--dim:#05292A;--well:rgba(5,41,42,.12)}
+.play[data-field="gold"]{--bg:#F5C542;--f-bg:#F5C542;--f-ink:#05292A;--f-accent:#05292A;--f-on-accent:#F0FCFA;--f-line:rgba(5,41,42,.7);--f-danger:#8A1710;--dim:#05292A;--well:rgba(5,41,42,.12)}
+.play[data-field="felt"]{--bg:#0B6B41;--f-bg:#0B6B41}
+.play[data-field="red"]{--bg:#B8262A;--f-bg:#B8262A}
+body:has(.play) .f-footer--game{margin-top:0}
+.screen{flex:1;display:flex;flex-direction:column;justify-content:center;gap:var(--s4);min-height:0;padding-bottom:var(--s3)}
+.stage{position:relative;display:grid;gap:var(--s3);animation:popin .18s cubic-bezier(.2,.8,.2,1) both}
 @keyframes popin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.eyebrow{display:block;font-weight:700;font-size:16px}
-.big{font-size:clamp(40px,12vw,64px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:14px;overflow-wrap:anywhere}
-.mid{font-size:clamp(26px,8vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin-top:12px}
-.lines{display:grid;gap:var(--s3);margin-top:var(--s4)}
-.line{font-size:clamp(22px,6.4vw,29px);font-weight:600;line-height:1.25}
-.line b{font-weight:700}
-.line .lbl{font-weight:700}
-.line.gesture{padding:10px 14px;border-radius:var(--f-r-field);background:rgba(0,0,0,.24)}
-.stage.gold .line.gesture,.stage.teal .line.gesture{background:rgba(0,0,0,.12)}
-.note{margin-top:14px;font-size:17px;line-height:1.45;font-weight:500}
-/* the dock holds Next (one primary) and the menu pill; it sits on the page colour, no fade */
-.dock{position:sticky;bottom:0;margin:auto calc(-1 * var(--pad-r)) 0 calc(-1 * var(--pad-l));padding:var(--s4) var(--pad-r) calc(14px + env(safe-area-inset-bottom)) var(--pad-l);background:var(--bg);display:grid;gap:10px;z-index:3}
-/* the clue screen: this lap's angle, then who has spoken and who is next */
-.angle{margin-top:var(--f-s3);padding:var(--f-s3) var(--f-s4);border-radius:var(--f-r-field);background:var(--ivory);color:var(--ink);font-size:var(--f-fs-small)}
-.angle b{display:block;font-size:var(--f-fs-h3);line-height:1.2}
-.turns{list-style:none;padding:0;margin:var(--f-s4) 0;display:flex;flex-wrap:wrap;gap:var(--f-s2)}
-.turns li{padding:var(--f-s1) var(--f-s3);border-radius:var(--f-r-field);background:rgba(0,0,0,.12);font-size:var(--f-fs-small);font-weight:600}
-.turns li.done{background:transparent;text-decoration:line-through}
-.turns li.now{background:var(--ink);color:var(--ivory)}
+.eyebrow{display:block;font-weight:600;font-size:var(--f-fs-small)}
+.big,.mid{font-weight:800;letter-spacing:-.03em;line-height:1.02;overflow-wrap:anywhere;text-wrap:balance}
+.big{font-size:clamp(34px,10.5vw,60px)}
+.mid{font-size:clamp(28px,8vw,44px)}
+.eyebrow + .big{margin-top:calc(-1 * var(--s2))}
+.lines{display:grid;gap:var(--s2)}
+.line{font-size:var(--f-fs-lead);font-weight:600;line-height:1.35}
+.note{font-size:17px;line-height:1.45;max-width:46ch}
+/* the dock holds Next (one primary); it sits on the page's own colour, no fade */
+.dock{position:sticky;bottom:0;margin:auto calc(-1 * var(--pad-r)) 0 calc(-1 * var(--pad-l));padding:var(--s3) var(--pad-r) calc(14px + env(safe-area-inset-bottom)) var(--pad-l);background:var(--bg);display:grid;gap:10px;z-index:3}
+.dock .note{text-align:center;margin-inline:auto}
+
+/* the pictures */
+.art{display:grid;justify-items:center;align-items:end}
+.folk{display:block;overflow:visible}
+.folk-i{font:800 38px/1 var(--f-display-font);fill:var(--felt)}
+.folk-line{fill:none;stroke:#05292A;stroke-width:3.4;stroke-linecap:round}
+.art .od-mascot{width:auto;height:clamp(104px,23svh,220px)}
+.art-big .od-mascot{height:clamp(140px,32svh,300px)}
+.art-row{display:flex;justify-content:center;gap:var(--s4)}
+.art-row .folk{height:clamp(96px,18svh,150px)}
+/* the clue: the player's card says what kind of clue this lap wants */
+.art-says{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--s5)}
+.art-says .folk{grid-row:1;margin:0}
+.angle{position:relative;justify-self:start;padding:var(--s4) 20px;border-radius:var(--f-r-card);background:var(--ivory);color:var(--ink);font-size:var(--f-fs-small);line-height:1.35}
+.angle::before{content:"";position:absolute;left:-13px;top:50%;width:15px;height:24px;margin-top:-12px;background:var(--ivory);clip-path:polygon(100% 0,0 50%,100% 100%)}
+.angle b{display:block;font-size:var(--f-fs-h3);line-height:1.15}
+.lineup{list-style:none;padding:var(--s2) 0 0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,3.25rem));align-items:end;gap:6px}
+.lineup .folk{width:100%}
+.lineup .done{opacity:.4}
+.lineup .now .od-face{fill:var(--gold)}
+.lineup .now{transform:translateY(-6px)}
+/* three cards face down, and Odd in front of them */
+.art-deal{position:relative;margin-bottom:var(--s5)}
+.stage .steps{margin-top:0}
+.fan{position:relative;height:clamp(130px,27svh,260px);aspect-ratio:1.5}
+.fan-card{position:absolute;left:50%;bottom:0;height:88%;aspect-ratio:5 / 7;transform-origin:50% 130%;border:6px solid var(--ivory);border-radius:var(--f-r-card);overflow:hidden;background:var(--red-deep)}
+.fan-card.f1{transform:translateX(-50%) rotate(-19deg)}
+.fan-card.f2{transform:translateX(-50%)}
+.fan-card.f3{transform:translateX(-50%) rotate(19deg)}
+.cardback{display:block;width:100%;height:100%}
+.art-deal .od-mascot{position:absolute;bottom:-6px;height:clamp(84px,17svh,160px)}
+/* the word, face up */
+.faceup{display:flex;flex-direction:column;align-items:center;width:min(100%,21rem);min-height:clamp(150px,30svh,300px);padding:var(--s5) var(--s4);border-radius:var(--f-r-card);background:var(--ivory);color:var(--ink);text-align:center;transform:rotate(-2deg)}
+.faceup small{font-size:var(--f-fs-small);font-weight:600}
+.faceup strong{font-size:clamp(38px,11vw,54px);font-weight:800;letter-spacing:-.035em;line-height:1;overflow-wrap:anywhere;color:var(--felt-dk);margin-block:auto}
+
 /* primary: the one filled button on a screen */
-.next{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:0 var(--s5);border:2px solid var(--f-accent);border-radius:var(--f-r-field);background:var(--f-accent);color:var(--f-on-accent);font-size:22px;font-weight:600;letter-spacing:0;
+.next{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;padding:0 var(--s5);border:2px solid var(--f-accent);border-radius:var(--f-r-card);background:var(--f-accent);color:var(--f-on-accent);font-size:20px;font-weight:700;letter-spacing:0;
   transition:transform var(--f-release) var(--ease-pop)}
 .next:active{transform:scale(var(--f-press-scale))}
 .next[disabled]{opacity:.4;pointer-events:none}
@@ -84,32 +113,36 @@ noscript p{max-width:var(--page-max);margin:0 auto;padding:var(--s5) var(--pad-r
 .next.red{background:transparent;color:var(--f-danger);border-color:var(--f-danger)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-/* word, picker, players */
-.wordcard{display:block;width:100%;margin-top:16px;padding:var(--s5) var(--s4);border-radius:var(--f-r-field);background:var(--ivory);color:var(--ink);text-align:left;--f-ix-rest:0 0 0;transition:transform var(--f-ix-hover-ms) var(--f-ix-ease)}
-@media (hover:hover){.wordcard:hover{transform:var(--f-ix-hover-move);box-shadow:var(--f-ix-hover-offset) rgb(0 0 0 / .36)}}
-.wordcard:active{transform:scale(var(--f-press-scale));box-shadow:var(--f-ix-rest) rgb(0 0 0 / .36)}
-.wordcard small{display:block;font-weight:700;font-size:16px;color:#4d4d57}
-.wordcard strong{display:block;font-size:clamp(44px,14vw,76px);font-weight:700;letter-spacing:-.03em;line-height:1.02;margin:var(--s2) 0 var(--s3);overflow-wrap:anywhere;color:var(--felt-dk)}
-.wordcard em{font-style:normal;font-weight:600;font-size:15px;color:#4d4d57}
-.players{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-/* a vote: secondary outline (it takes the card's colour); the chosen one is the filled primary */
-.pbtn{min-width:0;min-height:60px;padding:10px 14px;border:2px solid transparent;border-radius:var(--f-r-field);color:inherit;font-weight:600;font-size:18px;text-align:left;overflow-wrap:anywhere;hyphens:auto;
+/* a quiet choice: a tint of the page; the chosen one is the filled primary */
+.pbtn{min-width:0;min-height:56px;padding:10px 14px;border:2px solid transparent;border-radius:var(--f-r-card);color:inherit;font-weight:600;font-size:17px;overflow-wrap:anywhere;
   transition:transform var(--f-release) var(--ease-pop);background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .pbtn:active{transform:scale(var(--f-press-scale))}
+.pbtn[disabled]{opacity:.5;pointer-events:none}
 .pbtn.on{background:var(--f-accent);border-color:var(--f-accent);color:var(--f-on-accent)}
-.pbtn.tie{grid-column:1/3;text-align:center}
-.pbtn small{display:block;font-size:12px;font-weight:600}
+/* the players to point at: their own cards, standing in rows */
+.players{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) var(--s3);width:100%;align-items:stretch;padding-bottom:var(--s2)}
+.suspect{position:relative;display:grid;align-content:center;justify-items:center;gap:var(--s2);width:100%;min-height:clamp(84px,16svh,170px);padding:var(--s3) 0;border:3px solid #05292A;background:var(--ivory);color:var(--ink);font-size:clamp(15px,2.6vw,22px);letter-spacing:-.02em;line-height:1.1;font-weight:700;text-align:center}
+.suspect::before,.suspect::after{content:"";position:absolute;bottom:-13px;width:10px;height:11px;border:2px solid #05292A;border-top:0;border-radius:0 0 var(--f-r-inset) var(--f-r-inset);background:#05292A}
+.suspect::before{left:28%}
+.suspect::after{right:28%}
+.suspect-eyes{width:clamp(28px,5.4vw,46px);height:auto}
+.players:not(:has(> :nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+.suspect.on{background:#05292A;color:var(--ivory)}
+.suspect.on .od-eye{fill:var(--ivory)}
+.pbtn.tie{grid-column:1/-1;width:100%;margin-top:var(--s2)}
 
-/* scoreboard */
-.score{display:grid;gap:10px;margin-top:16px}
-.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 14px;border-radius:var(--f-r-field);background:rgba(0,0,0,.26)}
-.srow .nm{display:flex;align-items:center;min-width:0;font-weight:700;font-size:18px}
+/* scoreboard: one line for each player, on the page itself */
+.score{width:100%;gap:var(--s3);align-items:center;justify-items:stretch}
+.srow{display:grid;grid-template-columns:2.25rem minmax(0,1fr) auto;gap:4px var(--s3);align-items:center}
+.srow .folk{grid-row:1 / 3;width:100%}
+.srow .nm{display:flex;align-items:baseline;gap:var(--s2);min-width:0;font-weight:700;font-size:18px}
 .srow .nm .nt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.srow .nm span:not(.nt){flex:none;display:inline-block;margin-left:6px;padding:2px 8px;border-radius:var(--f-r-inset);font-size:12px;font-weight:700;background:var(--spy);color:var(--gold)}
-.srow .pts{font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1;text-align:right;min-width:2ch;display:flex;align-items:center;gap:8px;justify-content:flex-end}
-.srow .gain{font-size:16px;font-weight:700;padding:3px 9px;border-radius:var(--f-r-inset);background:var(--gold);color:var(--ink);animation:pop 180ms var(--ease-pop) .2s both}
-.srow .track{grid-column:1/3;height:8px;border-radius:var(--f-r-inset);background:rgba(0,0,0,.3);overflow:hidden}
-.srow .fill{height:100%;width:100%;border-radius:var(--f-r-inset);background:var(--gold);transform-origin:0 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.srow .nm small{flex:none;font-size:15px;font-weight:600;color:var(--gold)}
+.srow .pts{font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1;display:flex;align-items:baseline;gap:var(--s2);justify-content:flex-end;font-variant-numeric:tabular-nums}
+.srow .cnt{min-width:1.2ch;text-align:right}
+.srow .gain{font-size:16px;font-weight:700;letter-spacing:0;color:var(--gold);animation:pop 180ms var(--ease-pop) .2s both}
+.srow .track{grid-column:2/4;height:6px;border-radius:var(--f-r-inset);background:rgba(240,252,250,.2);overflow:hidden}
+.srow .fill{display:block;height:100%;width:100%;border-radius:var(--f-r-inset);background:var(--gold);transform-origin:0 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
 
 /* sheets: opaque panels in the card colour. Buttons inside them use the sheet's light colours. */
@@ -175,23 +208,25 @@ mark{background:var(--gold);color:var(--ink);border-radius:var(--f-r-inset);padd
 .addbtn[disabled]{opacity:.4}
 .addbtn + .mid{margin-top:var(--s6)}
 
-/* win */
-.win{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;--solid:#0A5A38;--k:var(--ivory);--f-ink:#F0FCFA;--f-line:rgba(255,247,230,.6);--f-danger:#FFB0AA;--well:rgba(0,0,0,.3);background:var(--solid);color:var(--k);animation:fade .18s both}
-.win.spy{--solid:#17171c}
-.win.agent .headline{color:var(--gold)}
-.win.spy .headline{color:var(--red)}
-.win-in{position:relative;z-index:2;max-width:var(--page-max);width:100%;margin:0 auto;max-height:100dvh;overflow-y:auto;padding:max(28px,env(safe-area-inset-top)) calc(20px + var(--inset-r)) calc(20px + env(safe-area-inset-bottom)) calc(20px + var(--inset-l));display:flex;flex-direction:column;gap:12px}
-.headline{font-size:clamp(44px,14vw,72px);font-weight:700;letter-spacing:-.035em;line-height:.98;animation:pop .18s var(--ease-pop) both}
-.reason{font-size:19px;font-weight:600;line-height:1.35}
-.reveal{display:grid;gap:8px;margin-top:6px}
-.rv{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 14px;border-radius:var(--f-r-field);background:rgba(0,0,0,.3);font-weight:700;font-size:17px}
-.rv .nm{min-width:0;overflow-wrap:anywhere}
-/* role tags: plain labels, square corners (no pill badges) */
-.tag{padding:3px 10px;border-radius:var(--f-r-inset);font-size:13px;font-weight:700}
-.tag.red{background:var(--red-deep);color:var(--ivory)}
-.tag.black{background:var(--spy);color:var(--gold);box-shadow:inset 0 0 0 2px #3a3a44}
-.rv .tot{font-size:26px;font-weight:700}
-.rv.me{box-shadow:inset 0 0 0 3px var(--gold)}
+/* the end: gold when a Word Holder wins, the darkest teal when an Odd Card does; the winner's own card, then who everyone was */
+.win{position:fixed;inset:0;z-index:20;overflow:hidden;--solid:#F5C542;--f-ink:#05292A;--f-line:rgba(5,41,42,.7);--f-accent:#05292A;--f-on-accent:#F0FCFA;background:var(--solid);color:var(--f-ink);animation:fade .18s both}
+.win.spy{--solid:#05292A;--f-ink:#F0FCFA;--f-line:rgba(240,252,250,.7);--f-accent:#F5C542;--f-on-accent:#05292A}
+.win.spy .headline{color:var(--gold)}
+.win-in{position:relative;z-index:2;max-width:34rem;width:100%;height:100%;margin:0 auto;overflow-y:auto;padding:calc(5rem + env(safe-area-inset-top)) calc(20px + var(--inset-r)) 0 calc(20px + var(--inset-l));display:flex;flex-direction:column;gap:var(--s5)}
+.win-top{display:grid;gap:var(--s3);margin-top:auto}
+.winners{display:flex;gap:var(--s3)}
+.winners .od-mascot{width:auto;height:clamp(110px,24svh,240px);margin:0}
+.headline{font-size:clamp(42px,13vw,76px);font-weight:800;letter-spacing:-.04em;line-height:.96;overflow-wrap:anywhere;animation:pop .18s var(--ease-pop) both}
+.reason{font-size:17px;line-height:1.45;max-width:46ch}
+.reveal{display:grid;gap:var(--s3)}
+.rv{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:var(--s3);align-items:center;font-weight:700;font-size:18px}
+.rv .folk{width:100%}
+.rv .nm{min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.rv .nm small{display:block;font-size:15px;font-weight:500}
+.rv .tot{font-size:28px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.win-do{position:sticky;bottom:0;margin-top:auto;padding:var(--s3) 0 calc(var(--s4) + env(safe-area-inset-bottom));display:grid;gap:var(--s1);background:var(--solid)}
+.win-do .mbtn,.dock .mbtn{justify-content:center;border-color:transparent;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.win-do .note{text-align:center;margin-inline:auto}
 .confetti{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
 .confetti i{position:absolute;top:-24px;left:var(--x);width:10px;height:16px;border-radius:3px;background:var(--col);opacity:0;animation:fall var(--d) linear var(--dl) 1 both}
 @keyframes fall{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}100%{opacity:1;transform:translate3d(var(--dx),110dvh,0) rotate(var(--r))}}
@@ -218,32 +253,44 @@ html.flat .confetti{display:none}
 .segb small{font-size:15px;font-weight:500;line-height:1.35;color:var(--dim)}
 .segb.on{border-color:var(--f-ink);box-shadow:inset 0 0 0 1px var(--f-ink)}
 
-/* pass the phone: one card layout for every player */
-.passto{margin-top:14px;font-weight:600;font-size:18px}
-.passto + .big{margin-top:2px}
-.holdcard{display:block;position:relative;width:100%;height:260px;margin-top:var(--s4);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;border-radius:var(--f-r-card)}
-.hc{position:absolute;inset:0}
+/* pass the phone: one card, the same size and the same back for every player */
+.passto{font-weight:600;font-size:var(--f-fs-lead)}
+.passto + .big{margin-top:calc(-1 * var(--s2))}
+.cardslot{display:grid;justify-items:center;gap:var(--s2)}
+.cardfor{font-weight:600;font-size:17px;line-height:1.2}
+.holdcard{display:block;position:relative;height:clamp(200px,40svh,420px);aspect-ratio:5 / 7;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;border-radius:var(--f-r-card);container-type:size}
+/* your own card while the round goes on: a strip to press, so it never pushes the step off the screen */
+.peek{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:var(--s3)}
+.peek .holdcard{width:100%;height:76px;aspect-ratio:auto;border-radius:var(--f-r-card)}
+.hc{position:absolute;inset:0;border-radius:inherit}
 /* Dissolve, not flip: the back fades out as the front fades in. Same duration for every card, so nothing gives the Odd Card away. */
 .hc-back,.hc-front{transition:opacity .28s ease}
 .hc-front{opacity:0}
 .holdcard.shown .hc-back{opacity:0}
 .holdcard.shown .hc-front{opacity:1}
 @media (prefers-reduced-motion:reduce){.hc-back,.hc-front{transition:none}}
-.hc-back,.hc-front{position:absolute;inset:0;border-radius:var(--f-r-card);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:var(--s4);overflow:hidden}
-.hc-back{background:#17171c;box-shadow:inset 0 0 0 4px var(--gold);color:var(--gold);font-weight:700;font-size:24px}
-.hc-front{background:var(--ivory);color:var(--ink);gap:var(--s2)}
-.hc-front small{font-weight:600;font-size:16px;color:#4d4d57}
-.hc-front strong{display:flex;align-items:center;justify-content:center;width:100%;min-height:2.2em;font-size:clamp(30px,9.5vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.05;overflow-wrap:anywhere;color:var(--felt-dk)}
-.hc-front em{font-style:normal;font-weight:600;font-size:15px;color:#4d4d57}
+.hc-back,.hc-front{position:absolute;inset:0;border-radius:inherit;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.hc-back{background:var(--red-deep);border:8px solid var(--ivory);color:var(--ink);font-weight:700;font-size:17px}
+.hc-back .cardback{position:absolute;inset:0}
+.hc-back span{position:relative;padding:var(--s2) 10px;white-space:nowrap;border-radius:var(--f-r-field);background:var(--ivory)}
+.hc-front{background:var(--ivory);color:var(--ink);padding:var(--s3) var(--s2);justify-content:space-between}
+.hc-front small,.hc-front em{font-style:normal;font-weight:600;font-size:15px;line-height:1.25;color:#33494A}
+.hc-front strong{font-size:clamp(20px,13.2cqw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.05;overflow-wrap:anywhere;color:var(--felt-dk)}
+.peek .holdcard .hc-back{border-width:5px}
+.peek .holdcard .hc-front{padding:var(--s2);justify-content:center;gap:2px}
+.peek .holdcard .hc-front strong{font-size:22px}
+.peek .holdcard .hc-front em{display:none}
 
-/* 16-word grid: word tiles are the game's content, so they keep the ivory card look */
-.wgrid{list-style:none;padding:0;margin:var(--s4) 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
-.gw{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:4px;border-radius:var(--f-r-field);background:var(--ivory);color:var(--ink);font-weight:700;font-size:clamp(11px,3.3vw,15px);line-height:1.1;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+/* the six words: ivory cards, two across */
+.art-words{width:100%}
+.wgrid{list-style:none;padding:0;margin:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3)}
+.gw{display:flex;align-items:center;justify-content:center;width:100%;min-height:clamp(58px,11svh,104px);padding:var(--s2);border-radius:var(--f-r-card);background:var(--ivory);color:var(--felt-dk);font-weight:800;letter-spacing:-.02em;font-size:clamp(17px,5vw,24px);line-height:1.1;text-align:center;overflow-wrap:anywhere}
 button.gw:active{background:var(--gold)}
-.gridbox{margin-top:var(--s4);border-radius:var(--f-r-field);background:rgba(0,0,0,.14);padding:0 var(--s3) var(--s3)}
+.gridbox{padding-bottom:var(--s2)}
 .gridbox summary{cursor:pointer;list-style:none;padding:var(--s3) 0;font-weight:700;font-size:17px}
 .gridbox summary::-webkit-details-marker{display:none}
-.gridbox .wgrid{margin-top:0}
+.gridbox summary{text-decoration:underline;text-underline-offset:5px}
+.gridbox .wgrid{margin-top:var(--s3)}
 
 /* phones mode */
 .fld{display:grid;gap:6px;margin-top:var(--s4)}
@@ -251,8 +298,8 @@ button.gw:active{background:var(--gold)}
 .fld input{min-width:0;width:100%;min-height:56px;padding:0 16px;border-radius:var(--f-r-field);border:0;background:var(--well);color:var(--f-ink);font:inherit;font-size:20px;font-weight:600}
 .fld .codein{letter-spacing:.3em;text-transform:uppercase}
 .fld input::placeholder{color:var(--dim)}
-.stage .next{margin-top:var(--s4)}
-.stage .addbtn{margin-top:var(--s3)}
+.stage .addbtn{margin-top:0}
+.play .fld{margin-top:0}
 .perr{margin-top:var(--s3);padding:10px 14px;border-radius:var(--f-r-field);background:var(--red-deep);color:var(--ivory);font-size:16px;font-weight:600;line-height:1.35}
 .roomcode{margin-top:var(--s2);font-size:clamp(44px,15vw,72px);font-weight:700;letter-spacing:.14em;text-indent:.14em;line-height:1;text-align:center}
 .qr-tap{display:grid;justify-items:center;width:100%;margin-top:var(--s4);padding:var(--s3);border-radius:var(--f-r-card);background:#fff;cursor:pointer}
@@ -277,19 +324,9 @@ button.gw:active{background:var(--gold)}
 /* press feedback lands on press-in in --f-press (not scaled); release runs in --f-release (about 0.7x) */
 @media (prefers-reduced-motion:no-preference){html:not(.flat) :is(.next,.wordcard,.pbtn):active{transition-duration:var(--f-press)}}
 
-/* ---- Odd, the card mascot, and the speech-bubble scenery ---- */
+/* ---- Odd, the card mascot ---- */
 .wrap{position:relative;z-index:1}
-.bg-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;color:var(--f-ink);opacity:.05}
-/* the scenery sits behind every page, only where there is room for it, and never under text on a phone */
 #app,#sheets{position:relative;z-index:1}
-@media (max-width:47.99rem){.bg-scene{display:none}}
-.bg-scene .od-bubble{position:absolute;width:8rem;height:auto;animation:od-drift 12s ease-in-out infinite alternate}
-.bg-scene .od-bubble.b1{top:8%;left:-3%;width:9rem}
-.bg-scene .od-bubble.b2{top:30%;right:-2%;width:7rem;animation-duration:15s}
-.bg-scene .od-bubble.b3{bottom:14%;left:6%;width:8rem;animation-duration:10s}
-.bg-scene .od-bubble.b4{bottom:-2%;right:10%;width:10rem;animation-duration:17s}
-.bg-scene .od-bubble.b5{top:58%;left:72%;width:6rem;animation-duration:13s}
-@keyframes od-drift{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
 .od-mascot{display:block;width:min(6.5rem,26vw);height:auto;margin:0 auto;cursor:pointer;touch-action:manipulation}
 .od-mascot .od-card{transform-box:fill-box;transform-origin:center}
 .od-face{fill:var(--ivory);stroke:#05292A;stroke-width:3}
@@ -303,12 +340,12 @@ button.gw:active{background:var(--gold)}
 .od-mascot.blink .od-eye{animation:od-blink 260ms var(--ease-pop) 1 both}
 @keyframes od-wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}70%{transform:rotate(5deg)}}
 @keyframes od-blink{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
-@media (prefers-reduced-motion:reduce){.od-bubble,.od-mascot .od-card,.od-eye{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.od-mascot .od-card,.od-eye{animation:none !important}}
 
 /* ---- seat order and help text. The list is the kit's .f-list and the move buttons are the kit's outlined .f-btn; help is the
    kit's .f-help. They sit on the page, on a stage and on a sheet, so they take the ink of whatever they are on. ---- */
-.seat-list{background:transparent;border-color:currentColor}
-.seat-list > li + li{border-top-color:currentColor}
+.seat-list{background:transparent;border:0}
+.seat-list > li + li{border-top-color:color-mix(in srgb,currentColor 25%,transparent)}
 .seat-row{display:grid;grid-template-columns:2rem 1fr auto auto;align-items:center;gap:var(--f-s2);min-height:var(--f-tap);padding:var(--f-s1) var(--f-s2) var(--f-s1) var(--f-s3);font-weight:600}
 .seat-no{font-weight:800;font-variant-numeric:tabular-nums}
 .seat-name{min-width:0;overflow-wrap:anywhere}
@@ -327,9 +364,48 @@ button.gw:active{background:var(--gold)}
 .helpline > details > summary:focus-visible{outline:3px solid currentColor;outline-offset:-2px}
 .helpline > details > p{margin:var(--f-s2) 0 0;color:inherit}
 
-/* Laptop: one comfortable centred column, so the form and its action sit together instead of a phone strip at the left. */
-@media (min-width:48rem){
-  .screen{width:100%;max-width:40rem;margin-inline:auto}
+/* Laptop, and a phone on its side: the picture on the left, the words and the button beside it. */
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr auto auto 1fr;column-gap:clamp(2rem,6vw,6rem);padding-inline:max(var(--pad-l),calc((100% - 66rem) / 2)) max(var(--pad-r),calc((100% - 66rem) / 2))}
+  .play .bar{grid-column:1 / -1}
+  .play .screen{display:contents}
+  .play .stage{grid-column:2;grid-row:3;align-self:end}
+  .play .dock{grid-column:2;grid-row:4;margin:0;padding-inline:0;position:static;align-self:start}
+  .play .art,.play .cardslot{grid-column:1;grid-row:2 / -1;align-self:center;justify-self:center;width:100%}
+  .dock .note{text-align:left;margin-inline:0}
+  .play .perr{grid-column:1 / -1;grid-row:2;align-self:start}
+  .play .cardslot.peek{grid-column:2;grid-row:2;align-self:end;margin-bottom:var(--s5)}
+  .play .cardslot + .cardslot{grid-column:2;grid-row:2}
+  .art .od-mascot{height:clamp(120px,40svh,320px)}
+  .art-says{grid-template-columns:minmax(0,1fr);gap:var(--s5)}
+  .art-says .folk{grid-row:2}
+  .art-says .angle{justify-self:center;text-align:center}
+  .angle::before{left:50%;top:auto;bottom:-13px;width:26px;height:15px;margin:0 0 0 -13px;clip-path:polygon(0 0,100% 0,50% 100%)}
+  .fan{height:clamp(180px,46svh,380px)}
+  .art-deal .od-mascot{height:clamp(110px,28svh,230px)}
+  .holdcard{height:clamp(200px,56svh,460px)}
+  .faceup{min-height:clamp(180px,48svh,400px);aspect-ratio:5 / 6;width:auto;max-width:100%}
+  .big{font-size:clamp(34px,4.6vw,64px)}
+  .mid{font-size:clamp(28px,3.4vw,46px)}
+  .win-in{max-width:66rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(2rem,6vw,6rem)}
+  .win-top{grid-column:1;grid-row:2;margin:0}
+  .win-do{grid-column:1;grid-row:3;margin:0;position:static}
+  .reveal{grid-column:2;grid-row:1 / -1;align-self:center}
+}
+
+/* A phone on its side is short: the button stays at the foot of the right side, and the clue sits beside its speaker. */
+@media (orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .play .stage{grid-row:2 / -1;align-self:start;padding-bottom:6rem}
+  .play .dock{grid-row:2 / -1;align-self:end;position:sticky}
+  .play .art{align-self:start}
+  .play:not(:has(.dock)) .stage{padding-bottom:0}
+  .play .cardslot.peek{grid-row:2 / -1;grid-column:1;align-self:start}
+  .play .cardslot.peek ~ .art{padding-top:6rem}
+  .art-says{grid-template-columns:auto minmax(0,1fr)}
+  .art-says .folk{grid-row:1}
+  .art-says .angle{text-align:left;justify-self:start}
+  .angle::before{left:-13px;top:50%;bottom:auto;width:15px;height:24px;margin:-12px 0 0;clip-path:polygon(100% 0,0 50%,100% 100%)}
+  .play .row2 .pbtn{padding-inline:var(--s2);font-size:16px}
 }
 
 /* ---- the lobby and its Host controls (rooms/views.js draws the page; these are Odd Card's own pieces inside it) ---- */
@@ -347,3 +423,7 @@ button.gw:active{background:var(--gold)}
 
 /* The table look: Odd Card wears a deep teal at the top and the foot (table.css). */
 body.f-std{--f-band:#0A4A49}
+.f-settings .f-sheet__head + p{margin:0 0 var(--f-s4)}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Ribeye";src:url("/fonts/ribeye.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

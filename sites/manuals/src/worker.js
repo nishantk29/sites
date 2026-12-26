@@ -7,6 +7,7 @@ import { contentDisposition } from './lib/names.js';
 import { fetchPdf } from './lib/pdf.js';
 import { findElsewhere } from './lib/notice.js';
 import * as pages from './render.js';
+import { howBySlug, howTitle } from './how.js';
 import { libraryResults, readPage } from './library-pages.js';
 import { findInLibrary, brandDocs, brandJumps } from './lib/library.js';
 import { kindBySlug, kindOfCategory } from './lib/kinds.js';
@@ -14,6 +15,8 @@ import { libraryDirectory, mergeBrands, typeSummary, kindSummary } from './lib/d
 import { bestPlace } from './lib/elsewhere.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { themeCookie, THEME_COOKIE, THEME_DOMAIN } from '../../../packages/foundation/theme.mjs';
+import { footballPage, isFootball } from './football.js';
+import { inLanguage, WORDS, PAGES } from './i18n.js';
 
 const prepared = prepare(catalog);
 const byKey = new Map(catalog.map((e) => [`${e.brandSlug}/${e.modelSlug}`, e]));
@@ -23,6 +26,10 @@ const brands = [...catalog.reduce((m, e) => m.set(e.brandSlug, { slug: e.brandSl
 const brandsOf = (entries) => brands.filter((b) => entries.some((e) => e.brandSlug === b.slug))
   .map((b) => ({ ...b, count: entries.filter((e) => e.brandSlug === b.slug).length }));
 const PAGE_SIZE = 40;
+
+// The explainer that goes with a kind of device, when there is one ("How a dishwasher works").
+const HOW_OF_KIND = { laundry: 'washing-machine', refrigerators: 'refrigerator', dishwashers: 'dishwasher', televisions: 'television', 'espresso-machine': 'espresso-machine', vacuums: 'vacuum-cleaner', cameras: 'camera', computers: 'laptop', phones: 'smartphone', watches: 'smartwatch', 'air-conditioners': 'air-conditioner', printers: 'inkjet-printer', network: 'wifi-router', cooking: 'oven', 'portable-audio': 'headphones', consoles: 'game-console', 'video-players': 'disc-player' };
+const howLink = (kind) => { const h = howBySlug(HOW_OF_KIND[kind]); return h ? { href: `/how/${h.slug}`, title: `${howTitle(h)} →` } : null; };
 
 // The type and brand filters on a result list, and which page of it to show.
 function narrow(hits, params) {
@@ -123,15 +130,27 @@ export default {
     const html = (spec, status = 200) => secure(new Response(pages.page(spec, theme), { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', vary: 'Cookie' } }));
     const parts = segments(url.pathname);
     if (!parts) return html(pages.notFound(), 404);
+    // A language code in front of the front page or the help page: the same page in that language.
+    const code = Object.hasOwn(WORDS, parts[0] ?? '') ? parts[0] : 'en';
+    const fixed = `/${parts.slice(code === 'en' ? 0 : 1).join('/')}`;
     const [a, b, c, d] = parts;
 
     // One directory: the catalog and the library's index, joined (src/lib/directory.js).
     const lib = await libraryDirectory(env.DB);
     const everyBrand = mergeBrands(brands, lib);
 
-    if (!a) return html(pages.home({ entries: catalog, brands: everyBrand, library: lib.total ? lib : null, types: typeSummary(GROUPS, catalog, groupOf, lib) }));
+    if (PAGES.includes(fixed)) {
+      const spec = fixed === '/' ? pages.home({ entries: catalog, brands: everyBrand, library: lib.total ? lib : null, types: typeSummary(GROUPS, catalog, groupOf, lib) }) : pages.help();
+      return secure(new Response(inLanguage(pages.page(spec, theme), fixed, code), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', vary: 'Cookie' } }));
+    }
+    // The size of the collection, for the hub's front page to show. Public numbers, so any page may read them.
+    if (a === 'count.json' && parts.length === 1) {
+      if (!lib.total) return secure(new Response(null, { status: 503, headers: { 'cache-control': 'no-store' } }));
+      return secure(new Response(JSON.stringify({ words: pages.sizeWords(lib, catalog, everyBrand) }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } }));
+    }
     if (a === 'search' && parts.length === 1) {
       const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100);
+      if (isFootball(q) && url.searchParams.get('only') !== 'manuals') return html(footballPage());
       // A query that is exactly one model, or exactly one brand, goes straight to its page.
       const one = exactModel(prepared, q);
       if (one) return redirect(`/m/${one.brandSlug}/${one.modelSlug}`);
@@ -156,7 +175,11 @@ export default {
     if (a === 'library' && b && parts.length === 2) {
       return secure(new Response(null, { status: 301, headers: { location: `/b/${encodeURIComponent(b)}${url.search}` } }));
     }
-    if (a === 'help' && parts.length === 1) return html(pages.help());
+    if (a === 'how' && parts.length === 1) return html(pages.howIndex());
+    if (a === 'how' && parts.length === 2) {
+      const how = howBySlug(b);
+      return how ? html(pages.how(how, catalog.filter((e) => how.categories.includes(e.category)))) : html(pages.notFound(), 404);
+    }
     if (a === 'settings' && parts.length === 1) return html(pages.settings({ theme, saved: url.searchParams.has('saved') }));
     if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands: everyBrand }));
     if (a === 'brands' && parts.length === 2 && LETTERS.includes(b) && everyBrand.some((x) => letterOf(x.name) === b)) return html(pages.brandsPage({ brands: everyBrand, letter: b }));
@@ -177,7 +200,7 @@ export default {
       const entries = catalog.filter((e) => groupOf(e) === group && (kindOfCategory(e.category) ?? '') === want);
       const brandsHere = [...kind.brands.values()].sort((x, y) => x.name.localeCompare(y.name));
       const info = want ? kindBySlug(want) : { slug: 'other', label: `Other ${group.name.toLowerCase()}`, tip: '' };
-      return html(pages.kindPage({ group, kind: { ...info, slug: want ? want : 'other' }, brands: brandsHere, entries, count: kind.count, how: null }));
+      return html(pages.kindPage({ group, kind: { ...info, slug: want ? want : 'other' }, brands: brandsHere, entries, count: kind.count, how: howLink(want) }));
     }
     // A brand that was renamed keeps its old links: brand, model, download and view paths all move for good.
     if (['b', 'm', 'dl', 'v'].includes(a) && MOVED_BRANDS[b]) {

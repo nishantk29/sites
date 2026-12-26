@@ -20,16 +20,26 @@ page({
 <div class="theatre">
 <div class="title"><h1>Adwa <span lang="am">ዓድዋ</span></h1><p>1 March 1896, northern Ethiopia. The strategy: catch them divided.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A painted cloth of the hills east of Adwa seen from above, in the manner of Ethiopian painting. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="The hills east of Adwa in the manner of Ethiopian painting, seen from among the soldiers. Two armies march and fight across them. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving painting. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 8</p>
   <h2 id="title">A night march</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>1 March 1896.</strong> The mountains around the town of Adwa, in northern Ethiopia.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--shamma"></i><span><strong>White:</strong> Emperor Menelik’s army, perhaps 100,000 men, camped out of sight.</span></li>
+      <li><i class="k k--khaki"></i><span><strong>Khaki:</strong> General Baratieri’s Italians.</span></li>
+      <li><i class="k k--tarbush"></i><span><strong>Red caps:</strong> Eritrean askari with them. About 15,000 men in all.</span></li>
+    </ul>
+    <p class="opening__why">An Ethiopian army beats a European one, and Italy has to accept that Ethiopia is independent.</p>
+  </div>
   <dl class="lesson">
     <div><dt>Menelik wants</dt><dd id="ethiopia">Fight before the food runs out.</dd></div><div><dt>Baratieri wants</dt><dd id="italy">Take the passes before dawn, and strike first.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> the Italian columns marching in the dark. A wrong map pulls one brigade far ahead of the rest.</p>
   <p class="lesson__why" id="why">Neither army could wait. The Italians went forward at night over ground they knew only from a sketch map.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: beat an army one piece at a time, before the pieces can help each other.</p>
@@ -57,8 +67,8 @@ page({
 <div class="prose">
 <aside class="prose__side">
 <h2>Reading the picture</h2>
-<p>One figure stands for about <span id="scale">100</span> soldiers, and one painted gun for a battery of about five. A figure lying on the cloth has been killed.</p>
-<p>North is at the top. Adwa and the Ethiopian camps are on the left, and the Italian army comes in from the right.</p>
+<p>One figure stands for about <span id="scale">100</span> soldiers, and one painted gun for a battery of about five. A figure lying on the ground has been killed.</p>
+<p>You stand among the soldiers and look west, so north is on the right. Adwa and the Ethiopian camps are ahead of you, and the Italian army comes from behind.</p>
 <ul class="key">
   <li><i class="k k--shamma"></i><span>White cotton wraps, faces turned to you: Menelik’s soldiers</span></li>
   <li><i class="k k--khaki"></i><span>Khaki and white helmets, seen from the side: Italian soldiers</span></li>
@@ -118,7 +128,7 @@ page({
   <li><strong>Where the emperor was at dawn.</strong> At mass with Abuna Matewos, by Ethiopian tradition. Wylde has him and Taytu watching from the church of Enda Abba Garima.</li>
   <li><strong>Why Albertone went on.</strong> A wrong sketch map, his guides, or his own choice: the Italian inquiry never settled it.</li>
   <li><strong>How Dabormida died.</strong> His body was not identified with certainty.</li>
-  <li><strong>The ground.</strong> Positions are estimates set on a simplified map, and the mountains are drawn much lower than they are so the armies stay in view.</li>
+  <li><strong>The ground.</strong> Positions are estimates set on a simplified map, and the mountains are drawn much lower than they are so the armies stay in view. The far mountains on the horizon are decoration, not the real skyline.</li>
 </ul>
 <h2>After the battle</h2>
 <p>The Italian prisoners were marched south and were released after the peace treaty. About 800 captured askari from Tigray were treated as traitors and had a hand and a foot cut off. Wylde, who visited months later, also wrote of prisoners killed and of the dead being mutilated.</p>
@@ -127,9 +137,10 @@ page({
 <ul class="points">
   <li><strong>The painters.</strong> Ethiopian painters began to paint this battle within a few years of it, first on church walls and soon on cloth. Aleqa Elyas Haylu is said to have shown one to Menelik himself.</li>
   <li><strong>The manner.</strong> They used the manner of church painting: flat colour, a firm black line, and a small set of colours. Most of the canvases now in museums are later, from the 1920s to the 1970s.</li>
-  <li><strong>This picture.</strong> The picture here is our own work in that manner, <em>not</em> a copy of any of them, and unlike them it is laid out as a map.</li>
+  <li><strong>This picture.</strong> The picture here is our own work in that manner, <em>not</em> a copy of any of them, and unlike them it moves about among the soldiers.</li>
+  <li><strong>The basket.</strong> In the fifth step the picture changes to coiled basketwork. That is our own design too. Each army colours the ground it has walked over, which is not the same as ground it held. We chose which colours belong to which lord.</li>
   <li><strong>Two rules.</strong> Two rules of the tradition are kept. The righteous look straight at you with both eyes, and the enemy is shown from the side with one. That is the painters’ judgement, and it is why the Italians and the askari are in profile; this page does not share it about the men themselves.</li>
-  <li><strong>Saint George.</strong> Saint George rides at the top, because the battle fell on his feast day and the clergy carried his altar tablet onto the field.</li>
+  <li><strong>Saint George.</strong> Saint George rides in an arch on the western sky, because the battle fell on his feast day and the clergy carried his altar tablet onto the field.</li>
   <li><strong>The pennants.</strong> The Ethiopians carry three pennants, red, yellow and green, on one staff. Many paintings show a single striped flag, but that was first made in 1897.</li>
 </ul>
 <h2>Sources</h2>

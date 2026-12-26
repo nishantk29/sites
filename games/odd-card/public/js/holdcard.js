@@ -2,13 +2,13 @@
 // same for every card and every value, so nobody can tell the Odd Card from a Word Holder by watching.
 // Nothing secret is in the page while the card is not held: the markup is an empty face with a key (data-hold="me").
 // The text is looked up in memory (secretFor) only when the press starts, written into the face, and wiped on release.
-import { esc } from './art.js';
+import { esc, cardBack } from './art.js';
 
 export const HOLD_MS = 220;
 export const ODD_TEXT = 'You are the Odd Card'; // the one string an Odd Card sees; a Word Holder sees the word in the same slot
 
 export const holdCard = (key, label = 'Press and hold to see your card.') => `<div class="holdcard" data-hold="${esc(key)}" tabindex="0" role="button" aria-label="${esc(label)}">
-  <div class="hc"><div class="hc-back"><span>Press and hold</span></div><div class="hc-front" aria-live="polite"></div></div></div>`;
+  <div class="hc"><div class="hc-back">${cardBack()}<span>Press and hold</span></div><div class="hc-front" aria-live="polite"></div></div></div>`;
 
 let cfg = { haptics: () => true, onReveal: () => {}, secretFor: () => null };
 let hold = null;

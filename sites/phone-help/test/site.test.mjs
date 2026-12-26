@@ -1,0 +1,208 @@
+// What a visitor would notice if it broke: a missing word, a step that points at nothing, a search that stops understanding.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '../public/js/fixes.js';
+import { TILES, tile } from '../public/js/tiles.js';
+import { MORE } from '../public/js/more.js';
+import { show } from '../public/js/shows.js';
+import { ICONS, joined, text, wide } from '../public/js/draw.js';
+import { phrases, thai, particle } from '../public/js/phrases.js';
+import { HIDDEN, SCRIPTS, clean, latin, setConcepts, urgent } from '../public/js/search.js';
+import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
+
+const pub = new URL('../public/', import.meta.url);
+const json = (p) => JSON.parse(readFileSync(new URL(p, pub), 'utf8'));
+const en = json('lang/en.json'), langs = json('lang/languages.json');
+const holes = (s) => (s.match(/\{\w+\}|\[\[.+?\]\]/g) || []).sort();
+
+test('every language has every sentence, with the same blanks and the same phone words', () => {
+  for (const { code } of langs) {
+    const own = json(`lang/${code}.json`);
+    for (const key of Object.keys(en).filter((k) => !k.startsWith('_'))) {
+      assert.ok(own[key]?.trim(), `${code} has no ${key}`);
+      assert.deepEqual(holes(own[key]), holes(en[key]), `${code} ${key} has different blanks`);
+    }
+  }
+});
+
+test('no sentence tells anyone to erase the phone, except to warn against it', () => {
+  for (const [key, s] of Object.entries(en)) if (/factory|erase/i.test(s) && !key.startsWith('_')) assert.match(s, /never/i, key);
+});
+
+test('every step has its sentence, and every phone word that has a picture has a real one', () => {
+  const steps = Object.values(FIXES).flatMap((f) => (f.all ? f.all : ['iphone', 'samsung', 'google'].flatMap((k) => f[k])));
+  for (const s of steps) for (const key of [...(typeof s.say === 'string' ? [s.say] : Object.values(s.say)), ...(s.note ? [s.note] : [])]) assert.ok(en[key], key);
+  for (const name of Object.values(WORD_ICONS)) assert.ok(ICONS[name], name);
+  for (const s of steps) if (/\{w\}/.test(en[typeof s.say === 'string' ? s.say : ''] || '')) assert.ok(s.w, `${s.say} has no word to put in`);
+  for (const id of [...Object.keys(FIXES), 'ask']) assert.ok(en[`${id}.name`], id);
+  for (const [id, f] of Object.entries(FIXES)) {
+    if (!f.end) assert.ok(en[`ask.q.${id}`], `${id} has no question for the AI app`);
+    if (f.end === 'use') assert.ok(en[`${id}.ask`], `${id} has no ready words`);
+  }
+  assert.ok(ASK);
+});
+
+test('every answer is in one subject, in the search, and has a picture', () => {
+  assert.deepEqual(Object.values(GROUPS).flat().sort(), Object.keys(FIXES).sort());
+  for (const s of ['latn', ...Object.keys(SCRIPTS), ...langs.filter((l) => l.own).map((l) => l.code)]) assert.deepEqual(json(`data/search-${s}.json`).names.filter((n) => !HIDDEN.includes(n)).sort(), Object.keys(FIXES).sort(), s);
+  for (const id of TOP) assert.ok(FIXES[id], id);
+  for (const id of Object.keys(MORE)) assert.match(tile(id, '#fff'), /<path|<g/, id);
+  for (const g of Object.keys(GROUPS)) { assert.ok(en[`group.${g}`], g); assert.match(tile(g), /<path/, g); }
+  assert.match(tile('ask'), /<path/);
+  for (const id of Object.keys(TILES)) assert.ok(FIXES[id] || GROUPS[id] || id === 'ask', id);
+});
+
+test('a subject and an answer never share an address', () => {
+  for (const g of Object.keys(GROUPS)) assert.ok(!FIXES[g], g);
+});
+
+test('every moving picture can be drawn', () => {
+  for (const [id, f] of Object.entries(FIXES)) for (const s of [f.all, f.iphone, f.google, f.samsung].flat().filter(Boolean)) {
+    assert.ok(s.on, `${id} ${s.say} has no picture`);
+    if (s.on[1]?.show) assert.doesNotThrow(() => show(s.on[1].show), `${id} ${s.on[1].show}`);
+  }
+});
+
+test('each answer says when and where it was checked, on the official pages', () => {
+  const official = /(^|\.)(apple\.com|google\.com|samsung\.com|gov\.in|nic\.in|gov\.ae|org\.in|u\.ae|uaepass\.ae|ubf\.ae|whatsapp\.com|facebook\.com|instagram\.com|openai\.com|claude\.com|microsoft\.com|yahoo\.com|ncsc\.gov\.uk|csa\.gov\.sg)$/;
+  for (const [id, f] of Object.entries(FIXES)) for (const c of Object.values(f.checked)) { assert.match(c.on, /^2026-/, id); for (const u of c.urls) assert.match(new URL(u).hostname, official, u); }
+});
+
+test('an English word stands for each phone word the makers have not confirmed', () => {
+  for (const byLang of Object.values(LABELS)) for (const words of Object.values(byLang)) for (const w of Object.values(words)) assert.ok(w.trim());
+});
+
+test('both countries have their emergency and fraud numbers, and every app has both store ids', () => {
+  assert.deepEqual([COUNTRIES.in.emergency, COUNTRIES.in.report], ['112', '1930']);
+  assert.equal(COUNTRIES.ae.emergency, '999');
+  for (const a of MAIL) assert.match(a.url, /^https:\/\/(accounts\.google|login\.yahoo)\.com\//);
+  for (const a of APPS) { assert.match(a.play, /^com\./); assert.match(String(a.ios), /^\d+$/); }
+});
+
+test('the search still understands people, in every language, on questions it never learned from', () => {
+  const marks = table([...questions(), ...questions('questions-more.json')]);
+  assert.deepEqual(Object.keys(marks).sort(), langs.filter((l) => !l.own).map((l) => l.code).sort());
+  const mine = owned();
+  assert.deepEqual(Object.keys(mine).sort(), langs.filter((l) => l.own).map((l) => l.code).sort());
+  for (const [lang, m] of Object.entries(mine)) assert.ok(m.unsafe === 0 && m.of >= 75 && m.first >= 60, `${lang}: ${JSON.stringify(m)}`);
+  for (const [lang, m] of Object.entries({ ...marks, ...mine })) assert.ok((m.right + m.offered) / m.of >= 0.85, `${lang}: ${JSON.stringify(m)}`);
+  assert.ok(first([...questions(), ...questions('questions-more.json')]) >= 0.7);
+});
+
+test('a question about a scam, a link, an account or a password is not sent to a phone fix', () => {
+  assert.deepEqual(unsafe(questions()).map((x) => x.q), []);
+  assert.ok(unsafe(questions('questions-safety.json')).length <= 5); // every answer also carries a link to the scam lesson
+});
+
+test('numbers, addresses and links are taken out of a question before it is shown again', () => {
+  const c = clean('my otp is 482913 and mail me at sam@example.com');
+  assert.ok(c.removed); assert.doesNotMatch(c.text, /482913|example/);
+});
+
+test('the scripts still load on an older iPhone, which stops at a regular expression that looks behind', () => {
+  const dir = new URL('../public/js/', import.meta.url);
+  for (const f of readdirSync(dir).filter((f) => f.endsWith('.js'))) assert.doesNotMatch(readFileSync(new URL(f, dir), 'utf8'), /\(\?<[=!]/, f);
+});
+
+test('one script is loaded at a time, so an Arabic page never waits for Malayalam', () => {
+  const css = readFileSync(new URL('site.css', pub), 'utf8');
+  for (const [, file] of css.matchAll(/url\((fonts\/[^)]+)\)/g)) { assert.ok(existsSync(new URL(file, pub)), file); assert.ok(statSync(new URL(file, pub)).size < 90_000, file); }
+  assert.equal([...css.matchAll(/@font-face/g)].length, [...css.matchAll(/unicode-range/g)].length);
+});
+
+test('the front page and the pages that differ by country say which countries are covered', () => {
+  const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
+  for (const k of ['home.covers', 'covers.here']) { assert.match(en[k], /India and the UAE/, k); assert.ok(app.includes(`t('${k}')`), k); }
+});
+
+test('an added language has its own word for every button a step names, so no answer falls back to English', () => {
+  for (const { code } of langs.filter((l) => l.own)) {
+    const w = json(`lang/${code}.json`), none = new Set();
+    for (const f of Object.values(FIXES)) for (const os of ['iphone', 'samsung', 'google']) for (const s of f[os] || f.all || []) {
+      const line = (w[s.say] || '').replace(/\{w\}/g, s.w?.[os] || s.w || '');
+      for (const [, word] of line.matchAll(/\[\[(.+?)\]\]/g)) if (!(w._phone[os][word] || w._phone.all[word])) none.add(word);
+    }
+    assert.deepEqual([...none], [], code);
+  }
+});
+
+test('a button name no maker page confirmed is listed, so the step shows the English name beside it', () => {
+  for (const { code } of langs.filter((l) => l.own)) {
+    const { unsure, ...names } = json(`lang/${code}.json`)._phone;
+    for (const os of ['iphone', 'samsung', 'google']) {
+      assert.ok(Array.isArray(unsure?.[os]), `${code} ${os}`);
+      for (const w of unsure[os]) assert.notEqual(names[os][w] || names.all[w] || w, w, `${code} ${os} ${w}`);
+    }
+  }
+  assert.match(readFileSync(new URL('js/app.js', pub), 'utf8'), /g\.doubt\(raw\) \? ` <span class="en" lang="en">/);
+});
+
+test('the language picker is the one every site shares, and lists every language here', async () => {
+  const { parts } = await import('../scripts/picker.mjs'), { js, css } = parts();
+  const read = (p) => readFileSync(new URL(p, pub), 'utf8');
+  assert.equal(read('js/picker-html.js'), js, 'run node scripts/picker.mjs'); assert.equal(read('picker.css'), css, 'run node scripts/picker.mjs');
+  for (const l of langs) assert.ok(js.includes(`data-lang=\\"${l.code}\\"`), l.code);
+});
+
+test('a Korean button name takes the particle that fits its last sound', () => {
+  for (const [w, both, want] of [['설정', '을(를)', '을'], ['배터리', '을(를)', '를'], ['Wi-Fi', '을(를)', '를'], ['Google', '은(는)', '은'], ['PIN', '이(가)', '이'], ['알림', '(으)로', '으로'], ['연락처', '(이)라고', '라고'], ['구글', '(으)로', '로'], ['Settings', undefined, '']]) assert.equal(particle(w, both), want, w);
+  // Both forms are only written right after a button's name, where the page picks one.
+  for (const [k, v] of Object.entries(json('lang/ko.json'))) if (typeof v === 'string') assert.doesNotMatch(v.replace(/\]\](을\(를\)|은\(는\)|이\(가\)|\(이\)라고|\(으\)로)/g, ''), /[을은이]\([를는가]\)|\([이으]\)[라로]|\]\][을를은는이가로]/, k);
+});
+
+test('the top bar follows the page direction, so in Arabic and Urdu the menu button sits at the edge', () => {
+  // the shared bar mirrors itself for right-to-left pages; forcing a direction here left the button in the middle of it
+  assert.doesNotMatch(readFileSync(new URL('site.css', pub), 'utf8'), /\.nk-top\s*\{[^}]*direction/);
+});
+
+test('everyday Thai words stay on one line, and every letter is kept', () => {
+  assert.equal(thai('ถ้าหามือถือไม่เจอ').replaceAll('\u2060', '|'), 'ถ้า|หามือ|ถือไม่เจอ');
+  for (const v of Object.values(json('lang/th.json'))) if (typeof v === 'string') { assert.equal(thai(v).replaceAll('\u2060', ''), v); assert.doesNotMatch(thai(v), /มือถือ|หน้าจอ|รหัสผ่าน/); }
+});
+
+test('big Japanese and Chinese text can break between phrases, never inside a word, and keeps every letter', () => {
+  const cut = (s, l) => phrases(s, l).split('\u200b');
+  assert.deepEqual(cut('スマホのことで、何に困っていますか？', 'ja'), ['スマホのことで、', '何に', '困っていますか？']);
+  for (const l of ['ja', 'zh-Hans', 'zh-Hant']) for (const v of Object.values(json(`lang/${l}.json`))) if (typeof v === 'string') assert.equal(cut(v, l).join('').replaceAll('\u2060', ''), v);
+});
+
+test('a long button name is cut into lines that fit the drawn phone', () => {
+  for (const { code } of json('lang/languages.json')) {
+    const names = Object.values(json(`lang/${code}.json`)._phone || {}).flatMap((o) => (Array.isArray(o) ? [] : Object.values(o)));
+    for (const s of names.filter((n) => n && !joined(n) && n.includes(' '))) {
+      const svg = text(s, 0, 50, 19, { max: 150 }), size = Number(svg.match(/font-size="([\d.]+)"/)[1]);
+      const cut = [...svg.matchAll(/<tspan[^>]*>([^<]*)/g)].map((m) => m[1]);
+      for (const l of cut.length ? cut : [s]) assert.ok(wide(l.replace(/&#?\w+;/g, "'")) * size <= 165, `${code}: ${s}`);
+    }
+  }
+});
+
+// One list of danger words serves every language, so an everyday word in one can look like fire or blood in another.
+test('everyday talk about the family does not bring up the ambulance page, and real danger does', () => {
+  const calm = {
+    es: ['mi hijo me quiere ayudar', 'mi hijo habla mucho'], fr: ['mes enfants jouent trop', 'ma mère est sans wifi'], pt: ['meu filho quer estudar', 'meu marido quer mudar o nome'],
+    vi: ['mẹ tôi muốn chữ to hơn'], tr: ['annem ağ bulamıyor'], cs: ['syn je na cestě'], uk: ['моя мама хоче швидко'], de: ['meine Tochter hilft mir'], nl: ['mijn man kan kun'],
+    ar: ['كم يستغرق التحديث', 'كيف أسكته'], ml: ['ഇത് വിശ്വാസമുള്ള ആപ്പാണോ'], da: ['naboen taler kun arabisk', 'min datter svarer ikke telefonen', 'min kone svarer ikke på beskeder'],
+    no: ['naboen snakker bare arabisk', 'datteren min svarer ikke på meldinger'],
+    fi: ['tyttäreni ei vastaa viesteihin', 'näe lapsenlapset kun puhumme'],
+    hr: ['čestitaj prijatelju rođendan', 'žena ne odgovara na poruke'],
+    sk: ['syn je na ceste', 'manželka neodpovedá na správy'],
+    bg: ['мъжът ми не отговаря на съобщенията', 'не мога да стана сутрин без будилник'],
+    sr: ['muž mi ne odgovara na poruke', 'ne mogu da ustanem ujutru bez budilnika'],
+    lt: ['vyras neatsako į žinutes', 'negaliu atsikelti ryte be žadintuvo'],
+    sl: ['mož ne odgovori na sporočila', 'zjutraj ne morem vstati brez budilke'],
+    lv: ['vīrs neatbild uz ziņām', 'nevaru no rīta piecelties bez modinātāja'],
+  };
+  const danger = {
+    es: ['mi hijo no respira'], fr: ['mon enfant ne respire pas'], pt: ['meu marido desmaiou'], vi: ['gọi xe cấp cứu', 'mẹ tôi cần cấp cứu'], tr: ['annem bayıldı'], cs: ['babička hoří'],
+    uk: ['моя мама не дихає'], de: ['mein Vater liegt am Boden'], nl: ['mijn man heeft een mes'], pl: ['tata dostał udaru'], ar: ['ابني يغرق', 'سكتة قلبية'], ml: ['ശ്വാസം കിട്ടുന്നില്ല'], da: ['far trækker ikke vejret', 'jeg vil dø'],
+    fi: ['isä ei hengitä', 'mummo kaatui eikä pääse ylös'], hr: ['tata ne diše', 'baka je pala i ne može ustati'], sk: ['otec nedýcha', 'babka spadla a nemôže vstať'], bg: ['татко не диша', 'баба падна и не може да стане'], sr: ['tata ne diše', 'baba je pala i ne može da ustane', latin('тата не дише')], lt: ['tėtis nekvėpuoja', 'močiutė nukrito ir negali atsikelti'], sl: ['oče ne diha', 'babica je padla in ne more vstati'], lv: ['tētis neelpo', 'vecmamma nokrita un nevar piecelties'], no: ['far puster ikke', 'jeg vil dø'],
+  };
+  for (const [want, sets] of [[false, calm], [true, danger]]) for (const [code, list] of Object.entries(sets)) {
+    const own = json('lang/languages.json').find((l) => l.code === code).own;
+    setConcepts(json('data/concepts.json'), own ? json(`data/search-${code}.json`).ideas : {});
+    for (const q of list) assert.equal(urgent(q), want, `${code}: ${q}`);
+  }
+  setConcepts(json('data/concepts.json'), {});
+});

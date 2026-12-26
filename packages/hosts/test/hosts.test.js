@@ -14,7 +14,7 @@ test('a page load on an old host goes to the same path on the new host', () => {
 });
 
 test('curl with no fetch headers is redirected too', () => {
-  assert.equal(redirectOldHost(req('https://promises.hatethespurs.com/')).headers.get('location'), 'https://receipts.hatethespurs.com/');
+  assert.equal(redirectOldHost(req('https://promises.hatethespurs.com/')).headers.get('location'), 'https://cityhall.hatethespurs.com/');
 });
 
 test('room, API and WebSocket calls on an old host are served there, not redirected', () => {
@@ -57,5 +57,26 @@ test('every room game that lists Worker-first paths includes its API and WebSock
     const first = cfg.assets?.run_worker_first;
     if (!cfg.durable_objects || !Array.isArray(first)) continue;
     for (const path of ['/api/*', '/ws/*']) assert.ok(first.includes(path), `${dir}: run_worker_first needs ${path}`);
+  }
+});
+
+// A page is a file (docs/deploying.md, "The daily request limit"), so no Worker sees it on an old host. The front page sends
+// the visitor on itself, unless this browser keeps something there (a saved game, a seat in a room) that the new address lacks.
+test('an app whose front page is a file sends visitors on from its old hosts, and stays put when a game is saved there', () => {
+  for (const app of ['games/hub', ...readdirSync(`${root}games`).filter((g) => APPS[`games/${g}`]?.old.length && !['hub', 'property-deal'].includes(g)).map((g) => `games/${g}`), 'sites/nyc-trains']) {
+    const html = readFileSync(`${root}${app}/public/index.html`, 'utf8');
+    const script = /<script>(\/\* old address, packages\/hosts \*\/.*?)<\/script>/.exec(html)?.[1];
+    assert.ok(script, app);
+    const { canonical, old } = APPS[app];
+    const open = (hostname, storage = {}) => {
+      let to = null;
+      new Function('location', 'localStorage', script)({ hostname, pathname: '/', search: '?a=1', hash: '#/join', replace: (u) => { to = u; } }, storage);
+      return to;
+    };
+    for (const h of old) {
+      assert.equal(open(h, { theme: 'dark' }), `https://${canonical}/?a=1#/join`, app);
+      assert.equal(open(h, { 'game.saved': '1' }), null, app);
+    }
+    assert.equal(open(canonical), null, app);
   }
 });

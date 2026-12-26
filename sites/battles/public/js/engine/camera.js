@@ -5,12 +5,12 @@ const unit = (a) => { const l = Math.hypot(...a); return [a[0] / l, a[1] / l, a[
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
 export function view(cam, aspect) {
-  const { x, z, dist, yaw, pitch } = cam;
+  const { x, y = 0, z, dist, yaw, pitch } = cam;               // y: how high the point looked at is; most battles look at the ground plane
   const fov = 0.56;
   // On a narrow screen step back far enough that the same width of ground stays in view.
   const d = dist * Math.max(1, 1.12 / aspect);
-  const eye = [x + Math.sin(yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d, z + Math.cos(yaw) * Math.cos(pitch) * d];
-  const f = unit(sub([x, 0, z], eye)), s = unit(cross(f, [0, 1, 0])), u = cross(s, f);
+  const eye = [x + Math.sin(yaw) * Math.cos(pitch) * d, y + Math.sin(pitch) * d, z + Math.cos(yaw) * Math.cos(pitch) * d];
+  const f = unit(sub([x, y, z], eye)), s = unit(cross(f, [0, 1, 0])), u = cross(s, f);
   const t = 1 / Math.tan(fov / 2), near = 2, far = 1200;
   const a = t / aspect, c = (far + near) / (near - far), e = (2 * far * near) / (near - far);
   const tx = -dot(s, eye), ty = -dot(u, eye), tz = dot(f, eye);

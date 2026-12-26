@@ -18,31 +18,31 @@
         ]
       },
       {
-        "name": "Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)",
+        "name": "Josefin Sans (the text typeface, variable weight, cut down to Latin letters)",
         "licence": "SIL Open Font License 1.1",
-        "url": "https://github.com/Instrument/instrument-sans",
+        "url": "https://github.com/googlefonts/josefinsans",
         "files": [
-          "public/fonts/instrument-sans-latin-var.woff2",
-          "public/fonts/instrument-sans-latin-ext-var.woff2",
-          "public/fonts/instrument-sans-OFL.txt"
+          "public/fonts/josefin-sans-var.woff2",
+          "public/fonts/josefin-sans-OFL.txt"
         ]
       },
       {
-        "name": "Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)",
+        "name": "Stint Ultra Condensed (the heading typeface, cut down to Latin letters)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/google/fonts/tree/main/ofl/stintultracondensed",
+        "files": [
+          "public/fonts/stint-ultra-condensed.woff2",
+          "public/fonts/stint-ultra-condensed-OFL.txt"
+        ]
+      },
+      {
+        "name": "Big Shoulders (the letters on the cinema sign, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/xotypeco/big_shoulders",
         "files": [
           "public/fonts/big-shoulders-latin-var.woff2",
           "public/fonts/big-shoulders-latin-ext-var.woff2",
           "public/fonts/big-shoulders-OFL.txt"
-        ]
-      },
-      {
-        "name": "Natural Earth land and country outlines (via world-atlas), drawn with three.js, for the picture of a globe wrapped in film",
-        "licence": "Public domain (Natural Earth); world-atlas ISC, three.js MIT",
-        "url": "https://github.com/topojson/world-atlas",
-        "files": [
-          "public/img/globe-film.webp"
         ]
       },
       {

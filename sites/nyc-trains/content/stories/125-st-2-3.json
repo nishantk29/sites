@@ -1,0 +1,50 @@
+{
+ "id": "sub:225",
+ "story": [
+  [
+   "Built over a stream",
+   "The builders filled in a stream so they could run the subway along Lenox Avenue. The water never went away. It seeped in and wore down the track bed, until tiny fountains shot up through holes in the concrete when it was at its worst.",
+   [
+    "nyt97",
+    "nyt94"
+   ]
+  ],
+  [
+   "The 1998 repair",
+   "In 1998 the city rebuilt the damaged tunnel under Lenox Avenue. Work started on March 2 and finished on October 12, three weeks early. It cost $82 million. The 3 train was sent up Broadway instead, and many 2 trains used the Lexington Avenue line.",
+   [
+    "wiki",
+    "nyt98"
+   ]
+  ],
+  [
+   "Harlem takes flight",
+   "In Faith Ringgold’s mosaics, famous people from Harlem fly over the neighborhood. Josephine Baker, Sugar Ray Robinson, Malcolm X and Zora Neale Hurston are among them. Ringgold made the work in 1996 and named it Flying Home, after a Lionel Hampton song she heard as a child.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt97": [
+   "The New York Times, Repairs to Lenox Ave. Tunnel, 1997",
+   "http://www.nytimes.com/1997/12/12/nyregion/repairs-to-lenox-ave-tunnel-to-affect-many-subway-lines.html"
+  ],
+  "nyt94": [
+   "The New York Times, Subway Repairs Slog On Along Lenox Ave., 1994",
+   "https://www.nytimes.com/1994/03/13/nyregion/neighborhood-report-harlem-subway-repairs-slog-on-along-lenox-ave.html"
+  ],
+  "wiki": [
+   "Wikipedia, 125th Street station (Lenox Avenue)",
+   "https://en.wikipedia.org/wiki/125th_Street_station_(IRT_Lenox_Avenue_Line)"
+  ],
+  "nyt98": [
+   "The New York Times, Beating Deadline, 1998",
+   "https://www.nytimes.com/1998/10/13/nyregion/beating-deadline-normal-service-returns-for-the-nos-2-and-3-subway-lines.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Flying Home: Harlem Heroes and Heroines",
+   "https://www.mta.info/agency/arts-design/collection/flying-home-harlem-heros-and-heroines"
+  ]
+ }
+}

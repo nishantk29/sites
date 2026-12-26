@@ -1,0 +1,10 @@
+{
+  "name": "over-the-line",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Type a Premier League claim and see if it is true, with the numbers drawn on a pitch.",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

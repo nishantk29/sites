@@ -63,6 +63,9 @@ export const field = (label, attrs, note) => {
 export const errorLine = (error) => (error ? h('p', { class: 'rm-error', role: 'alert' }, error) : null);
 const nameInput = (id, value) => field('Your name', { id, type: 'text', maxlength: 16, autocomplete: 'nickname', autocapitalize: 'words', enterkeyhint: 'go', value: value || '', required: true });
 
+// Typing a name can scroll the page; the room, or the reason it could not open, is read from the top.
+const toTop = () => globalThis.scrollTo?.(0, 0);
+
 // ---- Host a game: your name, then the game's settings step if it has one ------------------------------------------------
 // settings: an optional node (the game's own pickers) shown on this same step. onSubmit(name).
 export function hostStep({ name = '', busy = false, error = '', note = 'Everyone plays on their own phone. Needs an internet connection.', settings = null, title = 'Host a game', submitLabel = 'Host a game', onSubmit, onBack }) {
@@ -70,7 +73,7 @@ export function hostStep({ name = '', busy = false, error = '', note = 'Everyone
     e.preventDefault();
     const input = form.querySelector('#rm-host-name');
     const n = input.value.trim();
-    if (n) onSubmit(n); else input.focus();
+    if (n) { toTop(); onSubmit(n); } else input.focus();
   } },
   h('h2', { class: 'rm-title' }, title),
   note ? h('p', { class: 'rm-note' }, note) : null,
@@ -92,6 +95,7 @@ export function joinStep({ code = null, codeValue = '', name = '', busy = false,
     const n = nm.value.trim();
     if (c.length !== codeLen) { local = MSG.badCode(codeLen); return fail(); }
     if (!n) { local = MSG.name; nm.focus(); return fail(); }
+    toTop();
     onSubmit(c, n);
   } },
   h('h2', { class: 'rm-title' }, title || (code ? `Join room ${code}` : 'Room code and name')),
@@ -122,7 +126,7 @@ export function codeCard({ code, url, gameName = document.title, note = 'Scan th
     h('p', { class: 'rm-big', 'aria-hidden': 'true' }, code),
     qr,
     h('p', { class: 'rm-note' }, note),
-    h('p', { class: 'rm-link' }, linkParts(url).map((part, i) => (i ? [h('wbr'), part] : part))),
+    h('p', { class: 'rm-link' }, linkParts(url).flatMap((part) => part.split(/(?<=^[^.]+\.)/)).map((part, i) => (i ? [h('wbr'), part] : part))),
     h('div', { class: 'f-btn-row rm-share' }, btn('Copy link', copy), navigator.share ? btn('Share link', share) : null));
 }
 
@@ -169,8 +173,8 @@ export function lobbyView({ code, url, gameName, players, min, max, isHost, reas
       isHost && settings ? h('div', { class: 'rm-settings' }, settings) : null,
       h('p', { class: 'rm-status', role: 'status' }, startNote({ count: n, min, max, isHost, reason })),
       errorLine(error),
-      h('div', { class: 'rm-actions' },
-        isHost ? btn(startLabel, onStart, 'primary', { disabled: block }) : null,
-        ...after),
+      // on its own, so once it can be pressed it stays at the foot of the screen
+      isHost ? h('div', { class: 'rm-actions rm-start' }, btn(startLabel, onStart, 'primary', { disabled: block })) : null,
+      after.length ? h('div', { class: 'rm-actions' }, ...after) : null,
       h('div', { class: 'rm-actions' }, btn('Leave game', async () => { if (await askFn({ title: 'Leave this game?', ok: 'Leave', danger: true })) onLeave(); }))));
 }

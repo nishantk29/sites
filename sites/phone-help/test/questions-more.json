@@ -1,0 +1,4867 @@
+[
+{
+"q": "the icons, buttons, letters, all of it is tiny. i have to hold the phone up to my nose",
+"lang": "en",
+"script": "native",
+"want": "bigger"
+},
+{
+"q": "كل شي في التلفون صغير، الأيقونات والأزرار، ما أشوفهم بدون نظارة",
+"lang": "ar",
+"script": "native",
+"want": "bigger"
+},
+{
+"q": "फोन पर आइकॉन, बटन, सब कुछ इतना छोटा है कि चश्मे से भी नहीं दिखता",
+"lang": "hi",
+"script": "native",
+"want": "bigger"
+},
+{
+"q": "ang liliit ng lahat sa cp ni nanay, pati mga icon at button, paano palakihin",
+"lang": "fil",
+"script": "native",
+"want": "bigger"
+},
+{
+"q": "ഫോണിലെ ഐക്കണും ബട്ടണും എല്ലാം തീരെ ചെറുത്, വലുതാക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "bigger"
+},
+{
+"q": "ફોનમાં આઇકન, બટન, બધું જ ઝીણું દેખાય છે, મોટું કરવું છે",
+"lang": "gu",
+"script": "native",
+"want": "bigger"
+},
+{
+"q": "phone me icon button sab chota chota dikhta hai, sab bada kaise karu",
+"lang": "hi",
+"script": "roman",
+"want": "bigger"
+},
+{
+"q": "in bed with the lights off the phone glares and my eyes water",
+"lang": "en",
+"script": "native",
+"want": "nightlight"
+},
+{
+"q": "لما أفتح الموبايل قبل النوم النور قوي ويعور عيوني",
+"lang": "ar",
+"script": "native",
+"want": "nightlight"
+},
+{
+"q": "रात को लेटकर फोन देखती हूँ तो रोशनी आँखों में चुभती है",
+"lang": "hi",
+"script": "native",
+"want": "nightlight"
+},
+{
+"q": "masakit sa mata yung liwanag ng cellphone pag nakahiga na ako sa gabi",
+"lang": "fil",
+"script": "native",
+"want": "nightlight"
+},
+{
+"q": "രാത്രി ഫോൺ നോക്കുമ്പോൾ വെളിച്ചം കണ്ണിൽ കുത്തുന്നു",
+"lang": "ml",
+"script": "native",
+"want": "nightlight"
+},
+{
+"q": "રાતે ફોન જોઉં તો આંખમાં બહુ અજવાળું વાગે છે, પીળું કેવી રીતે કરવું",
+"lang": "gu",
+"script": "native",
+"want": "nightlight"
+},
+{
+"q": "my son's phone has a black background and the letters are white, i want mine like that",
+"lang": "en",
+"script": "native",
+"want": "darkmode"
+},
+{
+"q": "أبي الخلفية سودا والكتابة بيضا مثل تلفون ولدي",
+"lang": "ar",
+"script": "native",
+"want": "darkmode"
+},
+{
+"q": "पीछे काला और अक्षर सफेद चाहिए, जैसा मेरे बेटे के फोन में है",
+"lang": "hi",
+"script": "native",
+"want": "darkmode"
+},
+{
+"q": "gusto ko itim yung background tapos puti yung sulat",
+"lang": "fil",
+"script": "native",
+"want": "darkmode"
+},
+{
+"q": "പിന്നിൽ കറുപ്പും എഴുത്ത് വെള്ളയും ആക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "darkmode"
+},
+{
+"q": "પાછળ કાળું અને અક્ષર ધોળા કરવા છે",
+"lang": "gu",
+"script": "native",
+"want": "darkmode"
+},
+{
+"q": "how do i enlarge just one bit of the screen for a moment, like with a magnifying glass",
+"lang": "en",
+"script": "native",
+"want": "magnify"
+},
+{
+"q": "أبي أكبر جزء واحد بس من الشاشة شوي وبعدين يرجع مثل ما كان",
+"lang": "ar",
+"script": "native",
+"want": "magnify"
+},
+{
+"q": "स्क्रीन के एक कोने को थोड़ी देर के लिए लेंस जैसा बड़ा करके देखना है",
+"lang": "hi",
+"script": "native",
+"want": "magnify"
+},
+{
+"q": "paano i-zoom yung isang parte lang ng screen gamit ang daliri",
+"lang": "fil",
+"script": "native",
+"want": "magnify"
+},
+{
+"q": "സ്ക്രീനിന്റെ ഒരു ഭാഗം മാത്രം വിരലു കൊണ്ട് വലുതാക്കി നോക്കാൻ പറ്റുമോ",
+"lang": "ml",
+"script": "native",
+"want": "magnify"
+},
+{
+"q": "સ્ક્રીનનો એક જ ભાગ આંગળીથી મોટો કરીને જોવો છે, બિલોરી કાચની જેમ",
+"lang": "gu",
+"script": "native",
+"want": "magnify"
+},
+{
+"q": "screenil oru bhagam mathram viral kond valuthakki kanan enthu cheyyanam",
+"lang": "ml",
+"script": "roman",
+"want": "magnify"
+},
+{
+"q": "I can't read well. can the phone just speak out the message or the news page for me",
+"lang": "en",
+"script": "native",
+"want": "readme"
+},
+{
+"q": "ما أعرف أقرأ زين، أبي التلفون يقرا لي المكتوب بصوت",
+"lang": "ar",
+"script": "native",
+"want": "readme"
+},
+{
+"q": "मुझे पढ़ना नहीं आता, फोन खुद बोलकर सुना दे कि क्या लिखा है",
+"lang": "hi",
+"script": "native",
+"want": "readme"
+},
+{
+"q": "hindi na ako makabasa ng maayos, pwede bang basahin ng phone ang nakasulat para sakin",
+"lang": "fil",
+"script": "native",
+"want": "readme"
+},
+{
+"q": "എനിക്ക് വായിക്കാൻ ബുദ്ധിമുട്ടാണ്, എഴുതിയത് ഫോൺ വായിച്ചു കേൾപ്പിക്കുമോ",
+"lang": "ml",
+"script": "native",
+"want": "readme"
+},
+{
+"q": "મને વાંચતા તકલીફ પડે છે, લખેલું ફોન વાંચી સંભળાવે એવું કરવું છે",
+"lang": "gu",
+"script": "native",
+"want": "readme"
+},
+{
+"q": "help a lady voice started in my phone and says every button i press, i have to tap two times, how to make her shut up",
+"lang": "en",
+"script": "native",
+"want": "talking"
+},
+{
+"q": "التلفون صار يتكلم مع كل لمسة ولازم أضغط مرتين، كيف أسكته",
+"lang": "ar",
+"script": "native",
+"want": "talking"
+},
+{
+"q": "पता नहीं क्या दब गया, जहाँ उँगली रखूँ फोन बोलने लगता है, दो बार दबाना पड़ता है, बंद करो इसे",
+"lang": "hi",
+"script": "native",
+"want": "talking"
+},
+{
+"q": "nagsasalita yung phone tuwing may pipindutin ako, ayaw tumigil, doble tap pa bago bumukas",
+"lang": "fil",
+"script": "native",
+"want": "talking"
+},
+{
+"q": "തൊടുന്നതെല്ലാം ഫോൺ ഉറക്കെ പറയുന്നു, രണ്ടു തവണ അമർത്തണം, ഇത് എങ്ങനെ നിർത്തും",
+"lang": "ml",
+"script": "native",
+"want": "talking"
+},
+{
+"q": "જ્યાં અડું ત્યાં ફોન બોલ્યા કરે છે, બે વાર દબાવવું પડે, આ બાઈનો અવાજ બંધ કરો",
+"lang": "gu",
+"script": "native",
+"want": "talking"
+},
+{
+"q": "I'm nearly deaf, want the talking in any film or clip written at the bottom of my phone",
+"lang": "en",
+"script": "native",
+"want": "captions"
+},
+{
+"q": "سمعي ضعيف، أبي الكلام اللي في أي مقطع ينكتب على الشاشة",
+"lang": "ar",
+"script": "native",
+"want": "captions"
+},
+{
+"q": "कान से कम सुनाई देता है, किसी भी वीडियो में जो बोल रहे हैं वो लिखा हुआ आ जाए",
+"lang": "hi",
+"script": "native",
+"want": "captions"
+},
+{
+"q": "mahina na pandinig ko, gusto ko lumabas na nakasulat yung sinasabi sa kahit anong video sa phone",
+"lang": "fil",
+"script": "native",
+"want": "captions"
+},
+{
+"q": "ചെവി കേൾക്കില്ല, വീഡിയോയിൽ പറയുന്നത് ഫോണിൽ എഴുതി കാണിക്കുമോ",
+"lang": "ml",
+"script": "native",
+"want": "captions"
+},
+{
+"q": "કાને ઓછું સંભળાય છે, વીડિયોમાં જે બોલે એ ફોન પર લખાઈને આવે એવું જોઈએ",
+"lang": "gu",
+"script": "native",
+"want": "captions"
+},
+{
+"q": "when i lie down the screen flips over to the long way, stop it",
+"lang": "en",
+"script": "native",
+"want": "rotate"
+},
+{
+"q": "كل ما أميل التلفون الشاشة تنقلب بالعرض",
+"lang": "ar",
+"script": "native",
+"want": "rotate"
+},
+{
+"q": "फोन ज़रा सा टेढ़ा करो तो स्क्रीन घूम जाती है, सीधी रखनी है",
+"lang": "hi",
+"script": "native",
+"want": "rotate"
+},
+{
+"q": "bumabaligtad pahiga yung screen kapag tinagilid ko",
+"lang": "fil",
+"script": "native",
+"want": "rotate"
+},
+{
+"q": "ഫോൺ ഒന്നു ചരിച്ചാൽ സ്ക്രീൻ തിരിഞ്ഞു പോകുന്നു, നേരെ നിർത്തണം",
+"lang": "ml",
+"script": "native",
+"want": "rotate"
+},
+{
+"q": "ફોન જરાક નમાવું તો સ્ક્રીન આડી થઈ જાય છે",
+"lang": "gu",
+"script": "native",
+"want": "rotate"
+},
+{
+"q": "phone aado karu to screen fari jay che, sidhi rakhvi che",
+"lang": "gu",
+"script": "roman",
+"want": "rotate"
+},
+{
+"q": "want my grandchildren's photo on the front of the phone instead of these flowers",
+"lang": "en",
+"script": "native",
+"want": "wallpaper"
+},
+{
+"q": "أبي أحط صورة أحفادي خلفية للتلفون",
+"lang": "ar",
+"script": "native",
+"want": "wallpaper"
+},
+{
+"q": "पोते की फोटो फोन की स्क्रीन पर पीछे लगानी है",
+"lang": "hi",
+"script": "native",
+"want": "wallpaper"
+},
+{
+"q": "paano ilagay ang litrato ng apo ko bilang background ng phone",
+"lang": "fil",
+"script": "native",
+"want": "wallpaper"
+},
+{
+"q": "കൊച്ചുമോന്റെ ഫോട്ടോ ഫോണിന്റെ മുഖപ്പിൽ ഇടണം",
+"lang": "ml",
+"script": "native",
+"want": "wallpaper"
+},
+{
+"q": "ભગવાનનો ફોટો ફોનની સ્ક્રીન પાછળ મૂકવો છે",
+"lang": "gu",
+"script": "native",
+"want": "wallpaper"
+},
+{
+"q": "everyone in the office has the same tune when somebody calls, i want an old song instead",
+"lang": "en",
+"script": "native",
+"want": "ringtone"
+},
+{
+"q": "أبي أغير نغمة الاتصال وأحط نغمة ثانية",
+"lang": "ar",
+"script": "native",
+"want": "ringtone"
+},
+{
+"q": "कॉल आने पर पुराना गाना बजे, यह वाली घंटी पसंद नहीं",
+"lang": "hi",
+"script": "native",
+"want": "ringtone"
+},
+{
+"q": "gusto ko ibang tugtog kapag may tumatawag",
+"lang": "fil",
+"script": "native",
+"want": "ringtone"
+},
+{
+"q": "കോൾ വരുമ്പോഴുള്ള ട്യൂൺ മാറ്റി പഴയ പാട്ട് ഇടണം",
+"lang": "ml",
+"script": "native",
+"want": "ringtone"
+},
+{
+"q": "કોઈનો ફોન આવે ત્યારે ભજન વાગે એવું કરવું છે",
+"lang": "gu",
+"script": "native",
+"want": "ringtone"
+},
+{
+"q": "When my daughter phones, her voice is so faint, even with the phone pressed on my ear",
+"lang": "en",
+"script": "native",
+"want": "speaker"
+},
+{
+"q": "لما حد يتصل فيني صوته واطي وايد ما أسمعه",
+"lang": "ar",
+"script": "native",
+"want": "speaker"
+},
+{
+"q": "फोन पर बात करते समय सामने वाले की आवाज़ बहुत धीमी आती है",
+"lang": "hi",
+"script": "native",
+"want": "speaker"
+},
+{
+"q": "ang hina ng boses ng kausap ko sa tawag, halos wala akong marinig",
+"lang": "fil",
+"script": "native",
+"want": "speaker"
+},
+{
+"q": "ഫോണിൽ സംസാരിക്കുമ്പോൾ അപ്പുറത്തെ ആളുടെ ശബ്ദം തീരെ കുറവാണ്",
+"lang": "ml",
+"script": "native",
+"want": "speaker"
+},
+{
+"q": "ફોન પર વાત કરું ત્યારે સામેવાળાનો અવાજ બહુ ધીમો આવે છે",
+"lang": "gu",
+"script": "native",
+"want": "speaker"
+},
+{
+"q": "lama aklim ahad bl telefon sotah wati wayed ma asma3",
+"lang": "ar",
+"script": "roman",
+"want": "speaker"
+},
+{
+"q": "picture moves but silent, youtube and facebook clips both, nothing comes out",
+"lang": "en",
+"script": "native",
+"want": "novideo"
+},
+{
+"q": "المقاطع تشتغل بس بدون صوت أبد",
+"lang": "ar",
+"script": "native",
+"want": "novideo"
+},
+{
+"q": "वीडियो चलता है पर आवाज़ ही नहीं आती, कॉल में ठीक है",
+"lang": "hi",
+"script": "native",
+"want": "novideo"
+},
+{
+"q": "gumagalaw yung video pero walang tunog",
+"lang": "fil",
+"script": "native",
+"want": "novideo"
+},
+{
+"q": "വീഡിയോ ഓടുന്നുണ്ട് പക്ഷേ ഒച്ച കേൾക്കുന്നില്ല",
+"lang": "ml",
+"script": "native",
+"want": "novideo"
+},
+{
+"q": "વીડિયો ચાલે છે પણ અવાજ જ નથી આવતો",
+"lang": "gu",
+"script": "native",
+"want": "novideo"
+},
+{
+"q": "video chalta hai lekin awaaz nahi aati",
+"lang": "hi",
+"script": "roman",
+"want": "novideo"
+},
+{
+"q": "phone keeps pinging at 2am and wakes my husband. silent while we sleep but morning normal",
+"lang": "en",
+"script": "native",
+"want": "quiet"
+},
+{
+"q": "أبي التلفون ما يطلع صوت وأنا نايم ويرجع عادي الصبح",
+"lang": "ar",
+"script": "native",
+"want": "quiet"
+},
+{
+"q": "सोते समय फोन बजता रहता है, रात 10 से सुबह 6 तक चुप रहे",
+"lang": "hi",
+"script": "native",
+"want": "quiet"
+},
+{
+"q": "gusto ko tahimik ang phone habang tulog ako, tapos balik sa normal sa umaga",
+"lang": "fil",
+"script": "native",
+"want": "quiet"
+},
+{
+"q": "ഉറങ്ങുമ്പോൾ ഫോൺ ശബ്ദമുണ്ടാക്കരുത്, രാവിലെ തനിയെ ശരിയാകണം",
+"lang": "ml",
+"script": "native",
+"want": "quiet"
+},
+{
+"q": "રાતે ઊંઘમાં ફોન ટન ટન કરે છે, સવાર સુધી ચૂપ રહેવો જોઈએ",
+"lang": "gu",
+"script": "native",
+"want": "quiet"
+},
+{
+"q": "that shopping app buzzes me 20 times a day with offers, i want to keep the app but shut its mouth",
+"lang": "en",
+"script": "native",
+"want": "appquiet"
+},
+{
+"q": "في تطبيق واحد كل شوي يطرش لي تنبيهات، أبي أوقفها بس ما أمسحه",
+"lang": "ar",
+"script": "native",
+"want": "appquiet"
+},
+{
+"q": "एक ऐप दिन भर नोटिफिकेशन भेजता रहता है, सिर्फ उसी को चुप कराना है",
+"lang": "hi",
+"script": "native",
+"want": "appquiet"
+},
+{
+"q": "isang app lang ang panay notification, paano patahimikin yun",
+"lang": "fil",
+"script": "native",
+"want": "appquiet"
+},
+{
+"q": "ഒരു ആപ്പിൽ നിന്ന് എപ്പോഴും നോട്ടിഫിക്കേഷൻ വരുന്നു, അതു മാത്രം നിർത്തണം",
+"lang": "ml",
+"script": "native",
+"want": "appquiet"
+},
+{
+"q": "એક એપ આખો દિવસ નોટિફિકેશન મોકલ્યા કરે છે, એને ચૂપ કરવી છે",
+"lang": "gu",
+"script": "native",
+"want": "appquiet"
+},
+{
+"q": "ek app aakho divas notification moklya kare che e bandh karvu che",
+"lang": "gu",
+"script": "roman",
+"want": "appquiet"
+},
+{
+"q": "only people in my contact list should be able to ring me",
+"lang": "en",
+"script": "native",
+"want": "unknown"
+},
+{
+"q": "أبي بس اللي مسجلين عندي يقدرون يتصلون، الأرقام الغريبة لا",
+"lang": "ar",
+"script": "native",
+"want": "unknown"
+},
+{
+"q": "अनजान नंबरों से रोज़ फोन आते हैं, सिर्फ जान-पहचान वालों के आने चाहिए",
+"lang": "hi",
+"script": "native",
+"want": "unknown"
+},
+{
+"q": "puro di kilalang number ang tumatawag, gusto ko yung nasa contacts ko lang ang pwede",
+"lang": "fil",
+"script": "native",
+"want": "unknown"
+},
+{
+"q": "പരിചയമില്ലാത്ത നമ്പറുകളിൽ നിന്ന് എപ്പോഴും കോൾ, സേവ് ചെയ്തവർ മാത്രം വിളിച്ചാൽ മതി",
+"lang": "ml",
+"script": "native",
+"want": "unknown"
+},
+{
+"q": "અજાણ્યા નંબર પરથી રોજ ફોન આવે છે, ઓળખીતા સિવાય કોઈનો ન આવવો જોઈએ",
+"lang": "gu",
+"script": "native",
+"want": "unknown"
+},
+{
+"q": "parichayam illatha numberil ninnu eppozhum call varunnu, athu ellam nirthanam",
+"lang": "ml",
+"script": "roman",
+"want": "unknown"
+},
+{
+"q": "The plumber called me, how do i put his name so it shows next time",
+"lang": "en",
+"script": "native",
+"want": "contact"
+},
+{
+"q": "كيف أسجل رقم الدكتور باسمه عندي",
+"lang": "ar",
+"script": "native",
+"want": "contact"
+},
+{
+"q": "डॉक्टर का नंबर नाम के साथ फोन में कैसे रखूँ",
+"lang": "hi",
+"script": "native",
+"want": "contact"
+},
+{
+"q": "paano ilagay yung pangalan at number ng kapitbahay ko sa phone",
+"lang": "fil",
+"script": "native",
+"want": "contact"
+},
+{
+"q": "പുതിയ ഡ്രൈവറുടെ നമ്പർ പേരിട്ട് ഫോണിൽ വെക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "contact"
+},
+{
+"q": "દૂધવાળાનો નંબર નામ સાથે ફોનમાં રાખવો છે",
+"lang": "gu",
+"script": "native",
+"want": "contact"
+},
+{
+"q": "need to get up 5 am for flight, phone should ring to wake me",
+"lang": "en",
+"script": "native",
+"want": "alarm"
+},
+{
+"q": "أبي التلفون يصحيني الساعة خمس الفجر",
+"lang": "ar",
+"script": "native",
+"want": "alarm"
+},
+{
+"q": "सुबह पाँच बजे उठना है, फोन जगा दे",
+"lang": "hi",
+"script": "native",
+"want": "alarm"
+},
+{
+"q": "gisingin ako ng phone ng alas singko",
+"lang": "fil",
+"script": "native",
+"want": "alarm"
+},
+{
+"q": "രാവിലെ അഞ്ചു മണിക്ക് ഫോൺ വിളിച്ചുണർത്തണം",
+"lang": "ml",
+"script": "native",
+"want": "alarm"
+},
+{
+"q": "સવારે પાંચ વાગ્યે ફોન મને ઉઠાડે એવું કરો",
+"lang": "gu",
+"script": "native",
+"want": "alarm"
+},
+{
+"q": "my husband collapsed, which number for ambulance",
+"lang": "en",
+"script": "native",
+"want": "emergencycall"
+},
+{
+"q": "أبوي طاح ومحتاجين إسعاف بسرعة، على أي رقم أتصل",
+"lang": "ar",
+"script": "native",
+"want": "emergencycall"
+},
+{
+"q": "घर में आग लग गई, किस नंबर पर फोन करूँ जल्दी",
+"lang": "hi",
+"script": "native",
+"want": "emergencycall"
+},
+{
+"q": "inatake si tatay, anong number ng ambulansya",
+"lang": "fil",
+"script": "native",
+"want": "emergencycall"
+},
+{
+"q": "അച്ഛൻ കുഴഞ്ഞു വീണു, ആംബുലൻസിന് ഏത് നമ്പറാ വിളിക്കേണ്ടത്",
+"lang": "ml",
+"script": "native",
+"want": "emergencycall"
+},
+{
+"q": "એક્સિડન્ટ થયો છે, એમ્બ્યુલન્સ તરત બોલાવવી છે, કયો નંબર",
+"lang": "gu",
+"script": "native",
+"want": "emergencycall"
+},
+{
+"q": "ambulance ko turant bulana hai kaun sa number dabau",
+"lang": "hi",
+"script": "roman",
+"want": "emergencycall"
+},
+{
+"q": "I'm diabetic and live alone. If I faint in the street can people see my blood group and my son's number without unlocking the phone?",
+"lang": "en",
+"script": "native",
+"want": "sosinfo"
+},
+{
+"q": "أبي فصيلة دمي ورقم ولدي يطلعون على التلفون وهو مقفول عشان لو طحت حد يساعدني",
+"lang": "ar",
+"script": "native",
+"want": "sosinfo"
+},
+{
+"q": "अगर मैं रास्ते में बेहोश हो जाऊँ तो बंद फोन पर भी मेरा ब्लड ग्रुप और बेटे का नंबर दिखे",
+"lang": "hi",
+"script": "native",
+"want": "sosinfo"
+},
+{
+"q": "kung himatayin ako sa daan, makita sana sa naka-lock kong phone ang blood type ko at number ng anak ko",
+"lang": "fil",
+"script": "native",
+"want": "sosinfo"
+},
+{
+"q": "വഴിയിൽ തലകറങ്ങി വീണാൽ പൂട്ടിയ ഫോണിൽ എന്റെ രക്തഗ്രൂപ്പും മകന്റെ നമ്പറും കാണണം",
+"lang": "ml",
+"script": "native",
+"want": "sosinfo"
+},
+{
+"q": "રસ્તામાં બેભાન થઈ જાઉં તો લૉક ફોન પર પણ મારું બ્લડ ગ્રુપ અને દીકરાનો નંબર દેખાય",
+"lang": "gu",
+"script": "native",
+"want": "sosinfo"
+},
+{
+"q": "dropped it in the toilet!! do i put it in rice",
+"lang": "en",
+"script": "native",
+"want": "wet"
+},
+{
+"q": "التلفون طاح في الماي شو أسوي",
+"lang": "ar",
+"script": "native",
+"want": "wet"
+},
+{
+"q": "फोन पानी की बाल्टी में गिर गया, अब क्या करूँ, चावल में रखूँ क्या",
+"lang": "hi",
+"script": "native",
+"want": "wet"
+},
+{
+"q": "nahulog sa timba ang cellphone ko, ilalagay ko ba sa bigas",
+"lang": "fil",
+"script": "native",
+"want": "wet"
+},
+{
+"q": "ഫോൺ കിണറ്റുകരയിലെ ബക്കറ്റിൽ വീണു നനഞ്ഞു",
+"lang": "ml",
+"script": "native",
+"want": "wet"
+},
+{
+"q": "ફોન પાણીમાં પડી ગયો, હવે શું કરું",
+"lang": "gu",
+"script": "native",
+"want": "wet"
+},
+{
+"q": "i tap the bank app, it flashes and goes straight back. everything else works",
+"lang": "en",
+"script": "native",
+"want": "badapp"
+},
+{
+"q": "أضغط على تطبيق البنك يفتح ثانية ويسكر على طول",
+"lang": "ar",
+"script": "native",
+"want": "badapp"
+},
+{
+"q": "एक ऐप खोलता हूँ तो तुरंत अपने आप बंद हो जाता है, बाकी सब ठीक हैं",
+"lang": "hi",
+"script": "native",
+"want": "badapp"
+},
+{
+"q": "yung isang app pag binuksan ko nagsasara agad, yung iba ok naman",
+"lang": "fil",
+"script": "native",
+"want": "badapp"
+},
+{
+"q": "ഒരു ആപ്പ് തുറന്നാൽ ഉടനെ തനിയെ അടഞ്ഞു പോകുന്നു",
+"lang": "ml",
+"script": "native",
+"want": "badapp"
+},
+{
+"q": "એક એપ ખોલું કે તરત બંધ થઈ જાય છે, બીજી બધી બરાબર ચાલે છે",
+"lang": "gu",
+"script": "native",
+"want": "badapp"
+},
+{
+"q": "the camera button used to be on the front page, now its not there. did i delete it",
+"lang": "en",
+"script": "native",
+"want": "missing"
+},
+{
+"q": "كان عندي أيقونة الواتساب على الشاشة والحين اختفت",
+"lang": "ar",
+"script": "native",
+"want": "missing"
+},
+{
+"q": "कल तक वॉट्सऐप का निशान सामने था, आज दिख ही नहीं रहा, कहाँ गया",
+"lang": "hi",
+"script": "native",
+"want": "missing"
+},
+{
+"q": "nawala yung icon ng app sa screen ko, andun lang yun kahapon",
+"lang": "fil",
+"script": "native",
+"want": "missing"
+},
+{
+"q": "ഇന്നലെ വരെ സ്ക്രീനിൽ ഉണ്ടായിരുന്ന ആപ്പ് ഇപ്പോൾ കാണാനില്ല",
+"lang": "ml",
+"script": "native",
+"want": "missing"
+},
+{
+"q": "સ્ક્રીન પર જે એપ હતી એ હવે દેખાતી નથી, ક્યાં ગઈ",
+"lang": "gu",
+"script": "native",
+"want": "missing"
+},
+{
+"q": "kal sudhi app screen par hati have dekhati nathi",
+"lang": "gu",
+"script": "roman",
+"want": "missing"
+},
+{
+"q": "came back from Dubai and the phone is still one and half hours behind",
+"lang": "en",
+"script": "native",
+"want": "clock"
+},
+{
+"q": "الساعة في التلفون متقدمة ساعة، مو مضبوطة",
+"lang": "ar",
+"script": "native",
+"want": "clock"
+},
+{
+"q": "फोन की घड़ी एक घंटा पीछे चल रही है, तारीख भी गलत है",
+"lang": "hi",
+"script": "native",
+"want": "clock"
+},
+{
+"q": "mali ang oras ng phone ko, nauuna ng isang oras",
+"lang": "fil",
+"script": "native",
+"want": "clock"
+},
+{
+"q": "ഫോണിലെ സമയം ഒന്നര മണിക്കൂർ പിന്നിലാണ്",
+"lang": "ml",
+"script": "native",
+"want": "clock"
+},
+{
+"q": "ફોનમાં ઘડિયાળ ખોટી બતાવે છે, તારીખ પણ જૂની",
+"lang": "gu",
+"script": "native",
+"want": "clock"
+},
+{
+"q": "full screen ads come even when i'm not using anything, cannot find the cross",
+"lang": "en",
+"script": "native",
+"want": "popups"
+},
+{
+"q": "إعلانات تطلع لي فجأة على الشاشة حتى وأنا ما أستخدم شي",
+"lang": "ar",
+"script": "native",
+"want": "popups"
+},
+{
+"q": "कुछ भी करूँ बीच में विज्ञापन आ जाता है, पूरी स्क्रीन भर जाती है",
+"lang": "hi",
+"script": "native",
+"want": "popups"
+},
+{
+"q": "bigla na lang may lumalabas na ads sa buong screen kahit wala akong binubuksan",
+"lang": "fil",
+"script": "native",
+"want": "popups"
+},
+{
+"q": "ഒന്നും തുറക്കാതെ തന്നെ സ്ക്രീൻ നിറയെ പരസ്യം വരുന്നു",
+"lang": "ml",
+"script": "native",
+"want": "popups"
+},
+{
+"q": "કંઈ ન કરું તોય આખી સ્ક્રીન પર જાહેરાત આવી જાય છે",
+"lang": "gu",
+"script": "native",
+"want": "popups"
+},
+{
+"q": "Son bought me a new mobile for my birthday, how to bring my contacts pictures and apps across from the old one",
+"lang": "en",
+"script": "native",
+"want": "newphone"
+},
+{
+"q": "شريت تلفون جديد، كيف أنقل الأسماء والصور والتطبيقات من القديم",
+"lang": "ar",
+"script": "native",
+"want": "newphone"
+},
+{
+"q": "नया मोबाइल लिया है, पुराने वाले से नंबर, फोटो सब इसमें कैसे लाऊँ",
+"lang": "hi",
+"script": "native",
+"want": "newphone"
+},
+{
+"q": "bumili ako ng bagong cellphone, paano ilipat lahat ng laman ng luma",
+"lang": "fil",
+"script": "native",
+"want": "newphone"
+},
+{
+"q": "പുതിയ ഫോൺ വാങ്ങി, പഴയതിലെ നമ്പറും ഫോട്ടോയും എല്ലാം ഇതിലേക്ക് കൊണ്ടുവരണം",
+"lang": "ml",
+"script": "native",
+"want": "newphone"
+},
+{
+"q": "નવો ફોન લીધો, જૂનામાંથી નંબર, ફોટા બધું આમાં લાવવું છે",
+"lang": "gu",
+"script": "native",
+"want": "newphone"
+},
+{
+"q": "it says insert sim but the sim is inside!",
+"lang": "en",
+"script": "native",
+"want": "nosim"
+},
+{
+"q": "يكتب لي أدخل الشريحة والشريحة موجودة داخل",
+"lang": "ar",
+"script": "native",
+"want": "nosim"
+},
+{
+"q": "सिम लगी हुई है फिर भी फोन कहता है सिम डालो",
+"lang": "hi",
+"script": "native",
+"want": "nosim"
+},
+{
+"q": "nakalagay naman ang sim pero sabi ng phone walang sim",
+"lang": "fil",
+"script": "native",
+"want": "nosim"
+},
+{
+"q": "സിം ഇട്ടിട്ടുണ്ട്, എന്നിട്ടും സിം ഇല്ലെന്നു കാണിക്കുന്നു",
+"lang": "ml",
+"script": "native",
+"want": "nosim"
+},
+{
+"q": "સિમ અંદર છે તોય ફોન કહે છે સિમ નાખો",
+"lang": "gu",
+"script": "native",
+"want": "nosim"
+},
+{
+"q": "sim laga hua hai phir bhi phone bolta hai sim nahi hai",
+"lang": "hi",
+"script": "roman",
+"want": "nosim"
+},
+{
+"q": "recharge pack finishes by afternoon every day, what is eating my gb",
+"lang": "en",
+"script": "native",
+"want": "datause"
+},
+{
+"q": "الباقة تخلص قبل نهاية الشهر، شو اللي ياكل النت",
+"lang": "ar",
+"script": "native",
+"want": "datause"
+},
+{
+"q": "रोज़ का डेढ़ जीबी दोपहर तक खत्म हो जाता है, कौन खा रहा है",
+"lang": "hi",
+"script": "native",
+"want": "datause"
+},
+{
+"q": "ang bilis maubos ng data load ko, di ko alam kung ano ang kumakain",
+"lang": "fil",
+"script": "native",
+"want": "datause"
+},
+{
+"q": "ദിവസവും കിട്ടുന്ന ജിബി ഉച്ചയ്ക്ക് മുമ്പേ തീരുന്നു",
+"lang": "ml",
+"script": "native",
+"want": "datause"
+},
+{
+"q": "રોજનો દોઢ જીબી ડેટા બપોર સુધીમાં પતી જાય છે",
+"lang": "gu",
+"script": "native",
+"want": "datause"
+},
+{
+"q": "net pack ucha aakumbol theerunnu, ethu app aanu ithra data edukkunnathu",
+"lang": "ml",
+"script": "roman",
+"want": "datause"
+},
+{
+"q": "can my wife's phone use the net from mine? she has no pack",
+"lang": "en",
+"script": "native",
+"want": "hotspot"
+},
+{
+"q": "أبي زوجتي تستخدم النت من تلفوني على اللابتوب مالها",
+"lang": "ar",
+"script": "native",
+"want": "hotspot"
+},
+{
+"q": "मेरे मोबाइल का नेट बेटी के लैपटॉप में कैसे चलाऊँ",
+"lang": "hi",
+"script": "native",
+"want": "hotspot"
+},
+{
+"q": "paano makiki-net yung laptop ng anak ko sa data ng cp ko",
+"lang": "fil",
+"script": "native",
+"want": "hotspot"
+},
+{
+"q": "എന്റെ ഫോണിലെ നെറ്റ് മകളുടെ ലാപ്ടോപ്പിൽ കിട്ടാൻ എന്തു ചെയ്യണം",
+"lang": "ml",
+"script": "native",
+"want": "hotspot"
+},
+{
+"q": "મારા ફોનનું નેટ દીકરાના લેપટોપમાં ચલાવવું છે",
+"lang": "gu",
+"script": "native",
+"want": "hotspot"
+},
+{
+"q": "going to Dubai next week with my Indian Jio number, will the net work there or huge bill",
+"lang": "en",
+"script": "native",
+"want": "roaming"
+},
+{
+"q": "مسافر الهند الأسبوع الجاي، كيف يشتغل النت على شريحتي هناك",
+"lang": "ar",
+"script": "native",
+"want": "roaming"
+},
+{
+"q": "अगले हफ्ते दुबई जा रही हूँ, मेरी इंडिया वाली सिम का नेट वहाँ चलेगा क्या",
+"lang": "hi",
+"script": "native",
+"want": "roaming"
+},
+{
+"q": "uuwi ako ng Pinas, gagana ba ang data ng UAE sim ko dun",
+"lang": "fil",
+"script": "native",
+"want": "roaming"
+},
+{
+"q": "ഗൾഫിലേക്ക് പോകുന്നു, നാട്ടിലെ സിമ്മിൽ അവിടെ നെറ്റ് കിട്ടുമോ",
+"lang": "ml",
+"script": "native",
+"want": "roaming"
+},
+{
+"q": "દુબઈ ફરવા જાઉં છું, ઇન્ડિયાના સિમથી ત્યાં નેટ ચાલશે?",
+"lang": "gu",
+"script": "native",
+"want": "roaming"
+},
+{
+"q": "I have to go stand on the balcony to talk, inside the flat calls cut. but wifi is good",
+"lang": "en",
+"script": "native",
+"want": "wificall"
+},
+{
+"q": "في البيت الشبكة ضعيفة والمكالمات تقطع، لازم أطلع برا عشان أتكلم",
+"lang": "ar",
+"script": "native",
+"want": "wificall"
+},
+{
+"q": "घर के अंदर टावर नहीं पकड़ता, बात करने छत पर जाना पड़ता है",
+"lang": "hi",
+"script": "native",
+"want": "wificall"
+},
+{
+"q": "sa loob ng bahay walang signal, kailangan ko pang lumabas para makatawag",
+"lang": "fil",
+"script": "native",
+"want": "wificall"
+},
+{
+"q": "വീട്ടിനകത്ത് റേഞ്ച് ഇല്ല, വിളിക്കാൻ മുറ്റത്തിറങ്ങണം",
+"lang": "ml",
+"script": "native",
+"want": "wificall"
+},
+{
+"q": "ઘરમાં ટાવર નથી આવતો, વાત કરવા અગાસીએ જવું પડે છે",
+"lang": "gu",
+"script": "native",
+"want": "wificall"
+},
+{
+"q": "taxi app says turn on gps, where is that",
+"lang": "en",
+"script": "native",
+"want": "location"
+},
+{
+"q": "التطبيق يقول شغل الموقع، وين ألقاه",
+"lang": "ar",
+"script": "native",
+"want": "location"
+},
+{
+"q": "ओला वाला ऐप कहता है जीपीएस चालू करो, कहाँ से करूँ",
+"lang": "hi",
+"script": "native",
+"want": "location"
+},
+{
+"q": "sabi ng app buksan ko raw ang GPS, saan ba yun",
+"lang": "fil",
+"script": "native",
+"want": "location"
+},
+{
+"q": "ജിപിഎസ് ഓൺ ചെയ്യാൻ പറയുന്നു, അത് എവിടെയാ",
+"lang": "ml",
+"script": "native",
+"want": "location"
+},
+{
+"q": "જીપીએસ ચાલુ કરવાનું કહે છે, ક્યાંથી થાય",
+"lang": "gu",
+"script": "native",
+"want": "location"
+},
+{
+"q": "have to reach my cousin's new house, never been there. can phone tell turn left turn right",
+"lang": "en",
+"script": "native",
+"want": "map_go"
+},
+{
+"q": "أبي أروح مستشفى راشد وما أعرف الطريق، التلفون يدلني؟",
+"lang": "ar",
+"script": "native",
+"want": "map_go"
+},
+{
+"q": "अस्पताल का रास्ता नहीं पता, फोन बताए कि कहाँ मुड़ना है",
+"lang": "hi",
+"script": "native",
+"want": "map_go"
+},
+{
+"q": "paano ako ituturo ng phone papunta sa ospital, di ko alam ang daan",
+"lang": "fil",
+"script": "native",
+"want": "map_go"
+},
+{
+"q": "കല്യാണ ഹാളിലേക്കുള്ള വഴി അറിയില്ല, ഫോൺ പറഞ്ഞു തരുമോ",
+"lang": "ml",
+"script": "native",
+"want": "map_go"
+},
+{
+"q": "હોસ્પિટલ જવું છે, ફોન ડાબે જમણે વળવાનું બોલીને બતાવે?",
+"lang": "gu",
+"script": "native",
+"want": "map_go"
+},
+{
+"q": "mandir javano rasto khabar nathi phone batave ne",
+"lang": "gu",
+"script": "roman",
+"want": "map_go"
+},
+{
+"q": "driving through hills where there's no network, want the directions saved in the phone before i go",
+"lang": "en",
+"script": "native",
+"want": "map_off"
+},
+{
+"q": "رايحين البر وما في شبكة هناك، أبي أحفظ الخريطة قبل ما نطلع",
+"lang": "ar",
+"script": "native",
+"want": "map_off"
+},
+{
+"q": "गाँव में नेट नहीं चलता, नक्शा पहले से फोन में रख सकते हैं क्या",
+"lang": "hi",
+"script": "native",
+"want": "map_off"
+},
+{
+"q": "walang signal sa probinsya, pwede bang i-save muna ang mapa bago umalis",
+"lang": "fil",
+"script": "native",
+"want": "map_off"
+},
+{
+"q": "മലയിൽ നെറ്റ് കിട്ടില്ല, പോകുന്നതിനു മുമ്പ് മാപ്പ് ഫോണിൽ സൂക്ഷിക്കാമോ",
+"lang": "ml",
+"script": "native",
+"want": "map_off"
+},
+{
+"q": "ડુંગરમાં નેટ નથી આવતું, નકશો પહેલેથી ફોનમાં ઉતારી લેવો છે",
+"lang": "gu",
+"script": "native",
+"want": "map_off"
+},
+{
+"q": "all pics of my late wife are in this phone only. if it breaks they're gone, how to keep a second copy",
+"lang": "en",
+"script": "native",
+"want": "photosave"
+},
+{
+"q": "كل صور عيالي في التلفون، لو خرب شو يصير فيها؟ أبي نسخة ثانية",
+"lang": "ar",
+"script": "native",
+"want": "photosave"
+},
+{
+"q": "सारी शादी की तस्वीरें इसी फोन में हैं, फोन खराब हो गया तो? कहीं और भी रखनी हैं",
+"lang": "hi",
+"script": "native",
+"want": "photosave"
+},
+{
+"q": "takot akong mawala mga litrato ng apo ko pag nasira ang phone, paano mag-backup",
+"lang": "fil",
+"script": "native",
+"want": "photosave"
+},
+{
+"q": "ഫോൺ കേടായാൽ മക്കളുടെ ഫോട്ടോ എല്ലാം പോകുമോ എന്നു പേടി, വേറെ എവിടെയെങ്കിലും സൂക്ഷിക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "photosave"
+},
+{
+"q": "ફોન બગડી જાય તો બધા ફોટા જતા રહે, બીજે ક્યાંક સાચવી રાખવા છે",
+"lang": "gu",
+"script": "native",
+"want": "photosave"
+},
+{
+"q": "hundreds of good morning pictures in my gallery, want to throw them out in one go",
+"lang": "en",
+"script": "native",
+"want": "photosdel"
+},
+{
+"q": "عندي صور وايد ما أبيها، كيف أمسحهم مرة وحدة",
+"lang": "ar",
+"script": "native",
+"want": "photosdel"
+},
+{
+"q": "गैलरी में सैकड़ों बेकार तस्वीरें हैं, एक साथ कैसे हटाऊँ",
+"lang": "hi",
+"script": "native",
+"want": "photosdel"
+},
+{
+"q": "ang dami kong walang kwentang picture sa gallery, paano burahin nang sabay-sabay",
+"lang": "fil",
+"script": "native",
+"want": "photosdel"
+},
+{
+"q": "ഗാലറിയിൽ വേണ്ടാത്ത പടങ്ങൾ നിറഞ്ഞു, ഒന്നിച്ചു കളയണം",
+"lang": "ml",
+"script": "native",
+"want": "photosdel"
+},
+{
+"q": "ગેલેરીમાં નકામા ફોટા ભરાઈ ગયા છે, એકસાથે કાઢી નાખવા છે",
+"lang": "gu",
+"script": "native",
+"want": "photosdel"
+},
+{
+"q": "oh no i emptied my daughters wedding pictures by accident yesterday, are they gone forever",
+"lang": "en",
+"script": "native",
+"want": "photosback"
+},
+{
+"q": "مسحت صور العرس بالغلط، أقدر أرجعهم؟",
+"lang": "ar",
+"script": "native",
+"want": "photosback"
+},
+{
+"q": "गलती से पोते की तस्वीरें हट गईं, वापस आ सकती हैं क्या",
+"lang": "hi",
+"script": "native",
+"want": "photosback"
+},
+{
+"q": "nabura ko ang mga picture ng binyag, mababawi pa ba",
+"lang": "fil",
+"script": "native",
+"want": "photosback"
+},
+{
+"q": "അറിയാതെ കല്യാണ ഫോട്ടോകൾ കളഞ്ഞു പോയി, തിരിച്ചു കിട്ടുമോ",
+"lang": "ml",
+"script": "native",
+"want": "photosback"
+},
+{
+"q": "ભૂલથી લગ્નના ફોટા ઊડી ગયા, પાછા મળે?",
+"lang": "gu",
+"script": "native",
+"want": "photosback"
+},
+{
+"q": "galti se shaadi ki photo delete ho gayi wapas kaise laye",
+"lang": "hi",
+"script": "roman",
+"want": "photosback"
+},
+{
+"q": "took a nice snap of the garden, how does my sister get it on her phone",
+"lang": "en",
+"script": "native",
+"want": "sendphoto"
+},
+{
+"q": "صورت صورة حلوة، كيف أوصلها لأختي",
+"lang": "ar",
+"script": "native",
+"want": "sendphoto"
+},
+{
+"q": "अभी जो तस्वीर खींची वो बहन के फोन पर कैसे पहुँचाऊँ",
+"lang": "hi",
+"script": "native",
+"want": "sendphoto"
+},
+{
+"q": "may kinunan akong litrato, paano ko ipapasa sa kapatid ko",
+"lang": "fil",
+"script": "native",
+"want": "sendphoto"
+},
+{
+"q": "ഞാൻ എടുത്ത പടം അനിയത്തിക്ക് എങ്ങനെ അയച്ചു കൊടുക്കും",
+"lang": "ml",
+"script": "native",
+"want": "sendphoto"
+},
+{
+"q": "મેં પાડેલો ફોટો બહેનને કેવી રીતે મોકલું",
+"lang": "gu",
+"script": "native",
+"want": "sendphoto"
+},
+{
+"q": "my nephew says send me what you see on the phone. how do i capture it",
+"lang": "en",
+"script": "native",
+"want": "screenshot"
+},
+{
+"q": "كيف آخذ لقطة للشاشة",
+"lang": "ar",
+"script": "native",
+"want": "screenshot"
+},
+{
+"q": "फोन पर जो दिख रहा है उसकी फोटो कैसे लूँ, बेटे को दिखानी है",
+"lang": "hi",
+"script": "native",
+"want": "screenshot"
+},
+{
+"q": "paano kunan ng litrato ang mismong nakikita ko sa screen",
+"lang": "fil",
+"script": "native",
+"want": "screenshot"
+},
+{
+"q": "ഫോണിൽ ഇപ്പോൾ കാണുന്നത് അതേപടി പടമായി എടുക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "screenshot"
+},
+{
+"q": "ફોન પર જે દેખાય છે એનો ફોટો કેવી રીતે પાડવો",
+"lang": "gu",
+"script": "native",
+"want": "screenshot"
+},
+{
+"q": "kaif aakhith laqta lil shasha",
+"lang": "ar",
+"script": "roman",
+"want": "screenshot"
+},
+{
+"q": "how to install, my daughter says put the metro one on your phone",
+"lang": "en",
+"script": "native",
+"want": "getapp"
+},
+{
+"q": "كيف أنزل تطبيق المترو في تلفوني",
+"lang": "ar",
+"script": "native",
+"want": "getapp"
+},
+{
+"q": "मेट्रो वाला ऐप फोन में कैसे डालते हैं",
+"lang": "hi",
+"script": "native",
+"want": "getapp"
+},
+{
+"q": "paano mag-install ng app na wala pa sa phone ko",
+"lang": "fil",
+"script": "native",
+"want": "getapp"
+},
+{
+"q": "ബസ് സമയം നോക്കുന്ന ആപ്പ് ഫോണിൽ കയറ്റാൻ എങ്ങനെ",
+"lang": "ml",
+"script": "native",
+"want": "getapp"
+},
+{
+"q": "ફોનમાં નવી એપ કેવી રીતે નાખવી",
+"lang": "gu",
+"script": "native",
+"want": "getapp"
+},
+{
+"q": "there's a game my grandson put, i don't want it there, how to take it out completely",
+"lang": "en",
+"script": "native",
+"want": "delapp"
+},
+{
+"q": "ولدي نزل لعبة في تلفوني، أبي أشيلها نهائي",
+"lang": "ar",
+"script": "native",
+"want": "delapp"
+},
+{
+"q": "पोते ने गेम डाल दिया है, उसे फोन से निकालना है",
+"lang": "hi",
+"script": "native",
+"want": "delapp"
+},
+{
+"q": "may nilagay na laro ang apo ko, gusto ko nang tanggalin",
+"lang": "fil",
+"script": "native",
+"want": "delapp"
+},
+{
+"q": "കൊച്ചുമോൻ ഇട്ട ഗെയിം ഫോണിൽ നിന്ന് കളയണം",
+"lang": "ml",
+"script": "native",
+"want": "delapp"
+},
+{
+"q": "છોકરાએ ગેમ નાખી છે, એ ફોનમાંથી કાઢી નાખવી છે",
+"lang": "gu",
+"script": "native",
+"want": "delapp"
+},
+{
+"q": "kochumon itta game phoneil ninnu kalayanam",
+"lang": "ml",
+"script": "roman",
+"want": "delapp"
+},
+{
+"q": "bank app won't let me in till i get the newer version of it",
+"lang": "en",
+"script": "native",
+"want": "appupdate"
+},
+{
+"q": "التطبيق يقول النسخة قديمة ولازم أحدثه",
+"lang": "ar",
+"script": "native",
+"want": "appupdate"
+},
+{
+"q": "ऐप कह रहा है पुराना वर्ज़न है, नया डालो तभी चलेगा",
+"lang": "hi",
+"script": "native",
+"want": "appupdate"
+},
+{
+"q": "luma na raw ang version ng app, kailangan daw i-update sa play store",
+"lang": "fil",
+"script": "native",
+"want": "appupdate"
+},
+{
+"q": "ആപ്പിന്റെ പഴയ വേർഷനാണ്, പുതിയത് വേണമെന്നു പറയുന്നു",
+"lang": "ml",
+"script": "native",
+"want": "appupdate"
+},
+{
+"q": "એપ કહે છે જૂનું વર્ઝન છે, નવું કરો તો જ ખૂલશે",
+"lang": "gu",
+"script": "native",
+"want": "appupdate"
+},
+{
+"q": "opened the electricity bill pdf and pressed the arrow, it said done, but where did it go??",
+"lang": "en",
+"script": "native",
+"want": "download"
+},
+{
+"q": "نزلت ملف PDF وما أدري وين راح",
+"lang": "ar",
+"script": "native",
+"want": "download"
+},
+{
+"q": "टिकट का पीडीएफ डाउनलोड किया था, अब मिल नहीं रहा कहाँ गया",
+"lang": "hi",
+"script": "native",
+"want": "download"
+},
+{
+"q": "na-download ko na yung PDF pero di ko makita kung saan napunta",
+"lang": "fil",
+"script": "native",
+"want": "download"
+},
+{
+"q": "ഡൗൺലോഡ് ചെയ്ത പിഡിഎഫ് എവിടെ പോയെന്ന് അറിയില്ല",
+"lang": "ml",
+"script": "native",
+"want": "download"
+},
+{
+"q": "પીડીએફ ઉતારી હતી પણ ક્યાં ગઈ એ મળતી નથી",
+"lang": "gu",
+"script": "native",
+"want": "download"
+},
+{
+"q": "can i just say the name of the bhajan to youtube, spelling is hard for me",
+"lang": "en",
+"script": "native",
+"want": "yt_find"
+},
+{
+"q": "أبي أقول ليوتيوب اسم الأغنية بصوتي بدل ما أكتب",
+"lang": "ar",
+"script": "native",
+"want": "yt_find"
+},
+{
+"q": "यूट्यूब पर लिखना नहीं आता, बोलकर पुराना गाना ढूँढना है",
+"lang": "hi",
+"script": "native",
+"want": "yt_find"
+},
+{
+"q": "sasabihin ko na lang sa youtube ang hinahanap ko, hirap akong mag-type",
+"lang": "fil",
+"script": "native",
+"want": "yt_find"
+},
+{
+"q": "യൂട്യൂബിൽ എഴുതാൻ അറിയില്ല, പറഞ്ഞാൽ പാട്ട് വരുമോ",
+"lang": "ml",
+"script": "native",
+"want": "yt_find"
+},
+{
+"q": "યુટ્યુબમાં લખતા નથી આવડતું, બોલીને ભજન શોધવું છે",
+"lang": "gu",
+"script": "native",
+"want": "yt_find"
+},
+{
+"q": "youtube ma boli ne bhajan shodhvu che lakhta nathi avadtu",
+"lang": "gu",
+"script": "roman",
+"want": "yt_find"
+},
+{
+"q": "subtitles on youtube please, the cooking lady talks english too fast for me",
+"lang": "en",
+"script": "native",
+"want": "yt_caps"
+},
+{
+"q": "كيف أشغل الترجمة المكتوبة تحت مقطع اليوتيوب",
+"lang": "ar",
+"script": "native",
+"want": "yt_caps"
+},
+{
+"q": "यूट्यूब पर नीचे लिखा हुआ आता है न, वो कैसे चालू करें",
+"lang": "hi",
+"script": "native",
+"want": "yt_caps"
+},
+{
+"q": "paano lagyan ng subtitle ang pinapanood ko sa youtube",
+"lang": "fil",
+"script": "native",
+"want": "yt_caps"
+},
+{
+"q": "യൂട്യൂബ് കാണുമ്പോൾ താഴെ എഴുത്തു വരുത്താൻ എന്തു ചെയ്യണം",
+"lang": "ml",
+"script": "native",
+"want": "yt_caps"
+},
+{
+"q": "યુટ્યુબ પર નીચે લખાણ આવે એ કેવી રીતે ચાલુ કરવું",
+"lang": "gu",
+"script": "native",
+"want": "yt_caps"
+},
+{
+"q": "Only ABC comes when I write. I want to write in Malayalam letters",
+"lang": "en",
+"script": "native",
+"want": "keyboard"
+},
+{
+"q": "الكيبورد كله إنجليزي، أبي أكتب بالعربي",
+"lang": "ar",
+"script": "native",
+"want": "keyboard"
+},
+{
+"q": "कीबोर्ड में सिर्फ अंग्रेज़ी आती है, हिंदी में लिखना है",
+"lang": "hi",
+"script": "native",
+"want": "keyboard"
+},
+{
+"q": "puro english ang keyboard, gusto ko makasulat din sa tagalog na hindi binabago ang salita ko",
+"lang": "fil",
+"script": "native",
+"want": "keyboard"
+},
+{
+"q": "എഴുതുമ്പോൾ ഇംഗ്ലീഷ് അക്ഷരം മാത്രം, മലയാളം അക്ഷരം വേണം",
+"lang": "ml",
+"script": "native",
+"want": "keyboard"
+},
+{
+"q": "કીબોર્ડમાં ABCD જ આવે છે, ગુજરાતી અક્ષર જોઈએ",
+"lang": "gu",
+"script": "native",
+"want": "keyboard"
+},
+{
+"q": "my fingers shake, i would rather talk and let the phone put it into words in the message",
+"lang": "en",
+"script": "native",
+"want": "dictate"
+},
+{
+"q": "يدي ترجف وما أقدر أكتب، أبي أتكلم والتلفون يكتب",
+"lang": "ar",
+"script": "native",
+"want": "dictate"
+},
+{
+"q": "उँगलियाँ काँपती हैं, मैं बोलूँ और फोन लिख दे",
+"lang": "hi",
+"script": "native",
+"want": "dictate"
+},
+{
+"q": "nanginginig ang kamay ko, magsasalita na lang ako at yung phone ang magta-type",
+"lang": "fil",
+"script": "native",
+"want": "dictate"
+},
+{
+"q": "കൈ വിറയ്ക്കുന്നു, ഞാൻ പറയുന്നത് ഫോൺ ടൈപ്പ് ചെയ്യുമോ",
+"lang": "ml",
+"script": "native",
+"want": "dictate"
+},
+{
+"q": "હાથ ધ્રૂજે છે, હું બોલું ને ફોન લખી દે એવું થાય?",
+"lang": "gu",
+"script": "native",
+"want": "dictate"
+},
+{
+"q": "mai bolu aur phone apne aap likh de aisa kaise hoga",
+"lang": "hi",
+"script": "roman",
+"want": "dictate"
+},
+{
+"q": "restaurant has no menu, just a black and white box thing on the table to point phone at",
+"lang": "en",
+"script": "native",
+"want": "qr"
+},
+{
+"q": "في المطعم مربع أسود وأبيض على الطاولة يقولون صوره عشان المنيو",
+"lang": "ar",
+"script": "native",
+"want": "qr"
+},
+{
+"q": "होटल में मेन्यू नहीं है, काले-सफेद डिब्बे वाला निशान है, उसे फोन से कैसे पढ़ूँ",
+"lang": "hi",
+"script": "native",
+"want": "qr"
+},
+{
+"q": "may parang kahon na itim at puti sa mesa ng restawran, paano itutok ang phone para makita ang menu",
+"lang": "fil",
+"script": "native",
+"want": "qr"
+},
+{
+"q": "കടയിൽ ഒട്ടിച്ച ക്യൂആർ കോഡ് ഫോണിൽ എങ്ങനെ നോക്കും",
+"lang": "ml",
+"script": "native",
+"want": "qr"
+},
+{
+"q": "QR કોડ ફોનથી કેવી રીતે વાંચવો",
+"lang": "gu",
+"script": "native",
+"want": "qr"
+},
+{
+"q": "board at the shop is all in Arabic, can my camera turn it into english",
+"lang": "en",
+"script": "native",
+"want": "translate"
+},
+{
+"q": "اللوحة مكتوبة بالهندي، أبي أصورها ويطلع لي المعنى بالعربي",
+"lang": "ar",
+"script": "native",
+"want": "translate"
+},
+{
+"q": "दुकान का बोर्ड अरबी में लिखा है, कैमरा दिखाकर हिंदी में पढ़ना है",
+"lang": "hi",
+"script": "native",
+"want": "translate"
+},
+{
+"q": "nakasulat sa arabic yung karatula, paano ko malalaman ang ibig sabihin gamit ang camera",
+"lang": "fil",
+"script": "native",
+"want": "translate"
+},
+{
+"q": "ബോർഡ് അറബിയിലാണ്, ക്യാമറ കാണിച്ചാൽ മലയാളത്തിൽ കിട്ടുമോ",
+"lang": "ml",
+"script": "native",
+"want": "translate"
+},
+{
+"q": "પાટિયું અરબીમાં લખેલું છે, કેમેરાથી ગુજરાતીમાં વંચાય?",
+"lang": "gu",
+"script": "native",
+"want": "translate"
+},
+{
+"q": "arabiyil ezhuthiya board camera kaanichu malayalathil aakkan pattumo",
+"lang": "ml",
+"script": "roman",
+"want": "translate"
+},
+{
+"q": "office wants my picture on their email id, how do i put it in a gmail",
+"lang": "en",
+"script": "native",
+"want": "gm_attach"
+},
+{
+"q": "أبي أطرش صورة الجواز على إيميل الشركة",
+"lang": "ar",
+"script": "native",
+"want": "gm_attach"
+},
+{
+"q": "जीमेल में तस्वीर लगाकर दफ्तर को कैसे भेजूँ",
+"lang": "hi",
+"script": "native",
+"want": "gm_attach"
+},
+{
+"q": "paano maglagay ng litrato sa gmail para ipadala sa opisina",
+"lang": "fil",
+"script": "native",
+"want": "gm_attach"
+},
+{
+"q": "ഓഫീസിലേക്ക് ഇമെയിലിൽ ഫോട്ടോ വെച്ച് അയക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "gm_attach"
+},
+{
+"q": "ઓફિસના ઇમેઇલ પર ફોટો જોડીને મોકલવો છે",
+"lang": "gu",
+"script": "native",
+"want": "gm_attach"
+},
+{
+"q": "inbox full of offers from shops i never heard of, want them to stop",
+"lang": "en",
+"script": "native",
+"want": "gm_junk"
+},
+{
+"q": "الإيميل مليان دعايات ما أبيها",
+"lang": "ar",
+"script": "native",
+"want": "gm_junk"
+},
+{
+"q": "जीमेल में रोज़ पचास फालतू ऑफर वाले मेल आते हैं",
+"lang": "hi",
+"script": "native",
+"want": "gm_junk"
+},
+{
+"q": "puro patalastas ang laman ng email ko araw-araw, paano ihinto",
+"lang": "fil",
+"script": "native",
+"want": "gm_junk"
+},
+{
+"q": "ഇമെയിലിൽ നിറയെ പരസ്യ മെയിലുകൾ, നിർത്താൻ എന്താ വഴി",
+"lang": "ml",
+"script": "native",
+"want": "gm_junk"
+},
+{
+"q": "ઇમેઇલમાં રોજ ઢગલો જાહેરાતના મેઇલ આવે છે",
+"lang": "gu",
+"script": "native",
+"want": "gm_junk"
+},
+{
+"q": "gmail asking password, i don't remember what i kept, how do i get in",
+"lang": "en",
+"script": "native",
+"want": "gm_forgot"
+},
+{
+"q": "نسيت الرقم السري للجيميل وما أقدر أدخل",
+"lang": "ar",
+"script": "native",
+"want": "gm_forgot"
+},
+{
+"q": "जीमेल का पासवर्ड याद नहीं आ रहा, अंदर कैसे जाऊँ",
+"lang": "hi",
+"script": "native",
+"want": "gm_forgot"
+},
+{
+"q": "di ko na maalala ang password ng gmail ko",
+"lang": "fil",
+"script": "native",
+"want": "gm_forgot"
+},
+{
+"q": "ജിമെയിലിന്റെ പാസ്‌വേഡ് ഓർമ്മയില്ല, കയറാൻ പറ്റുന്നില്ല",
+"lang": "ml",
+"script": "native",
+"want": "gm_forgot"
+},
+{
+"q": "જીમેલનો પાસવર્ડ ભૂલાઈ ગયો, અંદર નથી જવાતું",
+"lang": "gu",
+"script": "native",
+"want": "gm_forgot"
+},
+{
+"q": "I once logged in my gmail at a cyber cafe. how to check its not still open there",
+"lang": "en",
+"script": "native",
+"want": "gm_who"
+},
+{
+"q": "كيف أعرف منو فاتح الجيميل مالي من جهاز ثاني",
+"lang": "ar",
+"script": "native",
+"want": "gm_who"
+},
+{
+"q": "साइबर कैफे में जीमेल खोला था, कहीं वहाँ अब भी खुला तो नहीं",
+"lang": "hi",
+"script": "native",
+"want": "gm_who"
+},
+{
+"q": "baka may ibang gumagamit ng gmail ko sa ibang phone, paano ko makikita",
+"lang": "fil",
+"script": "native",
+"want": "gm_who"
+},
+{
+"q": "എന്റെ ജിമെയിൽ വേറെ ഏതെങ്കിലും ഫോണിൽ തുറന്നു കിടപ്പുണ്ടോ എന്നു നോക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "gm_who"
+},
+{
+"q": "મારું જીમેલ બીજા કોઈના ફોનમાં ખુલ્લું છે કે નહીં એ જોવું છે",
+"lang": "gu",
+"script": "native",
+"want": "gm_who"
+},
+{
+"q": "gmail says 15 gb used, i am not getting any new mails now",
+"lang": "en",
+"script": "native",
+"want": "gm_full"
+},
+{
+"q": "الجيميل يقول المساحة خلصت وما توصلني رسايل",
+"lang": "ar",
+"script": "native",
+"want": "gm_full"
+},
+{
+"q": "जीमेल लिख रहा है 15 जीबी भर गया, नए मेल नहीं आ रहे",
+"lang": "hi",
+"script": "native",
+"want": "gm_full"
+},
+{
+"q": "puno na raw ang 15GB ko sa google, wala nang pumapasok na email",
+"lang": "fil",
+"script": "native",
+"want": "gm_full"
+},
+{
+"q": "ഗൂഗിളിന്റെ 15 ജിബി തീർന്നെന്ന്, മെയിൽ വരുന്നില്ല",
+"lang": "ml",
+"script": "native",
+"want": "gm_full"
+},
+{
+"q": "ગૂગલની 15 જીબી ભરાઈ ગઈ, નવા મેઇલ આવતા નથી",
+"lang": "gu",
+"script": "native",
+"want": "gm_full"
+},
+{
+"q": "vegetable seller has only gpay sticker, no cash. how do i give him money from phone",
+"lang": "en",
+"script": "native",
+"want": "upi_pay"
+},
+{
+"q": "في الهند المحلات تاخذ UPI بس، كيف أدفع للبقالة من التلفون",
+"lang": "ar",
+"script": "native",
+"want": "upi_pay"
+},
+{
+"q": "सब्ज़ी वाले को फोन से पैसे कैसे दूँ, गूगल पे से",
+"lang": "hi",
+"script": "native",
+"want": "upi_pay"
+},
+{
+"q": "nasa India ako at GPay UPI lang tinatanggap ng tindahan, paano magbayad",
+"lang": "fil",
+"script": "native",
+"want": "upi_pay"
+},
+{
+"q": "പലചരക്കു കടയിൽ ഗൂഗിൾ പേ വഴി കാശു കൊടുക്കാൻ പഠിക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "upi_pay"
+},
+{
+"q": "કરિયાણાવાળાને ફોનથી પૈસા કેવી રીતે ચૂકવવા, ફોનપે છે",
+"lang": "gu",
+"script": "native",
+"want": "upi_pay"
+},
+{
+"q": "shaakvala ne phonepe thi paisa kem aapva",
+"lang": "gu",
+"script": "roman",
+"want": "upi_pay"
+},
+{
+"q": "typed one digit wrong in phonepe and 5000 went to some stranger, can i get back",
+"lang": "en",
+"script": "native",
+"want": "upi_wrong"
+},
+{
+"q": "حولت فلوس على رقم غلط، كيف أرجعها",
+"lang": "ar",
+"script": "native",
+"want": "upi_wrong"
+},
+{
+"q": "एक अंक गलत दब गया और पाँच हज़ार किसी और के खाते में चले गए",
+"lang": "hi",
+"script": "native",
+"want": "upi_wrong"
+},
+{
+"q": "namali ako ng number, napunta sa ibang tao yung pinadala kong pera",
+"lang": "fil",
+"script": "native",
+"want": "upi_wrong"
+},
+{
+"q": "നമ്പർ തെറ്റിപ്പോയി, കാശ് വേറെ ആരുടെയോ അക്കൗണ്ടിലേക്കു പോയി",
+"lang": "ml",
+"script": "native",
+"want": "upi_wrong"
+},
+{
+"q": "નંબરમાં ભૂલ થઈ ને પૈસા કોઈ બીજાના ખાતામાં જતા રહ્યા",
+"lang": "gu",
+"script": "native",
+"want": "upi_wrong"
+},
+{
+"q": "galat number pe paise chale gaye wapas kaise milenge",
+"lang": "hi",
+"script": "roman",
+"want": "upi_wrong"
+},
+{
+"q": "traffic police asked licence, can i show it in phone instead of carrying aadhaar and licence cards",
+"lang": "en",
+"script": "native",
+"want": "digilocker"
+},
+{
+"q": "كيف أحط الآدهار والليسن الهندي في التلفون بدل الورق",
+"lang": "ar",
+"script": "native",
+"want": "digilocker"
+},
+{
+"q": "आधार और लाइसेंस साथ नहीं रखना चाहता, सरकारी ऐप में फोन पर ही दिखा सकूँ",
+"lang": "hi",
+"script": "native",
+"want": "digilocker"
+},
+{
+"q": "paano ilagay sa phone ang Aadhaar at lisensya galing India para di na dala ang papel",
+"lang": "fil",
+"script": "native",
+"want": "digilocker"
+},
+{
+"q": "ആധാറും ലൈസൻസും കൈയിൽ കൊണ്ടുനടക്കാതെ ഫോണിൽ കാണിക്കാൻ പറ്റുമോ",
+"lang": "ml",
+"script": "native",
+"want": "digilocker"
+},
+{
+"q": "આધાર ને લાઇસન્સ ફોનમાં રાખવા છે, પોલીસ માગે તો બતાવાય",
+"lang": "gu",
+"script": "native",
+"want": "digilocker"
+},
+{
+"q": "for my emirates id and visa services they want me to login with the government digital identity app, i never registered",
+"lang": "en",
+"script": "native",
+"want": "uaepass"
+},
+{
+"q": "أبي أسجل في الهوية الرقمية عشان أدخل خدمات الحكومة في الإمارات",
+"lang": "ar",
+"script": "native",
+"want": "uaepass"
+},
+{
+"q": "दुबई में सरकारी काम के लिए यूएई पास माँगते हैं, रजिस्टर कैसे करूँ",
+"lang": "hi",
+"script": "native",
+"want": "uaepass"
+},
+{
+"q": "hinihingan ako ng UAE Pass sa typing center, paano mag-register gamit ang Emirates ID",
+"lang": "fil",
+"script": "native",
+"want": "uaepass"
+},
+{
+"q": "യുഎഇ പാസ് ഇല്ല, എമിറേറ്റ്സ് ഐഡി വെച്ച് എങ്ങനെ എടുക്കും",
+"lang": "ml",
+"script": "native",
+"want": "uaepass"
+},
+{
+"q": "યુએઈ પાસ કેવી રીતે બનાવવો, એમિરેટ્સ આઈડી છે મારી પાસે",
+"lang": "gu",
+"script": "native",
+"want": "uaepass"
+},
+{
+"q": "uae pass engane register cheyyum emirates id und",
+"lang": "ml",
+"script": "roman",
+"want": "uaepass"
+},
+{
+"q": "everybody in the family is on whatsapp except me. never had it. how to begin",
+"lang": "en",
+"script": "native",
+"want": "wa_get"
+},
+{
+"q": "ما عندي واتساب، كيف أفتح واحد",
+"lang": "ar",
+"script": "native",
+"want": "wa_get"
+},
+{
+"q": "मेरे फोन में वॉट्सऐप नहीं है, पहली बार चालू करना है",
+"lang": "hi",
+"script": "native",
+"want": "wa_get"
+},
+{
+"q": "wala pa akong whatsapp, paano magsimula",
+"lang": "fil",
+"script": "native",
+"want": "wa_get"
+},
+{
+"q": "ഇതുവരെ വാട്സാപ്പ് ഇല്ല, എനിക്കും എടുക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "wa_get"
+},
+{
+"q": "મારે વોટ્સએપ નથી, નવું ચાલુ કરવું છે",
+"lang": "gu",
+"script": "native",
+"want": "wa_get"
+},
+{
+"q": "want to see my grandson's face while talking to him, he's in Canada",
+"lang": "en",
+"script": "native",
+"want": "wa_call"
+},
+{
+"q": "أبي أشوف وجه بنتي وأنا أكلمها في الواتساب",
+"lang": "ar",
+"script": "native",
+"want": "wa_call"
+},
+{
+"q": "बेटी विदेश में है, वॉट्सऐप पर उसका चेहरा देखकर बात करनी है",
+"lang": "hi",
+"script": "native",
+"want": "wa_call"
+},
+{
+"q": "gusto kong makita ang mukha ng asawa ko habang nag-uusap kami sa whatsapp",
+"lang": "fil",
+"script": "native",
+"want": "wa_call"
+},
+{
+"q": "മകനെ കണ്ടുകൊണ്ട് വാട്സാപ്പിൽ സംസാരിക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "wa_call"
+},
+{
+"q": "દીકરીનું મોઢું જોઈને વોટ્સએપ પર વાત કરવી છે",
+"lang": "gu",
+"script": "native",
+"want": "wa_call"
+},
+{
+"q": "typing is slow for me, how does my friend send those talking messages with the little play button on whatsapp",
+"lang": "en",
+"script": "native",
+"want": "wa_voice"
+},
+{
+"q": "كيف أطرش بصمة صوتية في الواتس",
+"lang": "ar",
+"script": "native",
+"want": "wa_voice"
+},
+{
+"q": "वॉट्सऐप पर लिखने की जगह अपनी आवाज़ रिकॉर्ड करके भेजनी है",
+"lang": "hi",
+"script": "native",
+"want": "wa_voice"
+},
+{
+"q": "paano mag voice message sa whatsapp, tinatamad akong mag-type",
+"lang": "fil",
+"script": "native",
+"want": "wa_voice"
+},
+{
+"q": "വാട്സാപ്പിൽ ടൈപ്പ് ചെയ്യാതെ ശബ്ദം റെക്കോർഡ് ചെയ്ത് അയക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "wa_voice"
+},
+{
+"q": "વોટ્સએપમાં મારો અવાજ રેકોર્ડ કરીને મોકલવો છે",
+"lang": "gu",
+"script": "native",
+"want": "wa_voice"
+},
+{
+"q": "landlord wants my passport copy on whatsapp, its a pdf",
+"lang": "en",
+"script": "native",
+"want": "wa_photo"
+},
+{
+"q": "أبي أطرش ورقة العقد للمكتب على الواتساب",
+"lang": "ar",
+"script": "native",
+"want": "wa_photo"
+},
+{
+"q": "वॉट्सऐप पर मकान मालिक को आधार की कॉपी भेजनी है",
+"lang": "hi",
+"script": "native",
+"want": "wa_photo"
+},
+{
+"q": "paano ipasa sa whatsapp yung pdf ng kontrata ko",
+"lang": "fil",
+"script": "native",
+"want": "wa_photo"
+},
+{
+"q": "വാട്സാപ്പിൽ ഒരു രേഖയുടെ കോപ്പി അയച്ചു കൊടുക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "wa_photo"
+},
+{
+"q": "વોટ્સએપ પર કાગળની પીડીએફ મોકલવી છે",
+"lang": "gu",
+"script": "native",
+"want": "wa_photo"
+},
+{
+"q": "son is coming to pick me up and i don't know this area, how to send him the spot on whatsapp",
+"lang": "en",
+"script": "native",
+"want": "wa_place"
+},
+{
+"q": "كيف أطرش اللوكيشن لولدي على الواتساب عشان يجيني",
+"lang": "ar",
+"script": "native",
+"want": "wa_place"
+},
+{
+"q": "बेटा लेने आ रहा है, वॉट्सऐप पर उसे बताना है मैं किस जगह खड़ी हूँ",
+"lang": "hi",
+"script": "native",
+"want": "wa_place"
+},
+{
+"q": "susunduin ako ng anak ko, paano ipadala sa whatsapp kung nasaan ako",
+"lang": "fil",
+"script": "native",
+"want": "wa_place"
+},
+{
+"q": "മകൻ കൂട്ടാൻ വരുന്നു, ഞാൻ നിൽക്കുന്ന സ്ഥലം വാട്സാപ്പിൽ അയക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "wa_place"
+},
+{
+"q": "હું ક્યાં ઊભો છું એ વોટ્સએપ પર દીકરાને મોકલવું છે",
+"lang": "gu",
+"script": "native",
+"want": "wa_place"
+},
+{
+"q": "abi atarrish el location 7ag wildi 3al whatsapp",
+"lang": "ar",
+"script": "roman",
+"want": "wa_place"
+},
+{
+"q": "a man keeps sending dirty messages on whatsapp, i never want to hear from him again",
+"lang": "en",
+"script": "native",
+"want": "wa_block"
+},
+{
+"q": "واحد يزعجني في الواتساب، ما أبيه يقدر يراسلني",
+"lang": "ar",
+"script": "native",
+"want": "wa_block"
+},
+{
+"q": "एक आदमी वॉट्सऐप पर गंदे मैसेज करता है, उसे बंद करना है",
+"lang": "hi",
+"script": "native",
+"want": "wa_block"
+},
+{
+"q": "may lalaking nanggugulo sa whatsapp ko, ayoko na siyang makapag-message",
+"lang": "fil",
+"script": "native",
+"want": "wa_block"
+},
+{
+"q": "വാട്സാപ്പിൽ ഒരാൾ ശല്യം ചെയ്യുന്നു, ഇനി അയാളുടെ മെസേജ് വരരുത്",
+"lang": "ml",
+"script": "native",
+"want": "wa_block"
+},
+{
+"q": "વોટ્સએપ પર એક માણસ હેરાન કરે છે, એના મેસેજ બંધ કરાવવા છે",
+"lang": "gu",
+"script": "native",
+"want": "wa_block"
+},
+{
+"q": "whatsapp par ek manas heran kare che ene bandh karvo che",
+"lang": "gu",
+"script": "roman",
+"want": "wa_block"
+},
+{
+"q": "society group sends 300 msgs, want to get out without everybody noticing, and stop people putting me in new ones",
+"lang": "en",
+"script": "native",
+"want": "wa_group"
+},
+{
+"q": "كل يوم حد يدخلني قروب في الواتساب، أبي أطلع منهم",
+"lang": "ar",
+"script": "native",
+"want": "wa_group"
+},
+{
+"q": "वॉट्सऐप के फैमिली ग्रुप से चुपचाप निकलना है",
+"lang": "hi",
+"script": "native",
+"want": "wa_group"
+},
+{
+"q": "paano umalis sa group chat sa whatsapp nang di nalalaman ng lahat",
+"lang": "fil",
+"script": "native",
+"want": "wa_group"
+},
+{
+"q": "ആരൊക്കെയോ എന്നെ ഗ്രൂപ്പുകളിൽ ചേർക്കുന്നു, പുറത്തു കടക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "wa_group"
+},
+{
+"q": "લોકો મને વોટ્સએપ ગ્રુપમાં નાખ્યા કરે છે, નીકળી જવું છે",
+"lang": "gu",
+"script": "native",
+"want": "wa_group"
+},
+{
+"q": "log mujhe whatsapp group me daal dete hai mujhe nikalna hai",
+"lang": "hi",
+"script": "roman",
+"want": "wa_group"
+},
+{
+"q": "sent it to my boss instead of my wife!! remove before he sees, whatsapp",
+"lang": "en",
+"script": "native",
+"want": "wa_delete"
+},
+{
+"q": "طرشت رسالة بالغلط في الواتساب، أبي أمسحها قبل لا يشوفها",
+"lang": "ar",
+"script": "native",
+"want": "wa_delete"
+},
+{
+"q": "वॉट्सऐप पर गलत आदमी को मैसेज चला गया, वो देखे उससे पहले हटाना है",
+"lang": "hi",
+"script": "native",
+"want": "wa_delete"
+},
+{
+"q": "na-send ko sa maling tao sa whatsapp, mabubura ko pa ba bago niya mabasa",
+"lang": "fil",
+"script": "native",
+"want": "wa_delete"
+},
+{
+"q": "വാട്സാപ്പിൽ ആളു മാറി മെസേജ് പോയി, അയാൾ കാണും മുമ്പ് കളയണം",
+"lang": "ml",
+"script": "native",
+"want": "wa_delete"
+},
+{
+"q": "વોટ્સએપમાં ખોટા માણસને મેસેજ જતો રહ્યો, એ વાંચે એ પહેલાં કાઢવો છે",
+"lang": "gu",
+"script": "native",
+"want": "wa_delete"
+},
+{
+"q": "whatsappil aalu maari message poyi, ayal kaanunnathinu mumbu kalayan pattumo",
+"lang": "ml",
+"script": "roman",
+"want": "wa_delete"
+},
+{
+"q": "changing my handset tomorrow. will I lose the old whatsapp messages from my late mother",
+"lang": "en",
+"script": "native",
+"want": "wa_move"
+},
+{
+"q": "شريت تلفون يديد، كيف أنقل محادثات الواتساب القديمة",
+"lang": "ar",
+"script": "native",
+"want": "wa_move"
+},
+{
+"q": "नए मोबाइल में वॉट्सऐप की पुरानी बातचीत कैसे आएगी",
+"lang": "hi",
+"script": "native",
+"want": "wa_move"
+},
+{
+"q": "magpapalit ako ng phone, ayokong mawala ang mga lumang usapan sa whatsapp",
+"lang": "fil",
+"script": "native",
+"want": "wa_move"
+},
+{
+"q": "ഫോൺ മാറ്റുമ്പോൾ വാട്സാപ്പിലെ പഴയ മെസേജുകൾ പോകാതിരിക്കാൻ എന്തു ചെയ്യണം",
+"lang": "ml",
+"script": "native",
+"want": "wa_move"
+},
+{
+"q": "નવા ફોનમાં વોટ્સએપની જૂની વાતો કેવી રીતે લાવવી",
+"lang": "gu",
+"script": "native",
+"want": "wa_move"
+},
+{
+"q": "neighbour's whatsapp got hacked. what can i switch on so it doesn't happen to mine",
+"lang": "en",
+"script": "native",
+"want": "wa_pin"
+},
+{
+"q": "كيف أحمي الواتساب مالي عشان ما ينسرق",
+"lang": "ar",
+"script": "native",
+"want": "wa_pin"
+},
+{
+"q": "वॉट्सऐप हैक न हो इसके लिए पहले से कौन सा पिन लगाऊँ",
+"lang": "hi",
+"script": "native",
+"want": "wa_pin"
+},
+{
+"q": "paano ko mapoprotektahan ang whatsapp ko para di ma-hack",
+"lang": "fil",
+"script": "native",
+"want": "wa_pin"
+},
+{
+"q": "എന്റെ വാട്സാപ്പ് ആരും ഹാക്ക് ചെയ്യാതിരിക്കാൻ പിൻ ഇടുന്നത് എങ്ങനെ",
+"lang": "ml",
+"script": "native",
+"want": "wa_pin"
+},
+{
+"q": "મારું વોટ્સએપ કોઈ હેક ન કરે એ માટે પિન કેવી રીતે મૂકવો",
+"lang": "gu",
+"script": "native",
+"want": "wa_pin"
+},
+{
+"q": "I think my husband has my whatsapp open on his computer. how can i check",
+"lang": "en",
+"script": "native",
+"want": "wa_linked"
+},
+{
+"q": "أحس حد يقرا رسايلي في الواتساب من جهاز ثاني",
+"lang": "ar",
+"script": "native",
+"want": "wa_linked"
+},
+{
+"q": "शक है कि कोई मेरा वॉट्सऐप अपने कंप्यूटर पर खोलकर पढ़ रहा है",
+"lang": "hi",
+"script": "native",
+"want": "wa_linked"
+},
+{
+"q": "parang may nagbabasa ng whatsapp ko sa ibang device, paano malalaman",
+"lang": "fil",
+"script": "native",
+"want": "wa_linked"
+},
+{
+"q": "എന്റെ വാട്സാപ്പ് മെസേജുകൾ വേറെ ആരോ കാണുന്നുണ്ടെന്ന് സംശയം",
+"lang": "ml",
+"script": "native",
+"want": "wa_linked"
+},
+{
+"q": "કોઈ મારું વોટ્સએપ બીજા કમ્પ્યુટરમાં ખોલીને વાંચે છે એવી શંકા છે",
+"lang": "gu",
+"script": "native",
+"want": "wa_linked"
+},
+{
+"q": "i'm logged out of whatsapp and my friends say 'i' am asking them for money",
+"lang": "en",
+"script": "native",
+"want": "wa_stolen"
+},
+{
+"q": "الواتساب طلعني برا وربعي يقولون حد يطلب منهم فلوس باسمي",
+"lang": "ar",
+"script": "native",
+"want": "wa_stolen"
+},
+{
+"q": "मेरा वॉट्सऐप बंद हो गया और मेरे नाम से कोई रिश्तेदारों से पैसे माँग रहा है",
+"lang": "hi",
+"script": "native",
+"want": "wa_stolen"
+},
+{
+"q": "na-hack ang whatsapp ko, nangungutang na siya sa mga kaibigan ko gamit pangalan ko",
+"lang": "fil",
+"script": "native",
+"want": "wa_stolen"
+},
+{
+"q": "എന്റെ വാട്സാപ്പ് ആരോ തട്ടിയെടുത്തു, കൂട്ടുകാരോട് കാശ് ചോദിക്കുന്നു",
+"lang": "ml",
+"script": "native",
+"want": "wa_stolen"
+},
+{
+"q": "મારું વોટ્સએપ કોઈએ પચાવી પાડ્યું, મારા નામે પૈસા માગે છે",
+"lang": "gu",
+"script": "native",
+"want": "wa_stolen"
+},
+{
+"q": "anyone who picks up my phone can open it straight away. want a number code on it",
+"lang": "en",
+"script": "native",
+"want": "setpin"
+},
+{
+"q": "أي حد ياخذ تلفوني يفتحه، أبي أحط رقم سري عليه",
+"lang": "ar",
+"script": "native",
+"want": "setpin"
+},
+{
+"q": "फोन कोई भी उठाकर खोल लेता है, नंबर वाला ताला लगाना है",
+"lang": "hi",
+"script": "native",
+"want": "setpin"
+},
+{
+"q": "kahit sino nabubuksan ang phone ko, gusto kong lagyan ng PIN",
+"lang": "fil",
+"script": "native",
+"want": "setpin"
+},
+{
+"q": "ആരെടുത്താലും ഫോൺ തുറക്കും, ഒരു പിൻ നമ്പർ വെക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "setpin"
+},
+{
+"q": "કોઈ પણ મારો ફોન ખોલી નાખે છે, નંબરવાળું તાળું મારવું છે",
+"lang": "gu",
+"script": "native",
+"want": "setpin"
+},
+{
+"q": "tired of typing the pin every time, my friend just touches and it unlocks",
+"lang": "en",
+"script": "native",
+"want": "finger"
+},
+{
+"q": "أبي أفتح التلفون بالبصمة بدل الرقم",
+"lang": "ar",
+"script": "native",
+"want": "finger"
+},
+{
+"q": "हर बार पिन डालना झंझट है, अंगूठा लगाते ही फोन खुल जाए",
+"lang": "hi",
+"script": "native",
+"want": "finger"
+},
+{
+"q": "gusto ko fingerprint na lang pambukas ng phone",
+"lang": "fil",
+"script": "native",
+"want": "finger"
+},
+{
+"q": "പിൻ അടിക്കാൻ മടി, വിരലടയാളം വെച്ച് തുറക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "finger"
+},
+{
+"q": "દર વખતે પિન નાખવો નથી, અંગૂઠો મૂકું ને ફોન ખૂલે",
+"lang": "gu",
+"script": "native",
+"want": "finger"
+},
+{
+"q": "angutha lagate hi phone khul jaye aisa karna hai",
+"lang": "hi",
+"script": "roman",
+"want": "finger"
+},
+{
+"q": "i leave my phone everywhere. haven't lost it yet, but what should i switch on now so it can be traced later",
+"lang": "en",
+"script": "native",
+"want": "findset"
+},
+{
+"q": "أخاف أضيع التلفون، شو أشغل من الحين عشان ألقاه بعدين",
+"lang": "ar",
+"script": "native",
+"want": "findset"
+},
+{
+"q": "अभी फोन पास में है, पर कभी खो जाए तो मिल सके इसके लिए पहले से क्या चालू करूँ",
+"lang": "hi",
+"script": "native",
+"want": "findset"
+},
+{
+"q": "makakalimutin ako, ano ang dapat i-on ngayon para mahanap ang phone kung sakaling mawala",
+"lang": "fil",
+"script": "native",
+"want": "findset"
+},
+{
+"q": "ഫോൺ എപ്പോഴെങ്കിലും കളഞ്ഞുപോയാൽ കണ്ടുപിടിക്കാൻ ഇപ്പോഴേ എന്താ ഓൺ ചെയ്യേണ്ടത്",
+"lang": "ml",
+"script": "native",
+"want": "findset"
+},
+{
+"q": "ક્યારેક ફોન ખોવાય તો જડે, એ માટે અત્યારથી શું ચાલુ કરી રાખવું",
+"lang": "gu",
+"script": "native",
+"want": "findset"
+},
+{
+"q": "kyarek phone khovay to jade e mate atyar thi shu chalu rakhvu",
+"lang": "gu",
+"script": "roman",
+"want": "findset"
+},
+{
+"q": "i feel like the phone listens to me, a green dot comes on top. which one is using the mic",
+"lang": "en",
+"script": "native",
+"want": "spying"
+},
+{
+"q": "أحس التلفون يتسمع علي، أي تطبيق يستخدم المايك والكاميرا",
+"lang": "ar",
+"script": "native",
+"want": "spying"
+},
+{
+"q": "ऊपर हरी बत्ती जलती है, कौन सा ऐप मेरा माइक या कैमरा चला रहा है",
+"lang": "hi",
+"script": "native",
+"want": "spying"
+},
+{
+"q": "pakiramdam ko nakikinig ang phone ko, aling app ang gumagamit ng mic at camera",
+"lang": "fil",
+"script": "native",
+"want": "spying"
+},
+{
+"q": "ഫോൺ ഞാൻ പറയുന്നത് കേൾക്കുന്നുണ്ടോ? ഏത് ആപ്പാ മൈക്കും ക്യാമറയും എടുക്കുന്നത്",
+"lang": "ml",
+"script": "native",
+"want": "spying"
+},
+{
+"q": "ફોન મારી વાતો સાંભળે છે એવું લાગે, કઈ એપ માઇક અને કેમેરા વાપરે છે",
+"lang": "gu",
+"script": "native",
+"want": "spying"
+},
+{
+"q": "don't want my family to see what sites i searched in chrome",
+"lang": "en",
+"script": "native",
+"want": "history"
+},
+{
+"q": "أبي أمسح المواقع اللي دخلتها في قوقل كروم",
+"lang": "ar",
+"script": "native",
+"want": "history"
+},
+{
+"q": "क्रोम में क्या-क्या देखा वो किसी को न दिखे, सब मिटाना है",
+"lang": "hi",
+"script": "native",
+"want": "history"
+},
+{
+"q": "paano burahin yung mga website na binisita ko",
+"lang": "fil",
+"script": "native",
+"want": "history"
+},
+{
+"q": "ക്രോമിൽ ഞാൻ നോക്കിയ സൈറ്റുകളുടെ ലിസ്റ്റ് മായ്ക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "history"
+},
+{
+"q": "ક્રોમમાં મેં જે જોયું એ બધું ભૂંસી નાખવું છે",
+"lang": "gu",
+"script": "native",
+"want": "history"
+},
+{
+"q": "chromeil nokkiya sitekal ellam maaykkanam",
+"lang": "ml",
+"script": "roman",
+"want": "history"
+},
+{
+"q": "40,000 just got taken out of my bank account, i didn't do it. what do i do right now",
+"lang": "en",
+"script": "native",
+"want": "sc_money"
+},
+{
+"q": "انسحبت فلوس من حسابي في البنك وأنا ما سويت شي، شو أسوي",
+"lang": "ar",
+"script": "native",
+"want": "sc_money"
+},
+{
+"q": "खाते से अपने आप पैसे कट गए, मैंने कुछ नहीं किया, तुरंत क्या करूँ",
+"lang": "hi",
+"script": "native",
+"want": "sc_money"
+},
+{
+"q": "nabawasan ng malaki ang bank account ko, na-scam yata ako, ano gagawin ko",
+"lang": "fil",
+"script": "native",
+"want": "sc_money"
+},
+{
+"q": "അക്കൗണ്ടിൽ നിന്ന് കാശ് പോയി, ഞാൻ എടുത്തതല്ല, ഇനി എന്തു ചെയ്യും",
+"lang": "ml",
+"script": "native",
+"want": "sc_money"
+},
+{
+"q": "ખાતામાંથી પૈસા ઊપડી ગયા, મેં કંઈ કર્યું નથી, હવે ક્યાં ફરિયાદ કરું",
+"lang": "gu",
+"script": "native",
+"want": "sc_money"
+},
+{
+"q": "got call, sounded exactly like my son crying, had an accident, send 50 thousand. new number though",
+"lang": "en",
+"script": "native",
+"want": "sc_voice"
+},
+{
+"q": "اتصل واحد صوته مثل ولدي يبكي ويقول محتاج فلوس بسرعة",
+"lang": "ar",
+"script": "native",
+"want": "sc_voice"
+},
+{
+"q": "बेटे जैसी आवाज़ में रोते हुए फोन आया कि एक्सीडेंट हो गया पैसे भेजो, क्या सच में वही है",
+"lang": "hi",
+"script": "native",
+"want": "sc_voice"
+},
+{
+"q": "may tumawag, kaboses ng anak ko, umiiyak at humihingi ng pera dahil naaksidente daw",
+"lang": "fil",
+"script": "native",
+"want": "sc_voice"
+},
+{
+"q": "മോന്റെ അതേ ശബ്ദത്തിൽ കരഞ്ഞുകൊണ്ട് വിളിച്ചു, ഉടനെ പൈസ വേണമെന്ന്",
+"lang": "ml",
+"script": "native",
+"want": "sc_voice"
+},
+{
+"q": "દીકરા જેવા જ અવાજમાં રડતો ફોન આવ્યો, તરત પૈસા મોકલો એમ કહે છે",
+"lang": "gu",
+"script": "native",
+"want": "sc_voice"
+},
+{
+"q": "man in uniform on whatsapp video says parcel with drugs in my name and i must not leave the room or tell anyone. am i digitally arrested",
+"lang": "en",
+"script": "native",
+"want": "sc_arrest"
+},
+{
+"q": "واحد لابس لبس شرطة كلمني فيديو يقول علي قضية ولا أسكر المكالمة",
+"lang": "ar",
+"script": "native",
+"want": "sc_arrest"
+},
+{
+"q": "सीबीआई वाला वीडियो कॉल पर वर्दी में है, कहता है आप डिजिटल अरेस्ट हैं, कमरे से मत निकलो",
+"lang": "hi",
+"script": "native",
+"want": "sc_arrest"
+},
+{
+"q": "naka-uniporme sa video call, may kaso daw ako at huwag daw akong magsasabi kahit kanino",
+"lang": "fil",
+"script": "native",
+"want": "sc_arrest"
+},
+{
+"q": "യൂണിഫോമിട്ട ഒരാൾ വീഡിയോയിൽ വന്ന് എന്റെ പേരിൽ കേസുണ്ട്, ഫോൺ വെക്കരുത് എന്നു പറയുന്നു",
+"lang": "ml",
+"script": "native",
+"want": "sc_arrest"
+},
+{
+"q": "વર્દીવાળો વીડિયો પર કહે છે તમારા પર કેસ છે, ડિજિટલ અરેસ્ટ, કોઈને કહેતા નહીં",
+"lang": "gu",
+"script": "native",
+"want": "sc_arrest"
+},
+{
+"q": "vardi wala video call pe bolta hai digital arrest ho, phone mat kaatna",
+"lang": "hi",
+"script": "roman",
+"want": "sc_arrest"
+},
+{
+"q": "bank fellow on the line wants me to put AnyDesk so he can see my screen and fix kyc",
+"lang": "en",
+"script": "native",
+"want": "sc_remote"
+},
+{
+"q": "المتصل يقول نزل برنامج AnyDesk عشان يصلح لك الحساب",
+"lang": "ar",
+"script": "native",
+"want": "sc_remote"
+},
+{
+"q": "फोन पर एक आदमी कह रहा है एनीडेस्क डालो, मैं आपका केवाईसी ठीक कर दूँगा",
+"lang": "hi",
+"script": "native",
+"want": "sc_remote"
+},
+{
+"q": "pinapa-download ako ng AnyDesk ng tumawag para daw maayos ang account ko",
+"lang": "fil",
+"script": "native",
+"want": "sc_remote"
+},
+{
+"q": "വിളിച്ചയാൾ എനിഡെസ്ക് ഇടാൻ പറയുന്നു, സ്ക്രീൻ കണ്ടു ശരിയാക്കാമെന്ന്",
+"lang": "ml",
+"script": "native",
+"want": "sc_remote"
+},
+{
+"q": "ફોનવાળો કહે છે એનીડેસ્ક નાખો, હું સ્ક્રીન જોઈને સરખું કરી આપું",
+"lang": "gu",
+"script": "native",
+"want": "sc_remote"
+},
+{
+"q": "googled the number for my fridge company, the man who picked up asked for my card. was it really them?",
+"lang": "en",
+"script": "native",
+"want": "sc_care"
+},
+{
+"q": "طلعت رقم خدمة العملاء من قوقل وطلع نصاب",
+"lang": "ar",
+"script": "native",
+"want": "sc_care"
+},
+{
+"q": "गूगल से कस्टमर केयर का नंबर निकाला, उठाने वाला कार्ड का नंबर माँगने लगा, नकली है क्या",
+"lang": "hi",
+"script": "native",
+"want": "sc_care"
+},
+{
+"q": "yung customer service number na nakita ko sa google, hinihingi ang card ko, peke ba yun",
+"lang": "fil",
+"script": "native",
+"want": "sc_care"
+},
+{
+"q": "ഗൂഗിളിൽ കണ്ട കസ്റ്റമർ കെയർ നമ്പറിൽ വിളിച്ചു, കാർഡ് നമ്പർ ചോദിച്ചു, വ്യാജനാണോ",
+"lang": "ml",
+"script": "native",
+"want": "sc_care"
+},
+{
+"q": "ગૂગલ પરથી કસ્ટમર કેરનો નંબર લીધો, એ કાર્ડની વિગત માગે છે, સાચો હશે?",
+"lang": "gu",
+"script": "native",
+"want": "sc_care"
+},
+{
+"q": "telegram lady says earn 3000 daily liking youtube videos, first i got 150, now she wants a deposit",
+"lang": "en",
+"script": "native",
+"want": "sc_job"
+},
+{
+"q": "يقولون اشتغل من البيت وتكسب يوميا بس تعطي لايك، ولازم أدفع أول",
+"lang": "ar",
+"script": "native",
+"want": "sc_job"
+},
+{
+"q": "घर बैठे वीडियो लाइक करने के रोज़ हज़ारों मिलेंगे, पर पहले पैसे जमा करने को कह रहे हैं",
+"lang": "hi",
+"script": "native",
+"want": "sc_job"
+},
+{
+"q": "kikita daw ako araw-araw sa pag-like lang ng video, pero magdeposito muna",
+"lang": "fil",
+"script": "native",
+"want": "sc_job"
+},
+{
+"q": "വീട്ടിലിരുന്ന് ലൈക്ക് അടിച്ചാൽ ദിവസം ആയിരങ്ങൾ കിട്ടും, പക്ഷേ ആദ്യം പണം അടക്കണമെന്ന്",
+"lang": "ml",
+"script": "native",
+"want": "sc_job"
+},
+{
+"q": "ઘેર બેઠા લાઇક કરવાના રોજ પૈસા મળે એવું કામ આપે છે, પહેલાં ડિપોઝિટ માગે છે",
+"lang": "gu",
+"script": "native",
+"want": "sc_job"
+},
+{
+"q": "ghare betha like karvana paisa aape che pan pahela deposit mange che",
+"lang": "gu",
+"script": "roman",
+"want": "sc_job"
+},
+{
+"q": "borrowed small amount from an app, now they abuse me and message all my contacts",
+"lang": "en",
+"script": "native",
+"want": "sc_loan"
+},
+{
+"q": "خذت قرض من تطبيق والحين يهددوني ويكلمون أهلي",
+"lang": "ar",
+"script": "native",
+"want": "sc_loan"
+},
+{
+"q": "ऐप से छोटा सा उधार लिया था, अब गाली देते हैं और सब रिश्तेदारों को फोन कर रहे हैं",
+"lang": "hi",
+"script": "native",
+"want": "sc_loan"
+},
+{
+"q": "umutang ako sa online app, tinatakot na nila ako at mini-message ang mga kakilala ko",
+"lang": "fil",
+"script": "native",
+"want": "sc_loan"
+},
+{
+"q": "ആപ്പിൽ നിന്ന് കടമെടുത്തു, ഇപ്പോൾ ഭീഷണിയും നാട്ടുകാരെ വിളിക്കലും",
+"lang": "ml",
+"script": "native",
+"want": "sc_loan"
+},
+{
+"q": "એપમાંથી ઉધાર લીધેલા, હવે ગાળો બોલે છે ને સગાંવહાલાંને ફોન કરે છે",
+"lang": "gu",
+"script": "native",
+"want": "sc_loan"
+},
+{
+"q": "kbc lottery 25 lakh msg came, they want tax first",
+"lang": "en",
+"script": "native",
+"want": "sc_prize"
+},
+{
+"q": "وصلتني رسالة إني ربحت سيارة ولازم أدفع رسوم",
+"lang": "ar",
+"script": "native",
+"want": "sc_prize"
+},
+{
+"q": "मैसेज आया कि पच्चीस लाख की लॉटरी लगी है, पहले टैक्स भरो",
+"lang": "hi",
+"script": "native",
+"want": "sc_prize"
+},
+{
+"q": "nanalo daw ako sa raffle na di ko naman sinalihan, magbayad daw muna",
+"lang": "fil",
+"script": "native",
+"want": "sc_prize"
+},
+{
+"q": "ലോട്ടറി അടിച്ചെന്നു മെസേജ്, കിട്ടാൻ ആദ്യം ഫീസ് അടക്കണമെന്ന്",
+"lang": "ml",
+"script": "native",
+"want": "sc_prize"
+},
+{
+"q": "લોટરી લાગી એવો મેસેજ આવ્યો, પહેલાં ટેક્સ ભરવાનું કહે છે",
+"lang": "gu",
+"script": "native",
+"want": "sc_prize"
+},
+{
+"q": "wasalatni risala inni rebe7t jayza w lazem adfa3 rsoom",
+"lang": "ar",
+"script": "roman",
+"want": "sc_prize"
+},
+{
+"q": "someone unknown sent marriage invitation on whatsapp ending .apk, should i open",
+"lang": "en",
+"script": "native",
+"want": "sc_file"
+},
+{
+"q": "حد طرش لي دعوة عرس ملف APK، أفتحه؟",
+"lang": "ar",
+"script": "native",
+"want": "sc_file"
+},
+{
+"q": "अनजान नंबर से शादी का निमंत्रण एपीके में आया है, खोलूँ या नहीं",
+"lang": "hi",
+"script": "native",
+"want": "sc_file"
+},
+{
+"q": "may nagpadala ng imbitasyon sa kasal pero apk ang file, bubuksan ko ba",
+"lang": "fil",
+"script": "native",
+"want": "sc_file"
+},
+{
+"q": "പരിചയമില്ലാത്ത നമ്പറിൽ നിന്ന് കല്യാണക്കുറി എപികെ ആയി വന്നു, തുറക്കാമോ",
+"lang": "ml",
+"script": "native",
+"want": "sc_file"
+},
+{
+"q": "અજાણ્યા નંબરથી કંકોત્રી APK માં આવી છે, ખોલું?",
+"lang": "gu",
+"script": "native",
+"want": "sc_file"
+},
+{
+"q": "all of a sudden no network since morning, and bank texts stopped, my wife's same company works fine. could somebody have taken my number",
+"lang": "en",
+"script": "native",
+"want": "sc_sim"
+},
+{
+"q": "فجأة الخط انقطع عني، وأخاف حد طلع شريحة برقمي",
+"lang": "ar",
+"script": "native",
+"want": "sc_sim"
+},
+{
+"q": "अचानक नेटवर्क चला गया, घर में बाकी सबका चल रहा है, कहीं किसी ने मेरे नंबर की दूसरी सिम तो नहीं निकलवा ली",
+"lang": "hi",
+"script": "native",
+"want": "sc_sim"
+},
+{
+"q": "biglang nawala ang signal ko, baka may kumuha ng bagong sim gamit ang number ko",
+"lang": "fil",
+"script": "native",
+"want": "sc_sim"
+},
+{
+"q": "പെട്ടെന്ന് നെറ്റ്‌വർക്ക് പോയി, എന്റെ നമ്പറിൽ വേറെ ആരെങ്കിലും സിം എടുത്തോ എന്നു പേടി",
+"lang": "ml",
+"script": "native",
+"want": "sc_sim"
+},
+{
+"q": "અચાનક નેટવર્ક જતું રહ્યું, કોઈએ મારા નંબરનું બીજું સિમ કઢાવી લીધું હશે?",
+"lang": "gu",
+"script": "native",
+"want": "sc_sim"
+},
+{
+"q": "met a girl online, now she says pay or she sends my private pictures to my family. i am so ashamed",
+"lang": "en",
+"script": "native",
+"want": "sc_photo"
+},
+{
+"q": "واحد يبتزني يقول ادفع ولا أنشر صورك",
+"lang": "ar",
+"script": "native",
+"want": "sc_photo"
+},
+{
+"q": "वीडियो कॉल रिकॉर्ड कर ली, अब कहते हैं पैसे दो नहीं तो तेरी गंदी तस्वीरें सबको भेज देंगे",
+"lang": "hi",
+"script": "native",
+"want": "sc_photo"
+},
+{
+"q": "bina-blackmail ako, ikakalat daw ang mga hubad kong larawan kung di ako magbabayad",
+"lang": "fil",
+"script": "native",
+"want": "sc_photo"
+},
+{
+"q": "പണം കൊടുത്തില്ലെങ്കിൽ എന്റെ സ്വകാര്യ ചിത്രങ്ങൾ എല്ലാവർക്കും അയക്കുമെന്ന് ഭീഷണി",
+"lang": "ml",
+"script": "native",
+"want": "sc_photo"
+},
+{
+"q": "પૈસા નહીં આપું તો મારા ખાનગી ફોટા બધાને મોકલી દેશે એમ ધમકાવે છે",
+"lang": "gu",
+"script": "native",
+"want": "sc_photo"
+},
+{
+"q": "paisa koduthillenkil ente private photo ellarkkum ayakkum ennu bheeshani",
+"lang": "ml",
+"script": "roman",
+"want": "sc_photo"
+},
+{
+"q": "found a site selling iphone for 9000 rs, never heard of it, safe to order?",
+"lang": "en",
+"script": "native",
+"want": "sc_shop"
+},
+{
+"q": "لقيت موقع يبيع أغراض رخيصة وايد، نصابين ولا لا؟",
+"lang": "ar",
+"script": "native",
+"want": "sc_shop"
+},
+{
+"q": "इंस्टाग्राम पर साड़ी की दुकान है बहुत सस्ती, ऑर्डर करूँ तो माल आएगा भी या नहीं",
+"lang": "hi",
+"script": "native",
+"want": "sc_shop"
+},
+{
+"q": "sobrang mura ng tinda sa website na ito, legit ba o manloloko",
+"lang": "fil",
+"script": "native",
+"want": "sc_shop"
+},
+{
+"q": "ഈ സൈറ്റിൽ സാധനത്തിന് ഭയങ്കര വിലക്കുറവ്, വിശ്വസിച്ചു വാങ്ങാമോ",
+"lang": "ml",
+"script": "native",
+"want": "sc_shop"
+},
+{
+"q": "આ વેબસાઇટ પર બહુ સસ્તું મળે છે, મંગાવું તો ફ્રોડ તો નથી ને",
+"lang": "gu",
+"script": "native",
+"want": "sc_shop"
+},
+{
+"q": "whatsapp group about shares, everybody showing profits, professor says 200% in one month guaranteed",
+"lang": "en",
+"script": "native",
+"want": "sc_invest"
+},
+{
+"q": "يقولون حط فلوسك في التداول وترجع لك دبل في شهر",
+"lang": "ar",
+"script": "native",
+"want": "sc_invest"
+},
+{
+"q": "शेयर वाले ग्रुप में कहते हैं महीने भर में पैसा दुगुना, लगा दूँ क्या",
+"lang": "hi",
+"script": "native",
+"want": "sc_invest"
+},
+{
+"q": "may nag-aalok ng crypto, doble daw ang puhunan sa isang buwan",
+"lang": "fil",
+"script": "native",
+"want": "sc_invest"
+},
+{
+"q": "ട്രേഡിംഗിൽ ഇട്ടാൽ ഒരു മാസം കൊണ്ട് ഇരട്ടി കിട്ടുമെന്ന് പറയുന്നു, വിശ്വസിക്കാമോ",
+"lang": "ml",
+"script": "native",
+"want": "sc_invest"
+},
+{
+"q": "શેરબજારના ગ્રુપવાળા કહે છે મહિનામાં પૈસા ડબલ, રોકાણ કરું?",
+"lang": "gu",
+"script": "native",
+"want": "sc_invest"
+},
+{
+"q": "share trading group wale bolte hai ek mahine me paisa double, sach hai kya",
+"lang": "hi",
+"script": "roman",
+"want": "sc_invest"
+},
+{
+"q": "courier boy said press star 401 hash and then a number to get my parcel",
+"lang": "en",
+"script": "native",
+"want": "sc_dial"
+},
+{
+"q": "واحد قال لي اضغط نجمة 401 مربع وبعدها رقم عشان يوصل الطرد",
+"lang": "ar",
+"script": "native",
+"want": "sc_dial"
+},
+{
+"q": "कूरियर वाले ने कहा स्टार 401 हैश लगाकर एक नंबर मिलाओ",
+"lang": "hi",
+"script": "native",
+"want": "sc_dial"
+},
+{
+"q": "sabi ng rider i-dial ko daw ang *401# tapos isang number para makuha ang parcel",
+"lang": "fil",
+"script": "native",
+"want": "sc_dial"
+},
+{
+"q": "പാഴ്സൽ കിട്ടാൻ സ്റ്റാർ 401 ഹാഷ് അടിച്ചു വിളിക്കാൻ പറഞ്ഞു",
+"lang": "ml",
+"script": "native",
+"want": "sc_dial"
+},
+{
+"q": "કુરિયરવાળો કહે છે સ્ટાર 401 હેશ દબાવીને નંબર લગાડો",
+"lang": "gu",
+"script": "native",
+"want": "sc_dial"
+},
+{
+"q": "can't get into my insta, email was changed, and strange posts are coming from my name",
+"lang": "en",
+"script": "native",
+"want": "sc_hacked"
+},
+{
+"q": "الإنستا مالي انسرق، غيروا الإيميل والباسوورد",
+"lang": "ar",
+"script": "native",
+"want": "sc_hacked"
+},
+{
+"q": "मेरा फेसबुक किसी ने हैक कर लिया, उल्टी-सीधी चीज़ें डाल रहा है",
+"lang": "hi",
+"script": "native",
+"want": "sc_hacked"
+},
+{
+"q": "na-hack ang facebook ko, iba na ang password at kung ano-ano pinopost",
+"lang": "fil",
+"script": "native",
+"want": "sc_hacked"
+},
+{
+"q": "എന്റെ ഫേസ്ബുക്ക് ആരോ കൈക്കലാക്കി, കയറാൻ പറ്റുന്നില്ല",
+"lang": "ml",
+"script": "native",
+"want": "sc_hacked"
+},
+{
+"q": "મારું ઇન્સ્ટાગ્રામ કોઈએ હેક કર્યું, અંદર જવાતું નથી",
+"lang": "gu",
+"script": "native",
+"want": "sc_hacked"
+},
+{
+"q": "my 9 year old uses my tablet. how do i stop bad videos and limit hours",
+"lang": "en",
+"script": "native",
+"want": "sc_kids"
+},
+{
+"q": "بنتي عمرها ثمان سنين، كيف أمنع عنها المقاطع السيئة",
+"lang": "ar",
+"script": "native",
+"want": "sc_kids"
+},
+{
+"q": "बच्चा दिन भर मोबाइल देखता है, गंदी चीज़ें न खुलें और समय भी बँधा रहे",
+"lang": "hi",
+"script": "native",
+"want": "sc_kids"
+},
+{
+"q": "paano limitahan ang oras ng anak ko sa cellphone at iwasan ang masasamang palabas",
+"lang": "fil",
+"script": "native",
+"want": "sc_kids"
+},
+{
+"q": "കുട്ടി ഫോണിൽ ചീത്ത വീഡിയോ കാണാതിരിക്കാൻ എന്തു ചെയ്യണം",
+"lang": "ml",
+"script": "native",
+"want": "sc_kids"
+},
+{
+"q": "છોકરું ફોનમાં ખરાબ વીડિયો ન જુએ એવું કેવી રીતે કરવું",
+"lang": "gu",
+"script": "native",
+"want": "sc_kids"
+},
+{
+"q": "chokru phone ma kharab video na jue evu karvu che",
+"lang": "gu",
+"script": "roman",
+"want": "sc_kids"
+},
+{
+"q": "chatgpt, gemini, claude, so many. which is best for an old man like me",
+"lang": "en",
+"script": "native",
+"want": "ai_which"
+},
+{
+"q": "في شات جي بي تي وجيميني وغيرهم، أي واحد أحسن لي",
+"lang": "ar",
+"script": "native",
+"want": "ai_which"
+},
+{
+"q": "चैटजीपीटी, जेमिनी, इतने सारे हैं, मेरे लिए कौन सा ठीक रहेगा",
+"lang": "hi",
+"script": "native",
+"want": "ai_which"
+},
+{
+"q": "ChatGPT ba o Gemini, alin ang mas maganda para sa baguhan",
+"lang": "fil",
+"script": "native",
+"want": "ai_which"
+},
+{
+"q": "ചാറ്റ്ജിപിടിയോ ജെമിനിയോ, ഏതാ എനിക്ക് നല്ലത്",
+"lang": "ml",
+"script": "native",
+"want": "ai_which"
+},
+{
+"q": "ચેટજીપીટી સારું કે જેમિની, મારે કયું વાપરવું",
+"lang": "gu",
+"script": "native",
+"want": "ai_which"
+},
+{
+"q": "play store shows ten things called chat gpt, one asking 500 a week. which is the genuine one",
+"lang": "en",
+"script": "native",
+"want": "ai_real"
+},
+{
+"q": "في تطبيقات وايد باسم شات جي بي تي، كيف أعرف الأصلي من المزيف",
+"lang": "ar",
+"script": "native",
+"want": "ai_real"
+},
+{
+"q": "प्ले स्टोर में चैटजीपीटी नाम के बहुत सारे ऐप हैं, असली वाला कौन सा है",
+"lang": "hi",
+"script": "native",
+"want": "ai_real"
+},
+{
+"q": "ang daming ChatGPT sa play store, alin ang tunay at hindi peke",
+"lang": "fil",
+"script": "native",
+"want": "ai_real"
+},
+{
+"q": "പ്ലേ സ്റ്റോറിൽ ചാറ്റ്ജിപിടി പേരിൽ കുറേ എണ്ണം, ഒറിജിനൽ ഏതാ",
+"lang": "ml",
+"script": "native",
+"want": "ai_real"
+},
+{
+"q": "પ્લે સ્ટોરમાં ચેટજીપીટી નામની ઘણી એપ છે, અસલી કઈ",
+"lang": "gu",
+"script": "native",
+"want": "ai_real"
+},
+{
+"q": "chatgpt wants email or continue with google, what do i press to make account",
+"lang": "en",
+"script": "native",
+"want": "ai_signin"
+},
+{
+"q": "شات جي بي تي يطلب مني أسجل دخول، شو أختار",
+"lang": "ar",
+"script": "native",
+"want": "ai_signin"
+},
+{
+"q": "चैटजीपीटी में अकाउंट बनाने को कह रहा है, गूगल से करूँ या नंबर से",
+"lang": "hi",
+"script": "native",
+"want": "ai_signin"
+},
+{
+"q": "paano gumawa ng account sa ChatGPT, hinihingan ako ng email",
+"lang": "fil",
+"script": "native",
+"want": "ai_signin"
+},
+{
+"q": "ജെമിനിയിൽ അക്കൗണ്ട് എടുത്ത് കയറുന്നത് എങ്ങനെ",
+"lang": "ml",
+"script": "native",
+"want": "ai_signin"
+},
+{
+"q": "ચેટજીપીટીમાં લોગિન કેવી રીતે કરવું, ઇમેઇલ માગે છે",
+"lang": "gu",
+"script": "native",
+"want": "ai_signin"
+},
+{
+"q": "the chatgpt gives me useless general answers. am i wording my questions wrong",
+"lang": "en",
+"script": "native",
+"want": "ai_ask"
+},
+{
+"q": "كيف أكتب السؤال للذكاء الاصطناعي عشان يعطيني جواب زين",
+"lang": "ar",
+"script": "native",
+"want": "ai_ask"
+},
+{
+"q": "एआई से सवाल किस तरह पूछूँ कि काम का जवाब मिले",
+"lang": "hi",
+"script": "native",
+"want": "ai_ask"
+},
+{
+"q": "paano ba dapat magtanong sa AI para maayos ang sagot",
+"lang": "fil",
+"script": "native",
+"want": "ai_ask"
+},
+{
+"q": "എഐയോട് എങ്ങനെ ചോദിച്ചാലാണ് നല്ല മറുപടി കിട്ടുക",
+"lang": "ml",
+"script": "native",
+"want": "ai_ask"
+},
+{
+"q": "AI ને સવાલ કઈ રીતે પૂછવો કે સરખો જવાબ મળે",
+"lang": "gu",
+"script": "native",
+"want": "ai_ask"
+},
+{
+"q": "got a paper from the bank with difficult english, can the AI tell me in plain words what they want",
+"lang": "en",
+"script": "native",
+"want": "ai_letter"
+},
+{
+"q": "وصلني كتاب من البلدية ما فهمته، أبي الذكاء الاصطناعي يشرحه لي",
+"lang": "ar",
+"script": "native",
+"want": "ai_letter"
+},
+{
+"q": "बैंक से चिट्ठी आई है, कठिन भाषा है, एआई आसान शब्दों में समझा दे",
+"lang": "hi",
+"script": "native",
+"want": "ai_letter"
+},
+{
+"q": "may sulat galing sa gobyerno na di ko maintindihan, pwede bang ipaliwanag ng AI",
+"lang": "fil",
+"script": "native",
+"want": "ai_letter"
+},
+{
+"q": "ബാങ്കിൽ നിന്നൊരു കത്ത് വന്നു, ഒന്നും മനസ്സിലായില്ല, എഐ ലളിതമായി പറഞ്ഞു തരുമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_letter"
+},
+{
+"q": "સરકારી કાગળ આવ્યો છે, સમજાતું નથી, AI સહેલી ભાષામાં સમજાવે?",
+"lang": "gu",
+"script": "native",
+"want": "ai_letter"
+},
+{
+"q": "bankil ninnu oru kathu vannu, onnum manasilayilla, AI paranju tharumo",
+"lang": "ml",
+"script": "roman",
+"want": "ai_letter"
+},
+{
+"q": "my nurse speaks only Tagalog and i only Hindi, can the phone sit between us and interpret",
+"lang": "en",
+"script": "native",
+"want": "ai_translate"
+},
+{
+"q": "العامل ما يعرف عربي، أبي التلفون يترجم بيننا وإحنا نتكلم",
+"lang": "ar",
+"script": "native",
+"want": "ai_translate"
+},
+{
+"q": "डॉक्टर अरबी बोलता है मैं हिंदी, फोन बीच में दोनों की बात समझा दे",
+"lang": "hi",
+"script": "native",
+"want": "ai_translate"
+},
+{
+"q": "arabo ang amo ko, gusto ko magkaintindihan kami habang nag-uusap gamit ang phone",
+"lang": "fil",
+"script": "native",
+"want": "ai_translate"
+},
+{
+"q": "അയൽക്കാരൻ അറബിയാണ്, പരസ്പരം സംസാരിക്കുമ്പോൾ ഫോൺ മൊഴിമാറ്റി പറയുമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_translate"
+},
+{
+"q": "સામેવાળો અરબી બોલે ને હું ગુજરાતી, વાત કરતાં કરતાં ફોન સમજાવે એવું છે?",
+"lang": "gu",
+"script": "native",
+"want": "ai_translate"
+},
+{
+"q": "need to tell my landlord politely the tap is leaking, i'm bad at english, can AI put the words",
+"lang": "en",
+"script": "native",
+"want": "ai_write"
+},
+{
+"q": "أبي الذكاء الاصطناعي يكتب لي تهنئة حلوة لصديقي",
+"lang": "ar",
+"script": "native",
+"want": "ai_write"
+},
+{
+"q": "बेटी के टीचर को छुट्टी का मैसेज अच्छी भाषा में एआई से लिखवाना है",
+"lang": "hi",
+"script": "native",
+"want": "ai_write"
+},
+{
+"q": "ipagawa sana sa AI ang text ko sa boss na di ako makakapasok",
+"lang": "fil",
+"script": "native",
+"want": "ai_write"
+},
+{
+"q": "ബോസിന് അവധി ചോദിച്ചുള്ള മെസേജ് എഐയെക്കൊണ്ട് എഴുതിക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "ai_write"
+},
+{
+"q": "શેઠને રજાનો મેસેજ સારી ભાષામાં AI પાસે લખાવવો છે",
+"lang": "gu",
+"script": "native",
+"want": "ai_write"
+},
+{
+"q": "boss ko chhutti ka message AI se likhwana hai",
+"lang": "hi",
+"script": "roman",
+"want": "ai_write"
+},
+{
+"q": "seeing the heart specialist on monday and i always forget what to ask. can AI help me make a list",
+"lang": "en",
+"script": "native",
+"want": "ai_health"
+},
+{
+"q": "عندي موعد عند الدكتور باجر، أبي أجهز الأسئلة اللي بسألها",
+"lang": "ar",
+"script": "native",
+"want": "ai_health"
+},
+{
+"q": "कल डॉक्टर को दिखाना है, क्या-क्या पूछना है उसकी लिस्ट एआई बना दे",
+"lang": "hi",
+"script": "native",
+"want": "ai_health"
+},
+{
+"q": "may checkup ako bukas, tulungan sana ako ng AI ilista ang itatanong sa doktor",
+"lang": "fil",
+"script": "native",
+"want": "ai_health"
+},
+{
+"q": "നാളെ ഡോക്ടറെ കാണണം, എന്തൊക്കെ ചോദിക്കണമെന്ന് എഐ പറഞ്ഞു തരുമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_health"
+},
+{
+"q": "કાલે ડોક્ટરને બતાવવાનું છે, શું પૂછવું એની યાદી AI બનાવી આપે?",
+"lang": "gu",
+"script": "native",
+"want": "ai_health"
+},
+{
+"q": "kale doctor pase javanu che shu puchvu eni yadi AI banavi aape",
+"lang": "gu",
+"script": "roman",
+"want": "ai_health"
+},
+{
+"q": "the print on this tablet strip is so small, what is it for and when to take",
+"lang": "en",
+"script": "native",
+"want": "ai_medicine"
+},
+{
+"q": "مو قادر أقرا المكتوب على علبة الدوا، شو هذا الدوا",
+"lang": "ar",
+"script": "native",
+"want": "ai_medicine"
+},
+{
+"q": "दवा की पत्ती पर बहुत बारीक लिखा है, किस काम की है ये गोली",
+"lang": "hi",
+"script": "native",
+"want": "ai_medicine"
+},
+{
+"q": "ang liit ng sulat sa kahon ng gamot, para saan ba ito",
+"lang": "fil",
+"script": "native",
+"want": "ai_medicine"
+},
+{
+"q": "ഗുളികയുടെ സ്ട്രിപ്പിൽ എഴുതിയത് വായിക്കാൻ പറ്റുന്നില്ല, ഇത് എന്തിനുള്ളതാ",
+"lang": "ml",
+"script": "native",
+"want": "ai_medicine"
+},
+{
+"q": "ગોળીના પત્તા પર ઝીણું લખ્યું છે, શેની દવા છે એ જાણવું છે",
+"lang": "gu",
+"script": "native",
+"want": "ai_medicine"
+},
+{
+"q": "only got rice, eggs and two tomatos in the house. dinner idea?",
+"lang": "en",
+"script": "native",
+"want": "ai_cook"
+},
+{
+"q": "عندي دياي وعيش بس، شو أطبخ اليوم",
+"lang": "ar",
+"script": "native",
+"want": "ai_cook"
+},
+{
+"q": "घर में बस आलू, प्याज़ और दही है, रात के खाने में क्या बनाऊँ",
+"lang": "hi",
+"script": "native",
+"want": "ai_cook"
+},
+{
+"q": "itlog at sardinas lang ang nasa kusina, anong pwedeng lutuin",
+"lang": "fil",
+"script": "native",
+"want": "ai_cook"
+},
+{
+"q": "വീട്ടിൽ മുട്ടയും തക്കാളിയും മാത്രം, അത്താഴത്തിന് എന്തുണ്ടാക്കാം",
+"lang": "ml",
+"script": "native",
+"want": "ai_cook"
+},
+{
+"q": "ઘરમાં બટાકા ને દહીં જ છે, સાંજે શું બનાવું",
+"lang": "gu",
+"script": "native",
+"want": "ai_cook"
+},
+{
+"q": "shy to speak in front of people. can i talk english with the phone every day so it corrects me",
+"lang": "en",
+"script": "native",
+"want": "ai_english"
+},
+{
+"q": "أبي أتعلم أتكلم إنجليزي مع التلفون ويصحح لي",
+"lang": "ar",
+"script": "native",
+"want": "ai_english"
+},
+{
+"q": "अंग्रेज़ी बोलने में शर्म आती है, फोन से रोज़ बात करके सुधारना चाहती हूँ",
+"lang": "hi",
+"script": "native",
+"want": "ai_english"
+},
+{
+"q": "gusto kong masanay mag-ingles, kausapin ko ang AI araw-araw at itama niya ako",
+"lang": "fil",
+"script": "native",
+"want": "ai_english"
+},
+{
+"q": "ഇംഗ്ലീഷ് പറയാൻ പേടിയാണ്, ഫോണിനോട് പറഞ്ഞു ശീലിക്കാൻ പറ്റുമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_english"
+},
+{
+"q": "અંગ્રેજી બોલતા શીખવું છે, ફોન સાથે વાત કરીને ભૂલ સુધારે એવું",
+"lang": "gu",
+"script": "native",
+"want": "ai_english"
+},
+{
+"q": "pension application has 4 pages of boxes, i don't know what to put in them. can AI guide",
+"lang": "en",
+"script": "native",
+"want": "ai_form"
+},
+{
+"q": "استمارة فيها خانات وايد ما أعرف شو أكتب فيها، الذكاء الاصطناعي يساعدني؟",
+"lang": "ar",
+"script": "native",
+"want": "ai_form"
+},
+{
+"q": "पासपोर्ट का फॉर्म भरना है, किस खाने में क्या लिखूँ एआई से पूछ सकते हैं",
+"lang": "hi",
+"script": "native",
+"want": "ai_form"
+},
+{
+"q": "di ko alam ano ilalagay sa mga patlang ng application, matutulungan ba ako ng AI",
+"lang": "fil",
+"script": "native",
+"want": "ai_form"
+},
+{
+"q": "അപേക്ഷയിലെ കോളങ്ങളിൽ എന്താ എഴുതേണ്ടതെന്ന് എഐ പറഞ്ഞു തരുമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_form"
+},
+{
+"q": "અરજીપત્રકમાં કયા ખાનામાં શું ભરવું, AI બતાવે?",
+"lang": "gu",
+"script": "native",
+"want": "ai_form"
+},
+{
+"q": "i am a driver 12 years, visa finishing, need a new job. can AI make my resume",
+"lang": "en",
+"script": "native",
+"want": "ai_cv"
+},
+{
+"q": "أدور شغل وما عندي سيرة ذاتية، الذكاء الاصطناعي يسويها لي؟",
+"lang": "ar",
+"script": "native",
+"want": "ai_cv"
+},
+{
+"q": "नौकरी छूट गई है, बायोडाटा बनवाना है एआई से",
+"lang": "hi",
+"script": "native",
+"want": "ai_cv"
+},
+{
+"q": "naghahanap ako ng trabaho sa Dubai, paano gumawa ng resume gamit ang AI",
+"lang": "fil",
+"script": "native",
+"want": "ai_cv"
+},
+{
+"q": "ജോലി അന്വേഷിക്കുന്നു, ബയോഡാറ്റ ഉണ്ടാക്കാൻ എഐ സഹായിക്കുമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_cv"
+},
+{
+"q": "નોકરી શોધું છું, બાયોડેટા AI પાસે બનાવડાવવો છે",
+"lang": "gu",
+"script": "native",
+"want": "ai_cv"
+},
+{
+"q": "naukri dhund raha hu biodata banana hai AI se",
+"lang": "hi",
+"script": "roman",
+"want": "ai_cv"
+},
+{
+"q": "washing machine broke in 2 weeks and company won't replace. want a strong letter to them, AI can do?",
+"lang": "en",
+"script": "native",
+"want": "ai_complain"
+},
+{
+"q": "الشركة ما رجعت لي فلوسي، أبي الذكاء الاصطناعي يكتب لي رسالة أشتكي عليهم",
+"lang": "ar",
+"script": "native",
+"want": "ai_complain"
+},
+{
+"q": "नया टीवी खराब निकला, कंपनी सुनती नहीं, एआई से सख्त चिट्ठी लिखवानी है",
+"lang": "hi",
+"script": "native",
+"want": "ai_complain"
+},
+{
+"q": "sira ang nabili kong ref at ayaw palitan, ipasulat ko sana sa AI ang reklamo ko",
+"lang": "fil",
+"script": "native",
+"want": "ai_complain"
+},
+{
+"q": "വാങ്ങിയ ഫ്രിഡ്ജ് കേടായി, കമ്പനി മാറ്റിത്തരുന്നില്ല, പരാതി എഐയെക്കൊണ്ട് എഴുതിക്കാമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_complain"
+},
+{
+"q": "નવું ફ્રિજ બગડ્યું ને કંપની સાંભળતી નથી, AI પાસે ફરિયાદ લખાવવી છે",
+"lang": "gu",
+"script": "native",
+"want": "ai_complain"
+},
+{
+"q": "grandson asks me fractions sums and i forgot everything. can the ai explain to him",
+"lang": "en",
+"script": "native",
+"want": "ai_school"
+},
+{
+"q": "ولدي عنده واجب رياضيات وما أعرف أشرح له",
+"lang": "ar",
+"script": "native",
+"want": "ai_school"
+},
+{
+"q": "बेटी का गणित का होमवर्क मुझे नहीं आता, एआई उसे समझा सकता है क्या",
+"lang": "hi",
+"script": "native",
+"want": "ai_school"
+},
+{
+"q": "di ko kayang turuan ang anak ko sa assignment niya sa math, kaya ba ng AI",
+"lang": "fil",
+"script": "native",
+"want": "ai_school"
+},
+{
+"q": "മോളുടെ കണക്ക് ഹോംവർക്ക് എനിക്ക് അറിയില്ല, എഐ പഠിപ്പിച്ചു കൊടുക്കുമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_school"
+},
+{
+"q": "દીકરાનું ગણિતનું લેસન મને નથી આવડતું, AI સમજાવે?",
+"lang": "gu",
+"script": "native",
+"want": "ai_school"
+},
+{
+"q": "molude homework enikku ariyilla, AI padippichu kodukkumo",
+"lang": "ml",
+"script": "roman",
+"want": "ai_school"
+},
+{
+"q": "4 days in Kerala with my old mother, not too much walking, what to see each day",
+"lang": "en",
+"script": "native",
+"want": "ai_trip"
+},
+{
+"q": "أبي أسافر مع أهلي جورجيا خمس أيام، يرتب لي جدول وين نروح",
+"lang": "ar",
+"script": "native",
+"want": "ai_trip"
+},
+{
+"q": "माँ को लेकर हरिद्वार जाना है तीन दिन, कहाँ रुकें क्या देखें, एआई से बनवाऊँ",
+"lang": "hi",
+"script": "native",
+"want": "ai_trip"
+},
+{
+"q": "magbabakasyon kami sa Baguio ng 3 araw, ipaplano sana sa AI kung saan pupunta",
+"lang": "fil",
+"script": "native",
+"want": "ai_trip"
+},
+{
+"q": "മൂന്നു ദിവസം ഊട്ടിക്ക് പോകണം, എവിടെയൊക്കെ കാണണമെന്ന് എഐ പറയുമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_trip"
+},
+{
+"q": "ચાર દિવસ દ્વારકા-સોમનાથ ફરવા જવું છે, ક્યાં ક્યાં જવું એ AI ગોઠવી આપે?",
+"lang": "gu",
+"script": "native",
+"want": "ai_trip"
+},
+{
+"q": "char divas dwarka somnath javu che AI plan banavi aape",
+"lang": "gu",
+"script": "roman",
+"want": "ai_trip"
+},
+{
+"q": "got odd sms about electricity being cut tonight. can i paste it to chatgpt and ask if it's fake",
+"lang": "en",
+"script": "native",
+"want": "ai_scam"
+},
+{
+"q": "وصلتني رسالة غريبة، أقدر أسأل الذكاء الاصطناعي إذا هي نصب؟",
+"lang": "ar",
+"script": "native",
+"want": "ai_scam"
+},
+{
+"q": "अजीब सा मैसेज आया है, एआई को दिखाकर पूछूँ कि धोखा है या नहीं",
+"lang": "hi",
+"script": "native",
+"want": "ai_scam"
+},
+{
+"q": "may kakaibang text akong natanggap, pwede ko bang ipasuri sa AI kung scam",
+"lang": "fil",
+"script": "native",
+"want": "ai_scam"
+},
+{
+"q": "സംശയം തോന്നുന്ന ഒരു മെസേജ് വന്നു, തട്ടിപ്പാണോ എന്ന് എഐയോട് ചോദിക്കാമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_scam"
+},
+{
+"q": "વિચિત્ર મેસેજ આવ્યો છે, AI ને બતાવીને પૂછાય કે છેતરપિંડી છે?",
+"lang": "gu",
+"script": "native",
+"want": "ai_scam"
+},
+{
+"q": "chatgpt told me garlic cures sugar. can it be wrong? how would i know",
+"lang": "en",
+"script": "native",
+"want": "ai_check"
+},
+{
+"q": "الذكاء الاصطناعي عطاني معلومة، كيف أتأكد إنها صح مو غلط",
+"lang": "ar",
+"script": "native",
+"want": "ai_check"
+},
+{
+"q": "एआई जो बताता है वो हमेशा सही होता है क्या, गलत भी बोलता है?",
+"lang": "hi",
+"script": "native",
+"want": "ai_check"
+},
+{
+"q": "nagkakamali din ba ang ChatGPT, paano ko masisigurong tama ang sinabi niya",
+"lang": "fil",
+"script": "native",
+"want": "ai_check"
+},
+{
+"q": "എഐ പറയുന്നതെല്ലാം വിശ്വസിക്കാമോ, തെറ്റാകുമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_check"
+},
+{
+"q": "AI જે કહે એ સાચું જ હોય કે ખોટું પણ બોલે?",
+"lang": "gu",
+"script": "native",
+"want": "ai_check"
+},
+{
+"q": "a plant in my yard has spots. can i point the phone at it and have the AI tell me what it is",
+"lang": "en",
+"script": "native",
+"want": "ai_camera"
+},
+{
+"q": "أبي أوجه الكاميرا على شي وأسأل الذكاء الاصطناعي شو هذا",
+"lang": "ar",
+"script": "native",
+"want": "ai_camera"
+},
+{
+"q": "एआई को कैमरे से चीज़ दिखाकर पूछना है कि ये क्या है",
+"lang": "hi",
+"script": "native",
+"want": "ai_camera"
+},
+{
+"q": "itutok ko lang ang camera sa isang bagay tapos sasabihin ng AI kung ano ito, paano",
+"lang": "fil",
+"script": "native",
+"want": "ai_camera"
+},
+{
+"q": "മുറ്റത്തെ ചെടി ഫോണിൽ കാണിച്ച് ഇത് എന്താണെന്ന് എഐയോട് ചോദിക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "ai_camera"
+},
+{
+"q": "ફોનનો કેમેરો સામે ધરું ને AI કહે કે આ શું ચીજ છે, એવું કેમ થાય",
+"lang": "gu",
+"script": "native",
+"want": "ai_camera"
+},
+{
+"q": "want a birthday card drawing with a peacock and my wife's name, AI can draw?",
+"lang": "en",
+"script": "native",
+"want": "ai_picture"
+},
+{
+"q": "أبي الذكاء الاصطناعي يرسم لي بطاقة عيد ميلاد",
+"lang": "ar",
+"script": "native",
+"want": "ai_picture"
+},
+{
+"q": "एआई से दिवाली का कार्ड बनवाना है जिसमें दीये और मेरा नाम हो",
+"lang": "hi",
+"script": "native",
+"want": "ai_picture"
+},
+{
+"q": "magpapa-drawing sana ako sa AI ng birthday card para sa apo ko",
+"lang": "fil",
+"script": "native",
+"want": "ai_picture"
+},
+{
+"q": "എഐയെക്കൊണ്ട് പിറന്നാൾ കാർഡിന് ഒരു പടം വരപ്പിക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "ai_picture"
+},
+{
+"q": "AI પાસે જન્મદિવસનું કાર્ડ દોરાવવું છે",
+"lang": "gu",
+"script": "native",
+"want": "ai_picture"
+},
+{
+"q": "i am widow 62, am i eligible for any pension or yojana from sarkar",
+"lang": "en",
+"script": "native",
+"want": "ai_scheme"
+},
+{
+"q": "هل في دعم من الحكومة لكبار السن، كيف أعرف شو يحق لي",
+"lang": "ar",
+"script": "native",
+"want": "ai_scheme"
+},
+{
+"q": "मैं विधवा हूँ, सरकार की कौन सी योजना का पैसा मुझे मिल सकता है",
+"lang": "hi",
+"script": "native",
+"want": "ai_scheme"
+},
+{
+"q": "senior na ako, anong tulong ng gobyerno ang pwede kong makuha",
+"lang": "fil",
+"script": "native",
+"want": "ai_scheme"
+},
+{
+"q": "എനിക്ക് 65 വയസ്സായി, സർക്കാരിന്റെ ഏത് പെൻഷനും പദ്ധതിയും കിട്ടും",
+"lang": "ml",
+"script": "native",
+"want": "ai_scheme"
+},
+{
+"q": "ખેડૂત છું, સરકારની કઈ યોજનાનો લાભ મને મળે",
+"lang": "gu",
+"script": "native",
+"want": "ai_scheme"
+},
+{
+"q": "sarkar ki kaun si yojana ka paisa mujhe mil sakta hai vidhwa hu",
+"lang": "hi",
+"script": "roman",
+"want": "ai_scheme"
+},
+{
+"q": "can i ask chatgpt how to fix settings on my mobile instead of bothering my son each time",
+"lang": "en",
+"script": "native",
+"want": "ai_phone"
+},
+{
+"q": "أقدر أسأل الذكاء الاصطناعي عن مشاكل تلفوني وإعداداته؟",
+"lang": "ar",
+"script": "native",
+"want": "ai_phone"
+},
+{
+"q": "फोन में कुछ अटक जाए तो बेटे की जगह एआई से पूछ सकती हूँ कि कौन सा बटन दबाऊँ",
+"lang": "hi",
+"script": "native",
+"want": "ai_phone"
+},
+{
+"q": "pwede ko bang tanungin ang AI kung paano ayusin ang settings ng cellphone ko",
+"lang": "fil",
+"script": "native",
+"want": "ai_phone"
+},
+{
+"q": "ഫോണിലെ സെറ്റിംഗ്സ് അറിയാതെ വരുമ്പോൾ എഐയോട് ചോദിച്ചു ചെയ്യാമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_phone"
+},
+{
+"q": "ફોનમાં કંઈ ન આવડે તો AI ને પૂછીને કરી શકાય?",
+"lang": "gu",
+"script": "native",
+"want": "ai_phone"
+},
+{
+"q": "the AI voice speaks like a train, i can't follow, make it go slower",
+"lang": "en",
+"script": "native",
+"want": "ai_slow"
+},
+{
+"q": "الذكاء الاصطناعي يتكلم بسرعة وما ألحق عليه",
+"lang": "ar",
+"script": "native",
+"want": "ai_slow"
+},
+{
+"q": "एआई इतनी जल्दी-जल्दी बोलता है कि समझ नहीं आता, धीरे बोले",
+"lang": "hi",
+"script": "native",
+"want": "ai_slow"
+},
+{
+"q": "ang bilis magsalita ng AI, di ko masundan, pabagalin sana",
+"lang": "fil",
+"script": "native",
+"want": "ai_slow"
+},
+{
+"q": "എഐയുടെ സംസാരം ഭയങ്കര സ്പീഡ്, പതുക്കെ പറയിക്കണം",
+"lang": "ml",
+"script": "native",
+"want": "ai_slow"
+},
+{
+"q": "AI બહુ ઝડપથી બોલે છે, ધીમે બોલાવવું છે",
+"lang": "gu",
+"script": "native",
+"want": "ai_slow"
+},
+{
+"q": "AI samsaram bhayankara speed, pathukke parayan entha cheyyuka",
+"lang": "ml",
+"script": "roman",
+"want": "ai_slow"
+},
+{
+"q": "chatgpt stopped, says come back after 5 hours or upgrade. do i have to pay",
+"lang": "en",
+"script": "native",
+"want": "ai_limit"
+},
+{
+"q": "شات جي بي تي يقول وصلت الحد ولازم أشترك، شو أسوي",
+"lang": "ar",
+"script": "native",
+"want": "ai_limit"
+},
+{
+"q": "चैटजीपीटी कहता है आज की लिमिट खत्म, पैसे देने पड़ेंगे क्या",
+"lang": "hi",
+"script": "native",
+"want": "ai_limit"
+},
+{
+"q": "naabot ko na daw ang limit sa ChatGPT, magbabayad na ba ako",
+"lang": "fil",
+"script": "native",
+"want": "ai_limit"
+},
+{
+"q": "ചാറ്റ്ജിപിടി ലിമിറ്റ് കഴിഞ്ഞു എന്നു പറയുന്നു, കാശ് അടക്കണോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_limit"
+},
+{
+"q": "ચેટજીપીટી કહે છે લિમિટ પૂરી, હવે પૈસા ભરવા પડે?",
+"lang": "gu",
+"script": "native",
+"want": "ai_limit"
+},
+{
+"q": "chatgpt kahe che limit puri thai gai paisa bharva pade?",
+"lang": "gu",
+"script": "roman",
+"want": "ai_limit"
+},
+{
+"q": "there's a blue purple ring in my whatsapp now, what is it, i didn't add it",
+"lang": "en",
+"script": "native",
+"want": "ai_meta"
+},
+{
+"q": "شو هالدايرة الزرقا اللي طلعت في الواتساب، ميتا",
+"lang": "ar",
+"script": "native",
+"want": "ai_meta"
+},
+{
+"q": "वॉट्सऐप में नीला गोल घेरा आ गया है, मेटा लिखा है, ये क्या है",
+"lang": "hi",
+"script": "native",
+"want": "ai_meta"
+},
+{
+"q": "ano yung asul na bilog sa whatsapp ko, Meta AI daw",
+"lang": "fil",
+"script": "native",
+"want": "ai_meta"
+},
+{
+"q": "വാട്സാപ്പിൽ ഒരു നീല വട്ടം വന്നു, മെറ്റ എഐ എന്ന്, അതെന്താ",
+"lang": "ml",
+"script": "native",
+"want": "ai_meta"
+},
+{
+"q": "વોટ્સએપમાં વાદળી ગોળ ચકરડું આવ્યું છે, મેટા AI, એ શું છે",
+"lang": "gu",
+"script": "native",
+"want": "ai_meta"
+},
+{
+"q": "is it ok to give chatgpt my aadhaar number or bank details, or should i keep some things from it",
+"lang": "en",
+"script": "native",
+"want": "ai_private"
+},
+{
+"q": "شو الأشياء اللي ما لازم أكتبها للذكاء الاصطناعي، مثل رقم الهوية",
+"lang": "ar",
+"script": "native",
+"want": "ai_private"
+},
+{
+"q": "एआई को अपना आधार नंबर या खाता नंबर बताना ठीक है क्या",
+"lang": "hi",
+"script": "native",
+"want": "ai_private"
+},
+{
+"q": "ligtas bang ibigay sa AI ang passport number ko, ano ang mga di dapat sabihin",
+"lang": "fil",
+"script": "native",
+"want": "ai_private"
+},
+{
+"q": "എഐയോട് ബാങ്ക് വിവരമോ ആധാർ നമ്പറോ പറയാമോ",
+"lang": "ml",
+"script": "native",
+"want": "ai_private"
+},
+{
+"q": "AI ને આધાર નંબર કે બેંકની વિગત અપાય? શું ન કહેવું",
+"lang": "gu",
+"script": "native",
+"want": "ai_private"
+},
+{
+"q": "i asked chatgpt some personal health things, want those old conversations wiped",
+"lang": "en",
+"script": "native",
+"want": "ai_delete"
+},
+{
+"q": "أبي أمسح كل اللي كتبته في شات جي بي تي",
+"lang": "ar",
+"script": "native",
+"want": "ai_delete"
+},
+{
+"q": "चैटजीपीटी में जो पुरानी बातें कीं वो सब मिटानी हैं",
+"lang": "hi",
+"script": "native",
+"want": "ai_delete"
+},
+{
+"q": "paano burahin ang mga dati kong usapan sa ChatGPT",
+"lang": "fil",
+"script": "native",
+"want": "ai_delete"
+},
+{
+"q": "ചാറ്റ്ജിപിടിയോട് പണ്ട് ചോദിച്ചതെല്ലാം മായ്ച്ചു കളയണം",
+"lang": "ml",
+"script": "native",
+"want": "ai_delete"
+},
+{
+"q": "ચેટજીપીટીમાં કરેલી જૂની વાતો ભૂંસી નાખવી છે",
+"lang": "gu",
+"script": "native",
+"want": "ai_delete"
+},
+{
+"q": "don't want the company using what i type to teach their chatgpt. is there a switch",
+"lang": "en",
+"script": "native",
+"want": "ai_train"
+},
+{
+"q": "ما أبي شات جي بي تي يستخدم كلامي عشان يدرب نفسه",
+"lang": "ar",
+"script": "native",
+"want": "ai_train"
+},
+{
+"q": "मेरी बातों से एआई कंपनी अपना मॉडल न सिखाए, ये कहाँ से बंद होता है",
+"lang": "hi",
+"script": "native",
+"want": "ai_train"
+},
+{
+"q": "ayokong gamitin ng ChatGPT ang mga sinasabi ko para i-train siya, paano i-off",
+"lang": "fil",
+"script": "native",
+"want": "ai_train"
+},
+{
+"q": "ഞാൻ എഴുതുന്നത് എഐയെ പഠിപ്പിക്കാൻ കമ്പനി ഉപയോഗിക്കരുത്, എങ്ങനെ ഓഫ് ചെയ്യും",
+"lang": "ml",
+"script": "native",
+"want": "ai_train"
+},
+{
+"q": "મારી વાતો પરથી AI કંપની એને ભણાવે નહીં, એ ક્યાંથી બંધ થાય",
+"lang": "gu",
+"script": "native",
+"want": "ai_train"
+},
+{"q": "بیٹی فون کرتی ہے تو پتا ہی نہیں چلتا، گھنٹی بند ہے", "lang": "ur", "script": "native", "want": "ring"},
+{"q": "لکھائی اتنی باریک ہے کہ عینک لگا کر بھی نہیں پڑھی جاتی", "lang": "ur", "script": "native", "want": "text"},
+{"q": "دھوپ میں سکرین پر کچھ دکھائی نہیں دیتا", "lang": "ur", "script": "native", "want": "dark"},
+{"q": "mobile hang ho gaya hai kuch bhi dabao kuch nahi hota", "lang": "ur", "script": "latin", "want": "frozen"},
+{"q": "صبح فل کیا تھا دوپہر تک بیٹری ختم", "lang": "ur", "script": "native", "want": "battery"},
+{"q": "چارجر لگایا مگر بیٹری نہیں بڑھ رہی", "lang": "ur", "script": "native", "want": "charge"},
+{"q": "phone me jagah nahi bachi kya karun", "lang": "ur", "script": "latin", "want": "storage"},
+{"q": "موبائل بہت سست ہو گیا ہے ہر چیز کھلنے میں دیر", "lang": "ur", "script": "native", "want": "slow"},
+{"q": "گھر کا وائی فائی کنیکٹ نہیں ہو رہا", "lang": "ur", "script": "native", "want": "wifi"},
+{"q": "bahar jate hi net band ho jata hai", "lang": "ur", "script": "latin", "want": "data"},
+{"q": "فون اتنا گرم ہو جاتا ہے کہ پکڑا نہیں جاتا", "lang": "ur", "script": "native", "want": "hot"},
+{"q": "پڑھتے پڑھتے سکرین بجھ جاتی ہے", "lang": "ur", "script": "native", "want": "sleep"},
+{"q": "kaan wala bluetooth phone se nahi jud raha", "lang": "ur", "script": "latin", "want": "ear"},
+{"q": "فون انگریزی میں ہو گیا ہے اردو کیسے کروں", "lang": "ur", "script": "native", "want": "language"},
+{"q": "ایک آدمی روز فون کر کے تنگ کرتا ہے اس کا نمبر بند کرنا ہے", "lang": "ur", "script": "native", "want": "block"},
+{"q": "mera mobile rickshaw me reh gaya", "lang": "ur", "script": "latin", "want": "lost"},
+{"q": "یہ وی پی این کیا بلا ہے", "lang": "ur", "script": "native", "want": "vpn"},
+{"q": "چیٹ جی پی ٹی کیا ہوتا ہے", "lang": "ur", "script": "native", "want": "ai"},
+{"q": "چیٹ جی پی ٹی سے بول کر بات کیسے کروں", "lang": "ur", "script": "native", "want": "talk"},
+{"q": "nayi email id banani hai", "lang": "ur", "script": "latin", "want": "email"},
+{"q": "پوتے کی تصویریں غلطی سے مٹ گئیں واپس چاہییں", "lang": "ur", "script": "native", "want": "photosback"},
+{"q": "بینک والی ایپ کہاں غائب ہو گئی", "lang": "ur", "script": "native", "want": "missing"},
+{"q": "play store se app kaise dalte hain", "lang": "ur", "script": "latin", "want": "getapp"},
+{"q": "موبائل بالٹی میں گر گیا", "lang": "ur", "script": "native", "want": "wet"},
+{"q": "آج رات کیا پکاؤں", "lang": "ur", "script": "native", "want": "ai_cook"},
+{"q": "فون میں سب کچھ چھوٹا چھوٹا ہے نظر کمزور ہے", "lang": "ur", "script": "native", "want": "bigger"},
+{"q": "رات کو موبائل دیکھنے سے آنکھیں جلتی ہیں", "lang": "ur", "script": "native", "want": "nightlight"},
+{"q": "سکرین کالی اور لکھائی سفید کرنی ہے", "lang": "ur", "script": "native", "want": "darkmode"},
+{"q": "مجھے پڑھنا نہیں آتا فون پڑھ کر سنا دے", "lang": "ur", "script": "native", "want": "readme"},
+{"q": "phone khud hi bolta rehta hai har cheez, band karo", "lang": "ur", "script": "latin", "want": "talking"},
+{"q": "کم سنائی دیتا ہے ویڈیو کی باتیں لکھی ہوئی آئیں", "lang": "ur", "script": "native", "want": "captions"},
+{"q": "سکرین ٹیڑھی ہو جاتی ہے", "lang": "ur", "script": "native", "want": "rotate"},
+{"q": "موبائل کے پیچھے نواسی کا فوٹو لگانا ہے", "lang": "ur", "script": "native", "want": "wallpaper"},
+{"q": "گھنٹی کی دھن بدلنی ہے", "lang": "ur", "script": "native", "want": "ringtone"},
+{"q": "saamne wale ki awaz bahut dheemi aati hai call pe", "lang": "ur", "script": "latin", "want": "speaker"},
+{"q": "یوٹیوب چلتا ہے مگر آواز نہیں آتی", "lang": "ur", "script": "native", "want": "novideo"},
+{"q": "رات کو سوتے وقت فون شور نہ کرے", "lang": "ur", "script": "native", "want": "quiet"},
+{"q": "ایک ایپ سارا دن ٹن ٹن کرتی ہے", "lang": "ur", "script": "native", "want": "appquiet"},
+{"q": "پتا نہیں کون کون انجان لوگ فون کرتے ہیں", "lang": "ur", "script": "native", "want": "unknown"},
+{"q": "mushkil waqt me jaldi madad ke liye call kaise ho", "lang": "ur", "script": "latin", "want": "emergencycall"},
+{"q": "لاک سکرین پر بلڈ گروپ کیسے لکھوں", "lang": "ur", "script": "native", "want": "sosinfo"},
+{"q": "ایپ کھولتے ہی بند ہو جاتی ہے", "lang": "ur", "script": "native", "want": "badapp"},
+{"q": "naya mobile liya hai purane ka sab kuch isme lana hai", "lang": "ur", "script": "latin", "want": "newphone"},
+{"q": "سم لگی ہے پھر بھی کہتا ہے سم نہیں ہے", "lang": "ur", "script": "native", "want": "nosim"},
+{"q": "شام سے پہلے ہی ڈیٹا پیک ختم ہو جاتا ہے", "lang": "ur", "script": "native", "want": "datause"},
+{"q": "اپنا نیٹ بیوی کے موبائل کو دینا ہے", "lang": "ur", "script": "native", "want": "hotspot"},
+{"q": "عمرے پر جا رہے ہیں وہاں نیٹ چلے گا؟", "lang": "ur", "script": "native", "want": "roaming"},
+{"q": "کمرے کے اندر سگنل نہیں آتے", "lang": "ur", "script": "native", "want": "wificall"},
+{"q": "jps on karna hai", "lang": "ur", "script": "latin", "want": "location"},
+{"q": "ہسپتال کا راستہ دکھاؤ", "lang": "ur", "script": "native", "want": "map_go"},
+{"q": "بغیر نیٹ کے نقشہ دیکھنا ہے", "lang": "ur", "script": "native", "want": "map_off"},
+{"q": "فون خراب ہو جائے تو تصویریں بچی رہیں", "lang": "ur", "script": "native", "want": "photosave"},
+{"q": "bohat si faltu tasveerein ek sath mitani hain", "lang": "ur", "script": "latin", "want": "photosdel"},
+{"q": "بیٹے کو تصویر بھیجنی ہے", "lang": "ur", "script": "native", "want": "sendphoto"},
+{"q": "سکرین شاٹ کیسے لیتے ہیں", "lang": "ur", "script": "native", "want": "screenshot"},
+{"q": "یہ گیم نہیں چاہیے ہٹا دو", "lang": "ur", "script": "native", "want": "delapp"},
+{"q": "ایپ کہتی ہے پرانا ورژن ہے", "lang": "ur", "script": "native", "want": "appupdate"},
+{"q": "پی ڈی ایف ڈاؤن لوڈ کی تھی اب مل نہیں رہی", "lang": "ur", "script": "native", "want": "download"},
+{"q": "یوٹیوب پر بول کر نعت ڈھونڈنی ہے", "lang": "ur", "script": "native", "want": "yt_find"},
+{"q": "youtube pe neeche likha hua kaise aaye", "lang": "ur", "script": "latin", "want": "yt_caps"},
+{"q": "اردو میں لکھنے والا کی بورڈ چاہیے", "lang": "ur", "script": "native", "want": "keyboard"},
+{"q": "میں بولوں اور موبائل لکھتا جائے", "lang": "ur", "script": "native", "want": "dictate"},
+{"q": "چوکور کالے سفید ڈبے کو سکین کیسے کریں", "lang": "ur", "script": "native", "want": "qr"},
+{"q": "بورڈ عربی میں لکھا ہے سمجھ نہیں آ رہا", "lang": "ur", "script": "native", "want": "translate"},
+{"q": "ای میل میں تصویر کیسے لگائیں", "lang": "ur", "script": "native", "want": "gm_attach"},
+{"q": "faltu emails bahut aati hain", "lang": "ur", "script": "latin", "want": "gm_junk"},
+{"q": "جی میل کا پاس ورڈ یاد نہیں رہا", "lang": "ur", "script": "native", "want": "gm_forgot"},
+{"q": "کوئی اور میرا جی میل چلا رہا ہے کیا", "lang": "ur", "script": "native", "want": "gm_who"},
+{"q": "سبزی والے کو گوگل پے سے پیسے کیسے دوں", "lang": "ur", "script": "native", "want": "upi_pay"},
+{"q": "ڈرائیونگ لائسنس موبائل میں رکھنا ہے", "lang": "ur", "script": "native", "want": "digilocker"},
+{"q": "یو اے ای پاس کیسے بنائیں", "lang": "ur", "script": "native", "want": "uaepass"},
+{"q": "واٹس ایپ ڈالنا ہے موبائل میں", "lang": "ur", "script": "native", "want": "wa_get"},
+{"q": "پوتوں کو دیکھ کر بات کرنی ہے", "lang": "ur", "script": "native", "want": "wa_call"},
+{"q": "واٹس ایپ پر اپنی آواز ریکارڈ کر کے بھیجنی ہے", "lang": "ur", "script": "native", "want": "wa_voice"},
+{"q": "whatsapp pe pdf kaise bheju", "lang": "ur", "script": "latin", "want": "wa_photo"},
+{"q": "بیٹے کو بتانا ہے میں اس وقت کہاں ہوں، لوکیشن", "lang": "ur", "script": "native", "want": "wa_place"},
+{"q": "واٹس ایپ پر ایک عورت گندے میسج بھیجتی ہے روکنا ہے", "lang": "ur", "script": "native", "want": "wa_block"},
+{"q": "واٹس ایپ گروپ سے نکلنا ہے", "lang": "ur", "script": "native", "want": "wa_group"},
+{"q": "غلط بندے کو میسج چلا گیا واپس لینا ہے", "lang": "ur", "script": "native", "want": "wa_delete"},
+{"q": "naye phone me whatsapp ki purani chat kaise aayegi", "lang": "ur", "script": "latin", "want": "wa_move"},
+{"q": "میرا واٹس ایپ کوئی چوری نہ کر لے اس پر تالا", "lang": "ur", "script": "native", "want": "wa_pin"},
+{"q": "لگتا ہے میاں میرے میسج پڑھتے ہیں", "lang": "ur", "script": "native", "want": "wa_linked"},
+{"q": "واٹس ایپ ہیک ہو گیا دوستوں سے پیسے مانگ رہا ہے", "lang": "ur", "script": "native", "want": "wa_stolen"},
+{"q": "کوئی بھی میرا فون کھول لیتا ہے تالا لگانا ہے", "lang": "ur", "script": "native", "want": "setpin"},
+{"q": "انگوٹھے سے فون کھلے", "lang": "ur", "script": "native", "want": "finger"},
+{"q": "pehle se set karna hai ke gum ho to mil jaye", "lang": "ur", "script": "latin", "want": "findset"},
+{"q": "کیا فون میری باتیں سنتا ہے", "lang": "ur", "script": "native", "want": "spying"},
+{"q": "جو جو کھولا تھا گوگل میں وہ سب صاف کرنا ہے", "lang": "ur", "script": "native", "want": "history"},
+{"q": "میرے کھاتے سے پیسے کٹ گئے فراڈ ہوا", "lang": "ur", "script": "native", "want": "sc_money"},
+{"q": "فون آیا کہ بیٹے کا ایکسیڈنٹ ہوا ہے پیسے بھیجو", "lang": "ur", "script": "native", "want": "sc_voice"},
+{"q": "ویڈیو کال پر پولیس والا کہہ رہا ہے آپ گرفتار ہیں", "lang": "ur", "script": "native", "want": "sc_arrest"},
+{"q": "kehta hai anydesk dalo", "lang": "ur", "script": "latin", "want": "sc_remote"},
+{"q": "گوگل سے کسٹمر کیئر کا نمبر لیا وہ نقلی نکلا", "lang": "ur", "script": "native", "want": "sc_care"},
+{"q": "گھر بیٹھے ویڈیو لائک کر کے کمائی والا کام", "lang": "ur", "script": "native", "want": "sc_job"},
+{"q": "لون ایپ والے گالیاں دے رہے ہیں", "lang": "ur", "script": "native", "want": "sc_loan"},
+{"q": "25 lakh ki lottery nikli hai message aaya", "lang": "ur", "script": "latin", "want": "sc_prize"},
+{"q": "شادی کا کارڈ آیا ہے واٹس ایپ پر اے پی کے", "lang": "ur", "script": "native", "want": "sc_file"},
+{"q": "ننگی تصویر پھیلانے کی دھمکی دے رہا ہے", "lang": "ur", "script": "native", "want": "sc_photo"},
+{"q": "یہ آن لائن دکان اصلی ہے یا نقلی", "lang": "ur", "script": "native", "want": "sc_shop"},
+{"q": "پیسے ڈبل کرنے والی سکیم", "lang": "ur", "script": "native", "want": "sc_invest"},
+{"q": "courier wala bola star 401 milao", "lang": "ur", "script": "latin", "want": "sc_dial"},
+{"q": "فیس بک کسی نے ہیک کر لی", "lang": "ur", "script": "native", "want": "sc_hacked"},
+{"q": "بچہ گندی ویڈیو نہ دیکھے موبائل پر", "lang": "ur", "script": "native", "want": "sc_kids"},
+{"q": "سب سے اچھا اے آئی کون سا ہے", "lang": "ur", "script": "native", "want": "ai_which"},
+{"q": "بینک سے خط آیا ہے مطلب سمجھاؤ", "lang": "ur", "script": "native", "want": "ai_letter"},
+{"q": "arbi bande se baat karni hai mobile tarjuma kare", "lang": "ur", "script": "latin", "want": "ai_translate"},
+{"q": "دوا کے پتے پر کیا لکھا ہے", "lang": "ur", "script": "native", "want": "ai_medicine"},
+{"q": "نوکری کے لیے سی وی بنانی ہے", "lang": "ur", "script": "native", "want": "ai_cv"},
+{"q": "بیوہ پنشن سرکار سے کیسے ملے", "lang": "ur", "script": "native", "want": "ai_scheme"},
+{"q": "apne phone ka pattern bhool gaya khul nahi raha", "lang": "ur", "script": "latin", "want": "passcode"},
+{"q": "haath se gir ke screen chatak gayi", "lang": "ur", "script": "latin", "want": "broken"},
+{"q": "کیمرہ کھولو تو تصویر دھندلی آتی ہے", "lang": "ur", "script": "native", "want": "camerabad"},
+{"q": "chatgpt ko apna aadhaar number batana theek hai", "lang": "ur", "script": "latin", "want": "ai_private"},
+{"q": "مالک مکان کو اچھا سا میسج لکھ کر دے دو", "lang": "ur", "script": "native", "want": "ai_write"},
+{"q": "ڈاکٹر کے پاس جانے سے پہلے کیا کیا پوچھوں، گھٹنے میں درد ہے", "lang": "ur", "script": "native", "want": "ai_health"},
+{"q": "angrezi bolna seekhna hai", "lang": "ur", "script": "latin", "want": "ai_english"},
+{"q": "موبائل سے کاغذ پرنٹ نہیں ہو رہا", "lang": "ur", "script": "native", "want": "printer"},
+{"q": "گھر میں آگ لگ گئی ہے", "lang": "ur", "script": "native", "want": "danger"},
+{"q": "اچانک سگنل غائب او ٹی پی بھی نہیں آ رہا", "lang": "ur", "script": "native", "want": "sc_sim"},
+{"q": "keu phone korle ter pai na pore dekhi missed call", "lang": "bn", "script": "latin", "want": "ring"},
+{"q": "চশমা পরেও মোবাইলের লেখা পড়তে পারি না", "lang": "bn", "script": "native", "want": "text"},
+{"q": "রোদে গেলে মোবাইলে কিছুই দেখা যায় না", "lang": "bn", "script": "native", "want": "dark"},
+{"q": "mobile hang hoye geche kichu kaj korche na", "lang": "bn", "script": "latin", "want": "frozen"},
+{"q": "সকালে ফুল চার্জ দিই দুপুরেই শেষ", "lang": "bn", "script": "native", "want": "battery"},
+{"q": "charger lagaleo kichu hoy na", "lang": "bn", "script": "latin", "want": "charge"},
+{"q": "নতুন ছবি তুলতে গেলে বলে জায়গা নেই", "lang": "bn", "script": "native", "want": "storage"},
+{"q": "mobile onek slow hoye geche", "lang": "bn", "script": "latin", "want": "slow"},
+{"q": "barir wifi connect hocche na", "lang": "bn", "script": "latin", "want": "wifi"},
+{"q": "রাস্তায় বেরোলেই নেট চলে যায়", "lang": "bn", "script": "native", "want": "data"},
+{"q": "মোবাইল আগুনের মতো গরম হয়ে যাচ্ছে", "lang": "bn", "script": "native", "want": "hot"},
+{"q": "পড়তে পড়তেই আলো নিভে যায় বারবার", "lang": "bn", "script": "native", "want": "sleep"},
+{"q": "mobile er torch ta kivabe nevabo", "lang": "bn", "script": "latin", "want": "torch"},
+{"q": "কানে লাগানোর তার ছাড়া হেডফোন মোবাইলে ধরছে না", "lang": "bn", "script": "native", "want": "ear"},
+{"q": "মোবাইলের সব লেখা আরবি হয়ে গেছে বাংলা চাই", "lang": "bn", "script": "native", "want": "language"},
+{"q": "বারবার বলছে নতুন সফটওয়্যার নামান, নামাব কি", "lang": "bn", "script": "native", "want": "update"},
+{"q": "একটা লোক রোজ ফোন করে জ্বালায় ওর নাম্বারটা বন্ধ করতে চাই", "lang": "bn", "script": "native", "want": "block"},
+{"q": "bus e mobile fele esechi ekhon ki korbo", "lang": "bn", "script": "latin", "want": "lost"},
+{"q": "vpn jinis ta ki, chalano ki thik", "lang": "bn", "script": "latin", "want": "vpn"},
+{"q": "এআই মানে কী সবাই বলে", "lang": "bn", "script": "native", "want": "ai"},
+{"q": "চ্যাটজিপিটির সাথে মুখে কথা বলব কীভাবে", "lang": "bn", "script": "native", "want": "talk"},
+{"q": "নতুন জিমেইল খুলতে চাই", "lang": "bn", "script": "native", "want": "email"},
+{"q": "vul kore chobi delete kore felechi ferot chai", "lang": "bn", "script": "latin", "want": "photosback"},
+{"q": "স্ক্রিনে ব্যাংকের অ্যাপটা ছিল এখন আর খুঁজে পাচ্ছি না", "lang": "bn", "script": "native", "want": "missing"},
+{"q": "প্লে স্টোর থেকে কীভাবে অ্যাপ নামায়", "lang": "bn", "script": "native", "want": "getapp"},
+{"q": "মোবাইল বালতিতে পড়ে গেছে", "lang": "bn", "script": "native", "want": "wet"},
+{"q": "ঘরে আলু আর ডিম আছে কী রান্না করা যায়", "lang": "bn", "script": "native", "want": "ai_cook"},
+{"q": "চোখে কম দেখি আইকন লেখা সব বড় করে দিন", "lang": "bn", "script": "native", "want": "bigger"},
+{"q": "রাতে মোবাইল দেখলে চোখ জ্বালা করে", "lang": "bn", "script": "native", "want": "nightlight"},
+{"q": "dark mode kivabe kore, kalo screen sada lekha", "lang": "bn", "script": "latin", "want": "darkmode"},
+{"q": "পড়তে জানি না মোবাইল পড়ে শোনাক", "lang": "bn", "script": "native", "want": "readme"},
+{"q": "যেখানে হাত দিই মোবাইল সেটাই বলতে থাকে, থামাব কী করে", "lang": "bn", "script": "native", "want": "talking"},
+{"q": "ফোন কাত করলেই ছবি ঘুরে যায়", "lang": "bn", "script": "native", "want": "rotate"},
+{"q": "নাতির ছবি মোবাইলের পেছনে লাগাতে চাই", "lang": "bn", "script": "native", "want": "wallpaper"},
+{"q": "ওপারের কথা খুব আস্তে শুনি", "lang": "bn", "script": "native", "want": "speaker"},
+{"q": "youtube cholche kintu awaj ashe na", "lang": "bn", "script": "latin", "want": "novideo"},
+{"q": "রাতে ঘুমের সময় মোবাইল টুংটাং করে", "lang": "bn", "script": "native", "want": "quiet"},
+{"q": "দোকানের অ্যাপ সারাদিন নোটিফিকেশন পাঠায়", "lang": "bn", "script": "native", "want": "appquiet"},
+{"q": "ochena number theke roj phone ashe", "lang": "bn", "script": "latin", "want": "unknown"},
+{"q": "মেয়ের নাম্বার মোবাইলে তুলে রাখব কীভাবে", "lang": "bn", "script": "native", "want": "contact"},
+{"q": "ভোর পাঁচটায় ডেকে দেবে মোবাইল এমন করতে চাই", "lang": "bn", "script": "native", "want": "alarm"},
+{"q": "বিপদ হলে তাড়াতাড়ি পুলিশকে ফোন করার বোতাম কোনটা", "lang": "bn", "script": "native", "want": "emergencycall"},
+{"q": "আমার রক্তের গ্রুপ লক করা ফোনেও যেন দেখা যায়", "lang": "bn", "script": "native", "want": "sosinfo"},
+{"q": "app khullei bondho hoye jay", "lang": "bn", "script": "latin", "want": "badapp"},
+{"q": "মোবাইলে এক ঘণ্টা বেশি দেখাচ্ছে", "lang": "bn", "script": "native", "want": "clock"},
+{"q": "মোবাইল খুললেই বিজ্ঞাপন আসে", "lang": "bn", "script": "native", "want": "popups"},
+{"q": "notun mobile kinechi purono ta theke sob nite chai", "lang": "bn", "script": "latin", "want": "newphone"},
+{"q": "সিম লাগানো আছে তবু বলছে সিম নেই", "lang": "bn", "script": "native", "want": "nosim"},
+{"q": "এক জিবি দুপুরের আগেই ফুরিয়ে যায় কে খায়", "lang": "bn", "script": "native", "want": "datause"},
+{"q": "আমার নেট ছেলের ল্যাপটপে দেব কীভাবে", "lang": "bn", "script": "native", "want": "hotspot"},
+{"q": "ঘরের ভেতর টাওয়ার পাই না কথা কেটে যায়", "lang": "bn", "script": "native", "want": "wificall"},
+{"q": "gps on korbo kivabe", "lang": "bn", "script": "latin", "want": "location"},
+{"q": "হাসপাতালে যাওয়ার রাস্তা মোবাইলে দেখব", "lang": "bn", "script": "native", "want": "map_go"},
+{"q": "মোবাইল নষ্ট হলে ছবিগুলো কি থাকবে, রাখব কোথায়", "lang": "bn", "script": "native", "want": "photosave"},
+{"q": "onek purono chobi jomeche eksathe muchbo", "lang": "bn", "script": "latin", "want": "photosdel"},
+{"q": "ছেলেকে একটা ছবি পাঠাতে চাই", "lang": "bn", "script": "native", "want": "sendphoto"},
+{"q": "screenshot kemne ney", "lang": "bn", "script": "latin", "want": "screenshot"},
+{"q": "এই গেমটা আর লাগবে না ফেলে দিতে চাই", "lang": "bn", "script": "native", "want": "delapp"},
+{"q": "একটা পিডিএফ নামিয়েছিলাম কোথায় গেল", "lang": "bn", "script": "native", "want": "download"},
+{"q": "বানান জানি না ইউটিউবে মুখে বলে গান খুঁজব", "lang": "bn", "script": "native", "want": "yt_find"},
+{"q": "bangla te likhbo kivabe mobile e", "lang": "bn", "script": "latin", "want": "keyboard"},
+{"q": "আমি মুখে বলব মোবাইল লিখে দেবে", "lang": "bn", "script": "native", "want": "dictate"},
+{"q": "দোকানের চৌকো কালো সাদা কোড কীভাবে স্ক্যান করে", "lang": "bn", "script": "native", "want": "qr"},
+{"q": "আরবি সাইনবোর্ড ক্যামেরা দিয়ে বাংলায় পড়তে চাই", "lang": "bn", "script": "native", "want": "translate"},
+{"q": "gmail er password mone nei", "lang": "bn", "script": "latin", "want": "gm_forgot"},
+{"q": "আমার জিমেইল অন্য কেউ খুলে রেখেছে কি না দেখব", "lang": "bn", "script": "native", "want": "gm_who"},
+{"q": "জিমেইলে আর মেইল ঢুকছে না বলে জায়গা শেষ", "lang": "bn", "script": "native", "want": "gm_full"},
+{"q": "ফোনপে দিয়ে দোকানে টাকা দেব কীভাবে", "lang": "bn", "script": "native", "want": "upi_pay"},
+{"q": "vul number e taka pathiye diyechi", "lang": "bn", "script": "latin", "want": "upi_wrong"},
+{"q": "ড্রাইভিং লাইসেন্স মোবাইলে রাখতে চাই", "lang": "bn", "script": "native", "want": "digilocker"},
+{"q": "হোয়াটসঅ্যাপ চালু করে দিন আমার মোবাইলে", "lang": "bn", "script": "native", "want": "wa_get"},
+{"q": "নাতনির মুখ দেখে কথা বলতে চাই", "lang": "bn", "script": "native", "want": "wa_call"},
+{"q": "হোয়াটসঅ্যাপে লেখার বদলে গলা রেকর্ড করে পাঠাব", "lang": "bn", "script": "native", "want": "wa_voice"},
+{"q": "whatsapp e pdf pathabo kivabe", "lang": "bn", "script": "latin", "want": "wa_photo"},
+{"q": "আমি কোথায় আছি ছেলেকে হোয়াটসঅ্যাপে দেখাব", "lang": "bn", "script": "native", "want": "wa_place"},
+{"q": "একজন হোয়াটসঅ্যাপে বাজে মেসেজ দেয় ওকে আটকাব", "lang": "bn", "script": "native", "want": "wa_block"},
+{"q": "na bole amake group e dhukiyeche berobo kivabe", "lang": "bn", "script": "latin", "want": "wa_group"},
+{"q": "vul lok ke message pathiye felechi ferot nebo", "lang": "bn", "script": "latin", "want": "wa_delete"},
+{"q": "নতুন ফোনে গেলে হোয়াটসঅ্যাপের পুরোনো কথা থাকবে তো", "lang": "bn", "script": "native", "want": "wa_move"},
+{"q": "হোয়াটসঅ্যাপে তালা দিতে চাই যেন হ্যাক না হয়", "lang": "bn", "script": "native", "want": "wa_pin"},
+{"q": "আমার হোয়াটসঅ্যাপ থেকে অন্য কেউ সবার কাছে টাকা চাইছে", "lang": "bn", "script": "native", "want": "wa_stolen"},
+{"q": "যে কেউ আমার মোবাইল খুলে ফেলে, তালা দেব কীভাবে", "lang": "bn", "script": "native", "want": "setpin"},
+{"q": "আঙুলের ছাপ দিয়ে মোবাইল খুলতে চাই", "lang": "bn", "script": "native", "want": "finger"},
+{"q": "মোবাইল কি আমার কথা আড়ি পেতে শোনে", "lang": "bn", "script": "native", "want": "spying"},
+{"q": "গুগলে কী কী দেখেছি সব মুছে ফেলব", "lang": "bn", "script": "native", "want": "history"},
+{"q": "account theke taka kete niyeche protarok", "lang": "bn", "script": "latin", "want": "sc_money"},
+{"q": "ছেলের গলায় কেউ ফোন করে বলছে অ্যাক্সিডেন্ট হয়েছে টাকা দাও", "lang": "bn", "script": "native", "want": "sc_voice"},
+{"q": "ভিডিও কলে পুলিশ বলছে আমাকে গ্রেপ্তার করবে", "lang": "bn", "script": "native", "want": "sc_arrest"},
+{"q": "ফোনে একজন বলছে এনিডেস্ক নামাতে", "lang": "bn", "script": "native", "want": "sc_remote"},
+{"q": "গুগল থেকে পাওয়া কাস্টমার কেয়ার নাম্বারটা কি নকল", "lang": "bn", "script": "native", "want": "sc_care"},
+{"q": "ঘরে বসে লাইক দিয়ে টাকা রোজগার এটা কি ঠিক", "lang": "bn", "script": "native", "want": "sc_job"},
+{"q": "লোন অ্যাপের লোক গালি দিচ্ছে আত্মীয়দের ফোন করছে", "lang": "bn", "script": "native", "want": "sc_loan"},
+{"q": "bolche lottery te 25 lakh jitechi", "lang": "bn", "script": "latin", "want": "sc_prize"},
+{"q": "বিয়ের কার্ড এসেছে খুলতে গেলে ইনস্টল করতে বলে", "lang": "bn", "script": "native", "want": "sc_file"},
+{"q": "হঠাৎ সিমে কোনো টাওয়ার নেই ওটিপিও আসছে না", "lang": "bn", "script": "native", "want": "sc_sim"},
+{"q": "kharap chobi chhariye debe bole voy dekhacche", "lang": "bn", "script": "latin", "want": "sc_photo"},
+{"q": "অনলাইনের এই দোকানটা আসল না ভুয়া", "lang": "bn", "script": "native", "want": "sc_shop"},
+{"q": "এক মাসে টাকা ডবল করে দেবে বলছে", "lang": "bn", "script": "native", "want": "sc_invest"},
+{"q": "কুরিয়ারের লোক *401# টিপতে বলছে", "lang": "bn", "script": "native", "want": "sc_dial"},
+{"q": "facebook id hack hoye geche", "lang": "bn", "script": "latin", "want": "sc_hacked"},
+{"q": "বাচ্চা সারাদিন মোবাইলে খারাপ ভিডিও যেন না দেখে", "lang": "bn", "script": "native", "want": "sc_kids"},
+{"q": "ব্যাংকের চিঠি এসেছে কী লেখা বুঝি না", "lang": "bn", "script": "native", "want": "ai_letter"},
+{"q": "আরবি লোকের সাথে কথা বলতে মোবাইল অনুবাদ করে দিক", "lang": "bn", "script": "native", "want": "ai_translate"},
+{"q": "boss ke chutir message likhe dao", "lang": "bn", "script": "latin", "want": "ai_write"},
+{"q": "চাকরির জন্য বায়োডাটা বানাব", "lang": "bn", "script": "native", "want": "ai_cv"},
+{"q": "চ্যাটজিপিটি যা বলে সব কি ঠিক", "lang": "bn", "script": "native", "want": "ai_check"},
+{"q": "বিধবা ভাতা বা সরকারি সাহায্য কীভাবে পাব", "lang": "bn", "script": "native", "want": "ai_scheme"},
+{"q": "mobile er pattern mone porche na", "lang": "bn", "script": "latin", "want": "passcode"},
+{"q": "কাউকে ফোন করতে পারছি না, লাইনই যায় না", "lang": "bn", "script": "native", "want": "calls"},
+{"q": "whatsapp message jacche na ekta tik dekhay", "lang": "bn", "script": "latin", "want": "whatsapp"},
+{"q": "হাত থেকে পড়ে মোবাইলের কাচ ফেটে গেছে", "lang": "bn", "script": "native", "want": "broken"},
+{"q": "আধার নম্বর কি চ্যাটজিপিটিকে বলা যায়", "lang": "bn", "script": "native", "want": "ai_private"},
+{"q": "chatgpt te ja likhechi shob muche dibo", "lang": "bn", "script": "latin", "want": "ai_delete"},
+{"q": "হাঁটুতে ব্যথা ডাক্তারকে কী কী জিজ্ঞেস করব", "lang": "bn", "script": "native", "want": "ai_health"},
+{"q": "মেয়ের অঙ্ক বুঝিয়ে দিতে পারবে কি এআই", "lang": "bn", "script": "native", "want": "ai_school"},
+{"q": "asol chatgpt kon ta, onek gulo dekhay", "lang": "bn", "script": "latin", "want": "ai_real"},
+{"q": "কোন এআই সবচেয়ে সহজ", "lang": "bn", "script": "native", "want": "ai_which"},
+{"q": "ফর্মের ঘরে কী লিখব বুঝতে পারছি না", "lang": "bn", "script": "native", "want": "ai_form"},
+{"q": "দোকান টাকা ফেরত দিচ্ছে না নালিশ লিখে দাও", "lang": "bn", "script": "native", "want": "ai_complain"},
+{"q": "ঘরে আগুন লেগেছে তাড়াতাড়ি লোক পাঠান", "lang": "bn", "script": "native", "want": "danger"},
+{"q": "யாராவது கூப்பிட்டா சத்தமே கேக்க மாட்டேங்குது", "lang": "ta", "script": "native", "want": "ring"},
+{"q": "எழுத்து பொடிசா இருக்கு கண்ணு தெரியல", "lang": "ta", "script": "native", "want": "text"},
+{"q": "screen romba mangala iruku velila pona onnum theriyala", "lang": "ta", "script": "latin", "want": "dark"},
+{"q": "போன் அப்படியே நின்னு போச்சு எத தொட்டாலும் அசையல", "lang": "ta", "script": "native", "want": "frozen"},
+{"q": "காலைல சார்ஜ் போட்டா மத்தியானமே தீந்து போகுது", "lang": "ta", "script": "native", "want": "battery"},
+{"q": "இடம் இல்லைன்னு காட்டுது ஒரு போட்டோ கூட எடுக்க முடியல", "lang": "ta", "script": "native", "want": "storage"},
+{"q": "போன் ஆமை மாதிரி போகுது", "lang": "ta", "script": "native", "want": "slow"},
+{"q": "வீட்டு வைஃபை கனெக்ட் ஆகல", "lang": "ta", "script": "native", "want": "wifi"},
+{"q": "veliya pona net varala veetla mattum varudhu", "lang": "ta", "script": "latin", "want": "data"},
+{"q": "போன் கையில பிடிக்க முடியாத அளவு சூடா இருக்கு", "lang": "ta", "script": "native", "want": "hot"},
+{"q": "படிச்சிட்டு இருக்கும்போதே லைட் அணைஞ்சு போகுது", "lang": "ta", "script": "native", "want": "sleep"},
+{"q": "டார்ச் லைட் எப்படி அணைக்கிறது", "lang": "ta", "script": "native", "want": "torch"},
+{"q": "bluetooth headset connect aaga matengudhu", "lang": "ta", "script": "latin", "want": "ear"},
+{"q": "போன் முழுக்க இந்தியில மாறிடுச்சு தமிழ் வேணும்", "lang": "ta", "script": "native", "want": "language"},
+{"q": "சாப்ட்வேர் அப்டேட் பண்ணு பண்ணுன்னு கேக்குது பண்ணலாமா", "lang": "ta", "script": "native", "want": "update"},
+{"q": "ஒருத்தன் திரும்ப திரும்ப போன் பண்றான் அவன் நம்பர நிறுத்தணும்", "lang": "ta", "script": "native", "want": "block"},
+{"q": "போன ஆட்டோல விட்டுட்டேன்", "lang": "ta", "script": "native", "want": "lost"},
+{"q": "vpn na enna adhu podalama", "lang": "ta", "script": "latin", "want": "vpn"},
+{"q": "புதுசா ஒரு மெயில் ஐடி வேணும்", "lang": "ta", "script": "native", "want": "email"},
+{"q": "இந்த சாட்ஜிபிடி சாட்ஜிபிடின்னு சொல்றாங்களே அது என்ன", "lang": "ta", "script": "native", "want": "ai"},
+{"q": "சாட்ஜிபிடி கூட வாயால பேச முடியுமா", "lang": "ta", "script": "native", "want": "talk"},
+{"q": "theriyama photo va azhichitten thirumba venum", "lang": "ta", "script": "latin", "want": "photosback"},
+{"q": "போன்ல இருந்த ஒரு ஆப்ப காணோம்", "lang": "ta", "script": "native", "want": "missing"},
+{"q": "போன் தண்ணி தொட்டியில விழுந்துடுச்சு", "lang": "ta", "script": "native", "want": "wet"},
+{"q": "வீட்ல கத்திரிக்காய் இருக்கு என்ன சமைக்கலாம்", "lang": "ta", "script": "native", "want": "ai_cook"},
+{"q": "ஐகான் எழுத்து எல்லாமே பெருசா தெரியணும்", "lang": "ta", "script": "native", "want": "bigger"},
+{"q": "raathiri phone paatha kannu erichal", "lang": "ta", "script": "latin", "want": "nightlight"},
+{"q": "பின்னாடி கருப்பா எழுத்து வெள்ளையா வைக்கணும்", "lang": "ta", "script": "native", "want": "darkmode"},
+{"q": "ஒரு இடத்த மட்டும் விரலால பெருசு பண்ணி பாக்கணும்", "lang": "ta", "script": "native", "want": "magnify"},
+{"q": "எனக்கு படிக்க தெரியாது போனே படிச்சு சொல்லுமா", "lang": "ta", "script": "native", "want": "readme"},
+{"q": "எத தொட்டாலும் போன் பேசிகிட்டே இருக்கு நிறுத்துங்க", "lang": "ta", "script": "native", "want": "talking"},
+{"q": "காது கேக்காது வீடியோல பேசுறது எழுத்தா வரணும்", "lang": "ta", "script": "native", "want": "captions"},
+{"q": "படம் படுக்க வசமா திரும்பிடுது", "lang": "ta", "script": "native", "want": "rotate"},
+{"q": "பேரன் போட்டோ முன்னாடி ஸ்கிரீன்ல வைக்கணும்", "lang": "ta", "script": "native", "want": "wallpaper"},
+{"q": "போன்ல அந்த பக்கம் பேசுறவங்க குரல் சன்னமா கேக்குது", "lang": "ta", "script": "native", "want": "speaker"},
+{"q": "youtube la padam odudhu aana satham illa", "lang": "ta", "script": "latin", "want": "novideo"},
+{"q": "டிங் டிங்குன்னு நோட்டிபிகேஷன் வந்துகிட்டே இருக்கு", "lang": "ta", "script": "native", "want": "appquiet"},
+{"q": "தெரியாத நம்பர்ல இருந்து தினமும் கால் வருது தொல்லை", "lang": "ta", "script": "native", "want": "unknown"},
+{"q": "மருமகள் நம்பர போன்ல பதிவு பண்ணனும்", "lang": "ta", "script": "native", "want": "contact"},
+{"q": "kaalaila 5 manikku ezhupanum", "lang": "ta", "script": "latin", "want": "alarm"},
+{"q": "அவசரத்துக்கு சீக்கிரமா போலீஸ கூப்பிட பட்டன் இருக்கா", "lang": "ta", "script": "native", "want": "emergencycall"},
+{"q": "லாக் ஸ்கிரீன்ல என் ரத்த வகை தெரியுற மாதிரி வைக்கணும்", "lang": "ta", "script": "native", "want": "sosinfo"},
+{"q": "ஆப் திறந்த உடனே மூடிக்குது", "lang": "ta", "script": "native", "want": "badapp"},
+{"q": "போன்ல மணி தப்பா காட்டுது", "lang": "ta", "script": "native", "want": "clock"},
+{"q": "summa summa vilambaram vandhu screen fulla moodudhu", "lang": "ta", "script": "latin", "want": "popups"},
+{"q": "புது போன் வாங்கிட்டேன் பழசுல இருக்கறதெல்லாம் இதுக்கு மாத்தணும்", "lang": "ta", "script": "native", "want": "newphone"},
+{"q": "sim podala nu kaatudhu aana sim ulla dhan iruku", "lang": "ta", "script": "latin", "want": "nosim"},
+{"q": "ஒன்றரை ஜிபி மத்தியானத்துக்குள்ள காலி ஆயிடுது", "lang": "ta", "script": "native", "want": "datause"},
+{"q": "என் நெட்ட பக்கத்துல இருக்கற போனுக்கு குடுக்கணும்", "lang": "ta", "script": "native", "want": "hotspot"},
+{"q": "துபாய்ல இருந்து ஊருக்கு போறேன் அங்க நெட் வேலை செய்யுமா", "lang": "ta", "script": "native", "want": "roaming"},
+{"q": "வீட்டுக்குள்ள டவர் கிடைக்க மாட்டேங்குது பேசும்போது கட் ஆகுது", "lang": "ta", "script": "native", "want": "wificall"},
+{"q": "ஜிபிஎஸ் எங்க ஆன் பண்றது", "lang": "ta", "script": "native", "want": "location"},
+{"q": "பஸ் ஸ்டாண்டுக்கு எப்படி போகணும் வழி காட்டு", "lang": "ta", "script": "native", "want": "map_go"},
+{"q": "phone odanja en photos ellam poidume enna panradhu", "lang": "ta", "script": "latin", "want": "photosave"},
+{"q": "தேவையில்லாத படமெல்லாம் எடுத்து போடணும்", "lang": "ta", "script": "native", "want": "photosdel"},
+{"q": "பையனுக்கு ஒரு போட்டோ அனுப்பணும்", "lang": "ta", "script": "native", "want": "sendphoto"},
+{"q": "ஸ்கிரீன்ல தெரியுறத அப்படியே படம் பிடிக்கணும்", "lang": "ta", "script": "native", "want": "screenshot"},
+{"q": "indha game app venam thookanum", "lang": "ta", "script": "latin", "want": "delapp"},
+{"q": "டவுன்லோட் பண்ண பிடிஎப் எங்க போச்சு", "lang": "ta", "script": "native", "want": "download"},
+{"q": "யூடியூப்ல பாட்டு பேரு வாயால சொல்லி தேடணும்", "lang": "ta", "script": "native", "want": "yt_find"},
+{"q": "வாட்ஸ்அப்ல தமிழ்ல எழுத்து அடிக்கணும்", "lang": "ta", "script": "native", "want": "keyboard"},
+{"q": "நான் பேசினா அதுவே எழுதிக்கணும்", "lang": "ta", "script": "native", "want": "dictate"},
+{"q": "கட்டம் கட்டமா இருக்கற கோட எப்படி ஸ்கேன் பண்றது", "lang": "ta", "script": "native", "want": "qr"},
+{"q": "போர்டுல அரபில எழுதிருக்கு என்னன்னு தெரியல", "lang": "ta", "script": "native", "want": "translate"},
+{"q": "thevai illadha mail niraya varudhu", "lang": "ta", "script": "latin", "want": "gm_junk"},
+{"q": "கூகுள் பாஸ்வேர்டு ஞாபகம் இல்ல", "lang": "ta", "script": "native", "want": "gm_forgot"},
+{"q": "என் ஜிமெயில வேற யாரோ திறந்து பாக்கறாங்களோ", "lang": "ta", "script": "native", "want": "gm_who"},
+{"q": "மெயில் பாக்ஸ் நிரம்பிடுச்சு புதுசா மெயில் வரல", "lang": "ta", "script": "native", "want": "gm_full"},
+{"q": "கடையில ஜிபே பண்றது எப்படி", "lang": "ta", "script": "native", "want": "upi_pay"},
+{"q": "gpay la vera aalukku panam poiduchu", "lang": "ta", "script": "latin", "want": "upi_wrong"},
+{"q": "டிரைவிங் லைசென்ஸ் போன்ல வச்சுக்கலாமா", "lang": "ta", "script": "native", "want": "digilocker"},
+{"q": "uae pass eppadi open panradhu", "lang": "ta", "script": "latin", "want": "uaepass"},
+{"q": "எனக்கு வாட்ஸ்அப் வேணும் எப்படி போடறது", "lang": "ta", "script": "native", "want": "wa_get"},
+{"q": "மகளோட முகம் பாத்து பேசணும்", "lang": "ta", "script": "native", "want": "wa_call"},
+{"q": "வாட்ஸ்அப்ல குரல் பதிவு பண்ணி அனுப்பணும்", "lang": "ta", "script": "native", "want": "wa_voice"},
+{"q": "watsapp la pdf anupanum", "lang": "ta", "script": "latin", "want": "wa_photo"},
+{"q": "நான் எங்க இருக்கேன்னு பையனுக்கு வாட்ஸ்அப்ல காட்டணும்", "lang": "ta", "script": "native", "want": "wa_place"},
+{"q": "வாட்ஸ்அப்ல ஒரு ஆள் தொல்லை தர்றான்", "lang": "ta", "script": "native", "want": "wa_block"},
+{"q": "வாட்ஸ்அப் குரூப்ல இருந்து வெளிய வரணும்", "lang": "ta", "script": "native", "want": "wa_group"},
+{"q": "thappa message anupitten azhikanum avanga paakura munnadi", "lang": "ta", "script": "latin", "want": "wa_delete"},
+{"q": "புது போன்ல பழைய வாட்ஸ்அப் பேச்செல்லாம் வருமா", "lang": "ta", "script": "native", "want": "wa_move"},
+{"q": "வாட்ஸ்அப்புக்கு பூட்டு போடணும் யாரும் திருடாம", "lang": "ta", "script": "native", "want": "wa_pin"},
+{"q": "என் வாட்ஸ்அப்ப என் புருஷன் வேற இடத்துல பாக்கறாரோ", "lang": "ta", "script": "native", "want": "wa_linked"},
+{"q": "en whatsapp la irundhu yaro ellarkittayum panam kekkuranga", "lang": "ta", "script": "latin", "want": "wa_stolen"},
+{"q": "யார் வேணா என் போன திறக்கறாங்க லாக் போடணும்", "lang": "ta", "script": "native", "want": "setpin"},
+{"q": "கைரேகை வச்சு போன் திறக்கணும்", "lang": "ta", "script": "native", "want": "finger"},
+{"q": "நான் பேசுறத போன் ஒட்டு கேக்குதா", "lang": "ta", "script": "native", "want": "spying"},
+{"q": "நான் என்ன பாத்தேன்னு தெரியாம அழிக்கணும் குரோம்ல", "lang": "ta", "script": "native", "want": "history"},
+{"q": "அக்கவுண்ட்ல இருந்து பணம் எல்லாம் போயிடுச்சு ஏமாத்திட்டாங்க", "lang": "ta", "script": "native", "want": "sc_money"},
+{"q": "பையனுக்கு ஆக்சிடன்ட் உடனே பணம் போடுங்கன்னு போன் வந்துச்சு", "lang": "ta", "script": "native", "want": "sc_voice"},
+{"q": "video call la police vandhu arrest panniduvenu sonnanga", "lang": "ta", "script": "latin", "want": "sc_arrest"},
+{"q": "எனிடெஸ்க் போட சொல்றான்", "lang": "ta", "script": "native", "want": "sc_remote"},
+{"q": "கூகுள்ல கிடைச்ச கஸ்டமர் கேர் நம்பர் போலி", "lang": "ta", "script": "native", "want": "sc_care"},
+{"q": "வீட்ல இருந்தே தினம் 3000 சம்பாதிக்கலாம்னு சொல்றாங்க", "lang": "ta", "script": "native", "want": "sc_job"},
+{"q": "loan app kaaranga mirattranga", "lang": "ta", "script": "latin", "want": "sc_loan"},
+{"q": "லாட்டரில 25 லட்சம் விழுந்திருக்காம்", "lang": "ta", "script": "native", "want": "sc_prize"},
+{"q": "கல்யாண பத்திரிகைன்னு ஒரு apk வந்துருக்கு", "lang": "ta", "script": "native", "want": "sc_file"},
+{"q": "திடீர்னு சிக்னல் போயிடுச்சு ஓடிபி எதுவும் வரல", "lang": "ta", "script": "native", "want": "sc_sim"},
+{"q": "என் படத்த வெளிய விடுவேன்னு மிரட்டுறான்", "lang": "ta", "script": "native", "want": "sc_photo"},
+{"q": "indha website la vaangalama unmaiyana kadaiya", "lang": "ta", "script": "latin", "want": "sc_shop"},
+{"q": "ஒரு மாசத்துல பணம் ரெண்டு மடங்கு ஆகுமாம்", "lang": "ta", "script": "native", "want": "sc_invest"},
+{"q": "ஸ்டார் 401 அடிக்க சொன்னான் கொரியர் காரன்", "lang": "ta", "script": "native", "want": "sc_dial"},
+{"q": "பேஸ்புக் ஐடிய யாரோ புடிச்சுகிட்டாங்க", "lang": "ta", "script": "native", "want": "sc_hacked"},
+{"q": "குழந்தை கெட்ட வீடியோ பாக்காம இருக்க என்ன பண்றது", "lang": "ta", "script": "native", "want": "sc_kids"},
+{"q": "ஆபீஸ்ல இருந்து ஒரு லெட்டர் வந்துருக்கு ஒன்னும் புரியல", "lang": "ta", "script": "native", "want": "ai_letter"},
+{"q": "அரபிக்காரர் கிட்ட பேசணும் எனக்கு அரபி தெரியாது", "lang": "ta", "script": "native", "want": "ai_translate"},
+{"q": "english pesa kathukanum", "lang": "ta", "script": "latin", "want": "ai_english"},
+{"q": "இந்த பாரத்துல எந்த கட்டத்துல என்ன எழுதணும்", "lang": "ta", "script": "native", "want": "ai_form"},
+{"q": "மாமா மயங்கி விழுந்துட்டாரு மூச்சு வரல", "lang": "ta", "script": "native", "want": "danger"},
+{"q": "போன் பூட்டு நம்பர் மறந்து போச்சு திறக்க முடியல", "lang": "ta", "script": "native", "want": "passcode"},
+{"q": "போன்ல இருந்து பிரிண்ட் எடுக்க முடியல", "lang": "ta", "script": "native", "want": "printer"},
+{"q": "phone keezha vizhundhu kannadi odanju pochu", "lang": "ta", "script": "latin", "want": "broken"},
+{"q": "நாளைக்கு மழை வருமா", "lang": "ta", "script": "native", "want": "chat"},
+{"q": "மாத்திரை அட்டையில என்ன போட்டுருக்குன்னு படிக்க முடியல", "lang": "ta", "script": "native", "want": "ai_medicine"},
+{"q": "vidhavai pension vaanganum enna pannanum", "lang": "ta", "script": "latin", "want": "ai_scheme"},
+{"q": "டிரைவர் வேலைக்கு பயோடேட்டா வேணும்", "lang": "ta", "script": "native", "want": "ai_cv"},
+{"q": "pillaiku kanakku homework solli tharanum", "lang": "ta", "script": "latin", "want": "ai_school"},
+{"q": "வாட்ஸ்அப்ல நீல வட்டம் ஒன்னு வந்துருக்கு அது என்ன", "lang": "ta", "script": "native", "want": "ai_meta"},
+{"q": "chatgpt innaiku mudinjidichu kaasu kattu nu solludhu", "lang": "ta", "script": "latin", "want": "ai_limit"},
+{"q": "வாட்ஸ்அப் மெசேஜ் போகல ஒரு டிக் தான் வருது", "lang": "ta", "script": "native", "want": "whatsapp"}
+]

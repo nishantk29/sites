@@ -1,0 +1,63 @@
+{
+ "id": "sub:J30",
+ "story": [
+  [
+   "The name",
+   "Horatio Gates was an American general in the Revolutionary War. He won credit for the victory at Saratoga, then blame for the defeat at Camden. Gates Avenue in Brooklyn has his last name. Horatio Street in Manhattan has his first.",
+   [
+    "village"
+   ]
+  ],
+  [
+   "Older than the subway",
+   "Trains have stopped here since May 13, 1885, 19 years before the first subway opened. At first this was the last stop on the Lexington Avenue line, Brooklyn’s first elevated railroad. Steam engines pulled the trains. The tracks and station were completely rebuilt between 1916 and 1918.",
+   [
+    "wiki",
+    "lex",
+    "nycsubway",
+    "irt"
+   ]
+  ],
+  [
+   "The missing line",
+   "The Lexington Avenue line stopped running on October 13, 1950. It used to split off from Broadway just past this station, toward Kosciuszko Street. Some of the steel that held up the junction is still there, where the J train crosses Lexington Avenue.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ],
+  [
+   "The train in the glass",
+   "The bright glass panels here are Dream Train, made by Chris Wade Robinson in 2002. The 16 panels show scenes of people and trains moving through the city. The artist, a native New Yorker, based them on a lifetime of riding the subway.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "village": [
+   "Village Preservation, street name origins",
+   "https://www.villagepreservation.org/2019/04/08/the-origins-of-greenwich-village-historic-district-street-names-part-1"
+  ],
+  "wiki": [
+   "Wikipedia, Gates Avenue station",
+   "https://en.wikipedia.org/wiki/Gates_Avenue_station"
+  ],
+  "lex": [
+   "Forgotten New York, Lexington Avenue El",
+   "https://forgotten-ny.com/2012/11/lexington-avenue-el-brooklyn"
+  ],
+  "nycsubway": [
+   "nycsubway.org, BMT Nassau Street-Jamaica Line",
+   "https://www.nycsubway.org/wiki/BMT_Nassau_Street-Jamaica_Line"
+  ],
+  "irt": [
+   "Wikipedia, Clark Street station, on the first subway",
+   "https://en.wikipedia.org/wiki/Clark_Street_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Dream Train",
+   "https://mta.info/agency/arts-design/collection/dream-train"
+  ]
+ }
+}

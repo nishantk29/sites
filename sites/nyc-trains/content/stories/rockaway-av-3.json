@@ -1,0 +1,57 @@
+{
+ "id": "sub:253",
+ "story": [
+  [
+   "The name",
+   "Rockaway Avenue once led south toward the ferries for the Rockaway peninsula. The peninsula is named for the Rockaway people. Their name is thought to come from a word meaning “sandy land”.",
+   [
+    "fny",
+    "names"
+   ]
+  ],
+  [
+   "Too wet to dig",
+   "Farther west, the 3 runs underground. Here it runs on steel above Livonia Avenue. The ground in this part of Brooklyn sits just above the water table, so a tunnel would have cost too much. The station opened on November 22, 1920.",
+   [
+    "wiki",
+    "mta"
+   ]
+  ],
+  [
+   "The short platforms",
+   "The platforms were once too short for the trains. In a ten-car train, the doors of the last car could not open here. The city announced in November 1949 that it would make them longer.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Proverbs in steel",
+   "The steel panels carry sayings from the countries that many neighbors came from. One reads, “When spider webs unite they can tie up a lion.” Béatrice Lebreton chose them and drew a picture for each. The work, Wisdom Along the Way, dates from 2017.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Canarsie 2026",
+   "https://forgotten-ny.com/2026/06/canarsie-2026"
+  ],
+  "names": [
+   "Names, journal of the American Name Society, Indian and Dutch names of Brooklyn",
+   "https://ans-names.pitt.edu/ans/article/download/705/704/1412"
+  ],
+  "wiki": [
+   "Wikipedia, Rockaway Avenue station (IRT New Lots Line)",
+   "https://en.wikipedia.org/wiki/Rockaway_Avenue_station_(IRT_New_Lots_Line)"
+  ],
+  "mta": [
+   "MTA, 3 train line map",
+   "https://www.mta.info/maps/subway-line-maps/3-line"
+  ],
+  "art": [
+   "MTA Arts & Design, Wisdom Along the Way",
+   "https://mta.info/agency/arts-design/collection/wisdom-along-way"
+  ]
+ }
+}

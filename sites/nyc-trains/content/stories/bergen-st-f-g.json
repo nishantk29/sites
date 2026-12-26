@@ -1,0 +1,51 @@
+{
+ "id": "sub:F20",
+ "story": [
+  [
+   "The closed level",
+   "There are two more platforms under your feet. They were built with the station in 1933, for express trains, but had regular service only from 1968 to 1976. The big metal doors on the platforms hide the stairs down to them.",
+   [
+    "brennan",
+    "untapped"
+   ]
+  ],
+  [
+   "Why it stayed shut",
+   "The station was renovated in 1991 and 1992, and the work wrecked the lower level. All its wall tiles were taken off. Then, in March 1999, a fire burned out a signal room. The room was rebuilt in 2008. A few express trains use the lower tracks again since 2019, but they do not stop.",
+   [
+    "brennan",
+    "mta",
+    "wiki"
+   ]
+  ],
+  [
+   "The name",
+   "The Bergens were one of Brooklyn’s most important early families. Hans Hansen Bergen grew up in Bergen, Norway, and moved here in 1633, when New York was still New Amsterdam. His descendants owned a lot of land in Brooklyn, and the street took their name.",
+   [
+    "brown"
+   ]
+  ]
+ ],
+ "sources": {
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations",
+   "https://www.columbia.edu/~brennan/abandoned/bergenst.html"
+  ],
+  "untapped": [
+   "Untapped New York, 5 Abandoned Brooklyn Subway Stations",
+   "https://www.untappedcities.com/abandoned-brooklyn-subway-stations/"
+  ],
+  "mta": [
+   "MTA, F Express Study",
+   "https://www.mta.info/document/10191"
+  ],
+  "wiki": [
+   "Wikipedia, Bergen Street station (Culver Line)",
+   "https://en.wikipedia.org/wiki/Bergen_Street_station_(IND_Culver_Line)"
+  ],
+  "brown": [
+   "Brownstoner, Brooklyn street names",
+   "https://www.brownstoner.com/history/brooklyn-street-name-history-bergen-street-carroll-hoyt-smith-lincoln-place"
+  ]
+ }
+}

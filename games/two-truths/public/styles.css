@@ -1,12 +1,12 @@
-/* Two Truths on the Game Night look: warm paper, ink type, 3px ink outlines, 4px corners, hard offset shadows, Geist only.
-   family.css is linked first and brings the Geist face; these are the game's per-site values. The accent is the game's
+/* Two Truths on the Game Night look: warm paper, ink type, 3px ink outlines, 4px corners, hard offset shadows, Rubik only.
+   family.css is linked first and brings the Rubik face; these are the game's per-site values. The accent is the game's
    green: it fills the one primary button and the one hero surface (always with the ink outline), never text.
    --f-line is the family outline colour for outlined buttons; it is ink here. Dark follows the system. Every text pair
    stays at 4.5:1 or better and every outline at 3:1 (test/design.test.js computes them). */
 :root{
   --f-accent:#8A9A2A;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Geist",system-ui,sans-serif;
+  --f-display-font:"Gochi Hand","Rubik",system-ui,sans-serif;
   --f-bg:#EBF7F1;
   --f-ink:#113222;
   --f-line:#113222;
@@ -94,13 +94,9 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 }
 @media (orientation:landscape) and (max-height:36rem){
   .prompt-card{min-height:8rem}
-  .timer{padding:0}
+  .prompt-card{padding:var(--f-s4)}
 }
 
-/* a short phone: the prompt card gives up height so Start the timer stays on screen */
-@media (max-height:44rem) and (orientation:portrait){
-  .prompt-card{min-height:12rem}
-}
 
 /* setup */
 .name-row{display:grid;gap:var(--f-s1)}
@@ -130,17 +126,55 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 
 /* play */
 .round-count{margin:0;font-size:var(--f-fs-sm);color:var(--f-ink);font-weight:700}
-.timer{display:grid;gap:var(--f-s4);text-align:center;padding:var(--f-s6) 0}
 .clock{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-3xl);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.track{background:color-mix(in srgb,var(--f-ink) 12%,transparent);height:var(--f-s5);border:0;border-radius:var(--f-r-inset);overflow:hidden}
-.fill{height:100%;background:var(--f-ink);transform-origin:left center}
+.track{background:color-mix(in srgb,var(--f-on-accent) 22%,transparent);height:var(--f-s5);border:0;border-radius:var(--f-r-inset);overflow:hidden}
+.fill{height:100%;background:var(--f-on-accent);transform-origin:left center}
 
 /* the prompt card is the one hero surface on a play screen, and the one animated thing: it slides in once per round */
-.prompt-card{display:grid;align-content:center;gap:var(--f-s3);min-height:min(48svh,22rem);padding:var(--f-s5);background:var(--f-accent);color:var(--f-on-accent);border:0;border-radius:var(--f-r-inset);box-shadow:none;margin:0 var(--f-shadow-x) var(--f-shadow-x) 0}
+.prompt-card{position:relative;display:grid;align-content:center;gap:var(--f-s3);min-height:min(48svh,24rem);padding:var(--f-s5);background:var(--f-accent);color:var(--f-on-accent);border:0;border-radius:var(--f-r-inset);box-shadow:none;margin:0 var(--f-shadow-x) var(--f-shadow-x) 0}
 .prompt-card.deal{animation:deal var(--f-dur-med) var(--f-ease) both}
 @keyframes deal{from{opacity:0;transform:translateY(var(--f-s5))}to{opacity:1;transform:none}}
+.card-art{align-self:end;justify-self:end;height:clamp(4rem,14svh,9rem);width:auto;aspect-ratio:106/88}
+/* the same card holds the clock, so the prompt stays in view while people ask */
+.timer .clock{text-align:left}
+/* on an upright phone the card runs from edge to edge */
+@media (max-width:59.99rem) and (orientation:portrait){
+  .f-wrap--play .f-pane--lead{display:flex;flex-direction:column}
+  .f-wrap--play .prompt-card{align-self:center;width:calc(100vw + var(--f-s2));padding-inline:calc(var(--f-s4) + var(--f-s1));margin:0}
+}
+#app{overflow-x:clip}
+/* beside the card, the buttons sit at its foot; beside a list they follow it */
+@media (min-width:60rem),(orientation:landscape) and (min-width:36rem) and (max-height:36rem){
+  .f-wrap--play .spacer{display:none}
+  .f-wrap--play:has(.prompt-card) .f-pane--lead{display:flex;flex-direction:column}
+  .f-wrap--play .prompt-card{flex:1;margin:0}
+  .f-wrap--play:has(.prompt-card) .f-pane--side{justify-content:flex-end}
+}
+/* the vote keeps the card in sight where there is room for it */
+.prompt-card.is-still{min-height:0}
+@media (max-height:44rem) and (orientation:portrait){.prompt-card.is-still{display:none}}
+/* the winners' blocks */
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:var(--f-s2);max-width:30rem;width:100%;padding-top:var(--f-s4)}
+.podium__name{font-weight:700;text-align:center;overflow-wrap:anywhere;padding-bottom:var(--f-s2)}
+.podium__block{display:grid;justify-items:center;align-content:start;padding-top:var(--f-s3);height:5rem;background:var(--f-ink);color:var(--f-bg);font-weight:900;font-size:var(--f-fs-xl);line-height:1;border-radius:var(--f-r-inset)}
+.podium__spot--2 .podium__block{height:7.5rem}
+.podium__spot--1 .podium__block{height:11rem;background:var(--f-accent);color:var(--f-on-accent);font-size:var(--f-fs-3xl)}
 .card-kicker{margin:0;font-size:var(--f-fs-sm);font-weight:700}
 .card-text{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-2xl);line-height:1.1;letter-spacing:-.025em;overflow-wrap:anywhere}
+
+/* a short phone: the prompt card gives up height so Start the timer stays on screen */
+@media (max-height:44rem) and (orientation:portrait){
+  .prompt-card{min-height:10rem;padding-block:var(--f-s4) var(--f-s3);gap:var(--f-s2)}
+  .card-text{font-size:var(--f-fs-xl)}
+  .card-art{height:3.5rem}
+  .f-wrap--play{gap:var(--f-s3);padding-top:var(--f-s3)}
+  .f-wrap--play .bottom{grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr))}
+}
+
+@media (orientation:landscape) and (max-height:36rem){
+  .card-text{font-size:var(--f-fs-xl)}
+  .card-art{display:none}
+}
 
 /* results and standings: plain ruled lists, not cards */
 .list{list-style:none;margin:0;padding:0;display:grid}
@@ -164,3 +198,6 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 
 /* The table look: Two Truths wears a pine green at the top and the foot (table.css). */
 body.f-std{--f-band:#224434}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Gochi Hand";src:url("/fonts/gochi-hand.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

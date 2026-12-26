@@ -15,17 +15,27 @@ page({
 <div class="theatre">
 <div class="title"><h1>Cannae</h1><p>Southern Italy, summer 216 BC. The strategy: surround them.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A floor mosaic of the battlefield seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A floor mosaic of the battlefield, with two armies of small mosaic figures standing up from it and fighting. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving mosaic. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 6</p>
   <h2 id="title">Two armies</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>Summer 216 BC.</strong> A flat plain beside the river Aufidus, in southern Italy.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--red"></i><span><strong>Red:</strong> Rome and its allies, about 86,000 men.</span></li>
+      <li><i class="k k--purple"></i><span><strong>Purple:</strong> Hannibal’s Spaniards and Gauls, in the middle.</span></li>
+      <li><i class="k k--teal"></i><span><strong>Teal:</strong> his Africans and horsemen, on the ends. He has about 50,000 in all.</span></li>
+    </ul>
+    <p class="opening__why">It is one of the worst defeats Rome ever suffered, and armies have studied it ever since.</p>
+  </div>
   <dl class="lesson">
     <div><dt>Hannibal wants</dt><dd id="hannibal">Look weak in the middle, so Rome attacks there.</dd></div>
     <div><dt>Rome wants</dt><dd id="rome">Break the thin middle with a deep block of men.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> the middle of Hannibal’s line. It bends back on purpose, while the Africans wait on both ends.</p>
   <p class="lesson__why" id="why">Hannibal had fewer men. He needed the Romans packed tight, so they could not use their numbers.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: let the enemy push into the middle of you, then close in from the sides and from behind.</p>
@@ -53,7 +63,7 @@ page({
 <div class="prose">
 <aside class="prose__side">
 <h2>Reading the picture</h2>
-<p>One figure stands for about <span id="scale">200</span> soldiers. A figure that breaks into loose grey stones has fallen. North is at the top, so Rome starts above, facing south, and Hannibal starts below.</p>
+<p>One figure stands for about <span id="scale">200</span> soldiers. A figure that lies down and turns grey has fallen. The view looks north, so Rome starts on the far side, facing south, and Hannibal starts on the near side.</p>
 <ul class="key">
   <li><i class="k k--red"></i><span>Red shields: Rome and its allies</span></li>
   <li><i class="k k--purple"></i><span>Purple and ochre: Spaniards and Gauls</span></li>
@@ -98,8 +108,9 @@ page({
 </ul>
 <h2>About the art</h2>
 <ul class="points">
-  <li><strong>What it is.</strong> The mosaic is our own design in the Roman manner. It is <em>not</em> a picture that survives from the battle.</li>
+  <li><strong>What it is.</strong> The mosaic is our own design in the Roman manner, though no Roman floor has figures that stand up from it. It is <em>not</em> a picture that survives from the battle.</li>
   <li><strong>Why a mosaic.</strong> Laid-stone floors were only beginning to appear in Italy around that time, and the best-known Roman battle mosaic, the <a href="https://smarthistory.org/alexander-mosaic-from-the-house-of-the-faun-pompeii">Alexander Mosaic from Pompeii</a>, was made about 100 years later. So Hannibal is shown here in the art of the people who eventually beat Carthage.</li>
+  <li><strong>The floor that moves.</strong> As the ring closes, the floor lays itself again, and its stones slide from straight rows into a circle. The striped band shows the ring closing. It is not a thing that stood on the field.</li>
   <li><strong>The clothing.</strong> The clothing follows Polybius where he describes it: Spaniards in linen with purple borders, Gauls bare to the waist, Africans carrying captured Roman arms. The other colours are chosen so the sides are easy to tell apart.</li>
   <li><strong>The lettering.</strong> The names in the floor use the letter shapes of Roman inscriptions, set in smaller stones the way a mosaic maker set fine detail.</li>
 </ul>

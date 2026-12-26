@@ -1,0 +1,41 @@
+{
+ "id": "sub:F38",
+ "story": [
+  [
+   "A year at the end",
+   "Avenue X opened at noon on May 10, 1919, and it was the last stop. The tracks to Coney Island were not ready. They opened on May 1, 1920, and trains then ran all the way there.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "The last stop again",
+   "The station had a second turn as a terminal. From September 2002 to May 2004 the big station at Coney Island was closed for rebuilding, and trains ended here. An extra staircase took riders down to a shuttle bus.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Maps in ink",
+   "Six drawings in blue and white glass line the platforms. Derek Lerner drew them in ink in 2017. He began with maps, satellite pictures and the path of the F train through the city.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Avenue X station",
+   "https://en.wikipedia.org/wiki/Avenue_X_station"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Culver Line",
+   "http://www.nycsubway.org/wiki/BMT_Culver_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, AVEX1-6(station)",
+   "https://mta.info/agency/arts-design/collection/avex1-6-station"
+  ]
+ }
+}

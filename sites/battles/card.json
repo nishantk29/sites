@@ -1,0 +1,18 @@
+{
+  "name": "Battles",
+  "desc": "Ten famous fights, and the move that won each one.",
+  "descFrom": "public/index.html",
+  "css": "public/css/home.css",
+  "colours": {
+    "tint": "#07050a",
+    "ink": "#f6ead6",
+    "mark": "#ffd27c"
+  },
+  "font": "--battle-font",
+  "weight": 400,
+  "art": {
+    "still": "public/art/card.webp",
+    "motion": "public/art/card.js",
+    "alt": "A mosaic of the Romans surrounded at Cannae"
+  }
+}

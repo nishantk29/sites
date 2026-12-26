@@ -1,0 +1,36 @@
+export default {
+  slug: 'pressure-cooker',
+  name: 'a pressure cooker',
+  title: 'Pressure cooker',
+  group: 'kitchen',
+  categories: ['Multi-Cooker', 'Pressure Cooker'],
+  label: 'An electric pressure cooker stacked apart: lid, steam valve, sealing ring, inner pot, heating plate and base.',
+  lead: 'Water in an open pot never gets hotter than its boiling point. Lock the steam in and it can reach about 250°F (121°C), so beans and tough meat cook much faster.',
+  steps: [
+    ['Lid', 'Twists under the rim of the base to lock. The small pin near the front floats up when pressure builds and stops the lid from turning. Wait until it drops before you open it.'],
+    ['Steam valve', 'Turned to seal, it keeps the steam in. Turned to vent, it lets the steam out in a rush. Keep your hands and face away from the top.'],
+    ['Sealing ring', 'A loop of silicone inside the lid. The steam pushes it against the rim, so more pressure means a tighter seal. It also holds on to smells, and many cooks keep a second one for desserts.'],
+    ['Inner pot', 'Stainless steel, and it lifts out to wash. The lines inside show how full it is. It needs some thin liquid, because that is what turns to steam.'],
+    ['Heating plate', 'An electric heater under the pot. The button in the middle is a sensor that feels how hot the pot is.'],
+    ['Base', 'The controls read the sensors and switch the heater on and off. Once the pressure is right it needs only short bursts of heat.'],
+  ],
+  wrong: 'If it goes wrong',
+  fixes: [
+    ['Steam leaks from the sides', 'Let the pressure out first. Then check that the ring sits flat all the way round and has no cracks or food on it.', 3],
+    ['It says burn', 'Food has stuck, or there is too little liquid. Turn it off, let the steam out, scrape the bottom of the pot and add water or stock.', 4],
+    ['The lid will not open', 'There is still pressure inside, so never force it. Turn the valve to vent and wait for the pin to drop.', 1],
+  ],
+  history: [
+    ['1679', 'Denis Papin showed his "digester" in London, a sealed iron pot that softened bones. He added a valve with a weight on it, which lifted before the pot could burst.'],
+    ['1939', 'National Presto showed a cooker shaped like a saucepan at the New York World\'s Fair. A twist of the lid shut it, with no clamps.'],
+    ['2010', 'Robert Wang\'s Instant Pot went on sale. It put a pressure cooker, a slow cooker and a rice cooker in one pot run by a small computer.'],
+  ],
+  others: 'A stovetop pressure cooker does the same job with no electronics: you turn down the burner yourself when it hisses. A slow cooker has a loose lid and builds no pressure. An air fryer lid is a fan and a heater, for browning.',
+  sources: [
+    ['Modernist Cuisine: how pressure cookers work', 'https://modernistcuisine.com/mc/how-pressure-cookers-work/'],
+    ['Digital Trends: Instant Pot problems and fixes', 'https://www.digitaltrends.com/home/common-instant-pot-problems-and-how-to-fix-them'],
+    ['Linda Hall Library: Denis Papin', 'https://www.lindahall.org/about/news/scientist-of-the-day/denis-papin'],
+    ['National Presto: company history', 'https://www.gopresto.com/information/history.php'],
+    ['CNBC: how Instant Pot found its following', 'https://www.cnbc.com/2018/11/26/how-instant-pot-became-a-kitchen-appliance-with-a-cult-following.html'],
+  ],
+};

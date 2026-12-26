@@ -55,19 +55,22 @@ export function makeAudio(store = db) {
   };
 }
 
-// A 60 Hz fixed-timestep loop: step() runs in whole 1/60 s ticks whatever the display rate, draw() once per frame.
+// A 60 Hz fixed-timestep loop: step() runs in whole 1/60 s ticks whatever the display rate, draw(part) once per frame, where
+// part (0 to 1) is how far the screen is into the next tick, for games that place fast things between ticks.
 // It only runs while started, so a paused or finished game costs nothing.
 export function createLoop({ step, draw, raf = (f) => requestAnimationFrame(f), caf = (i) => cancelAnimationFrame(i), now = () => performance.now() }) {
   const dt = 1000 / 60;
   let id = 0, last = 0, acc = 0, running = false;
   const frame = (t) => {
     if (!running) return;
-    acc += Math.min(t - last, 100);
+    // a 60 Hz screen's frames wobble by a fraction of a millisecond; counting each as exactly one step keeps motion even
+    const gap = Math.min(t - last, 100);
+    acc += Math.abs(gap - dt) < 2 ? dt : gap;
     last = t;
     let n = 0;
-    while (acc >= dt && n < 5) { step(); acc -= dt; n++; }
+    while (acc >= dt - 0.01 && n < 5) { step(); acc = Math.max(0, acc - dt); n++; }
     if (n === 5) acc = 0;
-    draw();
+    draw(acc / dt);
     id = raf(frame);
   };
   return {
@@ -81,7 +84,7 @@ export const calmMotion = () => !!(globalThis.matchMedia && matchMedia('(prefers
 
 // Text helper used inside playfields.
 export function label(c, text, x, y, { size = 15, color = PAL.paper, align = 'left', weight = 700 } = {}) {
-  c.font = `${weight} ${size}px Geist, system-ui, sans-serif`;
+  c.font = `${weight} ${size}px Rubik, system-ui, sans-serif`;
   c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = color;
   c.fillText(text, x, y);
 }

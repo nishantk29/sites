@@ -16,28 +16,33 @@ function drawing(c, w, h) {
   barrel(w * 0.17, 30, 205); for (let i = 1; i < 6; i++) ring(w * 0.17 + 30, 205 - i * 33, 0.42, '#fff', 3.5);
   c.restore();
 }
-function page(right) {
+function page(right, art) {
   return canvasTexture(1024, Math.round(1024 * PH / PW), (c, w, h) => {
     c.fillStyle = '#ffffff'; c.fillRect(0, 0, w, h);
     c.fillStyle = '#161616'; c.textBaseline = 'alphabetic';
-    if (right) {
-      c.font = '700 74px "Familjen Grotesk", sans-serif'; c.fillText('Parts', 90, 150);
+    if (right && art) {
+      // the drawing from the Manuals site itself
+      const aw = w - 120, ah = aw * art.height / art.width;
+      for (const [dx, dy] of [[0, 0], [2.5, 0], [0, 2.5], [2.5, 2.5]]) c.drawImage(art, 60 + dx, h * 0.45 - ah / 2 + dy, aw, ah); // its fine lines, heavy enough to read on a turned page
+      c.fillStyle = '#5d5c58'; [0.82, 0.86, 0.9].forEach((y, i) => c.fillRect(90, y * h, w * (0.8 - i * 0.14), 13));
+    } else if (right) {
+      c.font = '700 74px "Gabarito", sans-serif'; c.fillText('Parts', 90, 150);
       drawing(c, w, h);
-      c.font = '700 44px "Familjen Grotesk", sans-serif'; [[0.15, 0.72, '1'], [0.33, 0.74, '2'], [0.62, 0.66, '3'], [0.86, 0.53, '4']].forEach(([x, y, n]) => { c.lineWidth = 4; c.beginPath(); c.arc(x * w, y * h, 38, 0, 7); c.stroke(); c.textAlign = 'center'; c.fillText(n, x * w, y * h + 15); });
+      c.font = '700 44px "Gabarito", sans-serif'; [[0.15, 0.72, '1'], [0.33, 0.74, '2'], [0.62, 0.66, '3'], [0.86, 0.53, '4']].forEach(([x, y, n]) => { c.lineWidth = 4; c.beginPath(); c.arc(x * w, y * h, 38, 0, 7); c.stroke(); c.textAlign = 'center'; c.fillText(n, x * w, y * h + 15); });
       c.textAlign = 'left'; c.fillStyle = '#5d5c58'; [0.82, 0.86, 0.9].forEach((y, i) => c.fillRect(90, y * h, w * (0.8 - i * 0.14), 13));
       c.fillStyle = '#161616'; c.fillText('7', w - 120, h - 66);
     } else {
-      c.font = '700 74px "Familjen Grotesk", sans-serif'; c.fillText('Before you start', 90, 150);
+      c.font = '700 74px "Gabarito", sans-serif'; c.fillText('Before you start', 90, 150);
       c.fillStyle = '#ffdf3d'; c.fillRect(90, 210, w - 180, 210); c.fillStyle = '#161616'; c.beginPath(); c.moveTo(190, 250); c.lineTo(260, 375); c.lineTo(120, 375); c.fill(); c.fillStyle = '#ffdf3d'; c.fillRect(184, 290, 12, 45); c.fillRect(184, 345, 12, 12);
       c.fillStyle = '#161616'; c.fillRect(310, 272, w - 480, 15); c.fillRect(310, 312, w - 520, 15); c.fillRect(310, 352, w - 600, 15);
       c.fillStyle = '#5d5c58'; for (let i = 0; i < 17; i++) c.fillRect(90, 500 + i * 46, (w - 180) * (i % 5 === 4 ? 0.55 : 0.9 + (i * 13 % 10) / 100), 13);
-      c.fillStyle = '#161616'; c.font = '700 44px "Familjen Grotesk", sans-serif'; c.fillText('6', 90, h - 66);
+      c.fillStyle = '#161616'; c.font = '700 44px "Gabarito", sans-serif'; c.fillText('6', 90, h - 66);
     }
   });
 }
-export function booklet() {
+export function booklet({ art } = {}) {
   const g = new THREE.Group(), book = new THREE.Group();
-  const paper = (map) => new THREE.MeshStandardMaterial({ map, color: '#e6e9ec', roughness: 0.85 }), L = paper(page(false)), Rr = paper(page(true));
+  const paper = (map) => new THREE.MeshStandardMaterial({ map, color: '#e6e9ec', roughness: 0.85 }), L = paper(page(false)), Rr = paper(page(true, art));
   const cover = std('#16171a', { roughness: 0.55 });
   // each half is a stack of leaves that swells near the fold; edges stay flat
   const lift = (u) => 0.13 * Math.sin(Math.PI * Math.min(1, u * 1.15 + 0.06)) ** 0.8 * (1 - u * 0.55);

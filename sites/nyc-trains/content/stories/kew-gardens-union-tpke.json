@@ -1,0 +1,47 @@
+{
+ "id": "sub:F06",
+ "story": [
+  [
+   "The name",
+   "Kew Gardens is named after the famous botanical gardens in London. The Man family began building the neighborhood around 1910, on land that had been a golf course. They called it Kew at first and soon added Gardens.",
+   [
+    "parks",
+    "brown"
+   ]
+  ],
+  [
+   "The last stop",
+   "This was the last stop when it opened on December 31, 1936. Mayor Fiorello La Guardia worked a train’s brake handle to mark the day. Stations farther east opened in 1937. New apartment buildings went up along Queens Boulevard.",
+   [
+    "qchron",
+    "wiki"
+   ]
+  ],
+  [
+   "A highway through it",
+   "A road cuts the station’s upper level in two. Union Turnpike and the Jackie Robinson Parkway run under Queens Boulevard but above the trains, so there is a separate entrance hall on each side. Cars once dropped riders at doors in the underpass.",
+   [
+    "wiki",
+    "qchron"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Sobelsohn Playground historical sign",
+   "https://www.nycgovparks.org/parks/forest-park/highlights/12709"
+  ],
+  "brown": [
+   "Brownstoner, Queenswalk: The Homestead Apartments, 2014",
+   "https://www.brownstoner.com/history/queenswalk-the-homestead-apartments-in-beautiful-kew-gardens"
+  ],
+  "qchron": [
+   "Queens Chronicle, on the station’s history, 2009",
+   "https://www.qchron.com/qboro/i_have_often_walked/next-stop-since-36-kew-gdns--union-tpke/article_4805d843-f810-5d47-8d10-879b00d223a6.html"
+  ],
+  "wiki": [
+   "Wikipedia, Kew Gardens-Union Turnpike station",
+   "https://en.wikipedia.org/wiki/Kew_Gardens%E2%80%93Union_Turnpike_station"
+  ]
+ }
+}

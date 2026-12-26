@@ -3,7 +3,7 @@
   "entries": [
     {
       "id": "R-001",
-      "rule": "Header: app logo and name on the left, linking to the app home",
+      "rule": "Header: the app's name on the left in its own lettering, linking to the app home (no logo in the bar, owner 2026-12-25)",
       "source": "design standard (Page shell)",
       "scope": "all",
       "check": "scripts/site-chrome.test.mjs",
@@ -255,8 +255,8 @@
     },
     {
       "id": "R-029",
-      "rule": "Every logo is a full-bleed dark-safe tile with enough glyph contrast",
-      "source": "design standard (Logo tile)",
+      "rule": "Every logo is dark-safe: a site or game draws a mark with nothing behind it (see the ledger entry on marks), and an app that still has a tile keeps enough glyph contrast",
+      "source": "design standard (Logo)",
       "scope": "all",
       "check": "scripts/logo-tiles.test.mjs",
       "status": "enforced",
@@ -615,7 +615,7 @@
     },
     {
       "id": "R-070",
-      "rule": "On every app's home, help and credits page the header, the page content and the footer share one left edge and one right edge (logo, Credits and content left; help icon, Made by hatethespurs and content right), identical in every app and within 1px, and the logo is one 32px tile with the same ring, corners and gap to its title everywhere.",
+      "rule": "On every app's home, help and credits page the header, the page content and the footer share one left edge and one right edge (the name, Credits and content left; help icon, Made by hatethespurs and content right), identical in every app and within 1px, and the logo is one 32px tile with the same ring, corners and gap to its title everywhere.",
       "source": "owner ask 2026-12-13 (why is the logo misaligned and inconsistent)",
       "scope": "all",
       "check": "scripts/header-align.e2e.mjs",
@@ -1290,7 +1290,7 @@
     },
     {
       "id": "R-145",
-      "rule": "The top bar is one row: logo, name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
+      "rule": "The top bar is one row: the name and one menu button holding Home, the family link, light or dark and help; the footer is one short band",
       "source": "owner ask 2026-12-22",
       "scope": "all",
       "check": "scripts/foundation-check.mjs",
@@ -1353,7 +1353,7 @@
     },
     {
       "id": "R-152",
-      "rule": "Every app, game and site wears one header: a 56px bar, the same logo tile and menu button in the same place, and a menu of Home, the family link, light/dark and help; only colour and font differ",
+      "rule": "Every app, game and site wears one header: a 56px bar, the name and menu button in the same place, no logo, and a menu of Home, the family link, light/dark and help; only colour and font differ",
       "source": "owner ask 2026-12-23",
       "scope": "all",
       "check": "scripts/header-consistency.test.mjs",
@@ -1690,6 +1690,771 @@
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "games/hub/test/filter.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-190",
+      "rule": "Policy Receipts becomes a guide to how New York City is governed and what each of the mayor's policies would take, with no scoreboard, every statement sourced and dated; the live tracker stays until the owner approves a preview",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-191",
+      "rule": "The New York government guide is named City Hall Explained (not Upstream; at cityhall.hatethespurs.com, with receipts and promises forwarding there) and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
+      "source": "owner choice 2026-12-24",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-192",
+      "rule": "The homepage shows City Hall Explained by its name, with its own river and gates and the size of its guide, and no promise scorecard",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-193",
+      "rule": "The Arcade's front page: the brick wall, blocks, line and ball in the lead picture can be thrown and knocked over; the still stays for reduced motion, data saving and slow graphics",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/arcade/test/pieces.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-194",
+      "rule": "Reelmap's front page is a cinema marquee whose letters spell the answer, with a still when graphics are slow or movement is reduced",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/reelmap/test/letters.test.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-195",
+      "rule": "A full-colour illustrated logo may skip the 3:1 glyph-on-tile check only when it is listed in scripts/logo-illustrated.json with the owner's approval and a reason; it still needs a tile and the dark-ground check",
+      "source": "owner approval 2026-12-24",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-196",
+      "rule": "Every page is looked at on small and large iPhone, iPad and laptop, in WebKit and Chromium, light and dark, with nothing cut off or overlapping and the next button visible without scrolling",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/layout-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-197",
+      "rule": "A game's first button is on the first screen of a small iPhone with Safari's bars showing, and nothing covers it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/first-screen.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-198",
+      "rule": "Battles: each battle page opens with when and where, who is fighting (a colour chip for each side), why it matters, what each side wants and what to watch for, in a hundred words or fewer. All ten pages have it.",
+      "source": "owner ask 2026-12-24 12:39 pm ET",
+      "scope": "all",
+      "check": "sites/battles/test/opening.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-199",
+      "rule": "In every game the button you need next is on the phone screen without scrolling: score screens and room lobbies pin it, and front pages show every way to start",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/card-table/test/pinned-next.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-200",
+      "rule": "Every site and game follows the device's light or dark setting by itself, changes while open, and the browser bar takes the top bar's colour; a tap on the sun/moon button that matches the device goes back to automatic.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-201",
+      "rule": "Battles: each battle's animation is lifted toward the craft of its front-page plate (weight in the movement, terrain and weather that matter, clear key moments, smooth on a phone, a still for reduced motion).",
+      "source": "owner ask 2026-12-24 12:39 pm ET",
+      "scope": "all",
+      "check": null,
+      "status": "manual",
+      "note": "Done in all ten battles. Tests hold the movement to the ground covered and the dead to where they fell; how good it looks is judged by eye, at phone and laptop size."
+    },
+    {
+      "id": "R-202",
+      "rule": "Every site can be read in the 50 most spoken languages; one site is previewed before the rest",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/i18n.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-203",
+      "rule": "Translated pages keep each site's own fonts where they cover the script, otherwise the closest free match at matching weights and sizes, loading only the script shown",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/i18n.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-204",
+      "rule": "A translated page that no native speaker has read says so, and links to the English",
+      "source": "coordinator relay of owner release ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/battles/test/i18n.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-205",
+      "rule": "Manuals explains how each kind of device works: one explainer per kind, linked from every model of that kind, in the site's ink style with real sources",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/how.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-206",
+      "rule": "Power shows who works with whom on the grid, step by step, for a heatwave, a storm, a price rise and a new plant",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/grid.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-207",
+      "rule": "Power explains which plants run each hour and why, with a working picture of the queue, prices by place and the market rules, every figure sourced",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/dispatch.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-208",
+      "rule": "Power shows who works with whom on the grid, step by step, for a heatwave, a storm, a price rise and a new plant",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/grid.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-209",
+      "rule": "Power shows what makes US electricity by year and the technologies coming next, each with its status, source and date",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/mix-loan.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-210",
+      "rule": "Power explains who invests in power plants, what the cost of money does to the price, and who promises to buy",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/mix-loan.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-211",
+      "rule": "Power has a searchable list of industry words in plain English, each linked to the page that shows it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/power/test/words.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-212",
+      "rule": "Every screen of every game is beautifully designed and smooth: a drawn picture of the game leads each screen, nothing cramped or cut off at four sizes in light and dark, and no frame gap over 50ms on a phone slowed 4x",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-213",
+      "rule": "Manuals has an explainer for one kind of device at a time (washing machine, refrigerator, dishwasher, television first), each with an inked drawing that comes apart, plain words and sources",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/how.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-214",
+      "rule": "Health Care site: pages are led by things to explore, the front page is a short map, one labelled example patient shows how each bill amount is worked out, plain layer first with a deeper layer to open",
+      "source": "owner ask 2026-12-23",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-215",
+      "rule": "Health Care site: its own art is a drawn X-ray of a hand with a broken wrist on the front page, with a still for reduced motion and no WebGL",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/health-care/test/xray.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-216",
+      "rule": "Over the Line (sites/over-the-line) answers a Premier League claim with yes, no or it depends, or says it cannot check it; the answers are checked by hand against the source data",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/over-the-line/test/claims.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-217",
+      "rule": "Over the Line lets the reader set how well they know football and how much detail they want, and shows time in a match in 15 minute parts",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-218",
+      "rule": "Phone Help: every fix is a moving picture checked against the maker's own help page with its date, no step erases the phone, and every language has every sentence",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-219",
+      "rule": "Phone Help: the search understands misspelled and mixed-language questions in every language it offers, and a question with no pictures leads to an AI app with the question ready to copy",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-220",
+      "rule": "Phone Help: every language uses one typeface family, and a page loads only the script it shows",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-221",
+      "rule": "Phone Help: a question about a scam, a link, an account or a password is not sent to a phone fix, every answer shows or links to a safety lesson, and the search is scored on questions it never learned from",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-222",
+      "rule": "Phone Help: once live, a question may go to Cloudflare to be matched by meaning (owner yes), with numbers, codes and addresses taken out first, a note beside the box that says so, nothing kept, and the search on the phone answering whenever that fails",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/meaning.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-223",
+      "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-224",
+      "rule": "Phone Help: matching by meaning stays off until it knows every answer and stays inside the free allowance",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/phone-help/test/meaning.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-225",
+      "rule": "Phone Help: every page in a translated language says that no native speaker has read it yet",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-226",
+      "rule": "No install pop-up on Game Night or any game",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/hub/test/buttons.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-227",
+      "rule": "In a room lobby on a small iPhone, the code, the QR and the first players are on the first screen; players are plain rows, not boxes",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "packages/rooms/test/rooms.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-228",
+      "rule": "Battles: each of the ten battles has one deciding moment, drawn a second time close up in the material of its picture on the home page. No two use the same material or trick; it comes from the battle's own units and clock, Next lands inside it, one sentence beside it says what it shows, and notes/moments.md records what was arranged.",
+      "source": "owner ask 2026-12-24 7:15 pm ET",
+      "scope": "all",
+      "check": "sites/battles/test/moment.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-229",
+      "rule": "NYC Trains learn pages: every fact about a train or station carries a source and a checked date, and a train is never presented as the actual one unless the live feed names it",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/learn.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-230",
+      "rule": "The homepage shows the Manuals library size live, never a number typed or built into the page.",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/sites-hub/test/build.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-231",
+      "rule": "The homepage shows each site from that site's own card (card.json): words, colours, type and art; a card that no longer matches its site fails the checks",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/site-cards.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-232",
+      "rule": "Trains, Reelmap, Battles and Power show their own moving art on their homepage screens, rebuilt when a site changes that art",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-233",
+      "rule": "Every site has an Arsenal surprise of its own: on Manuals, a search for Arsenal opens a hidden manual for the unbeaten season",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/manuals/test/football.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-234",
+      "rule": "Front Room: party games on one TV with every phone as the controller. A group joins by room code, plays any of its games to the end and plays again; a phone that drops out comes back to its seat.",
+      "source": "owner ask 2026-12-21, 2026-12-25",
+      "scope": "all",
+      "check": "games/front-room/test/e2e/party.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-235",
+      "rule": "Front Room: the TV is never sent a secret (a drawing's name, who said yes, who wrote an ending) before the reveal, and the room's clock ends each turn on time with every phone asleep.",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/front-room/test/room.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-236",
+      "rule": "Phone Help matches questions by meaning only inside Cloudflare's free allowance: a daily stop, counted in one database step, and nothing is sent when it can't be checked",
+      "source": "owner ask 2026-12-24",
+      "scope": "phone-help",
+      "check": "sites/phone-help/test/asked.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-237",
+      "rule": "Phone Help keeps every question asked, cleaned of private details, for 90 days, without who asked, and the page says so",
+      "source": "owner ask 2026-12-24",
+      "scope": "phone-help",
+      "check": "sites/phone-help/test/asked.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-238",
+      "rule": "Lines Down is a full original platform game: every level can be finished, every bulb and insulator reached, and progress is kept after a reload",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/lines-down/test/levels.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-239",
+      "rule": "Beeswax is a full original maze chase friends can play together: every floor can be finished, two or more can share a screen or use their own phones, and progress is kept after a reload",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/beeswax/test/floors.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-240",
+      "rule": "On the Hour is a full original running game: an ordinary player can finish every level, every door can be reached, and progress is kept after a reload",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/on-the-hour/test/levels.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-241",
+      "rule": "Wards is a full original top-down adventure: every lock's warden and labelled keys can be reached, a test player beats all twelve, and progress is kept after a reload",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/wards/test/locks-one.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-242",
+      "rule": "Early Round: an original cart racer with twelve tracks, 1 to 4 players on their own phones, hidden from Game Night until approved",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "games/early-round/test/tracks.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-243",
+      "rule": "Build a Dubai driving stretch first, after the five new games, drivable on phone and laptop",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/test/drive.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-244",
+      "rule": "Keep the driving game off the Game Night front page until the owner says",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/app.json",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-245",
+      "rule": "Leave the Burj Khalifa out of the driving game until the owner decides",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/right-of-way/test/data.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-246",
+      "rule": "Homepage pictures sit straight on their panel's colour: no frame, card edge or filled rectangle",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-247",
+      "rule": "Each homepage panel says which country or place its site covers where that matters; Health Care says United States only",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-248",
+      "rule": "Power's front page is one line of current: one cable runs from the magnet past every section to the wall socket, clear of the words, on phones and laptops",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/power/test/filings.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-249",
+      "rule": "Over the Line's page is one goal line from top to bottom, and pressing a claim rolls its ball short of the line, onto it or over it to match the answer",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/over-the-line/test/rows.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-250",
+      "rule": "Phone Help says near the top, and on its scam, email and country pages, that phone numbers and government services cover India and the UAE only",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-251",
+      "rule": "Phone Help looks and reads as if a person made it: pen drawings on one ground, no tiles or cards, no slogans, praise or repeated question openings",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": null,
+      "status": "gap",
+      "note": ""
+    },
+    {
+      "id": "R-252",
+      "rule": "Health Care says on every page that it covers the United States only, in the heading of each section page and at the end",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-253",
+      "rule": "Health Care explains in plain words first: only two charts on the site, each with a sentence on how to read it",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/health-care/test/pages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-254",
+      "rule": "Every battle page names the country or sea the battle was fought in, in the line under its title",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/battles/test/layout.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-255",
+      "rule": "Reelmap looks like the front of a cinema on every page: one fluted wall, services as light cases that light when picked, posters in the sign's red frames",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/reelmap/e2e/app.spec.ts",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-256",
+      "rule": "City Hall Explained says in its first lines that the river is a plan and each gate someone who has to agree; the compass egg sits away from the gate drawing",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-257",
+      "rule": "Sites with languages offer one picker in the footer and the side menu, not the header: each language in its own script, the visitor's own first, large tap targets, searchable, no flags or system dropdown",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/i18n-picker.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-258",
+      "rule": "US-focused sites (Health Care, City Hall Explained, NYC Trains, Power) are English only with no language picker; old translated addresses go to the English page and the translated files stay in the repo",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/power/test/i18n.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-259",
+      "rule": "Headings and short names never leave a single word alone on the last line; lines break where a person would pause",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/layout-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-260",
+      "rule": "A game's first button does something on tap, also where the browser refuses storage",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/home-buttons.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-261",
+      "rule": "Rooftops: New game can be reached and works from every state, and the game on the table stays saved until the new one is dealt",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/property-deal/test/e2e/new-game.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-262",
+      "rule": "Rooftops' address matches its name; the old address keeps working and saved games come along",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/property-deal/test/e2e/moved.e2e.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-263",
+      "rule": "NYC Trains: on the Map tab the map runs to the edges of the screen and down to the footer",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/e2e/browse.spec.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-264",
+      "rule": "Game Night's front page is one violet table top (lilac by day, deep violet at night) with the pieces out on it, not bands of colour",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "games/hub/test/design.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-265",
+      "rule": "Every homepage panel is drawn from the art its own site uses now: Phone Help's pen drawings, Game Night's own pieces",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/card-art.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-266",
+      "rule": "City Hall Explained draws each featured plan as it stands today: a gate is open only with a yes on record that links to its source, unconfirmed says so, tries look different, and the date checked is shown (data in sites/promise-tracker/data/guide/status.json)",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/promise-tracker/test/guide.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-267",
+      "rule": "Phone Help is the one site offered in as many languages as possible: added most spoken first, with button names checked on the makers' own pages, and a language that cannot be checked is left out",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-268",
+      "rule": "No top bar carries a logo: the name in the app's own lettering is the home link (44px tap target, on the page's left edge); the logo shows only in the tab, on the phone's home screen and in the homepage list",
+      "source": "owner ask 2026-12-25 (Do we even need the logo in the headers / Yes, take them out)",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-269",
+      "rule": "A site's or game's logo is a mark with a shape of its own: no square tile behind it; phone icons keep a full background in the app's colour",
+      "source": "owner ask 2026-12-25 (I dont like the square logos / I think we can do better)",
+      "scope": "all",
+      "check": "scripts/logo-tiles.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-270",
+      "rule": "The homepage is offered in the 20 most spoken languages, the 10 biggest Indian ones, Malayalam and Tagalog; no other site except Phone Help gets more",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "sites/sites-hub/test/languages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-271",
+      "rule": "Every game has its own self-hosted title face; all other game text is Rubik",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/design-standard-check.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-272",
+      "rule": "Glass header and footer on every site, a different kind of glass for each",
+      "source": "owner ask 2026-12-25",
+      "scope": "all",
+      "check": "scripts/glass.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-273",
+      "rule": "Pages and files are served without running a Worker, so a busy day cannot use up the free daily requests and take the sites down; only paths that need code run one",
+      "source": "outage 2026-12-25",
+      "scope": "all",
+      "check": "scripts/daily-limit.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-274",
+      "rule": "Battles, Midway: the reader stands among the crews on the decks, in a gun pit and beside the squadrons, everything at true size; aircraft, losses and hits in each picture match the battle's own record second by second, nothing pops in, and the page says where the reader stands",
+      "source": "owner ask 2026-12-24 7:15 pm ET",
+      "scope": "all",
+      "check": "sites/battles/test/midway-stages.test.mjs",
       "status": "enforced",
       "note": ""
     }

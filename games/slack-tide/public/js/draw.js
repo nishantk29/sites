@@ -27,14 +27,16 @@ export const named = (kinds) => {
 
 // The currents run towards the left: the first creature of each is at the front. Tapping the second takes two, and so
 // on. The last one in sight can't be reached yet; it is what moves up.
-export function currents(list, { max = 0, pick = null, onPick = null, gone = null } = {}) {
+// placed: how many of the picked ones already have a column; the next one to place stands out.
+export function currents(list, { max = 0, pick = null, placed = 0, onPick = null, gone = null } = {}) {
   return h('div', { class: 'sl-currents' }, list.map((kinds, c) =>
     h('ol', { class: `sl-current${gone === c ? ' sl-current--moved' : ''}`, 'aria-label': `Current ${c + 1}` }, kinds.slice(0, SHOWN).map((kind, i) => {
       const chosen = pick?.current === c && i < pick.count;
+      const state = !chosen ? '' : i < placed ? ' is-chosen is-placed' : i === placed ? ' is-chosen is-next' : ' is-chosen';
       const can = onPick && i < max;
       const label = i === 0 ? `Take the ${CREATURES[kind].name.toLowerCase()} from current ${c + 1}` : `Take ${named(kinds.slice(0, i + 1))} from current ${c + 1}`;
       return h('li', { class: i >= 3 ? 'sl-later' : '' },
-        can ? h('button', { type: 'button', class: `sl-take${chosen ? ' is-chosen' : ''}`, 'aria-label': label, 'aria-pressed': String(chosen), 'data-key': `c${c}-${i}`, onclick: () => onPick(c, i + 1) }, tile(kind))
+        can ? h('button', { type: 'button', class: `sl-take${state}`, 'aria-label': label, 'aria-pressed': String(chosen), 'data-key': `c${c}-${i}`, onclick: () => onPick(c, i + 1) }, tile(kind))
           : h('span', { class: 'sl-take', role: 'img', 'aria-label': CREATURES[kind].name }, tile(kind)));
     }))));
 }
@@ -47,7 +49,7 @@ export function pool(cells, { ghosts = [], fresh = [], onCol = null, full = () =
       const i = row * COLS + col;
       const ghost = ghosts.find((g) => g.at === i);
       const landed = fresh.indexOf(i);
-      grid.append(h('span', { class: 'sl-cell' }, cells[i] ? tile(cells[i], landed >= 0 ? `is-new is-new-${landed}` : '') : ghost ? tile(ghost.kind, 'is-ghost') : null));
+      grid.append(h('span', { class: 'sl-cell', style: landed >= 0 ? `--fall:${ROWS - row}` : null }, cells[i] ? tile(cells[i], landed >= 0 ? `is-new is-new-${landed}` : '') : ghost ? tile(ghost.kind, 'is-ghost') : null));
     }
   }
   if (!onCol) return grid;

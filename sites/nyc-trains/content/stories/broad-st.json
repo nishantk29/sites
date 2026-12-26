@@ -1,0 +1,52 @@
+{
+ "id": "sub:M23",
+ "story": [
+  [
+   "The canal upstairs",
+   "Broad Street is wide because it used to hold water. In the 1640s the Dutch dug out a stream here to make the first canal in Manhattan. It turned into an open sewer, and the English filled it in in 1676.",
+   [
+    "archives"
+   ]
+  ],
+  [
+   "The mayor drives",
+   "Mayor Jimmy Walker drove the first official train to Broad Street on May 29, 1931, with one hand on the throttle and the other on the whistle. The public got in at noon the next day, with no ceremony.",
+   [
+    "nassau",
+    "nyt"
+   ]
+  ],
+  [
+   "Digging under Nassau Street",
+   "This short piece of subway cost three times the normal price. Nassau Street is only 34 feet wide, and the crews met quicksand. They had to prop up 89 buildings, and needed permission from Congress to dig beneath the old Sub-Treasury, now Federal Hall.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Why not Wall Street",
+   "Wall Street crosses right here, but two other stations nearby already had that name. So this one was called Broad Street. J.P. Morgan & Co. paid for bronze rails on the entrance outside its bank on the corner.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "archives": [
+   "NYC Municipal Archives, Walking the Streets of New Amsterdam",
+   "https://www.archives.nyc/blog/5/9/2025/janes-walk-2025-walking-the-streets-of-new-amsterdam"
+  ],
+  "nyt": [
+   "The New York Times, Mayor Drives Train in New Subway Link, May 30, 1931",
+   "https://www.nytimes.com/1931/05/30/archives/mayor-drives-train-in-new-subway-link-the-mayor-becomes-a-motorman.html"
+  ],
+  "nassau": [
+   "Wikipedia, BMT Nassau Street Line",
+   "https://en.wikipedia.org/wiki/Nassau_Street_Line?oldformat=true"
+  ],
+  "wiki": [
+   "Wikipedia, Broad Street station",
+   "https://en.wikipedia.org/wiki/Broad_Street_station_(BMT_Nassau_Street_Line)"
+  ]
+ }
+}

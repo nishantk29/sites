@@ -8,7 +8,7 @@ import { SECTIONS, esc, formatDate, formatShortDate, statusLabel } from './lib.j
 import { MIN_RULED, PROMISE_SECTIONS, STATUS_ORDER, dayOfTerm, ruleScore, stagedScore, termLength } from './score.js';
 
 export const SITE_NAME = 'Policy Receipts';
-export const SITE_ORIGIN = 'https://receipts.hatethespurs.com';
+export const SITE_ORIGIN = 'https://cityhall.hatethespurs.com';
 
 const time = (iso, fmt = formatDate) => (iso ? `<time datetime="${esc(iso)}">${esc(fmt(iso))}</time>` : '');
 const num = (n) => Number(n).toLocaleString('en-US');
@@ -113,11 +113,11 @@ export function termLine(p) {
 
 const portrait = (p) => p.photo?.thumb || (p.photo?.src ? p.photo : null);
 
-function ogTags(og) {
+function ogTags(og, siteName) {
   if (!og) return '';
   const tags = [
     '<meta property="og:type" content="website">',
-    `<meta property="og:site_name" content="${SITE_NAME}">`,
+    `<meta property="og:site_name" content="${esc(siteName)}">`,
     `<meta property="og:title" content="${esc(og.title)}">`,
     `<meta property="og:description" content="${esc(og.description)}">`,
     `<meta property="og:url" content="${esc(og.url)}">`,
@@ -130,7 +130,7 @@ function ogTags(og) {
   return `${tags.join('\n')}\n`;
 }
 
-export function layout({ title, description = '', body, noindex = false, current = '', og = null, canonical = '' }) {
+export function layout({ title, description = '', body, noindex = false, current = '', og = null, canonical = '', name = SITE_NAME, help = { href: '/methodology/', label: 'How items are checked' }, styles = [], modules = [], bodyClass = 'rc', glass = false, preload = ['/fonts/public-sans-var.woff2', '/fonts/newsreader-var.woff2'] }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -139,25 +139,25 @@ ${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 ${description ? `<meta name="description" content="${esc(description)}">\n` : ''}${noindex ? '<meta name="robots" content="noindex">\n' : ''}${canonical ? `<link rel="canonical" href="${esc(canonical)}">\n` : ''}<meta name="color-scheme" content="light dark">
-${ogTags(og)}<link rel="preload" href="/fonts/public-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin>
+${ogTags(og, name)}${preload.map((h) => `<link rel="preload" href="${h}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/styles.css">
+${(glass ? [...styles, '/ds/css/glass.css', '/glass.css'] : styles).map((h) => `<link rel="stylesheet" href="${h}">`).join('')}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 </head>
-<body class="rc">
+<body class="${bodyClass}">
 <a class="skip" href="#main">Skip to content</a>
-${siteHeader({ name: SITE_NAME, help: { href: '/methodology/', label: 'How items are checked' }, current, theme: false, menu: true, settings: { href: '/settings/', label: 'Settings' } })}
+${siteHeader({ name, help, current, theme: false, menu: true, settings: { href: '/settings/', label: 'Settings' } })}
 <main id="main" tabindex="-1">
 ${body}
 </main>
-${siteFooter({ credits: 'promise-tracker' })}${EGG_SCRIPT}
-<script src="/app.js" defer></script>
+${siteFooter({ credits: 'promise-tracker', name: glass ? name : '' })}${EGG_SCRIPT}
+<script src="/app.js" defer></script>${(glass ? [...modules, '/glass.js'] : modules).map((h) => `<script type="module" src="${h}"></script>`).join('')}
 </body>
 </html>`;
 }
@@ -542,7 +542,9 @@ ${closed.length ? `
 
 // ---------- settings ----------
 
-export function renderSettings() {
+/** site: the name, styles and help link of the site this page belongs to (the guide passes its own). */
+export function renderSettings(site = {}) {
+  const name = site.name || SITE_NAME;
   const opt = (value, label, hint) => `<label class="rc-choice"><input type="radio" name="appearance" value="${value}"${value === 'auto' ? ' checked' : ''} data-appearance><span class="rc-choice__text"><span class="rc-choice__label">${label}</span><span class="rc-choice__hint">${hint}</span></span></label>`;
   const body = textPage(`<h1>Settings</h1>
   <p class="nk-textpage__lede">One setting, kept on this device.</p>
@@ -555,7 +557,7 @@ export function renderSettings() {
     </fieldset>
   </form>
   <p class="rc-fine" data-appearance-note>Changing this needs JavaScript. Without it the site follows your device.</p>`);
-  return layout({ title: `Settings | ${SITE_NAME}`, description: 'Choose light, dark or automatic appearance for Policy Receipts.', body, current: '/settings/', canonical: `${SITE_ORIGIN}/settings/` });
+  return layout({ ...site, title: `Settings | ${name}`, description: `Choose light, dark or automatic appearance for ${name}.`, body, current: '/settings/', canonical: `${SITE_ORIGIN}/settings/` });
 }
 
 // ---------- credits ----------
@@ -576,8 +578,9 @@ export function renderCredits(people) {
 
 // ---------- 404 ----------
 
-export function renderNotFound() {
-  return layout({ title: `Page not found | ${SITE_NAME}`, body: siteNotFound({ name: SITE_NAME }).replace(/^<main\b[^>]*class="([^"]*)">/, '<div class="$1 rc-404 rc-text">').replace(/<\/main>$/, '</div>'), noindex: true });
+export function renderNotFound(site = {}) {
+  const name = site.name || SITE_NAME;
+  return layout({ ...site, title: `Page not found | ${name}`, body: siteNotFound({ name }).replace(/^<main\b[^>]*class="([^"]*)">/, '<div class="$1 rc-404 rc-text">').replace(/<\/main>$/, '</div>'), noindex: true });
 }
 
 export { STATUS_ORDER };

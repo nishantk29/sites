@@ -1,0 +1,53 @@
+{
+  "hub": [
+    {
+      "order": 300,
+      "id": "beeswax",
+      "visible": false,
+      "kind": "game",
+      "name": "Beeswax",
+      "href": "https://beeswax.hatethespurs.com",
+      "players": "1-4 players",
+      "min": 1,
+      "max": 4,
+      "situations": [
+        "on-the-go",
+        "living-room"
+      ],
+      "styles": [
+        "one-phone",
+        "own-phones"
+      ],
+      "tag": "Polish the museum before it opens. The exhibits would rather you didn’t.",
+      "about": "A chase through fifteen museum floors at night. Every tile you cross takes a shine, and the suit of armour is not happy about it. Play alone, share a laptop, or steer from your own phones with the museum on a TV.",
+      "color": "#143B33",
+      "ink": "#F6F1E2",
+      "mark": "<path d=\"M22 6 38 15.500v18L22 43 6 33.500v-18z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M36 4c1 5 2 6 7 7-5 1-6 2-7 7-1-5-2-6-7-7 5-1 6-2 7-7z\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "beeswax.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Beeswax",
+    "inspiredBy": [
+      {
+        "name": "Maze chase arcade games",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [
+      {"name": "Sniglet (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/sniglet", "files": ["games/beeswax/public/fonts/sniglet.woff2"]}
+    ],
+    "note": "A maze chase in a long-standing genre. The museum, its cleaners and exhibits, the floors, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game.",
+    "needsReview": false
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hidden until approved)",
+  "e2e": {
+    "logoHome": true
+  }
+}

@@ -12,6 +12,7 @@ import { clampMinutes, dayStageOf, loadDayStage, forgetDayStage } from './day-ta
 const seatNames = () => [...(S.view?.players || []).map((p) => p.name), S.view?.me?.name].filter(Boolean);
 import { ico } from './art.js';
 import { ui } from './ui_icons.js';
+import { town } from './town.js';
 import { teamName } from './board.js';
 import { hostScreen, checkCardFor } from './host.js';
 import { rolesGateKey, markRolesSeen } from './roles_sheet.js';
@@ -99,7 +100,18 @@ function followCue() {
   if (!cur || key === S.ui.lastCue) { if (!cur) S.ui.lastCue = null; return; }
   S.ui.lastCue = key;
   // A tall step (the line to read plus its picker) is aligned to its top, under the app bar, so the line to read stays on screen.
-  requestAnimationFrame(() => cur.scrollIntoView({ behavior: animOn() ? 'smooth' : 'auto', block: cur.offsetHeight > innerHeight * 0.55 ? 'start' : 'center' }));
+  requestAnimationFrame(() => {
+    // A second paint can replace the step before this frame: measure the one on screen, not the detached one (all zeros).
+    const cur = $app.querySelector('.cues .cue.is-current[data-ck]');
+    if (!cur) return;
+    const behavior = animOn() ? 'smooth' : 'auto';
+    // On a phone the pinned buttons cover the foot of the screen, so a step with names to tap puts the names just above them.
+    const names = cur.querySelector('.st-pick'); const dock = $app.querySelector('.action-dock');
+    if (names && dock && getComputedStyle(dock).position === 'fixed') {
+      const r = names.getBoundingClientRect(); const top = $app.querySelector('.appbar')?.getBoundingClientRect().bottom || 0;
+      window.scrollBy({ behavior, top: Math.min(r.bottom + 8 - dock.getBoundingClientRect().top, r.top - top) });
+    } else cur.scrollIntoView({ behavior, block: cur.offsetHeight > innerHeight * 0.55 ? 'start' : 'center' });
+  });
 }
 // The key of what a player's hand shows. When it changes (joined, dealt, card entered, a new phase, a new game, a death)
 // the screen opens at the top, where the face-down card is, instead of keeping the old screen's scroll position.
@@ -123,6 +135,8 @@ function paintScreen() {
   const keepMark = $app.querySelector('.splash .wordmark'); // the static splash logo stays (the hub handoff keeps playing)
   const shown = enterKeys($app); // entrances already on screen do not replay on this repaint
   $app.innerHTML = screen();
+  // WebKit sends no click for a touch on a plain div unless it has a listener of its own, so "Tap to close" did nothing.
+  $app.querySelector('.check-card')?.addEventListener('click', () => {});
   mountViews($app);
   settle($app, shown);
   if (keepMark) $app.querySelector('.home-hero .wordmark')?.replaceWith(keepMark);
@@ -136,7 +150,7 @@ function paintScreen() {
   if (opened === 'restart') restartIn();
   gameAwake((S.mode === 'host' || S.mode === 'local') && ['dealt', 'night', 'day'].includes(S.view?.phase));
   if (opened === 'deal') buzz(18);
-  window.scrollTo(0, y);
+  if (toTop || window.scrollY !== y) window.scrollTo(0, y); // a needless call would stop followCue's smooth scroll
   // A dialog that just opened takes focus; otherwise focus goes back to the element that had it.
   const dialogClose = (opened === 'sheet' || opened === 'modal') && $app.querySelector('.sheet .f-sheet__close, .modal .f-sheet__close, .overlay-in .f-sheet__close');
   if (dialogClose) dialogClose.focus({ preventScroll: true });
@@ -197,13 +211,13 @@ let introDone = false;
 // The first home paint rises in section by section (transform + opacity); every later render is plain.
 const introOnce = () => { if (introDone) return ''; introDone = true; return ' home-intro'; };
 function home() {
-  const hostCodes = Object.keys(localStorage).filter((k) => k.startsWith('mafia.host.')).map((k) => k.slice(11));
-  const playCodes = Object.keys(localStorage).filter((k) => k.startsWith('mafia.player.')).map((k) => k.slice(13));
+  const hostCodes = store.keys('mafia.host.').map((k) => k.slice(11));
+  const playCodes = store.keys('mafia.player.').map((k) => k.slice(13));
   const intro = introOnce();
   const resume = (href, label, c, key) => `<p class="resume-row"><a class="resume" href="${href}">${label} <b class="code">${esc(c)}</b></a><button type="button" class="f-btn f-btn--secondary icon-only resume-x" data-a="forgetRoom" data-k="${key}" aria-label="Forget room ${esc(c)}">${ui('x')}</button></p>`;
   return `<main id="main" class="f-wrap home${intro}">
     <div class="f-pane f-pane--lead home-lead">
-      <section class="f-box f-card home-hero">
+      <section class="f-box f-card home-hero">${town()}
         <div class="card-fan" aria-hidden="true"><span class="rcard-back"><span class="rcard-back-mark">${ui('brand')}</span></span></div>
         <h1 class="f-h1 wordmark">${wordmark()}</h1>
         <p class="f-lede">Secret roles for Mafia and Werewolf, dealt to each phone. Choose how you want to play.</p>
@@ -254,7 +268,7 @@ S.hostSubmit = async (name) => {
 // Join a game: the code and the name. The room must exist; the name goes with the join once the socket opens.
 S.joinSubmit = async (code, name) => {
   leaveField(); const e = entry(); e.name = name; e.code = code; e.busy = true; e.error = ''; rememberName(name); S.render();
-  if (S.mode === 'play' && S.transport && S.code === code) { S.transport.send({ type: 'hello', join: name }); return; } // the code came from a link: the room is already open
+  if (S.mode === 'play' && S.code === code) { S.ui.autoJoin = name; S.transport?.hello(); return; } // the code came from a link: this page opens the room by itself
   const ok = await fetch(`/api/room/${code}`).then((r) => (r.ok ? r.json() : null)).then((j) => j?.exists === true).catch(() => null);
   if (ok !== true) { e.busy = false; e.error = ok === null ? MSG.offline : MSG.notFound(code); return S.render(); }
   S.ui.autoJoin = name; e.busy = false;
@@ -266,10 +280,12 @@ function closeTransport() { closeVictory(); S.transport?.close?.(); S.transport 
 
 function wsTransport(code, helloFn) {
   let ws; let closed = false; let tries = 0; let timer; let longTimer;
+  // Says who this phone is. Before the socket is open it does nothing: onopen says it then, so an early Join is never lost.
+  const hello = () => { if (ws?.readyState !== 1) return; const h = helloFn(); if (h) ws.send(JSON.stringify(h)); };
   const open = () => {
     // Each socket's handlers check s === ws, so a socket abandoned by a wake-up reconnect can't schedule another one.
     const s = ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws/${code}`);
-    ws.onopen = () => { if (s !== ws) return s.close(); tries = 0; S.conn = true; S.connLong = false; clearTimeout(longTimer); longTimer = null; const h = helloFn(); if (h) ws.send(JSON.stringify(h)); S.render(); };
+    ws.onopen = () => { if (s !== ws) return s.close(); tries = 0; S.conn = true; S.connLong = false; clearTimeout(longTimer); longTimer = null; hello(); S.render(); };
     ws.onmessage = (ev) => {
       let m; try { m = JSON.parse(ev.data); } catch { return; }
       if (m.type === 'ballot') S.ballot = m.ballot; // the view that follows draws it
@@ -295,6 +311,7 @@ function wsTransport(code, helloFn) {
   // Phone back (screen on, app switched back, signal back): reconnect now instead of waiting up to 8 s for the timer.
   const stopWake = wakeReconnect({ getSocket: () => ws, isStopped: () => closed, reconnect: () => { clearTimeout(timer); tries = 0; open(); } });
   return {
+    hello,
     send: (a) => { if (ws?.readyState === 1) ws.send(JSON.stringify(a)); else S.toast('Not connected to the room yet. Try again in a moment.'); },
     close: () => { closed = true; stopWake(); clearTimeout(timer); clearTimeout(longTimer); ws?.close(); },
   };
@@ -404,7 +421,7 @@ async function route() {
   else {
     S.mode = 'home';
     // Drop resume links for rooms that have closed.
-    for (const k of Object.keys(localStorage).filter((x) => x.startsWith('mafia.host.') || x.startsWith('mafia.player.'))) {
+    for (const k of [...store.keys('mafia.host.'), ...store.keys('mafia.player.')]) {
       const code = k.slice(k.lastIndexOf('.') + 1);
       fetch(`/api/room/${code}`).then((r) => (r.ok ? r.json().catch(() => null) : null)).then((j) => { if (j?.exists !== true) { store.del(k); if (S.mode === 'home') S.render(); } }).catch(() => {});
     }

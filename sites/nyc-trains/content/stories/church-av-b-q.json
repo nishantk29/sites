@@ -1,0 +1,45 @@
+{
+ "id": "sub:D28",
+ "story": [
+  [
+   "Named for a church",
+   "The church is the Dutch Reformed Church at Flatbush Avenue. Its members have met since the 1650s, and the building dates from 1799. The street west of Flatbush Avenue was once Church Lane, and the street to the east was East Broadway. The two were joined as Church Avenue.",
+   [
+    "fny",
+    "fh"
+   ]
+  ],
+  [
+   "Stars of old theaters",
+   "Christopher Myers made the mosaics in 2026. This area was full of theaters in the early 20th century, and the mosaics show stage stars. Lottie Collins was known for a skipping-rope dance, and Bessie McCoy Davis did acrobatic routines in a clown suit.",
+   [
+    "art"
+   ]
+  ],
+  [
+   "A line in the wall",
+   "The first station here had two tracks and stretched south of Church Avenue. Today’s station stretches north. About 150 feet south of the avenue, the concrete walls change. That is where the wider, four-track cut built in 1919 begins.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Church Avenue, Flatbush",
+   "https://forgotten-ny.com/2016/01/church-avenue-flatbush-part-1"
+  ],
+  "fh": [
+   "Flatbush History, Dutch Reformed Church",
+   "https://www.flatbushhistory.com/articles/dutch-reformed-church"
+  ],
+  "art": [
+   "MTA Arts & Design, Truth About Life",
+   "https://www.mta.info/agency/arts-design/collection/truth-about-life"
+  ],
+  "wiki": [
+   "Wikipedia, Church Avenue station",
+   "https://en.wikipedia.org/wiki/Church_Avenue_station_(BMT_Brighton_Line)"
+  ]
+ }
+}

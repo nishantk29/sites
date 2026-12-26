@@ -3,7 +3,7 @@
 :root{
   --f-accent:#2DC08D;
   --f-on-accent:#1B1A17;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Berkshire Swash","Rubik",system-ui,sans-serif;
   --f-bg:#DCEBE2;
   --f-ink:#0E3527;
   color-scheme:light;
@@ -157,3 +157,18 @@
 .f-std .gr-btn.f-btn--secondary:not([aria-pressed="true"]){background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
 .f-std .gr-btn[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);text-decoration:none}
 .f-std .gr-btn.f-btn:disabled{background:transparent}
+
+/* the cloth of the table and the mark woven into it (felt.css) */
+body.f-std{--ft-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .8C14.8 5.2 17.6 8.8 20.8 12 17.6 15.2 14.8 18.8 12 23.2 9.2 18.8 6.4 15.2 3.2 12 6.4 8.8 9.2 5.2 12 .8Z'/%3E%3C/svg%3E")}
+@media (min-width:48rem) and (min-height:60rem){.gr-hand{--gr-cw:116px}}
+@media (max-height:44rem) and (max-width:63.99rem){.gr-hand{--ct-flat:1;--ct-lift:4px;margin-top:var(--f-s2)}}
+/* a mid-size phone with the browser's bars showing (390x664): there is room for the full-size, curved hand */
+@media (min-height:40rem) and (max-height:44rem) and (max-width:47.99rem){
+  .screen.gr-table.ft-screen{--ft-tw:42px}
+  .gr-table .gr-hand{--gr-cw:56px;--ct-flat:0;--ct-gap:-14;--ct-lift:8px}
+}
+/* a small phone: the setup screen sits closer, so the level buttons clear the pinned Deal button */
+@media (max-height:36rem){.screen.gr-setup{gap:var(--f-s2)}}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Berkshire Swash";src:url("/fonts/berkshire-swash.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

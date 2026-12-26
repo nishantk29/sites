@@ -1,4 +1,4 @@
-// Design standard (Dec 2026): Mafia Night uses the kit font (Geist, from family.css) everywhere, print included.
+// Design standard (Dec 2026): Mafia Night uses the kit font (Rubik, from family.css) everywhere, print included.
 // The old Limelight display face ("Mafia Deco") and the print-only Alegreya Sans are no longer shipped.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,9 +11,10 @@ test('the web UI has no Mafia Deco or Limelight face: no @font-face for it, no d
   }
   assert.doesNotMatch(css('index.html'), /mafia-deco|Mafia Deco/);
 });
-test('the display token is the kit UI font (Geist from family.css); Mafia ships no font of its own', () => {
-  assert.match(css('styles.css'), /:root\{[^}]*--f-display-font:var\(--f-ui-font\)/);
-  for (const f of ['styles.css', 'redesign.css', 'setup.css', 'story.css', 'print.css']) assert.doesNotMatch(css(f), /@font-face/, `${f} declares its own font`);
+test('titles are Federo over the kit Rubik; Mafia adds only its title face', () => {
+  assert.match(css('styles.css'), /:root\{[^}]*--f-display-font:"Federo","Rubik",system-ui,sans-serif/);
+  assert.deepEqual([...css('styles.css').matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Federo']);
+  for (const f of ['redesign.css', 'setup.css', 'story.css', 'print.css']) assert.doesNotMatch(css(f), /@font-face/, `${f} declares its own font`);
 });
 test('the printed card guide uses the kit font too: no Mafia Deco, no Alegreya', () => {
   assert.doesNotMatch(css('print.css'), /Mafia Deco|mafia-deco|Alegreya|alegreya/);

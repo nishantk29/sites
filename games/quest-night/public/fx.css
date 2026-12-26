@@ -24,15 +24,6 @@
 .rcard-tap[data-tilt] .rcard{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
 
 /* team votes: every tile flips together */
-.vtiles{display:grid;grid-template-columns:1fr 1fr;gap:var(--f-s3);perspective:900px}
-.vtile{position:relative;transform-style:preserve-3d;border-radius:var(--f-r-inset)}
-.vt-face{display:grid;justify-items:center;align-content:center;gap:2px;min-height:112px;padding:var(--f-s3);border-radius:inherit;color:#F3EAD3;backface-visibility:hidden}
-.vt-face b{font:900 clamp(4rem,20vw,6.5rem)/1 var(--f-display-font);letter-spacing:-.04em;display:block}
-.vt-face small{font:800 var(--f-fs-md) var(--f-ui-font);letter-spacing:.02em;text-transform:none}
-.vtile.yes .vt-face{background:#2F6BD6} .vtile.no .vt-face{background:#B3131F}
-.vt-back{position:absolute;inset:0;border-radius:inherit;transform:rotateY(180deg);backface-visibility:hidden;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M0 0L8 8M0 8L8 0' stroke='%23E4B94E' stroke-opacity='.16'/%3E%3C/svg%3E"),#13213A;box-shadow:inset 0 0 0 3px #0A1322,inset 0 0 0 4px rgba(228,185,78,.6)}
-.vtile.fx-a{animation:vt-flip var(--f-dur-slow) var(--f-ease) both}
-@keyframes vt-flip{from{transform:rotateY(180deg)}to{transform:none}}
 
 /* quest cards: shuffle in a stack, then pop out one by one, face up */
 .qcards{--w:56px;--gap:8px;perspective:900px}
@@ -57,28 +48,12 @@
 /* ---------------------------------------------------------------- Liquid Glass */
 .glass{position:relative;isolation:isolate;overflow:clip;border:1px solid rgba(255,255,255,.24);background:var(--glass-tint,rgb(19,33,58));border-radius:var(--f-r-inset);padding:var(--f-s4);box-shadow:none}
 
-/* ---------------------------------------------------------------- the victory card */
-.fx-victory{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(6,11,20,.6)}
-.fx-victory.a-good{--glass-tint:rgb(30,60,110);--team:#8EBAF3}
-.fx-victory.a-evil{--glass-tint:rgb(98,26,36);--team:#F46E62}
-.vc-wrap{pointer-events:auto;width:min(100%,420px)}
-.vc-tilt{display:grid;justify-items:center;gap:var(--f-s3);padding:var(--f-s5) var(--f-s4) var(--f-s4);border-radius:var(--f-r-sheet);text-align:center;max-height:calc(100dvh - 32px);overflow:auto;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.08)}
-.vc-crest{color:#F6D98A}
-.vc-crest .ico{width:88px;height:88px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
-.vc-tilt h2{font:800 clamp(2rem,9vw,2.75rem)/1.05 var(--f-display-font);color:#F6D98A;}
-.vc-text{color:#F3EAD3;font:500 var(--f-fs-md)/1.35 var(--f-ui-font)}
-.vc-status{padding:.15em .8em;border-radius:var(--f-r-inset);background:#E4B94E;color:#0C1626;font:800 var(--f-fs-xl)/1.2 var(--f-display-font)}
-.vc-roles{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-height:30dvh;overflow:auto;padding:0;margin:0;text-align:left}
-.vc-roles li{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:var(--f-r-inset);background:rgba(8,14,26,.55);border:1px solid var(--f-muted)}
-.vc-roles li.a-good{border-color:#8EBAF3} .vc-roles li.a-evil{border-color:#F46E62}
-.vc-roles .ico{width:24px;height:24px;flex:none;color:#F3EAD3}
-.vc-roles span{display:grid;line-height:1.15;min-width:0} .vc-roles b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#F3EAD3} .vc-roles small{color:#C9D2E0}
-.vc-btns{display:grid;gap:var(--f-s2);width:100%}
-.is-fx .vc-wrap{animation:vc-in var(--f-dur-slow) var(--f-ease) both;will-change:transform,opacity}
-.is-fx .vc-roles li{animation:vc-chip 280ms var(--f-ease) calc((40ms + var(--i) * 10ms)) both;will-change:transform,opacity}
-@keyframes vc-in{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}
-@keyframes vc-chip{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+/* ---------------------------------------------------------------- the ending: the crest lands, then each shield */
+.is-over .winner > .ico{animation:vc-in var(--f-dur-slow) var(--f-ease) both}
+.is-over .court li{animation:vc-chip 280ms var(--f-ease) calc((40ms + var(--i) * 10ms)) both}
+@keyframes vc-in{from{transform:translateY(24px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes vc-chip{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.is-over .winner > .ico,.is-over .court li{animation:none}}
 
 /* animations off (reduced motion or host toggle): nothing moves, everything is still readable */
-.fx-off .vc-wrap,.fx-off .vc-roles li,.fx-off .rcard-tap.fx-pop,.fx-off .vtile,.fx-off .qcards .flip,.fx-off .qcards .flip::after,.fx-off .qcards .flip .ico,.fx-off .seal.is-pop,.fx-off .reveal.is-new{animation:none!important}
+.fx-off .is-over .winner > .ico,.fx-off .is-over .court li,.fx-off .rcard-tap.fx-pop,.fx-off .qcards .flip,.fx-off .qcards .flip::after,.fx-off .qcards .flip .ico,.fx-off .seal.is-pop,.fx-off .reveal.is-new{animation:none!important}

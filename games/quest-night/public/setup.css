@@ -1,4 +1,4 @@
-/* Quest Night setup carousel, presets page and roles panel. Blue ground, vellum cards, Geist 800 headings, 3px buttons.
+/* Quest Night setup carousel, presets page and roles panel. Blue ground, vellum cards, Rubik 800 headings, 3px buttons.
    Motion: the step slide is transform only (240ms, set in app.js), reduced motion swaps it for a 120ms fade. Nothing loops. */
 .cs{grid-template-columns:minmax(0,1fr);--cs-acc:var(--f-accent);--cs-edge:#B58E1E;display:grid;gap:var(--f-s3);align-content:start;min-width:0;padding:0 var(--f-s4) var(--f-s2);border-radius:var(--f-r-inset);color:var(--f-ink);background:var(--f-bg)}
 .cs-page{padding-bottom:0}
@@ -165,13 +165,87 @@ html[data-phase="lobby"] .rm-player .rm-remove{width:auto;flex:none;margin-left:
   html[data-phase="lobby"] .rm-step:has([data-slot="code"]) > :not([data-slot="code"]){grid-column:2}}
 @media (max-height:500px){.reveal-stage .rcard{width:min(100%,14rem)}}
 @media (max-width:63.99rem){html[data-phase="lobby"] .cs-dock{bottom:0;padding-bottom:calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg)}}
-@media (max-width:63.99rem) and (max-height:500px){html[data-phase="lobby"] .cs-dock{position:static}}
+@media (max-width:63.99rem) and (max-height:500px){html[data-phase="lobby"] .cs-dock{position:relative;bottom:auto}}
 /* the add-name row: the field takes the width, the button only what it needs */
 .rm .cs-add .f-btn{width:auto;flex:none}
 html[data-phase="lobby"] .cs-dock{bottom:0;padding-bottom:calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg)}
-@media (max-height:500px){html[data-phase="lobby"] .cs-dock{position:static}}
+@media (max-height:500px){html[data-phase="lobby"] .cs-dock{position:relative;bottom:auto}}
 /* the note under the add-a-name row keeps its own height beside the tall code card */
 html[data-phase="lobby"] .cs-callout{align-self:start}
 /* the sample quest track sits under the title, in the middle */
 .home-art{margin-inline:auto;justify-items:center;text-align:center}
 .home-art .hq-list{justify-content:center}
+
+/* ---- every setup step is a picture on the field with its choices under it, or beside it on a laptop */
+body:has(.cs) .f-playbar,body:has(.cs) .layout{--f-on-field:#FFFFFF}
+.cs{padding:0;gap:0;clip-path:inset(0 -50vw)}
+.layout:has(.cs) .col-main{padding-block:0!important}
+.cs-view{overflow:visible}
+.cs-top{position:relative;z-index:1;color:#FFFFFF;--f-ink:#FFFFFF;--f-muted:#DCE7FF}
+.cs-top::before{content:"";position:absolute;z-index:-1;inset:-1px -50vw;background:#17317E}
+.cs-dot::before{background:rgba(255,255,255,.16)}
+.cs-dot.done::before{background:rgba(255,255,255,.34)}
+.cs-card{gap:0}
+.cs-lead{padding-block:var(--f-s3) var(--f-s5)}
+.cs-lead .cs-h{color:#FFFFFF;margin:0!important}
+.cs-lead .cs-sub{color:#FFFFFF}
+.cs-head{justify-items:center}
+.cs-rest{display:grid;gap:var(--f-s4);align-content:start;padding-block:var(--f-s4)}
+.cs-pick{display:grid;gap:var(--f-s1);justify-items:center}
+.cs-pick h2{margin:0;font-size:var(--f-fs-xl);line-height:1.1}
+.cs-pick p{margin:0;max-width:40ch;text-wrap:balance}
+.cs-pick .cs-small{font-size:var(--f-fs-sm);color:var(--f-muted)}
+.cs-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
+.cs-callout{background:none;padding:0;color:var(--f-ink)}
+.cs-opt.on{background:color-mix(in srgb,var(--f-ink) 9%,transparent)}
+.cs-radio{box-shadow:inset 0 0 0 2px var(--f-ink)}
+.cs-opt.on .cs-radio{box-shadow:inset 0 0 0 7px var(--f-ink)}
+.cs-oi{color:var(--f-ink)}
+.cs-lead .court{margin:0}
+.seating-art{display:block;width:min(100%,24rem);height:auto}
+.sa-phone rect{fill:#0B1B52;stroke:#DCE7FF;stroke-width:2.5}
+.sa-phone path{fill:#DCE7FF}
+.sa-phone.is-lit rect{stroke:#E0AE52}
+.sa-phone.is-lit path{fill:#E0AE52}
+.sa-card rect{fill:#DCE7FF}
+.sa-card path{fill:#17317E}
+.cs-lead .round{width:min(100%,21rem)}
+/* the room code on the field: the code, a white QR, the link */
+.f-std .cs-lead .rm-code{background:none;border:0;box-shadow:none;padding:0;color:#FFFFFF;width:min(100%,24rem)}
+.f-std .cs-lead .rm-code *{color:#FFFFFF}
+.f-std .cs-lead .rm-code .f-btn.f-btn--secondary{color:#FFFFFF;background:rgba(255,255,255,.16);text-decoration:none}
+html[data-phase="lobby"] .cs-lead .rm-qr{width:min(100%,9rem);border:0;border-radius:var(--f-r-inset)}
+html[data-phase="lobby"] .cs-rest .rm-player{background:none;padding-inline:0;border-bottom:var(--f-line-w,1px) solid color-mix(in srgb,var(--f-ink) 22%,transparent)}
+html[data-phase="lobby"] .cs-rest .rm-players{gap:0}
+html[data-phase="lobby"] .rm-tag.is-host,html[data-phase="lobby"] .rm-player .rm-tag{border:0;background:none;padding:0;font-weight:500}
+html[data-phase="lobby"] .layout:not(:has(.cs)) .col-main{padding-bottom:0}
+@media (min-width:1100px){
+  html[data-phase="lobby"] .layout:has(.field) .col-main{display:block;width:100%}
+  .layout .cs-lead.field{grid-row:auto;min-height:0}
+  .cs-card{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--f-s7);min-height:calc(100svh - 15rem)}
+  .cs-lead,.cs-rest{padding-block:var(--f-s5)}
+  .cs-lead::before{bottom:-100vh!important}
+  .cs-dock{margin-left:calc(58.333% + var(--f-s5))}
+  html[data-phase="lobby"] .layout:not(:has(.cs)) .col-main{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--f-s7)}
+  html[data-phase="lobby"] .layout:not(:has(.cs)) .rest{padding-block:var(--f-s6)}}
+
+/* the pinned step button stands on the page colour from edge to edge */
+html[data-phase="lobby"] .cs-dock{padding-block:var(--f-s2) calc(var(--f-s3) + env(safe-area-inset-bottom));bottom:0;isolation:isolate}
+@media (max-width:1099px){.cs-dock::before{content:"";position:absolute;z-index:-1;inset:0 -50vw;background:var(--f-bg)}}
+@media (max-width:1099px) and (max-height:700px){
+  .cs-lead{padding-block:var(--f-s1) var(--f-s4)}
+  .cs-lead .cs-h{font-size:var(--f-fs-xl)}
+  .cs-lead .round{width:min(100%,13.5rem)}
+  .seating-art{width:min(100%,15rem)}
+  .cs-lead .rm-code{gap:var(--f-s1)}
+  html[data-phase="lobby"] .cs-lead .rm-qr{width:7.5rem}}
+@media (min-width:1100px){
+  .cs-lead .round{width:min(100%,27rem,100svh - 24rem)}
+  .seating-art{width:min(100%,32rem);margin-top:var(--f-s5)}
+  .cs-lead{gap:var(--f-s5)}
+  :is(.cs-lead,.is-roles) .court{gap:var(--f-s5) var(--f-s4)}
+  :is(.cs-lead,.is-roles) .court li{width:7rem}
+  :is(.cs-lead,.is-roles) .court .sh{width:84px;height:95px}
+  :is(.cs-lead,.is-roles) .court .sh .ico{width:46px;height:46px}
+  :is(.cs-lead,.is-roles) .court b{font-size:var(--f-fs-md)}
+  html[data-phase="lobby"] .cs-lead .rm-qr{width:12rem}}

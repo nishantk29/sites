@@ -1,8 +1,12 @@
-/* Battles: the pages stay quiet so the art can lead. Shared tokens; Literata for reading. Each battle's own
+/* Battles: the pages stay quiet so the art can lead. Shared tokens; Alegreya for reading. Each battle's own
    stylesheet (css/<slug>.css) sets --battle-font, its headline face. */
-@font-face { font-family: Literata; src: url(/fonts/literata-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: Literata; src: url(/fonts/literata-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: Literata; src: url(/fonts/literata-latin-600-normal.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(/fonts/alegreya-latin-400-normal.woff2) format('woff2'); font-weight: 400; size-adjust: 106%; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(/fonts/alegreya-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; size-adjust: 106%; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(/fonts/alegreya-latin-600-normal.woff2) format('woff2'); font-weight: 600; size-adjust: 106%; font-display: swap; }
+/* The site's own title face. It has one weight, so normal and bold both ask for it. */
+@font-face { font-family: Grenze; src: url(/fonts/grenze-latin-800-normal.woff2) format('woff2'); font-weight: 400 800; size-adjust: 118%; font-display: swap; }
+:root { --font: Alegreya, Georgia, serif; --font-display: Grenze, Alegreya, serif; --battle-font: Grenze, Alegreya, serif; }
+h1, h2, h3 { text-wrap: balance; }
 .home, .prose { max-width: 1100px; margin: 0 auto; padding: var(--s4); }
 /* Below the picture: the reading, with the key and the numbers in a side panel once there is room for two panes. */
 .prose { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5) var(--s8); padding-block: var(--s6); }
@@ -18,8 +22,8 @@
 }
 /* The side panel stays in view only on a screen tall enough to show all of it. */
 @media (min-width: 900px) and (min-height: 760px) { .prose__side { position: sticky; top: var(--s4); } }
-.battle h1, .home h1 { font-family: var(--battle-font, Literata, serif); font-size: 40px; margin: 0; line-height: 1.1; }
-.title p, .prose, .chapter p { font-family: Literata, serif; font-size: 17px; line-height: 1.55; }
+.battle h1, .home h1 { font-family: var(--battle-font, Alegreya, serif); font-size: 40px; margin: 0; line-height: 1.1; }
+.title p, .prose, .chapter p { font-family: Alegreya, serif; font-size: 17px; line-height: 1.55; }
 .title p, .chapter p { max-width: 68ch; }
 .title p { margin: var(--s2) 0 0; }
 
@@ -31,10 +35,13 @@
 .stage canvas:active { cursor: grabbing; }
 .stage canvas:focus-visible { outline: 3px solid var(--accent); outline-offset: -5px; }
 #labels { position: absolute; inset: 0; pointer-events: none; }
+/* A battle's deciding moment, drawn a second time in another material over the usual picture (js/engine/moment.js). */
+.moment { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.stage.has-moment #labels { visibility: hidden; }
 .tag { position: absolute; left: 0; top: 0; padding: 0 var(--s2); background: #f1e8d2; color: #1b1a17; border-left: 4px solid #8e2a1d; line-height: 1.3; white-space: nowrap; }
 .tag--carthage { border-left-color: #17474a; }
-.tag b { display: block; font-family: Literata, serif; font-weight: 600; font-size: 15px; }
-.tag span { display: block; font-family: Literata, serif; font-style: italic; font-size: 15px; }
+.tag b { display: block; font-family: Alegreya, serif; font-weight: 600; font-size: 15px; }
+.tag span { display: block; font-family: Alegreya, serif; font-style: italic; font-size: 15px; }
 .tag[hidden] { display: none; }
 @media (max-width: 600px) { .tag span { display: none; } }
 /* Shown only when the browser cannot draw the picture. Its colour and inset are set here, not only when shown, so the
@@ -55,7 +62,7 @@
 .pick select { height: 52px; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--ink); }
 .pick input { width: 24px; height: 24px; accent-color: var(--accent); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.chapter h2, .prose h2, .home h2 { font-family: var(--battle-font, Literata, serif); font-size: 22px; }
+.chapter h2, .prose h2, .home h2 { font-family: var(--battle-font, Alegreya, serif); font-size: 22px; }
 .prose h2, .home h2 { margin: var(--s2) 0; }
 .chapter__count { margin: 0; }
 .prose h2 { margin-top: var(--s6); }
@@ -64,7 +71,7 @@
    its swatches up; "points" are short labelled paragraphs (the label on its own line); a table that holds sentences becomes one
    block per row on a phone; the sources are a name and, under it, what it is. */
 .prose h2 { margin-top: var(--s7); }
-.prose h3 { margin: var(--s5) 0 var(--s2); font-family: Literata, serif; font-size: 17px; font-weight: 600; color: var(--ink-2); }
+.prose h3 { margin: var(--s5) 0 var(--s2); font-family: Alegreya, serif; font-size: 17px; font-weight: 600; color: var(--ink-2); }
 .key { list-style: none; padding: 0; margin: var(--s3) 0 0; display: grid; gap: var(--s3); }
 .prose .key li { display: grid; grid-template-columns: var(--s5) minmax(0, 1fr); gap: var(--s2); margin: 0; }
 .k { display: block; width: 14px; height: 14px; margin-top: var(--s1); border: 1px solid var(--ink); }
@@ -115,12 +122,15 @@ table { border-collapse: collapse; width: 100%; max-width: 560px; }
 td { white-space: nowrap; }
 .prose__side td:first-child { white-space: normal; }
 th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--rule); vertical-align: top; }
-.line { list-style: none; padding: 0; font-family: Literata, serif; font-size: 17px; }
+.line { list-style: none; padding: 0; font-family: Alegreya, serif; font-size: 17px; }
 .line li { display: grid; grid-template-columns: 5.5em 1fr; gap: 0 var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
-.line__year { grid-row: span 2; font-family: var(--battle-font, Literata, serif); }
+.line__year { grid-row: span 2; font-family: var(--battle-font, Alegreya, serif); }
 .line__name, .line li a { font-size: 20px; }
 .line li a { color: var(--link); min-height: 44px; display: inline-flex; align-items: center; }
 .line__place { color: var(--ink-3); }
 @media (max-width: 639px) { .compare--stack td:empty { display: none; } }
 .compare--panel td:empty { display: none; }
 .compare--panel tbody th { font-size: 17px; }
+/* No single word alone on a last line: short lines are evened out, longer ones only keep their last words together. */
+main p, main li, main dd, main .note { text-wrap: pretty; }
+.line li p, .line li span, .opening__sides li > span, .theatre .title > p, .prose .note, .key li > span { text-wrap: balance; }

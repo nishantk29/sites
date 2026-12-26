@@ -15,7 +15,7 @@ export function titleArt() {
     const w = wOf(odd), h = odd ? 100 : 72, ink = odd ? '#FFF7E6' : '#E5383B', at = x;
     x += w + gap;
     return `<g transform="translate(${at} ${y})"><rect width="${w}" height="${h}" rx="${odd ? 9 : 6}" fill="${odd ? '#111114' : '#FFF7E6'}" stroke="${odd ? '#F5C542' : '#E5383B'}" stroke-width="3"/>
-      <text x="${odd ? 10 : 7}" y="${odd ? 30 : 22}" font-size="${odd ? 25 : 18}" font-weight="900" fill="${odd ? '#F5C542' : ink}" font-family="Geist,system-ui,sans-serif">${rank}</text>
+      <text x="${odd ? 10 : 7}" y="${odd ? 30 : 22}" font-size="${odd ? 25 : 18}" font-weight="900" fill="${odd ? '#F5C542' : ink}" font-family="Rubik,system-ui,sans-serif">${rank}</text>
       <g transform="translate(${odd ? 12 : 10} ${odd ? 44 : 34}) scale(${odd ? 1.75 : 1})">${suit(k, ink)}</g></g>`;
   };
   return `<svg viewBox="0 0 360 120" role="img" aria-label="Six playing cards in a row: five red, and one black card pulled up out of line, the odd one" class="title-art">
@@ -51,11 +51,41 @@ export const oddMascot = (mood = 'idle') => `<svg class="od-mascot" data-mood="$
   <text class="od-q" x="60" y="86" text-anchor="middle">?</text><text class="od-x" x="60" y="86" text-anchor="middle">!</text></g>
   <rect class="od-leg" x="38" y="100" width="10" height="13" rx="5"/><rect class="od-leg" x="72" y="100" width="10" height="13" rx="5"/></svg>`;
 
-// Speech-bubble scenery for behind the page (decorative; see the ambient-background rule in AGENTS.md).
-export const oddBubbles = () => {
-  const b = '<path d="M8 4h64a4 4 0 0 1 4 4v40a4 4 0 0 1-4 4H30L16 62V52H8a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="28" r="4" fill="currentColor"/><circle cx="40" cy="28" r="4" fill="currentColor"/><circle cx="56" cy="28" r="4" fill="currentColor"/>';
-  return ['b1','b2','b3','b4','b5'].map((k) => `<svg class="od-bubble ${k}" viewBox="0 0 80 64" focusable="false">${b}</svg>`).join('');
+// Every player is a small walking card like Odd, with the first letter of their name where Odd has the question mark.
+// `Seat 3` and `Player 3` show the number. mood: idle, sad (a Word Holder accused by mistake) or glad (the winner).
+export const initial = (name) => { const n = String(name || '').trim(), seat = /^(?:seat|player) (\d+)$/i.exec(n); return seat ? seat[1] : n.charAt(0).toUpperCase() || '?'; };
+const MOUTH = { idle: '', sad: '<path class="folk-line" d="M53 55q7-7 14 0"/>', glad: '<path class="folk-line" d="M50 48q10 10 20 0"/>' };
+export const folk = (name, { mood = 'idle', cls = '' } = {}) => `<svg class="folk ${cls}" viewBox="22 6 76 110" aria-hidden="true" focusable="false">
+  <g class="od-card"><rect class="od-face" x="26" y="10" width="68" height="92" rx="14"/><ellipse class="od-eye" cx="50" cy="${mood === 'idle' ? 40 : 34}" rx="4" ry="4.8"/><ellipse class="od-eye" cx="70" cy="${mood === 'idle' ? 40 : 34}" rx="4" ry="4.8"/>${MOUTH[mood]}
+  <text class="folk-i" x="60" y="${mood === 'idle' ? 84 : 92}" text-anchor="middle">${esc(initial(name))}</text></g>
+  <rect class="od-leg" x="38" y="100" width="10" height="13" rx="5"/><rect class="od-leg" x="72" y="100" width="10" height="13" rx="5"/></svg>`;
+// A player to point at: the same walking card, as a button big enough to carry the whole name.
+export const suspect = (name, attrs, on = null) => `<button class="pbtn suspect${on ? ' on' : ''}" ${attrs}${on === null ? '' : ` aria-pressed="${on}"`}><svg class="suspect-eyes" viewBox="0 0 28 10" aria-hidden="true" focusable="false"><ellipse class="od-eye" cx="4" cy="5" rx="4" ry="4.8"/><ellipse class="od-eye" cx="24" cy="5" rx="4" ry="4.8"/></svg><span>${esc(name)}</span></button>`;
+// Everyone in this lap's order: who has spoken is faded, whose turn it is stands forward.
+export const lineup = (names, now) => `<ol class="lineup" style="--n:${names.length}" aria-label="Order this lap">${names.map((n, i) => `<li class="${i < now ? 'done' : i === now ? 'now' : 'next-up'}"${i === now ? ' aria-current="true"' : ''}>${folk(n)}<span class="sr">${esc(n)}${i < now ? ', done' : ''}</span></li>`).join('')}</ol>`;
+// The picture beside or above the words of a step. Every step has one.
+export const art = (inner, cls = '') => `<div class="art ${cls}">${inner}</div>`;
+export const speaking = (name, angle) => art(`<p class="angle">This lap, every clue is <b>${esc(angle)}</b></p>${folk(name, { cls: 'od-mascot' })}`, 'art-says');
+// The secret word, face up, once the round is over.
+export const wordCard = (category, word) => art(`<div class="faceup"><small>${esc(category)}</small><strong>${esc(word)}</strong></div>`, 'art-word');
+// The back of a secret card: one drawing, the same on every card.
+const lattice = Array.from({ length: 15 }, (_, i) => `M${i * 40 - 320} 0l360 360M${i * 40 - 40} 0l-360 360`).join('');
+export const cardBack = () => `<svg class="cardback" viewBox="0 0 250 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect width="250" height="350" fill="#B8262A"/><path d="${lattice}" stroke="#D9605C" stroke-width="3" fill="none"/></svg>`;
+// Three cards face down with Odd standing in front: the start of a round.
+export const dealt = () => art(`<div class="fan" aria-hidden="true">${[1, 2, 3].map((i) => `<span class="fan-card f${i}">${cardBack()}</span>`).join('')}</div>${oddMascot()}`, 'art-deal');
+// The colour of each step. The whole page between the top bar and the foot is that colour.
+export const fieldOf = (phase, { accused = null, odd = false } = {}) => {
+  if (phase === 'clues' || phase === 'grid') return 'teal';
+  if (phase === 'vote' || phase === 'tievote') return 'gold';
+  if (phase === 'reveal') return accused === null ? 'teal' : odd ? 'felt' : 'red';
+  return phase === 'flip' || phase === 'table' ? 'felt' : 'deep';
 };
+// One line of the scores: the player's card, their name, a bar toward the target and their points.
+export const scoreRow = ({ name, odd, points, gain = 0, share, count = '', fill = '' }) => `<div class="srow">${folk(name)}<span class="nm"><span class="nt">${esc(name)}</span>${odd ? '<small>Odd Card</small>' : ''}</span>
+    <span class="pts">${gain ? `<span class="gain">+${gain}</span>` : ''}<span class="cnt"${count}>${points}</span></span>
+    <span class="track"><span class="fill"${fill} style="transform:scaleX(${share})"></span></span></div>`;
+// One line of the last screen: who everyone was.
+export const endRow = ({ name, odd, gain = 0, points, won }) => `<div class="rv${won ? ' me' : ''}">${folk(name, { mood: won ? 'glad' : 'idle' })}<span class="nm">${esc(name)}<small>${odd ? 'Odd Card' : 'Word Holder'}${gain ? `, +${gain} this round` : ''}</small></span><span class="tot">${points}</span></div>`;
 
 // Shared copy and markup used by both Pass the Phone and Phones mode, so the two cannot drift apart.
 export const SHORTLIST_NOTE = 'If you catch an Odd Card, they pick the secret word from these six.';

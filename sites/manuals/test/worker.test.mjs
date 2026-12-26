@@ -2,6 +2,9 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import catalog from '../src/generated/catalog.js';
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { headersFor } from '../../../scripts/static-rules.mjs';
 import worker from '../src/worker.js';
 
 assert.ok(catalog.length > 0, 'the catalog is empty: add files under data/catalog and run npm run build');
@@ -217,14 +220,14 @@ test('no theme button and no inline script: with no choice the page follows the 
   }
 });
 
-test('a saved choice is read from the cookie and set on <html> by the server, with the matching icon', async () => {
+test('a saved choice is read from the cookie and set on <html> by the server, with the matching tab icon', async () => {
   const dark = await (await themed('/', 'a=1; theme=dark')).text();
   assert.match(dark, /<html lang="en" data-theme="dark">/);
   assert.match(dark, /<meta name="color-scheme" content="dark">/);
-  assert.match(dark, /<img class="nk-top__icon" src="\/favicon-dark\.svg"/);
+  assert.match(dark, /<link rel="icon" href="\/favicon-dark\.svg" type="image\/svg\+xml">/);
   const light = await (await themed('/', 'theme=light')).text();
   assert.match(light, /<html lang="en" data-theme="light">/);
-  assert.match(light, /<source media="\(prefers-color-scheme: dark\)" srcset="\/favicon\.svg">/);
+  assert.match(light, /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml">/);
   assert.match(await (await themed('/', 'theme=blue')).text(), /<html lang="en">/, 'anything else is ignored');
 });
 
@@ -261,9 +264,10 @@ test('the help page says a file may be cached for a day, and does not claim noth
   assert.doesNotMatch(text, /Nothing is stored|no copies|sign-up/i);
 });
 
-test('no web font is asked for: the type is the device\'s own', async () => {
+test('the only fonts asked for are the site\'s own two, from this site', async () => {
   const text = await (await get('/')).text();
-  assert.doesNotMatch(text, /woff2|rel="preload"/);
+  const fonts = [...text.matchAll(/(?:https?:)?\/\/?[^"'\s]*\.woff2/g)].map((m) => m[0]);
+  assert.deepEqual(fonts, ['/fonts/atkinson-mono-var.woff2', '/fonts/jost-700.woff2']);
 });
 
 test('guide titles drop the language codes and name the languages in words', async () => {
@@ -333,4 +337,33 @@ test('pages have no em dash, no NaN and no all-caps styling; every page has a se
   const missing = await get('/missing');
   assert.equal(missing.status, 404);
   assert.match(await missing.text(), /Page not found/);
+});
+
+test('the collection size is offered to the hub as JSON, and says so when the library cannot be read', async () => {
+  const brand = { brand: 'Sony', slug: 'sony', n: 1000 };
+  const DB = { prepare: () => ({ all: async () => ({ results: [brand] }) }) };
+  const res = await worker.fetch(new Request(`${base}/count.json`), { ...env, DB });
+  assert.equal(res.headers.get('access-control-allow-origin'), '*');
+  assert.match((await res.json()).words, new RegExp(`^${(1000 + catalog.length).toLocaleString('en-US')} manuals from \\d+ brands$`));
+  assert.equal((await get('/count.json')).status, 503);
+});
+
+test('the files a page loads skip the Worker, so only the page counts toward the daily request limit', () => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const first = JSON.parse(/"run_worker_first": (\[[^\]]*\])/.exec(readFileSync(`${root}wrangler.jsonc`, 'utf8'))[1]);
+  const files = readdirSync(`${root}public`, { withFileTypes: true }).filter((e) => !['_headers', '_redirects'].includes(e.name));
+  for (const e of files) assert.ok(first.includes(e.isDirectory() ? `!/${e.name}/*` : `!/${e.name}`), `add !/${e.name} to run_worker_first in wrangler.jsonc`);
+});
+
+test('files are sent with the same security headers as the pages', async () => {
+  const headers = headersFor(fileURLToPath(new URL('../public/', import.meta.url)));
+  const page = await get('/help');
+  assert.equal(Object.keys(headers).length, 5);
+  for (const [name, value] of Object.entries(headers)) assert.equal(page.headers.get(name), value, name);
+});
+
+test('a kind page links to the explainer for that kind when there is one', async () => {
+  const r = await (await import('../src/worker.js')).default.fetch(new Request('https://x/t/kitchen/dishwashers'), {});
+  const html = await r.text();
+  assert.match(html, /href="\/how\/dishwasher"/);
 });

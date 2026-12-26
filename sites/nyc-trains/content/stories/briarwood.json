@@ -1,0 +1,51 @@
+{
+ "id": "sub:F05",
+ "story": [
+  [
+   "The name",
+   "Herbert O’Brien’s company started building houses here in 1905. His wife, Adeline, had noticed the woods and briars covering the land, and that gave the Briarwood Land Company its name. The company went broke, but the neighborhood kept the name.",
+   [
+    "parks",
+    "nyt02"
+   ]
+  ],
+  [
+   "The street that vanished",
+   "The station opened in 1937 as Van Wyck Boulevard. The Van Wyck Expressway was built over that road in 1949. The station kept the old name until 1998, when Briarwood was added in front.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Getting the name right",
+   "Neighbors said it was silly to name a stop after a road that no longer existed. They pushed for 14 years. On April 17, 2015, the station became just Briarwood. The new signs cost $12,450, and the old “Van Wyck Blvd” wall tiles were left in place.",
+   [
+    "qchron",
+    "dna",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Briarwood Playground history",
+   "https://www.nycgovparks.org/parks/briarwood-playground/history"
+  ],
+  "nyt02": [
+   "The New York Times on Briarwood, 2002, quoted by Wikipedia",
+   "https://en.wikipedia.org/wiki/Briarwood,_Queens"
+  ],
+  "wiki": [
+   "Wikipedia, Briarwood station",
+   "https://en.wikipedia.org/wiki/Briarwood_station"
+  ],
+  "qchron": [
+   "Queens Chronicle, Briarwood subway station renamed, 2015",
+   "https://www.qchron.com/editions/central/briarwood-subway-station-renamed/article_0efd11de-d0ef-5e1c-91a4-1bfbb8419ccb.html"
+  ],
+  "dna": [
+   "DNAinfo, on the station's new name, 2015",
+   "https://www.dnainfo.com/new-york/20150504/briarwood/briarwood-van-wyck-subway-station-loses-van-wyck-portion-of-name"
+  ]
+ }
+}

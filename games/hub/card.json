@@ -1,0 +1,15 @@
+{
+  "name": "Game Night",
+  "desc": "Games to play together in the same room, most on one phone, all working offline.",
+  "descFrom": "public/index.html",
+  "css": [
+    "public/family.css",
+    "public/styles.css"
+  ],
+  "colours": {
+    "tint": "--f-bg",
+    "ink": "--f-ink",
+    "mark": "--f-accent"
+  },
+  "font": "--f-display-font"
+}

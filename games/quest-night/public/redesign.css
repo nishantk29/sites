@@ -1,8 +1,8 @@
 /* Quest Night redesign layer. Loaded last. Same structure as Mafia Night (actions left, title right on desktop, logo mark,
-   step transitions, footer), in Quest Night's own blue page + gold, in Geist.
+   step transitions, footer), in Quest Night's own blue page + gold, in Rubik.
    Motion: transform and opacity only, one easing, no layout shift. Off for reduced motion and html.fx-off. */
 
-/* ---- type: Geist for everything (the family kit face). No second display face. */
+/* ---- type: Rubik for everything (the family kit face). No second display face. */
 h1,h2,.phase-title,.block-title{font-family:var(--f-display-font);font-weight:800;letter-spacing:.015em;hyphens:none;overflow-wrap:normal;text-wrap:balance}
 .phase-title{font-size:clamp(1.7rem,1.3rem + 2.4vw,2.7rem)}
 .block-title{font-size:clamp(1.15rem,1rem + .7vw,1.45rem)}
@@ -269,7 +269,7 @@ html.fx-off .tabbar .more-pill{transform:none!important}
 /* rules, FAQ and join: reading pages. The castle scenery is not drawn behind them, so it never sits under text. */
 body:has(main.faq,main.rules-page,main.join) :is(.bg-art,.bg-scene){display:none}
 /* home and play screens: the castle stepped out. It showed through the gaps between boxes and behind How to play. */
-body:has(main.home,.layout:not(.is-screen)) :is(.bg-art,.bg-scene){display:none}
+body:has(main.home,.layout) :is(.bg-art,.bg-scene){display:none}
 .crumbs{display:flex;flex-wrap:wrap;gap:0 var(--f-s4);margin:0;font-size:var(--f-fs-sm);font-weight:700}
 .crumbs a{display:inline-flex;align-items:center;min-height:var(--f-tap);color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}
 .rules-sec{display:grid;gap:var(--f-s3)}
@@ -330,3 +330,295 @@ body:has(main.home,.layout:not(.is-screen)) :is(.bg-art,.bg-scene){display:none}
 
 /* the castle scenery is fixed behind the page; the footer band sits over it, never under it */
 .f-std .f-footer--game{position:relative;z-index:1}
+
+/* ==================================================================== the field (play screens)
+   A play screen leads with one royal field from the top bar to the edges: the quest banners, what is happening, and the
+   table seen from above. What you press, the last result and your own card sit on the page under it (phones, tablets) or
+   beside it (laptops). The deal is all field; the end takes the winner's colour. DESIGN.md, "The field and the round table". */
+html[data-phase] body:has(.layout){--field:#17317E;--gold:#E0AE52;--ice:#DCE7FF;--loyal:#8EBAF3;--foul:#D8404B}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) body:has(.layout){--f-bg:#0D1C52}}
+html[data-theme="dark"] body:has(.layout){--f-bg:#0D1C52}
+#app:has(.field){overflow-x:clip}
+.field{--f-ink:#FFFFFF;--f-bg:var(--field);--f-line:#FFFFFF;--f-muted:#C9D6F6;--town:#8EBAF3;--mafia:#FF9C97;position:relative;isolation:isolate;display:grid;justify-items:center;align-content:start;gap:var(--f-s4);padding-block:var(--f-s4) var(--f-s5);color:#FFFFFF;text-align:center}
+.field::before{content:"";position:absolute;z-index:-1;inset:0 -50vw;background:var(--field)}
+.field > *{min-width:0;max-width:100%}
+.layout:has(.field) .col-main{padding-top:0;gap:0}
+body:has(.field) .f-playbar{margin:0;border:0;--f-ink:#FFFFFF;color:#FFFFFF;background:#17317E}
+.field.a-evil{--field:#6E1220}
+.scene{display:grid;gap:var(--f-s1);justify-items:center}
+.scene .phase-title{margin:0;font-size:var(--f-fs-2xl);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;color:#FFFFFF}
+.scene .say{margin:0;max-width:44ch;font-size:var(--f-fs-md);line-height:1.4;color:#FFFFFF;text-wrap:balance}
+
+/* the quest banners hang from one gold rail */
+.field .track{width:min(100%,30rem);margin:0}
+.field .seals{position:relative;padding:0 var(--f-s2);gap:var(--f-s3);background:none;border:0;box-shadow:none;border-radius:0}
+.field .seals::before{content:"";position:absolute;inset:0 0 auto;height:4px;border-radius:var(--f-r-round);background:var(--gold)}
+.field .seal{--cloth:rgba(255,255,255,.14);aspect-ratio:auto;height:60px;padding:4px 0 10px;border:0;border-radius:0;background:none;box-shadow:none;color:#FFFFFF}
+.banner-cloth{position:absolute;z-index:-1;inset:0;width:100%;height:100%;fill:var(--cloth)}
+.field .seal b{font-size:var(--f-fs-xl);color:inherit}
+.field .seal.is-now{--cloth:#FFFFFF;color:var(--field)}
+.field .seal.is-success{--cloth:var(--loyal);color:#0C1D4F}
+.field .seal.is-fail{--cloth:var(--foul);color:#FFFFFF}
+.field .seal:is(.is-success,.is-fail) .ico{width:30px;height:30px}
+.field .seal small{display:none}
+.field .two-fail{top:auto;bottom:-4px;right:-4px;background:var(--gold);color:var(--f-on-accent);font-size:var(--f-fs-sm)}
+.field .seals-legend{justify-content:center;margin-top:var(--f-s3);color:#FFFFFF;font-weight:600}
+.field .rejects{display:inline-flex;align-items:center;gap:var(--f-s2)}
+.field .rejects i{width:12px;height:12px;background:rgba(255,255,255,.28)}
+.field .rejects i.on{background:var(--foul);box-shadow:0 0 0 2px #FFFFFF}
+
+/* the table from above, and a shield for everyone round it */
+.field .round{--seat:clamp(44px,13vw,60px);width:min(100%,27rem,max(17rem,100svh - 24rem));margin-block:var(--f-s4) var(--f-s5)}
+.field .round-felt{inset:17%;padding:0;background:none;border:0;box-shadow:none}
+.table-top{position:absolute;inset:0;width:100%;height:100%}
+.tt-rim{fill:var(--gold)}
+.tt-wood{fill:#0B1B52}
+.tt-w{fill:#2A4DAA;stroke:#0B1B52;stroke-width:2}
+.tt-w.alt{fill:#244397}
+.tt-on{fill:var(--gold);stroke:#0B1B52;stroke-width:2;opacity:0;transition:opacity var(--f-dur-fast) var(--f-ease)}
+.tt-on.is-on{opacity:1}
+.tt-hub{fill:#0B1B52}
+.tt-ring{fill:none;stroke:var(--gold);stroke-width:1.5}
+.field .round-felt p{width:46%;font-style:normal;font-size:var(--f-fs-sm);line-height:1.2;color:#FFFFFF}
+.field .round-felt p > b{display:block;font-size:var(--f-fs-lg);line-height:1.1;color:#FFFFFF;overflow-wrap:anywhere}
+.field .servant{width:var(--w,24%);gap:var(--f-s1);color:#FFFFFF}
+.field .servant.is-top{align-content:end}
+.field .servant.is-top .servant-name{order:-1}
+.field .servant-disc{width:var(--seat);height:calc(var(--seat) * 1.12);aspect-ratio:auto;border-radius:0;background:none;box-shadow:none;color:var(--field);font-size:var(--f-fs-lg)}
+.field .servant-disc > b{position:relative;line-height:1;transform:translateY(-6%)}
+.shield{position:absolute;inset:0;width:100%;height:100%;fill:var(--ice);stroke:var(--field);stroke-width:2;overflow:visible}
+.field .servant.is-me .shield{fill:#FFFFFF}
+.field .servant.is-me .servant-name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--gold)}
+.field .servant.on-team .servant-disc{outline:0;background:none;color:var(--f-on-accent)}
+.field .servant.on-team .shield{fill:var(--gold)}
+.field .servant.can-pick:focus-visible .servant-disc{border-radius:var(--f-r-inset)}
+.field .servant-name{font-size:var(--f-fs-sm);color:#FFFFFF}
+.field .servant.is-off .servant-disc{opacity:1}
+.field .servant.is-off .shield{fill:#6F86C4}
+.field .servant-crown{top:-17px;width:28px;height:28px;color:var(--gold);filter:none}
+.field .servant-lantern{top:-10px;left:-12px;color:var(--gold)}
+.field .servant-mark{width:26px;height:26px;bottom:-4px;right:-8px;border:0;background:#0B1B52;color:#FFFFFF}
+.field .servant-mark.is-done{background:#FFFFFF;color:var(--field)}
+.field .servant-mark.is-evil{background:var(--foul);color:#FFFFFF}
+.field .servant-mark:is(.is-good,.is-merlin){background:var(--loyal);color:#0C1D4F}
+
+/* your card: a real card, whole on the screen */
+.field.is-moment{align-content:center;min-height:calc(100svh - 14rem)}
+.field.is-moment .hand{width:100%;gap:var(--f-s3)}
+.rcard{--edge:var(--gold,#E0AE52)}
+.rcard-front{padding:0;background:#FFFFFF;box-shadow:none}
+.rcard-face.rcard-front{--f-ink:#101E4E;--f-muted:#3B4877;color:#101E4E}
+.rcard.is-hidden .rcard-face{opacity:1}
+.rcard-front .cardart{border:0;border-radius:0;min-height:0;background:var(--art,#244397)}
+.cardart.a-good{--art:#2A57B8;--ink:#FFFFFF}
+.cardart.a-evil{--art:#8C1826;--ink:#FFFFFF}
+.cardart .ico.big{filter:none;width:min(46cqw,60cqh);height:min(46cqw,60cqh)}
+.cardart .ico.crest{position:absolute;width:min(110cqw,120cqh);height:min(110cqw,120cqh);color:#FFFFFF;opacity:.14}
+.rcard-body{padding:var(--f-s3) var(--f-s3) var(--f-s4)}
+.rcard-name{color:inherit}
+.rcard-blurb{font-style:normal;font-size:var(--f-fs-sm);color:var(--f-muted)}
+.side-tag{background:none!important;padding:0;color:#2A57B8;font-weight:700}
+.side-tag.a-evil{color:#A11627}
+/* face down it is a card back, the same for every role: a shield and a crown inside a gold edge */
+.rcard.is-hidden .rcard-front{background:#0B1B52;box-shadow:inset 0 0 0 8px #0B1B52,inset 0 0 0 10px var(--edge);--f-ink:#FFFFFF;--f-muted:#C9D6F6;color:#FFFFFF}
+.cardart.a-hidden{--art:none;background:none}
+.cardart.a-hidden .shield{inset:0;margin:auto;width:min(58cqw,72cqh);height:min(66cqw,82cqh);fill:var(--edge,#E0AE52);stroke:none}
+.cardart.a-hidden .ico{position:relative;width:min(28cqw,36cqh);height:min(28cqw,36cqh);color:#0B1B52}
+.rcard.is-hidden .rcard-body{padding-bottom:var(--f-s5)}
+.rcard.is-hidden .side-tag{display:none}
+.rcard.is-hidden .rcard-blurb{color:#FFFFFF}
+.reveal-cue{display:none}
+.field .sees li{border:0;background:rgba(255,255,255,.12);color:#FFFFFF}
+.sees li{border:0;background:var(--f-wash)}
+.field .sees-box .muted,.field .reveal-hint{color:#FFFFFF}
+.field .sees-box{min-height:0}
+
+/* what comes after the field */
+.rest{display:grid;gap:var(--f-s5);width:min(100%,34rem);margin-inline:auto;padding-block:var(--f-s4) calc(5rem + var(--f-s5))}
+.rest .stage{margin:0;padding:0;border:0;background:none;box-shadow:none;gap:var(--f-s3)}
+.rest .note{margin:0;justify-content:center;border:0;background:none;padding:0;text-align:center;font-size:var(--f-fs-md);color:var(--f-ink)}
+.rest .reveal{padding:0;border:0;border-radius:0;background:none;justify-items:center;text-align:center}
+.rest .reveal > *{margin:0}
+.rest .reveal-h{color:var(--f-ink);background:none;padding:0;font-size:var(--f-fs-xl)}
+.rest .vtiles{width:100%}
+.rest .vote-cols{width:100%;text-align:left}
+.rest .vote-cols li{background:none;padding:0;font-size:var(--f-fs-md)}
+
+/* the two choices, one size, in the pinned bar */
+.dock.choice-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s3)}
+.dock.choice-pair .choice{display:flex;align-items:center;justify-content:center;gap:var(--f-s2);min-height:64px;padding:var(--f-s2);border:0;border-radius:var(--f-r-inset);font-size:var(--f-fs-lg);font-weight:700;color:#FFFFFF}
+.dock.choice-pair .choice .ico{width:28px;height:28px}
+.choice.yes,.choice.success{background:#2A57B8!important;border:0!important;color:#FFFFFF!important}
+.choice.no,.choice.sabotage{background:#A11627!important;border:0!important;color:#FFFFFF!important}
+
+/* the end: the winner's colour, the crest and everyone's shield with their role */
+.field .winner{padding:0;border:0;background:none;color:#FFFFFF;display:grid;justify-items:center;gap:var(--f-s2)}
+.field .winner > .ico{width:104px;height:104px;color:var(--gold)}
+.field .winner h1{margin:0;font-size:var(--f-fs-3xl);line-height:1;letter-spacing:-.03em;color:#FFFFFF}
+.field .winner .say{margin:0;color:#FFFFFF;text-wrap:balance}
+.court{list-style:none;margin:var(--f-s3) 0 0;padding:0;width:min(100%,40rem);display:flex;flex-wrap:wrap;justify-content:center;gap:var(--f-s4) var(--f-s1)}
+.court li{display:grid;justify-items:center;align-content:start;width:min(6.25rem,(100% - 3 * var(--f-s1)) / 4);min-width:0}
+.court .sh{position:relative;display:grid;place-items:center;width:60px;height:68px;margin-bottom:var(--f-s1);color:#0C1D4F}
+.court .shield{fill:var(--loyal);stroke:none}
+.court .a-evil .shield{fill:var(--foul)}
+.court .a-evil .sh{color:#FFFFFF}
+.field.a-evil .court .a-evil .shield{fill:#FFFFFF}
+.field.a-evil .court .a-evil .sh{color:#6E1220}
+.court .sh .ico{position:relative;width:32px;height:32px;transform:translateY(-6%)}
+.court b{max-width:100%;overflow-wrap:anywhere;font-size:var(--f-fs-sm);line-height:1.2;letter-spacing:-.01em;text-align:center}
+.court small{font-size:var(--f-fs-sm);line-height:1.2;color:#FFFFFF}
+
+/* a phone or tablet held upright */
+@media (max-width:1099px){
+  .stage>.sticky-act{padding:var(--f-s2) max(var(--f-s4),env(safe-area-inset-right)) var(--f-s2) max(var(--f-s4),env(safe-area-inset-left))}
+  .rest.is-empty{padding:0}
+  .field .round{margin-block:var(--f-s5) var(--f-s6)}}
+@media (max-width:1099px) and (max-height:700px){
+  .field{gap:var(--f-s3);padding-block:var(--f-s2) var(--f-s4)}
+  .field .seal{height:44px}
+  .field .seal b{font-size:var(--f-fs-lg)}
+  .field .seal:is(.is-success,.is-fail) .ico{width:22px;height:22px}
+  .field.is-pick .track{order:3}
+  .scene .phase-title{font-size:var(--f-fs-xl)}
+  .field.is-moment{min-height:calc(100svh - 12rem)}
+  .field.is-moment .phase-title{position:static;width:auto;height:auto;clip-path:none}
+  .field.is-moment .say{display:none}
+  .field.is-moment .rcard{width:min(100%,max(11.5rem,calc((100svh - 20rem) * 63 / 88)))}
+  .field.is-moment .rcard-blurb{display:none}}
+
+/* side by side: the field fills its half to the foot of the screen; the choice, the results and the talk are beside it */
+@media (min-width:1100px){
+  .layout:has(.field){grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto 1fr;grid-template-areas:none;gap:0 var(--f-s7);max-width:none;width:min(100% - 2 * var(--f-margin),var(--f-maxw));padding:0}
+  .layout:has(.field) > .col-main{display:contents}
+  .layout:has(.field) > .col-log{display:none}
+  .layout .field{grid-column:1;grid-row:1 / span 2;min-height:calc(100svh - 8rem);padding-right:var(--f-s7)}
+  .layout .field::before{inset:0 0 0 -50vw}
+  .layout .rest{grid-column:2;grid-row:1;width:100%;padding-block:var(--f-s5) 0;align-content:start}
+  .layout .rest.is-empty{padding:0}
+  .layout:has(.field) > .col-side{grid-column:2;grid-row:2;position:static;height:auto;max-width:none;margin:var(--f-s5) 0 0;padding:0 0 var(--f-s6);background:none;overflow:visible}
+  .rest .stage>.sticky-act{position:static;padding:0;background:none}
+  .field .round{width:min(100%,30rem,max(18rem,100svh - 27rem))}
+  .layout .note.is-warn{grid-column:1 / -1}}
+@media (prefers-reduced-motion:reduce){.tt-on{transition:none}}
+.fx-off .tt-on{transition:none}
+
+/* theme.css boxes these; on the field they stand on the colour itself */
+.field .track,.field .round,.field .round-felt{background:none;color:#FFFFFF;padding-inline:0}
+.field .track{padding-block:0;gap:0}
+.field .servant.on-team .servant-disc{box-shadow:none}
+.field .round-felt .ico{position:relative;width:26%;height:26%;color:var(--gold)}
+.field .servant.is-empty .shield{fill:none;stroke:#8FA6E0;stroke-dasharray:4 4}
+.f-playbar-actions .phase-badge .ico{color:inherit}
+.f-playbar-actions .phase-badge{border:0}
+
+/* a vote: two blocks of colour, the count, then who */
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2);width:100%}
+.tally > div{display:grid;justify-items:center;align-content:start;gap:var(--f-s1);min-width:0;padding:var(--f-s4) var(--f-s3);border-radius:var(--f-r-inset);background:#2A57B8;color:#FFFFFF}
+.tally > .no{background:#A11627}
+.tally b{font-size:var(--f-fs-3xl);line-height:1;letter-spacing:-.03em}
+.tally h4{margin:0;font-size:var(--f-fs-md);color:inherit}
+.tally p{margin:0;font-size:var(--f-fs-sm);line-height:1.35;text-wrap:balance;overflow-wrap:anywhere}
+.rest .reveal-h:is(.ok,.bad){background:none;color:inherit}
+.rest .block-title{margin:0;text-align:center}
+
+/* the log, the chat, the tools and the Host's list: on the page, no box round them, and buttons that look like buttons */
+.layout .pane-sec,.tools-sheet .pane-sec{background:none!important;padding-inline:0}
+.layout .pane-sec > .block-title,.layout .pane-sec[aria-label="Game log"] > :is(.block-title,.seg){background:var(--f-bg)}
+.pane-sec > .seg,.side-seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);width:100%;border:0;box-sizing:border-box}
+.pane-sec > .seg button,.side-seg button{padding:0 var(--f-s1)}
+.pane-sec[aria-label="Game log"] > .seg button:first-child{font-size:var(--f-fs-sm)}
+.msg{background:none;padding-inline:0}
+.f-std :is(.col-side,.col-log,.tools-sheet) .f-btn--secondary{background:color-mix(in srgb,var(--f-ink) 10%,transparent);text-decoration:none}
+.tool-box{background:none;padding:0}
+.tools-sheet .tool-grid,.col-side .tool-grid{gap:var(--f-s4)}
+.f-std :is(.col-side,.tools-sheet) .f-btn.tool{min-height:0;height:auto}
+.pane-sec.dash > .f-btn-row{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
+.pane-sec.dash > .f-btn-row > .f-btn{flex:1 1 auto;width:auto}
+.toggle.fx-opt{border:0;background:none;padding-inline:0}
+
+/* host, join and the two setup pages before a table exists: the same field, a picture of the table, then the form */
+body:has(.rm-entrypage){--field:#17317E;--gold:#E0AE52;--ice:#DCE7FF}
+body:has(.rm-entrypage) :is(.bg-art,.bg-scene){display:none}
+.f-std main.rm-entrypage{display:block;padding-top:0}
+.rm-entrypage .field .round{width:min(13rem,34svh);margin-block:0}
+.rm-entrypage .round-felt{inset:0}
+.rm-entrypage .rest{padding-block:var(--f-s5)}
+.rest .rm-slot > *{background:none;border:0;box-shadow:none;padding:0}
+
+@media (min-width:1100px){
+  .layout .field{align-self:stretch;padding-block:var(--f-s6)}
+  .layout .stage .hand{grid-template-columns:minmax(0,11rem) minmax(0,1fr);align-items:center;justify-items:start}
+  .layout .stage .hand .reveal-hint{grid-column:1 / -1;margin:0}
+  .rm-entrypage{display:grid!important;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 var(--f-s7);align-items:stretch}
+  .rm-entrypage > .field{align-content:center;min-height:calc(100svh - 11rem);padding-right:var(--f-s7)}
+  .rm-entrypage > .field::before{inset:0 0 0 -50vw}
+  .rm-entrypage .field .round{width:min(100%,26rem)}
+  .rm-entrypage .rest{align-content:center;width:100%}}
+
+/* finishing: one look per part, small phones first */
+.field .seal.is-now{box-shadow:none;outline:0}
+.field .track .rejects i,.field .track .rejects i.last{background:rgba(255,255,255,.34);border:0;box-shadow:none}
+.field .track .rejects i.on{background:var(--foul);box-shadow:0 0 0 2px #FFFFFF}
+.tally{align-items:stretch}
+.rest .note .ui-ico{color:inherit}
+.field .winner .say{font-size:var(--f-fs-md);line-height:1.4;max-width:44ch}
+.dock.choice-pair .choice{padding-inline:var(--f-s2)}
+.chat-form{background:var(--f-bg)!important;border:0;padding-inline:0}
+.pane-sec .toggle.fx-opt{border:0;box-shadow:none;outline:0;background:none}
+@media (max-width:1099px) and (max-height:700px){
+  .field .round{width:min(100%,14.5rem);--seat:44px;margin-block:var(--f-s5) var(--f-s5)}
+  .field.is-over .track{order:3}
+  .field .winner > .ico{width:64px;height:64px}
+  .field .winner h1{font-size:var(--f-fs-2xl)}
+  .court .sh{width:48px;height:54px}
+  .court .sh .ico{width:26px;height:26px}
+  .field.is-moment .rcard{width:min(100%,max(10.5rem,calc((100svh - 23rem) * 63 / 88)))}
+  .rm-entrypage .field .round{width:7rem;margin-block:0}
+  .rm-entrypage .field{padding-block:var(--f-s2) var(--f-s3)}
+  .rm-entrypage .rest{padding-block:var(--f-s3)}}
+
+/* the front page on a laptop: the picture on its half, the ways in beside it, both on the first screen */
+@media (min-width:1100px){
+  .rm-entrypage > .field{grid-column:1;grid-row:1}
+  .rm-entrypage > .rest{grid-column:2;grid-row:1}
+  .f-std main.f-wrap.home{grid-template-columns:minmax(0,7fr) minmax(0,5fr);justify-items:stretch;align-items:stretch;column-gap:var(--f-s7);overflow:visible}
+  .f-std .home .home-hero .f-hero{box-shadow:none;clip-path:none;background:none;min-height:calc(100svh - 11rem);align-content:center;position:relative}
+  .f-std .home .home-hero .f-hero::after{content:"";position:absolute;z-index:-1;inset:-2rem 0 0 -50vw;background:var(--f-band)}
+  .f-std .home .home-hero{position:relative;isolation:isolate}
+  .f-std .home .home-paths{width:100%;align-content:center}}
+@media (min-width:1100px){
+  .f-std main.f-wrap.home,.f-std main.rm-entrypage{padding-block:0;margin-block:0}
+  .f-std .home .home-paths{align-self:center;display:grid}
+  .f-std main.rm-entrypage{min-height:calc(100svh - 9rem)}}
+/* the pinned bar stays over whatever scrolls behind it */
+.rest .stage>.sticky-act{z-index:6}
+.field .servant.is-top:has(.servant-crown) .servant-name{margin-bottom:var(--f-s3)}
+.field .servant-mark{right:-4px}
+.rest .note{display:block}
+.rest .note .ui-ico{vertical-align:-.3em;margin-right:var(--f-s1)}
+.field .winner :is(h1,.say){text-align:center;justify-self:center;text-wrap:balance}
+/* a page shorter than the window ends in the footer's blue, not a pale strip under it */
+body:has(.layout .field) .f-footer--game{box-shadow:0 0 0 100vh #17317E;clip-path:inset(0 0 -100vh 0)}
+.rest .sticky-act{align-items:stretch}
+/* the tab bar and the Tools sheet sit over the footer, and the page ends above the bar */
+body:has(.tabbar) #app{position:relative;z-index:2}
+@media (max-width:1099px){body:has(.tabbar){padding-bottom:calc(64px + env(safe-area-inset-bottom))}}
+/* tablets: the way in sits under the shield, not at the left edge */
+@media (min-width:600px) and (max-width:1023px){main.home .home-paths{align-self:center;width:min(100%,512px)}}
+/* the table code and the phase line up with the header's logo and menu */
+@media (min-width:600px){body:has(.field) .f-playbar{padding-inline:max(var(--f-s6),(100% - 74rem)/2)}}
+@media (min-width:1024px){body:has(.field) .f-playbar{padding-inline:max(var(--f-s7),(100% - 74rem)/2)}}
+/* the shared screen on a TV or laptop: the whole table fits the window */
+@media (min-width:1100px){.is-screen .field .round{width:min(100%,46rem,max(17rem,100svh - 26rem));--seat:clamp(44px,8svh,84px)}}
+/* a phone on its side: the table stands beside the words, and the tabs take one short row */
+@media (max-width:1099px) and (max-height:500px) and (orientation:landscape){
+  .layout .field:has(> .round){grid-template-columns:minmax(0,1fr) auto;column-gap:var(--f-s5);align-items:center;align-content:start}
+  .field > .round{grid-column:2;grid-row:1/3;width:12rem;margin-block:var(--f-s5) var(--f-s6)}
+  .field:has(> .round) > :is(.track,.scene){grid-column:1}
+  .field.is-pick > .scene{grid-row:1}
+  .field .round-felt p{width:52%;font-size:var(--f-fs-xs);line-height:1.1}
+  .tabbar{min-height:calc(52px + env(safe-area-inset-bottom))}
+  .tabbar button{display:flex;align-items:center;justify-content:center;gap:var(--f-s1);min-height:44px}
+  .tabbar .more-pill{min-height:44px}
+  .tabbar button :is(.ico,.ui-ico){width:18px;height:18px}
+  body:has(.tabbar) .layout .sticky-act{bottom:calc(52px + env(safe-area-inset-bottom))}}

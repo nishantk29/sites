@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 export function computeVersion(sw = readFileSync('public/sw.js', 'utf8')) {
   const list = sw.split('const PRECACHE = [')[1].split('];')[0];
   const h = createHash('sha256');
-  for (const [, f] of list.matchAll(/^ {2}'(\/[^']*)',$/gm)) {
+  for (const [, f] of list.matchAll(/'(\/[^']*)'/g)) {
     h.update(f); h.update(readFileSync(f === '/' ? 'public/index.html' : 'public' + f));
   }
   return h.digest('hex').slice(0, 10);

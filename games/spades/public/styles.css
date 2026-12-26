@@ -3,7 +3,7 @@
 :root{
   --f-accent:#8B9CF5;
   --f-on-accent:#1B1A17;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Oleo Script","Rubik",system-ui,sans-serif;
   --f-bg:#E8EDFF;
   --f-ink:#111A47;
   color-scheme:light;
@@ -86,7 +86,7 @@ body.f-std{--f-band:#16225E}
 
 /* the hand score and game over */
 .sp-results{display:grid;gap:var(--f-s5)}
-.sp-result{display:grid;gap:var(--f-s2);padding:var(--f-s4) 0}
+.sp-result{display:grid;gap:var(--f-s2);padding:var(--f-s4);border-radius:var(--f-r-card)}
 .sp-result--win{background:var(--f-accent);color:var(--f-on-accent)}
 .sp-dl{display:grid;grid-template-columns:1fr auto;gap:var(--f-s1) var(--f-s3);margin:0;font-size:15px}
 .sp-dl dt{margin:0}
@@ -149,3 +149,35 @@ body.f-std{--f-band:#16225E}
 .f-std .sp-btn.f-btn:disabled{background:transparent}
 .ct-card.sp-card:hover,.ct-card.sp-card:active{box-shadow:none}
 .f-std .sp-btn.f-btn:hover,.f-std .sp-btn.f-btn:active{box-shadow:none;transform:none}
+
+/* the cloth of the table and the mark woven into it (felt.css) */
+body.f-std{--ft-cloth:#2C3C93;--ft-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 .8C13.2 5 22.2 9.4 22.2 15 22.2 17.9 20 19.7 17.5 19.7 15.6 19.7 14 18.7 13.1 17.1 13.3 19.9 14.2 21.9 15.9 23.2H8.1C9.8 21.9 10.7 19.9 10.9 17.1 10 18.7 8.4 19.7 6.5 19.7 4 19.7 1.8 17.9 1.8 15 1.8 9.4 10.8 5 12 .8Z'/%3E%3C/svg%3E")}
+@media (min-width:48rem) and (min-height:60rem){.sp-hand{--sp-cw:116px}}
+@media (max-height:44rem) and (max-width:63.99rem){.sp-hand{--ct-flat:1;--ct-lift:4px;margin-top:var(--f-s2)}}
+/* who plays: the first choice is the long one, so it gets the width */
+.sp-modes{grid-template-columns:1fr 1fr}
+.sp-modes > :first-child{grid-column:1 / -1}
+@media (min-width:64rem) and (min-height:40rem){
+  .sp-team{padding-bottom:var(--f-s3)}
+  .sp-team__name{font-size:20px}
+  .sp-team__score{font-size:40px;line-height:1}
+}
+@media (max-width:47.99rem){.sp-team__score{grid-row:1;line-height:1.1}.sp-team__meta{grid-column:1 / -1}}
+/* thirteen cards and four names with bids: the tallest table of the family, so it gives up a little more on a phone */
+@media (max-height:44rem) and (max-width:47.99rem){
+  .screen.sp-table.ft-screen{--ft-tw:24px;gap:var(--f-s1);padding-top:var(--f-s1)}
+  .sp-table .sp-hand{--ct-gap:-28;--ct-lift:2px;margin-top:var(--f-s1)}
+  .sp-table .ft-felt{padding-block:var(--f-s1)}
+}
+@media (min-height:44rem) and (max-height:56rem) and (max-width:47.99rem){
+  .screen.sp-table.ft-screen{--ft-tw:42px}
+  .sp-table .sp-hand{--ct-gap:-8}
+}
+/* a mid-size phone with the browser's bars showing (390x664): there is room for the full-size, curved hand */
+@media (min-height:40rem) and (max-height:44rem) and (max-width:47.99rem){
+  .screen.sp-table.ft-screen{--ft-tw:42px}
+  .sp-table .sp-hand{--sp-cw:56px;--ct-flat:0;--ct-gap:-14;--ct-lift:8px}
+}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Oleo Script";src:url("/fonts/oleo-script.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

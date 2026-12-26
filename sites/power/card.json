@@ -1,0 +1,17 @@
+{
+  "name": "Power",
+  "desc": "How the US power system works, from the plant to your plug.",
+  "descFrom": "public/index.html",
+  "css": "public/site.css",
+  "colours": {
+    "tint": "--brand",
+    "ink": "--on-brand",
+    "mark": "--on-brand-2"
+  },
+  "font": "--font-display",
+  "art": {
+    "still": "public/art/card.webp",
+    "motion": "public/art/card.js",
+    "alt": "A magnet turning among iron filings"
+  }
+}

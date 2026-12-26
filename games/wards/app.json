@@ -1,0 +1,51 @@
+{
+  "hub": [
+    {
+      "order": 320,
+      "id": "wards",
+      "visible": false,
+      "kind": "game",
+      "name": "Wards",
+      "href": "https://wards.hatethespurs.com",
+      "players": "1 player",
+      "min": 1,
+      "max": 1,
+      "situations": [
+        "on-the-go"
+      ],
+      "styles": [
+        "one-phone"
+      ],
+      "tag": "Solve twelve great locks from the inside.",
+      "about": "An adventure inside twelve great locks. Pull levers, turn whole floors, find your tools and face the warden at the heart of each lock.",
+      "color": "#2A1218",
+      "ink": "#FFF6E0",
+      "mark": "<path d=\"M24 5a13 13 0 0 1 7.500 23.600L35.500 43h-23l4-14.400A13 13 0 0 1 24 5z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linejoin=\"round\"/><path d=\"M24 14v12M19 18h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "wards.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Wards",
+    "inspiredBy": [
+      {
+        "name": "Top-down adventure games with dungeons",
+        "kind": "game"
+      }
+    ],
+    "reusedCode": [
+      {"name": "Pirata One (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/pirata-one", "files": ["games/wards/public/fonts/pirata-one.woff2"]}
+    ],
+    "note": "A top-down adventure in a long-standing genre. The hero, city, locks, puzzles, wardens, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The locks borrow their workings from real ones: levers, wards, pins and tumblers, combination wheels and time locks.",
+    "needsReview": false
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hub entry hidden until deploy)",
+  "e2e": {
+    "logoHome": true
+  }
+}

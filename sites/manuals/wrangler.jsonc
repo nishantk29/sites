@@ -11,7 +11,14 @@
   "dev": { "host": "localhost", "upstream_protocol": "http" },
   "workers_dev": false,
   "preview_urls": false,
-  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  // The Worker writes the pages (search, the library, the theme cookie). The files they load are named here with "!", so they
+  // don't run it: only the page itself counts toward the daily request limit (docs/deploying.md). Their headers are in
+  // public/_headers. test/worker.test.mjs fails when something in public/ is missing from the list.
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/*", "!/apple-touch-icon.png", "!/art/*", "!/ds/*", "!/favicon-dark.svg", "!/favicon.svg", "!/fonts/*", "!/glass.css", "!/i18n/*", "!/ink/*", "!/library.css", "!/robots.txt", "!/site.css"]
+  },
   // The imported library's index (db/schema.sql): links only. Filled by .github/workflows/sync-manuals-library.yml.
   "d1_databases": [{ "binding": "DB", "database_name": "manuals-library", "database_id": "d347cd0c-fe1f-49e9-a3d8-a89d1bb64930" }],
   "observability": { "enabled": true }

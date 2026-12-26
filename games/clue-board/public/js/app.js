@@ -2,7 +2,8 @@
 //   room    the Host's device runs a room; players join on their own phones with a 6-letter code
 //   tv      a read-only screen for a laptop on the TV (shows the board, never an answer)
 //   local   one device, no network: the Host judges and taps who buzzed (works offline)
-import { h, keepFocus, field, drafts, screen } from './dom.js';
+import { h, keepFocus, field, drafts, screen, scene, screenKey, panel } from './dom.js';
+import { snapshot, play as glide } from './motion.js';
 import { homeHtml, startMascot } from './home.js';
 import { MASCOT } from './mascot.js';
 import { newRoom, reduce, viewFor, MAX_PLAYERS, MAX_TEAMS, unitFor } from './room.js';
@@ -35,8 +36,9 @@ function cue(st) {
   S.cue = now || '';
 }
 
-// The starter questions hold answers, so only the Host's paths fetch them. A player's phone or the TV never does.
-const needStarter = async () => { needFresh(); if (!S.starterLoaded) { S.starter = await loadStarter(); S.starterLoaded = true; } };
+// The starter questions are only read on the Host's paths; a player's phone or the TV never shows them. They are in the
+// offline copy, so a Host with no signal has them. A load that came back empty is tried again next time.
+const needStarter = async () => { needFresh(); if (!S.starterLoaded) { S.starter = await loadStarter(); S.starterLoaded = S.starter.categories.length > 0; } };
 // Fresh categories are a bonus: started in the background, never awaited, and the built-in set is what a game uses until they arrive.
 function needFresh() {
   if (S.freshState !== 'idle') return;
@@ -54,16 +56,24 @@ function actorFor(room, msg) {
   const p = room.players.find((x) => !x.host && unitFor(room, x) === msg.unit);
   return { playerId: p?.id };
 }
+// A move is saved just after it is drawn, so writing to storage never holds up the picture; leaving the page saves at once.
+let unsaved = null;
+const saveNow = () => { clearTimeout(unsaved); if (unsaved !== null && S.localRoom) localStore.save(S.localRoom); unsaved = null; };
+const saveSoon = () => { clearTimeout(unsaved); unsaved = setTimeout(saveNow, 50); };
+addEventListener('pagehide', saveNow);
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveNow(); });
+
 function localSend(msg) {
   const room = S.localRoom;
   const r = reduce(room, actorFor(room, msg), msg);
   if (r.error) S.error = r.error; else S.error = '';
-  localStore.save(room);
+  saveSoon();
   if (S.screen === 'lobby' || S.screen === 'play') S.screen = room.game ? 'play' : 'lobby';
   else if (S.screen === 'how' && (S.back === 'lobby' || S.back === 'play')) S.back = room.game ? 'play' : 'lobby';
   render();
 }
 function newLocal() {
+  saveNow();
   S.kind = 'local'; S.localRoom = newRoom('LOCAL', 'local');
   S.hostId = reduce(S.localRoom, {}, { type: 'join', name: 'Host', hostKey: 'local' }).data.playerId;
   S.screen = 'lobby'; localStore.save(S.localRoom);
@@ -123,6 +133,7 @@ function watchTv(code) {
 const roomApi = () => ({ send: (m) => S.conn?.send(m), home: leave });
 const localApi = () => ({ send: localSend, local: true, buzzAs: (unit) => localSend({ type: 'buzz', unit }), home: leave });
 function leave() {
+  saveNow();
   if (S.kind === 'local' && S.localRoom?.game?.phase === 'over') localStore.clear();
   // Free the seat when the rules allow it (in the lobby, or while watching). Mid-game a player's score stays on the board.
   const st = S.st;
@@ -245,43 +256,35 @@ function lobby() {
   if (S.kind === 'room') return roomLobby();
   if (S.kind === 'tv') return tvLobby();
   const st = localState();
-  const L = st.lobby; const host = st.role === 'host'; const teams = L.settings.mode === 'teams';
+  const L = st.lobby; const teams = L.settings.mode === 'teams';
   const api = localApi();
   const seated = L.players.filter((p) => !p.host);
   const poolNow = pool(S.starter, S.fresh);
   const rounds = S.rounds ?? (L.settings.rounds === 1 ? 1 : 2);
-  const rows = seated.map((p) => h('li', { class: 'prow' }, h('span', { class: 'pname' }, p.name, p.id === st.me?.id ? ' (you)' : '', ''),
-    teams ? h('select', { 'aria-label': `Team for ${p.name}`, disabled: !host && p.id !== st.me?.id, onchange: (e) => api.send({ type: 'team', id: p.id, team: Number(e.target.value) }) },
+  // Everyone playing stands on a rung of the ladder; bare rungs wait for the next.
+  const rows = seated.map((p) => h('li', { 'data-id': p.id }, h('span', { class: 'pname' }, p.name),
+    teams ? h('select', { 'aria-label': `Team for ${p.name}`, onchange: (e) => api.send({ type: 'team', id: p.id, team: Number(e.target.value) }) },
       [...Array(L.settings.teams).keys()].map((i) => h('option', { value: i + 1, selected: p.team === i + 1 }, `Team ${i + 1}`))) : null,
-    host ? h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'aria-label': `Remove ${p.name}`, onclick: () => api.send({ type: 'kick', id: p.id }) }, 'Remove') : null));
-  const out = [title('Set up the game')];
-  // The lead pane holds the title and, in a room, the code; with one phone, the players too. The rest is the side pane.
-  let split = 0;
-  const empty = ['No players yet. Type each player’s name below and tap ', h('strong', {}, 'Add player'), '.'];
-  out.push(h('h3', { class: 'sub' }, `Players (${seated.length} of ${MAX_PLAYERS})`), seated.length ? h('ul', { class: 'plist' }, rows) : h('p', { class: 'muted' }, empty));
-  if (host) {
-    const nm = field('l-name', { maxlength: 20, 'aria-label': 'Player name', placeholder: 'Player name', autocomplete: 'off' });
-    out.push(h('form', { class: 'addrow', onsubmit: (e) => { e.preventDefault(); const n = (drafts['l-name'] || '').trim(); delete drafts['l-name']; if (n) localSend({ type: 'join', name: n }); else render(); } },
-      nm, h('button', { type: 'submit', class: 'f-btn f-btn--secondary' }, 'Add player')));
-    // joining needs no socket here: the local room joins players directly
-  }
-  split = out.length;
-  if (host) {
-    const opt = (label, on, fn) => h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'aria-pressed': String(on), onclick: fn }, label);
-    out.push(h('h3', { class: 'sub' }, 'Setup'),
-      h('div', { class: 'f-btn-row' }, opt('Everyone for themselves', !teams, () => api.send({ type: 'settings', mode: 'players' })), opt('Teams', teams, () => api.send({ type: 'settings', mode: 'teams' }))),
-      teams ? h('div', { class: 'f-btn-row' }, [2, 3, 4].filter((n) => n <= MAX_TEAMS).map((n) => opt(`${n} teams`, L.settings.teams === n, () => api.send({ type: 'settings', teams: n })))) : null,
-      h('div', { class: 'f-btn-row' }, opt('Two rounds', rounds === 2, () => { S.rounds = 2; localSettingRounds(2); }), opt('One round', rounds === 1, () => { S.rounds = 1; localSettingRounds(1); })),
-      h('p', { class: 'muted' }, `You have ${poolNow.categories.length} categories and ${poolNow.finals.length} tie-break questions ticked. Two rounds use ${COLS * 2} categories, and one round uses ${COLS}.`),
-      h('p', { class: 'muted', role: 'status' }, freshLine(S.freshState)),
-      btn('Edit questions', () => { S.screen = 'editor'; render(); }));
-    if (S.error) out.push(h('p', { class: 'error', role: 'alert' }, S.error));
-    out.push(h('div', { class: 'spacer' }), h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: () => startGame(api, poolNow, rounds) }, 'Start game'));
-  }
-  out.push(settingsPanel({ only: PREFS }));
-  out.push(btn('Leave game', leave));
-  return screen(out.slice(0, split), out.slice(split), { cls: 'lobby' });
+    h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'aria-label': `Remove ${p.name}`, onclick: () => api.send({ type: 'kick', id: p.id }) }, 'Remove')));
+  const bare = Array.from({ length: Math.max(0, 3 - seated.length) }, () => h('li', { class: 'is-bare', 'aria-hidden': 'true' }));
+  const nm = field('l-name', { maxlength: 20, 'aria-label': 'Player name', placeholder: 'Player name', autocomplete: 'off' });
+  // joining needs no socket here: the local room joins players directly
+  const add = h('form', { class: 'addrow', onsubmit: (e) => { e.preventDefault(); const n = (drafts['l-name'] || '').trim(); delete drafts['l-name']; if (n) localSend({ type: 'join', name: n }); else render(); } },
+    nm, h('button', { type: 'submit', class: 'f-btn f-btn--secondary' }, 'Add player'));
+  const opt = (label, on, fn) => h('button', { type: 'button', class: 'f-btn f-btn--secondary', 'aria-pressed': String(on), onclick: fn }, label);
+  return scene([h('div', { class: 'tr-head' }, title('Who is playing?'), h('p', { class: 'muted' }, `${seated.length} of ${MAX_PLAYERS} players`)),
+    h('ul', { class: 'tr-ladder plist' }, rows, bare), add],
+  [h('div', { class: 'tr-pair tr-pair--wide' }, opt('Everyone for themselves', !teams, () => api.send({ type: 'settings', mode: 'players' })), opt('Teams', teams, () => api.send({ type: 'settings', mode: 'teams' }))),
+    teams ? h('div', { class: 'tr-pair' }, [2, 3, 4].filter((n) => n <= MAX_TEAMS).map((n) => opt(`${n} teams`, L.settings.teams === n, () => api.send({ type: 'settings', teams: n })))) : null,
+    h('div', { class: 'tr-pair' }, opt('Two rounds', rounds === 2, () => { S.rounds = 2; localSettingRounds(2); }), opt('One round', rounds === 1, () => { S.rounds = 1; localSettingRounds(1); })),
+    h('div', { class: 'tr-start' }, S.error ? h('p', { class: 'error', role: 'alert' }, S.error) : null,
+      h('button', { type: 'button', class: 'f-btn f-btn--primary', onclick: () => startGame(api, poolNow, rounds) }, 'Start game')),
+    h('p', { class: 'muted' }, `You have ${poolNow.categories.length} categories and ${poolNow.finals.length} tie-break questions ticked. Two rounds use ${COLS * 2} categories, and one round uses ${COLS}.`),
+    h('p', { class: 'muted', role: 'status' }, freshLine(S.freshState)),
+    h('div', { class: 'tr-pair' }, btn('Edit questions', () => { S.screen = 'editor'; render(); }), btn('Leave game', leave)),
+    phoneSettings()], { cls: 'is-setup' });
 }
+const phoneSettings = () => panel('Phone settings', () => settingsPanel({ only: PREFS }));
 // Deal on the Host's device and send only the 6 or 12 categories and the one final the game uses, so the message stays small.
 function startGame(api, poolNow, rounds) {
   const d = deal(poolNow.categories, poolNow.finals, { rounds, seed: Math.floor(Math.random() * 4294967296) });
@@ -313,13 +316,27 @@ function build() {
     if (S.kind === 'room') top.push(roomBar(shim()), waitingNote(shim()));
     else if (S.net === 'offline' && S.kind === 'tv') top.push(h('p', { class: 'error', role: 'status' }, 'Connection lost. Trying to reconnect.'));
     if (S.error) top.push(h('p', { class: 'error', role: 'alert' }, S.error));
-    const side = S.kind !== 'tv' ? h('details', { class: 'tools' }, h('summary', {}, 'Phone settings'), settingsPanel({ only: PREFS })) : null;
+    const side = S.kind !== 'tv' ? phoneSettings() : null;
     return gameScreen(st, S.kind === 'local' ? localApi() : roomApi(), { top: top.filter(Boolean), side });
   }
   return home();
 }
+let shown = '';
 function render() {
+  const snap = snapshot(app); // pieces, players and scores move from where they were
   keepFocus(() => app.replaceChildren(build()));
+  // A new screen starts at the top. Without this it opens wherever the last one was left, with its question or
+  // heading above the window.
+  const game = S.screen === 'play' ? (S.kind === 'local' ? localState() : S.st)?.game : null;
+  const key = screenKey(S.screen, game);
+  if (key !== shown) window.scrollTo(0, 0);
+  shown = key;
+  // A new question is the most there is to draw at once, so it is drawn first and the climber sets off a frame later
+  // (hidden for that one frame, so it is never seen at the end of its walk before it starts).
+  if (game?.phase === 'clue') {
+    app.classList.add('is-landing');
+    requestAnimationFrame(() => setTimeout(() => { app.classList.remove('is-landing'); glide(app, snap, {}); }));
+  } else glide(app, snap, {});
   document.documentElement.toggleAttribute('data-tv', S.kind === 'tv');
   document.documentElement.dataset.pwaQuiet = S.screen === 'play' ? '1' : '';
   device.awake(S.screen === 'play' && S.kind !== null);

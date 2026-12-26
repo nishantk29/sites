@@ -1,9 +1,10 @@
-// Word ladder UI. The rules and puzzles live in engine.js; this file draws the ladder and keeps the saved game.
-// Screens: home (kit template), play (the word to reach, the current word as four tiles, a letter pad, the ladder so far).
+// Word Ladder UI. The rules and puzzles live in engine.js; this file draws the ladder and keeps the saved game.
+// Screens: home (kit template), play (the ladder, with the word to reach on its top rung, the current word as four tiles and the words so far; then a letter pad).
 // A step is two taps: the letter to change, then its new letter. No phone keyboard ever opens.
 // The daily puzzle comes first; practice is unlimited.
 import { homeHtml, startMascot } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, safeStorage } from './play.js';
+import { snapshot, play as glide } from './motion.js';
 import { LEN, generate, dailySeed, dateKey, dayDiff, checkStep, isSolved, shareText, nextStreak, hintStep, changedAt } from './engine.js';
 
 const LAUNCH = '2026-12-13'; // puzzle #1
@@ -17,6 +18,7 @@ let game = null; // { mode, seed, date, puzzle, path, solved, hints }
 let message = '';
 let picked = null; // which of the four letters is about to change
 let shake = false; // one-shot: the last try was refused
+let stepped = false; // one-shot: a new word was just made, so its new letter turns over
 
 const h = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
@@ -101,19 +103,20 @@ function submit(w) {
     shake = false;
     return;
   }
+  const snap = snapshot(app);
   game.path.push(w);
   message = '';
   picked = null;
+  stepped = true;
   if (isSolved(game.puzzle, game.path)) {
     game.solved = true;
     saved.clear();
     recordSolve();
-    show('play');
     window.scrollTo(0, 0);
-    return;
-  }
-  persist();
+  } else persist();
   show('play');
+  stepped = false;
+  glide(app, snap, {}); // the word you stood on goes down to its rung
 }
 
 const current = () => game.path[game.path.length - 1];
@@ -159,11 +162,13 @@ function hint() {
 
 function undo() {
   if (game.solved || game.path.length < 2) return;
+  const snap = snapshot(app);
   game.path.pop();
   message = '';
   picked = null;
   persist();
   show('play');
+  glide(app, snap, {});
 }
 
 function restart() {
@@ -193,15 +198,17 @@ function letters(w, changed = -1) {
 function currentWord() {
   const cur = current();
   const end = game.puzzle.end;
+  const at = game.path.length - 1;
+  const fresh = stepped ? changedAt(game.path[at - 1], cur) : -1;
   const tiles = [...cur].map((L, i) => h('button', {
     type: 'button', 'data-focus': `tile-${i}`,
-    class: 'wl-tile' + (L === end[i] ? ' is-home' : '') + (picked === i ? ' is-picked' : ''),
+    class: 'wl-tile' + (L === end[i] ? ' is-home' : '') + (picked === i ? ' is-picked' : '') + (fresh === i ? ' is-fresh' : ''),
     'aria-pressed': picked === i ? 'true' : 'false',
     'aria-label': `Letter ${i + 1}, ${L.toUpperCase()}${L === end[i] ? ', in place' : ''}`,
     disabled: game.solved,
     onclick: () => pick(i),
   }, L.toUpperCase()));
-  return h('div', { class: 'wl-current' + (shake ? ' is-wrong' : ''), role: 'group', 'aria-label': `Your word is ${cur.toUpperCase()}` }, tiles);
+  return h('div', { class: 'wl-current' + (shake ? ' is-wrong' : ''), 'data-id': `w${at}`, role: 'group', 'aria-label': `Your word is ${cur.toUpperCase()}` }, tiles);
 }
 
 function pad() {
@@ -209,15 +216,30 @@ function pad() {
     [...'abcdefghijklmnopqrstuvwxyz'].map((L) => h('button', { type: 'button', class: 'wl-key', 'data-focus': `key-${L}`, onclick: () => type(L) }, L.toUpperCase())));
 }
 
-// The words already on the ladder, newest at the top and the start word at the foot, like rungs climbed.
-function ladder() {
+// The words already climbed, newest at the top and the start word at the foot, each on its rung.
+function rungs() {
   const path = game.path;
-  const upto = game.solved ? path.length : path.length - 1;
-  if (upto < 1) return null;
-  const rows = path.slice(0, upto).map((w, k) => h('li', { class: 'wl-rung' },
-    h('span', { class: 'wl-step', 'aria-hidden': 'true' }, k === 0 ? 'Start' : k),
+  const rows = path.slice(0, -1).map((w, k) => h('li', { class: 'wl-rung', 'data-id': `w${k}`, style: `--at:${path.length - 1 - k}` },
     h('span', { class: 'wl-word', 'aria-label': w }, letters(w, k > 0 ? changedAt(path[k - 1], w) : -1)))).reverse();
-  return h('ol', { class: 'wl-ladder', reversed: true, 'aria-label': 'Your ladder' }, rows);
+  return h('ol', { class: 'wl-rungs', reversed: true, 'aria-label': 'Words so far' }, rows);
+}
+
+// The word to reach, on the top rung under its flag, and an empty rung for each step par still allows.
+function topRung() {
+  const { end, par } = game.puzzle;
+  const flag = h('span', { class: 'wl-flag', 'aria-hidden': 'true' });
+  flag.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M5 23V2h15l-4 5.5 4 5.5H8v10z"/></svg>';
+  const gaps = Math.max(1, par - game.path.length);
+  return [h('p', { class: 'wl-goal', 'aria-label': `Word to reach: ${end.toUpperCase()}` }, flag, ...[...end].map((L) => h('span', { class: 'wl-letter', 'aria-hidden': 'true' }, L.toUpperCase()))),
+    h('div', { class: 'wl-gaps', 'aria-hidden': 'true' }, Array.from({ length: gaps }, () => h('span', { class: 'wl-gap' })))];
+}
+
+// Flat clouds behind the ladder.
+function sky() {
+  const d = h('div', { class: 'wl-sky', 'aria-hidden': 'true' });
+  const cloud = (x, y, k) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 60a30 30 0 0 1 8-59 44 44 0 0 1 82-12 36 36 0 0 1 54 24 24 24 0 0 1 2 47z"/>`;
+  d.innerHTML = `<svg viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" focusable="false">${cloud(40, 210, 1.3)}${cloud(600, 120, 1)}${cloud(560, 470, 1.6)}${cloud(-40, 620, 1.7)}</svg>`;
+  return d;
 }
 
 function shareButton() {
@@ -240,7 +262,7 @@ const screens = {
     const streak = readJson('wordladder.streak', null)?.count || 0;
     const primary = resume || { label: done ? 'View today’s result' : 'Today’s ladder', act: 'today' };
     const main = document.adoptNode(new DOMParser().parseFromString(homeHtml({
-      title: 'Word ladder',
+      title: 'Word Ladder',
       tagline: 'Change one letter at a time, from one word to another. Every step must be a real word.',
       players: streak ? `Daily ladder, ${streak}-day streak` : 'Daily ladder, and practice',
       primary,
@@ -265,26 +287,23 @@ const screens = {
         end: () => { saved.clear(); game = null; show('home'); stack.reset(); },
       },
     });
-    const goal = h('p', { class: 'wl-goal' },
-      h('span', { class: 'wl-goal__label' }, game.solved ? 'You reached' : 'Reach'),
-      h('strong', { class: 'wl-end-word', 'aria-label': p.end.toUpperCase() }, [...p.end].map((L) => h('span', { 'aria-hidden': 'true' }, L.toUpperCase()))));
     const solvedLine = `Solved in ${steps} step${steps === 1 ? '' : 's'} (par ${p.par}${steps > p.par ? `, +${steps - p.par}` : ''}).`;
     const used = game.hints ? ` ${game.hints} hint${game.hints === 1 ? '' : 's'} used.` : '';
+    const trail = `${steps} step${steps === 1 ? '' : 's'}: ${game.path.slice(-3).map((w) => w.toUpperCase()).join(', ')}`;
     const status = h('p', { class: 'f-text wl-status', role: 'status', 'aria-live': 'polite' },
       game.solved ? `${solvedLine}${used}${message ? ` ${message}` : ''}`
-        : message || (picked !== null ? 'Now choose its new letter.' : steps ? `${steps} step${steps === 1 ? '' : 's'} so far.` : 'Tap the letter you want to change.'));
-    const board = h('div', { class: 'wl-board' }, goal, status, currentWord());
-    const controls = game.solved
-      ? h('div', { class: 'wl-pad' },
-        h('div', { class: 'wl-actions' }, shareButton(), h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: newPractice }, 'Practice ladder')),
-        steps > p.par ? h('p', { class: 'f-text wl-best' }, `One way in ${p.par}: ${p.solution.map((w) => w.toUpperCase()).join(', ')}.`) : null)
-      : h('div', { class: 'wl-pad' }, pad(),
+        : message || (picked !== null ? 'Now choose its new letter.' : steps ? trail : `Climb to ${p.end.toUpperCase()}. Tap a letter to change it.`));
+    const climb = h('div', { class: 'wl-climb' }, ...(game.solved ? [] : topRung()), currentWord(), rungs());
+    const actions = game.solved
+      ? [h('div', { class: 'wl-actions' }, shareButton(), h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: newPractice }, 'Practice ladder')),
+        steps > p.par ? h('p', { class: 'f-text wl-best' }, `One way in ${p.par}: ${p.solution.map((w) => w.toUpperCase()).join(', ')}.`) : null]
+      : [pad(),
         h('div', { class: 'wl-actions' },
           h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: undo, disabled: steps === 0, 'data-focus': 'undo' }, 'Undo'),
           h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: hint, 'data-focus': 'hint' }, 'Hint'),
-          h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: restart, disabled: steps === 0 }, 'Restart')));
-    return h('main', { class: 'screen f-wrap--play wl-play', id: 'main' },
-      h('div', { class: 'f-wrap wl-layout' }, bar, h('div', { class: 'wl-table' + (game.solved ? ' is-solved' : '') }, board, controls, ladder())));
+          h('button', { type: 'button', class: 'f-btn f-btn--secondary', onclick: restart, disabled: steps === 0 }, 'Restart'))];
+    return h('main', { class: `screen f-wrap--play wl-play${game.solved ? ' is-solved' : ''}`, id: 'main' },
+      h('div', { class: 'wl-layout' }, h('div', { class: 'wl-stage' }, sky(), bar, climb), h('div', { class: 'wl-pad' }, status, actions)));
   },
 };
 

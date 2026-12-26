@@ -1,0 +1,47 @@
+{
+ "id": "sub:D33",
+ "story": [
+  [
+   "The first name",
+   "This stop opened around 1900 as Manhattan Terrace, although it is in Brooklyn. That was a name for the neighborhood around the station. Later the railroad gave its stations plainer names, and this one became Avenue J.",
+   [
+    "wiki",
+    "joe",
+    "nycs"
+   ]
+  ],
+  [
+   "The wrong side",
+   "The Manhattan Terrace company built a fancy station house here on its own land. It stood beside a different railroad’s tracks, away from the platform where Brighton trains stopped. It was gone in 1907, when crews raised the tracks onto the bank of earth they use today.",
+   [
+    "joe",
+    "wiki"
+   ]
+  ],
+  [
+   "Birds in the wall",
+   "In Rita MacDonald’s 2011 mosaic, the white tile seems to fold back like a curtain. Behind it is a pattern like old wallpaper, and birds fly out of it. The next local stop, Avenue M, has rabbits. One rabbit has hopped over to visit the birds here.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Avenue J station",
+   "https://en.wikipedia.org/wiki/Avenue_J_station"
+  ],
+  "joe": [
+   "Joe Enright, Old Photos of the Brighton and LIRR, Part 3, 2022",
+   "https://joeenright.com/2022/09/19/old-photos-of-the-brighton-lirr-part-3"
+  ],
+  "nycs": [
+   "nycsubway.org, BMT Brighton Line",
+   "https://nycsubway.org/wiki/BMT_Brighton_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Bird Laid Bare; Hare Apparent",
+   "https://mta.info/agency/arts-design/collection/bird-laid-bare-hare-apparent"
+  ]
+ }
+}

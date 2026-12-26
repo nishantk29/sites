@@ -1,4 +1,4 @@
-/* Table Questions wears the Game Night hub look: warm paper, ink outlines, hard shadows, Geist 900 headings.
+/* Table Questions wears the Game Night hub look: warm paper, ink outlines, hard shadows, Rubik 900 headings.
    The game keeps its own peach accent as its identity: the one primary button and one hero surface (the start
    screen's header card, the question card on the play screen) are filled with it, always with the 3px ink outline.
    --f-on-accent is ink so the text on the peach hits 8.3:1. The dark palette follows the system setting.
@@ -6,7 +6,7 @@
 :root{
   --f-accent:#A77BF0;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Geist",system-ui,sans-serif;
+  --f-display-font:"Patrick Hand","Rubik",system-ui,sans-serif;
   --f-bg:#EFE9F9;
   --f-ink:#1D0A38;
   --f-line:#1D0A38;
@@ -98,12 +98,18 @@ textarea.field-input{resize:vertical}
 /* Play screen: the question is the standout. */
 .levels{display:flex;gap:var(--f-s1);margin-bottom:var(--f-s3)}
 .levels .level{flex:1 0 auto;min-height:44px;padding:0 var(--f-s1);font-size:var(--f-fs-sm)}
-.qcard{flex:1 1 auto;container-type:inline-size;display:flex;align-items:center;justify-content:center;min-height:12rem;padding:var(--f-s5) var(--f-s4);background:var(--f-accent)}
+/* Each level has its own solid colour and its own picture (js/art.js); the text on all five is the same dark ink. */
+.qcard{position:relative;overflow:hidden;flex:1 1 auto;container-type:inline-size;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:var(--f-s3);min-height:12rem;padding:var(--f-s5) var(--f-s4) var(--f-s4);background:var(--f-accent)}
+.qcard[data-level="warmup"]{background:#F4A862}
+.qcard[data-level="stories"]{background:#6CC4B0}
+.qcard[data-level="deeper"]{background:#8DA6F5}
+.qcard[data-level="silly"]{background:#F28DB2}
+.qart{flex:0 1 auto;align-self:flex-end;min-height:0;height:clamp(4rem,15svh,15rem);width:auto;aspect-ratio:120/96}
 /* The question is sized to the card, not the window, so it never balloons on a laptop. The cap keeps the longest
    word in the bank (13 letters) on one line, so words wrap whole instead of breaking mid-word. On a short screen
    (a phone on its side) the height caps it too. */
-.question{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);line-height:1.05;letter-spacing:-.03em;text-align:center;text-wrap:balance;overflow-wrap:break-word;hyphens:none;max-width:100%}
-.question[data-size="short"]{font-size:var(--f-fs-2xl);line-height:1}
+.question{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);line-height:1.08;letter-spacing:-.03em;text-wrap:pretty;overflow-wrap:break-word;hyphens:none;max-width:24ch}
+.question[data-size="short"]{font-size:var(--f-fs-2xl);line-height:1.02}
 .question.enter{animation:card-in var(--f-dur-fast) var(--f-ease) both}
 @keyframes card-in{from{opacity:0;transform:translateX(var(--f-s5))}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.question.enter{animation:none}.f-btn{transition:none}.f-btn:active{transform:none}}
@@ -132,19 +138,40 @@ textarea.field-input{resize:vertical}
   .f-wrap--play{grid-template-rows:auto minmax(0,1fr)}
   .f-wrap--play .qcard{padding:var(--f-s6)}
   .f-wrap--play .question,.f-wrap--play .question[data-size="short"]{font-size:var(--f-fs-3xl)}
+  .qart{height:clamp(4rem,20svh,16rem)}
+}
+/* a small laptop: the longest question and the picture still share one screen */
+@media (min-width:60rem) and (max-height:52rem){
+  .f-wrap--play .qcard{padding:var(--f-s5)}
+  .f-wrap--play .question,.f-wrap--play .question[data-size="short"]{font-size:var(--f-fs-2xl)}
 }
 @media (orientation:landscape) and (max-height:36rem){
   .qcard{min-height:8rem;padding:var(--f-s4)}
+  .qart{display:none}
 }
 
 /* Stacked on a phone, the question card takes the spare height, not a gap between the buttons. */
 @media (max-width:59.99rem) and (orientation:portrait){
   .f-wrap--play .spacer{display:none}
+  /* the question runs from edge to edge */
+  .f-wrap--play .qcard{align-self:center;width:calc(100vw + var(--f-s2));padding-inline:calc(var(--f-s4) + var(--f-s1))}
+}
+#app{overflow-x:clip}
+/* Beside the question, everything to tap sits together at its foot. */
+@media (min-width:60rem),(orientation:landscape) and (min-width:36rem) and (max-height:36rem){
+  .f-wrap--play .f-pane--side{justify-content:flex-end}
+  .f-wrap--play .spacer{display:none}
 }
 
 /* A short phone: the card gives up height so Next question stays on screen. */
 @media (max-height:44rem) and (orientation:portrait){
-  .f-wrap--play .qcard{min-height:9rem;padding:var(--f-s3)}
+  .f-wrap--play .qcard{min-height:8.5rem;padding-block:var(--f-s4) var(--f-s3);gap:0}
+  .qart{height:4rem}
+  .f-wrap--play{gap:var(--f-s2);padding-top:var(--f-s2)}
+  .f-wrap--play .play-bar{padding-bottom:0;border-bottom:0}
+  .f-wrap--play .pick{min-height:0}
+  .f-wrap--play .levels{margin-bottom:var(--f-s2)}
+  .f-wrap--play .f-pane--side{gap:var(--f-s2)}
   .f-wrap--play .question,.f-wrap--play .question[data-size="short"]{font-size:var(--f-fs-h2)}
 }
 
@@ -160,3 +187,6 @@ textarea.field-input{resize:vertical}
 
 /* The table look: Table Questions wears an iris violet at the top and the foot (table.css). */
 body.f-std{--f-band:#2E194D}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Patrick Hand";src:url("/fonts/patrick-hand.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

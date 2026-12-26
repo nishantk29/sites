@@ -408,7 +408,7 @@ html[data-screen="1"] .round{width:min(100%,620px)}
    --f-wash, --f-danger-ink). Dark follows the system scheme unless the sun/moon icon in the top bar set it by hand
    (html[data-theme="light" | "dark"], shared script). Every text pair is at least 4.5:1 in both (scripts/contrast.mjs). */
 :root{
-  --f-accent:#E39A01; --f-on-accent:#0C2A1A; --f-display-font:"Geist",system-ui,sans-serif; --f-bg:#E6F4EC; --f-ink:#0C2A1A;
+  --f-accent:#E39A01; --f-on-accent:#0C2A1A; --f-display-font:"Uncial Antiqua","Rubik",system-ui,sans-serif; --f-bg:#E6F4EC; --f-ink:#0C2A1A;
 }
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){
@@ -611,3 +611,30 @@ body.f-std{--f-band:#103F27}
 .f-std .home .home-hero::before{max-width:min(34rem,100%,calc(22svh * 1.2))}
 @media (min-width:40rem){.f-std .home .home-hero::before{max-width:min(24rem,60vh,calc(22svh * 1.2))}}
 .f-std main.home{padding-top:0}
+
+/* short phones: ballots, the held card and the home buttons sit on the first screen */
+@media (max-height:760px) and (max-width:1023px){
+  .reveal-stage{--reveal-reserve:22rem}
+  .choice-pair:has(.ballot){max-width:14rem}
+  .stage>.placards{display:none}
+  .f-std .home .home-hero::before{max-width:min(100%,calc(11svh * 1.2))}
+  .f-std .home .home-hero .f-text{display:none}
+  .f-std .home .home-hero .pile>span{padding:var(--f-s2) 0}
+}
+@media (max-height:600px) and (max-width:1023px){
+  .f-std .home .home-hero .pile,.f-std .home .home-hero .f-lede{display:none}
+}
+.rcard[data-face="front"] .rcard-back{visibility:hidden}
+/* the smallest phones: less air above the move, so the table and the policies clear the pinned buttons */
+@media (max-height:600px) and (max-width:1023px){
+  .wrap.game{gap:var(--f-s2)}
+  .layout .col-main>.duo{margin-top:0;row-gap:var(--f-s2)}
+  .round{width:min(100%,calc(100svh - 17rem))}
+  .stage{gap:var(--f-s2)}
+  .stage .phase-title{font-size:var(--f-fs-xl)}
+  /* the Host's two buttons share one row */
+  .layout .sticky-act.dock{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr))}
+}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Uncial Antiqua";src:url("/fonts/uncial-antiqua.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;size-adjust:80%;}

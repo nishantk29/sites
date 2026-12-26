@@ -1,6 +1,7 @@
 import { SITES } from '../../../../../packages/foundation/components.mjs';
 import { h } from '../dom';
 import { hero } from './hero';
+import { sign } from './sign';
 
 /**
  * The shared 404's words and list (packages/foundation notFoundMain), built with h() because the lint forbids innerHTML,
@@ -12,7 +13,7 @@ export function renderNotFound(main: HTMLElement): void {
       'div',
       { class: 'page-band' },
       hero(
-        false,
+        sign(['Not showing', 'here'], 1, true),
         h('h1', { class: 'page-h', tabindex: -1 }, 'Page not found'),
         h('p', { class: 'lede' }, 'There’s nothing at this address. It may have moved.'),
         h('div', null, h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Back to Reelmap')),

@@ -1,6 +1,6 @@
 # Table Questions design
 
-Wears the Game Night hub look: warm paper, ink outlines, hard offset shadows, Geist 900 headings. Uses the family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist copy here; run `npm run sync-kit` from the repo root.
+Wears the Game Night hub look: warm paper, ink outlines, hard offset shadows, Rubik 900 headings. Uses the family kit (`packages/game-kit`). Do not edit `public/family.css` or the Rubik copy here; run `npm run sync-kit` from the repo root.
 
 ## What this game sets
 
@@ -8,7 +8,7 @@ Wears the Game Night hub look: warm paper, ink outlines, hard offset shadows, Ge
 | --- | --- | --- |
 | `--f-accent` | `#A77BF0` (lavender, the game's identity) | same |
 | `--f-on-accent` | `#1B1A17` (5.6:1 on the lavender) | same |
-| `--f-display-font` | `"Geist"` | same |
+| `--f-display-font` | `"Rubik"` | same |
 | `--f-bg` | `#F4EFE6` | `#171613` |
 | `--f-ink` | `#1B1A17` | `#F1EBDF` |
 
@@ -19,13 +19,13 @@ Hub extras, also set on `:root`: `--f-line` (the ink), `--muted` (`#4D4A42` / `#
 - The accent fills exactly two things per screen: the one primary button and one hero surface (the header card on the start screen, the question card on the play screen), each with a 3px ink outline.
 - Buttons are the kit's three looks: filled primary, outlined secondary, red-outlined danger (Remove in Saved questions). 3px ink border, 4px corners, weight 700, no pills.
 - Cards (hero, question, saved items) are 3px ink border, 4px corners and a `5px 5px 0` ink shadow. No blur, no gradients.
-- Labels are sentence case; no emoji. UI text is ASCII (a `/` separates crowd and level), so every glyph exists in Geist.
+- Labels are sentence case; no emoji. UI text is ASCII (a `/` separates crowd and level), so every glyph exists in Rubik.
 - Taps are at least 44px (52px for primary and text fields). Focus ring is 3px ink offset 3px.
 - Text contrast is at least 4.5:1 in light and dark; `test/design.test.js` computes it.
 
 ## The standout moment
 
-The question card: lavender, ink outline, hard shadow, and the question in Geist 900. The size comes from the card's own width (container query units), not the window: short questions (70 characters or fewer) up to 5rem, long ones up to 3.5rem, and on a short screen the height caps it too. The cap keeps the longest word in the bank on one line, so words wrap whole. When the card changes the question slides in 24px and fades over 160ms on `--f-ease`. Under `prefers-reduced-motion` it changes instantly. Nothing loops.
+The question card: lavender, ink outline, hard shadow, and the question in Rubik 900. The size comes from the card's own width (container query units), not the window: short questions (70 characters or fewer) up to 5rem, long ones up to 3.5rem, and on a short screen the height caps it too. The cap keeps the longest word in the bank on one line, so words wrap whole. When the card changes the question slides in 24px and fades over 160ms on `--f-ease`. Under `prefers-reduced-motion` it changes instantly. Nothing loops.
 
 ## Every screen
 
@@ -61,3 +61,11 @@ Play on everyone’s phones uses the shared room screens from `packages/rooms` (
 
 Table Questions wears the games' table look (`public/table.css`, the kit's copy) in its own colour, an iris violet: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
 
+
+## A colour and a picture for each level
+
+The question card is the scene. Each level has one solid colour and one picture drawn in `public/js/art.js`: a mug on amber (Warm-up), a book on teal (Stories), a lamp on blue (Deeper), a duck in glasses on pink (Silly), the front page's cubes on violet (Mix). The question is in the same dark ink on all five, at 4.5:1 or better. On an upright phone the card runs edge to edge; the picture gives way to the question, and is left out on a phone held sideways. Rooms use the same card.
+
+## Title face (2026-12-25)
+
+Titles use Patrick Hand, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "phone-help",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-18",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Only the question addresses run the Worker. Each run counts toward the 100,000 a day the whole account shares; files are free.
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "404-page"
+  },
+  // Matching by meaning (src/meaning.js), on the free allowance the whole account shares.
+  "ai": { "binding": "AI" },
+  // The daily stop and the list of cleaned questions (src/asked.js, db/schema.sql).
+  "d1_databases": [{ "binding": "DB", "database_name": "phone-help-questions", "database_id": "45d46b15-813a-46b4-a00d-ef06cfba56d8" }],
+  "ratelimits": [{ "name": "ASKS", "namespace_id": "4801", "simple": { "limit": 30, "period": 60 } }],
+  "routes": [{ "pattern": "phonehelp.hatethespurs.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

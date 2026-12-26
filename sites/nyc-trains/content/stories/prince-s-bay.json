@@ -1,0 +1,48 @@
+{
+ "id": "sub:S15",
+ "story": [
+  [
+   "Lemon Creek",
+   "The station opened on June 2, 1860, as Lemon Creek, after the stream nearby. The area was a popular resort at the turn of the 1900s, known for its oysters and beaches. Its name has been spelled Princebay, Princes Bay and Princess Bay. NYC Parks says nobody knows where it came from.",
+   [
+    "wiki",
+    "parks",
+    "fny"
+   ]
+  ],
+  [
+   "The last wooden platform",
+   "This was the last station on the line with a platform made entirely of wood. It was replaced in the early 1990s. The signs here spell the name with an apostrophe, though many maps leave it out.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "The dental factory",
+   "A factory in Prince’s Bay once made tools for dentists. The S.S. White company ran it. It was the biggest employer on Staten Island, but it closed in 1972. The site has stayed empty because the ground is polluted.",
+   [
+    "area",
+    "fny"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Prince's Bay station",
+   "https://en.wikipedia.org/wiki/Prince%27s_Bay_station"
+  ],
+  "parks": [
+   "NYC Parks, Lemon Creek Park",
+   "https://php1-84.nycgovparks.org/parks/lemon-creek-park/highlights/19919"
+  ],
+  "area": [
+   "Wikipedia, Prince's Bay, Staten Island",
+   "https://en.wikipedia.org/wiki/Prince%27s_Bay,_Staten_Island"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 5",
+   "https://forgotten-ny.com/?p=25026"
+  ]
+ }
+}

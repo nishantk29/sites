@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { redirectFor } from '../../../scripts/static-rules.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(here, '../public');
@@ -55,7 +56,7 @@ test('the landing page has a key sources note with https links', () => {
 });
 
 // [section the page is in, whether the page is that section's first page]
-const PAGES = { 'index.html': ['/', true], 'how/index.html': ['/how/', true], 'grid/index.html': ['/grid/', true], 'grid/wires/index.html': ['/grid/', false], 'grid/connect/index.html': ['/grid/', false], 'keep/index.html': ['/keep/', true], 'cost/invest/index.html': ['/cost/compare/', false], 'run/index.html': ['/run/', true], 'cost/compare/index.html': ['/cost/compare/', true], 'cost/index.html': ['/cost/compare/', false], 'help/index.html': [null], 'settings/index.html': [null] };
+const PAGES = { 'index.html': ['/', true], 'how/index.html': ['/how/', true], 'tech/index.html': ['/how/', false], 'grid/index.html': ['/grid/', true], 'grid/wires/index.html': ['/grid/', false], 'grid/connect/index.html': ['/grid/', false], 'keep/index.html': ['/keep/', true], 'keep/dispatch/index.html': ['/keep/', false], 'cost/invest/index.html': ['/cost/compare/', false], 'run/index.html': ['/run/', true], 'run/together/index.html': ['/run/', false], 'cost/compare/index.html': ['/cost/compare/', true], 'cost/index.html': ['/cost/compare/', false], 'help/index.html': [null], 'settings/index.html': [null] };
 test('every page carries the same section links, marking the part it is in', () => {
   for (const [file, [section, first]] of Object.entries(PAGES)) {
     const page = read(file);
@@ -68,7 +69,7 @@ test('every page carries the same section links, marking the part it is in', () 
 });
 
 test('the next links walk every page in order and end back at the start', () => {
-  const route = ['/how/', '/grid/', '/grid/wires/', '/grid/connect/', '/keep/', '/cost/compare/', '/cost/', '/cost/invest/', '/run/', '/'];
+  const route = ['/how/', '/tech/', '/grid/', '/grid/wires/', '/grid/connect/', '/keep/', '/keep/dispatch/', '/cost/compare/', '/cost/', '/cost/invest/', '/run/', '/run/together/', '/'];
   for (let i = 0; i < route.length - 1; i++) {
     const next = read(`${route[i].slice(1)}index.html`).match(/<a class="next"[^>]*>/g);
     assert.equal(next?.length, 1, route[i]);
@@ -92,7 +93,7 @@ test('the dead atb.nrel.gov address and the hand-copied Lazard figures are gone'
 
 test('the home page shows the five parts in order, each with a way in, and has one primary button', () => {
   const home = read('index.html');
-  assert.deepEqual([...home.matchAll(/<li class="part" id="([a-z]+)"/g)].map((m) => m[1]), ['make', 'move', 'keep', 'pay', 'run']);
+  assert.deepEqual([...home.matchAll(/<section class="leg" id="([a-z]+)"/g)].map((m) => m[1]), ['make', 'move', 'keep', 'pay', 'run']);
   for (const h of ['/how/', '/grid/', '/keep/', '/cost/compare/', '/cost/', '/cost/invest/', '/run/']) assert.ok(home.includes(`href="${h}"`), h);
   assert.equal([...home.matchAll(/nk-btn--primary/g)].length, 1);
 });
@@ -151,20 +152,15 @@ test('every plant picture sits on a colour of its own, in light and dark', () =>
   assert.equal([...read('cost/compare/index.html').matchAll(/<li class="plant"[^>]*data-tint="/g)].length, 7, 'prices');
 });
 
-test('the old Prices address goes to the home page, where the prices are now', async () => {
-  const { default: worker } = await import('../src/worker.js');
-  const env = { ASSETS: { fetch: async () => new Response('page') } };
-  for (const p of ['/prices', '/prices/', '/prices/index.html']) {
-    const res = await worker.fetch(new Request(`https://power.hatethespurs.com${p}`), env);
-    assert.equal(res.status, 302, p);
-    assert.equal(res.headers.get('location'), 'https://power.hatethespurs.com/', p);
-  }
-  assert.equal((await worker.fetch(new Request('https://power.hatethespurs.com/pricesx'), env)).status, 200);
+test('the old Prices address goes to the home page, where the prices are now', () => {
+  const pub = fileURLToPath(new URL('../public/', import.meta.url));
+  for (const p of ['/prices', '/prices/', '/prices/index.html']) assert.deepEqual(redirectFor(pub, p), { status: 302, to: '/' }, p);
+  assert.equal(redirectFor(pub, '/pricesx'), null);
 });
 
 // The sign-off is set in Power's heading face here, not the serif the other footers use (owner's choice).
 test('the footer signature uses the heading font', () => {
-  assert.match(css, /\.nk-foot \.nk-foot__made\{[^}]*font-family:var\(--font-display\)/);
+  assert.match(read('glass.css'), /\.nk-foot__made\) \{[^}]*font-family: var\(--font-display\)/);
 });
 
 test('the footer is one quiet row: no picture strip, no large sign-off, no extra link row', () => {

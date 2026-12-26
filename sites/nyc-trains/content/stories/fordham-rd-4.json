@@ -1,0 +1,45 @@
+{
+ "id": "sub:407",
+ "story": [
+  [
+   "The name",
+   "Fordham means houses by the ford. A ford is a shallow place where people can wade across water. One nearby was once the only way to cross straight from the Bronx to Manhattan. In 1671 the settler John Archer was granted this land, and he named his manor Fordham.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "A concert for the train",
+   "The line opened on June 2, 1917, and the Bronx held a party. A special train carried guests from 149th Street up to Kingsbridge Road. On the way back it stopped here, and everyone got off for speeches and a concert near the old Fordham Club.",
+   [
+    "service",
+    "nycsubway"
+   ]
+  ],
+  [
+   "Dancing in the windows",
+   "The bright figures dancing in the glass are by Moses Ros, from 2005. The shapes behind them are things sold in the shops along Fordham Road. Look for an umbrella, a hat, boots and gloves.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Fordham Landing Playground history",
+   "https://www.nycgovparks.org/parks/fordham-landing-playground/history"
+  ],
+  "service": [
+   "nycsubway.org, Service Begun on the Jerome Avenue Line, 1917",
+   "https://www.nycsubway.org/wiki/Service_Begun_on_the_Jerome_Avenue_Line_(1917)"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IRT Woodlawn Line",
+   "https://www.nycsubway.org/wiki/IRT_Woodlawn_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Patriasana, Wholesomeland",
+   "https://mta.info/agency/arts-design/collection/patriasana-wholesomeland"
+  ]
+ }
+}

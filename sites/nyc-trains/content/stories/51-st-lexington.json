@@ -1,0 +1,53 @@
+{
+ "id": "sub:630",
+ "story": [
+  [
+   "Trains underneath",
+   "The station opened on July 17, 1918. Only the 6 stops here. The 4 and 5 expresses pass on tracks one level below, out of sight. The Lexington Avenue subway was dug as two layers, with local trains on top.",
+   [
+    "nys",
+    "wiki"
+   ]
+  ],
+  [
+   "The famous grate",
+   "On September 15, 1954, Marilyn Monroe stood on a subway grate at Lexington Avenue and 52nd Street while her white dress blew up around her. She was filming The Seven Year Itch. Thousands watched. A big fan under the grate made the wind, according to the New York Times.",
+   [
+    "nyt17",
+    "nyt11"
+   ]
+  ],
+  [
+   "Bricks over tile",
+   "The beige brick on these walls is a cover. Workers laid it over the station’s original tile in a later renovation, but they kept the old mosaics.",
+   [
+    "nys"
+   ]
+  ],
+  [
+   "The missing passage",
+   "The city planned a free passage to the 53rd Street trains in 1968, then did not build it. For years riders had to go up to the street and pay again. The passage opened in 1988, along with the office tower at 599 Lexington Avenue.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nys": [
+   "nycsubway.org, IRT East Side Line",
+   "https://www.nycsubway.org/wiki/IRT_East_Side_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Lexington Avenue/51st Street station",
+   "https://en.wikipedia.org/wiki/Lexington_Avenue/51st_Street_station"
+  ],
+  "nyt17": [
+   "The New York Times, The Lost Footage of Marilyn Monroe, 2017",
+   "https://www.nytimes.com/2017/01/13/nyregion/marilyn-monroe-skirt-blowing-new-york-film.html"
+  ],
+  "nyt11": [
+   "The New York Times, Marilyn Monroe's Manhattan, 2011",
+   "https://web.archive.org/web/20170120030622/http://www.nytimes.com/2011/01/07/nyregion/07monroe.html"
+  ]
+ }
+}

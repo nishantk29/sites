@@ -1,0 +1,42 @@
+{
+ "id": "sub:D09",
+ "story": [
+  [
+   "A street below the subway",
+   "East 170th Street passes under the Grand Concourse in a tunnel, and that tunnel runs beneath this station. So the trains here are above one street and below another.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The closed stairs",
+   "Stairs at the south end of both platforms once led down to the 170th Street tunnel. They were closed to the public for safety in 1992.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Orange tile",
+   "The station opened on July 1, 1933, with the rest of the Concourse line. The wall tiles have an orange stripe edged in black. The next station south, 167th Street, has the same two colors.",
+   [
+    "wiki",
+    "tiles",
+    "nycs"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 170th Street station (IND Concourse Line)",
+   "https://en.wikipedia.org/wiki/170th_Street_station_(IND_Concourse_Line)"
+  ],
+  "tiles": [
+   "Wikipedia, New York City Subway tiles",
+   "https://en.wikipedia.org/wiki/New_York_City_Subway_tiles"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Concourse Line",
+   "https://www.nycsubway.org/wiki/IND_Concourse_Line"
+  ]
+ }
+}

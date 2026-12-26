@@ -22,8 +22,56 @@
      "kind": "game"
     }
    ],
-   "reusedCode": [],
-   "note": "Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored."
+   "reusedCode": [
+    {
+     "name": "Pixelify Sans (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/pixelify-sans",
+     "files": [
+      "games/arcade/public/fonts/pixelify-sans.woff2"
+     ]
+    },
+    {
+     "name": "three.js (draws the pieces on the front page)",
+     "licence": "MIT",
+     "url": "https://github.com/mrdoob/three.js",
+     "files": [
+      "public/js/pieces.js",
+      "public/js/pieces-licences.txt"
+     ]
+    },
+    {
+     "name": "cannon-es (lets the pieces fall and roll)",
+     "licence": "MIT",
+     "url": "https://github.com/pmndrs/cannon-es",
+     "files": [
+      "public/js/pieces.js",
+      "public/js/pieces-licences.txt"
+     ]
+    }
+   ],
+   "note": "Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored; the two libraries here only draw and move the pieces on the front page."
+  },
+  {
+   "app": "games/beeswax",
+   "title": "Beeswax",
+   "inspiredBy": [
+    {
+     "name": "Maze chase arcade games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [
+    {
+     "name": "Sniglet (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/sniglet",
+     "files": [
+      "games/beeswax/public/fonts/sniglet.woff2"
+     ]
+    }
+   ],
+   "note": "A maze chase in a long-standing genre. The museum, its cleaners and exhibits, the floors, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
   },
   {
    "app": "games/bluff-dice",
@@ -38,12 +86,20 @@
    ],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Rye (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/rye",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/bluff-dice/public/fonts/rye.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -71,12 +127,20 @@
    ],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Almendra (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/almendra",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/brass-wallet/public/fonts/almendra.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -97,12 +161,20 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Titan One (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/titan-one",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/clue-board/public/fonts/titan-one.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -123,12 +195,20 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Stardos Stencil (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/stardos-stencil",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/code-breaker/public/fonts/stardos-stencil.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     }
    ],
@@ -153,6 +233,14 @@
     }
    ],
    "reusedCode": [
+    {
+     "name": "Uncial Antiqua (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/uncial-antiqua",
+     "files": [
+      "games/council-night/public/fonts/uncial-antiqua.woff2"
+     ]
+    },
     {
      "name": "Big Shoulders Display (typeface)",
      "licence": "SIL Open Font License 1.1",
@@ -188,12 +276,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -220,7 +308,16 @@
      "kind": "rules"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "IM Fell English (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/im-fell-english",
+     "files": [
+      "games/cribbage/public/fonts/im-fell-english.woff2"
+     ]
+    }
+   ],
    "note": "Standard two-player six-card Cribbage, checked against the Pagat rules page. The name is a traditional one; the scoring track, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper."
   },
   {
@@ -229,6 +326,27 @@
    "inspiredBy": [],
    "reusedCode": [],
    "note": "Placeholder: the folder has only a README, with no game code yet."
+  },
+  {
+   "app": "games/early-round",
+   "title": "Early Round",
+   "inspiredBy": [
+    {
+     "name": "Kart racing games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [
+    {
+     "name": "Paytone One (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/paytone-one",
+     "files": [
+      "games/early-round/public/fonts/paytone-one.woff2"
+     ]
+    }
+   ],
+   "note": "A cart racer in a long-standing genre. The city, carts, drivers, tracks, loads, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
   },
   {
    "app": "games/eights-wild",
@@ -245,7 +363,16 @@
      "kind": "library"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Chango (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/chango",
+     "files": [
+      "games/eights-wild/public/fonts/chango.woff2"
+     ]
+    }
+   ],
    "note": "An original set of rules for a shedding card game for two to six players. The name and the rules are ours. Cards and the shuffle come from the card-table kit."
   },
   {
@@ -254,12 +381,20 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Fredoka (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/fredoka",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/four-groups/public/fonts/fredoka.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -272,7 +407,23 @@
      ]
     }
    ],
-   "note": "An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Geist and Instrument Serif are the only third-party faces."
+   "note": "An original game. Every group name and word in the bank, the puzzle list and the code were written for this game by hand; none is copied from any other puzzle. Rubik and Instrument Serif are the only third-party faces."
+  },
+  {
+   "app": "games/front-room",
+   "title": "Front Room",
+   "inspiredBy": [],
+   "reusedCode": [
+    {
+     "name": "Bagel Fat One (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/bagel-fat-one",
+     "files": [
+      "games/front-room/public/fonts/bagel-fat-one.woff2"
+     ]
+    }
+   ],
+   "note": "The names, rules, prompts, drawings and code were made for this pack."
   },
   {
    "app": "games/gin-rummy",
@@ -287,7 +438,16 @@
      "kind": "rules"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Berkshire Swash (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/berkshire-swash",
+     "files": [
+      "games/gin-rummy/public/fonts/berkshire-swash.woff2"
+     ]
+    }
+   ],
    "note": "Standard two-player Gin Rummy, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit. Computer levels use our own search code, following the ISMCTS paper."
   },
   {
@@ -299,7 +459,16 @@
      "kind": "game"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Lobster Two (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/lobster-two",
+     "files": [
+      "games/hearts/public/fonts/lobster-two.woff2"
+     ]
+    }
+   ],
    "note": "Standard four-player Hearts rules, checked against Pagat. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit."
   },
   {
@@ -308,12 +477,20 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Unbounded (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/unbounded",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/hub/public/fonts/unbounded.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -335,7 +512,7 @@
      ]
     }
    ],
-   "note": "The hub's README says the font is Rubik and points to public/fonts/LICENSE-rubik.txt. Neither exists: only Geist ships. The README needs fixing. The hub's game marks are original SVG."
+   "note": "The hub's README says the font is Rubik and points to public/fonts/LICENSE-rubik.txt. Neither exists: only Rubik ships. The README needs fixing. The hub's game marks are original SVG."
   },
   {
    "app": "games/imposter-night",
@@ -343,12 +520,20 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Metamorphous (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/metamorphous",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/imposter-night/public/fonts/metamorphous.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -376,12 +561,20 @@
    ],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Abril Fatface (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/abril-fatface",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/last-letter/public/fonts/abril-fatface.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -395,6 +588,27 @@
     }
    ],
    "note": "Each word starts with the last letter of the one before, which is the shiritori chain. The origin is recorded from the mechanic itself; the repo does not name it."
+  },
+  {
+   "app": "games/lines-down",
+   "title": "Lines Down",
+   "inspiredBy": [
+    {
+     "name": "Side-scrolling platform games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [
+    {
+     "name": "Chewy (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/chewy",
+     "files": [
+      "games/lines-down/public/fonts/chewy.woff2"
+     ]
+    }
+   ],
+   "note": "A platform game in a long-standing genre. The hero, birds, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game."
   },
   {
    "app": "games/mafia-night",
@@ -433,6 +647,14 @@
    ],
    "reusedCode": [
     {
+     "name": "Federo (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/federo",
+     "files": [
+      "games/mafia-night/public/fonts/federo.woff2"
+     ]
+    },
+    {
      "name": "game-icons.net role icons (via @iconify-json/game-icons)",
      "licence": "CC BY 3.0",
      "url": "https://game-icons.net",
@@ -450,12 +672,12 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     }
    ],
@@ -467,12 +689,20 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Comfortaa (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/comfortaa",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/number-path/public/fonts/comfortaa.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -485,7 +715,7 @@
      ]
     }
    ],
-   "note": "An original game. The puzzle rules, generator and solver were written for this game. Geist and Instrument Serif are the only third-party faces."
+   "note": "An original game. The puzzle rules, generator and solver were written for this game. Rubik and Instrument Serif are the only third-party faces."
   },
   {
    "app": "games/odd-card",
@@ -493,12 +723,20 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Ribeye (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/ribeye",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/odd-card/public/fonts/ribeye.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     }
    ],
@@ -510,6 +748,27 @@
    "inspiredBy": [],
    "reusedCode": [],
    "note": "Placeholder: the folder has only a README, with no game code yet."
+  },
+  {
+   "app": "games/on-the-hour",
+   "title": "On the Hour",
+   "inspiredBy": [
+    {
+     "name": "Side-scrolling running games",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [
+    {
+     "name": "Exo 2 (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/exo-2",
+     "files": [
+      "games/on-the-hour/public/fonts/exo-2.woff2"
+     ]
+    }
+   ],
+   "note": "A running game in a long-standing genre. The hero, city, levels, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The job comes from the Belville family, who carried Greenwich time around London until 1940."
   },
   {
    "app": "games/property-deal",
@@ -524,12 +783,20 @@
    ],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Bowlby One (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/bowlby-one",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/property-deal/public/fonts/bowlby-one.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -542,7 +809,7 @@
      ]
     }
    ],
-   "note": "An original card game. The rules, the 100-card list, the card names and the computer opponent were written for this game. Geist and Instrument Serif are the only third-party faces. The card-table logic in public/js/card-table is first-party (packages/card-table)."
+   "note": "An original card game. The rules, the 100-card list, the card names and the computer opponent were written for this game. Rubik and Instrument Serif are the only third-party faces. The card-table logic in public/js/card-table is first-party (packages/card-table)."
   },
   {
    "app": "games/quest-night",
@@ -556,6 +823,14 @@
     }
    ],
    "reusedCode": [
+    {
+     "name": "Medievalsharp (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/medievalsharp",
+     "files": [
+      "games/quest-night/public/fonts/medievalsharp.woff2"
+     ]
+    },
     {
      "name": "game-icons.net role icons (via @iconify-json/game-icons)",
      "licence": "CC BY 3.0",
@@ -573,22 +848,79 @@
      ]
     },
     {
-     "name": "Geist (typeface)",
+     "name": "Rubik (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://github.com/googlefonts/rubik",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     }
    ],
    "note": "The rules follow The Resistance: Avalon, so it is recorded as the inspiration. The crown, chalice, lantern and crest icons are drawn for this app. scripts/fonts/src holds Cinzel, which is not shipped in public/."
   },
   {
+   "app": "games/right-of-way",
+   "title": "Right of Way",
+   "inspiredBy": [],
+   "reusedCode": [
+    {
+     "name": "El Messiri (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/el-messiri",
+     "files": [
+      "games/right-of-way/public/fonts/el-messiri.woff2"
+     ]
+    },
+    {
+     "name": "Map data © OpenStreetMap contributors",
+     "url": "https://www.openstreetmap.org/copyright",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    },
+    {
+     "name": "Overture Maps Foundation, map release 2026-12-16",
+     "url": "https://docs.overturemaps.org/attribution/",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    },
+    {
+     "name": "Microsoft Global ML Building Footprints",
+     "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    },
+    {
+     "name": "TomTom road data, through Overture",
+     "url": "https://www.tomtom.com/",
+     "licence": "Open Database License (ODbL)",
+     "files": [
+      "public/data/dubai.json"
+     ]
+    }
+   ],
+   "note": "The game, its drawing, rules and code are original. The city is built from the free map data listed here; the map file the game loads (/data/dubai.json) is shared under the same Open Database License."
+  },
+  {
    "app": "games/slack-tide",
    "title": "Slack Tide",
    "inspiredBy": [],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Fondamento (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/fondamento",
+     "files": [
+      "games/slack-tide/public/fonts/fondamento.woff2"
+     ]
+    }
+   ],
    "note": "The name, theme, rules, scoring, drawings and code were made for this game."
   },
   {
@@ -600,7 +932,16 @@
      "kind": "game"
     }
    ],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Oleo Script (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/oleo-script",
+     "files": [
+      "games/spades/public/fonts/oleo-script.woff2"
+     ]
+    }
+   ],
    "note": "Standard four-player partnership Spades, checked against the Pagat rules page. The name is a traditional one; the look, the logo and the code are ours. Cards and the shuffle come from the card-table kit."
   },
   {
@@ -616,12 +957,20 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Patrick Hand (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/patrick-hand",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/table-questions/public/fonts/patrick-hand.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -640,7 +989,16 @@
    "app": "games/table-tools",
    "title": "Table Tools",
    "inspiredBy": [],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Sometype Mono (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/sometype-mono",
+     "files": [
+      "games/table-tools/public/fonts/sometype-mono.woff2"
+     ]
+    }
+   ],
    "note": "Our own helpers: code, pictures and logo are original. The named board games belong to their publishers; no publisher art, card text, rulebook text or logo is used."
   },
   {
@@ -656,12 +1014,20 @@
    ],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Gochi Hand (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/gochi-hand",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/two-truths/public/fonts/gochi-hand.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -677,10 +1043,40 @@
    "note": "The storyteller's three statements, one lie, and the guessing round follow the party game."
   },
   {
+   "app": "games/wards",
+   "title": "Wards",
+   "inspiredBy": [
+    {
+     "name": "Top-down adventure games with dungeons",
+     "kind": "game"
+    }
+   ],
+   "reusedCode": [
+    {
+     "name": "Pirata One (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/pirata-one",
+     "files": [
+      "games/wards/public/fonts/pirata-one.woff2"
+     ]
+    }
+   ],
+   "note": "A top-down adventure in a long-standing genre. The hero, city, locks, puzzles, wardens, rules, pictures, music, sounds and code are original and made for this game. Nothing is taken from another game. The locks borrow their workings from real ones: levers, wards, pins and tumblers, combination wheels and time locks."
+  },
+  {
    "app": "games/waystone",
    "title": "Waystone",
    "inspiredBy": [],
-   "reusedCode": [],
+   "reusedCode": [
+    {
+     "name": "Caudex (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/caudex",
+     "files": [
+      "games/waystone/public/fonts/caudex.woff2"
+     ]
+    }
+   ],
    "note": "An original game: the rules, the waystones, the wording and the art are ours. The shuffle comes from the card-table kit."
   },
   {
@@ -689,12 +1085,20 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Special Elite (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/special-elite",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/whodunit-grid/public/fonts/special-elite.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -707,20 +1111,28 @@
      ]
     }
    ],
-   "note": "An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Geist and Instrument Serif are the only third-party faces."
+   "note": "An original game. The puzzle generator, the solver, the statements and the room and suspect names were written for this game. Rubik and Instrument Serif are the only third-party faces."
   },
   {
    "app": "games/word-ladder",
-   "title": "Word ladder",
+   "title": "Word Ladder",
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Geist (typeface)",
+     "name": "Young Serif (typeface)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/vercel/geist-font",
+     "url": "https://fontsource.org/fonts/young-serif",
      "files": [
-      "public/fonts/geist-var.woff2",
-      "public/fonts/LICENSE-geist.txt"
+      "games/word-ladder/public/fonts/young-serif.woff2"
+     ]
+    },
+    {
+     "name": "Rubik (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/rubik",
+     "files": [
+      "public/fonts/rubik-var.woff2",
+      "public/fonts/LICENSE-rubik.txt"
      ]
     },
     {
@@ -733,7 +1145,7 @@
      ]
     }
    ],
-   "note": "An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Geist and Instrument Serif are the only third-party faces."
+   "note": "An original game. The rules, the word list and the solver were written for this game. The word list was written by hand for this game and checked against the public-domain Webster Second list in the test suite. Rubik and Instrument Serif are the only third-party faces."
   },
   {
    "app": "sites/battles",
@@ -778,15 +1190,24 @@
      ]
     },
     {
-     "name": "Literata (typeface)",
+     "name": "Alegreya (typeface for reading)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/googlefonts/literata",
+     "url": "https://fontsource.org/fonts/alegreya",
      "files": [
-      "public/fonts/literata-latin-400-normal.woff2",
-      "public/fonts/literata-latin-400-italic.woff2",
-      "public/fonts/literata-latin-600-normal.woff2",
-      "public/fonts/literata-macron-400-normal.woff2",
-      "public/fonts/literata-OFL.txt"
+      "public/fonts/alegreya-latin-400-normal.woff2",
+      "public/fonts/alegreya-latin-400-italic.woff2",
+      "public/fonts/alegreya-latin-600-normal.woff2",
+      "public/fonts/alegreya-macron-400-normal.woff2",
+      "public/fonts/alegreya-OFL.txt"
+     ]
+    },
+    {
+     "name": "Grenze (typeface for the site's title)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/grenze",
+     "files": [
+      "public/fonts/grenze-latin-800-normal.woff2",
+      "public/fonts/grenze-OFL.txt"
      ]
     },
     {
@@ -842,15 +1263,6 @@
      "files": [
       "public/fonts/aref-ruqaa-latin-700-normal.woff2",
       "public/fonts/aref-ruqaa-OFL.txt"
-     ]
-    },
-    {
-     "name": "Noto Nastaliq Urdu (typeface, cut down to the few words written in First Panipat's picture)",
-     "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/notofonts/nastaliq",
-     "files": [
-      "public/fonts/noto-nastaliq-urdu-panipat.woff2",
-      "public/fonts/noto-nastaliq-urdu-OFL.txt"
      ]
     },
     {
@@ -911,6 +1323,52 @@
    "note": "Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work."
   },
   {
+   "app": "sites/health-care",
+   "title": "Health Care",
+   "attribution": "Each page links its sources. The diagrams are drawn by the site's own code from US government and published survey figures.",
+   "inspiredBy": [],
+   "note": "Figures and rules come from the public sources linked on each page. The site explains the system and gives no medical, legal or insurance advice.",
+   "reusedCode": [
+    {
+     "name": "B612 Mono (typeface for headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/polarsys/b612",
+     "files": [
+      "public/fonts/b612-mono-700.woff2",
+      "public/fonts/b612-mono-OFL.txt"
+     ]
+    },
+    {
+     "name": "B612 (typeface for text)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/polarsys/b612",
+     "files": [
+      "public/fonts/b612-400.woff2",
+      "public/fonts/b612-700.woff2",
+      "public/fonts/b612-OFL.txt"
+     ]
+    },
+    {
+     "name": "Geist (typeface, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/vercel/geist-font",
+     "files": [
+      "public/ds/fonts/geist-var.woff2",
+      "public/ds/fonts/geist-OFL.txt"
+     ]
+    },
+    {
+     "name": "Instrument Serif (footer sign-off, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Instrument/instrument-serif",
+     "files": [
+      "public/ds/fonts/instrument-serif-400.woff2",
+      "public/ds/fonts/instrument-serif-OFL.txt"
+     ]
+    }
+   ]
+  },
+  {
    "app": "sites/manuals",
    "title": "Manuals",
    "attribution": "Every file is the maker's own, fetched from the maker's site when you ask for it.",
@@ -933,9 +1391,27 @@
       "public/ds/fonts/instrument-serif-400.woff2",
       "public/ds/fonts/instrument-serif-OFL.txt"
      ]
+    },
+    {
+     "name": "Jost (typeface for headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/indestructible-type/Jost",
+     "files": [
+      "public/fonts/jost-700.woff2",
+      "public/fonts/jost-OFL.txt"
+     ]
+    },
+    {
+     "name": "Atkinson Hyperlegible Mono (typeface for reading)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/atkinson-hyperlegible-next-mono",
+     "files": [
+      "public/fonts/atkinson-mono-var.woff2",
+      "public/fonts/atkinson-mono-OFL.txt"
+     ]
     }
    ],
-   "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. The pages use the device's own fonts; the font files ship only as part of the design-system copy in public/ds, which is first-party."
+   "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. Headings are Jost and the rest is Atkinson Hyperlegible Mono, both served from this site."
   },
   {
    "app": "sites/nyc-trains",
@@ -1027,22 +1503,22 @@
      ]
     },
     {
-     "name": "Barlow (typeface for the text)",
+     "name": "Overpass (typeface for the text)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/jpt/barlow",
+     "url": "https://fontsource.org/fonts/overpass",
      "files": [
-      "public/fonts/barlow-400.woff2",
-      "public/fonts/barlow-700.woff2",
-      "public/fonts/barlow-OFL.txt"
+      "public/fonts/overpass-400.woff2",
+      "public/fonts/overpass-700.woff2",
+      "public/fonts/overpass-OFL.txt"
      ]
     },
     {
-     "name": "Chau Philomene One (typeface for the headings and the tiled wall)",
+     "name": "Righteous (typeface for the headings and the tiled wall)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://fonts.google.com/specimen/Chau+Philomene+One",
+     "url": "https://fontsource.org/fonts/righteous",
      "files": [
-      "public/fonts/chau-philomene-one-400.woff2",
-      "public/fonts/chau-philomene-one-OFL.txt"
+      "public/fonts/righteous-400.woff2",
+      "public/fonts/righteous-OFL.txt"
      ]
     },
     {
@@ -1065,6 +1541,254 @@
     }
    ],
    "note": "Live MTA and PATH times. PATH live times come from an unofficial ridepath.json, which is not licensed for reuse. The PATH timetable is labelled as older when it is shown. The PATH feed licence is listed in needsReview."
+  },
+  {
+   "app": "sites/over-the-line",
+   "title": "Over the Line",
+   "attribution": "Match results: English Football League Data, compiled and maintained by Sean Elvidge. Goals, cards, players and managers: Matchday Nightly (matchdaynightly.com). Touch and shot maps: Pappalardo et al., Scientific Data 6:236 (2019). All CC BY 4.0, joined and summarised here.",
+   "inspiredBy": [],
+   "reusedCode": [
+    {
+     "name": "English Football League Data (Sean Elvidge)",
+     "licence": "CC BY 4.0",
+     "url": "https://github.com/seanelvidge/England-football-results",
+     "files": [
+      "public/data/league.json"
+     ]
+    },
+    {
+     "name": "English Football Analytics Open Data (Matchday Nightly)",
+     "licence": "CC BY 4.0",
+     "url": "https://matchdaynightly.com",
+     "files": [
+      "public/data/people.json",
+      "public/data/forecast.json"
+     ]
+    },
+    {
+     "name": "Soccer match event dataset (Pappalardo et al., 2019)",
+     "licence": "CC BY 4.0",
+     "url": "https://doi.org/10.1038/s41597-019-0247-7",
+     "files": [
+      "public/data/pitch.json"
+     ]
+    },
+    {
+     "name": "Russo One (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/russo-one",
+     "files": [
+      "public/fonts/russo-one-400.woff2",
+      "public/fonts/russo-one-OFL.txt"
+     ]
+    },
+    {
+     "name": "Sofia Sans (typeface)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/sofia-sans",
+     "files": [
+      "public/fonts/sofia-sans-400.woff2",
+      "public/fonts/sofia-sans-500.woff2",
+      "public/fonts/sofia-sans-600.woff2",
+      "public/fonts/sofia-sans-700.woff2",
+      "public/fonts/sofia-sans-OFL.txt"
+     ]
+    },
+    {
+     "name": "Geist (typeface, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/vercel/geist-font",
+     "files": [
+      "public/ds/fonts/geist-var.woff2",
+      "public/ds/fonts/geist-OFL.txt"
+     ]
+    },
+    {
+     "name": "Instrument Serif (footer sign-off, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Instrument/instrument-serif",
+     "files": [
+      "public/ds/fonts/instrument-serif-400.woff2",
+      "public/ds/fonts/instrument-serif-OFL.txt"
+     ]
+    }
+   ],
+   "note": "The goal-line scene and every chart are drawn by the site's own code. Not connected with the Premier League or any club."
+  },
+  {
+   "app": "sites/phone-help",
+   "title": "Phone Help",
+   "attribution": "All drawings are our own. Each fix is checked against the phone maker's help pages, listed under About these pictures.",
+   "inspiredBy": [],
+   "reusedCode": [
+    {
+     "name": "Geist (typeface of the shared footer, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/vercel/geist-font",
+     "files": [
+      "public/ds/fonts/geist-var.woff2",
+      "public/ds/fonts/geist-OFL.txt"
+     ]
+    },
+    {
+     "name": "Instrument Serif (typeface for the footer sign-off, via the nk design system)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/Instrument/instrument-serif",
+     "files": [
+      "public/ds/fonts/instrument-serif-400.woff2",
+      "public/ds/fonts/instrument-serif-OFL.txt"
+     ]
+    },
+    {
+     "name": "Atkinson Hyperlegible Next (typeface for text in the Latin alphabet, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/googlefonts/atkinson-hyperlegible-next",
+     "files": [
+      "public/fonts/atkinson-latin.woff2",
+      "public/fonts/atkinson-latin-more.woff2",
+      "public/fonts/atkinson-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/latin-greek-cyrillic",
+     "files": [
+      "public/fonts/noto-latin.woff2",
+      "public/fonts/noto-latin-more.woff2",
+      "public/fonts/noto-cyrillic.woff2",
+      "public/fonts/noto-greek.woff2",
+      "public/fonts/noto-vietnamese.woff2",
+      "public/fonts/names-ru.woff2",
+      "public/fonts/names-el.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Arabic (typeface for all text in Arabic, Urdu and Persian, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/arabic",
+     "files": [
+      "public/fonts/noto-arabic-400.woff2",
+      "public/fonts/noto-arabic-700.woff2",
+      "public/fonts/noto-urdu-400.woff2",
+      "public/fonts/noto-urdu-700.woff2",
+      "public/fonts/names-ar.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Hebrew (typeface for all text in Hebrew, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/hebrew",
+     "files": [
+      "public/fonts/noto-hebrew.woff2",
+      "public/fonts/names-he.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Devanagari (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/devanagari",
+     "files": [
+      "public/fonts/noto-devanagari.woff2",
+      "public/fonts/names-hi.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Malayalam (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/malayalam",
+     "files": [
+      "public/fonts/noto-malayalam.woff2",
+      "public/fonts/names-ml.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Gujarati (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/gujarati",
+     "files": [
+      "public/fonts/noto-gujarati.woff2",
+      "public/fonts/names-gu.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Bengali (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/bengali",
+     "files": [
+      "public/fonts/noto-bengali.woff2",
+      "public/fonts/names-bn.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Telugu (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/telugu",
+     "files": [
+      "public/fonts/noto-telugu.woff2",
+      "public/fonts/names-te.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Thai (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/thai",
+     "files": [
+      "public/fonts/noto-thai.woff2",
+      "public/fonts/names-th.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Kannada (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/kannada",
+     "files": [
+      "public/fonts/noto-kannada.woff2",
+      "public/fonts/names-kn.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Gurmukhi (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/gurmukhi",
+     "files": [
+      "public/fonts/noto-gurmukhi.woff2",
+      "public/fonts/names-pa.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Oriya (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/oriya",
+     "files": [
+      "public/fonts/noto-oriya.woff2",
+      "public/fonts/names-or.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
+     "name": "Noto Sans Tamil (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/tamil",
+     "files": [
+      "public/fonts/noto-tamil.woff2",
+      "public/fonts/names-ta.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    }
+   ],
+   "note": "iPhone, Samsung, Android, Google Play, App Store, Gemini, ChatGPT, Claude and Copilot are names of their owners. Phone Help is not connected with any of them."
   },
   {
    "app": "sites/power",
@@ -1132,11 +1856,29 @@
   },
   {
    "app": "sites/promise-tracker",
-   "title": "Policy Receipts",
+   "title": "City Hall Explained",
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Politician photos (Wikimedia Commons and the NYC Mayor's Office)",
+     "name": "Gloock (typeface for headings; cut down to Latin letters)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/duartp/gloock",
+     "files": [
+      "public/fonts/gloock-400.woff2",
+      "public/fonts/gloock-OFL.txt"
+     ]
+    },
+    {
+     "name": "Libre Franklin (typeface for text; cut down to Latin letters)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/impallari/Libre-Franklin",
+     "files": [
+      "public/fonts/libre-franklin-var.woff2",
+      "public/fonts/libre-franklin-OFL.txt"
+     ]
+    },
+    {
+     "name": "Politician photos for the older promise pages (Wikimedia Commons and the NYC Mayor's Office)",
      "licence": "CC BY 4.0 and CC BY 2.0, depending on the photo",
      "url": "https://commons.wikimedia.org",
      "files": [
@@ -1148,7 +1890,7 @@
      ]
     },
     {
-     "name": "Geist (typeface of the shared top bar and footer files in public/ds; this site's own pages use Public Sans)",
+     "name": "Geist (typeface of the shared top bar and footer files in public/ds; the guide uses Libre Franklin)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
      "files": [
@@ -1166,7 +1908,7 @@
      ]
     },
     {
-     "name": "Newsreader (typeface for headings)",
+     "name": "Newsreader (headings of the older promise pages, kept but not shown)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/productiontype/Newsreader",
      "files": [
@@ -1175,7 +1917,7 @@
      ]
     },
     {
-     "name": "Public Sans (typeface for text)",
+     "name": "Public Sans (text of the older promise pages, kept but not shown)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/uswds/public-sans",
      "files": [
@@ -1184,7 +1926,7 @@
      ]
     }
    ],
-   "note": "Photos keep their credits on the site. The /credits/ page and the photo licences in data/ are the source of truth."
+   "note": "The guide shows no photos. The photo licences in data/ cover the promise pages, which are kept but not shown."
   },
   {
    "app": "sites/reelmap",
@@ -1200,31 +1942,31 @@
      ]
     },
     {
-     "name": "Instrument Sans (the text typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/instrument-sans 5.3.1)",
+     "name": "Josefin Sans (the text typeface, variable weight, cut down to Latin letters)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/Instrument/instrument-sans",
+     "url": "https://github.com/googlefonts/josefinsans",
      "files": [
-      "public/fonts/instrument-sans-latin-var.woff2",
-      "public/fonts/instrument-sans-latin-ext-var.woff2",
-      "public/fonts/instrument-sans-OFL.txt"
+      "public/fonts/josefin-sans-var.woff2",
+      "public/fonts/josefin-sans-OFL.txt"
      ]
     },
     {
-     "name": "Big Shoulders (the heading typeface, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)",
+     "name": "Stint Ultra Condensed (the heading typeface, cut down to Latin letters)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/google/fonts/tree/main/ofl/stintultracondensed",
+     "files": [
+      "public/fonts/stint-ultra-condensed.woff2",
+      "public/fonts/stint-ultra-condensed-OFL.txt"
+     ]
+    },
+    {
+     "name": "Big Shoulders (the letters on the cinema sign, variable weight, latin and latin-ext subsets from @fontsource-variable/big-shoulders 5.3.1)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/xotypeco/big_shoulders",
      "files": [
       "public/fonts/big-shoulders-latin-var.woff2",
       "public/fonts/big-shoulders-latin-ext-var.woff2",
       "public/fonts/big-shoulders-OFL.txt"
-     ]
-    },
-    {
-     "name": "Natural Earth land and country outlines (via world-atlas), drawn with three.js, for the picture of a globe wrapped in film",
-     "licence": "Public domain (Natural Earth); world-atlas ISC, three.js MIT",
-     "url": "https://github.com/topojson/world-atlas",
-     "files": [
-      "public/img/globe-film.webp"
      ]
     },
     {
@@ -1245,21 +1987,21 @@
    "inspiredBy": [],
    "reusedCode": [
     {
-     "name": "Young Serif (typeface for the headings)",
+     "name": "Shrikhand (typeface for the headings)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/noirblancrouge/YoungSerif",
+     "url": "https://fontsource.org/fonts/shrikhand",
      "files": [
-      "public/fonts/young-serif-400.woff2",
-      "public/fonts/young-serif-OFL.txt"
+      "public/fonts/shrikhand-400.woff2",
+      "public/fonts/shrikhand-OFL.txt"
      ]
     },
     {
-     "name": "Familjen Grotesk (typeface for the text)",
+     "name": "Gabarito (typeface for the text)",
      "licence": "SIL Open Font License 1.1",
-     "url": "https://github.com/Familjen-Sthlm/Familjen-Grotesk",
+     "url": "https://fontsource.org/fonts/gabarito",
      "files": [
-      "public/fonts/familjen-grotesk-var.woff2",
-      "public/fonts/familjen-grotesk-OFL.txt"
+      "public/fonts/gabarito-var.woff2",
+      "public/fonts/gabarito-OFL.txt"
      ]
     },
     {
@@ -1290,19 +2032,19 @@
      ]
     },
     {
-     "name": "topojson-client (reads the map on the globe)",
-     "licence": "ISC",
-     "url": "https://github.com/topojson/topojson-client",
+     "name": "Righteous (the letters in the tiled wall on the NYC Trains screen)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/righteous",
      "files": [
-      "public/stage-3d.js"
+      "public/art/cards/nyctrains.js"
      ]
     },
     {
-     "name": "world-atlas, from Natural Earth (the land shapes on the globe)",
-     "licence": "ISC; Natural Earth data is public domain",
-     "url": "https://github.com/topojson/world-atlas",
+     "name": "Big Shoulders (the letters on the marquee on the Reelmap screen)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/xotypeco/big_shoulders",
      "files": [
-      "public/stage-3d.js"
+      "public/art/cards/reelmap.js"
      ]
     }
    ],

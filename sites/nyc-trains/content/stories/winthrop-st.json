@@ -1,0 +1,53 @@
+{
+ "id": "sub:243",
+ "story": [
+  [
+   "A sign cut short",
+   "This station opened on August 23, 1920, and its mosaics are from that time. The name is in gold letters on blue. Later the platforms were made longer, and plain tile was added at the ends. On the Manhattan side, the new tile covers part of one old sign, so it says only Winthrop.",
+   [
+    "nycsubway",
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "The missing exit",
+   "On the Flatbush-bound side, mosaic signs point to an exit to Winthrop Street. That exit is gone. The only way out on that side comes up a block south, at Parkside Avenue.",
+   [
+    "wiki",
+    "nut"
+   ]
+  ],
+  [
+   "A picture of a chest",
+   "Old signs here point to Downstate Medical Center. On July 3, 1977, a team there led by Raymond Damadian made an MRI picture of a man’s chest. Downstate says it was the first MRI picture of a human. The scan took nearly five hours.",
+   [
+    "nycsubway",
+    "downstate",
+    "smithsonian"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycsubway": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Winthrop Street station",
+   "https://en.wikipedia.org/wiki/Winthrop_Street_station"
+  ],
+  "nut": [
+   "The SubwayNut, Winthrop Street",
+   "https://subwaynut.com/irt/winthropn2/index.php"
+  ],
+  "downstate": [
+   "SUNY Downstate, magazine article on Raymond Damadian, 2001",
+   "https://www.downstate.edu/news-events/communications-marketing/_documents/scihealth/suny-hs-summer-01.pdf"
+  ],
+  "smithsonian": [
+   "Smithsonian Magazine, The Indomitable MRI, 2000",
+   "https://www.smithsonianmag.com/science-nature/the-indomitable-mri-29126670"
+  ]
+ }
+}

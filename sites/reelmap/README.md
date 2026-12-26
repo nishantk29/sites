@@ -23,7 +23,8 @@ Regenerate them with `npm run screenshots` (WebKit, 390 and 1280 px, light and d
 - **Every service and country.** Behind one disclosure: each service with its countries as flag chips, split into stream, free, with ads, rent and buy, with type chips, "Only my services" and a country filter.
 - **Settings.** Appearance (Automatic, Light, Dark), my services, my VPN.
 - **Preview mode.** With no TMDB token the API returns `503 {"error":"not_configured"}` and the app says so, then serves fictional sample titles with generated posters. Every feature works in preview.
-- **Its own look.** A streaming guide: Instrument Sans for text, Big Shoulders for page headings and poster titles, cool neutral grounds, 12 px corners, hairlines, no offset shadows, posters carry the colour, brick red only on the watch button. It is built as token overrides on the shared nk design system (`packages/nk-design-system`, served under `/ds`), so the shared top bar and footer stay shared.
+- **Its own look.** The front of a cinema. The sign hangs on a fluted teal wall that runs behind every page (`public/img/wall-*.png`, drawn by `scripts/wall.mjs` with the sums in `src/client/marquee.ts`); by night its bulbs light the flutes below it, by day it throws a shadow. Services are light cases: dark until they are yours, then lit. Posters hang in the sign's red frames, and the search is a strip of its milk glass. Instrument Sans for text, Big Shoulders for headings, service names and poster titles. The name and the menu have neon tubes, and the page ends on the cinema's glass doors after rain (`src/client/glass.ts`; rules in `docs/design-standard.md`, "Glass"). It is built as token overrides on the shared nk design system (`packages/nk-design-system`, served under `/ds`), so the shared top bar and footer stay shared.
+- **Popular this week.** The front hangs the week's most looked-up titles (`/api/popular`, TMDB's weekly trending list, kept 6 hours). If it does not load, the row goes and the search stays.
 - **Motion.** Sheets slide up in 240 ms, results settle with a 30 ms stagger, steps tick. Under reduced motion everything is a short cross-fade.
 - **Themes.** Light and dark follow the device. The manual choice is on Settings, not in the header, and uses the family's shared `theme` cookie so it applies to the other sites too.
 - **Small.** Vanilla TypeScript and esbuild, no framework. About 57 kB of JS and 21 kB of app CSS before compression, plus the design system's CSS and 66 kB of fonts (Instrument Sans and Big Shoulders, latin).
@@ -75,6 +76,7 @@ For `wrangler dev`, put it in `.dev.vars` (git-ignored) as `TMDB_READ_ACCESS_TOK
 
 - `wrangler.jsonc` deploys the Worker `reelmap` with the `dist/public` assets directory on the custom domain `reelmap.hatethespurs.com`, with the old `watch.hatethespurs.com` kept (page loads there are sent on to reelmap).
 - It deploys on merge to `main`, like every other app (`.github/workflows/deploy-on-merge.yml`): tests, `wrangler deploy` (which runs `npm run build` first), then a live check. The TMDB secret lives on the Worker, so deploys keep it.
+- Only `/api` runs the Worker. The app's page and files are served as files, with `public/_headers` and `public/_redirects`, so visits don't count toward the daily request limit (`docs/deploying.md`).
 - `npm run build:embedded` writes `dist-embedded/worker.js`: one ES module with every static file inlined as base64 plus a content-type map. Upload it through the Cloudflare API as a single module, no assets upload step.
 
 ## Tests
@@ -115,7 +117,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 Streaming availability data is provided by [JustWatch](https://www.justwatch.com).
 
-The typefaces are Instrument Sans and Big Shoulders, under the SIL Open Font License (see the `-OFL.txt` files in `public/fonts`).
+The typefaces are Josefin Sans, Stint Ultra Condensed and, for the sign, Big Shoulders, under the SIL Open Font License (see the `-OFL.txt` files in `public/fonts`).
 
 ## License
 

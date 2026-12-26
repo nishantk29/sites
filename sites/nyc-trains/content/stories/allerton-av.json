@@ -1,0 +1,56 @@
+{
+ "id": "sub:210",
+ "story": [
+  [
+   "The name",
+   "Daniel Allerton farmed this land in the 1800s with his wife, Hustace. The city built Allerton Avenue in 1914 and named it in his memory. One stretch of it had been called Thomas Haddon’s Saw-Mill Lane, after a mill that stood there in the 1720s.",
+   [
+    "parks"
+   ]
+  ],
+  [
+   "The Coops",
+   "The train came in 1917 and builders followed. North of Allerton Avenue, beside Bronx Park, a group of mostly Jewish garment workers built a complex of apartment houses in the late 1920s and ran it themselves. Over one doorway they put a hammer and sickle. Residents called the place the Coops.",
+   [
+    "hdc",
+    "lehman",
+    "lpc",
+    "wiki"
+   ]
+  ],
+  [
+   "Red and green",
+   "Michele Brody made the glass on the platforms in 2006. She took the red and green lines of the 2 and 5 trains off the subway map, then twisted, turned and layered them into patterns. There are 20 panels, called Allerton Mandalas.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Allerton Playground",
+   "https://www.nycgovparks.org/parks/allerton-playground/highlights"
+  ],
+  "hdc": [
+   "Historic Districts Council, guide to Bronx Park East and Allerton",
+   "http://6tocelebrate.org/wp-content/uploads/2026/10/Bronx-Park-East-Allerton_for-web-2.pdf"
+  ],
+  "lehman": [
+   "Lehman College, The COOPs",
+   "https://lehman.edu/public-art-bronx/The-COOPs"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, The Coops, 1992",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1795.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Allerton Avenue station",
+   "https://en.wikipedia.org/wiki/Allerton_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Allerton Mandalas",
+   "https://mta.info/agency/arts-design/collection/allerton-mandalas"
+  ]
+ }
+}

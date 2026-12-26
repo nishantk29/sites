@@ -70,7 +70,7 @@ function services(): { el: HTMLElement; refresh(): void } {
 export function renderSettings(main: HTMLElement): () => void {
   const mine = services();
   main.append(
-    h('div', { class: 'page-band' }, hero(false, h('h1', { class: 'page-h', tabindex: -1 }, 'Settings'), h('p', { class: 'lede' }, 'Your services, your VPN and how Reelmap looks.'))),
+    h('div', { class: 'page-band' }, hero(null, h('h1', { class: 'page-h', tabindex: -1 }, 'Settings'), h('p', { class: 'lede' }, 'Your services, your VPN and how Reelmap looks.'))),
     h(
       'div',
       { class: 'wrap settings' },

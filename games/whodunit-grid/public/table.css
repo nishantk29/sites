@@ -5,14 +5,13 @@
 .f-std{--f-band:color-mix(in srgb,var(--f-accent) 16%,#020c08)}
 .f-std .f-header,.f-std .f-footer--game,.f-std .f-home__hero{--f-ink:#F1F9F5;--f-bg:var(--f-band);color:#F1F9F5}
 .f-std .f-header{background:var(--f-band);border-bottom:0}
-.f-std .f-header-logo{outline:0}
 .f-std .f-nav-btn{border-radius:var(--f-r-round);background:color-mix(in srgb,#F1F9F5 14%,transparent)}
 
 /* the end: one calm band in the deep shade, the sign-off in the game's heading face, two quiet links, and one fine rail of the accent */
 .f-std .f-footer--game{border-top:0;margin-top:var(--f-s7);background:var(--f-band)}
 .f-std .f-footer--game .f-footer__in{padding-block:var(--f-s6)}
 .f-std .f-footer--game .f-footer__in::before{content:"";order:-2;flex:0 0 100%;height:2px;background:color-mix(in srgb,var(--f-accent) 55%,#F1F9F5)}
-.f-std .f-footer-made{order:1;margin-left:auto;font-family:var(--f-display-font);font-weight:var(--f-w-bold);font-size:var(--f-fs-body);min-height:44px;display:inline-flex;align-items:center}
+.f-std .f-footer-made{order:1;margin-left:auto;font-family:var(--f-ui-font);font-weight:var(--f-w-bold);font-size:var(--f-fs-body);min-height:44px;display:inline-flex;align-items:center}
 .f-std .f-footer-made,.f-std .f-footer-credits{color:#F1F9F5}
 .f-std .f-footer--game a:focus-visible{outline-color:#F1F9F5}
 .f-std details{border:0;background:none}
@@ -20,6 +19,11 @@
 /* In play every action looks like something to press; the underlined words are for the front page. A chosen option (pressed, checked or selected) keeps the game's own chosen look, so the tint never lands on it. */
 .f-std main:not(:has(.f-home)) .f-btn--secondary:not(:disabled):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]):not(:has(input:checked)){background:color-mix(in srgb,var(--f-ink) 12%,transparent);text-decoration:none}
 
+/* a greyed-out action is not a link: no underline, a fainter fill */
+.f-std main:not(:has(.f-home)) .f-btn--secondary:disabled{background:color-mix(in srgb,var(--f-ink) 6%,transparent);text-decoration:none}
+
+/* on the coloured room-code card, a button takes the colour written for that ground */
+.f-std .rm-code .f-btn.f-btn--secondary{color:var(--f-on-accent)}
 /* no outline round the room forms */
 .f-std .rm-card{border:0;box-shadow:none;background:none;padding-inline:0}
 
@@ -33,7 +37,7 @@
 
 /* the front of a game: the top bar runs straight into its picture and name, on one deep field the width of the screen */
 .f-std .f-home{gap:var(--f-s6);padding-top:0}
-.f-std .f-home__hero{background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);padding:0 0 var(--f-s6);justify-items:center;text-align:center;gap:var(--f-s3)}
+.f-std .f-home__hero{margin:0;background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);padding:0 0 var(--f-s6);justify-items:center;text-align:center;gap:var(--f-s3)}
 .f-std .f-home__mascot{width:100%;max-width:34rem;height:auto;aspect-ratio:6 / 5;margin:0;background:url(/art/table.webp) center / contain no-repeat}
 .f-std .f-home__mascot > *{display:none}
 /* A phone held upright: the picture gives up height so every way to start shows without scrolling. */

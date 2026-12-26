@@ -102,7 +102,7 @@
   html.printing-key .setup-card>*:not(.key-sheet):not(.own-deck){display:none!important}
   html.printing-key .own-deck>*{display:none!important}
   html.printing-key .setup-progress{display:none!important}
-  html.printing-key .key-sheet{display:block!important;color:#000;background:#fff;font:12pt/1.35 Geist,system-ui,sans-serif}
+  html.printing-key .key-sheet{display:block!important;color:#000;background:#fff;font:12pt/1.35 Rubik,system-ui,sans-serif}
   html.printing-key{background:#fff}html.printing-key body{background:#fff}
   .key-sheet h1{font-size:16pt;margin:0 0 4mm}.key-sheet h2{font-size:12pt;margin:4mm 0 2mm}.key-sheet table{border-collapse:collapse;width:100%}.key-sheet th,.key-sheet td{border-bottom:1px solid #999;padding:1mm 2mm;text-align:left;font-size:11pt}}
 @media (prefers-reduced-motion:reduce){.setup-track{transition:none}}

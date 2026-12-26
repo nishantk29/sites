@@ -4,7 +4,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { decodeTrips } from '../../src/lib/trips.js';
 import { segmentIndex } from '../../public/trains.js';
-import { planOf, targetAt, placeTrain, replan, takePlan, stepTrain, pointAt } from '../../public/motion.js';
+import { planOf, targetAt, placeTrain, replan, takePlan, stepTrain, pointAt, due, FAR_OFF_PX } from '../../public/motion.js';
 import { feedSim } from '../feed-sim.mjs';
 
 const seg = segmentIndex(JSON.parse(fs.readFileSync(new URL('../../public/data/segments.json', import.meta.url))));
@@ -132,5 +132,21 @@ describe('one train', () => {
     const away = (ts) => planOf(['x', 'R', 'S', ['R40', 'R41'], [1000, 1100], 'R45', 1, 0, ''], seg, ts);
     expect(takePlan(train, away(1040), 1040, seg)).toBe(train);
     expect(takePlan(train, away(1055), 1055, seg)).not.toBe(train);
+  });
+});
+
+describe('trains far off screen are worked out now and then, those near the screen every draw', () => {
+  it('every draw for a train on or near the screen', () => {
+    for (const off of [0, -300, 1, FAR_OFF_PX]) for (let d = 0; d < 20; d++) expect(due(off, 3, d, false)).toBe(true);
+    expect(due(undefined, 0, 5, false)).toBe(true); // not looked at yet
+  });
+  it('one draw in eight for a far one, one in two while the camera moves', () => {
+    const hits = (moving) => Array.from({ length: 64 }, (_, d) => due(FAR_OFF_PX + 1, 5, d, moving)).filter(Boolean).length;
+    expect(hits(false)).toBe(8);
+    expect(hits(true)).toBe(32);
+  });
+  it('far trains are staggered so they are not all on the same draw', () => {
+    const on = (d) => Array.from({ length: 8 }, (_, n) => due(900, n, d, false)).filter(Boolean).length;
+    for (let d = 0; d < 8; d++) expect(on(d)).toBe(1);
   });
 });

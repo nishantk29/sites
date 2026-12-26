@@ -1,0 +1,16 @@
+{
+  "name": "beeswax",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "beeswax.hatethespurs.com", "custom_domain": true }
+  ],
+  // The service-worker version is stamped at build time into dist/public (scripts/stamp-assets.mjs), never committed.
+  "build": { "command": "node ../../scripts/stamp-assets.mjs", "watch_dir": ["./public"] },
+  "assets": { "directory": "./dist/public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/api/*", "/ws/*"] },
+  // Rooms: one Durable Object per room, shared code in packages/rooms.
+  "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}

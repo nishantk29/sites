@@ -13,9 +13,12 @@
 body { position: relative; background: var(--bg); color: var(--ink); }
 .theatre .lesson dt { color: #ffa8a0; }
 .theatre .lesson div:first-child dt { color: #b4cdff; }
-.theatre .chapter .lesson__where { font-family: Literata, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
 .theatre .chapter .lesson__where a { color: #ffd98a; }
 .tag { border-bottom-color: #8fb0ff; }
 .tag--royalist { border-bottom-color: #ff7a70; }
 .k--blue { background: #27407d; } .k--carmine { background: #9a2d29; } .k--stone { background: #f1e9db; }
 .theatre .title h1 { letter-spacing: 0.01em; }
+
+/* Chapter 5 is shown on a woven cloth; the shuttle's line runs along the top of the cloth as it is laid in. */
+.gully__edge { position: absolute; left: 0; right: 0; height: var(--s1); background: var(--gold); }

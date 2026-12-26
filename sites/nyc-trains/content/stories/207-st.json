@@ -1,0 +1,54 @@
+{
+ "id": "sub:108",
+ "story": [
+  [
+   "Too early",
+   "The station was finished in 1906, but hardly anyone lived nearby. It stayed shut until April 1, 1907. In August 1906 a newspaper reported a long stretch of empty land between Dyckman Street and 207th Street, without a single house on it.",
+   [
+    "wiki",
+    "myinwood"
+   ]
+  ],
+  [
+   "A bridge by boat",
+   "In 1908 West 207th Street got a secondhand bridge over the Harlem River. Its spans had stood upriver, but the subway needed a stronger bridge there to reach the Bronx. So barges carried the old spans down the river. The bridge opened here on January 8.",
+   [
+    "bridge"
+   ]
+  ],
+  [
+   "Where trains go for repairs",
+   "Look east from the platform to see the 207th Street Yard and its long shop building, which runs beside the tracks all the way to 215th Street. North of the station, a ramp lets trains roll down from the elevated line into the yard.",
+   [
+    "nycsubway",
+    "wiki"
+   ]
+  ],
+  [
+   "Trees in concrete",
+   "Two concrete panels at the station house on the downtown side show the limbs of trees, in eight squares each. Wopo Holup made them in 1991 and called the work Elevated Nature. Similar pieces are at four other stations on this line.",
+   [
+    "wiki",
+    "nycsubway"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, 207th Street station",
+   "https://en.wikipedia.org/wiki/207th_Street_station"
+  ],
+  "myinwood": [
+   "My Inwood, quoting the New York Herald, 1906",
+   "https://myinwood.net/1906-inwoods-last-remaining-orchards-and-pasturelands"
+  ],
+  "bridge": [
+   "Transportation History, University Heights Bridge",
+   "https://transportationhistory.org/2024/01/08/1908-the-inauguration-of-a-bridge-between-manhattan-and-the-bronx"
+  ],
+  "nycsubway": [
+   "nycsubway.org, IRT West Side Line",
+   "https://www.nycsubway.org/wiki/IRT_West_Side_Line"
+  ]
+ }
+}

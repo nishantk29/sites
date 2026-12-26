@@ -1,4 +1,4 @@
-/* Brass Wallet: the flat Geist look. Shared tokens come from family.css (linked first in index.html, synced from
+/* Brass Wallet: the flat Rubik look. Shared tokens come from family.css (linked first in index.html, synced from
    packages/game-kit). This file sets the five per-game variables on :root, the light paper and dark brown palettes,
    and the screens. No decorative patterns, no gradients. Text pairs are 4.5:1 or better in both palettes. */
 
@@ -9,14 +9,14 @@
   --f-accent:oklch(80% 0.125 82);
   --f-on-accent:oklch(24% 0.04 262);
   --f-line:oklch(24% 0.012 70 / .5);
-  --f-display-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-ui-font:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display-font:"Almendra","Rubik",system-ui,sans-serif;
+  --f-ui-font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-danger:oklch(50% 0.18 25);
-  --tint:oklch(42% 0.020 75); --tint2:oklch(50% 0.020 75);
+  --tint:oklch(42% 0.030 262); --tint2:oklch(48% 0.030 262);
   --hair:rgba(36,30,24,.14); --hair2:rgba(36,30,24,.36);
-  --well:oklch(92% 0.012 80); --sheet:oklch(99% 0.006 85);
+  --well:oklch(90% 0.022 262); --sheet:oklch(98% 0.006 262);
   --acc-text:oklch(45% 0.10 70);
-  --tok-bg:oklch(92% 0.012 80); --tok-rim:oklch(78% 0.02 75);
+  --tok-bg:oklch(90% 0.022 262); --tok-rim:oklch(74% 0.03 262);
   --copper:oklch(72% 0.11 60); --coin-line:oklch(45% 0.07 70);
   color-scheme:light;
 }
@@ -28,11 +28,11 @@
     --f-on-accent:oklch(20% 0.03 262);
     --f-line:oklch(93.7% 0.025 81 / .5);
     --f-danger:oklch(72% 0.14 25);
-    --tint:oklch(77.2% 0.030 79); --tint2:oklch(66% 0.028 81);
+    --tint:oklch(80% 0.025 262); --tint2:oklch(70% 0.028 262);
     --hair:rgba(243,233,216,.13); --hair2:rgba(243,233,216,.3);
-    --well:oklch(18.4% 0.005 67); --sheet:oklch(25.8% 0.009 75);
+    --well:oklch(27% 0.035 262); --sheet:oklch(25% 0.035 262);
     --acc-text:oklch(75.1% 0.130 80);
-    --tok-bg:oklch(27.2% 0.009 67); --tok-rim:oklch(39.8% 0.017 74);
+    --tok-bg:oklch(29% 0.035 262); --tok-rim:oklch(42% 0.035 262);
     --copper:oklch(67.5% 0.121 67); --coin-line:oklch(53% 0.096 78);
     color-scheme:dark;
   }
@@ -44,11 +44,11 @@
     --f-on-accent:oklch(20% 0.03 262);
     --f-line:oklch(93.7% 0.025 81 / .5);
     --f-danger:oklch(72% 0.14 25);
-    --tint:oklch(77.2% 0.030 79); --tint2:oklch(66% 0.028 81);
+    --tint:oklch(80% 0.025 262); --tint2:oklch(70% 0.028 262);
     --hair:rgba(243,233,216,.13); --hair2:rgba(243,233,216,.3);
-    --well:oklch(18.4% 0.005 67); --sheet:oklch(25.8% 0.009 75);
+    --well:oklch(27% 0.035 262); --sheet:oklch(25% 0.035 262);
     --acc-text:oklch(75.1% 0.130 80);
-    --tok-bg:oklch(27.2% 0.009 67); --tok-rim:oklch(39.8% 0.017 74);
+    --tok-bg:oklch(29% 0.035 262); --tok-rim:oklch(42% 0.035 262);
     --copper:oklch(67.5% 0.121 67); --coin-line:oklch(53% 0.096 78);
     color-scheme:dark;
   }
@@ -197,7 +197,8 @@ h1,h2,h3,th,b,strong{font-weight:700} li{list-style:none}
   .dock{grid-template-columns:minmax(0,26rem);justify-content:center}
   .hostbar{box-sizing:border-box;width:min(calc(100% - var(--s4) * 2),calc(var(--f-frame) - var(--s4) * 2));margin-inline:auto}
 }
-@media (min-width:60rem){.bar,.seats,.dock{--pad-l:var(--f-s6);--pad-r:var(--f-s6)}}
+/* The same left and right edges as the shared top bar and the purse below. */
+@media (min-width:48rem){.bar,.seats,.dock{width:100%;--edge:max(var(--f-s6),calc((100vw - var(--f-frame)) / 2 + var(--f-s4)));--pad-l:max(var(--edge),env(safe-area-inset-left));--pad-r:max(var(--edge),env(safe-area-inset-right))}}
 p{text-wrap:pretty}
 
 /* credits footer (home only): one line, Credits as a link that opens the note. Nothing else is listed here. */
@@ -232,3 +233,99 @@ p{text-wrap:pretty}
 
 /* The table look: Brass Wallet wears an ink blue at the top and the foot (table.css). */
 body.f-std{--f-band:#222C45}
+
+/* ---- the wallet look (Dec 25): the top of a table screen is one ink-blue purse with the money in it; what you tap sits below ---- */
+.screen--table{--purse:var(--f-band);--purse-ink:#F3F6FF;--purse-dim:#C3CCE2}
+.screen--table :is(.bar,.seats){background:var(--purse);color:var(--purse-ink);box-shadow:0 0 0 100vmax var(--purse);clip-path:inset(0 -100vmax)}
+.screen--table .seats,.screen--table .purse{margin-top:-1px} /* no hairline between the bands on odd pixel sizes */
+.screen--table .bar p{color:var(--purse-dim)}
+.screen--table .bar .acts{color:var(--purse-ink)}
+.screen--table .seat{background:color-mix(in srgb,var(--purse-ink) 12%,var(--purse));color:var(--purse-ink);border-color:transparent;border-radius:var(--f-r-inset)}
+.screen--table .seat.on{background:var(--purse-ink);color:#141C30}
+.screen--table > .f-wrap{padding-top:0}
+.purse{position:relative;display:grid;gap:var(--s2);padding:var(--s4) 0 var(--s5);background:var(--purse,var(--f-band));color:var(--purse-ink,#F3F6FF);box-shadow:0 0 0 100vmax var(--purse,var(--f-band));clip-path:inset(0 -100vmax)}
+.purse__top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:44px}
+.purse .acts{flex:none;color:inherit}
+.purse .bal{color:var(--f-accent);--f-accent:#F0BE55}
+.purse .sub2{color:var(--purse-dim)} .purse .sub2 b{color:var(--purse-ink)}
+.purse .sub2{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;margin-top:var(--s2)}
+.purse .sub2 span{display:grid} .purse .sub2 b{font-size:var(--f-fs-lead)}
+.purse--list h2{font-size:var(--f-fs-h3)} .purse--list > p{color:var(--purse-dim)}
+.purse--list .rows{--hair:rgba(243,246,255,.18)} .purse--list .rows .t span{color:var(--purse-dim)}
+.place{font-size:var(--f-fs-h3);width:28px}
+.purse--win{justify-items:center;text-align:center;padding-block:var(--s5) var(--s6)}
+.purse--win::before{content:"";width:min(52vw,220px);aspect-ratio:1.35;background:url(/art/table.webp) center / contain no-repeat}
+.purse--win .win{font-size:var(--f-fs-h1);color:#F0BE55}
+.purse__vp{font-size:var(--f-fs-h3);font-weight:700}
+
+/* coins: struck, with a raised rim, and they give under the thumb */
+.coins{padding-top:var(--s2)}
+.coins .coin{width:72px;height:72px;font-size:var(--f-fs-lead);border-width:3px}
+.coins .coin::after{content:"";position:absolute;inset:5px;border-radius:50%;border:2px dotted color-mix(in srgb,var(--on) 45%,transparent)}
+.coins .cn{color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.coins .coin{transition:transform 160ms var(--ease)}.coins .cn:active .coin{transform:scale(.92)}}
+[data-fx="off"] .coins .coin{transition:none}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.quick__b{display:flex;align-items:center;justify-content:center;gap:var(--s2);min-height:var(--f-btn-h);padding:var(--s2) var(--s3);border:0;border-radius:var(--f-r-inset);background:var(--well);color:var(--ink);font-weight:700;font-size:var(--f-fs-md);cursor:pointer}
+.quick__b--wide{grid-column:1 / -1}
+.wallet-links{display:flex;gap:0 var(--s5);flex-wrap:wrap}
+
+/* the log: lines on the page, not a box */
+.ledger{background:none;border-radius:0}
+.ledger .lg-row{padding-inline:0;border-bottom:1px solid var(--hair);padding-block:var(--s3)}
+.ledger .lg-row--head{font-size:var(--f-fs-lead);font-weight:700;align-items:center;min-height:44px;padding-block:var(--s1)}
+.lg-row--head .link{margin-left:auto}
+.lg-row--sum{justify-content:space-between} .lg-row--sum b{font-size:var(--f-fs-md)}
+.ledger .lg-row--note{border-bottom:0;color:var(--tint)}
+
+/* the end-of-era sheet */
+.sc input{width:64px;border:2px solid var(--hair2);border-radius:var(--f-r-inset);background:var(--sheet)}
+.sc td{border-bottom:1px solid var(--hair)} .sc td:last-child{font-size:var(--f-fs-lead)}
+.sc :is(th,td):first-child{padding-left:0}
+.sc__who .link{white-space:nowrap;text-align:left}
+.sc__who{display:flex;align-items:center;gap:var(--s2);min-height:52px}
+.score-sheet{padding-top:var(--s4)}
+
+/* sheets: rounded, from the bottom of a phone, in the middle of anything wider */
+.sheet{width:auto;margin:0;border:0;border-radius:var(--f-r-sheet) var(--f-r-sheet) 0 0;padding-top:var(--s5)}
+.sheet__h{font-size:var(--f-fs-h3)}
+.sheet .well{background:var(--sheet);border:2px solid var(--hair2);border-radius:var(--f-r-inset)}
+.sheet .stp button{border-radius:var(--f-r-inset)} .sheet .stp b{padding-inline:var(--s2);white-space:nowrap}
+@media (min-width:700px){.sheet{inset:0;width:min(520px,100% - 2 * var(--s4));height:fit-content;margin:auto;border-radius:var(--f-r-sheet);padding-block:var(--s5)}}
+
+/* the lobby: names on lines, the phone's settings without a frame */
+.lobby .rm-players{gap:0}
+.lobby .rm-player{border:0;border-bottom:1px solid var(--hair);border-radius:0;padding-inline:0;min-height:64px}
+.lobby .rm-dot{display:none}
+.lobby .rm-player .tok{order:-1;width:34px;height:34px}
+.lobby fieldset{border:0;border-top:1px solid var(--hair);border-radius:0;padding-inline:0}
+.lobby fieldset legend{padding-inline:0}
+
+@media (max-height:40rem) and (max-width:47.99rem){
+  .screen--table .bar{padding-block:var(--s1)} .screen--table .bar p{display:none}
+  .screen--table .seats{padding-top:var(--s1)}
+  .purse{padding:var(--s1) 0 var(--s3);gap:0} .purse .bal{font-size:var(--f-fs-h1)}
+  .coins .coin{width:60px;height:60px;font-size:var(--f-fs-md)}
+  .purse--win::before{width:120px}
+}
+@media (min-width:48rem) and (min-height:44rem){
+  .purse{padding-block:var(--s5) var(--s6)} .purse .bal{font-size:var(--f-fs-display-px)}
+  .coins .coin{width:104px;height:104px;font-size:var(--f-fs-h2)} .coins .cn{font-size:var(--f-fs-md)} .coins .coin::after{inset:8px}
+}
+@media (min-width:60rem){
+  .screen--table > .f-wrap{padding-top:var(--s5)}
+  .screen--table .seats{padding-bottom:var(--s4)}
+  .screen--table .purse{margin-top:0;padding:var(--s5);box-shadow:none;clip-path:none;border-radius:var(--f-r-sheet)}
+}
+@media (min-width:60rem) and (max-height:56rem){
+  .screen--table .bar{padding-block:var(--s2) var(--s3)} .screen--table .bar:has(+ .seats){padding-bottom:0} .screen--table .seats{padding-block:var(--s2) var(--s3)}
+  .screen--table > .f-wrap{padding-top:var(--s3)}
+  .screen--table .f-pane{gap:var(--s3)}
+  .screen--table .purse{padding:var(--s3) var(--s5) var(--s4);gap:var(--s1)} .purse .bal{font-size:var(--f-fs-display)}
+  .coins .coin{width:72px;height:72px;font-size:var(--f-fs-lead)} .coins .cn{font-size:var(--f-fs-sm)} .coins .coin::after{inset:5px}
+  .purse--win::before{width:150px}
+}
+@media (max-height:40rem){.sheet{gap:var(--s2);padding-top:var(--s4)}}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Almendra";src:url("/fonts/almendra.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

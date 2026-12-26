@@ -1,0 +1,78 @@
+{
+  "host": {
+    "canonical": "overtheline.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Over the Line",
+    "attribution": "Match results: English Football League Data, compiled and maintained by Sean Elvidge. Goals, cards, players and managers: Matchday Nightly (matchdaynightly.com). Touch and shot maps: Pappalardo et al., Scientific Data 6:236 (2019). All CC BY 4.0, joined and summarised here.",
+    "inspiredBy": [],
+    "reusedCode": [
+      {
+        "name": "English Football League Data (Sean Elvidge)",
+        "licence": "CC BY 4.0",
+        "url": "https://github.com/seanelvidge/England-football-results",
+        "files": [
+          "public/data/league.json"
+        ]
+      },
+      {
+        "name": "English Football Analytics Open Data (Matchday Nightly)",
+        "licence": "CC BY 4.0",
+        "url": "https://matchdaynightly.com",
+        "files": [
+          "public/data/people.json",
+          "public/data/forecast.json"
+        ]
+      },
+      {
+        "name": "Soccer match event dataset (Pappalardo et al., 2019)",
+        "licence": "CC BY 4.0",
+        "url": "https://doi.org/10.1038/s41597-019-0247-7",
+        "files": [
+          "public/data/pitch.json"
+        ]
+      },
+      {
+        "name": "Russo One (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fontsource.org/fonts/russo-one",
+        "files": [
+          "public/fonts/russo-one-400.woff2",
+          "public/fonts/russo-one-OFL.txt"
+        ]
+      },
+      {
+        "name": "Sofia Sans (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fontsource.org/fonts/sofia-sans",
+        "files": [
+          "public/fonts/sofia-sans-400.woff2",
+          "public/fonts/sofia-sans-500.woff2",
+          "public/fonts/sofia-sans-600.woff2",
+          "public/fonts/sofia-sans-700.woff2",
+          "public/fonts/sofia-sans-OFL.txt"
+        ]
+      },
+      {
+        "name": "Geist (typeface, via the nk design system)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/vercel/geist-font",
+        "files": [
+          "public/ds/fonts/geist-var.woff2",
+          "public/ds/fonts/geist-OFL.txt"
+        ]
+      },
+      {
+        "name": "Instrument Serif (footer sign-off, via the nk design system)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Instrument/instrument-serif",
+        "files": [
+          "public/ds/fonts/instrument-serif-400.woff2",
+          "public/ds/fonts/instrument-serif-OFL.txt"
+        ]
+      }
+    ],
+    "note": "The goal-line scene and every chart are drawn by the site's own code. Not connected with the Premier League or any club."
+  }
+}

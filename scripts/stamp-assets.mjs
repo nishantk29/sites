@@ -77,6 +77,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const app = resolve(process.argv[2] || '.');
   try {
     const v = stampAssets(app);
+    // A game with translated front pages adds them to what was stamped; no other game loads the translation code.
+    if (existsSync(join(app, 'i18n/site.json'))) (await import('./i18n/front.mjs')).addLanguages(app, join(app, 'dist/public'));
     console.log(`stamp-assets: ${relative(process.cwd(), join(app, 'dist/public/sw.js')) || 'sw.js'} VERSION = ${v}`);
   } catch (e) {
     console.error(`stamp-assets: DEPLOY BLOCKED: ${e.message}`);

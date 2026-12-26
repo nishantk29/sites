@@ -35,8 +35,8 @@ test('the head script is the one place that reads the choice: cookie first, loca
   assert.doesNotMatch(themeButton('nk-').replace(/<svg[\s\S]*?<\/svg>/g, ''), /[A-Za-z]{3,}\s*<\/button>/, 'icon only: no label text');
 });
 
-test('the Workers whose Content-Security-Policy allows only hashed inline scripts carry the current hash', () => {
-  for (const f of ['sites/reelmap/src/worker/headers.ts', 'sites/promise-tracker/src/app.js', 'sites/sites-hub/src/worker.js']) {
+test('the sites whose Content-Security-Policy allows only hashed inline scripts carry the current hash', () => {
+  for (const f of ['sites/reelmap/src/worker/headers.ts', 'sites/promise-tracker/src/app.js', 'sites/sites-hub/public/_headers', 'sites/promise-tracker/public/_headers', 'sites/reelmap/public/_headers']) {
     assert.ok(read(f).includes(THEME_SCRIPT_HASH), `${f} needs ${THEME_SCRIPT_HASH} in script-src (packages/foundation/theme-hash.mjs)`);
   }
 });
@@ -376,6 +376,18 @@ for (const [engine, browser] of launched) {
         const o = await p2.evaluate(INSPECT);
         assert.equal(o.dataTheme, s1.dataTheme, `${where}: ${other.id} follows the same choice`);
         await p2.close();
+        // tap back to the device's scheme: nothing stays saved, and the open page follows the device again
+        if (await page.locator('[popover] [data-theme-toggle]').count()) await page.locator('[popovertarget]').first().click();
+        await page.locator('[data-theme-toggle]').first().click();
+        await page.waitForTimeout(500);
+        assert.equal((await page.evaluate(INSPECT)).dataTheme, null, `${where}: matching the device clears the choice`);
+        assert.ok(!(await ctx.cookies()).some((c) => c.name === 'theme'), `${where}: cookie removed`);
+        if (!startDark) {
+          await page.emulateMedia({ colorScheme: 'dark' });
+          await page.waitForTimeout(600);
+          assert.ok(lum((await page.evaluate(INSPECT)).bg) < 0.08, `${where}: follows a live device change`);
+          await page.emulateMedia({ colorScheme: 'light' });
+        }
         assert.deepEqual(errors, [], `${where}: no script errors`);
         await ctx.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {}); await ctx.close();
 
@@ -490,8 +502,9 @@ for (const [engine, browser] of launched) {
     const media = () => page.evaluate(() => [document.documentElement.getAttribute('data-theme'), document.getElementById('sd').getAttribute('media')]);
     const seen = [];
     for (let i = 0; i < 4; i++) { await page.click('[data-theme-toggle]'); seen.push(await media()); }
-    for (const [theme, m] of seen) assert.equal(m, theme === 'dark' ? 'all' : 'not all', JSON.stringify(seen));
-    assert.deepEqual(new Set(seen.map((x) => x[0])), new Set(['light', 'dark']), JSON.stringify(seen));
+    // every other press matches the device again: the choice is forgotten and the authored media query comes back
+    for (const [theme, m] of seen) assert.equal(m, theme === null ? '(prefers-color-scheme: dark)' : theme === 'dark' ? 'all' : 'not all', JSON.stringify(seen));
+    assert.deepEqual(seen.map((x) => x[0]), ['dark', null, 'dark', null], JSON.stringify(seen));
     await page.close();
   });
 }

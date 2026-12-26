@@ -1,0 +1,62 @@
+{
+ "id": "sub:F29",
+ "story": [
+  [
+   "The name",
+   "Ditmas Avenue is named after a farm. The Ditmas family came from Dutch settlers, and one of them built a farmhouse on Flatbush Avenue in 1695. The family kept farming there until the land was sold for houses around 1900.",
+   [
+    "streets",
+    "lpc"
+   ]
+  ],
+  [
+   "Two railroads joined",
+   "The elevated station opened on March 16, 1919. Later the city’s own subway ended one stop away, at Church Avenue. Work on a ramp to link them began in 1941, but World War II held it up. Trains finally used it on October 30, 1954.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "The Culver Shuttle",
+   "After the ramp opened, the old tracks to Ninth Avenue carried only a short shuttle. It made its last trips in May 1975, and most of its structure was torn down. A piece of its trestle is still attached to the Coney Island side of the station.",
+   [
+    "wiki",
+    "shuttle"
+   ]
+  ],
+  [
+   "Patterns from old glass",
+   "The colored glass on the platforms is by Cara Lynch, from 2016. She borrowed patterns from pressed glass, milk glass and other kinds of glassware that many homes owned when this neighborhood was being built.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "streets": [
+   "A Synoptical History of the Towns of Kings County, 1911",
+   "https://georgiapioneers.com/backend/public/GB/nybooks/A%20synoptical%20history%20of%20the%20towns%20of%20Kings%20County%20from%201525%20to%20present%20(1911).pdf"
+  ],
+  "lpc": [
+   "Landmarks Preservation Commission, Ditmas Park Historic District",
+   "http://s-media.nyc.gov/agencies/lpc/lp/1236.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, Ditmas Avenue station",
+   "https://en.wikipedia.org/wiki/Ditmas_Avenue_station"
+  ],
+  "fny": [
+   "Forgotten New York, Culver's Travels, 2003",
+   "https://forgotten-ny.com/2003/02/culvers-travels-the-demolition-of-a-brooklyn-elevated-link"
+  ],
+  "shuttle": [
+   "Wikipedia, Culver Shuttle",
+   "https://en.wikipedia.org/wiki/Culver_Shuttle"
+  ],
+  "art": [
+   "MTA Arts & Design, Inheritance: In Memory of American Glass",
+   "https://www.mta.info/agency/arts-design/collection/inheritance-in-memory-of-american-glass"
+  ]
+ }
+}

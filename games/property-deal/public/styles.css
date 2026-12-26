@@ -3,7 +3,7 @@
 :root{
   --f-accent:#FF6B4A;
   --f-on-accent:#1B1A17;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Bowlby One","Rubik",system-ui,sans-serif;
   --f-bg:#FCEAE6;
   --f-ink:#3C1107;
   color-scheme:light;
@@ -50,7 +50,7 @@
 .pd-counter{margin:0;font-size:17px;font-weight:700}
 
 .screen.pd-curtain,.screen.pd-result{max-width:40rem}
-.pd-curtain{justify-content:center;align-items:flex-start;min-height:70svh}
+.pd-curtain{align-items:flex-start;min-height:70svh}
 
 /* Cards are solid blocks of colour, each kind with its own shape: a quarter is a header over its rent ladder, money is a
    gold field with one huge number, rent is two colours, actions are dark with one picture. Faces keep their colours in
@@ -58,7 +58,7 @@
 .pd-fan{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--pd-w),1fr));gap:var(--f-s3) var(--f-s2);padding:var(--f-s2) 0 var(--f-s1)}
 .pd-face{position:relative;min-width:0;min-height:calc(var(--pd-w) * 1.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--f-s1);padding:var(--f-s2) var(--f-s1);margin:0;background:var(--a);color:#fff;border:0;border-radius:var(--f-r-field);text-align:center;font:inherit;font-size:var(--f-fs-small);line-height:1.15;overflow:hidden;cursor:pointer;box-sizing:border-box;transition:transform 120ms ease;box-shadow:none}
 .pd-face--selected,.pd-face[aria-pressed="true"]{transform:translateY(-8px);outline:3px solid var(--f-ink);outline-offset:2px}
-.pd-face{scroll-margin:var(--f-s2) 0 calc(var(--f-s8) * 4)}
+.pd-face{scroll-margin:var(--f-s8) 0 var(--f-s2)}
 .pd-face--idle{filter:saturate(.65) brightness(.92)}
 .pd-name{font-size:var(--f-fs-body);font-weight:var(--f-w-black);line-height:1.1;overflow-wrap:anywhere}
 .pd-note{font-weight:var(--f-w-bold)}
@@ -101,6 +101,40 @@
 .pd-face--building .pd-art{color:#8FE3CF;height:32px}
 .pd-face__new{position:absolute;top:var(--f-s1);right:var(--f-s1);padding:0 var(--f-s2);border-radius:var(--f-r-pill);background:#fff;color:#1B1A17;font-size:var(--f-fs-small);font-weight:var(--f-w-black)}
 
+/* A town as a picture: a solid sky, a street, and a house for each plot. It leads the pass and end screens and, where there
+   is room, sits over your own town. */
+.pd-street{height:clamp(120px,22svh,200px);border-radius:var(--f-r-field);background:#FFC9B5;overflow:hidden}
+.pd-street__art{display:block;width:100%;height:100%;overflow:visible}
+.pd-street--lead{align-self:center;justify-self:center;width:100vw;height:clamp(110px,30svh,280px);margin-bottom:var(--f-s2);border-radius:0}
+.screen.pd-curtain,.screen.pd-result{padding-top:0}
+:is(.pd-curtain,.pd-result) > .f-playbar{position:absolute}
+#app{overflow-x:clip}
+.pd-sun{fill:#FFF1DC}
+.pd-far{fill:#F2AE98}
+.pd-ground{fill:#8A3A24}
+/* after dark the street is at dusk, so it does not glare */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .pd-street{background:#D98A73}
+  :root:not([data-theme="light"]) .pd-far{fill:#C4705A}
+  :root:not([data-theme="light"]) .pd-sun{fill:#FFD9A0}
+}
+:root[data-theme="dark"] .pd-street{background:#D98A73}
+:root[data-theme="dark"] .pd-far{fill:#C4705A}
+:root[data-theme="dark"] .pd-sun{fill:#FFD9A0}
+.pd-result__head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--f-s3)}
+.pd-house{transform-box:fill-box;transform-origin:50% 100%}
+@media (prefers-reduced-motion:no-preference){
+  .pd-house.is-new,.pd-result .pd-house{animation:pd-raise 360ms var(--f-ease) backwards}
+  .pd-result .pd-house{animation-delay:calc(var(--i) * 45ms)}
+  .pd-lot.is-new{animation:pd-pop 280ms var(--f-ease) backwards}
+  .pd-face.is-new{animation:pd-deal 300ms var(--f-ease) calc(var(--i) * 60ms) backwards}
+  .pd-dock--card{animation:pd-lift 180ms var(--f-ease) backwards}
+}
+@keyframes pd-raise{from{transform:scaleY(0)}}
+@keyframes pd-pop{from{transform:scale(.86)}}
+@keyframes pd-deal{from{transform:translateY(48px);opacity:0}}
+@keyframes pd-lift{from{transform:translateY(24px);opacity:0}}
+
 /* The table. Phone: rivals, what just happened, your town, your hand, then a bar that stays at the foot of the screen.
    Wide: the table on the left and your hand on the right. */
 .screen.pd-table{display:flex;flex-direction:column;gap:var(--f-s3);padding-block:var(--f-s2) 0}
@@ -135,18 +169,26 @@
 .pd-town--small .pd-lot > .pd-slots{padding:0;color:#fff}
 .pd-town--small .pd-lot .pd-slot{width:9px;height:14px}
 .pd-town--small .pd-art{width:22px;height:18px}
-.pd-dock{display:grid;gap:var(--f-s2);padding:var(--f-s3) 0 calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg);border-top:2px solid color-mix(in srgb,var(--f-ink) 25%,transparent)}
+.pd-dock{display:grid;gap:var(--f-s1);padding:var(--f-s2) 0 calc(var(--f-s2) + env(safe-area-inset-bottom));background:var(--f-bg);border-top:2px solid color-mix(in srgb,var(--f-ink) 25%,transparent);position:sticky;bottom:0;z-index:2}
 .pd-dock__row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3)}
-.pd-dock__title{margin:0;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s1) var(--f-s3)}
 .pd-dock__row .pd-btn{flex:0 0 auto}
-.pd-dock__hint{margin:0;font-size:15px}
-/* The bar stays at the foot only where there is room for it and the cards: never on a short screen. */
-@media (min-height:700px){.pd-dock{position:sticky;bottom:0;z-index:2}}
+.pd-dock__state{min-width:0;display:grid}
+.pd-dock__title{margin:0;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s1) var(--f-s3)}
+.pd-dock__hint,.pd-dock__last,.pd-dock__what{margin:0;font-size:15px;line-height:1.3}
+.pd-dock__last{color:var(--pd-muted)}
+/* an answer you owe can be long: it keeps to half the screen and scrolls */
+.pd-dock--answer{max-height:70svh;overflow:auto}
+.pd-dock--answer .pd-panel > .pd-options:last-child{position:sticky;bottom:0;padding-block:var(--f-s1);background:var(--f-bg)}
 .pd-pips{display:inline-flex;gap:var(--f-s1)}
 .pd-pip{width:14px;height:14px;border-radius:50%;border:2px solid var(--f-ink)}
 .pd-pip--on{background:var(--f-ink)}
-.pd-options--moves{max-height:30svh;overflow:auto;padding:var(--f-s1)}
+.pd-options--moves{max-height:34svh;overflow:auto;padding:var(--f-s1)}
+.pd-options--moves .pd-btn{flex:1 1 40%}
 @media (max-width:899px){.pd-ticker li:nth-last-child(n+3){display:none}}
+/* On a phone the panel for a chosen card lies over the foot of the screen, so its buttons are always in reach. */
+@media (max-width:899px),(max-height:699px){
+  .pd-dock.pd-dock--card{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:70svh;overflow:auto;padding:var(--f-s3) var(--f-s4) calc(var(--f-s3) + env(safe-area-inset-bottom));border-top:3px solid var(--f-ink)}
+}
 .pd-panel{display:grid;gap:var(--f-s2)}
 .pd-panel p{margin:0}
 .pd-pick[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
@@ -154,6 +196,7 @@
 
 /* On a phone the town above the hand stays short, so the cards are on screen: each quarter is a name over one line. */
 @media (max-width:699px){
+  .pd-table .pd-street{display:none}
   .pd-goal__bar{display:none}
   .screen.pd-table{gap:var(--f-s2)}
   .pd-town:not(.pd-town--small){grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -166,15 +209,62 @@
   .pd-lot__rent .pd-big{font-size:var(--f-fs-h3)}
   .pd-lot__built{flex:1 0 100%}
 }
+/* A phone held upright shows four cards across and keeps the rest of the table short, so a turn fits one screen. */
+@media (max-width:699px){
+  .screen.pd-table{padding-inline:var(--f-s3)}
+  .pd-table .pd-ticker{display:none}
+  .pd-table .pd-opps{gap:0}
+  .pd-table .pd-opp{padding-block:0}
+  .pd-town--small .pd-lot{min-height:28px}
+  .pd-own{gap:var(--f-s1)}
+  .pd-fan{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--f-s2)}
+  .pd-face{min-height:112px;padding:var(--f-s1) 0;gap:var(--f-s1)}
+  .pd-face .pd-art{width:32px;height:26px}
+  .pd-name,.pd-face--toll .pd-name,.pd-face--wild .pd-name{font-size:var(--f-fs-small)}
+  .pd-note{line-height:1.05}
+  .pd-face--plot,.pd-face--toll,.pd-face--wild{padding:0}
+  .pd-face--plot .pd-head{padding:var(--f-s1) 0;gap:0}
+  .pd-face--plot .pd-art{width:26px;height:21px}
+  .pd-ladder{padding:0}
+  .pd-ladder__title{display:none}
+  .pd-rung{min-height:17px;padding:0 var(--f-s1)}
+  .pd-rung .pd-rent{font-size:var(--f-fs-small)}
+  .pd-rung .pd-slots{gap:var(--f-s1)}
+  .pd-rung .pd-slot{width:6px;height:10px}
+  .pd-sum{font-size:var(--f-fs-h1)}
+  .pd-unit{font-size:var(--f-fs-small)}
+  .pd-big{font-size:var(--f-fs-h3)}
+  .pd-face__new{top:0;right:0}
+}
 /* the narrowest phones: the number says enough */
 @media (max-width:379px){
   .pd-lot__word{display:none}
   .pd-ticker{padding-block:0}
 }
+/* A tablet has room for bigger cards, and its rivals sit side by side. */
+@media (min-width:700px){
+  .pd-table .pd-opps{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
+  .pd-table .pd-opp{align-content:start;padding:var(--f-s2) var(--f-s3);background:color-mix(in srgb,var(--f-ink) 7%,transparent)}
+  .pd-table .pd-opp--turn{background:color-mix(in srgb,var(--f-accent) 30%,transparent)}
+  .pd-town:not(.pd-town--small){grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+}
+@media (min-width:700px) and (min-height:900px){
+  .pd-fan{--pd-w:140px}
+  .pd-face{min-height:180px}
+  .pd-face .pd-art{width:64px;height:53px}
+  .pd-face--plot .pd-art,.pd-face--wild .pd-art{width:52px;height:43px}
+  .pd-table .pd-street{height:150px}
+}
+@media (orientation:landscape) and (max-height:500px){.pd-table .pd-street{display:none}}
 @media (min-width:900px),(orientation:landscape) and (min-width:700px){
   .screen.pd-table{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--f-s5);align-items:start;max-width:1180px;padding-top:var(--f-s4)}
   .pd-table > .f-playbar{grid-column:1 / -1}
-  .pd-fan{--pd-w:112px}
+  /* the table fills the left; the hand and its bar stack on the right */
+  .screen.pd-table{grid-template-rows:auto auto 1fr;row-gap:var(--f-s3)}
+  .pd-table > .pd-side--table{grid-column:1;grid-row:2 / span 2}
+  .pd-table > .pd-side--hand{grid-column:2;grid-row:2}
+  .pd-table > .pd-dock{grid-column:2;grid-row:3;align-self:start}
+  .pd-fan{--pd-w:124px}
 }
 @media (min-width:1600px){
   .screen.pd-table{max-width:1600px;gap:var(--f-s8);font-size:22px}
@@ -206,3 +296,19 @@ body.f-std{--f-band:#561E10}
 
 /* set-up is a short form: keep it one comfortable column on wide screens, not the width of the table */
 .screen.pd-setup{max-width:40rem}
+
+/* the end of a game on a wide screen: who won on the left, every town on the right */
+@media (min-width:900px),(orientation:landscape) and (min-width:700px){
+  .screen.pd-result{max-width:1120px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--f-s5) var(--f-s7);align-items:start}
+  .pd-result > .pd-street{grid-column:1 / -1}
+  .screen.pd-curtain{max-width:1120px}
+}
+
+/* Lines break where a person would pause: headings share their words out evenly, and no text ends on one word alone. */
+main :is(h1, h2, h3) { text-wrap: balance; }
+main :is(p, li) { text-wrap: pretty; }
+/* a small phone: the town on the curtain stays short, so the button under the last moves is on screen */
+@media (max-height:44rem) and (max-width:699px){.pd-curtain .pd-street--lead{max-height:18svh;overflow:hidden}.screen.pd-curtain{gap:var(--f-s2)}}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Bowlby One";src:url("/fonts/bowlby-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

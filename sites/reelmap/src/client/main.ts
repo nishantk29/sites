@@ -1,4 +1,5 @@
 import './styles.css';
+import './glass.css';
 import { getMode, init, onModeChange } from './api';
 import { clear, h } from './dom';
 import { icon } from './icons';
@@ -8,6 +9,9 @@ import { renderTitle } from './views/title';
 import { renderNotFound } from './views/notfound';
 import { renderAbout } from './views/about';
 import { renderSettings } from './views/settings';
+
+// A page opened on the site's old address goes on to the new one (packages/hosts).
+if (location.hostname === 'watch.hatethespurs.com') location.replace(`https://reelmap.hatethespurs.com${location.pathname}${location.search}${location.hash}`);
 
 const main = document.getElementById('main')!;
 const banner = document.getElementById('banner')!;
@@ -89,3 +93,6 @@ void init().then(() => {
   renderBanner();
   start(render);
 });
+
+// The glass at the top and the end of the page is an extra: it comes after the page itself.
+void import('./glass');

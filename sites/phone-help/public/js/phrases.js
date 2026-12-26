@@ -1,0 +1,33 @@
+// Japanese and Chinese are written without spaces, so a big heading can break in the middle of a word. This puts an unseen
+// place to break (a zero-width space) between phrases; site.css then breaks the large text only there.
+const GAP = '\u200b';
+const TAIL = /^(?:[\p{P}\p{S}\s]+|[ぁ-ゖー]+|[ァ-ヶ]?ー+|[的了吗呢吧着过们]|[个次部种天秒分点岁件张条]|[つ回本台枚秒分時日年歳版型用的中後前上下側])$/u; // belongs to what stands before it
+const HEAD = /^(?:お|ご|この|その|どの|あの|ここ|そこ|どこ|もう|まだ|すぐ|さわ\p{L}*|すべ\p{L}*|やさし\p{L}*|あなた|ひとつ|ひとり|ほか|なく\p{L}*|いつ\p{L}*|だれ\p{L}*|できま\p{L}*|できれ\p{L}*|いくら|いちばん|まっすぐ|または)$/u; // hiragana that starts a phrase
+const OPEN = /[\p{Ps}\p{Pi}]$/u;
+// Korean particles follow the sound that a word ends in, and button names change with the phone: 설정을, but Wi-Fi를. The text has
+// both, 을(를), and this picks the one that fits. Names in Latin letters go by how they are usually read aloud in Korean.
+export function particle(word, both) {
+  const w = word.replace(/[^\p{L}\p{N}]+$/u, ''), end = w.at(-1) || '', code = end.charCodeAt(0) - 0xac00;
+  const last = code >= 0 && code < 11172 ? code % 28 : /[178]$|(l|le)$/i.test(w) ? 8 : /[036]$|[mn]$|ng$|(app|ap|ick|ack|ock|me)$/i.test(w) ? 1 : 0; // 0: a vowel, 8: ㄹ
+  return { '을(를)': last ? '을' : '를', '은(는)': last ? '은' : '는', '이(가)': last ? '이' : '가', '(이)라고': last ? '이라고' : '라고', '(으)로': last && last !== 8 ? '으로' : '로' }[both] || '';
+}
+const cutters = {};
+export function phrases(text, lang) {
+  if (!globalThis.Intl?.Segmenter || text.length < 5) return text;
+  const words = (cutters[lang] ||= new Intl.Segmenter(lang, { granularity: 'word' })).segment(text), out = [];
+  let hold = false; // a prefix or an opening mark keeps the next word
+  for (const { segment: w } of words) {
+    const last = out.at(-1) || '', one = lang === 'ja' ? /[ァ-ヶー]$/u.test(last) && /^[ァ-ヶー]+$/u.test(w) : [...w].length < 2 && [...last].length < 4 && !/\p{P}\s*$/u.test(last); // a long katakana word, or single Chinese characters
+    if (!out.length || !(hold || one || (TAIL.test(w) && !HEAD.test(w) && !OPEN.test(w)))) out.push(w); else out[out.length - 1] += w;
+    hold = /^(?:[おご間手]|乗っ|-)$/.test(w) || OPEN.test(w) || /^\p{Nd}+$/u.test(w);
+  }
+  if (out.length > 1 && [...out.at(-1)].length < 3) out.push(out.splice(-2).join('')); // nothing tiny left for the last line
+  return out.join(GAP).replace(/-(?=\p{L})/gu, '-\u2060'); // Wi-Fi stays in one piece
+}
+
+// Thai has no spaces between words either, and there the browser knows where words end, but it takes many everyday ones for two:
+// มือ|ถือ, a mobile phone. An unseen joiner keeps those whole, and keeps a little word that opens a phrase with what follows it.
+const THAI = 'มือ ถือ|หน้า จอ|รหัส ผ่าน|รหัส ยืนยัน|ตัว หนังสือ|คำ ตอบ|ค่าย มือ ถือ|โทร หา|ด้าน ข้าง|ด้าน บน|เด็ด ขาด|เกิน ไป|เบอร์ โทร|ตั้ง ค่า|แป้น พิมพ์|ช่วย เหลือ|คน เดียว|จ่าย เงิน|เลข บัตร|เก็บ ไว้|พร้อม กัน|ไม่รู้ จัก|ถ่าย รูป|ปุ่ม เสียง|ยู เอ อี|หาไม่ เจอ|วาง สาย|เดี๋ยว นี้|ความ ช่วย เหลือ|กลาง คืน|หรือ เปล่า|คัด ลอก|ลงชื่อ เข้า ใช้|กล โกง|ย้อน กลับ|สบาย ตา|เล็ก น้อย|หู ฟัง|ไฟ ฉาย|อีก ครั้ง|ซิ มการ์ด|ต่าง กัน|ใบ หน้า|ลาย นิ้ว มือ|โฮม กลม|ที ละ|ข้าง กัน|พื้นที่ เต็ม|เปิด ปิด เครื่อง|หน้า จอ บอก|แอป นั้น|คน นั้น|จุด สาม จุด|สี่ เหลี่ยม|ที่ ชาร์จ|ทั้ง หมด|ทั้ง สอง'
+  .split('|').map((w) => w.split(' ')).sort((a, b) => b.join('').length - a.join('').length);
+const GLUE = new RegExp(THAI.map((w) => w.join('')).join('|'), 'g'), JOINED = Object.fromEntries(THAI.map((w) => [w.join(''), w.join('\u2060')]));
+export const thai = (text) => text.replace(GLUE, (w) => JOINED[w]).replace(/(^|\s)(ให้|แล้ว|ถ้า|อย่า|หรือ|และ)(?=[\u0e01-\u0e5b])/g, '$1$2\u2060');

@@ -1,46 +1,21 @@
-/* Sites hub. Its own top, bottom and ground (scripts/site-identity.json): a one-row top bar with a menu, six full screens, one per site,
-   each with its own tint and one thing drawn for it, and a large sign-off. No boxes: type, space and colour do the sorting.
-   Young Serif for names and headings, Familjen Grotesk for everything else, both SIL OFL 1.1 and served from /fonts/. */
-@font-face{font-family:"Young Serif";font-style:normal;font-weight:400;font-display:swap;src:url("/fonts/young-serif-400.woff2") format("woff2")}
-@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/familjen-grotesk-var.woff2") format("woff2")}
-:root{--font:"Familjen Grotesk",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
-  --font-display:"Young Serif",Georgia,"Times New Roman",serif;
+/* Sites hub. Its own top, bottom and ground (scripts/site-identity.json): a one-row top bar with a menu, one full screen per site
+   and a large sign-off. No boxes: type, space and colour do the sorting.
+   Shrikhand for the title and headings, Gabarito for everything else, both SIL OFL 1.1 and served from /fonts/. */
+@font-face{font-family:"Shrikhand";font-style:normal;font-weight:400;size-adjust:88%;font-display:swap;src:url("/fonts/shrikhand-400.woff2") format("woff2")}
+@font-face{font-family:"Gabarito";font-style:normal;font-weight:400 900;font-display:swap;src:url("/fonts/gabarito-var.woff2") format("woff2")}
+:root{--font:"Gabarito",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Shrikhand",Georgia,"Times New Roman",serif;
   --tr-display:-0.015em;--tr-title1:-0.01em;--tr-title2:-0.005em;--tr-title3:0;--tr-lead:0;--tr-body:0}
 h1,h2,.nk-textpage h1,.nk-textpage h2{font-weight:var(--w-regular)}
 h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 
-/* Ground, ink, and one tint and one mark colour per site. */
-:root{--bg:#ffffff;--bg-alt:#eef0f4;--surface:#ffffff;--ink:#0d0f13;--ink-2:#2a2e36;--ink-3:#474d58;--rule:#d5d9e0;--link:#0d0f13;--stage-dark:0;
-  --t-receipts:#ffdde2;--m-receipts:#b0001f;--t-nyctrains:#d6e2ff;--m-nyctrains:#0039a6;--t-reelmap:#c9eef2;--m-reelmap:#006570;
-  --t-manuals:#ffe35c;--m-manuals:#5c4300;--t-power:#c8efd9;--m-power:#00664c;--t-gamenight:#ecd9fb;--m-gamenight:#6a1f94;--t-battles:#ffd3b8;--m-battles:#8a2f00}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
-  --t-receipts:#2b0c14;--m-receipts:#ff8a96;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
-  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff;--t-battles:#2d1204;--m-battles:#ffab73}}
-:root[data-theme="dark"]{--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1;
-  --t-receipts:#2b0c14;--m-receipts:#ff8a96;--t-nyctrains:#0a1638;--m-nyctrains:#8fb4ff;--t-reelmap:#03262c;--m-reelmap:#5fdbe6;
-  --t-manuals:#2b2400;--m-manuals:#ffdf3d;--t-power:#05261b;--m-power:#5fddb0;--t-gamenight:#220b33;--m-gamenight:#dca8ff;--t-battles:#2d1204;--m-battles:#ffab73}
-.site--receipts,.jump--receipts,.tick--receipts,:root[data-showing="receipts"] .walk{--tint:var(--t-receipts);--mark:var(--m-receipts)}
-.site--nyctrains,.jump--nyctrains,.tick--nyctrains,:root[data-showing="nyctrains"] .walk{--tint:var(--t-nyctrains);--mark:var(--m-nyctrains)}
-.site--reelmap,.jump--reelmap,.tick--reelmap,:root[data-showing="reelmap"] .walk{--tint:var(--t-reelmap);--mark:var(--m-reelmap)}
-.site--manuals,.jump--manuals,.tick--manuals,:root[data-showing="manuals"] .walk{--tint:var(--t-manuals);--mark:var(--m-manuals)}
-.site--power,.jump--power,.tick--power,:root[data-showing="power"] .walk{--tint:var(--t-power);--mark:var(--m-power)}
-.site--gamenight,.jump--gamenight,.tick--gamenight,:root[data-showing="gamenight"] .walk{--tint:var(--t-gamenight);--mark:var(--m-gamenight)}
-.site--battles,.jump--battles,.tick--battles,:root[data-showing="battles"] .walk{--tint:var(--t-battles);--mark:var(--m-battles)}
-
-/* What the colours of the Policy Receipts blocks mean, in the same order (tools/stage/src/tally.js). */
-.key{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:0;padding:0;list-style:none}
-.key li{display:flex;align-items:center;gap:var(--s2)}
-.key__why{margin-left:calc(-1 * var(--s2))}
-@media (max-height:44rem){.key__why{display:none}}
-.key li::before{content:"";width:.75em;height:.75em;background:#14955a}
-.key li:nth-child(2)::before{background:#2563d9}
-.key li:nth-child(3)::before{background:#eb9500}
-.key li:nth-child(4)::before{background:#d81e3a}
-.key li:nth-child(5)::before{background:#68707d}
-.key li:nth-child(6)::before{background:#b4bac3}
+/* The homepage's own ground and ink. Each site's ground, ink, mark and lettering come from the site itself: cards.css. */
+:root{--bg:#ffffff;--bg-alt:#eef0f4;--surface:#ffffff;--ink:#0d0f13;--ink-2:#2a2e36;--ink-3:#474d58;--rule:#d5d9e0;--link:#0d0f13;--stage-dark:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1}}
+:root[data-theme="dark"]{--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1}
 
 .intro,.site__words{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
-.site{box-sizing:border-box}
+.site{box-sizing:border-box;color:var(--ink)}
 
 /* The top and the foot are one deep shade, light ink on it in both modes: the logo and name, and one menu button. */
 .nk-top,.nk-foot{--band:#2b0a16;--ink:#fff4f6;--ink-2:#fff4f6;--bg:var(--band);color:var(--ink);background:var(--band)}
@@ -52,9 +27,8 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .nk-top__name{font-size:var(--fs-title3);line-height:var(--lh-title3);min-width:0;overflow-wrap:anywhere}
 .mast{margin:0;min-width:0;font-size:inherit;font-weight:var(--w-regular)}
 
-/* The first screen: how many there are, then every one of them as a band of its own colour with its picture. Rows on a phone held
-   upright, columns where the screen is wide. */
-.intro{display:flex;flex-direction:column;gap:var(--s3);min-height:calc(100vh - var(--top-h));min-height:calc(100svh - var(--top-h))}
+/* The first screen: every site as a band of its own colour, rows on a phone, columns when wide. The marks bar needs room at its foot. */
+.intro{display:flex;flex-direction:column;gap:var(--s3);padding-bottom:var(--where-h);min-height:calc(100vh - var(--top-h));min-height:calc(100svh - var(--top-h))}
 .intro__line{margin:0;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);text-wrap:balance;color:var(--ink)}
 .index{flex:1;display:grid;grid-auto-rows:minmax(var(--control-h),1fr);margin:0;padding:0;list-style:none}
 .index li{display:grid;min-width:0}
@@ -66,7 +40,26 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 @media (min-width:60rem),(orientation:landscape){
   .index{grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));grid-auto-rows:auto;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
   .jump{flex-direction:column;justify-content:center;gap:var(--s3);padding:var(--s3) var(--s2);text-align:center}
-  .jump__art{width:100%;height:auto;max-height:min(9rem,30svh)}
+  /* equal room for each picture and two lines for each name */
+  .jump__art{width:100%;height:auto;aspect-ratio:3/2}
+  .jump span{min-height:2lh}
+  @media (max-width:75rem){.jump{padding-inline:var(--s1);font-size:var(--fs-body);line-height:var(--lh-body)}}
+}
+/* A phone on its side: two rows of five. */
+@media (max-width:59.99rem) and (orientation:landscape){
+  .index{grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr}
+  .jump{flex-direction:row;justify-content:start;gap:var(--s2);padding:0 var(--s2);text-align:left}
+  .jump__art{width:2.75rem}
+  .jump span{min-height:0}
+  .index li:nth-child(5n+4):last-child{grid-column:span 2}
+}
+@media (max-width:50rem) and (orientation:landscape){.jump{justify-content:center;text-align:center}.jump__art{display:none}}
+/* The smallest phones: two columns, so the pick button stays on the screen. */
+@media (max-height:36rem) and (orientation:portrait){
+  .index{grid-template-columns:1fr 1fr}
+  .jump{gap:var(--s2);padding-inline:var(--s2)}
+  .jump__art{width:2.9rem}
+  .index li:nth-child(odd):last-child{grid-column:span 2}
 }
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
 .pick__go[hidden]{display:none}
@@ -86,9 +79,8 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .walk{position:relative;background:var(--tint,var(--bg));transition:background-color .5s ease}
 .walk__stage{display:none}
 .site{display:grid;gap:var(--s4);align-content:center;min-height:100vh;min-height:100svh;background:var(--tint);padding:var(--s5) var(--margin) calc(var(--where-h) + var(--s3))}
-.site__words{width:min(var(--maxw),100%)}
 .site__art{display:block;width:min(34rem,100%);height:auto;max-height:30svh;object-fit:contain;margin-inline:auto}
-.site__words{display:grid;gap:var(--s3);justify-items:start;align-content:center}
+.site__words{width:min(var(--maxw),100%);display:grid;gap:var(--s3);justify-items:start;align-content:center}
 .site__name{margin:0;text-wrap:balance;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
 .site__desc{margin:0;text-wrap:pretty;max-width:30ch;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2)}
 .site__fact{margin:0;text-wrap:pretty;max-width:40ch;color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -97,15 +89,17 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .go:hover{color:var(--ink);text-decoration-thickness:.34em}
 .jump:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:calc(-1 * var(--nk-ix-ring))}
 
-/* Where you are: a mark for each site and "2 of 7", at the foot of the screen until the sites are behind you. */
-.where{position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:var(--s3);height:var(--where-h);
-  box-sizing:border-box;padding:0 var(--s2) env(safe-area-inset-bottom,0px);margin-top:calc(-1 * var(--where-h));background:var(--tint,var(--bg));color:var(--ink)}
-.where ol{display:flex;margin:0;padding:0;list-style:none}
+/* Where you are: a mark for each site and "2 of 7". */
+.where{min-width:0;position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:var(--s3);height:var(--where-h);
+  box-sizing:border-box;padding:0 var(--margin) env(safe-area-inset-bottom,0px);margin-top:calc(-1 * var(--where-h));background:var(--tint,var(--bg));color:var(--ink)}
+.where ol{display:flex;justify-content:center;max-width:100%;margin:0;padding:0;list-style:none}
+.where li{width:2.75rem;min-width:0}
+.where li:last-child{flex:none}
 .tick{display:grid;place-items:center;width:2.75rem;height:var(--control-h)}
 .tick::before{content:"";width:1.5rem;height:4px;background:var(--ink-3)}
 .tick[aria-current]::before{width:2.25rem;height:12px;background:var(--mark)}
 .where__count{margin:0;min-width:3.5em;font-variant-numeric:tabular-nums;white-space:nowrap}
-/* A narrow phone: seven full tap targets take the width, so the count sits above them. */
+/* A narrow phone: the count sits above the marks, whose tap targets overlap a little. */
 @media (max-width:29.99rem){
   :root{--where-h:calc(var(--control-h) + var(--s5) + env(safe-area-inset-bottom,0px))}
   .where{flex-direction:column-reverse;gap:0}
@@ -114,7 +108,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .go:focus-visible,.tick:focus-visible,.nk-top__brand:focus-visible,.nk-foot a:focus-visible,.pick__go:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
 @media (min-width:60rem),(orientation:landscape){
   .site{grid-template-columns:repeat(2,minmax(0,calc((var(--maxw) - var(--s4)) / 2)));justify-content:center;align-items:center}
-  .site__art{grid-column:2;grid-row:1}
+  .site__art{grid-column:2;grid-row:1;max-height:56svh}
   .site__words{grid-column:1;grid-row:1}
 }
 
@@ -125,13 +119,16 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .has-stage #stage:active{cursor:grabbing}
 .has-stage .where{grid-area:1/1;align-self:end;margin-top:0}
 .has-stage .walk__sites{grid-area:1/1;position:relative;min-width:0;pointer-events:none}
-.has-stage .site{align-content:end;background:transparent}
+/* The ground behind the words is the site on show, so on the way from one to the next the words wear its ink too. */
+.has-stage .site{align-content:end;background:transparent;--ink:inherit;--ink-2:inherit;--ink-3:inherit;--mark:inherit}
+.has-stage .site__words>*{transition:color .5s ease}
 .has-stage .site__art{display:none}
 /* A phone held upright: the picture has its own band at the top and the words their own room under it. The band is solid, so words
-   that scroll up go behind it and never over the picture. */
+   that scroll up go behind it and never over the picture. The margin lets go of the band when the last site moves up for the foot,
+   so the two leave together and the name is never cut. */
 @media (max-width:59.99rem) and (orientation:portrait){
   .has-stage .walk{--stage-h:clamp(11rem,38svh,26rem)}
-  .has-stage .walk__stage{z-index:2;height:var(--stage-h);background:var(--tint,var(--bg));transition:background-color .5s ease}
+  .has-stage .walk__stage{z-index:2;height:var(--stage-h);margin-bottom:calc(var(--last,var(--stage-h)) - var(--stage-h));background:var(--tint,var(--bg));transition:background-color .5s ease}
   .has-stage .site{align-content:start;padding-top:calc(var(--stage-h) + var(--s4))}
 }
 .has-stage .site__words{pointer-events:auto}
@@ -156,8 +153,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .index{grid-auto-rows:minmax(2.75rem,1fr)}
   .intro .pick{padding-bottom:var(--s2)}
   .site{padding-block:var(--s3) calc(var(--where-h) + var(--s2))}
-  .site__words,.key{gap:var(--s2)}
-  .key{column-gap:var(--s3)}
+  .site__words{gap:var(--s2)}
   .site__name{font-size:var(--fs-title1);line-height:var(--lh-title1)}
   .site__art{max-height:21svh}
   .site__desc{font-size:var(--fs-body);line-height:var(--lh-body);max-width:40ch}
@@ -173,18 +169,18 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .walk__sites>.site:last-child{min-height:calc(100vh - var(--foot-h));min-height:calc(100svh - var(--foot-h))}
 
 /* The end: the same deep shade, generous room, the sign-off in the heading face and one quiet link. The one fine detail is a
-   thin rule in the seven sites' colours. */
+   thin rule in the sites' colours. */
 .nk-foot{border:0;margin-top:0}
 .nk-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0}
-.nk-foot__in::before{content:"";flex:0 0 100%;height:3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 1' preserveAspectRatio='none'%3E%3Cpath fill='%23ff6b7f' d='M0 0h1v1H0z'/%3E%3Cpath fill='%236ea0ff' d='M1 0h1v1H1z'/%3E%3Cpath fill='%233fd0d6' d='M2 0h1v1H2z'/%3E%3Cpath fill='%23e0b13f' d='M3 0h1v1H3z'/%3E%3Cpath fill='%234fd29a' d='M4 0h1v1H4z'/%3E%3Cpath fill='%23c08bff' d='M5 0h1v1H5z'/%3E%3Cpath fill='%23ffab73' d='M6 0h1v1H6z'/%3E%3C/svg%3E") 0 0 / 100% 100%}
+.nk-foot__in::before{content:"";flex:0 0 100%;height:3px;background:0 0 / 100% 100%}
 .nk-foot a{color:inherit}
 /* COYG under the colour line on the home page: three-line Art Deco letters, centred, in room taken from the padding, so the foot
    is no taller and the last site still shares its screen. */
 .why{flex:0 0 100%;display:flex;justify-content:center;margin:0}
 .why svg{display:block;height:3.625rem;max-width:100%}
-.why path{fill:none;stroke:#fff4f6;stroke-width:18}
-.why .why__b{stroke:var(--band);stroke-width:11}
-.why .why__c{stroke:#ff5a68;stroke-width:5}
+.why svg{fill:none;stroke:#fff4f6;stroke-width:18}
+.why__b{stroke:var(--band);stroke-width:11}
+.why__c{stroke:#ff5a68;stroke-width:5}
 .home .nk-foot__in{padding-block:var(--s3);row-gap:var(--s2)}
 .nk-foot .nk-foot__made{margin-left:auto;font-family:var(--font-display);font-size:var(--fs-body);font-weight:var(--w-regular);min-height:var(--control-h);display:inline-flex;align-items:center}
 body.home{--page-bottom:0px}
@@ -192,3 +188,5 @@ body.home{--page-bottom:0px}
 
 /* Credits and help: lines short enough to read (the design review measured about 90 characters on a laptop). */
 .nk-textpage :is(p,li){max-width:60ch}
+@media(max-width:30rem){html:not([lang=en]) .index{grid-template-columns:1fr}}
+.pick__go{max-width:100%;white-space:normal}

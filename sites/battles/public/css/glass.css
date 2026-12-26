@@ -1,0 +1,14 @@
+/* Battles in glass (ds/css/glass.css has the shared part): the name and the menu are cut stones that take each battle's colour, and
+   the page ends on the side of a cut-crystal bowl, ten tall flutes, each bending the light of one battle. */
+:root { --glass-pad: var(--s5); --glass: #5a0a16; --glass-deep: #340810; --glass-cut: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px); }
+.nk-top .nk-top__name { font-family: var(--battle-font, Alegreya), serif; font-weight: 400; color: #fff6ea; }
+.nk-foot { background: #07050a; color: #f6ead6; margin-top: 0; }
+.nk-foot :is(.nk-foot__name, .nk-foot__made) { font-family: var(--battle-font, Alegreya), serif; }
+.nk-foot .nk-foot__credit-link { font-family: Alegreya, serif; }
+.nk-foot :is(.nk-foot__credit-link, .nk-foot__made) { color: #f6ead6; }
+/* The crystal's scalloped rim stands up into the page above it. */
+.nk-foot .nk-foot__art { height: clamp(230px, 27vw, 360px); background: linear-gradient(var(--above, var(--bg)) 0 5.2vw, #07050a 5.2vw); }
+/* The page's own ground, read outside the header, which keeps a dark one for its menu. */
+body { --page: var(--bg); }
+[data-glass="over"] .strips { inset: 0; }
+[data-glass="over"] .find { scroll-margin-top: calc(-1 * (var(--s8) + var(--s3))); }

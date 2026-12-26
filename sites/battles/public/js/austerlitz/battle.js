@@ -28,6 +28,16 @@ export const CHAPTERS = [
   { t: at(16), title: 'Half past four: dark', text: 'The firing stops as night comes. About 9,000 French soldiers are dead, wounded or taken. For the Allies the count is about 27,000, more than a third of them prisoners. Two days later Austria asked for peace.', focus: ['napoleon', 'hilaire', 'vandamme', 'friant', 'rivaud', 'dokhturov'] },
 ];
 
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
+// for in that picture, and the sentence shown beside it.
+export const MOMENT = {
+  from: 41, to: 62, scale: '50 to 85',
+  says: 'You look east from the French side. The frosted glass is the mist. It clears from the top down, and two French divisions are already on the slope.',
+};
+
+// The page slows down while the mist clears.
+export const PACE = [{ t0: 43, t1: 54, rate: 0.7 }];
+
 const k = (hour, rest) => ({ t: Math.round(at(hour) * 100) / 100, ...rest });
 
 // kind picks how a figure is drawn: foot, light, guardFoot, horse, heavy, guardHorse, gun, staff. `a` is the way it faces: 0
@@ -41,39 +51,39 @@ export const UNITS = [
   { id: 'sokolnitz', side: 'france', kind: 'light', figures: 44, keys: [
     k(7, { x: -37, z: 26, w: 11, d: 2.2, a: 95 }), k(9.2, {}), k(9.9, { x: -45, z: 26, alive: 0.84, wild: 0.4 }), k(13, { x: -46, z: 25 }),
     k(14.2, { x: -44, z: 25 }), k(14.8, { x: -40, z: 24, a: 90 }), k(16.6, { x: -37, z: 26, alive: 0.8, wild: 0 }) ] },
-  { id: 'legrand', side: 'france', kind: 'foot', figures: 72, label: 'Legrand', tag: [-4, 3], keys: [
+  { id: 'legrand', side: 'france', kind: 'foot', figures: 72, label: 'Legrand', tag: [0, 0], keys: [
     k(7, { x: -31, z: 9, w: 13, d: 3.4, a: 105 }), k(9.6, {}), k(10.6, { x: -25, z: 12, alive: 0.94 }), k(13.6, { x: -26, z: 12 }),
     k(14.6, { x: -31, z: 15, a: 190 }), k(16.6, { x: -32, z: 18, alive: 0.88 }) ] },
   { id: 'margaron', side: 'france', kind: 'horse', figures: 22, keys: [
     k(7, { x: -47, z: 34, w: 8, d: 2.4, a: 100 }), k(8.8, {}), k(9.8, { x: -53, z: 32 }), k(14, {}), k(15, { x: -45, z: 33, alive: 0.9 }), k(16.6, {}) ] },
-  { id: 'friant', side: 'france', kind: 'foot', figures: 70, label: 'Friant', who: 'Davout’s corps', tag: [-3, -4], keys: [
+  { id: 'friant', side: 'france', kind: 'foot', figures: 70, label: 'Friant', who: 'Davout’s corps', tag: [0, 0], keys: [
     k(7, { x: -66, z: 40, w: 3, d: 15, a: 90 }), k(8.4, { x: -57, z: 38 }), k(9, { x: -48, z: 39, w: 9, d: 5 }), k(9.4, { x: -51, z: 34, alive: 0.92 }),
     k(10, { x: -46, z: 30, w: 12, d: 4, wild: 0.4 }), k(10.8, { x: -42, z: 30, alive: 0.8 }), k(12, { x: -45, z: 30, alive: 0.74 }), k(13.2, { x: -48, z: 30, wild: 0 }),
     k(14.2, { x: -45, z: 30 }), k(15, { x: -39, z: 32, a: 120, alive: 0.7 }), k(16.6, { x: -38, z: 37 }) ] },
   { id: 'bourcier', side: 'france', kind: 'horse', figures: 17, keys: [
     k(7, { x: -70, z: 45, w: 3, d: 8, a: 90 }), k(8.7, { x: -56, z: 43, w: 6, d: 2.4 }), k(14.5, {}), k(15.6, { x: -50, z: 45, alive: 0.92 }), k(16.6, {}) ] },
-  { id: 'hilaire', side: 'france', kind: 'foot', figures: 138, label: 'Saint-Hilaire', who: 'Soult’s corps', tag: [-5, 5], keys: [
+  { id: 'hilaire', side: 'france', kind: 'foot', figures: 138, label: 'Saint-Hilaire', who: 'Soult’s corps', tag: [0, 0], keys: [
     k(7, { x: -22, z: -9, w: 9, d: 9, a: 125 }), k(8.55, {}), k(9, { x: -14, z: 4 }), k(9.3, { x: -10, z: 9, w: 12, d: 6.5, a: 125, wild: 0.2 }),
     k(10, { x: -10, z: 10, alive: 0.9, wild: 0.6, a: 120 }), k(10.6, { x: -8.5, z: 11, alive: 0.82 }), k(11, { x: -6, z: 13, a: 120, wild: 0.2, alive: 0.79 }), k(13.6, {}),
     k(14.3, { x: -13, z: 20, w: 15, d: 5, a: 215 }), k(14.9, { x: -24, z: 24, a: 235, alive: 0.77 }), k(15.6, { x: -29, z: 30, a: 225 }), k(16.6, { x: -30, z: 32 }) ] },
-  { id: 'vandamme', side: 'france', kind: 'foot', figures: 160, label: 'Vandamme', who: 'Soult’s corps', tag: [-5, -5], keys: [
+  { id: 'vandamme', side: 'france', kind: 'foot', figures: 160, label: 'Vandamme', who: 'Soult’s corps', tag: [0, 0], keys: [
     k(7, { x: -13, z: -22, w: 10, d: 10, a: 130 }), k(8.65, {}), k(9.2, { x: -7, z: -13 }), k(9.7, { x: -3, z: -9, w: 14, d: 6.5, a: 105, alive: 0.97, wild: 0.2 }),
     k(10.5, { x: 1, z: -10, alive: 0.92, wild: 0.5 }), k(11, { x: 5, z: -10, a: 95, alive: 0.89, wild: 0.1 }), k(12.5, { a: 80 }), k(13.1, { x: 5, z: -10, alive: 0.84, wild: 0.6 }),
     k(13.6, { x: 3, z: -6, wild: 0.1, a: 170 }), k(14.2, { x: -1, z: 20, w: 12, d: 7, a: 185 }), k(14.6, { x: -8, z: 32, a: 200 }), k(15, { x: -14, z: 37, w: 14, d: 5, a: 215, alive: 0.8, wild: 0.3 }),
     k(15.8, { x: -15, z: 38 }), k(16.6, { wild: 0, alive: 0.79 }) ] },
-  { id: 'rivaud', side: 'france', kind: 'foot', figures: 108, label: 'Bernadotte', tag: [0, -5], keys: [
+  { id: 'rivaud', side: 'france', kind: 'foot', figures: 108, label: 'Bernadotte', tag: [0, 0], keys: [
     k(7, { x: -19, z: -36, w: 8, d: 7, a: 110 }), k(9, {}), k(10.5, { x: -4, z: -25, w: 12, d: 4.6, a: 100 }), k(11.5, { x: 3, z: -21, alive: 0.97 }),
     k(13, { x: 7, z: -19, alive: 0.94 }), k(14.2, { x: 16, z: -14, a: 105 }), k(16.6, { x: 21, z: -10 }) ] },
   { id: 'drouet', side: 'france', kind: 'foot', figures: 108, keys: [
     k(7, { x: -25, z: -40, w: 8, d: 7, a: 110 }), k(9.6, {}), k(11.2, { x: -8, z: -21 }), k(12.8, { x: 1, z: -14 }), k(13.6, { x: 9, z: -9, w: 13, d: 4.6, a: 95, alive: 0.98 }),
     k(14.6, { x: 14, z: -4 }), k(16.6, { x: 17, z: -2, alive: 0.97 }) ] },
-  { id: 'caffarelli', side: 'france', kind: 'foot', figures: 128, label: 'Lannes', tag: [-3, -5], keys: [
+  { id: 'caffarelli', side: 'france', kind: 'foot', figures: 128, label: 'Lannes', tag: [0, 0], keys: [
     k(7, { x: -5, z: -42, w: 8, d: 6, a: 95 }), k(9.2, {}), k(10.4, { x: 5, z: -37, w: 12, d: 4.6, alive: 0.97 }), k(11, { x: 9, z: -32, wild: 0.3, alive: 0.94 }),
     k(12.4, { x: 13, z: -36, wild: 0 }), k(13.2, { x: 20, z: -39, alive: 0.91, wild: 0.4 }), k(14, { x: 27, z: -42, alive: 0.89 }), k(15.5, { x: 33, z: -44, wild: 0 }), k(16.6, {}) ] },
   { id: 'suchet', side: 'france', kind: 'foot', figures: 128, keys: [
     k(7, { x: -5, z: -51, w: 8, d: 6, a: 90 }), k(9.2, {}), k(10.6, { x: 5, z: -49, w: 11, d: 4.8 }), k(12.4, { x: 8, z: -50, alive: 0.98 }),
     k(13.4, { x: 17, z: -52, wild: 0.4, alive: 0.93 }), k(14.4, { x: 26, z: -53, alive: 0.9 }), k(15.6, { x: 34, z: -55, wild: 0 }), k(16.6, {}) ] },
-  { id: 'lightHorse', side: 'france', kind: 'horse', figures: 60, label: 'Murat', who: 'cavalry reserve', tag: [-2, -4], keys: [
+  { id: 'lightHorse', side: 'france', kind: 'horse', figures: 60, label: 'Murat', who: 'cavalry reserve', tag: [0, 0], keys: [
     k(7, { x: -12, z: -46, w: 8, d: 5, a: 95 }), k(9, {}), k(9.5, { x: 3, z: -43, wild: 0.6 }), k(9.9, { x: -1, z: -45, alive: 0.94, wild: 1 }), k(10.6, { x: 5, z: -43, wild: 0.4 }),
     k(12.5, { x: 13, z: -45 }), k(14, { x: 25, z: -47, alive: 0.9 }), k(15.5, { x: 36, z: -50, wild: 0.2 }), k(16.6, {}) ] },
   { id: 'heavyHorse', side: 'france', kind: 'heavy', figures: 60, keys: [
@@ -84,7 +94,7 @@ export const UNITS = [
     k(14.4, { x: 27, z: -34 }), k(16.6, { x: 30, z: -32, wild: 0 }) ] },
   { id: 'oudinot', side: 'france', kind: 'foot', figures: 92, keys: [
     k(7, { x: -34, z: -45, w: 8, d: 6, a: 120 }), k(10.8, {}), k(12.2, { x: -14, z: -14 }), k(13.6, { x: -10, z: 2, a: 160 }), k(14.6, { x: -15, z: 13, a: 210 }), k(16.6, { x: -19, z: 20, alive: 0.98 }) ] },
-  { id: 'guardFoot', side: 'france', kind: 'guardFoot', figures: 78, label: 'Imperial Guard', who: 'Bessières', tag: [-3, 5], keys: [
+  { id: 'guardFoot', side: 'france', kind: 'guardFoot', figures: 78, label: 'Imperial Guard', who: 'Bessières', tag: [0, 0], keys: [
     k(7, { x: -29, z: -46, w: 7, d: 6, a: 120 }), k(11, {}), k(12.2, { x: -8, z: -13, a: 110 }), k(12.9, { x: -3, z: -8 }), k(13.6, { x: -2, z: 0, a: 180 }), k(14.6, { x: -8, z: 24, a: 190 }), k(16.6, { x: -9, z: 29 }) ] },
   { id: 'guardHorse', side: 'france', kind: 'guardHorse', figures: 24, keys: [
     k(7, { x: -31, z: -40, w: 6, d: 3, a: 120 }), k(11, {}), k(12.3, { x: -4, z: -16, a: 90 }), k(13.15, { x: 0, z: -13 }), k(13.4, { x: 13, z: -10, wild: 1, a: 95 }), k(13.8, { x: 18, z: -8, alive: 0.88 }),
@@ -92,47 +102,47 @@ export const UNITS = [
   { id: 'santonGuns', side: 'france', kind: 'gun', figures: 6, keys: [ k(7, { x: -8.5, z: -54.5, w: 4, d: 1, a: 80 }), k(16.6, {}) ] },
   { id: 'guardGuns', side: 'france', kind: 'gun', figures: 8, keys: [
     k(7, { x: -27, z: -42, w: 5, d: 2, a: 120 }), k(11, {}), k(12.8, { x: -3, z: -11, a: 100 }), k(13.7, { a: 180 }), k(14.5, { x: -8, z: 27 }), k(15, { x: -19, z: 38.5, w: 9, d: 1, a: 215 }), k(16.6, {}) ] },
-  { id: 'napoleon', side: 'france', kind: 'staff', figures: 5, label: 'Napoleon', tag: [0, -3], keys: [
+  { id: 'napoleon', side: 'france', kind: 'staff', figures: 5, label: 'Napoleon', tag: [0.9, 1.5], keys: [
     k(7, { x: -27, z: -53, w: 2.6, d: 1.6, a: 110 }), k(11, {}), k(12, { x: -7, z: -14 }), k(12.8, { x: 3, z: -13 }), k(13.6, { a: 180 }), k(14.3, { x: -10, z: 33, a: 200 }), k(16.6, {}) ] },
 
   // The Allies, from their left (south) to their right (north).
-  { id: 'kienFoot', side: 'austria', kind: 'foot', figures: 49, label: 'Kienmayer', who: 'Austrian advance guard', tag: [3, 5], keys: [
+  { id: 'kienFoot', side: 'austria', kind: 'foot', figures: 49, label: 'Kienmayer', who: 'Austrian advance guard', tag: [0, 0], keys: [
     k(7, { x: -30, z: 42, w: 7, d: 3, a: -90 }), k(7.8, { x: -36, z: 42, alive: 0.86, wild: 0.4 }), k(8.2, { x: -40, z: 44 }), k(9, { x: -37, z: 45, alive: 0.8 }), k(9.4, { x: -41, z: 46, wild: 0 }),
     k(13.6, {}), k(14.6, { x: -43, z: 50, a: 180 }), k(15.2, { x: -39, z: 57.9, w: 1, d: 11, a: 98 }), k(15.8, { x: -28, z: 66, w: 5, d: 5, a: 120 }), k(16.6, { x: -20, z: 69, alive: 0.76 }) ] },
   { id: 'kienHorse', side: 'austria', kind: 'horse', figures: 45, keys: [
     k(7, { x: -28, z: 46, w: 8, d: 3.4, a: -90 }), k(9.2, {}), k(9.6, { x: -46, z: 47, alive: 0.94 }), k(13.6, {}), k(14.7, { x: -44, z: 49, a: 180 }), k(15, { x: -44, z: 53, a: 160 }),
     k(15.9, { x: -42, z: 55, w: 5, a: 0, alive: 0.8 }), k(16.3, { x: -39, z: 57.9, w: 1.2, d: 11, a: 98 }), k(16.6, { x: -35, z: 58.4, alive: 0.77 }) ] },
-  { id: 'dokhturov', side: 'russia', kind: 'foot', figures: 155, label: 'Dokhturov', who: 'first column', taken: 14.4, tag: [5, 4], keys: [
+  { id: 'dokhturov', side: 'russia', kind: 'foot', figures: 155, label: 'Dokhturov', who: 'first column', taken: 14.4, tag: [0, 0], keys: [
     k(7, { x: 1, z: 30, w: 4, d: 17, a: -125 }), k(7.6, { x: -13, z: 37, a: -105 }), k(8, { x: -29, z: 41, a: -90, w: 8, d: 10 }), k(8.4, { x: -34, z: 42, w: 11, d: 7, alive: 0.96 }),
     k(9, { x: -32, z: 42, alive: 0.92, wild: 0.6 }), k(9.4, { x: -38, z: 42, wild: 0.1, alive: 0.9 }), k(13.5, { alive: 0.88 }), k(14.4, { x: -34, z: 42, a: 90, w: 9, d: 9 }),
     k(15, { x: -39, z: 46, w: 9, d: 7, a: 180, alive: 0.76, wild: 0.6 }), k(15.4, { x: -42, z: 51, w: 4, d: 10, a: 170, alive: 0.7 }), k(15.8, { x: -39, z: 57.9, w: 1.4, d: 12, a: 98, alive: 0.64, wild: 0.1 }),
     k(16.3, { x: -27, z: 63, w: 5, d: 9, a: 120, alive: 0.61 }), k(16.6, { x: -21, z: 65, w: 9, d: 5, alive: 0.6 }) ] },
-  { id: 'langeron', side: 'russia', kind: 'foot', figures: 128, label: 'Langeron', who: 'second column', taken: 14, tag: [5, 3], keys: [
+  { id: 'langeron', side: 'russia', kind: 'foot', figures: 128, label: 'Langeron', who: 'second column', taken: 14, tag: [0, 0], keys: [
     k(7, { x: -3, z: 20, w: 4, d: 14, a: -120 }), k(8, { x: -17, z: 28 }), k(8.8, { x: -29, z: 32, w: 12, d: 5, a: -85 }), k(9.6, { x: -33, z: 32, alive: 0.94 }), k(10, { x: -39, z: 31, wild: 0.6, alive: 0.88 }),
     k(11, { x: -37, z: 31, alive: 0.78 }), k(12.5, { x: -39, z: 31, wild: 0.3 }), k(14, { x: -37, z: 32, alive: 0.72 }), k(14.6, { x: -31, z: 38, w: 7, d: 7, a: 140, wild: 0.7, alive: 0.6 }),
     k(15.2, { x: -33, z: 44, alive: 0.46, a: 180 }), k(15.7, { x: -42, z: 52, w: 3, d: 6, alive: 0.42 }), k(16.1, { x: -39, z: 57.9, w: 1.4, d: 11, a: 98, wild: 0.1 }), k(16.6, { x: -27, z: 61, w: 5, d: 5, a: 120, alive: 0.4 }) ] },
-  { id: 'przy', side: 'russia', kind: 'foot', figures: 109, label: 'Przybyszewski', who: 'third column', taken: 14.2, tag: [4, -4], keys: [
+  { id: 'przy', side: 'russia', kind: 'foot', figures: 109, label: 'Przybyszewski', who: 'third column', taken: 14.2, tag: [0, 0], keys: [
     k(7, { x: 2, z: 11, w: 4, d: 14, a: -115 }), k(8.2, { x: -14, z: 21 }), k(9, { x: -26, z: 23, w: 9, d: 6, a: -90 }), k(9.7, { x: -32, z: 23, alive: 0.94, wild: 0.2 }), k(10.1, { x: -38, z: 23, wild: 0.6, alive: 0.88 }),
     k(13.6, { x: -36, z: 23, alive: 0.76 }), k(14.4, { x: -34, z: 22, a: 0, w: 9, d: 7, alive: 0.66, wild: 0.8 }), k(14.9, { x: -33, z: 20, w: 8, d: 6, alive: 0.16 }), k(16.6, { alive: 0.1 }) ] },
-  { id: 'kamensky', side: 'russia', kind: 'foot', figures: 70, label: 'Kamensky', tag: [5, 4], keys: [
+  { id: 'kamensky', side: 'russia', kind: 'foot', figures: 70, label: 'Kamensky', tag: [0, 0], keys: [
     k(7, { x: 5, z: 24, w: 4, d: 9, a: -120 }), k(8.7, { x: -3, z: 25, a: -120 }), k(9.4, { x: -4, z: 19, w: 9, d: 4, a: -20 }), k(9.9, { x: -5.5, z: 15.5, a: -45, wild: 0.6, alive: 0.84 }), k(10.6, { x: -3, z: 17.5, alive: 0.62, wild: 0.9 }),
     k(11.2, { x: 1, z: 25, a: 140, alive: 0.5 }), k(12.2, { x: 7, z: 33, w: 4, d: 7, wild: 0.5, alive: 0.47 }), k(13.6, { x: 14, z: 32, a: 80, alive: 0.45 }), k(15, { x: 32, z: 24 }), k(16.6, { x: 46, z: 17 }) ] },
-  { id: 'milo', side: 'russia', kind: 'foot', figures: 60, label: 'Kutuzov', who: 'fourth column', tag: [3, -5], keys: [
+  { id: 'milo', side: 'russia', kind: 'foot', figures: 60, label: 'Kutuzov', who: 'fourth column', tag: [0, 0], keys: [
     k(7, { x: 2, z: -3, w: 5, d: 7, a: -125 }), k(8.6, {}), k(9, { x: -3, z: 0, w: 9, d: 4, a: -90 }), k(9.5, { x: -1.5, z: -1.5, wild: 0.6, alive: 0.8 }), k(10.2, { x: 3, z: -2, alive: 0.66 }),
     k(10.9, { x: 11, z: -1, a: 90, alive: 0.55, wild: 0.9 }), k(12, { x: 24, z: 2, alive: 0.5, wild: 0.6 }), k(13.6, { x: 36, z: 5 }), k(15.5, { x: 54, z: 2, wild: 0.1 }), k(16.6, { x: 58, z: 2 }) ] },
-  { id: 'kolowrat', side: 'austria', kind: 'foot', figures: 182, label: 'Kolowrat', who: 'Austrians, fourth column', tag: [6, 0], keys: [
+  { id: 'kolowrat', side: 'austria', kind: 'foot', figures: 182, label: 'Kolowrat', who: 'Austrians, fourth column', tag: [0, 0], keys: [
     k(7, { x: 10, z: -5, w: 10, d: 11, a: -115 }), k(8.8, {}), k(9.4, { x: 5, z: 0, w: 14, d: 7, a: -90 }), k(10, { x: 2, z: 4, w: 17, d: 5.5, a: -80, alive: 0.9, wild: 0.4 }), k(10.6, { x: 6, z: 2, alive: 0.8, wild: 0.7 }),
     k(11.1, { x: 14, z: 3, a: 90, w: 13, d: 7, alive: 0.72 }), k(12.2, { x: 27, z: 5, alive: 0.68, wild: 0.5 }), k(13.6, { x: 40, z: 6, w: 8, d: 10 }), k(15.5, { x: 58, z: 6, wild: 0.1 }), k(16.6, { x: 63, z: 7, alive: 0.66 }) ] },
-  { id: 'liechtenstein', side: 'austria', kind: 'heavy', figures: 92, label: 'Liechtenstein', who: 'Allied cavalry', tag: [5, 2], keys: [
+  { id: 'liechtenstein', side: 'austria', kind: 'heavy', figures: 92, label: 'Liechtenstein', who: 'Allied cavalry', tag: [0, 0], keys: [
     k(7, { x: 9, z: 7, w: 6, d: 9, a: 20 }), k(7.6, { x: 13, z: 1, a: 0 }), k(8.8, { x: 14, z: -23, w: 10, d: 6, a: -60 }), k(9.5, { x: 9, z: -34, a: -70, wild: 0.6 }), k(9.9, { x: 6, z: -38, wild: 1, alive: 0.9 }),
     k(10.6, { x: 11, z: -31, alive: 0.86, wild: 0.6 }), k(11.3, { x: 18, z: -22, a: 100 }), k(13, { x: 30, z: -16, wild: 0.2 }), k(14.6, { x: 41, z: -11, alive: 0.83 }), k(16.6, { x: 56, z: -8 }) ] },
-  { id: 'tsarGuard', side: 'russia', kind: 'guardFoot', figures: 110, label: 'Russian Guard', who: 'Grand Duke Constantine', tag: [6, 3], keys: [
+  { id: 'tsarGuard', side: 'russia', kind: 'guardFoot', figures: 110, label: 'Russian Guard', who: 'Grand Duke Constantine', tag: [0, 0], keys: [
     k(7, { x: 33, z: -7, w: 9, d: 7, a: -70 }), k(8.4, {}), k(9.6, { x: 19, z: -22, a: -70 }), k(11, { x: 19, z: -24, alive: 0.96 }), k(12, { x: 22, z: -15, a: -90 }), k(12.9, { x: 13, z: -12, w: 12, d: 5, wild: 0.4, alive: 0.92 }),
     k(13.2, { x: 15, z: -11, alive: 0.86 }), k(13.8, { x: 26, z: -6, a: 95, wild: 0.8, alive: 0.8 }), k(14.6, { x: 37, z: -2, wild: 0.3 }), k(16.6, { x: 54, z: -4, alive: 0.78, wild: 0 }) ] },
   { id: 'tsarHorse', side: 'russia', kind: 'guardHorse', figures: 52, keys: [
     k(7, { x: 38, z: -9, w: 8, d: 5, a: -70 }), k(8.6, {}), k(10, { x: 26, z: -18 }), k(12.5, { x: 22, z: -16, a: -85 }), k(13.05, { x: 9, z: -13, w: 9, d: 4, wild: 0.7, alive: 0.95 }), k(13.4, { x: 13, z: -10, wild: 1 }),
     k(13.9, { x: 25, z: -8, a: 95, alive: 0.8 }), k(14.6, { x: 36, z: -6, wild: 0.4 }), k(16.6, { x: 53, z: -8, wild: 0 }) ] },
-  { id: 'bagration', side: 'russia', kind: 'foot', figures: 155, label: 'Bagration', tag: [6, 3], keys: [
+  { id: 'bagration', side: 'russia', kind: 'foot', figures: 155, label: 'Bagration', tag: [0, 0], keys: [
     k(7, { x: 28, z: -51, w: 14, d: 6, a: -90 }), k(9.4, {}), k(10.6, { x: 19, z: -51 }), k(12.5, { x: 20, z: -50, alive: 0.95 }), k(13.4, { x: 25, z: -51, wild: 0.4, alive: 0.84 }), k(14.4, { x: 35, z: -53, alive: 0.76, wild: 0.5 }),
     k(15.5, { x: 46, z: -53, a: -90, wild: 0.1 }), k(16.6, { x: 55, z: -46, a: 150, alive: 0.74 }) ] },
   { id: 'bagHorse', side: 'russia', kind: 'horse', figures: 80, keys: [

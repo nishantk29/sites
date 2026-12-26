@@ -35,8 +35,28 @@
         "kind": "game"
       }
     ],
-    "reusedCode": [],
-    "note": "Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored."
+    "reusedCode": [
+      {"name": "Pixelify Sans (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/pixelify-sans", "files": ["games/arcade/public/fonts/pixelify-sans.woff2"]},
+      {
+        "name": "three.js (draws the pieces on the front page)",
+        "licence": "MIT",
+        "url": "https://github.com/mrdoob/three.js",
+        "files": [
+          "public/js/pieces.js",
+          "public/js/pieces-licences.txt"
+        ]
+      },
+      {
+        "name": "cannon-es (lets the pieces fall and roll)",
+        "licence": "MIT",
+        "url": "https://github.com/pmndrs/cannon-es",
+        "files": [
+          "public/js/pieces.js",
+          "public/js/pieces-licences.txt"
+        ]
+      }
+    ],
+    "note": "Mechanics follow well-known arcade genres; the names, art, code, tuning and sounds are ours. No third-party game code is vendored; the two libraries here only draw and move the pieces on the front page."
   },
   "template": {
     "kind": "game"

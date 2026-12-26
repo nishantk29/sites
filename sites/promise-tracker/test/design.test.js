@@ -39,6 +39,22 @@ describe('colour contrast (WCAG AA 4.5:1 for text)', () => {
   }
 });
 
+describe('the guide: words on every colour of land', () => {
+  const css = readFileSync(join(ROOT, 'public', 'upstream.css'), 'utf8');
+  const day = vars(css.slice(css.indexOf(':root {'), css.indexOf('@media')));
+  const night = { ...day, ...vars(css.slice(css.indexOf(':root[data-theme="dark"] {'))) };
+  for (const [name, t] of [['light', day], ['dark', night]]) {
+    it(name, () => {
+      for (const land of Object.keys(t).filter((k) => k.startsWith('land-'))) for (const ink of ['ink', 'ink-2', 'ink-3']) expect(ratio(t[ink], t[land]), `${ink} on ${land}`).toBeGreaterThanOrEqual(4.5);
+      for (const [ink, ground] of [['deep-ink', 'deep'], ['water-ink', 'water-deep'], ['band-ink', 'band']]) expect(ratio(t[ink], t[ground]), ground).toBeGreaterThanOrEqual(4.5);
+    });
+  }
+  it('says the same thing for a dark device and a chosen dark', () => {
+    const device = css.slice(css.indexOf('@media'), css.indexOf(':root[data-theme="dark"]'));
+    expect(vars(device)).toEqual(vars(css.slice(css.indexOf(':root[data-theme="dark"] {'))));
+  });
+});
+
 describe('house style', () => {
   it('site CSS uses tokens only: no raw colours', () => {
     expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
@@ -64,7 +80,7 @@ describe('house style', () => {
   it('keeps public/ small: fonts, licences, css, js, svg, and a few images', () => {
     const walk = (d) => readdirSync(d).filter((f) => !(d === join(ROOT, 'public') && f === 'data')).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
     const files = walk(join(ROOT, 'public'));
-    for (const f of files) expect(f).toMatch(/\.(css|js|svg|woff2|txt|md|lock|jpg|png)$/);
+    for (const f of files) expect(f).toMatch(/\.(css|js|svg|woff2|txt|md|lock|jpg|png)$|\/_headers$/);
     const total = files.reduce((n, f) => n + statSync(f).size, 0);
     expect(total).toBeLessThan(1024 * 1024);
   });

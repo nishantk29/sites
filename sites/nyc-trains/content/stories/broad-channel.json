@@ -1,0 +1,60 @@
+{
+ "id": "sub:H04",
+ "story": [
+  [
+   "An island stop",
+   "Broad Channel is an island in Jamaica Bay, the only one in the bay where people live. It took its name from a channel of water there. A railroad on a long wooden bridge first stopped here in the early 1880s. The subway followed in 1956.",
+   [
+    "isl",
+    "wiki",
+    "tm"
+   ]
+  ],
+  [
+   "Renting the ground",
+   "For years people here did not own the land under their homes. A company rented it to them. The company went broke in 1939 and the city took over. Families had to wait until 1982 to buy the land from the city.",
+   [
+    "fny",
+    "isl"
+   ]
+  ],
+  [
+   "Two fares",
+   "When the subway came, a trip here cost more than other trips. Riders paid a second fare at Broad Channel and at every stop in the Rockaways. That lasted until 1975.",
+   [
+    "tm",
+    "fny"
+   ]
+  ],
+  [
+   "After the storm",
+   "Hurricane Sandy wrecked the tracks across the bay in October 2012. Trains did not come back until May 30, 2013. To celebrate, the first train to arrive was a vintage one, made of old R1 cars.",
+   [
+    "wiki",
+    "park"
+   ]
+  ]
+ ],
+ "sources": {
+  "isl": [
+   "Wikipedia, Broad Channel",
+   "https://en.wikipedia.org/wiki/Broad_Channel,_Queens"
+  ],
+  "wiki": [
+   "Wikipedia, Broad Channel station",
+   "https://en.wikipedia.org/wiki/Broad_Channel_station"
+  ],
+  "tm": [
+   "New York Transit Museum, Rockaways brochure, 2023",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2023/08/RockawaysBrochure_2023.pdf"
+  ],
+  "fny": [
+   "Forgotten New York, Broad Channel",
+   "https://forgotten-ny.com/?p=7777"
+  ],
+  "park": [
+   "Wikipedia, Rockaway Park-Beach 116th Street station",
+   "https://en.wikipedia.org/wiki/Rockaway_Park%E2%80%93Beach_116th_Street_station"
+  ]
+ }
+}

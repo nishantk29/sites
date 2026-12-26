@@ -1,0 +1,61 @@
+{
+ "id": "sub:A48",
+ "story": [
+  [
+   "The name",
+   "Several avenues in this part of Brooklyn are named after cities in New York State. Read in order, they trace a trip up the Hudson River to Albany, then west along the Erie Canal. Utica comes after Schenectady, just as it does on the canal.",
+   [
+    "fny"
+   ]
+  ],
+  [
+   "The hidden station",
+   "Look at the ceiling in the middle of the platforms. It drops lower there, because an unused station sits on top. It has room for four tracks and two platforms. It was built for a subway down Utica Avenue that never opened.",
+   [
+    "line",
+    "brennan"
+   ]
+  ],
+  [
+   "The old station overhead",
+   "Trains once ran above Fulton Street here too. An elevated station opened in 1888, and it was first called Utica Avenue. The subway station below took over that name when it opened on April 9, 1936. The elevated one closed on May 31, 1940.",
+   [
+    "reid",
+    "wiki"
+   ]
+  ],
+  [
+   "The children's mosaics",
+   "The ten mosaic panels began as pencil drawings by local children. Artist Jimmy James Greene asked them how they play, learn and pray, and then they drew. He arranged the drawings and added color. One panel has a yellow angel on rollerblades. The work, Children’s Cathedral, dates from 1996.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Signs of Utica",
+   "https://forgotten-ny.com/2023/08/signs-of-utica"
+  ],
+  "line": [
+   "nycsubway.org, IND Fulton Street Line",
+   "https://www.nycsubway.org/wiki/IND_Fulton_Street_Line"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations",
+   "http://www.columbia.edu/~brennan/abandoned/indsecsys.html"
+  ],
+  "reid": [
+   "Wikipedia, Reid Avenue station",
+   "https://en.wikipedia.org/wiki/Reid_Avenue_station_(BMT_Fulton_Street_Line)"
+  ],
+  "wiki": [
+   "Wikipedia, Utica Avenue station",
+   "https://en.wikipedia.org/wiki/Utica_Avenue_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Children's Cathedral",
+   "https://www.mta.info/agency/arts-design/collection/childrens-cathedral"
+  ]
+ }
+}

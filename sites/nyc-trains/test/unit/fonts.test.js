@@ -8,14 +8,14 @@ const css = read('public/styles.css');
 const faces = [...css.matchAll(/@font-face \{[^}]*url\("([^"]+)"\)/g)].map((m) => m[1]);
 
 describe('fonts', () => {
-  it('uses Barlow for text and Chau Philomene One for headings', () => {
-    expect(faces).toEqual(['/fonts/barlow-400.woff2', '/fonts/barlow-700.woff2', '/fonts/chau-philomene-one-400.woff2']);
-    expect(css).toMatch(/--font: "Barlow"/);
-    expect(css).toMatch(/--font-display: "Chau Philomene One"/);
+  it('uses Overpass for text and Righteous for headings', () => {
+    expect(faces).toEqual(['/fonts/overpass-400.woff2', '/fonts/overpass-700.woff2', '/fonts/righteous-400.woff2']);
+    expect(css).toMatch(/--font: "Overpass"/);
+    expect(css).toMatch(/--font-display: "Righteous"/);
   });
   it('ships each file with its licence, and credits them', () => {
     const credited = JSON.parse(read('app.json')).credits.reusedCode.flatMap((c) => c.files);
-    for (const f of [...faces, '/fonts/barlow-OFL.txt']) {
+    for (const f of [...faces, '/fonts/overpass-OFL.txt']) {
       expect(fs.statSync(new URL(`public${f}`, root)).size).toBeGreaterThan(1000);
       expect(credited).toContain(`public${f}`);
     }

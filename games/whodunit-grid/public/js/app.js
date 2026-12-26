@@ -4,6 +4,8 @@ import { homeHtml, startMascot } from './home.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, safeStorage } from './play.js';
 import { LEVELS, LEVEL_NAMES, DAILY_LEVEL, generate, utcDay, truth, isSolved, hint, shareText } from './engine.js';
 import { avatar } from './avatars.js';
+import { roomArt, roofSvg, nightSvg } from './rooms.js';
+import { snapshot, play as glide } from './motion.js';
 import { h, svgHtml } from './ui.js';
 
 const app = document.getElementById('app');
@@ -13,6 +15,8 @@ const STATS_KEY = 'whodunit-grid-stats', LEVEL_KEY = 'whodunit-grid-level';
 let state = null; // { mode, level, seed, date, where[], hand, elapsed, lastTick, solved, wrong, hints, message }
 let puzzle = null;
 let clock = null;
+let lit = -1; // one-shot: the room someone just walked into, so its light comes on
+let refused = false; // one-shot: the last accusation was wrong
 
 const readStats = () => { try { return JSON.parse(store.getItem(STATS_KEY)) || {}; } catch (e) { return {}; } };
 const writeStats = (s) => { try { store.setItem(STATS_KEY, JSON.stringify(s)); } catch (e) { /* private mode */ } };
@@ -63,12 +67,19 @@ function tick() {
   state.lastTick = now;
 }
 
-// Every change ends here: keep the time, save, redraw, and put focus back where it was.
+// Every change ends here: keep the time, save, redraw, and put focus back where it was. People walk to where they now are.
 function changed(focus) {
   tick();
   if (!state.solved) saved.save(state);
-  show('play');
+  redraw();
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+}
+function redraw() {
+  const snap = snapshot(app);
+  show('play');
+  lit = -1;
+  refused = false;
+  glide(app, snap, {});
 }
 
 const nextFree = (from) => {
@@ -90,17 +101,21 @@ function tapRoom(r) {
     const s = state.hand;
     const from = state.where[s];
     state.where[s] = r;
+    if (here === -1) lit = r;
     if (here !== -1) state.where[here] = from; // swap, or send the other back to the tray
     state.message = `${puzzle.names[s]} is in the ${roomName(r)}.`;
     state.hand = nextFree(s);
+    // Everyone is in: the screen says what to do next, not where the last one went.
+    if (state.hand == null) state.message = '';
   } else state.message = 'Pick a person first, then tap a room.';
   changed(`[data-room="${r}"]`);
 }
 
 function pick(s) {
   if (state.solved) return;
-  state.hand = state.hand === s ? null : s;
-  state.message = state.hand == null ? '' : `Tap the room where ${puzzle.names[s]} was.`;
+  // Tapping the person already picked keeps them picked: the first one is picked for you, and tapping them must not undo it.
+  state.hand = s;
+  state.message = `Tap the room where ${puzzle.names[s]} was.`;
   changed(`[data-pick="${s}"]`);
 }
 
@@ -121,9 +136,12 @@ function accuse(s) {
       stats.solved = (stats.solved || 0) + 1;
       writeStats(stats);
     }
-    return show('play');
+    redraw();
+    window.scrollTo(0, 0);
+    return;
   }
   state.wrong++;
+  refused = true;
   const clash = puzzle.statements.some((st) => truth(st, state.where, puzzle.cols) === (st.by === s));
   state.message = clash ? `Not yet. With ${puzzle.names[s]} lying, the ticks and crosses still do not fit.` : 'Not quite. Try moving people.';
   changed('.fa-status');
@@ -135,6 +153,7 @@ function giveHint() {
   const there = state.where.indexOf(h2.room);
   if (there !== -1) state.where[there] = null;
   state.where[h2.suspect] = h2.room;
+  lit = h2.room;
   state.hints++;
   state.hand = nextFree(0);
   state.message = `Hint: ${puzzle.names[h2.suspect]} was in the ${roomName(h2.room)}.`;
@@ -176,30 +195,47 @@ function house() {
       const r = f * cols + c;
       const s = state.where.indexOf(r);
       return h('button', {
-        type: 'button', class: `fa-room${s === -1 ? '' : ' is-full'}${state.solved && s === solution.liar ? ' is-liar' : ''}`, 'data-room': r, disabled: state.solved,
+        type: 'button', class: `fa-room${s === -1 ? '' : ' is-full'}${lit === r ? ' is-new' : ''}${state.solved && s === solution.liar ? ' is-liar' : ''}`, 'data-room': r, disabled: state.solved,
         'aria-label': `${roomName(r)}, ${label.toLowerCase()}, ${s === -1 ? 'empty' : names[s]}`, onclick: () => tapRoom(r),
-      }, h('span', { class: 'fa-roomname' }, roomName(r)), s === -1 ? null : h('span', { class: 'fa-who' }, face(s, 40), h('span', {}, names[s])));
+      }, h('span', { class: 'fa-roomname' }, roomName(r)), svgHtml(roomArt(roomName(r)), 'fa-art'),
+      s === -1 ? null : h('span', { class: 'fa-who', 'data-id': `p${s}` }, face(s, 40)),
+      s === -1 ? null : h('span', { class: 'fa-guest' }, names[s]));
     }))));
-  const tray = state.solved ? null : h('div', { class: 'fa-tray', role: 'group', 'aria-label': 'People. Pick one, then tap a room.' },
-    names.map((name, s) => h('button', {
-      type: 'button', class: `fa-pick${state.where[s] == null ? '' : ' is-placed'}`, 'data-pick': s, 'aria-pressed': state.hand === s ? 'true' : 'false', onclick: () => pick(s),
-    }, face(s, 32), h('span', {}, name))));
-  return h('div', { class: 'fa-house' }, floors, tray);
+  return h('div', { class: 'fa-house' }, svgHtml(roofSvg, 'fa-roof'), h('div', { class: 'fa-walls' }, floors));
+}
+
+// In front of the house: the people still to place, then the same row asks who is lying, then the answer.
+function lawn() {
+  const { names, solution } = puzzle;
+  if (state.solved) {
+    const { liar } = solution;
+    return h('div', { class: 'fa-lawn fa-result' }, face(liar, 64), h('p', { class: 'fa-verdict' }, `${names[liar]} lied.`));
+  }
+  const everyone = state.where.every((r) => r != null);
+  const row = names.map((name, s) => {
+    const placed = state.where[s] != null;
+    return h('button', {
+      type: 'button', class: `fa-pick${placed && !everyone ? ' is-placed' : ''}`, 'data-pick': s,
+      ...(everyone ? { 'aria-label': `Accuse ${name} of lying`, onclick: () => accuse(s) } : { 'aria-pressed': state.hand === s ? 'true' : 'false', onclick: () => pick(s) }),
+    }, h('span', placed ? {} : { 'data-id': `p${s}` }, face(s, 36)), h('span', {}, name));
+  });
+  return h('div', { class: `fa-lawn${everyone ? ' is-asking' : ''}${refused ? ' is-wrong' : ''}` },
+    everyone ? h('p', { class: 'fa-ask' }, 'Who is lying? Tap to accuse.') : null,
+    h('div', { class: 'fa-tray', role: 'group', 'aria-label': everyone ? 'Who is lying?' : 'People. Pick one, then tap a room.' }, row));
 }
 
 function testimony() {
   const { names, statements, text, cols, solution } = puzzle;
-  const everyone = state.where.every((r) => r != null);
   return h('ol', { class: 'fa-said' }, names.map((name, s) => {
     const mine = statements.map((st, i) => [st, i]).filter(([st]) => st.by === s);
-    return h('li', { class: `fa-person${state.solved && s === solution.liar ? ' is-liar' : ''}` },
+    const liar = state.solved && s === solution.liar;
+    return h('li', { class: `fa-person${liar ? ' is-liar' : ''}` },
       face(s, 40),
-      h('div', { class: 'fa-words' }, h('p', { class: 'fa-name' }, state.solved && s === solution.liar ? `${name} lied` : `${name} says`),
+      h('div', { class: 'fa-words' }, h('p', { class: 'fa-name' }, liar ? `${name} lied` : `${name} says`),
         h('ul', {}, mine.map(([st, i]) => {
           const t = truth(st, state.where, cols);
           return h('li', { class: `fa-line is-${t}` }, svgHtml(MARK[t], 'fa-mark'), h('span', {}, text[i]), h('span', { class: 'f-visually-hidden fa-sr' }, ` (${MARK_WORD[t]})`));
-        }))),
-      !state.solved && everyone ? button('Accuse', () => accuse(s), 'secondary', { 'aria-label': `Accuse ${name} of lying` }) : null);
+        }))));
   }));
 }
 
@@ -226,17 +262,21 @@ function playScreen() {
     },
   });
   const placed = state.where.filter((r) => r != null).length;
-  const prompt = state.solved ? `${puzzle.names[puzzle.solution.liar]} lied. Solved in ${fmt(state.elapsed)}.`
+  const prompt = state.solved ? `Solved in ${fmt(state.elapsed)}.${state.message ? ` ${state.message}` : ''}`
     : state.message || (placed === 0 ? 'Put everyone in a room. One person is lying: every word of theirs is false.'
-      : placed < puzzle.names.length ? 'Ticks and crosses show what fits so far.' : 'One person should have only crosses, everyone else only ticks. Then accuse.');
+      : placed < puzzle.names.length ? 'Ticks and crosses show what fits so far.' : 'The liar has only crosses, everyone else only ticks.');
   const levels = state.mode === 'practice' ? h('div', { class: 'fa-levels', role: 'group', 'aria-label': 'New practice puzzle' },
     LEVELS.map((l) => button(LEVEL_NAMES[l], () => { if (l !== state.level) newPractice(l); }, 'secondary', { 'aria-pressed': l === state.level ? 'true' : 'false' }))) : null;
   const actions = state.solved
     ? h('div', { class: 'fa-actions' }, button('Share result', share, 'primary'), button(state.mode === 'daily' ? 'Practice puzzle' : 'Next puzzle', () => newPractice()))
     : h('div', { class: 'fa-actions' }, button('Hint', giveHint, 'secondary', { 'data-act': 'hint' }), button('Clear rooms', restart, 'secondary', { disabled: placed === 0 }));
   startClock();
-  return h('main', { class: 'screen f-wrap--play fa-play', id: 'main' },
-    h('div', { class: 'fa-layout' }, bar, h('p', { class: 'f-text fa-status', role: 'status', tabindex: '-1' }, prompt), house(), testimony(), h('div', { class: 'fa-foot' }, actions, levels)));
+  const status = h('p', { class: 'f-text fa-status', role: 'status', tabindex: '-1' }, prompt);
+  const foot = h('div', { class: 'fa-foot' }, actions, levels);
+  return h('main', { class: `screen f-wrap--play fa-play${state.solved ? ' is-solved' : ''}`, id: 'main' },
+    h('div', { class: 'fa-layout' },
+      h('div', { class: 'fa-stage' }, svgHtml(nightSvg(), 'fa-night'), bar, house(), lawn()),
+      h('div', { class: 'fa-notes' }, status, ...(state.solved ? [foot, testimony()] : [testimony(), foot]))));
 }
 
 const screens = {

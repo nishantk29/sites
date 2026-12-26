@@ -1,7 +1,7 @@
 // Midway, 4 June 1942. North is -z, east is +x. Five nautical miles are three units, so the field is about 250 miles
 // wide. Tracks follow the bearings and distances in the US Naval War College analysis (Bates, 1948); between those
-// fixes they are estimates. Ships and aircraft are drawn far larger than the map, and the ships of a fleet are spread
-// out so they can be told apart. One aircraft drawn is one aircraft that flew. Sources are listed on the page.
+// fixes they are estimates. The map is drawn only on the small chart (chart.js) and in the close-up (dive.js), with ships far
+// larger than the sea they are on; the pictures (stages.js) are at true size. Sources are listed on the page.
 
 export const MEN_PER_FIGURE = 1;
 export const DURATION = 172;
@@ -28,9 +28,19 @@ export const CHAPTERS = [
   { t: 81, title: 'Three carriers in minutes', focus: ['akagi', 'kaga', 'soryu', 'hiryu', 'mcclusky', 'leslie', 'best'], text: 'Just after 10:20, dive bombers from Enterprise and Yorktown arrive high overhead from two directions, at the same moment by luck. Kaga, Sōryū and Akagi are hit. Their attack planes are not on deck. They are in the hangars, fuelled and partly armed, and the fires there cannot be stopped.' },
   { t: 98, title: 'Hiryū strikes back', focus: ['hiryu', 'yorktown', 'hiryuVals', 'yorktownPatrol'], text: 'Only Hiryū is untouched. Rear Admiral Yamaguchi sends 18 dive bombers and 6 fighters after the Americans. Wildcats shoot down most of the bombers, but seven get through to Yorktown and three bombs hit. She stops, burning.' },
   { t: 114, title: 'Yorktown is hit again', focus: ['yorktown', 'hiryu', 'tomonaga'], text: 'Yorktown’s crew put out the fires and get her moving. Tomonaga leads ten torpedo planes from Hiryū in an aircraft with a damaged fuel tank, knowing he cannot return. They take her for a different, undamaged carrier. Two torpedoes hit. Listing badly, she is abandoned.' },
-  { t: 130, title: 'The fourth carrier', focus: ['hiryu', 'gallaher', 'yorktown'], text: 'One of Yorktown’s scouts has found Hiryū. Enterprise sends 24 dive bombers, more than half of them from the crippled Yorktown. They come out of the afternoon sun at about 5 pm. Four bombs hit Hiryū’s forward deck.' },
+  { t: 130, title: 'The fourth carrier', focus: ['hiryu', 'gallaher', 'yorktown', 'enterprise'], text: 'One of Yorktown’s scouts has found Hiryū. Enterprise sends 24 dive bombers, more than half of them from the crippled Yorktown. They come out of the afternoon sun at about 5 pm. Four bombs hit Hiryū’s forward deck.' },
   { t: 149, title: 'Nightfall', focus: ['akagi', 'kaga', 'soryu', 'hiryu', 'yorktown'], text: 'Sōryū and Kaga sink at about sunset. Akagi and Hiryū burn through the night and are sunk by their own destroyers’ torpedoes. Yorktown stays afloat until 7 June. In the whole battle about 3,057 Japanese and 307 Americans died. Most of the Japanese dead were ships’ crew, many of them trapped below decks.' },
 ];
+
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
+// for in that picture, and the sentence shown beside it.
+export const MOMENT = {
+  from: 83.4, to: 98, scale: '1',
+  says: 'You start above the plotting chart and fall with the dive bombers. Close to a deck you see through it, to the planes in the hangar below.',
+};
+
+// Three carriers are hit within minutes of each other, so the page slows down for them.
+export const PACE = [{ t0: 82, t1: 93, rate: 0.4 }];
 
 // --- ships --------------------------------------------------------------------------------------------------------
 // A ship is a unit of one. `fire` is how fiercely it burns, `list` how far it leans, both keyed by battle second.
@@ -158,9 +168,9 @@ export const PLANES = [
   air('hornetFighters', 'america', 'wildcat', 10, { from: ['hornet', 34, 37], lost: 10, keys: [
     { t: 33, x: 60, z: -56, w: 6, d: 3, h: 12, alive: 1 }, { t: 45, x: 52, z: -57 }, { t: 60, x: -8, z: -52 }, { t: 66, x: -14, z: -58, gone: 0 }, { t: 82, x: 26, z: -58, gone: 10 } ] }),
   air('vt8', 'america', 'devastator', 15, { from: ['hornet', 40, 43], lost: 15, label: 'Torpedo Squadron 8', who: 'Waldron', keys: [
-    { t: 39, x: 50, z: -36, w: 8, d: 3, h: 3, alive: 1 }, { t: 45, x: 46, z: -34 }, { t: 62, x: 2, z: -24, gone: 0 }, { t: 65, x: -6, z: -16, h: 1.2, gone: 4 }, { t: 69, x: -14, z: -4, gone: 14 }, { t: 70.5, x: -18, z: 1, gone: 15 } ] }),
+    { t: 39, x: 50, z: -36, w: 8, d: 3, h: 3, alive: 1 }, { t: 45, x: 46, z: -34 }, { t: 62, x: 2, z: -24 }, { t: 65, x: -6, z: -16, h: 1.2, gone: 0 }, { t: 69, x: -14, z: -4, gone: 9 }, { t: 72.2, x: -20, z: 3, gone: 15 } ] }),
   air('vt6', 'america', 'devastator', 14, { from: ['enterprise', 41, 45], to: ['enterprise', 100, 103], lost: 10, label: 'Torpedo Squadron 6', who: 'Lindsey', keys: [
-    { t: 40, x: 50, z: -31, w: 8, d: 3, h: 3, alive: 1 }, { t: 47, x: 44, z: -28 }, { t: 67, x: 4, z: 20, gone: 0 }, { t: 71, x: -5, z: 15, h: 1.2, gone: 3 }, { t: 76, x: -14, z: 2, gone: 9 }, { t: 79, x: -20, z: -8, gone: 10 }, { t: 84, x: -8, z: -24, h: 3 }, { t: 101, x: 44, z: -34 } ] }),
+    { t: 40, x: 50, z: -31, w: 8, d: 3, h: 3, alive: 1 }, { t: 47, x: 44, z: -28 }, { t: 67, x: 4, z: 20 }, { t: 71, x: -5, z: 15, h: 1.2, gone: 0 }, { t: 76, x: -14, z: 2, gone: 7 }, { t: 79, x: -20, z: -8, gone: 10 }, { t: 84, x: -8, z: -24, h: 3 }, { t: 101, x: 44, z: -34 } ] }),
   // Yorktown, launched from 8:38.
   air('leslie', 'america', 'dauntless', 17, { from: ['yorktown', 53, 57], to: ['enterprise', 102, 105], lost: 2, dive: ['soryu', 87.2, 89.8], hits: 3, label: 'Yorktown dive bombers', who: 'Leslie', keys: [
     { t: 52, x: 40, z: -50, w: 8, d: 4, h: 11, alive: 1 }, { t: 59, x: 36, z: -46 }, { t: 82, x: 2, z: -16 }, { t: 87, x: -4, z: -14, gone: 0 }, { t: 91, x: 0, z: -24, h: 4 }, { t: 103, x: 44, z: -36, gone: 2 } ] }),

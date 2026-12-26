@@ -1,23 +1,24 @@
-/* Reelmap's own look: full areas of colour with a picture leading (the globe wrapped in film), no boxes, rules or
-   paper. Teal is Reelmap's colour, the same as on the sites front page. Instrument Sans for text, Big Shoulders (a tall
-   marquee face) for page headings and poster titles. It loads after the shared design system (/ds) and re-values its
+/* Reelmap's own look: the front of a cinema. The sign hangs on one fluted wall that runs behind every page; services are light
+   cases, posters hang in the sign's red frames. No boxes, rules or paper. Teal is Reelmap's colour, the same as on the sites front page. Josefin Sans for text, Stint Ultra Condensed (tall
+   and narrow, like film credits) for page headings and poster titles. The sign's own letters are Big Shoulders. It loads after the shared design system (/ds) and re-values its
    tokens. Spacing and type sizes stay on the shared scale. */
 
 @font-face {
-  font-family: 'Instrument Sans';
-  src: url('/fonts/instrument-sans-latin-var.woff2') format('woff2');
+  font-family: 'Josefin Sans';
+  src: url('/fonts/josefin-sans-var.woff2') format('woff2');
   font-weight: 400 700;
   font-style: normal;
+  size-adjust: 106%;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+/* One weight, so every weight asks for it. */
 @font-face {
-  font-family: 'Instrument Sans';
-  src: url('/fonts/instrument-sans-latin-ext-var.woff2') format('woff2');
-  font-weight: 400 700;
+  font-family: 'Stint Ultra Condensed';
+  src: url('/fonts/stint-ultra-condensed.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
+  size-adjust: 118%;
   font-display: swap;
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
   font-family: 'Big Shoulders';
@@ -38,8 +39,8 @@
 
 /* ---------- tokens: light ---------- */
 :root {
-  --font: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
-  --font-display: 'Big Shoulders', 'Avenir Next Condensed', 'Arial Narrow', var(--font);
+  --font: 'Josefin Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-display: 'Stint Ultra Condensed', 'Avenir Next Condensed', 'Arial Narrow', var(--font);
   --bg: #ffffff;
   --bg-alt: #f0f5f5;
   --tint: #dbeaea;
@@ -59,10 +60,17 @@
   --solid: #0b2b2e;
   --solid-ink: #ffffff;
   --chevron: url('/img/chevron.svg');
+  --wall: url('/img/wall-light.png');
+  /* the sign's milk glass, the red enamel of its frame, and the light a lit case throws on the wall */
+  --milk: #fff3d6;
+  --on-milk: #17120f;
+  --enamel: #a5101c;
+  --case: #c3d5d5;
+  --case-rim: #8fa9aa;
+  --glow: 0 6px 14px rgb(11 43 46 / 0.28);
   /* shape and motion */
   --nk-radius: 16px;
   --nk-border-w: 0px;
-  --nk-logo-ring: 0px;
   --nk-card-shadow: 0 0 0 transparent;
   --nk-ix-hover-move: none;
   --nk-ix-hover-offset: 0 0 0;
@@ -93,6 +101,11 @@
     --solid: #edf4f4;
     --solid-ink: #06181a;
     --chevron: url('/img/chevron-light.svg');
+  --wall: url('/img/wall-dark.png');
+    --enamel: #8c1019;
+    --case: #14272b;
+    --case-rim: #33494d;
+    --glow: 0 0 34px rgb(255 178 92 / 0.42);
   }
 }
 :root[data-theme='dark'] {
@@ -115,15 +128,21 @@
   --solid: #edf4f4;
   --solid-ink: #06181a;
   --chevron: url('/img/chevron-light.svg');
+  --wall: url('/img/wall-dark.png');
+    --enamel: #8c1019;
+    --case: #14272b;
+    --case-rim: #33494d;
+    --glow: 0 0 34px rgb(255 178 92 / 0.42);
 }
 
 /* ---------- base ---------- */
 html {
-  background: var(--bg);
+  background: var(--tint) var(--wall) 0 0 / 44px 8px;
   scroll-padding-top: calc(var(--bar-h) + var(--s4));
 }
 /* The page is at least one screen tall, so the footer waits at the bottom while the content is drawn instead of jumping down. */
 body {
+  background: none;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -133,7 +152,7 @@ main {
   flex: 1 0 auto;
   outline: none;
 }
-/* Headings are text-face by default; the marquee face is for the few big ones named below, where its narrow letters have room. */
+/* Headings are text-face by default; the tall narrow face is for the few big ones named below, where its narrow letters have room. */
 h1,
 h2,
 h3,
@@ -188,8 +207,8 @@ a {
 }
 
 /* ---------- shared chrome, in Reelmap's look ----------
-   The top and the foot are one deep teal, light ink on it in both modes (docs/redesign-direction.md): the logo and
-   name, one menu button; and a short foot with the sign-off in the marquee face. */
+   The top and the foot are one deep teal, light ink on it in both modes (docs/redesign-direction.md). Their glass is in
+   glass.css. */
 .nk-top,
 .nk-foot {
   --band: #0b2b2e;
@@ -208,16 +227,6 @@ a {
     --band: #061a1c;
   }
 }
-.nk-top__brand {
-  font-family: var(--font-display);
-}
-.nk-top__name {
-  font-size: var(--fs-title3);
-  line-height: var(--lh-title3);
-}
-.nk-top__icon {
-  border-radius: 8px;
-}
 .nk-foot {
   margin-top: var(--s8);
 }
@@ -230,31 +239,6 @@ a {
   body:has(#main > :not(noscript)) .nk-foot {
     visibility: visible;
   }
-}
-.nk-foot a {
-  color: inherit;
-}
-.nk-foot__in {
-  align-items: center;
-  justify-content: space-between;
-  padding-block: var(--s6);
-}
-/* the one fine detail: a thin rule in the colours of the film's frames */
-.nk-foot__in::before {
-  content: '';
-  flex: 0 0 100%;
-  height: 3px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 1' preserveAspectRatio='none'%3E%3Cpath fill='%23e7a13b' d='M0 0h1v1H0z'/%3E%3Cpath fill='%23c94f36' d='M1 0h1v1H1z'/%3E%3Cpath fill='%233f7f8c' d='M2 0h1v1H2z'/%3E%3Cpath fill='%23e9d3a0' d='M3 0h1v1H3z'/%3E%3Cpath fill='%236b3f63' d='M4 0h1v1H4z'/%3E%3Cpath fill='%232f5a86' d='M5 0h1v1H5z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
-}
-.nk-foot .nk-foot__made {
-  margin-left: auto;
-  font-family: var(--font-display);
-  font-size: var(--fs-body);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  min-height: var(--control-h);
-  display: inline-flex;
-  align-items: center;
 }
 .nk-top__icon-link[aria-current='page'] {
   box-shadow: none;
@@ -389,6 +373,21 @@ a {
   color: var(--ink-2);
 }
 
+/* The search is a strip of the sign's milk glass, in both modes. */
+.search .nk-search__input,
+.search .nk-search__input:focus-visible {
+  background-color: var(--milk);
+  color: var(--on-milk);
+  box-shadow: 0 0 0 3px var(--enamel), var(--glow);
+}
+.search .nk-search__input::placeholder {
+  color: #5c5140;
+  opacity: 1;
+}
+.search .nk-search__icon {
+  color: #5c5140;
+}
+
 /* ---------- page furniture ---------- */
 .banner {
   display: flex;
@@ -434,25 +433,14 @@ a {
 
 /* ---------- bands: a full width of colour, with the picture leading ---------- */
 .band {
-  background: var(--tint);
+  position: relative;
   padding-bottom: var(--s7);
 }
 .hero {
   display: grid;
   gap: var(--s5);
-  justify-items: center;
+  justify-items: start;
   padding-top: var(--s6);
-}
-.hero-art {
-  display: block;
-  width: min(100%, 20rem);
-  height: auto;
-}
-/* On a phone the picture stays small, so the first screen leaves room for the questions under it. */
-@media (max-width: 55.99rem) {
-  .hero-art {
-    width: min(60%, 8.5rem);
-  }
 }
 .hero-words {
   display: grid;
@@ -465,23 +453,90 @@ a {
   font-size: var(--nk-fs-display);
   line-height: var(--nk-lh-display);
 }
+@media (min-width: 48rem) {
+  .hero-words {
+    max-width: 40rem;
+  }
+}
 @media (min-width: 56rem) {
   .hero {
-    justify-items: start;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--s7);
     padding-block: var(--s6);
   }
-  .hero-art {
-    grid-column: 2;
-    grid-row: 1;
-    width: 100%;
-    max-width: 34rem;
-  }
   .hero-words {
-    grid-column: 1;
-    grid-row: 1;
+    max-width: 48rem;
+  }
+  /* On a laptop the search stands beside the words, so the sign, the words and the search share one screen. */
+  .home:not(.home-results) .sign + .hero .hero-words {
+    grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: column;
+    column-gap: var(--s7);
+    max-width: none;
+  }
+}
+/* ---------- the cinema sign ---------- */
+.sign {
+  /* Never so tall that the search leaves the first screen, down to a small phone or a phone on its side. */
+  height: clamp(7.5rem, min(max(27vw, 11.5rem), 42svh), 23.5rem);
+  position: relative;
+}
+/* The light of the sign falls down the wall behind the words. */
+.sign > canvas {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(100% + 26rem);
+  pointer-events: none;
+}
+.sign + * {
+  position: relative;
+}
+.sign-small {
+  height: clamp(7.5rem, min(max(17vw, 9rem), 30svh), 15rem);
+}
+.sign > *,
+.sign img {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+}
+.sign > picture,
+.sign img {
+  height: 100%;
+}
+.sign > * {
+  opacity: 0;
+}
+.sign.is-lit > * {
+  opacity: 1;
+  transition: opacity 0.4s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign.is-lit > * {
+    transition: none;
+  }
+}
+
+/* A phone on its side: a shallow sign, and the words beside the search. */
+@media (min-width: 40rem) and (max-height: 30rem) {
+  .sign,
+  .setup .sign {
+    height: 7.5rem;
+  }
+  .hero {
+    padding-block: var(--s4);
+  }
+  .hero .page-h {
+    font-size: var(--nk-fs-h1);
+  }
+  .setup .hero-words {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s6);
+    max-width: none;
+  }
+  .home:not(.home-results) .sign + .hero .hero-words {
+    grid-template: auto auto / minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-flow: column;
+    column-gap: var(--s6);
+    max-width: none;
   }
 }
 
@@ -489,7 +544,7 @@ a {
 .below {
   display: grid;
   gap: var(--s7);
-  padding-top: var(--s7);
+  padding-top: var(--s4);
 }
 .below:empty {
   display: none;
@@ -632,8 +687,13 @@ kbd {
   position: relative;
   aspect-ratio: 2 / 3;
   overflow: hidden;
-  border-radius: var(--r-poster);
+  border-radius: 3px;
   background: var(--fill);
+}
+/* Posters hang in the same red frames as the sign, with its light round them. */
+.card-title .poster,
+.title-art .poster {
+  box-shadow: 0 0 0 5px var(--enamel), var(--glow);
 }
 .poster img,
 .poster .art {
@@ -688,7 +748,7 @@ kbd {
 .cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s5) var(--s3);
+  gap: var(--s6) var(--s4);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -696,7 +756,7 @@ kbd {
 @media (min-width: 36rem) {
   .cards {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--s5) var(--s4);
+    gap: var(--s7) var(--s6);
   }
 }
 @media (min-width: 56rem) {
@@ -706,7 +766,7 @@ kbd {
 }
 @media (min-width: 80rem) {
   .cards {
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 .card-title {
@@ -717,7 +777,7 @@ kbd {
   border-radius: var(--r-poster);
 }
 .card-title .poster {
-  margin-bottom: var(--s1);
+  margin-bottom: var(--s2);
   transition: transform 200ms var(--ease-out);
 }
 @media (hover: hover) {
@@ -741,7 +801,7 @@ kbd {
 }
 /* Results settle: each poster fades up 8px, 30ms after the one before, done inside 300ms. */
 .cards:not([aria-hidden]) > li {
-  animation: settle 240ms var(--ease-out) both;
+  animation: settle 240ms var(--ease-out) backwards;
 }
 .cards > li:nth-child(2) { animation-delay: 30ms; }
 .cards > li:nth-child(3) { animation-delay: 60ms; }
@@ -811,7 +871,7 @@ kbd {
 .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: var(--s2);
+  gap: var(--s3);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -819,6 +879,7 @@ kbd {
 .tiles > .empty {
   grid-column: 1 / -1;
 }
+/* A service is a light case on the wall: dark until it is yours, then lit like the sign. */
 .tile {
   position: relative;
   display: flex;
@@ -828,12 +889,10 @@ kbd {
   min-height: var(--control-h);
   padding: var(--s2) var(--s3);
   border-radius: var(--r-control);
-  background: var(--fill);
+  background: var(--case);
+  box-shadow: 0 0 0 3px var(--case-rim);
   cursor: pointer;
-  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
-}
-.band .tile {
-  background: var(--surface);
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 240ms var(--ease-out);
 }
 .tile-input {
   position: absolute;
@@ -848,9 +907,10 @@ kbd {
   display: grid;
   flex: 1;
   min-width: 0;
-  font-size: var(--fs-sub);
-  font-weight: 600;
-  line-height: 1.25;
+  font-family: var(--font);
+  font-size: var(--nk-fs-body);
+  font-weight: 700;
+  line-height: 1.1;
   overflow-wrap: break-word;
 }
 .tile-note {
@@ -864,8 +924,9 @@ kbd {
   transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 .tile:has(.tile-input:checked) {
-  background: var(--solid);
-  color: var(--solid-ink);
+  background: var(--milk);
+  color: var(--on-milk);
+  box-shadow: 0 0 0 3px var(--enamel), var(--glow);
 }
 .tile:has(.tile-input:checked) .tile-note {
   color: inherit;
@@ -880,7 +941,7 @@ kbd {
 }
 @media (hover: hover) {
   .tile:hover {
-    box-shadow: 0 0 0 2px var(--hairline) inset;
+    box-shadow: 0 0 0 3px var(--enamel);
   }
 }
 @media (min-width: 48rem) {
@@ -918,9 +979,63 @@ kbd {
   }
   .setup .hero {
     gap: var(--s3);
+    padding-top: var(--s4);
+  }
+  .setup .sign {
+    height: clamp(7.5rem, min(20svh, max(27vw, 11.5rem)), 15rem);
   }
   .setup .band {
     padding-bottom: var(--s4);
+  }
+}
+/* A small phone with the browser's bars showing: two rows of services stand clear of the buttons at the foot. */
+@media (max-width: 39.99rem) and (max-height: 42rem) {
+  .setup .sign {
+    height: 5.75rem;
+  }
+  .setup .band {
+    gap: var(--s2);
+  }
+  /* The tick shares its column with the padding, so a long name takes two lines and not three. */
+  .setup-services-q .tile {
+    padding-right: var(--s2);
+  }
+  .setup-services-q .tile-check {
+    align-self: end;
+    margin-left: calc(-1 * var(--s5));
+  }
+  .setup .hero {
+    padding-top: var(--s3);
+  }
+  .setup .hero-words {
+    gap: var(--s2);
+  }
+  .setup-services-q {
+    padding-top: var(--s2);
+  }
+  .setup .hero .page-h {
+    font-size: var(--nk-fs-h1);
+  }
+  .setup-intro {
+    font-size: var(--nk-fs-body);
+  }
+}
+/* On a laptop the sign is a little shorter and the words stand side by side, so the first services show without scrolling. */
+@media (min-width: 56rem) {
+  .setup .sign {
+    height: clamp(7.5rem, min(20vw, 28svh), 19rem);
+  }
+  .setup .hero {
+    padding-block: var(--s5) 0;
+  }
+  .setup .hero-words {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--s7);
+    max-width: none;
+  }
+  .setup-services-q {
+    padding-top: var(--s4);
   }
 }
 /* The way on stays at the foot of the screen, so "Start searching" is on the first screen however long the lists are. */
@@ -929,7 +1044,10 @@ kbd {
   bottom: 0;
   z-index: 5;
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--bg);
+  background: var(--tint);
+  /* Chrome skips the part of the sign's canvas hidden by a solid bar over its foot, and drops that strip from the wrong end: the
+     top of the sign goes missing. A bar that is not quite solid hides nothing, so the whole canvas is drawn. */
+  opacity: 0.999;
 }
 .setup-actions {
   display: flex;
@@ -1013,10 +1131,9 @@ kbd {
   }
 }
 .title-top-band {
-  background: var(--tint);
+  padding-bottom: var(--s3);
 }
 .title-band {
-  background: var(--tint);
   padding-bottom: var(--s6);
 }
 .title-more {
@@ -1092,7 +1209,7 @@ kbd {
 .watch-card {
   display: grid;
   gap: var(--s4);
-  animation: settle 240ms var(--ease-out) both;
+  animation: settle 240ms var(--ease-out) backwards;
 }
 .watch-where {
   display: flex;
@@ -1579,21 +1696,10 @@ dialog.sheet::backdrop {
   gap: var(--s7);
 }
 .page-band {
-  background: var(--tint);
   padding-bottom: var(--s6);
 }
 .page-band .hero {
   padding-block: var(--s3) 0;
-}
-.page-band .hero-art {
-  width: min(70%, 14rem);
-}
-@media (min-width: 56rem) {
-  .page-band .hero-art {
-    max-width: 22rem;
-    justify-self: center;
-    width: 100%;
-  }
 }
 .nk-textpage,
 .nk-textpage .nk-textpage__section {
@@ -1673,3 +1779,6 @@ dialog.sheet::backdrop {
     grid-column: 1 / -1;
   }
 }
+
+/* Lines break evenly, so no single word is left alone under a heading or a service's name. */
+h1, h2, h3, .tile-name, .tile-note, .card-name, .alt-name { text-wrap: balance; }

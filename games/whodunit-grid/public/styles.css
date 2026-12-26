@@ -3,7 +3,7 @@
 :root{
   --f-accent:#8CC63F;
   --f-on-accent:#1B1A17;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Special Elite","Rubik",system-ui,sans-serif;
   --f-bg:#F0F7EB;
   --f-ink:#1E330F;
   color-scheme:light;
@@ -21,46 +21,79 @@
   color-scheme:dark;
 }
 
-/* The house: rooms are blocks of colour set together like a plan. The words below are marked by shape and colour. */
-:root{--fa-room:#dcead0;--fa-ok:#2c6a12;--fa-no:#a3281f}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--fa-room:#26361b;--fa-ok:#a9e07c;--fa-no:#ff9a91}
-}
-:root[data-theme="dark"]{--fa-room:#26361b;--fa-ok:#a9e07c;--fa-no:#ff9a91}
+/* The table look: False Alibi wears a leaf green at the top and the foot (table.css). */
+body.f-std{--f-band:#2F471F}
 
-.fa-layout{box-sizing:border-box;width:100%;max-width:72rem;margin:0 auto;padding:var(--f-s4) var(--f-s4) 0;display:grid;gap:var(--f-s4);grid-template-columns:minmax(0,1fr)}
-.fa-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);flex-wrap:wrap}
-.fa-bar .f-text{font-size:17px;margin:0}
-.fa-timer{font-variant-numeric:tabular-nums;font-weight:700}
-.fa-status{margin:0;font-size:17px;font-weight:700;min-height:2.8em}
+/* True and false are told apart by shape and by colour. */
+:root{--fa-ok:#2c6a12;--fa-no:#a3281f}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--fa-ok:#a9e07c;--fa-no:#ff9a91}
+}
+:root[data-theme="dark"]{--fa-ok:#a9e07c;--fa-no:#ff9a91}
 .fa-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.fa-house{display:grid;gap:var(--f-s2);align-content:start}
-.fa-floorname{margin:0 0 var(--f-s1);font-size:15px;font-weight:700}
+/* The play screen: the house stands in its garden at night, running straight on from the top bar, and a room's light
+   comes on when someone is in it. What everyone said is under it, or beside it on a laptop. */
+.fa-layout{--fa-room:5.75rem;--fa-face:40px;--fa-wall:#EDF3E4;--fa-dark:#1B2B11;--fa-lit:#F5DC8B;display:grid;grid-template-columns:minmax(0,1fr)}
+.fa-stage{--f-ink:#F4F8EF;position:relative;display:grid;align-content:start;justify-items:center;background:var(--f-band);color:var(--f-ink);overflow:hidden}
+.fa-night,.fa-night svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fa-night svg{fill:color-mix(in srgb,var(--fa-dark) 45%,var(--f-band))}
+.fa-bar{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);width:min(100%,var(--f-maxw));padding:var(--f-s2) var(--f-margin)}
+.fa-bar .f-text{font-size:17px;margin:0}
+.fa-timer{font-variant-numeric:tabular-nums;font-weight:700}
+
+.fa-house{position:relative;box-sizing:border-box;width:min(100%,44rem);padding-inline:var(--f-margin)}
+.fa-roof{display:block;height:28px;margin-inline:calc(var(--f-s2) * -1)}
+.fa-roof svg{display:block;width:100%;height:100%;fill:var(--f-accent)}
+.fa-walls{padding:0 var(--f-s1) var(--f-s1);background:var(--fa-wall)}
+.fa-floorname{margin:0;font-size:15px;line-height:24px;font-weight:700;text-align:center;color:var(--fa-dark)}
 .fa-rooms{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--f-s1)}
-.fa-room{display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:center;min-height:6.5rem;margin:0;padding:var(--f-s2);border:0;background:var(--fa-room);color:var(--f-ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.fa-floor:first-child .fa-room:first-child{border-top-left-radius:var(--f-r-card)}
-.fa-floor:first-child .fa-room:last-child{border-top-right-radius:var(--f-r-card)}
-.fa-floor:nth-child(2) .fa-room:first-child{border-bottom-left-radius:var(--f-r-card)}
-.fa-floor:nth-child(2) .fa-room:last-child{border-bottom-right-radius:var(--f-r-card)}
-.fa-room:focus-visible,.fa-pick:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
+.fa-room{position:relative;isolation:isolate;box-sizing:border-box;display:grid;grid-template:auto minmax(0,1fr) auto / minmax(0,2fr) minmax(0,3fr);column-gap:var(--f-s1);align-items:end;height:var(--fa-room);margin:0;padding:var(--f-s1) var(--f-s2);border:0;background:var(--fa-dark);color:var(--fa-wall);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fa-room.is-full{color:var(--fa-dark)}
+.fa-room::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fa-lit);opacity:0}
+.fa-room.is-full::before{opacity:1}
+.fa-room.is-new::before{animation:fa-light .3s var(--f-ease) .12s 1 backwards}
+@keyframes fa-light{from{opacity:0}}
+.fa-room.is-liar{color:#fff}
+.fa-room.is-liar::before{background:#B3261E}
+.fa-room:focus-visible{outline:3px solid var(--f-accent);outline-offset:-3px}
 .fa-room:disabled{cursor:default}
-.fa-roomname{font-size:15px;font-weight:700;align-self:start;overflow-wrap:anywhere}
-.fa-who{display:grid;justify-items:center;font-size:15px}
-.fa-who svg{display:block}
-.fa-room.is-liar{background:var(--f-ink);color:var(--f-bg)}
+.fa-roomname{grid-column:1 / -1;align-self:start;font-size:15px;line-height:1.25;font-weight:700}
+.fa-art{grid-column:2;grid-row:2 / span 2;align-self:end;justify-self:end;width:100%;max-width:7rem;height:100%;opacity:.42}
+.fa-art svg{display:block;width:100%;height:100%;overflow:visible}
+.is-full .fa-art{opacity:.3}
+.fa-who{grid-column:1;grid-row:2;line-height:0}
+.fa-who svg,.fa-pick svg{width:var(--fa-face);height:var(--fa-face)}
+.fa-guest{grid-column:1 / -1;grid-row:3;font-size:15px;line-height:1.2;font-weight:700}
 
-.fa-tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2);margin-top:var(--f-s2)}
-.fa-pick{display:flex;align-items:center;justify-content:center;gap:var(--f-s2);min-height:52px;margin:0;padding:var(--f-s1) var(--f-s2);border:0;border-radius:var(--f-r-card);background:var(--fa-room);color:var(--f-ink);font:700 17px/1.2 var(--f-ui-font);cursor:pointer}
-.fa-pick svg{display:block}
-.fa-pick.is-placed{background:transparent}
-.fa-pick[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
+/* the lawn: the people still to place wait on it */
+.fa-lawn{position:relative;box-sizing:border-box;width:100%;padding:var(--f-s2) var(--f-margin);background:var(--fa-dark);display:grid;justify-items:center;gap:var(--f-s2)}
+.fa-tray{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--f-s1);width:min(100%,42rem)}
+.fa-pick{display:grid;justify-items:center;gap:var(--f-s1);min-height:52px;margin:0;padding:var(--f-s1) 0;border:0;border-radius:var(--f-r-card);background:transparent;color:var(--f-ink);font:700 15px/1.2 var(--f-ui-font);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fa-pick>span:first-child{line-height:0}
+.fa-pick[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent)}
+.fa-pick.is-placed>span:first-child{opacity:.4}
+.fa-pick:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
+.fa-ask{margin:0;font-size:20px;font-weight:700}
+.is-asking .fa-pick{background:var(--fa-wall);color:var(--fa-dark)}
+.is-asking .fa-pick:focus-visible{outline-color:var(--f-accent)}
+.is-wrong .fa-tray{animation:fa-shake .3s ease-out 1}
+@keyframes fa-shake{25%{transform:translateX(-6px)}65%{transform:translateX(6px)}100%{transform:none}}
+.fa-result{grid-auto-flow:column;justify-content:center;align-items:center;gap:var(--f-s3);padding-block:var(--f-s3)}
+.fa-result svg{display:block}
+.fa-verdict{margin:0;font-size:40px;line-height:1.1;font-weight:800}
+.fa-result>*{animation:fa-verdict .4s var(--f-ease) .1s 1 backwards}
+@keyframes fa-verdict{from{opacity:0;transform:translateY(16px)}}
+@media (hover:hover){.fa-pick:hover:not([aria-pressed="true"]){background:color-mix(in srgb,var(--fa-wall) 18%,var(--fa-dark))}.is-asking .fa-pick:hover:not([aria-pressed="true"]){background:var(--fa-lit)}}
 
-.fa-said{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s5);align-content:start}
-.fa-person{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:var(--f-s3);align-items:start}
+/* what everyone said */
+.fa-notes{box-sizing:border-box;width:100%;max-width:44rem;margin-inline:auto;padding:var(--f-s3) var(--f-margin) var(--f-s5);display:grid;gap:var(--f-s4);align-content:start}
+.fa-status{margin:0;font-size:17px;line-height:1.35;font-weight:700;min-height:2.7em;outline:none}
+.fa-said{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s4);align-content:start}
+.fa-person{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--f-s3);align-items:start}
 .fa-person>.wd-avwrap svg{display:block}
 .fa-name{margin:0 0 var(--f-s1);font-size:17px;font-weight:700}
-.fa-words ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s2)}
+.fa-words ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--f-s1)}
 .fa-line{display:grid;grid-template-columns:1.25rem minmax(0,1fr);gap:var(--f-s2);font-size:17px;line-height:1.35}
 .fa-mark svg{display:block;width:1.25rem;height:1.25rem}
 .fa-line.is-true .fa-mark{color:var(--fa-ok)}
@@ -69,39 +102,56 @@
 .fa-play .f-btn{min-height:52px}
 .fa-play .f-btn:disabled{opacity:.5}
 .fa-foot{display:grid;gap:var(--f-s2)}
-.fa-actions,.fa-levels{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:var(--f-s2)}
+.fa-actions,.fa-levels{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--f-s2)}
+.fa-levels .f-btn,.fa-actions .f-btn{padding-inline:var(--f-s2)}
+.is-solved .fa-status{min-height:0;font-size:22px;text-align:center}
 
-/* On a tall phone the house stays in view while the statements scroll under it. */
-@media (max-width:47.99rem) and (min-height:46rem){
-  .fa-house{position:sticky;top:var(--f-header-h,3.5rem);z-index:2;background:var(--f-bg);padding-block:var(--f-s2)}
-  .fa-room{min-height:5.5rem}
+/* a small phone: a lower house, so what they said is on the screen */
+@media (max-width:43.99rem) and (max-height:42rem){
+  .fa-layout{--fa-room:4.75rem;--fa-face:32px}
+  .fa-bar{padding-block:var(--f-s1)}
+  .fa-roof{height:16px}
+  .fa-floorname{line-height:20px}
+  .fa-lawn{padding-block:var(--f-s1);gap:var(--f-s1)}
+  .fa-status{min-height:0}
+  .fa-verdict{font-size:28px}
 }
-/* Room for two columns: the house on the left, what everyone said beside it. */
-@media (min-width:48rem),(orientation:landscape) and (min-width:40rem){
-  .fa-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:var(--f-s6);align-items:start}
-  .fa-bar,.fa-status{grid-column:1 / -1}
-  .fa-status{min-height:1.5em}
-  .fa-house{grid-column:1;grid-row:3}
-  .fa-said{grid-column:2;grid-row:3 / span 2}
-  .fa-foot{grid-column:1;grid-row:4}
-  .fa-room{min-height:9rem}
+/* a tablet: a taller house, and what they said in two columns */
+@media (min-width:44rem) and (min-height:44rem){
+  .fa-layout{--fa-room:11rem;--fa-face:64px}
+  .fa-roof{height:56px}
+  .fa-roomname,.fa-guest,.fa-pick{font-size:20px}
+  .fa-floorname{font-size:17px;line-height:32px}
+  .fa-lawn{padding-block:var(--f-s4)}
+  .fa-pick{padding-block:var(--f-s2)}
+  .fa-notes{max-width:48rem;padding-top:var(--f-s5);gap:var(--f-s5)}
+  .fa-status{font-size:20px;min-height:1.35em}
+  .fa-said{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s5)}
+}
+/* a laptop, or a phone on its side: the house on the left, what they said beside it */
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .fa-layout{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:calc(100svh - var(--f-header-h))}
+  .fa-stage{grid-template-rows:auto 1fr auto;align-content:stretch;position:sticky;top:var(--f-header-h);height:calc(100svh - var(--f-header-h))}
+  .fa-house{align-self:end}
+  .fa-notes{max-width:36rem;margin-inline:0;padding-inline:var(--f-s6)}
+  .fa-said{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:60rem){
+  .fa-layout{--fa-room:clamp(6.5rem,18svh,14rem);--fa-face:clamp(44px,8svh,96px)}
+  .fa-roof{height:clamp(32px,7svh,80px)}
+  .fa-bar{padding-inline:var(--f-s6)}
+  .fa-night::before{content:"";position:absolute;left:22%;top:12%;width:clamp(48px,9svh,96px);aspect-ratio:1;border-radius:var(--f-r-round);background:var(--fa-wall)}
+  .fa-said{gap:var(--f-s4)}
 }
 @media (orientation:landscape) and (min-width:40rem) and (max-height:36rem){
-  .fa-layout{row-gap:var(--f-s2);padding-top:var(--f-s2)}
-  .fa-room{min-height:4.5rem;padding:var(--f-s1)}
-  .fa-who svg{width:28px;height:28px}
-  .fa-floorname{margin:0}
-  .fa-tray{grid-template-columns:repeat(auto-fit,minmax(3.5rem,1fr));margin-top:0;gap:var(--f-s1)}
-  .fa-pick{font-size:15px;padding:0}
-  .fa-pick svg{display:none}
+  .fa-layout{--fa-room:4rem;--fa-face:26px}
+  .fa-roof{display:none}
+  .fa-notes{padding-inline:var(--f-margin)}
+  .fa-floorname{line-height:18px}
+  .fa-bar,.fa-lawn{padding-block:0}
 }
-/* A TV or a big monitor. */
-@media (min-width:100rem) and (min-height:56rem){
-  .fa-layout{max-width:96rem}
-  .fa-room{min-height:15rem}
-  .fa-roomname,.fa-floorname,.fa-who{font-size:22px}
-  .fa-line,.fa-status,.fa-name,.fa-pick{font-size:22px}
-}
+@media (prefers-reduced-motion:reduce){.fa-play *,.fa-play *::before{animation:none!important}}
+html[data-fx="off"] .fa-play *,html[data-fx="off"] .fa-play *::before{animation:none!important}
 
-/* The table look: False Alibi wears a leaf green at the top and the foot (table.css). */
-body.f-std{--f-band:#2F471F}
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Special Elite";src:url("/fonts/special-elite.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

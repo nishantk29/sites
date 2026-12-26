@@ -1,0 +1,51 @@
+{
+ "id": "sub:S25",
+ "story": [
+  [
+   "The governor’s land",
+   "The station was first called Garretson’s, the old name of the neighborhood. Dongan Hills honors Thomas Dongan, an Irish-born governor of New York who was given 5,100 acres in this area. In 1683 he called New York’s first representative assembly.",
+   [
+    "wiki",
+    "names",
+    "fny"
+   ]
+  ],
+  [
+   "The oldest house",
+   "The Billiou-Stillwell-Perine House stands at 1476 Richmond Road in Dongan Hills. Pierre Billiou, a French Huguenot, built the first part around 1663. The Historic Richmond Town museum says it is the oldest building left on Staten Island.",
+   [
+    "perine",
+    "fd"
+   ]
+  ],
+  [
+   "An odd station house",
+   "There is a brick station house on the side for trains to St. George. It sits up at platform level, which is unusual on this line. The tracks here were separated from the streets in 1933.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Dongan Hills station",
+   "https://en.wikipedia.org/wiki/Dongan_Hills_station"
+  ],
+  "names": [
+   "Forgotten New York, The names of the neighborhoods of Staten Island",
+   "https://forgotten-ny.com/2022/03/the-names-of-the-neighborhoods-of-staten-island"
+  ],
+  "fny": [
+   "Forgotten New York, Stations of the Staten Island Railway, part 2",
+   "https://forgotten-ny.com/?p=24839"
+  ],
+  "fd": [
+   "Forgotten New York, Dongan Hills to Clifton",
+   "https://forgotten-ny.com/?p=99489"
+  ],
+  "perine": [
+   "Historic Richmond Town, Billiou-Stillwell-Perine House",
+   "https://www.historicrichmondtown.org/perinehouse"
+  ]
+ }
+}

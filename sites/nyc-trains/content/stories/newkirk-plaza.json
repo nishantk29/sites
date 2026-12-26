@@ -1,0 +1,55 @@
+{
+ "id": "sub:D31",
+ "story": [
+  [
+   "Shops over the tracks",
+   "The stores of Newkirk Plaza face a walkway built above the trains. When the tracks were sunk below the street, stores and apartments went up along both sides. Some people call it the oldest outdoor shopping mall in the country.",
+   [
+    "fny",
+    "cb14",
+    "wiki"
+   ]
+  ],
+  [
+   "Digging the trench",
+   "Trains used to run at street level here, across the roads. The state agreed to change that in 1903. From 1904 to 1908, crews put this part of the line in an open trench and raised other parts onto a bank. A plaque on the station house tells the story.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "The name",
+   "The Nieukercke family came from the Netherlands to the colonies in 1659. Newkirk Avenue was later built through their farm. In Dutch the name means new church. The stop was called Newkirk Avenue until August 2011, when it was renamed for the plaza.",
+   [
+    "fny",
+    "wiki"
+   ]
+  ],
+  [
+   "The skylight",
+   "Look up in the station house to see Transit Skylight, made by David Wilson in 1988. It looks like stained glass, but the panes are plastic. That let him draw lines that glass would not allow, ending in the middle of a color.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "fny": [
+   "Forgotten New York, Newkirk Plaza",
+   "https://forgotten-ny.com/2013/03/newkirk-plaza-midwood-park"
+  ],
+  "cb14": [
+   "Brooklyn Community Board 14, Newkirk Plaza",
+   "https://cb14brooklyn.com/newkirk-plaza-video"
+  ],
+  "wiki": [
+   "Wikipedia, Newkirk Plaza station",
+   "https://en.wikipedia.org/wiki/Newkirk_Plaza_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Transit Skylight",
+   "https://mta.info/agency/arts-design/collection/transit-skylight"
+  ]
+ }
+}

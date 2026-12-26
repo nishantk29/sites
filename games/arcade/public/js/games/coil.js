@@ -1,9 +1,18 @@
 // Coil: a growing line eats pellets. 300 seeded levels: a pellet goal, rising speed, walls of blocks from level 3,
 // gold pellets from level 5 and wrapped edges on every third level from 12. Original code and art.
 import { W, H, PAL, rng, label, levelSeed } from '../engine.js';
+import { scene, shade, dot, block, ball as drawBall, effects } from '../look.js';
 
 export const meta = {
-  id: 'coil', name: 'Coil', accent: PAL.pine,
+  id: 'coil', name: 'Coil', accent: PAL.pine, field: '#143A30',
+  peek: { focus: (g) => g.state.body[1].y * CELL, play: (g) => {
+    const s = g.state;
+    for (let i = 0; i < 1400 && !g.over && s.eaten < 5; i++) {
+      const h = s.body[0], p = s.pellet, dx = p.x - h.x, dy = p.y - h.y;
+      if (dx && (s.dir === 'up' || s.dir === 'down')) { if (!dy || (dy > 0) !== (s.dir === 'down')) g.act(dx > 0 ? 'right' : 'left', true); } else if (dy && (!dx || (dx > 0) !== (s.dir === 'right'))) g.act(dy > 0 ? 'down' : 'up', true);
+      g.step();
+    }
+  } },
   how: ['Swipe, or use the buttons, to turn.', 'Eat the number of pellets the level asks for. Gold pellets are worth more and fade fast.', 'Do not touch your own line or a block. A solid border ends the run at the edge; on wrap levels (no border) the edge joins the far side.'],
   keyHelp: 'Keys: the arrow keys turn.',
   levels: true,
@@ -124,7 +133,9 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
   const g = { score: 0, over: false, best, level, cleared: false, stars: 0, goal: spec.goal };
   const s = newCoil(rand, spec.blocks);
   s.gold = spec.gold;
-  let queue = [], tick = 0, flash = 0, deathFlash = 0, swipe = null, moves = 0;
+  let queue = [], tick = 0, gone = null, swipe = null, moves = 0;
+  const fx = g.fx = effects(calm);
+  const period = () => Math.max(4, spec.slow - Math.floor(s.eaten / 5));
   g.info = () => `Level ${level}  Pellets ${s.eaten}/${spec.goal}${wrap ? '  Wrap' : ''}`;
   const turn = (d) => { const last = queue.length ? queue[queue.length - 1] : s.dir; if (d !== last && !opposite(d, last) && queue.length < 2) queue.push(d); };
   g.act = (name, down) => { if (down && DIRS[name]) turn(name); };
@@ -136,32 +147,57 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
     } else if (phase === 'up') swipe = null;
   };
   g.step = () => {
-    if (g.over) { if (deathFlash > 0) deathFlash--; return; }
-    if (flash > 0) flash--;
-    if (++tick < Math.max(4, spec.slow - Math.floor(s.eaten / 5))) return;
+    if (g.over) return;
+    if (++tick < period()) return;
     tick = 0; moves++;
+    const end = s.body[s.body.length - 1], long = s.body.length;
     const ev = advance(s, queue.shift(), wrap, rand);
-    if (ev === 'eat') { g.score += 10; flash = 5; sfx.blip(660, 0.05); if (s.eaten >= spec.goal) { g.cleared = true; g.over = true; g.stars = starsFor(moves, spec.goal); g.score += g.stars * 50; } }
-    else if (ev === 'bonus') { g.score += 50; flash = 5; sfx.blip(990, 0.1, 'triangle'); }
-    else if (ev === 'die') { g.over = true; deathFlash = calm ? 0 : 20; sfx.blip(120, 0.3, 'sawtooth'); }
+    gone = s.body.length > long || ev === 'die' ? null : end; // the cell the tail is leaving
+    const mx = s.body[0].x * CELL + 10, my = s.body[0].y * CELL + 10;
+    if (ev === 'eat') { g.score += 10; fx.burst(mx, my, PAL.clay, 8, 2.6); fx.ring(mx, my, PAL.clay, 24); sfx.blip(660, 0.05); if (s.eaten >= spec.goal) { g.cleared = true; g.over = true; g.stars = starsFor(moves, spec.goal); g.score += g.stars * 50; } }
+    else if (ev === 'bonus') { g.score += 50; fx.burst(mx, my, PAL.barley, 14, 3.4); fx.ring(mx, my, PAL.barley, 34); sfx.blip(990, 0.1, 'triangle'); }
+    else if (ev === 'die') { g.over = true; fx.burst(mx, my, PAL.paper, 16, 4); fx.jolt(10); sfx.blip(120, 0.3, 'sawtooth'); }
   };
-  g.draw = (c) => {
-    c.fillStyle = PAL.ink; c.fillRect(0, 0, W, H);
-    c.strokeStyle = 'rgba(244,239,230,.06)'; c.lineWidth = 1;
-    for (let x = 1; x < COLS; x++) { c.beginPath(); c.moveTo(x * CELL + 0.5, 0); c.lineTo(x * CELL + 0.5, H); c.stroke(); }
-    for (let y = 1; y < ROWS; y++) { c.beginPath(); c.moveTo(0, y * CELL + 0.5); c.lineTo(W, y * CELL + 0.5); c.stroke(); }
-    if (!wrap) { c.strokeStyle = PAL.iron; c.lineWidth = 2; c.strokeRect(1, 1, W - 2, H - 2); }
-    c.fillStyle = '#4a4740';
-    for (const b of s.blocks) { const [x, y] = b.split(',').map(Number); c.fillRect(x * CELL + 1, y * CELL + 1, CELL - 2, CELL - 2); }
-    if (s.pellet) { c.fillStyle = PAL.clay; c.beginPath(); c.arc(s.pellet.x * CELL + 10, s.pellet.y * CELL + 10, 6, 0, 7); c.fill(); }
-    if (s.bonus) { c.fillStyle = PAL.barley; c.globalAlpha = s.bonus.t < 25 && s.bonus.t % 6 < 3 ? 0.4 : 1; c.beginPath(); c.arc(s.bonus.x * CELL + 10, s.bonus.y * CELL + 10, 8, 0, 7); c.fill(); c.globalAlpha = 1; }
-    s.body.forEach((p, i) => {
-      c.fillStyle = i === 0 ? (flash > 0 ? PAL.paper : PAL.pine) : PAL.pine;
-      c.globalAlpha = i === 0 ? 1 : Math.max(0.45, 1 - i / (s.body.length + 6));
-      c.fillRect(p.x * CELL + 2, p.y * CELL + 2, CELL - 4, CELL - 4);
+  // The line is one smooth ribbon: its head slides into the newest cell while its tail leaves the last one.
+  const LOOK = { up: -Math.PI / 2, down: Math.PI / 2, left: Math.PI, right: 0 };
+  const ribbon = (c, t) => {
+    const skin = s.dead ? PAL.iron : PAL.pine; // a line that hit something goes grey
+    const at = (p) => [p.x * CELL + 10, p.y * CELL + 10], near = (a, b) => Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) <= CELL + 1;
+    const mid = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+    const p = s.body.map(at), runs = [];
+    const head = near(p[1], p[0]) ? mid(p[1], p[0], t) : p[0];
+    const all = [head, ...p.slice(1)];
+    if (gone && near(at(gone), p[p.length - 1])) all.push(mid(at(gone), p[p.length - 1], t));
+    // the line breaks where it wraps round an edge
+    all.forEach((q, i) => { if (i === 0 || !near(all[i - 1], q)) runs.push([]); runs[runs.length - 1].push(q); });
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    for (const [dy, width, color] of [[2.5, 16, shade(skin, -0.45)], [0, 15, skin], [-3.5, 3, shade(skin, 0.4)]]) {
+      c.strokeStyle = color; c.lineWidth = width; c.beginPath();
+      for (const r of runs) { c.moveTo(r[0][0], r[0][1] + dy); if (r.length === 1) c.lineTo(r[0][0] + 0.1, r[0][1] + dy); for (const q of r.slice(1)) c.lineTo(q[0], q[1] + dy); }
+      c.stroke();
+    }
+    c.save(); c.translate(head[0], head[1]); c.rotate(LOOK[s.dir]);
+    c.fillStyle = shade(skin, 0.18); dot(c, 1, 0, 9);
+    c.fillStyle = '#FFFFFF'; dot(c, 4, -4, 3.2); dot(c, 4, 4, 3.2);
+    c.fillStyle = PAL.ink; dot(c, 5.2, -4, 1.7); dot(c, 5.2, 4, 1.7);
+    c.restore();
+  };
+  let beat = 0;
+  g.draw = (c, part = 1) => {
+    scene(c, wrap ? 'coil-wrap' : 'coil', (k) => {
+      k.fillStyle = meta.field; k.fillRect(0, 0, W, H);
+      k.fillStyle = shade(meta.field, 0.055);
+      for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if ((x + y) % 2) k.fillRect(x * CELL, y * CELL, CELL, CELL);
+      if (!wrap) { k.strokeStyle = shade(PAL.pine, -0.25); k.lineWidth = 6; k.strokeRect(0, 0, W, H); }
     });
-    c.globalAlpha = 1;
-    if (deathFlash > 0) { c.fillStyle = `rgba(244,239,230,${deathFlash / 40})`; c.fillRect(0, 0, W, H); }
+    c.save(); fx.shift(c);
+    for (const b of s.blocks) { const [x, y] = b.split(',').map(Number); block(c, x * CELL + 0.5, y * CELL + 0.5, CELL - 1, CELL - 1, '#7E8C86'); }
+    const swell = calm ? 0 : Math.sin(++beat / 14) * 0.7;
+    if (s.pellet) { c.save(); c.translate(s.pellet.x * CELL + 10, s.pellet.y * CELL + 10); c.scale(1 + swell * 0.08, 1 + swell * 0.08); drawBall(c, 0, 0, 7.5, PAL.clay); c.fillStyle = PAL.pine; c.beginPath(); c.ellipse(3, -8, 4, 2, -0.6, 0, 7); c.fill(); c.restore(); }
+    if (s.bonus) { c.globalAlpha = s.bonus.t < 25 && s.bonus.t % 6 < 3 ? 0.4 : 1; drawBall(c, s.bonus.x * CELL + 10, s.bonus.y * CELL + 10, 9 + swell * 0.6, PAL.barley); c.globalAlpha = 1; }
+    ribbon(c, calm || s.dead ? 1 : Math.min(1, (tick + part) / period()));
+    fx.draw(c);
+    c.restore();
   };
   g.state = s;
   return g;

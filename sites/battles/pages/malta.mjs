@@ -25,16 +25,25 @@ page({
   <p id="news">The fleet rounds the island</p>
 </div></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A wall painting of Malta’s Grand Harbour seen from above, with forts, camps, armies and galleys that move. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A wall painting of the siege, seen from among the men around Malta’s Grand Harbour, with forts, camps, armies and galleys that move. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving picture. The siege is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 10</p>
   <h2 id="title">The fleet arrives</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>May to September 1565.</strong> The island of Malta, in the middle of the Mediterranean.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--red"></i><span><strong>Red or black with a white cross:</strong> the Knights of St John and their soldiers, perhaps 6,000 to 8,500 men.</span></li>
+      <li><i class="k k--blue"></i><span><strong>Blue and gold:</strong> the Ottoman army and fleet, perhaps 22,000 to 40,000 men.</span></li>
+    </ul>
+    <p class="opening__why">Malta guards the sea road to the western Mediterranean. If it falls, the Ottomans can sail on.</p>
+  </div>
   <dl class="lesson">
     <div><dt>The Knights want</dt><dd id="knights">Draw everyone inside the walls.</dd></div><div><dt>Mustafa wants</dt><dd id="ottomans">Land, and take the harbour.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> little Fort St Elmo. The Ottomans expect to take it in days, and it holds for weeks.</p>
   <p class="lesson__why" id="why">De Valette had perhaps 500 knights and 6,000 to 8,000 soldiers and Maltese militia. He drew them and the farm families inside the forts.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: hold your strongest points as long as you can, until help arrives.</p>
@@ -62,8 +71,10 @@ page({
 <div class="prose">
 <aside class="prose__side">
 <h2>Reading the picture</h2>
+<p>You go around the harbour close to the men, first with one side and then with the other. Press Farther a few times to rise above it all and see the whole harbour, with its places named and north at the top.</p>
 <p>One figure stands for about <span id="scale">50</span> men, one galley for about five ships, and one small boat for about four. A few small groups, such as the riders from Mdina, are drawn with extra figures so you can see them.</p>
-<p>Men, ships and walls are drawn much larger than life, and the hills about two and a half times too steep. North is at the top.</p>
+<p>People at work in the camps and towns, gun crews and oxen are there for life and stand for no number.</p>
+<p>Men, ships and walls are drawn much larger than life, and the hills about two and a half times too steep.</p>
 <ul class="key">
   <li><i class="k k--blue"></i><span>Blue coats and tall white caps: janissaries, the Sultan’s household infantry</span></li>
   <li><i class="k k--gold"></i><span>Gold and green: other Ottoman soldiers</span></li>
@@ -114,8 +125,9 @@ page({
 <h2>About the art</h2>
 <ul class="points">
   <li><strong>The painter.</strong> Between 1576 and 1581, 11 to 16 years after the siege, the Italian painter Matteo Perez d’Aleccio painted it around the walls of the council hall in the Grand Master’s palace in Valletta.</li>
-  <li><strong>This picture.</strong> This picture is new work in that manner: a high view over the harbour, brown brush outlines, and the few colours that hold on lime plaster. It does not copy any of his scenes.</li>
-  <li><strong>The edges.</strong> At the edges the paint stops and you see bare plaster, with the red chalk drawing and squared lines a painter would work from.</li>
+  <li><strong>This picture.</strong> This picture is new work in that manner, with brown brush outlines and the few colours that hold on lime plaster. He looked down on the harbour from high up, and here you go in among the men. It does not copy any of his scenes.</li>
+  <li><strong>The edges.</strong> From high up you can see where the paint stops. Past it is bare plaster, with the red chalk drawing and squared lines a painter would work from.</li>
+  <li><strong>The star of stone.</strong> While Fort St Elmo holds out the picture changes to cut marble and brass, which is our own design too. It shows two nights of about four weeks. The brass is not a real repair. It stands for the men the boats brought.</li>
   <li><strong>The winners’ picture.</strong> His paintings were made for the winners. No Ottoman picture of the siege is used here, and the Ottoman side of the story is known mostly from orders and registers kept in Istanbul.</li>
 </ul>
 <h2>Sources</h2>

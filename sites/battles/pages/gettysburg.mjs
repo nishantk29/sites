@@ -12,18 +12,27 @@ page({
   preload: '/fonts/besley-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Gettysburg</h1><p>1 to 3 July 1863, Pennsylvania. The strategy: use the ground.</p><p class="hour" id="hour">1 July, 5 am</p></div>
+<div class="title"><h1>Gettysburg</h1><p>1 to 3 July 1863, Pennsylvania, United States. The strategy: use the ground.</p><p class="hour" id="hour">1 July, 5 am</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A hand-coloured print of the hills, farms and roads round Gettysburg, seen from above. Two armies move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A hand-coloured print of the hills, farms and roads round Gettysburg, seen from among the soldiers. Two armies fight across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving print. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 10</p>
   <h2 id="title">A war over slavery</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>1 to 3 July 1863.</strong> A crossroads town in Pennsylvania, in the United States, ringed by low ridges.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--union"></i><span><strong>Blue:</strong> the Union army under Meade, 83,000 to 94,000 men.</span></li>
+      <li><i class="k k--confederate"></i><span><strong>Red:</strong> Lee’s Confederate army, 69,000 to 75,000 men.</span></li>
+    </ul>
+    <p class="opening__why">Lee is trying to win the war on Northern ground. It is his last invasion of the North.</p>
+  </div>
   <dl class="lesson">
     <div><dt>The Union wants</dt><dd id="union">Meet Lee’s army before it goes deeper into the North.</dd></div><div><dt>The Confederacy wants</dt><dd id="confederacy">Take the war north, and win on Northern ground.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> the ridges. Whoever holds the high ground each day decides who has to attack uphill.</p>
   <p class="lesson__why" id="why">Lee had marched into Pennsylvania. Neither side had picked this town for a battle.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: take the high ground, and make the enemy cross open fields to reach you.</p>
@@ -52,10 +61,10 @@ page({
 <aside class="prose__side">
 <h2>Reading the picture</h2>
 <p>One soldier stands for about <span id="scale">100</span>, and one cannon for about six.</p>
-<p>A grey figure lying down stands for 100 soldiers killed, wounded, captured or missing. Most were not killed. North is at the top.</p>
+<p>A figure lying down stands for 100 soldiers killed, wounded, captured or missing. Most were not killed. In the wide view they are grey, and north is at the top.</p>
 <ul class="key">
   <li><i class="k k--union"></i><span>Blue: the Union, the army of the United States, under Meade</span></li>
-  <li><i class="k k--confederate"></i><span>Red: the Confederates, under Lee</span></li>
+  <li><i class="k k--confederate"></i><span>Red: the Confederates, under Lee. Up close many wear grey or brown, as they did, with a red blanket roll.</span></li>
   <li><i class="k k--down"></i><span>Grey: soldiers lost</span></li>
 </ul>
 <p>The hills are the real ones, from survey measurements, but drawn seven times too tall.</p>
@@ -101,6 +110,7 @@ page({
 <ul class="points">
   <li><strong>What it is.</strong> This is new work in the manner of a hand-coloured lithograph, a print drawn in greasy crayon on stone and tinted with watercolour. It belongs to the same year as the battle.</li>
   <li><strong>The prints of 1863.</strong> <a href="https://www.metmuseum.org/art/collection/search/420770">Currier &amp; Ives of New York</a> sold a Gettysburg print in 1863. John Bachelder spent 84 days walking the field that summer and autumn, then published <a href="https://www.loc.gov/item/2007630422">a bird’s-eye view of all three days</a>, with every hill, wood and fence. The raised ground, the blue and red troops and the lettering here follow that idea.</li>
+  <li><strong>The quilt.</strong> For Pickett’s Charge the picture changes to a pieced quilt. That is our own design. Its folds open ahead of the men so you feel how far they had to walk. The real field rolls a little and lay open to view.</li>
   <li><strong>What was left out.</strong> Those prints were made for Northern buyers and turned the battle into a glorious scene. We have kept the look and left out the glory. The Confederate flags are plain red cloth.</li>
   <li><strong>The lettering.</strong> The headings are set in Besley, based on the Clarendon type first cut in 1845 and <a href="https://rrk.finearts.utexas.edu/woodtype/antique">hugely popular with printers</a> by the 1860s.</li>
 </ul>

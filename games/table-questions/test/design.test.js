@@ -1,4 +1,4 @@
-// Enforces the hub look (AGENTS.md design rules) for this game: tokens, Geist only, three button looks,
+// Enforces the hub look (AGENTS.md design rules) for this game: tokens, Rubik only, three button looks,
 // no pills/gradients/blur, contrast in light and dark, motion, 44px taps, and a fresh offline cache.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -34,20 +34,21 @@ test(':root sets the five per-game variables, plus only the hub extras', () => {
   const allowed = new Set(['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink', '--f-line', '--muted', '--paper-2', '--wash', '--f-danger']);
   for (const k of Object.keys(light)) assert.ok(allowed.has(k), `unexpected ${k}`);
   assert.equal(light['--f-line'], light['--f-ink'], 'outline colour is the ink');
-  assert.match(light['--f-display-font'], /^"Geist"/);
+  assert.match(light['--f-display-font'], /^"Patrick Hand","Rubik"/);
   assert.equal(light['--f-bg'], '#EFE9F9');
   assert.equal(dark['--f-bg'], '#140B20');
 });
 
-test('Geist only: no other face named, controls inherit the font', () => {
-  assert.doesNotMatch(everyCss + app, /Rubik|Cinzel|Limelight|Alegreya|Arial|Helvetica|Georgia|monospace|@font-face/i);
-  assert.doesNotMatch(read('public/sw.js'), /rubik/i);
+test('Rubik and the game title face: no other face named, controls inherit the font', () => {
+  assert.deepEqual([...everyCss.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]).filter((f) => !/^(Rubik|Instrument Serif)$/.test(f)), ['Patrick Hand']);
+  assert.doesNotMatch((css + app).replace(/@font-face\{[^}]*\}|"Patrick Hand",/g, ''), /Geist|Cinzel|Limelight|Alegreya|Arial|Helvetica|Georgia|monospace|@font-face/i);
+  assert.doesNotMatch(read('public/sw.js'), /geist/i);
   assert.match(css, /button,input,select,textarea,fieldset,summary\{font-family:inherit\}/);
   assert.match(css, /\.field-input\{[^}]*var\(--f-ui-font\)/);
   assert.match(css, /html\{[^}]*font-synthesis:none/);
 });
 
-test('UI strings use plain ASCII (every glyph exists in Geist) and no emoji', () => {
+test('UI strings use plain ASCII (every glyph exists in Rubik) and no emoji', () => {
   const ui = `${html}\n${app}\n${online}`;
   const odd = [...ui].filter((ch) => ch.charCodeAt(0) > 126 && ch !== '’');
   assert.deepEqual(odd, []);
@@ -140,9 +141,19 @@ test('theme-color and manifest use the paper colours', () => {
   assert.match(read('public/manifest.webmanifest'), /"background_color": "#EFE9F9"/);
 });
 
-test('sw.js keeps the build-time placeholder (stamped on deploy) and names the Geist font', () => {
+test('sw.js keeps the build-time placeholder (stamped on deploy) and names the Rubik font', () => {
   const sw = read('public/sw.js');
   assert.match(sw, /^const VERSION = 'dev';$/m);
-  assert.match(sw, /'\/fonts\/geist-var\.woff2'/);
-  assert.ok(readdirSync('public/fonts').includes('geist-var.woff2'));
+  assert.match(sw, /'\/fonts\/rubik-var\.woff2'/);
+  assert.ok(readdirSync('public/fonts').includes('rubik-var.woff2'));
+});
+
+test('each level has its own card colour with readable ink, and its own picture', () => {
+  const art = read('public/js/art.js');
+  for (const level of ['warmup', 'stories', 'deeper', 'silly']) {
+    const m = css.match(new RegExp(`\\.qcard\\[data-level="${level}"\\]\\{background:(#[0-9A-F]{6})\\}`));
+    assert.ok(m, level);
+    assert.ok(ratio(light['--f-on-accent'], m[1]) >= 4.5, level);
+    assert.match(art, new RegExp(`\\b${level}: `));
+  }
 });

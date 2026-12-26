@@ -1,0 +1,58 @@
+{
+ "id": "sub:H01",
+ "story": [
+  [
+   "Built for the races",
+   "This station opened on September 14, 1959, the same day as the rebuilt racetrack next door. The track’s owners built it for $1 million. For years it was open mainly on days when there were horse races.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The Aqueduct Special",
+   "On race days special trains ran here from a lower platform at 42nd Street. The first fare was 50 cents, and the turnstiles were changed to take half-dollar coins. More than 340,000 people rode in the first year. The last special ran in October 1981.",
+   [
+    "mta"
+   ]
+  ],
+  [
+   "One way only",
+   "Only trains toward Manhattan stop here. The station has no platform for trains going the other way. No other station in the subway works like this. After a $15 million rebuild, it began opening all day and night in August 2013, with a covered bridge to the casino.",
+   [
+    "mta",
+    "qns",
+    "wiki"
+   ]
+  ],
+  [
+   "The last race",
+   "Horses first raced at Aqueduct on September 27, 1894. The track closed after the races on June 28, 2026, and racing moved to the new Belmont Park.",
+   [
+    "track",
+    "mta2"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Aqueduct Racetrack station",
+   "https://en.wikipedia.org/wiki/Aqueduct_Racetrack_station"
+  ],
+  "mta": [
+   "MTA press release, the final Aqueduct racing day, 2026",
+   "https://www.mta.info/press-release/and-its-mta-new-york-racing-association-celebrate-aqueduct-racetrack-ride-final"
+  ],
+  "mta2": [
+   "MTA press release, the final Aqueduct racing day, 2026",
+   "https://www.mta.info/press-release/and-its-mta-new-york-racing-association-celebrate-aqueduct-racetrack-ride-final"
+  ],
+  "qns": [
+   "QNS, casino welcomes full-time subway stop, August 2013",
+   "https://qns.com/2013/08/resorts-world-casino-welcomes-full-time-subway-stop/"
+  ],
+  "track": [
+   "Wikipedia, Aqueduct Racetrack",
+   "https://en.wikipedia.org/wiki/Aqueduct_Racetrack"
+  ]
+ }
+}

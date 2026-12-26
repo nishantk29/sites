@@ -1,0 +1,61 @@
+{
+ "id": "sub:Q05",
+ "story": [
+  [
+   "An idea from 1929",
+   "The first plan for a Second Avenue subway came out in 1929. This station opened on January 1, 2017, along with new stops at 72nd and 86th Streets. It is the end of the Q for now. The plan is to carry the line north to 125th Street.",
+   [
+    "mta"
+   ]
+  ],
+  [
+   "The unused tunnel",
+   "Workers dug parts of a Second Avenue subway in the 1970s, but the city ran short of money and gave up. One piece they left behind was a tunnel from 99th to 105th Street. It was repaired and joined to the tracks north of this station.",
+   [
+    "wsp",
+    "nut"
+   ]
+  ],
+  [
+   "Where the digger started",
+   "Before it was a station, this space was a launch pit about 800 feet long. A 200-ton tunnel boring machine was put together in it. In 2010, the machine set off south from 92nd Street, cutting through rock toward 63rd Street.",
+   [
+    "skan",
+    "nyt"
+   ]
+  ],
+  [
+   "Blue wind",
+   "Artist Sarah Sze covered the walls with “Blueprint for a Landscape.” Her drawings are part of about 4,300 porcelain tiles. Birds, trees, scaffolding and sheets of paper look as if a strong wind has caught them.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "mta": [
+   "MTA, Second Avenue Subway Phase 1",
+   "https://www.mta.info/project/second-avenue-subway-phase-1"
+  ],
+  "wsp": [
+   "WSP, New York opens its Second Avenue subway",
+   "https://www.wsp.com/en-us/insights/new-york-opens-its-second-avenue-subway"
+  ],
+  "nut": [
+   "The SubwayNut, 96 Street-Second Avenue",
+   "https://subwaynut.com/second_ave_subway/96_street/index.php"
+  ],
+  "skan": [
+   "Skanska USA, Grand opening of Second Avenue Subway",
+   "https://www.skanska.com/us/en/media/press-releases/2017/skanska-usa-celebrates-grand-opening-of-second-avenue-subway"
+  ],
+  "nyt": [
+   "New York Times, Milestones in the building of the Second Avenue subway",
+   "http://www.nytimes.com/2017/01/01/nyregion/second-avenue-subway-upper-east-side-manhattan.html"
+  ],
+  "art": [
+   "MTA Arts & Design, Blueprint for a Landscape",
+   "https://www.mta.info/agency/arts-design/collection/blueprint-for-landscape"
+  ]
+ }
+}

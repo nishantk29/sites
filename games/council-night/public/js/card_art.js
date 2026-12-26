@@ -4,7 +4,7 @@
 // No ids are used inside the SVGs, so any number can sit on one page. Playing-card mapping stays in cards.js.
 import { artInner } from './art.js';
 
-const FONT = 'Geist,system-ui,-apple-system,"Segoe UI",sans-serif';
+const FONT = 'Rubik,system-ui,-apple-system,"Segoe UI",sans-serif';
 const C = {
   blue: 'var(--reform-fill,#2F5A8A)', red: 'var(--cabal-fill,#8A1913)', orange: 'var(--orange,#E39A01)',
   cream: 'var(--on-fill,#FFF8EC)', gold: 'var(--gold,#E2B04A)', ink: '#1B1A17', night: '#1B1410',
@@ -49,7 +49,7 @@ const KINDS = {
   aye: () => face({ kind: 'aye', bg: C.orange, ink: C.ink, accent: C.cream, motif: 'aye', kicker: 'BALLOT', title: 'AYE', sub: 'ELECT THIS GOVERNMENT', label: 'Aye ballot' }),
   nay: () => face({ kind: 'nay', bg: C.night, ink: C.orange, accent: C.gold, motif: 'nay', kicker: 'BALLOT', title: 'NAY', sub: 'NOT THIS GOVERNMENT', label: 'Nay ballot' }),
   speaker: () => face({ kind: 'speaker', bg: C.orange, ink: C.ink, accent: C.cream, motif: 'gavel', kicker: 'PLACARD', title: 'THE SPEAKER', sub: 'NOMINATES. PASSES LEFT.', label: 'Speaker placard' }),
-  chancellor: () => face({ kind: 'chancellor', bg: C.cream, ink: C.ink, accent: C.orange, motif: 'seal', kicker: 'PLACARD', title: 'CHANCELLOR', sub: 'ENACTS ONE OF TWO', label: 'Steward placard' }),
+  chancellor: () => face({ kind: 'chancellor', bg: C.cream, ink: C.ink, accent: C.orange, motif: 'seal', kicker: 'PLACARD', title: 'STEWARD', sub: 'ENACTS ONE OF TWO', label: 'Steward placard' }),
   back: () => `<svg xmlns="http://www.w3.org/2000/svg" class="dcard dcard-back" viewBox="0 0 252 352" role="img" aria-label="Card back">`
     + `<rect width="252" height="352" rx="16" ry="15" fill="${C.orange}"/>${rays(C.ink, 0.12)}`
     + `<rect x="10" y="10" width="232" height="332" rx="10" fill="none" stroke="${C.ink}" stroke-width="4"/><rect x="18" y="18" width="216" height="316" rx="6" fill="none" stroke="${C.cream}" stroke-width="2"/>`

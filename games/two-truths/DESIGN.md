@@ -1,6 +1,6 @@
 # Two Truths design
 
-Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px corners, hard offset shadows, Geist for everything. The game keeps its own green as its identity. Uses the family kit (`packages/game-kit`); do not edit `public/family.css` or `public/fonts/geist-var.woff2` here, run `npm run sync-kit` from the repo root.
+Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px corners, hard offset shadows, Rubik for everything. The game keeps its own green as its identity. Uses the family kit (`packages/game-kit`); do not edit `public/family.css` or `public/fonts/rubik-var.woff2` here, run `npm run sync-kit` from the repo root.
 
 ## What this game sets
 
@@ -8,7 +8,7 @@ Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px cor
 | --- | --- |
 | `--f-accent` | `#8A9A2A` (the game's green: the one primary button, the hero/prompt surface, a picked name; never text) |
 | `--f-on-accent` | light `#1B1A17`; dark `#171613` (text on the green) |
-| `--f-display-font` | `"Geist"` |
+| `--f-display-font` | `"Rubik"` |
 | `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`; follows the system colour scheme, no toggle |
 | `--f-line` | the ink (the family outlined button uses it) |
 | `--muted`, `--paper-2`, `--wash` | secondary text, a selected-row ground, a hover wash; both schemes in `public/styles.css` |
@@ -34,7 +34,7 @@ Same look as the Game Night hub: warm paper, ink type, 3px ink outlines, 4px cor
 ## Surfaces and type
 
 - Surfaces: 3px ink border, 4px radius, hard `5px 5px 0` ink shadow, no blur, no gradients.
-- Geist only: 900 tight headings, 700 labels. Every control inherits the font.
+- Rubik only: 900 tight headings, 700 labels. Every control inherits the font.
 - Spacing, type scale and motion tokens come from `family.css`.
 
 ## The one standout moment
@@ -58,3 +58,11 @@ Play on everyone’s phones uses the shared room screens from `packages/rooms` (
 
 Two Truths wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a pine green: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
 
+
+## One card through the round
+
+The olive card holds the prompt, then the clock with the prompt above it, then the prompt again while people vote (left out on a short phone), so what the round is about never leaves the screen. The front page's three cubes stand in its corner (`public/js/art.js`). On an upright phone it runs edge to edge. The final standings open on the winners' blocks, with the full list beside or below.
+
+## Title face (2026-12-25)
+
+Titles use Gochi Hand, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

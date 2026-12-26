@@ -1,6 +1,6 @@
 /* Setup carousel, presets page and the compact secret card. The setup pages sit on the kit ground (--f-bg) and use the
    kit's tokens and button looks (family.css): type scale tokens only, 52px controls, one primary per screen, Back below
-   Next. Geist throughout; the accent is a fill, never text. */
+   Next. Rubik throughout; the accent is a fill, never text. */
 body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim);--hair:var(--f-line);--hair2:var(--f-line);
   --divider:color-mix(in oklab,var(--f-ink) 16%,var(--bg));--divider-strong:color-mix(in oklab,var(--f-ink) 35%,var(--bg));
   --acc:var(--f-accent);--on:var(--f-on-accent);--sheet:#17171c;--ease:cubic-bezier(.2,.8,.2,1);
@@ -35,8 +35,7 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .grp{font-size:var(--f-fs-small);font-weight:600;color:var(--tint);margin:0 0 var(--f-s2)}
 .plist2{display:grid;gap:var(--f-s3)}
 .pchips{display:flex;flex-wrap:wrap;gap:var(--f-s2);list-style:none;padding:0;margin:0}
-.pchip{display:inline-flex;align-items:center;gap:6px;min-height:var(--f-btn-h);padding:0 0 0 5px;border-radius:var(--f-r-field);background:var(--well)}
-.pchip .ini{width:32px;height:32px;border-radius:var(--f-r-round);display:grid;place-items:center;background:var(--f-accent);color:var(--f-on-accent);box-shadow:inset 0 0 0 2px var(--ink);font-size:var(--f-fs-small);font-weight:600}
+.pchip{display:inline-flex;align-items:center;gap:6px;min-height:var(--f-btn-h);padding:0 0 0 var(--f-s3);border-radius:var(--f-r-field);background:var(--well);font-weight:600}
 .pchip .nm{max-width:11ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pchip .tint{display:inline-flex;color:var(--tint)}.pchip svg{width:16px;height:16px}
 .pchip .chx{width:var(--f-btn-h);height:var(--f-btn-h);display:grid;place-items:center;color:var(--tint)}.pchip .chx svg{width:16px;height:16px}
@@ -49,7 +48,7 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .su-add .f-btn{padding:0 var(--f-s4)}
 .su-add .f-btn[disabled]{opacity:.5}
 .su-add:focus-within .f-input{box-shadow:0 0 0 3px var(--ink)}
-.callout{display:flex;align-items:center;gap:var(--f-s2);padding:var(--f-s2) var(--f-s3);border-radius:var(--f-r-field);background:var(--well);font-size:var(--f-fs-small);color:var(--tint);align-self:flex-start}
+.callout{display:flex;align-items:center;gap:var(--f-s2);font-size:var(--f-fs-small);color:var(--tint);align-self:flex-start}
 .callout svg{width:16px;height:16px;flex:none}
 .perr2{padding:var(--f-s2) var(--f-s3);border-radius:var(--f-r-field);background:var(--red-deep);color:var(--ivory);font-size:var(--f-fs-small)}
 .perr2 .fix{color:var(--ivory)}
@@ -125,11 +124,28 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .pre .mix{align-items:center}
 /* grid-mode mark: a flat square, not a pattern */
 .gicon{width:30px;height:30px;border-radius:var(--f-r-inset);background:var(--ink);opacity:.85}
-/* the secret card: top of every play screen, one size for every player and every value */
-.cardslot{display:grid;gap:var(--f-s2);margin-bottom:var(--f-s3)}
-.cardfor{font-weight:600;font-size:var(--f-fs-body);line-height:1.2}
-.cardslot .holdcard{height:168px;margin-top:0}
-.hc-front strong{min-height:0;height:2.2em;font-size:clamp(26px,8vw,34px)}
 /* seat order inside the setup carousel (the list and help styles are in styles.css) */
 .seatsec{display:grid;gap:var(--f-s2)}
 .su .seat-list{background:var(--bg)}
+
+/* The lead: the top bar's colour runs on into the step line and everyone at the table, one card each as names go in. */
+.su-lead{background:#0A4A49;color:#F0FCFA;--ink:#F0FCFA;--tint:#F0FCFA;--f-ink:#F0FCFA;--f-line:rgba(240,252,250,.6);--acc:#F0FCFA;--on:#05292A;--f-wash:rgba(240,252,250,.18);box-shadow:0 0 0 100vmax #0A4A49;clip-path:inset(0 -100vmax)}
+.cast{display:grid;grid-template-columns:repeat(var(--n),minmax(0,4.5rem));justify-content:center;align-items:end;gap:var(--f-s1);padding:var(--f-s2) calc(var(--f-s4) + var(--inset-r)) var(--f-s3) calc(var(--f-s4) + var(--inset-l))}
+.cast .folk{width:100%;max-height:6.5rem}
+.seatsec .seat-list,.su .seat-list{border:0;background:none}
+.seat-row{padding-inline:0}
+@media (min-width:60rem),(orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .su:not(.pg){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:var(--f-s7);min-height:calc(100dvh - 4rem)}
+  .su-lead{grid-row:1 / 3;grid-column:1;display:flex;flex-direction:column;box-shadow:none;clip-path:none}
+  .cast{position:sticky;top:18vh;margin-block:12vh auto;grid-template-columns:repeat(min(var(--n),4),minmax(0,7rem));gap:var(--f-s4);padding:var(--f-s5)}
+  .cast .folk{max-height:none}
+  .viewport,.su:not(.pg) .dock{grid-column:2;width:100%;max-width:36rem}
+  .viewport{padding-top:var(--f-s5)}
+}
+body:has(.su) .f-footer--game{margin-top:0}
+@media (orientation:landscape) and (min-width:40rem) and (max-height:36rem){
+  .cast{top:4.5rem;margin-block:0 auto;grid-template-columns:repeat(min(var(--n),4),minmax(0,4rem));gap:var(--f-s2);padding:var(--f-s2) var(--f-s4)}
+  .su .dock{grid-template-columns:auto minmax(0,1fr)}
+  .su .dock .why{grid-column:1 / -1}
+  .su .dock .f-btn--secondary{order:-1}
+}

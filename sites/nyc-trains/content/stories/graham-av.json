@@ -1,0 +1,56 @@
+{
+ "id": "sub:L11",
+ "story": [
+  [
+   "The name",
+   "Two land dealers of the 1830s, John and James Lorimer Graham, gave this avenue its name. They also gave one to Lorimer Street, two avenues to the west, which has its own stop on the L.",
+   [
+    "novelty",
+    "fny"
+   ]
+  ],
+  [
+   "One street, two flags",
+   "The street signs carry a second name. Around the station, Graham Avenue is also Via Vespucci, for the Italian explorer Amerigo Vespucci. A 1988 city law made that official. Farther south, from Grand Street to Broadway, it is the Avenue of Puerto Rico, named in 1982.",
+   [
+    "law",
+    "fny",
+    "bkreader"
+   ]
+  ],
+  [
+   "The first tiles",
+   "The station opened on June 30, 1924, and still has its first mosaic bands, in greens and blues with peach and yellow edges. Look for the letter G, for Graham. The platforms have no columns.",
+   [
+    "wiki",
+    "nycsw"
+   ]
+  ]
+ ],
+ "sources": {
+  "novelty": [
+   "Novelty Theater, Historic Street Names in North Brooklyn",
+   "https://noveltytheater.net/content/historic-street-names-north-brooklyn-and-beyond"
+  ],
+  "fny": [
+   "Forgotten New York, Graham Avenue, 2010",
+   "https://forgotten-ny.com/2010/01/a-walk-on-graham-avenue"
+  ],
+  "law": [
+   "New York City, Local Law 14 of 1988",
+   "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-222137"
+  ],
+  "bkreader": [
+   "BK Reader, on the Avenue of Puerto Rico signs, 2023",
+   "https://www.bkreader.com/featured-news/investigation-demanded-by-community-into-av-of-puerto-rico-sign-removal-6550582"
+  ],
+  "wiki": [
+   "Wikipedia, Graham Avenue station",
+   "https://en.wikipedia.org/wiki/Graham_Avenue_station"
+  ],
+  "nycsw": [
+   "nycsubway.org, BMT Canarsie Line",
+   "https://nycsubway.org/wiki/BMT_Canarsie_Line"
+  ]
+ }
+}

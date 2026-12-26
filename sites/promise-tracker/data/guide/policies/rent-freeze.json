@@ -1,0 +1,177 @@
+{
+ "id": "rent-freeze",
+ "checked": "2026-12-24",
+ "line": "The mayor cannot freeze a single rent. A nine-member board does it, one year at a time, and the mayor appoints all nine.",
+ "what": {
+  "text": "No rent increase for people in rent-stabilized apartments. It does not touch market-rate rents.",
+  "s": [
+   "order",
+   "housing:rgb"
+  ]
+ },
+ "route": [
+  {
+   "body": "mayor",
+   "does": "Appoints all nine board members. Cannot order a rent level.",
+   "s": [
+    "housing:code"
+   ]
+  },
+  {
+   "body": "rent-board",
+   "does": "Studies owners’ costs and tenants’ incomes, holds hearings and votes, usually in June.",
+   "s": [
+    "housing:process"
+   ]
+  },
+  {
+   "body": "legislature",
+   "does": "Writes the State law that decides which homes are stabilized and what the rules are.",
+   "s": [
+    "housing:hstpa"
+   ]
+  }
+ ],
+ "money": [
+  {
+   "text": "The freeze is not a City spending program. Its cost falls on owners, who get no increase on these leases.",
+   "s": [
+    "order",
+    "suit"
+   ]
+  },
+  {
+   "text": "Owners say their insurance, taxes, water, fuel and repair bills keep rising.",
+   "s": [
+    "suit"
+   ]
+  }
+ ],
+ "now": {
+  "asOf": "2026-12-24",
+  "text": "The board voted on June 25, 2026 for 0% on one-year and two-year leases starting from October 1, 2026 to September 30, 2027. A judge upheld the vote in November. Owners appealed on December 16.",
+  "s": [
+   "order",
+   "appeal"
+  ]
+ },
+ "for": [
+  {
+   "text": "About one million apartments are stabilized, so a freeze reaches many households at once.",
+   "s": [
+    "housing:rgb"
+   ]
+  },
+  {
+   "text": "The mayor’s case is that housing is a necessity and people’s costs have outrun their pay.",
+   "s": [
+    "suit"
+   ]
+  },
+  {
+   "text": "One supporter argues the gap between 0% and 2% is manageable for most owners.",
+   "s": [
+    "podcast"
+   ]
+  }
+ ],
+ "against": [
+  {
+   "text": "Owners say a freeze leaves too little to keep buildings in repair.",
+   "s": [
+    "suit"
+   ]
+  },
+  {
+   "text": "A nonprofit housing operator warns that if costs keep rising with rents frozen, some buildings stop paying for themselves.",
+   "s": [
+    "vital"
+   ]
+  },
+  {
+   "text": "An owners’ group says help should come from public money aimed at tenants who need it, not from a limit on every owner.",
+   "s": [
+    "podcast"
+   ]
+  }
+ ],
+ "unclear": [
+  {
+   "text": "A freeze lasts for one guideline year. Each later year needs a new vote on new data.",
+   "s": [
+    "order",
+    "housing:process"
+   ]
+  },
+  {
+   "text": "The appeal is not decided.",
+   "s": [
+    "appeal"
+   ]
+  }
+ ],
+ "parts": [
+  "housing",
+  "mayor",
+  "courts"
+ ],
+ "sources": {
+  "order": {
+   "title": "2026-27 apartment and loft order number 58",
+   "publisher": "Rent Guidelines Board",
+   "url": "https://rentguidelinesboard.cityofnewyork.us/2026-27-apartment-loft-order-58/",
+   "date": "2026-06-25"
+  },
+  "housing:rgb": {
+   "title": "About the Rent Guidelines Board",
+   "publisher": "Rent Guidelines Board",
+   "url": "https://rentguidelinesboard.cityofnewyork.us/about"
+  },
+  "appeal": {
+   "title": "Landlords appeal court ruling that upheld the rent freeze",
+   "publisher": "amNewYork",
+   "url": "https://www.amny.com/law/landlords-appeal-court-upheld-rent-freeze",
+   "date": "2026-12-16"
+  },
+  "suit": {
+   "title": "Mamdani wins against landlords in New York rent freeze lawsuit",
+   "publisher": "The Guardian",
+   "url": "https://www.theguardian.com/us-news/2026/nov/25/new-york-judge-upholds-mamdani-rent-freeze",
+   "date": "2026-11-25"
+  },
+  "podcast": {
+   "title": "Will a rent freeze fix NYC or make it worse? (debate)",
+   "publisher": "The Journal",
+   "url": "https://pod.wave.co/podcast/the-journal/will-a-rent-freeze-fix-nyc-or-make-it-worse",
+   "date": "2026-09-27"
+  },
+  "vital": {
+   "title": "After the rent freeze (discussion)",
+   "publisher": "Vital City",
+   "url": "https://www.vitalcitynyc.org/mamdani-rent-freeze-conversation",
+   "date": "2026-06-26"
+  },
+  "housing:process": {
+   "title": "How the rent guidelines are decided",
+   "publisher": "Rent Guidelines Board",
+   "url": "https://rentguidelinesboard.cityofnewyork.us/rent-guidelines/explanation-of-the-rent-guidelines-process"
+  },
+  "housing:code": {
+   "title": "Administrative Code, section 26-510: the Rent Guidelines Board",
+   "publisher": "American Legal Publishing",
+   "url": "https://codelibrary.amlegal.com/codes/newyorkcity/latest/NYCadmin/0-0-0-235021"
+  },
+  "housing:hstpa": {
+   "title": "Housing NYC: rents, markets and trends 2026",
+   "publisher": "Rent Guidelines Board",
+   "url": "https://rentguidelinesboard.cityofnewyork.us/wp-content/uploads/2026/12/HNYC-2026.pdf",
+   "date": "2026-12-08"
+  }
+ },
+ "trial": {
+  "text": "The board froze one-year leases under an earlier mayor, during the pandemic and in a year when owners’ costs had fallen.",
+  "s": [
+   "vital"
+  ]
+ }
+}

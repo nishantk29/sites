@@ -1,0 +1,35 @@
+export default {
+  slug: 'thermometer',
+  name: 'a room thermometer',
+  title: 'Room thermometer',
+  group: 'smarthome',
+  categories: ['Thermometer / hygrometer'],
+  label: 'A small digital room thermometer pulled apart from front to back: front with its display, circuit board with an antenna, a chip and a tiny sensor, coin battery, and the back with air slots.',
+  lead: 'One chip smaller than a fingernail feels both the heat and the damp in the air. It takes a reading every few seconds and sleeps in between, so a coin battery can last for months.',
+  steps: [
+    ['Display', 'Shows the temperature and the relative humidity. That second number is how much water the air holds, compared with the most it could hold at that temperature.'],
+    ['Sensor', 'Damp air soaks into a thin film between two metal layers and changes how much charge they hold. A part beside it measures the heat. The hole lets the air in.'],
+    ['Chip and antenna', 'Turns the readings into numbers, and in a smart one sends them by radio to a phone or a hub.'],
+    ['Battery', 'A coin cell. Keep it away from small children. A swallowed one can burn through the throat in two hours, so go to the emergency room at once.'],
+    ['Back', 'Slots let the air of the room move through. Without them it would only measure its own case.'],
+  ],
+  wrong: 'If the number seems off',
+  fixes: [
+    ['It reads too warm', 'Move it out of the sun and away from lamps, vents and outside walls. Give it half an hour before you look again.', 5],
+    ['You doubt the humidity', 'Seal it in a bag with a bottle cap of damp table salt, not touching it, for 12 hours. It should read about 75 percent. The difference is its error.', 2],
+    ['The display is faint or blank', 'Change the battery, plus side the way the mark shows. Cold also makes a display slow and pale, and that goes away when it warms up.', 4],
+  ],
+  history: [
+    ['1714', 'Daniel Fahrenheit made two thermometers that agreed with each other, which nobody had managed. Mercury was the trick.'],
+    ['1742', 'Anders Celsius proposed a scale of 100 steps between freezing and boiling. His ran backward, with boiling at 0.'],
+    ['1783', 'Horace Benedict de Saussure measured humidity with a hair, which gets longer in damp air and moves a pointer.'],
+  ],
+  others: 'A dial thermometer has a coil of two metals that bends as it warms. In winter, 30 to 40 percent humidity is a good range for a house. Much more, and water runs down cold windows.',
+  sources: [
+    ['All About Circuits: how humidity sensors work', 'https://www.allaboutcircuits.com/technical-articles/mems-ic-capacitive-humidity-sensor-basics/'],
+    ['NDSU: humidity at home and the salt test', 'https://www.ndsu.edu/agriculture/node/11090'],
+    ['Poison Control: button batteries', 'https://www.poison.org/articles/button-batteries'],
+    ['American Physical Society: Fahrenheit', 'https://www.aps.org/apsnews/2022/05/fahrenheit-birth-precision-thermometry'],
+    ['Wikipedia: hygrometer', 'https://en.wikipedia.org/wiki/Hygrometer'],
+  ],
+};

@@ -1,0 +1,50 @@
+{
+ "id": "sub:A18",
+ "story": [
+  [
+   "Stacked platforms",
+   "Buildings stand on only one side of Central Park West, because the park is on the other. The builders put the four tracks on two levels, with both platforms on the west side. Uptown trains use the top level and downtown trains the bottom. The station opened on September 10, 1932.",
+   [
+    "museum",
+    "wiki"
+   ]
+  ],
+  [
+   "The sinking track",
+   "From the upper platform, look at the uptown express track. It slopes down to the lower level here. The tracks are changing places, so that all four can run side by side again at 110th Street.",
+   [
+    "museum",
+    "wiki"
+   ]
+  ],
+  [
+   "One way out",
+   "The station once had three exits and now has one. Stairs also led to 102nd Street and to 104th Street, with their own turnstiles. The 104th Street end was shut by 1940. New tile and closed doorways show where the exits were.",
+   [
+    "wiki",
+    "reporter"
+   ]
+  ],
+  [
+   "Another subway below",
+   "A different subway line crosses under the north end of this station. It carries trains to Lenox Avenue, beneath Central Park. A small brick building at 104th Street, beside the park, holds one of that line’s emergency exits.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "museum": [
+   "New York Transit Museum, Deep Dive: The IND 8th Avenue Lines, 2026",
+   "https://www.nytransitmuseum.org/wp-content/uploads/2026/03/DEEP-DIVE-REVISED-IND-100-years-3-22-26.pdf"
+  ],
+  "wiki": [
+   "Wikipedia, 103rd Street station (IND Eighth Avenue Line)",
+   "https://en.wikipedia.org/wiki/103rd_Street_station_(IND_Eighth_Avenue_Line)"
+  ],
+  "reporter": [
+   "Station Reporter, C Train",
+   "https://web.archive.org/web/20130313005345/http:/www.stationreporter.net/ctrain.htm"
+  ]
+ }
+}

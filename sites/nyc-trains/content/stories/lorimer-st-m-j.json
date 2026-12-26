@@ -1,0 +1,72 @@
+{
+ "id": "sub:M13",
+ "story": [
+  [
+   "The name",
+   "John and James Lorimer Graham sold building lots in Williamsburg in the 1830s. Two streets carry their name. One is Lorimer Street, and the other is Graham Avenue, two avenues to the east. Lorimer Street was put on the map in 1835, as the village of Williamsburgh grew.",
+   [
+    "green",
+    "novelty",
+    "fny1"
+   ]
+  ],
+  [
+   "Two streets become one",
+   "Lorimer Street used to end here, at Broadway, on the border between Williamsburgh and Brooklyn. South of Broadway it was a different street, named for Button Gwinnett, who signed the Declaration of Independence. Later the whole street became Lorimer.",
+   [
+    "fny",
+    "patriot"
+   ]
+  ],
+  [
+   "Trains to the ferry",
+   "The station opened on June 25, 1888, sixteen years before the subway of 1904. Three weeks later the line reached the Broadway ferry on the river. In 1908 the trains were sent over the new tracks on the Williamsburg Bridge instead.",
+   [
+    "wiki",
+    "aps"
+   ]
+  ],
+  [
+   "Vines in glass",
+   "The 16 square glass panels on the platforms show flowers, vines and twisting branches. They are the Roundlet Series, made in 2002 by Annette Davidek. She bases her paintings on diagrams of plants and other living things.",
+   [
+    "wiki",
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "green": [
+   "Historic Greenpoint, Origins of Williamsburg Street Names, 2015",
+   "https://historicgreenpoint.wordpress.com/2015/03/29/origins-of-williamsburg-street-names"
+  ],
+  "novelty": [
+   "Novelty Theater, Lorimer Street, 2017",
+   "https://noveltytheater.net/location/lorimer-street"
+  ],
+  "fny1": [
+   "Forgotten New York, Graham Avenue, Williamsburg, 2010",
+   "https://forgotten-ny.com/2010/01/a-walk-on-graham-avenue"
+  ],
+  "fny": [
+   "Forgotten New York, Streets of Williamsburgh, 2012",
+   "https://forgotten-ny.com/2012/12/streets-of-williamsburgh"
+  ],
+  "patriot": [
+   "Brooklyn 11211, Patriot Names, 2022",
+   "https://brooklyn11211.com/2022/12/george_wythe_wasnt_mayor_here"
+  ],
+  "wiki": [
+   "Wikipedia, Lorimer Street station (Jamaica Line)",
+   "https://en.wikipedia.org/wiki/Lorimer_Street_station_(BMT_Jamaica_Line)"
+  ],
+  "aps": [
+   "American Physical Society, on the Beach pneumatic subway, 2013",
+   "https://www.aps.org/apsnews/2013/02/first-pneumatic-powered-subway-nyc"
+  ],
+  "art": [
+   "MTA Arts & Design, Roundlet Series",
+   "https://mta.info/agency/arts-design/collection/roundlet-series"
+  ]
+ }
+}

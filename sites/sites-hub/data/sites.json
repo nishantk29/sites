@@ -1,43 +1,52 @@
 [
   {
     "host": "receipts",
-    "name": "Policy Receipts",
-    "desc": "Tracks the promises New York mayors made and what came of each one. Every entry links to its sources.",
-    "fact": "Promises from New York mayors, each with its sources"
+    "address": "cityhall",
+    "dir": "sites/promise-tracker",
+    "thing": "gates",
+    "fact": "New York City only"
   },
   {
     "host": "nyctrains",
-    "name": "NYC Trains",
-    "desc": "Shows the next trains at the stations you save, for the subway, LIRR and PATH.",
-    "fact": "Subway, LIRR and PATH stations"
+    "dir": "sites/nyc-trains",
+    "fact": "New York City, Long Island and New Jersey"
   },
   {
     "host": "reelmap",
-    "name": "Reelmap",
-    "desc": "Watch any show with the streaming subscriptions and VPN you already have."
+    "fact": "Looks in every country a service covers"
+  },
+  {
+    "host": "phonehelp",
+    "dir": "sites/phone-help",
+    "fact": "Each fix checked against the phone maker’s own help pages"
   },
   {
     "host": "manuals",
-    "name": "Manuals",
-    "desc": "Finds the maker's own manual for a device and saves it with a clear file name.",
+    "thing": "booklet",
     "fact": "Manuals from the makers themselves"
   },
   {
     "host": "power",
-    "name": "Power",
-    "desc": "Estimates what a new power plant costs to build in two US power markets, and what its power sells for.",
-    "fact": "Plant types with sourced costs"
+    "fact": "Making, moving and paying for power"
+  },
+  {
+    "host": "health",
+    "dir": "sites/health-care",
+    "fact": "United States only. One broken wrist, from visit to bill"
   },
   {
     "host": "gamenight",
-    "name": "Game Night",
-    "desc": "Party games for people in the same room. Most run on one phone passed around.",
+    "dir": "games/hub",
+    "thing": "games",
     "fact": "Party games for one shared phone"
   },
   {
     "host": "battles",
-    "name": "Battles",
-    "desc": "Ten famous battles as moving pictures, each drawn in the art of its own place and time.",
-    "fact": "Battles from 216 BC to 1942"
+    "fact": "Battles from Italy in 216 BC to the Pacific in 1942"
+  },
+  {
+    "host": "overtheline",
+    "dir": "sites/over-the-line",
+    "fact": "English football. Says yes, no or it depends"
   }
 ]

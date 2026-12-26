@@ -1,0 +1,17 @@
+{
+  "name": "Health Care",
+  "desc": "How health care works in the United States: who pays, who treats you, and how people train to do it.",
+  "descFrom": "public/index.html",
+  "css": "public/site.css",
+  "colours": {
+    "tint": "--coral",
+    "ink": "--ink",
+    "mark": "--bar-2"
+  },
+  "font": "--font-display",
+  "art": {
+    "still": "public/art/card.webp",
+    "motion": "public/art/card.js",
+    "alt": "An X-ray of a hand with a broken wrist, its arteries lit in red."
+  }
+}

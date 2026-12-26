@@ -1,0 +1,51 @@
+{
+ "id": "sub:248",
+ "story": [
+  [
+   "The name",
+   "The Nostrand family came to Brooklyn in the 1600s. Their ancestor, Hans Hansen, came from Nordstrand, an island off the coast of what is now Germany. His children took the island’s name as their own. The avenue may be named for one son, a farmer called Gerret.",
+   [
+    "parks",
+    "nahc"
+   ]
+  ],
+  [
+   "Trains on two floors",
+   "The tracks here are stacked. Trains to New Lots Avenue stop upstairs, and trains to Manhattan stop on the level below. The line was built this way to spare as many trees as possible along the north side of Eastern Parkway. The station opened on August 23, 1920.",
+   [
+    "wiki",
+    "line"
+   ]
+  ],
+  [
+   "Letters on the wall",
+   "The original tile is still on both platforms. Look for the small “N” tablets on blue, set along the tan and brown band, and the name “Nostrand Ave.” in gold letters. The plain white lettering at each end marks where the platforms were made longer in the 1960s.",
+   [
+    "wiki",
+    "nycsw"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Nostrand Playground",
+   "https://www.nycgovparks.org/parks/nostrand-playground/highlights"
+  ],
+  "nahc": [
+   "Mapping Early New York, Van Nostrand",
+   "https://encyclopedia.nahc-mapping.org/surname/van-nostrand"
+  ],
+  "wiki": [
+   "Wikipedia, Nostrand Avenue station (Eastern Parkway Line)",
+   "https://en.wikipedia.org/wiki/Nostrand_Avenue_station_(IRT_Eastern_Parkway_Line)"
+  ],
+  "line": [
+   "Wikipedia, Eastern Parkway Line",
+   "https://en.wikipedia.org/wiki/IRT_Eastern_Parkway_Line"
+  ],
+  "nycsw": [
+   "nycsubway.org, IRT Brooklyn Line",
+   "https://nycsubway.org/wiki/IRT_Brooklyn_Line"
+  ]
+ }
+}

@@ -4,22 +4,9 @@ The battle plays from start to end on the shared player (draft PR 358 against `b
 change would need: how the picture is made, why the choices were made, how to check it, and the research with sources.
 
 ## How it is made
-- `public/js/panipat/battle.js`: 7 chapters, the units and their movements, and the fixed things the art paints
-  (`CARTS`, `TOWN`, `DITCH`) and when the guns fire (`SHOTS`). One figure is 100 men.
-- `public/js/panipat/sprites.js`: `paintSheet(rand)` paints every figure with Canvas 2D onto one 2048px sheet.
-- `public/js/panipat/ground.js`: `paintGround(...)` paints the manuscript page (paper, ruled borders, plain, hills,
-  gold sky, ditch, ropes, and the Persian lettering once its font has loaded).
-- `public/js/panipat/miniature.js`: its own small WebGL2 renderer. One ground sheet, then every figure as a flat
-  painting that faces the viewer, sorted far to near. Figures stay in profile however the page is tilted, which is the
-  stacked view of the 1590s battle scenes. The fallen tip over, lose their colour and keep their ink line; they stay.
-  Any failure to set up drawing returns null, and the shared player then tells the battle in words.
-- `public/js/panipat/main.js`: two sets of camera shots. A wide picture (laptop, phone on its side) uses `wide`; a
-  nearly square one (phone, tablet upright) uses `tall`, which swings further round so the cart line fits corner to
-  corner. They swap in place when the picture changes shape.
+- The files and how they fit together: `notes/panipat.md`.
 - Fonts: Aref Ruqaa 700 for headings (OFL, from npm `@fontsource/aref-ruqaa`). Chosen over Mirza, Rozha One, Eczar and
-  Gulzar after a side-by-side look: it reads as pen-written. Its Arabic is the Ottoman ruqaa hand, not Mughal
-  nastaliq, so the page calls it only a pen-drawn face. The lettering in the picture is Noto Nastaliq Urdu (OFL),
-  cut down with `pyftsubset` to the few words used (17.6 KB).
+  Gulzar after a side-by-side look: it reads as pen-written.
 
 ## How to check it
 - `npm test` in `sites/battles` (the Panipat file checks positions, phases, numbers, and what the page must say).

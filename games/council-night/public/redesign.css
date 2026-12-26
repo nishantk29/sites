@@ -2,7 +2,7 @@
    Paper and ink as the family (DESIGN.md). Motion: transform and opacity only, one easing, no layout shift.
    Off for reduced motion and html.fx-off. */
 
-/* ---- type: Geist for the title,.phase-title,.block-title{font-family:var(--f-display-font);font-weight:900;letter-spacing:-.02em;hyphens:none;overflow-wrap:normal;text-wrap:balance}
+/* ---- type: Rubik for the title,.phase-title,.block-title{font-family:var(--f-display-font);font-weight:900;letter-spacing:-.02em;hyphens:none;overflow-wrap:normal;text-wrap:balance}
 .block-title{line-height:1.12}
 
 /* ---- footer: game links{width:min(100%,46rem);margin-inline:auto;padding-inline:var(--f-s4);display:grid;gap:var(--f-s3);padding-block:var(--f-s5) var(--f-s6);margin-top:var(--f-s4);border-top:1px solid color-mix(in srgb,var(--f-ink) 25%,transparent);max-width:100%}
@@ -76,7 +76,7 @@ html.handoff #app{animation:gc-hub-fade 300ms var(--f-ease) both}
 html.handoff.boot .home-hero{animation:none}
 @keyframes gc-hub-fade{from{opacity:0}to{opacity:1}}
 
-/* ---- error pages (shared with src/error-page.js): Geist title,Geist sentence-case body{font-family:var(--f-display-font);font-weight:900;font-size:clamp(1.7rem,1.3rem + 1.8vw,2.2rem);line-height:1.15;letter-spacing:-.02em;text-transform:none;text-wrap:balance;hyphens:none;color:var(--f-ink)}
+/* ---- error pages (shared with src/error-page.js): Rubik title,Rubik sentence-case body{font-family:var(--f-display-font);font-weight:900;font-size:clamp(1.7rem,1.3rem + 1.8vw,2.2rem);line-height:1.15;letter-spacing:-.02em;text-transform:none;text-wrap:balance;hyphens:none;color:var(--f-ink)}
 .banner.banner-lost{flex-wrap:wrap}
 
 /* 390px check: the room code in the app bar must never be cut off by the phase badge; dice sizes are 44px targets; the power labels sit inside their slots. */

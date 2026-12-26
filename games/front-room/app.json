@@ -1,0 +1,45 @@
+{
+  "hub": [
+    {
+      "order": 280,
+      "id": "frontroom",
+      "visible": false,
+      "kind": "game",
+      "name": "Front Room",
+      "href": "https://frontroom.hatethespurs.com",
+      "players": "2-8 players",
+      "min": 2,
+      "max": 8,
+      "situations": [
+        "living-room"
+      ],
+      "styles": [
+        "own-phones"
+      ],
+      "tag": "Party games for the TV. Phones are the controllers.",
+      "about": "Three party games on one TV: draw and guess, guess the show of hands, and write the best ending. Everyone plays from their own phone.",
+      "color": "#3D7BFF",
+      "ink": "#111113",
+      "mark": "<rect x=\"6\" y=\"9\" width=\"36\" height=\"24\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M17 41h14\" stroke=\"currentColor\" stroke-width=\"4\" stroke-linecap=\"round\"/>"
+    }
+  ],
+  "host": {
+    "canonical": "frontroom.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Front Room",
+    "inspiredBy": [],
+    "reusedCode": [
+      {"name": "Bagel Fat One (typeface)", "licence": "SIL Open Font License 1.1", "url": "https://fontsource.org/fonts/bagel-fat-one", "files": ["games/front-room/public/fonts/bagel-fat-one.woff2"]}
+    ],
+    "note": "The names, rules, prompts, drawings and code were made for this pack."
+  },
+  "template": {
+    "kind": "game"
+  },
+  "readme": "Built, not live yet (hidden until approved)",
+  "e2e": {
+    "logoHome": true
+  }
+}

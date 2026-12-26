@@ -1,5 +1,5 @@
 import { api, ApiError, getMode, visitorCountry } from '../api';
-import { countryName, flag } from '../countries';
+import { countryName, flag, place } from '../countries';
 import { announce, clear, h, type Child } from '../dom';
 import { icon } from '../icons';
 import { poster, providerLogo } from '../poster';
@@ -10,6 +10,7 @@ import { openServicesSheet } from '../services-sheet';
 import { openWatchSheet } from '../watch-sheet';
 import { recentSection } from './grid';
 import { hero } from './hero';
+import { inCountry, sign, type Sign } from './sign';
 import { countryMatcher, groupAvailability, type ServiceGroup } from '../../shared/availability';
 import { otherServices, pickWatch, type WatchPick } from '../../shared/pick';
 import { OFFER_LABELS, OFFER_TYPES, type OfferType, type TitleDetail } from '../../shared/types';
@@ -79,7 +80,7 @@ function message(heading: string, text: string, action: Child): HTMLElement {
   return h(
     'div',
     { class: 'home' },
-    h('div', { class: 'band', role: 'alert' }, hero(false, h('h1', { class: 'page-h', tabindex: -1 }, heading), h('p', { class: 'lede' }, text), h('p', null, action))),
+    h('div', { class: 'band', role: 'alert' }, hero(null, h('h1', { class: 'page-h', tabindex: -1 }, heading), h('p', { class: 'lede' }, text), h('p', null, action))),
     h('div', { class: 'wrap below' }, recentSection()),
   );
 }
@@ -104,7 +105,9 @@ export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number)
     ),
   );
   const body = h('div', { class: 'title-body', 'aria-busy': 'true' }, skeleton());
-  main.append(top, body);
+  // The sign gives the answer: where the title is showing.
+  const front = sign(['', ''], 0, true);
+  main.append(top, front.el, body);
   let off: (() => void) | null = null;
 
   const load = () => {
@@ -116,11 +119,12 @@ export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number)
         body.removeAttribute('aria-busy');
         document.title = `${d.title}${d.year ? ` (${d.year})` : ''} · Reelmap`;
         prefs.addRecent({ id: d.id, type: d.type, title: d.title, year: d.year, poster: d.poster, overview: '' });
-        off = mount(body, d);
+        off = mount(body, d, front);
       })
       .catch((err: Error) => {
         if (err.name === 'AbortError') return;
         body.removeAttribute('aria-busy');
+        front.el.remove();
         const missing = err instanceof ApiError && err.status === 404;
         clear(
           body,
@@ -137,7 +141,7 @@ export function renderTitle(main: HTMLElement, type: 'movie' | 'tv', id: number)
   };
 }
 
-function mount(root: HTMLElement, d: TitleDetail): () => void {
+function mount(root: HTMLElement, d: TitleDetail, front: Sign): () => void {
   const live = getMode() === 'live';
   const available = d.regions.map((r) => r.cc);
   const state = {
@@ -182,10 +186,15 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
   const renderWatch = () => {
     const heading = (text: string) => h('h2', { id: 'watch-h', class: 'watch-h' }, text);
     if (!d.regions.length) {
+      front.say('Not showing', 'yet');
+      front.light(0);
       clear(watchCard, heading('Not streaming yet'), h('p', { class: 'watch-note', 'data-testid': 'watch-none' }, 'No country lists this title on a streaming, rental or store service yet. New releases often appear a few weeks after cinemas.'));
       return;
     }
     const picks = pickWatch(d, ctx());
+    if (picks[0]) front.say('Now showing', picks[0].needsVpn ? inCountry(picks[0].cc) : 'where you are');
+    else front.say('Now showing', `in ${countries(d.regions.length)}`);
+    front.light(picks.length ? picks.length + 1 : 1);
     if (picks.length) {
       const best = picks[0]!;
       const name = countryName(best.cc);
@@ -198,7 +207,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
           h(
             'span',
             null,
-            h('span', { id: 'watch-h', class: 'watch-h' }, best.needsVpn ? `${best.provider.name} has it in ${name}` : `${best.provider.name} has it where you are`),
+            h('span', { id: 'watch-h', class: 'watch-h' }, best.needsVpn ? `${best.provider.name} has it ${inCountry(best.cc)}` : `${best.provider.name} has it where you are`),
             h('span', { class: 'watch-type' }, `${flag(best.cc)} ${name} · ${best.type === 'stream' ? 'In your subscription' : OFFER_LABELS[best.type]}`),
           ),
         ),
@@ -208,7 +217,7 @@ function mount(root: HTMLElement, d: TitleDetail): () => void {
           icon('play'),
           h('span', null, `Watch on ${via(best)}`),
         ),
-        h('ol', { class: 'watch-steps', 'data-testid': 'watch-steps' }, manualSteps(prefs.vpn(), name, best.provider.name, best.needsVpn).map((s) => h('li', null, s))),
+        h('ol', { class: 'watch-steps', 'data-testid': 'watch-steps' }, manualSteps(prefs.vpn(), place(best.cc), best.provider.name, best.needsVpn).map((s) => h('li', null, s))),
         picks.length > 1
           ? h(
               'div',

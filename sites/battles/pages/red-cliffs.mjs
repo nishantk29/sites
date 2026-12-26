@@ -21,7 +21,7 @@ page({
   preload: '/fonts/zcool-xiaowei-latin.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Red Cliffs <span class="han" lang="zh-Hans">赤壁</span></h1><p>Winter of 208, on the Yangzi. The strategy: attack with fire.</p></div>
+<div class="title"><h1>Red Cliffs <span class="han" lang="zh-Hans">赤壁</span></h1><p>Winter of 208, on the Yangzi in central China. The strategy: attack with fire.</p></div>
 <div class="stage" id="stage">
   <canvas id="field" tabindex="0" role="img" aria-label="A wide river at night, seen from low over the water, with a camp and dark hills on the far bank. Fleets sail across it and one of them burns. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
@@ -30,11 +30,20 @@ page({
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 7</p>
   <h2 id="title">Two fleets on the Yangzi</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>Winter of 208.</strong> The Yangzi river, in central China.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--indigo"></i><span><strong>Indigo:</strong> Cao Cao’s army and river fleet, many times larger. Estimates run from 150,000 to 800,000.</span></li>
+      <li><i class="k k--ochre"></i><span><strong>Orange and red:</strong> Zhou Yu’s fleet for Sun Quan, and Liu Bei’s men. About 50,000 in all.</span></li>
+    </ul>
+    <p class="opening__why">Cao Cao is close to uniting China. After his defeat it stays divided, and becomes the Three Kingdoms.</p>
+  </div>
   <p class="lesson__note" id="note" hidden>What if. A teaching aid, not history.</p>
   <dl class="lesson">
     <div><dt id="cao-h">Cao Cao wants</dt><dd id="cao">Cross the river and end the war.</dd></div>
     <div><dt id="zhou-h">The allies want</dt><dd id="allies">Stop him on the water, where his northern troops are weak.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> Cao Cao’s ships, moored bow to stern. The allies mean to send fire ships into them.</p>
   <p class="lesson__why" id="why">His men are tired, sick and not used to boats.</p>
   <div class="lesson__try" id="try" hidden>
     <button type="button" class="nk-btn nk-btn--secondary" data-whatif="wind" aria-pressed="false">What if the wind turned?</button>
@@ -123,6 +132,7 @@ page({
 <ul class="points">
   <li><strong>The picture.</strong> The picture is our own moving scene. It is <em>not</em> how anyone in 208 would have painted this battle, and nobody then drew a battle like this, from low over the water.</li>
   <li><strong>The colours.</strong> Its colours are borrowed from the time: lacquer ware of the Han dynasty, which was just ending, was black with red painting and touches of gold. Black is the night and the river here, vermilion the fire and the cliff, gold the trim and the lettering.</li>
+  <li><strong>The carved picture.</strong> When the fire takes hold, the picture changes to black lacquer, cut and filled with gold. A few ships stand for the whole fleet there. The order in which they catch fire is ours.</li>
   <li><strong>The shapes.</strong> The ships, tents and soldiers are simple shapes, not reconstructions. The moon, the stars and the mist are for the mood: the histories do not say when in the day the fire ships crossed.</li>
   <li><strong>The painters of the time.</strong> Painters of that time worked on tomb walls, lacquer, silk banners and moulded bricks. Landscape painting in its own right came centuries later, and the Red Cliffs became a subject for painters only after the poet Su Shi wrote about a boat trip there in 1082.</li>
   <li><strong>The lettering.</strong> The headings use a typeface drawn from Chinese printed books, much later than the battle. The Chinese characters are in today’s simplified forms; the everyday script of 208 was the squarer clerical script.</li>

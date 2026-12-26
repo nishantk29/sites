@@ -78,9 +78,55 @@ Counted in vertices drawn a frame (software GL time is no guide: the ground and 
 Today's live version draws about 1.3 million (half in the shadow pass). The new figures drew about 2.4 million before this
 pass and now draw 0.56 to 0.84 million, depending on the camera.
 - Every soldier and horse has a second, cheap mesh (`lowSoldier`, `lowMount`: about a quarter and two fifths of the corners,
-  same limbs). It is used for the sun's view of every figure, and for the camera's view of any figure under 34 canvas pixels
+  same limbs). It is used for the sun's view of every figure, and for the camera's view of any figure under 76 canvas pixels
   tall (`LOW_PX`), so it takes over as the camera pulls back and on small screens. `near()` in `huamanga.js` pairs the two.
 - Figures that cannot reach the picture (nor throw a shadow into it) are not sent at all (`looking`, `REACH`).
 - The shadow map is 1024 square when the short side of the window is under 600 px, else 2048.
 - Grass thins from full at 70 units away to 35 per cent at 120 and beyond, a few tufts at a time.
 Not measured: real phone frame time.
+
+## The view from the saddle (second pass)
+
+- One camera path, `public/js/ayacucho/views.js`: rows of seconds, a unit ridden with (or none), where the eye is, the way
+  it looks, how high it rides above the ground and how far it tips down. The eye is about 3.3 units up (a figure is 2.4),
+  so the reader sees the field as a rider does. `viewAt` turns that into the player's point, distance, turn and tip.
+  Where the path breaks off, and after Next, Back or the slider, `engine/glide.js` flies the eye over the heads.
+  One wide view from above, two seconds long, shows the lettered border in the first step. `test/ayacucho-views.test.mjs`
+  keeps the eye out of the ravines and the gully and keeps each step's subject in the narrowest picture where Next stops.
+- Lines, not blocks: a battalion on foot is laid out three ranks deep in the renderer, inside the footprint its keys
+  give (`w`, `d`). `UNITS`, the counts and what a figure stands for are untouched; only where each man stands inside his
+  unit's rectangle changed, and only in the picture (`huamanga.js`), so the tests on places still read the timeline's own.
+- A sky (pale, warming to noon) instead of the dark room behind the slab, because the low camera now looks along the
+  ground. The dark theme keeps the dark room.
+- The ravines are dark rock with a thread of water where they are deep, and dry folds on the mountain's flank. The
+  mountain carries ichu straw and puna green low down and bare rock towards the crest.
+- The fallen keep about three fifths of their paint and lie with their legs out, so they read as men, not chips of stone.
+- Outside `UNITS`: three staff riders behind Sucre's place; Canterac and three officers who ride down between 84 and 98
+  to where Sucre ends, and halt facing him; the last view is from the side, with both parties in it (the page says Canterac
+  comes down to ask for terms; no tent, table or signing is drawn). No camp women tend the wounded
+  in the picture: the notes hold no source for it.
+
+## Up close (2026-12-25)
+
+- A third carving for the nearest figures: `carving.js` (`closeSoldier`, `closeMount`), rounded limbs, tails, pack, a real
+  shako or cocked hat, horses with jointed legs, mane and bridle. `CLOSE` (48 of a kind) go to the nearest figures taller
+  than a fifth of the picture; `recut` in `huamanga.js` moves the line between tiers as the eye moves. The middle carving
+  in `figures.js` was redrawn to the same outline, so the change of tier does not show.
+- Faces, hides, crossed belts and buttons are painted by the figure shader (paints 10 to 14), not cut, so they cost no
+  corners and match in every tier. Each man's skin, hair and moustache, and each horse's coat, come from his own number
+  (`vLuck`). Both armies were largely Peruvian and Colombian (see the sources above), so skin runs from dark to fair.
+- `done()` in `figures.js` turns every triangle to run the way its normal points. The shader flips a normal seen from
+  behind, so before this every block was lit from the wrong side. A test holds it.
+- Gunfire: within `NEAR_SHOT` each musket gives a flash and its own puff, drawn in the smoke pass at the muzzle
+  (`shots`). Further off the small carved flash remains, inside the volley's smoke.
+- Mountains: three ranges of ridged noise with a lit and a shaded side to each spur, haze at the foot, snow on the last.
+- Load at the busiest view (50 s): 1.17 million corners with the shadow pass (0.75 before this, 1.3 in the first version).
+- Between 75 and 84 s the eye stays north and west of Sucre's ride, so he crosses the picture whole. It used to stand on his path, and his
+  back filled the picture for two seconds. No step stops there: look at the seconds between the steps as well.
+
+### Country pass, 2026-12-25
+- `country.js` holds the farmhouse, the molle trees and the rules about them. The farmhouse is at a soldier's scale now (its door takes a man), with
+  round tiles, worn lime wash over adobe and a stone footing. `roundFarm` bends every file round it; before, Valdés's men walked through it.
+- Trees that would stand where a battalion marches are left out (`trodden`). Leafy trees are drawn within 38 units of the eye, plain ones beyond and for shadows.
+- Gun wheels have spokes. The weave of the flags fades with distance, because it drew a false check over the cloth.
+- Corners a frame at phone size: 555,000 at 14 s, 1.00 million at 27 s, 1.18 million at 50 s (before: 503,000, 931,000, 1.13 million).

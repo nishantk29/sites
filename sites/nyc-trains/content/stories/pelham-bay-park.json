@@ -1,0 +1,58 @@
+{
+ "id": "sub:601",
+ "story": [
+  [
+   "The name",
+   "The park beside the station is named for Thomas Pell, an Englishman. In 1654 he bought 50,000 acres from the Siwanoy people. The land later became part of the Manor of Pelham. The station opened on December 20, 1920, as the last stop on the line.",
+   [
+    "parks",
+    "wiki"
+   ]
+  ],
+  [
+   "Pelham 1:23",
+   "In a 1973 novel, thieves hijack a 6 train. Its code name, Pelham One Two Three, means it left this station at 1:23. After the movie came out in 1974, schedulers avoided that departure time. A transit official told them in 1987 to start using it again.",
+   [
+    "novel",
+    "floss"
+   ]
+  ],
+  [
+   "Three platforms, one used",
+   "The station has three platforms, but riders use only the middle one. The two at the sides may once have been for people getting off, with the center one for people getting on. They have since been used for offices and crew lockers.",
+   [
+    "sub",
+    "wiki"
+   ]
+  ],
+  [
+   "The longer line",
+   "In 1968 the city planned to carry the 6 past this stop to a new terminal at Co-op City. Then came the money crisis of 1975. There was nothing left to pay for the work, and the 6 still ends here.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Pelham Bay Park history",
+   "https://www.nycgovparks.org/parks/pelhambaypark/history"
+  ],
+  "wiki": [
+   "Wikipedia, Pelham Bay Park station",
+   "https://en.wikipedia.org/wiki/Pelham_Bay_Park_station"
+  ],
+  "novel": [
+   "Wikipedia, The Taking of Pelham One Two Three (novel)",
+   "https://en.wikipedia.org/wiki/The_Taking_of_Pelham_One_Two_Three_(novel)"
+  ],
+  "floss": [
+   "Mental Floss, on The Taking of Pelham One Two Three",
+   "https://www.mentalfloss.com/entertainment/movies/taking-of-pelham-one-two-three-facts"
+  ],
+  "sub": [
+   "nycsubway.org, IRT Pelham Line",
+   "https://www.nycsubway.org/wiki/IRT_Pelham_Line"
+  ]
+ }
+}

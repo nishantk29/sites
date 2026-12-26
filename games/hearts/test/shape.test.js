@@ -23,9 +23,9 @@ test('follows the system colour scheme with no toggle', () => {
   assert.doesNotMatch(all, /dark mode|theme toggle|data-theme/i);
 });
 
-test('uses the family kit and ships Geist', () => {
+test('uses the family kit and ships Rubik', () => {
   assert.match(read('public/index.html'), /href="\/family\.css"/);
-  assert.ok(existsSync('public/fonts/geist-var.woff2'));
+  assert.ok(existsSync('public/fonts/rubik-var.woff2'));
 });
 
 test('works offline: manifest and service worker exist', () => {
@@ -60,7 +60,9 @@ test('regression: a lifted selected card clears the row above it', () => {
   const lift = Number(/\.ht-card\.ct-card--selected\{[^}]*translateY\(-(\d+)px\)/.exec(css)?.[1]);
   const gap = Number(/const ROW_GAP = (\d+)/.exec(read('public/js/app.js'))?.[1]);
   assert.ok(lift > 0 && gap >= lift + 3 + 4, `row gap ${gap} must exceed lift ${lift} plus the 3px outline`);
-  assert.match(read('public/js/app.js'), /rowGap: ROW_GAP/);
+  // A short phone lays the second row over the foot of the first instead (--ct-gap in felt.css); packages/card-table/test/faces.test.mjs
+  // holds that to the same promise: the rank and suit above stay clear of a lifted card.
+  assert.match(read('public/js/app.js'), /rowGap: Number\.isNaN\(gap\) \? ROW_GAP : gap/);
 });
 
 test('help and RULES.md agree on the choices: no first-trick points, moon adds 26, tie plays on', () => {

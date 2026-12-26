@@ -37,6 +37,10 @@ export function keepFocus(render) {
   }
 }
 
+// What the player counts as a new screen: another screen, or the next step of a game. A redraw of the same one (a name
+// added, a setting changed, a buzz) keeps the scroll where it is.
+export const screenKey = (name, game) => [name, game?.phase, game?.round, game?.cur?.col, game?.cur?.row].join(':');
+
 // Every screen is the kit's frame (docs/design-standard.md): a lead pane and a side pane that stack on a phone and sit
 // side by side on a laptop or a phone held sideways. A play screen has a row across the top and gives the lead pane
 // (the board, the clue) the wider column.
@@ -47,3 +51,22 @@ export function screen(lead, side, { play = false, top = null, h1 = true, cls = 
     h('div', { class: 'f-pane f-pane--lead' }, top ? null : heading, lead),
     h('div', { class: 'f-pane f-pane--side' }, side));
 }
+
+// A closed panel (Host tools, Phone settings) is only filled when someone opens it: every move redraws the screen, and
+// building panels nobody is looking at made a new question hitch on a slow phone.
+export function panel(label, fill) {
+  let filled = false;
+  const box = h('details', { class: 'tools' }, h('summary', { onclick: () => { if (!filled) { filled = true; box.append(...[fill()].flat()); } } }, label));
+  return box;
+}
+
+// The in-game screens are a scene and what to press: the scene is the night-blue wall the ladders lean on, running straight
+// on from the top bar; the buttons are on the page below it, or beside it on a laptop. `more` is what is seldom needed.
+export function scene(stage, ground, { cls = '', more = null } = {}) {
+  return h('main', { id: 'main', class: `tr${ground ? '' : ' no-ground'}${cls ? ` ${cls}` : ''}` },
+    h('div', { class: 'tr-stage' }, h('h1', { class: 'f-sr-only' }, 'Top Rung'), stage),
+    ground ? h('div', { class: 'tr-ground' }, ground) : null,
+    more ? h('div', { class: 'tr-more' }, more) : null);
+}
+// The player climbing: a plain playing piece, drawn in the CSS.
+export const pawn = () => h('span', { class: 'tr-pawn', 'data-id': 'climber', 'aria-hidden': 'true' });

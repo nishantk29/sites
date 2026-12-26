@@ -1,0 +1,53 @@
+{
+ "id": "sub:218",
+ "story": [
+  [
+   "A stop squeezed in",
+   "Trains ran past this corner for more than five years before they stopped here. The line opened in 1904, and Intervale Avenue was added on April 30, 1910. It cost $100,000, paid with private money. It was the first station in the Bronx with escalators.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The fire",
+   "Early on March 15, 1989, three men tried to rob the token booth. The robbery failed, and they set the station on fire. The steel and concrete platforms survived, but the big wooden mezzanine was badly damaged. The station was closed.",
+   [
+    "nyt",
+    "nyt2"
+   ]
+  ],
+  [
+   "Neighbors win it back",
+   "Transit officials thought about leaving the station shut, since the next stops are close by. Neighbors protested, and the plan was dropped. A new station of steel, concrete and glass block opened on April 21, 1992.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "El 2 and El 5",
+   "The rebuilt station has two glass mosaics from 1992 by Michael Kelly Williams, named for the 2 and 5 trains. In El 2, the tracks twist like a snake. El 5 shows the burst of light when a train leaves a tunnel and climbs into the open.",
+   [
+    "art",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Intervale Avenue station",
+   "https://en.wikipedia.org/wiki/Intervale_Avenue_station"
+  ],
+  "nyt": [
+   "The New York Times, Intervale Pleads for Reopening of El Station, 1989",
+   "https://www.nytimes.com/1989/12/26/nyregion/intervale-pleads-for-reopening-of-el-station.html"
+  ],
+  "nyt2": [
+   "The New York Times, IRT Station to Take 2 1/2 Years, 1990",
+   "https://www.nytimes.com/1990/03/17/nyregion/irt-station-to-take-2-1-2-years.html"
+  ],
+  "art": [
+   "MTA Arts & Design, El 2 and El 5",
+   "https://mta.info/agency/arts-design/collection/el-2-and-el-5"
+  ]
+ }
+}

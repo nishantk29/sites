@@ -6,7 +6,7 @@
 @font-face { font-family: "Ma Shan Zheng"; src: url(/fonts/ma-shan-zheng-red-cliffs.woff2) format('woff2'); font-weight: 400; font-display: swap; }
 
 /* Below the picture: vermilion lacquer in the light theme, black lacquer in the dark one. */
-:root:root { --battle-font: "ZCOOL XiaoWei", Literata, serif;
+:root:root { --battle-font: "ZCOOL XiaoWei", Alegreya, serif;
   --bg: #7f170e; --surface: #6d120b; --ink: #fff3e0; --ink-2: #ffe3c2; --ink-3: #f4caa2; --rule: #b4493a; --hairline: #fff3e0; --link: #ffdc92;
   --accent: #c22f16; --accent-ink: #fff6ea; --gold: #f0bd62; }
 :root:root[data-theme="dark"] { --bg: #07050a; --surface: #130d13; --ink: #f4e7d2; --ink-2: #dbc9b0; --ink-3: #b5a18c; --rule: #33232a; --hairline: #f4e7d2; --link: #f2c26c; }
@@ -18,3 +18,5 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1 .han { margin-left: var(--s3); color: #ff6a45; }
 .k--indigo { background: #8f9cf0; } .k--ochre { background: #ff9d47; } .k--cinnabar { background: #ff5232; }
 .tag--allies { border-bottom-color: #ff8a55; }
+/* The camera stands low over the water: move the view down a little, so the sky and the cliff fill the frame, not the river. */
+.theatre .stage { --picture-lift: 0.24; }

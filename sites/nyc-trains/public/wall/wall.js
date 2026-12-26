@@ -20,7 +20,7 @@ function lay(job) {
   return new Promise((yes, no) => { waiting.set(id, [yes, no]); hand.postMessage({ ...job, id }); }).catch(here);
 }
 
-const FACE = '"Chau Philomene One", "Barlow Semi Condensed", sans-serif';
+const FACE = '"Righteous", "Overpass", sans-serif';
 const DAY = {
   grout: '#cfdde3', sky: ['#5fb4e0', '#8fcdeb', '#c4e5f3', '#e9f4f6'], halo: ['#eaf6fa', '#f4fafb', '#dff0f7'],
   letter: ['#0a3aa6', '#0d47bd', '#08318c', '#1553c9'], disc: ['#ffd23d', '#ffc21f', '#ffdc66'], ring: ['#fff0b8', '#ffeaa0'],
@@ -186,15 +186,27 @@ function bicycle(x, y, r, t) {
   return rows;
 }
 
+// Which tiles of an unfinished wall are up. Letters, bridge and sun are whole; the courses round them stop at uneven lengths.
+function unfinished(w, h, t, random) {
+  const ends = new Map(), end = (y) => { const row = Math.floor(y / (t * 3.2)); if (!ends.has(row)) ends.set(row, [random(), random()]); return ends.get(row); };
+  return ({ x, y, zone }) => {
+    const v = Math.abs(y / h - 0.5) * 2, bow = w * 0.5 * Math.sqrt(Math.max(0, 1 - Math.max(0, (v - 0.5) / 0.5) ** 2 * 0.75)), [a, b] = end(y), side = x < w / 2;
+    const room = bow - Math.abs(x - w / 2) - (side ? a : b) * w * 0.1;
+    if (zone !== 'view' && zone !== 'trim') return zone !== 'cable' && zone !== 'steel' ? true : w - x > t * 2 + b * t * 4 && x > t * 2 + a * t * 4;
+    return y > t * (1 + 3 * a) && y < h - t * 2 && room > 0;
+  };
+}
+
 /**
- * Tiles `canvas` with a station's name. o: { name, colors: ['#ee352e', …], night, picture }.
+ * Tiles `canvas` with a station's name. o: { name, colors: ['#ee352e', …], night, picture, loose }.
+ * loose leaves the wall unfinished: no grout behind it, and the sky and water stop where the setter did, row by row.
  * With o.dock = { bikes, electric, free } it is a bike dock instead: the name is the count, beside a bicycle,
  * over one tile for each space. Resolves to { pass, light, draw, destroy }, or null when the browser cannot draw it.
  */
 export async function tileWall(canvas, o) {
   const w = canvas.clientWidth, h = canvas.clientHeight, dpr = Math.min(3, window.devicePixelRatio || 1);
   if (!w || !h) return null;
-  const gl = canvas.getContext('webgl', { antialias: true, alpha: false, preserveDrawingBuffer: true });
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: !!o.loose, preserveDrawingBuffer: true });
   if (!gl) return null;
   const pal = { ...(o.night ? NIGHT : DAY), ...(o.dock ? (o.night ? DOCK_NIGHT : DOCK_DAY) : o.away ? AWAY : {}) }, random = seeded(o.name), scale = 2;
   const narrow = w < 640, margin = o.margin ?? (narrow ? 20 : 48);
@@ -205,11 +217,11 @@ export async function tileWall(canvas, o) {
   const text = document.createElement('canvas'); text.width = Math.round(w * scale); text.height = Math.round(h * scale);
   const t = text.getContext('2d', { willReadFrequently: true });
   t.font = `100px ${FACE}`;
-  const wide = o.dock ? w * 0.42 - margin : narrow || !o.picture ? w - 2 * margin : w * 0.62 - margin, high = sky * (narrow ? 0.86 : 0.74);
+  const wide = o.dock ? w * 0.42 - margin : narrow || !o.picture ? w - 2 * margin : w * 0.62 - margin, inset = o.inset || 0, high = (sky - inset) * (narrow ? 0.86 : 0.74);
   const set = lines(o.name, (s) => t.measureText(s).width / 100, { w: wide, h: high, max: narrow && !o.dock ? 120 : 210 }, narrow ? 3 : 2);
   t.scale(scale, scale); t.fillStyle = '#fff'; t.textBaseline = 'alphabetic'; t.font = `${set.size}px ${FACE}`;
   const lead = set.size * 0.94, capH = set.size * 0.7, block = capH + lead * (set.rows.length - 1);
-  set.rows.forEach((r, i) => t.fillText(r, margin - set.size * 0.03, sky * 0.5 - block / 2 + capH + i * lead));
+  set.rows.forEach((r, i) => t.fillText(r, margin - set.size * 0.03, inset + (sky - inset) * 0.5 - block / 2 + capH + i * lead));
   const bits = t.getImageData(0, 0, text.width, text.height).data, alpha = new Uint8Array(text.width * text.height);
   for (let i = 0; i < alpha.length; i++) alpha[i] = bits[i * 4 + 3];
   const size = Math.max(2.9, Math.min(8.4, (set.size * 0.137) / (set.size > 95 ? 3 : 2)));
@@ -230,7 +242,8 @@ export async function tileWall(canvas, o) {
   if (o.dock) courses.push({ from: foot - small * 2, to: foot, size: small * 2, long: w / Math.max(1, spaces), zone: 'space', even: true, stack: true });
   if (o.picture) courses.push({ from: split, to: deck, size: small, zone: 'view', even: true, stack: true }, { from: deck, to: foot, size: small, zone: 'view', even: true });
   if (trim) courses.push({ from: foot, to: h, size: trim / 2, zone: 'trim', even: true });
-  const tiles = await lay({ w, h, alpha, across: text.width, down: text.height, scale, size, courses, strands, seed: o.name });
+  const laid = await lay({ w, h, alpha, across: text.width, down: text.height, scale, size, courses, strands, seed: o.name });
+  const tiles = o.loose ? laid.filter(unfinished(w, h, small, random)) : laid;
 
   const pic = document.createElement('canvas'); pic.width = w; pic.height = Math.round(h);
   const p2 = pic.getContext('2d', { willReadFrequently: true });
@@ -248,6 +261,8 @@ export async function tileWall(canvas, o) {
 
   // position, tile centre, colour + zone, edge normal + depth, tilt + seed
   const verts = [], V = 8, F = new Float32Array(1), out = [];
+  // A whole wall has its grout behind it. A loose one carries its own, a square under each tile.
+  if (o.loose) for (const { poly, x, y, zone } of tiles) for (let i = 1; i < poly.length - 1; i++) for (const v of [poly[0], poly[i], poly[i + 1]]) verts.push(v[0], v[1], x, y, zone === 'letter' ? mix(rgb(pal.grout), rgb(pal.letter[0]), 0.6) : rgb(pal.grout), 0, 0, 0, 24, 0.5, 0.5, 0.5);
   for (const q of tiles) {
     const base = colorOf(q), live = o.picture && q.y > deck - small * 14 && q.y < deck + small * 0.3 && q.zone === 'view', j = 0.05, l = 1 + (random() * 2 - 1) * j, warm = (random() - 0.5) * 7;
     const c = [base[0] * l + warm, base[1] * l, base[2] * l - warm].map((x) => Math.max(0, Math.min(255, x)));
@@ -285,7 +300,7 @@ export async function tileWall(canvas, o) {
   const lamp = { x: 0, y: 0, z: Math.max(60, h * 0.3), on: 0 };
   /** Draws one instant. `run` goes from 0, headlights just showing, to 1, train gone. */
   function draw(run = null, dir = 1) {
-    gl.clearColor(...clear, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (o.loose) gl.clearColor(0, 0, 0, 0); else gl.clearColor(...clear, 1); gl.clear(gl.COLOR_BUFFER_BIT);
     const going = run !== null && run > 0 && run < 1, lead = 240, nose = going ? -lead + (w + long + lead * 1.6) * run : 0, x = dir > 0 ? nose : w - nose;
     gl.uniform1f(u.dir, dir);
     const fade = going ? Math.min(1, run * 14, (1 - run) * 14) : 0;
@@ -307,6 +322,7 @@ export async function tileWall(canvas, o) {
     const moving = passing || Math.abs(target - lamp.on) > 0.01 || (goal && Math.hypot(goal[0] - lamp.x, goal[1] - lamp.y) > 0.5);
     if (!moving) lamp.on = target;
     draw(passing?.run ?? null, passing?.dir);
+    canvas.dispatchEvent(new Event('drawn'));
     if (moving) raf = requestAnimationFrame(frame);
   }
   const wake = () => { raf ||= requestAnimationFrame(frame); };

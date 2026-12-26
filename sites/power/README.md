@@ -1,16 +1,16 @@
 # Power
 
-Live at https://power.hatethespurs.com (custom domain on the Worker; workers.dev is off).
+Live at https://power.hatethespurs.com (custom domain; workers.dev is off). The site is files only, with no Worker code, so visits don't count toward the daily request limit (`docs/deploying.md`): `public/_headers` holds the security headers and `public/_redirects` the old addresses.
 
-How the power system works, from the plant to your plug.
+How the US power system works, from the plant to your plug.
 
 The site has no price data, so it cannot say what power goes for today. The empty Prices page that used to promise it was removed on 2026-12-21. If price data is added later, change `public/scope.txt` and the places the test names.
 
 ## Pages
 
-The site is planned in five parts, in the order power travels, and every page says which part it is in and links to what comes next: making power (`/how/`), moving power (`/grid/`), keeping it on (`/keep/`), paying for it (`/cost/compare/`, `/cost/`, `/cost/invest/`), running it (`/run/`).
+The site is planned in five parts, in the order power travels, and every page says which part it is in and links to what comes next: making power (`/how/`, `/tech/`), moving power (`/grid/`), keeping it on (`/keep/`, `/keep/dispatch/`), paying for it (`/cost/compare/`, `/cost/`, `/cost/invest/`), running it (`/run/`, `/run/together/`). `/words/` is the glossary.
 
-- `/` is the start: the five parts with their pages.
+- `/` is the start: one copper cable runs from the magnet through the cables, the 60 hertz dial and the meter to a wall socket, with a part of the site beside each. The page is drawn in WebGL (`public/js/line.js`, `filings-scene.js`, `filings.js`); without it, each part shows a still picture. After changing the drawing, run `node tools/web/line-stills.mjs` here and rebuild the homepage picture (`node tools/cards/build.mjs` in `sites/sites-hub`).
 - `/cost/compare/` charts the breakeven price for seven plant types in PJM and ERCOT, built up one cost at a time (`public/js/home.js`, `public/js/chart.js`).
 - `/cost/` is the calculator: inputs, the answer with its four parts, a summary table, one sources table switched between the eight markets (PJM, ERCOT, MISO, CAISO, NYISO, ISO-NE, SPP and the Southeast), and folds for net CONE, reported deals and the method (`public/js/app.js`).
 - `/how/gas-simple-cycle/` is a live 3D gas turbine (see "The 3D gas turbine" below). The other six plant pages have not been rebuilt this way yet.
@@ -20,6 +20,13 @@ The site is planned in five parts, in the order power travels, and every page sa
 - `/help/` and `404.html`.
 
 Every page but the plant pages opens with the same row of section links (`.pw-sections`, plus `.pw-steps` inside moving power and paying for it) and ends with Settings, Help and the data file.
+
+## Other languages
+
+The site is English only (owner, 2026-12-25: US-focused sites are). `i18n/site.json` says so with `englishOnly`; a deploy builds `dist/` from `public/` alone, and `public/_redirects` sends old `/es/`, `/de/`, `/zh-Hans/`, `/ar/` and `/hi/` addresses to the English page. The draft translations stay in `i18n/`, unused; remove `englishOnly` and those redirects to bring them back.
+
+- `i18n/site.json`: which pages are translated. `i18n/<code>.json`: one file per language, keyed by the English text. When the English changes, that line shows in English and `test/i18n.test.mjs` reports the count.
+- After changing a translation, `python3 scripts/i18n/fonts.py <download folder>` at the repo root rebuilds the Arabic, Hindi and Chinese fonts.
 
 ## Look
 

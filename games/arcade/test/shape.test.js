@@ -17,7 +17,7 @@ test('kit, fonts, manifest, icons and the kit toggle are present', () => {
   const css = read('public/styles.css');
   assert.match(css, /:root\[data-theme="dark"\]/);
   assert.match(read('public/index.html'), /href="\/family\.css"/);
-  assert.ok(existsSync('public/fonts/geist-var.woff2'));
+  assert.ok(existsSync('public/fonts/rubik-var.woff2'));
   const m = JSON.parse(read('public/manifest.webmanifest'));
   for (const i of m.icons) assert.ok(existsSync('public' + i.src), i.src);
   assert.ok(existsSync('public/icons/apple-touch-icon.png'));
@@ -45,9 +45,18 @@ test('every registered game has a module with meta and create, and the service w
   for (const f of readdirSync('public/js/games')) assert.ok(ids.includes(f.replace('.js', '')), `${f} is not in the registry`);
 });
 
+test('every game has a ground colour, the same in the list and the game, and a home picture taken from its board', async () => {
+  const { GAMES } = await import('../public/js/registry.js');
+  for (const g of GAMES) {
+    const { meta } = await g.load();
+    assert.match(meta.field, /^#[0-9A-F]{6}$/i, g.id); assert.equal(g.field, meta.field, g.id); assert.ok(meta.peek, g.id);
+    assert.ok(statSync(`public/art/${g.id}.webp`).size < 20 * 1024, g.id);
+  }
+});
+
 test('size budgets: each game under 25 KB gzipped, home page weight under 60 KB', () => {
   for (const id of ids) assert.ok(gzipSync(read(`public/js/games/${id}.js`)).length < 25 * 1024, id);
-  const home = ['public/index.html', 'public/family.css', 'public/styles.css', 'public/signature.css', 'public/js/app.js', 'public/js/engine.js', 'public/js/registry.js', 'public/js/home.js', 'public/js/play.js', 'public/js/prefetch.js', 'public/js/egg.js', 'public/sw.js'];
+  const home = ['public/index.html', 'public/family.css', 'public/styles.css', 'public/signature.css', 'public/js/app.js', 'public/js/engine.js', 'public/js/registry.js', 'public/js/look.js', 'public/js/home.js', 'public/js/play.js', 'public/js/prefetch.js', 'public/js/egg.js', 'public/sw.js'];
   const code = home.reduce((n, f) => n + gzipSync(read(f)).length, 0);
   assert.ok(code < 60 * 1024, `home code gzip ${code}`);
 });

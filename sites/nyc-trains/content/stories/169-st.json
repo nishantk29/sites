@@ -1,0 +1,42 @@
+{
+ "id": "sub:F02",
+ "story": [
+  [
+   "End of the line",
+   "This was the last stop on the line when it opened on April 24, 1937. Mayor La Guardia rode a trial run on a ten-car train with city officials and local groups. Federal money from the Public Works Administration helped build the extension.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "The wrong kind of terminal",
+   "It made a poor last stop. The station has platforms only beside the outer, local tracks, and there was nowhere to store trains. F trains had to turn back one stop early, at Parsons Boulevard. A new terminal at 179th Street took over in December 1950.",
+   [
+    "wiki",
+    "nycs"
+   ]
+  ],
+  [
+   "Buses and crowds",
+   "This was once the busy place to change for buses into eastern Queens. Then the Archer Avenue subway opened in 1988. The Transit Authority expected rush hour riders here to fall from 12,912 to 6,058. The main entrance moved from 168th Street to 169th Street the same year.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nyt": [
+   "The New York Times, April 25, 1937, on the Jamaica subway",
+   "https://nytimes.com/1937/04/25/archives/new-subway-link-to-jamaica-opened-la-guardia-city-officials-and.html"
+  ],
+  "wiki": [
+   "Wikipedia, 169th Street station (F)",
+   "https://en.wikipedia.org/wiki/169th_Street_station_(IND_Queens_Boulevard_Line)"
+  ],
+  "nycs": [
+   "nycsubway.org, IND Queens Boulevard Line",
+   "https://www.nycsubway.org/wiki/IND_Queens_Boulevard_Line"
+  ]
+ }
+}

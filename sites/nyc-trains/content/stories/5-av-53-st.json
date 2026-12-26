@@ -1,0 +1,51 @@
+{
+ "id": "sub:F12",
+ "story": [
+  [
+   "One track above another",
+   "This station is stacked. Trains to Lower Manhattan use the upper platform, 59 feet below the street. Trains to Queens use the lower one, 80 feet down. Each level has a single track. The escalators at the ends are 94 feet long, and date from a project that began in 1959.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The first night",
+   "The station opened at 12:01 a.m. on August 19, 1933, along with a new subway line to Queens. The trains ran through a tunnel under the East River and reached as far as Jackson Heights.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "Walls to read",
+   "In the 1980s, architects led by Lee Harris Pomeroy rebuilt this as a “culture station.” They put 71 lit display boxes along the upper platform, with exhibits from museums nearby. In 2019, panels made with the Museum of Modern Art covered that platform. They show how the subway’s signs were designed and include pieces of the 1972 subway map.",
+   [
+    "lhp",
+    "art",
+    "unt"
+   ]
+  ]
+ ],
+ "sources": {
+  "wiki": [
+   "Wikipedia, Fifth Avenue/53rd Street station",
+   "https://en.wikipedia.org/wiki/Fifth_Avenue/53rd_Street_station"
+  ],
+  "nyt": [
+   "The New York Times, August 20, 1933",
+   "https://www.nytimes.com/1933/08/20/archives/new-subway-links-running-smoothly-exact-schedules-maintained-on.html"
+  ],
+  "lhp": [
+   "LHP Architects, 53rd Street MoMA station",
+   "https://www.lhparch.com/53rd-street-moma-subway"
+  ],
+  "art": [
+   "MTA Arts & Design, The Subway: Design for a Modern Icon",
+   "https://mta.info/agency/arts-design/collection/subway-design-for-modern-icon"
+  ],
+  "unt": [
+   "Untapped New York, on the station’s design exhibit, 2020",
+   "https://www.untappedcities.com/new-exhibit-in-midtown-subway-station-showcases-graphic-design-of-nyc-transit-system"
+  ]
+ }
+}

@@ -78,3 +78,7 @@ with `sync-kit`. These land with Property Deal.
 ```sh
 node --test packages/card-table/test/*.test.mjs
 ```
+
+## Drawn faces (`faces.js`)
+
+`dress(node, card)` puts the picture on a card that already has its corner index. `arcHand(box, nodes, layout)` runs after a fan is placed: it curves the hand (or keeps it level where CSS sets `--ct-flat:1`) and marks the uncovered cards, the only ones drawn in full. `lifted(root)` before a redraw and `lift(root, was)` after it make a picked card rise. Each picture is built once and copied, so a deal stays light on a slow phone. Styles are in `felt.css`; the per-game knobs are `--ft-cloth`, `--ft-mark`, `--ct-gap` (space between rows, negative to overlap) and `--ct-lift`.

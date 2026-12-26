@@ -1,0 +1,54 @@
+{
+ "id": "sub:F22",
+ "story": [
+  [
+   "Why so high",
+   "The station stands 87.5 feet above the ground. The first plan was a tunnel under the Gowanus Canal, but it cost too much. A bridge had to leave room for ships with tall masts, so the builders went up. The station opened on October 7, 1933.",
+   [
+    "atlas",
+    "mta",
+    "wiki"
+   ]
+  ],
+  [
+   "The record",
+   "For almost 90 years this was the highest rapid transit station in the world. A station in Chongqing, China, passed it in 2022. It is still the highest in New York.",
+   [
+    "mta",
+    "wiki"
+   ]
+  ],
+  [
+   "Falling concrete",
+   "The bridge was in bad shape by the 2000s. Parts of it were wrapped in mesh to catch loose concrete. The station closed on June 20, 2011, and was due back in December 2012. It reopened on April 26, 2013.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Maps in the windows",
+   "On the way up, 26 windows are etched with old sea maps of the water outside. Artist Alyson Shotz made them for the 2013 reopening. Downstairs, her steel and blue tile wall copies a 1779 map of New York Harbor, with numbers for the depth.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "atlas": [
+   "Atlas Obscura, Smith-9 Street Station",
+   "https://www.atlasobscura.com/places/smith-and-9th-street-station"
+  ],
+  "mta": [
+   "MTA, on the station's new escalators",
+   "https://www.mta.info/press-release/mta-announces-completion-of-escalator-replacement-project-subway-systems-tallest"
+  ],
+  "wiki": [
+   "Wikipedia, Smith-Ninth Streets station",
+   "https://en.wikipedia.org/wiki/Smith%E2%80%93Ninth_Streets_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Nautical Charts",
+   "https://www.mta.info/agency/arts-design/collection/nautical-charts"
+  ]
+ }
+}

@@ -1,17 +1,15 @@
-// The hub's stage: six things standing on one floor, one per site. Scrolling walks from one to the next; dragging turns it.
+// The hub's stage: one thing for each site, standing on one floor. Scrolling walks from one to the next; dragging turns it.
 // Built into public/stage.js (tools/stage/build.mjs). The page is complete without it: each section has a still picture.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
-import { tally } from './tally.js';
-import { train } from './train.js';
-import { globe } from './globe.js';
+import { gates } from './gates.js';
 import { booklet } from './booklet.js';
-import { rotor } from './rotor.js';
 import { games } from './games.js';
-import { battle } from './battle.js';
+import { panel } from './panel.js';
 import { clamp, smooth } from './kit.js';
 
-const MAKE = { receipts: tally, nyctrains: train, reelmap: globe, manuals: booklet, power: rotor, gamenight: games, battles: battle };
+// data/sites.json names the thing for each site; a site without one gets a panel with its own art.
+const MAKE = { gates, booklet, games, panel };
 const GAP = 14;
 
 // Hands the page back between two pieces of setup, so a tap or a scroll is never stuck behind all of it at once.
@@ -29,37 +27,59 @@ export async function mount(canvas, sections, { still = false, only = null, show
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 80);
   const sun = new THREE.DirectionalLight('#ffffff', 2.6), rim = new THREE.DirectionalLight('#bcd4ff', 1.1), sky = new THREE.HemisphereLight('#ffffff', '#4a5160', 0.5);
-  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.radius = 7; sun.shadow.blurSamples = 12; sun.shadow.bias = -0.0004;
-  Object.assign(sun.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 20 });
+  sun.castShadow = true; sun.shadow.mapSize.set(512, 512); sun.shadow.radius = 3.5; sun.shadow.blurSamples = 8; sun.shadow.bias = -0.0004;
+  Object.assign(sun.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 1, far: 40 }); // at 20 the light ended in view, as a dotted line on the floor
   scene.add(sun, sun.target, rim, sky);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(GAP * 8, 30), new THREE.ShadowMaterial({ opacity: 0.2 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.x = GAP * 2.5; floor.receiveShadow = true; scene.add(floor);
+  // as long as the row of sites, so each one has a shadow
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(GAP * (sections.length + 4), 30), new THREE.ShadowMaterial({ opacity: 0.2 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.x = GAP * (sections.length - 1) / 2; floor.receiveShadow = true; scene.add(floor);
 
   // the canvas faces the sites' own type, so wait for it before drawing on canvases
-  await Promise.allSettled([document.fonts.load('400 40px "Young Serif"'), document.fonts.load('600 40px "Familjen Grotesk"'), document.fonts.load('700 40px "Familjen Grotesk"')]);
+  await Promise.allSettled([document.fonts.load('400 40px "Shrikhand"'), document.fonts.load('600 40px "Gabarito"'), document.fonts.load('700 40px "Gabarito"')]);
 
   const items = [];
   for (const [i, el] of sections.entries()) {
     if (!still) await pause();
     const data = JSON.parse(el.dataset.print || '{}');
-    const thing = MAKE[el.dataset.site](data);
+    // a site's own art (its card.json), for the things that show it; without it the thing draws its own
+    const { thing: kind = 'panel', art } = el.dataset, src = el.querySelector('.site__art')?.getAttribute('src');
+    const load = (src) => new Promise((done) => { const img = new Image(); img.onload = () => done(img); img.onerror = () => done(null); img.src = src; });
+    if (art !== undefined && src) {
+      data.art = await load(src);
+      if (art.includes('dark')) data.artDark = await load(src.replace('.', '-dark.'));
+      if (art.includes('moves') && !still) data.motion = await import(src.replace(/\.\w+$/, '/card.js')).catch(() => null);
+    }
+    data.mark = getComputedStyle(el).getPropertyValue('--mark').trim() || undefined;
+    const thing = MAKE[kind](data);
     const turn = new THREE.Group(); turn.add(thing.group); turn.position.x = i * GAP; scene.add(turn);
-    turn.visible = !only || only === el.dataset.site;
+    turn.visible = !only || only === el.id;
     items.push({ el, thing, turn, spin: 0, age: still ? 1 : 0, size: new THREE.Box3().setFromObject(thing.group).getSize(new THREE.Vector3()), box: new THREE.Box3().setFromObject(thing.group) });
   }
   for (const it of items) { it.thing.act(1); it.box.setFromObject(it.thing.group); it.box.getSize(it.size); }
 
+  // The light follows the ground of the site on show: bright on a pale one, lower on a deep one, easing from one to the next.
+  const night = matchMedia('(prefers-color-scheme: dark)');
+  let mood = null, wanted = 0, after = null;
+  const shine = () => {
+    const m = (a, b) => a + (b - a) * mood;
+    renderer.toneMappingExposure = m(1.02, 0.92);
+    scene.environmentIntensity = m(0.62, 0.5);
+    sun.intensity = m(1.7, 1.8); sky.intensity = m(0.35, 0.2); rim.intensity = m(0.9, 2.2);
+    floor.material.opacity = m(0.17, 0.55);
+  };
   const theme = () => {
-    const dark = still ? document.documentElement.dataset.theme === 'dark' : getComputedStyle(canvas).getPropertyValue('--stage-dark').trim() === '1';
-    renderer.toneMappingExposure = dark ? 0.92 : 1.02;
-    scene.environmentIntensity = dark ? 0.5 : 0.62;
-    sun.intensity = dark ? 1.8 : 1.7; sky.intensity = dark ? 0.2 : 0.35; rim.intensity = dark ? 2.2 : 0.9;
-    floor.material.opacity = dark ? 0.55 : 0.17;
+    const { theme: chosen } = document.documentElement.dataset;
+    wanted = still ? +(chosen === 'dark') : +(getComputedStyle(canvas).getPropertyValue('--stage-dark').trim() === '1');
+    if (mood === null) { mood = wanted; shine(); }
+    const dark = chosen ? chosen === 'dark' : !still && night.matches;
+    if (dark !== after) { after = dark; for (const it of items) it.thing.theme?.(dark); }
   };
 
-  let W = 0, H = 0, wide = false, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
+  let W = 0, H = 0, wide = false, foot = 0, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
   const resize = () => {
     W = canvas.clientWidth; H = canvas.clientHeight; wide = matchMedia('(min-width:60rem),(orientation:landscape)').matches; // the same test as site.css: words beside the picture, or under it
+    // on a wide screen the last site shares its screen with the foot, which pushes the top of the canvas out of view by this much
+    foot = wide && !still ? Math.max(0, H - items.at(-1).el.offsetHeight) / H : 0;
     // sharp on a phone's 3x screen, but a budget of pixels so a big laptop canvas stays smooth
     sharp = still ? 2 : Math.min(devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / Math.max(1, W * H)));
     quick = sharp;
@@ -70,17 +90,17 @@ export async function mount(canvas, sections, { still = false, only = null, show
 
   // Where the camera stands for item i: far enough that the whole thing fits the part of the canvas left for it.
   const frame = (i) => {
-    const it = items[i], c = it.box.getCenter(new THREE.Vector3());
+    const it = items[i], c = it.box.getCenter(new THREE.Vector3()), gone = i === items.length - 1 ? foot : 0;
     // wide screens: the words are on the left, so the thing stands to the right; phones: the picture has its own band above the words, so it fills that
     // wide screens: the words keep a 24rem column on the left (site.css), so the thing is drawn in what is left to its right
     const colEnd = Math.max(24, (W - 1180) / 2) + 24 * 16 + 56, free = Math.max(120, W - colEnd - 24);
-    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * 0.86 / W)) : 0.9, tall = still ? 0.9 : wide ? 0.66 : 0.8;
+    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * (it.thing.flat ? 1 : 0.86) / W)) : it.thing.flat ? 0.98 : 0.9, tall = still ? 0.9 : wide ? (it.thing.flat ? 0.8 : 0.66) * (1 - gone) : it.thing.flat ? 0.96 : 0.8;
     const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
     const w = Math.hypot(it.size.x, it.size.z * 0.55);
     const dist = Math.max(w / (2 * Math.tan(fov) * camera.aspect * room), it.size.y / (2 * Math.tan(fov) * tall)) + it.size.z / 2;
     const half = Math.tan(fov) * dist;
     const shift = wide && !still ? -half * camera.aspect * ((colEnd + free / 2) - W / 2) / (W / 2) : 0;
-    const lift = still ? 0.04 : wide ? -0.12 : -0.02;
+    const lift = still ? 0.04 : wide ? gone - 0.12 : -0.02;
     return { x: c.x * 0.3 + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
   };
   const look = new THREE.Vector3();
@@ -111,7 +131,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   // used by tools/stage/stills.mjs to photograph one object for the fallback pictures and the other sites
   if (still) {
     resize(); theme();
-    return { shoot(name, t = 1) { const i = items.findIndex((x) => x.el.dataset.site === name); items.forEach((x, n) => { x.turn.visible = n === i; }); items[i].thing.act(t); theme(); relight(); draw(i); return canvas.toDataURL('image/png'); } };
+    return { shoot(name, t = 1) { const i = items.findIndex((x) => x.el.id === name); items.forEach((x, n) => { x.turn.visible = n === i; }); items[i].thing.act(t); theme(); relight(); draw(i); return canvas.toDataURL('image/png'); } };
   }
 
   // how far along the page we are, in sections: 0 is the first, 1.5 is half way from the second to the third
@@ -124,6 +144,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
     return c.length - 1;
   };
 
+  let playing = null; // the thing whose own picture is moving
   let at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
   let drag = null, vel = 0, dirty = true, slow = 0, moved = 0;
   // A machine that cannot keep up draws fewer pixels while things move, and goes sharp again once they stop.
@@ -146,20 +167,26 @@ export async function mount(canvas, sections, { still = false, only = null, show
       if (Math.abs(target - at) > 0.0005) { at += (target - at) * Math.min(1, dt * 7); moving = true; } else at = target;
       const i = Math.round(at), it = items[i];
       if (it.age < 1) { it.age = Math.min(1, it.age + dt / 2.1); it.thing.act(it.age); moving = stale = true; }
+      // a flat picture leans a little when dragged, then comes back to face you: it has no other side to show
+      if (it.thing.flat && !drag && it.turn.rotation.y) { const y = it.turn.rotation.y * (1 - Math.min(1, dt * 6)); it.turn.rotation.y = Math.abs(y) < 0.002 ? 0 : y; vel = 0; moving = true; }
       if (!drag && Math.abs(vel) > 0.0004) { it.turn.rotation.y += vel; vel *= 0.92; moving = stale = true; }
       // things left behind settle back to their good side and replay when you return
       items.forEach((o, n) => { if (Math.abs(n - at) > 0.9) { if (o.turn.rotation.y) stale = true; o.turn.rotation.y = 0; o.age = 0; } });
       if (stale) moving = true;
+      if (mood !== wanted) { mood = Math.abs(wanted - mood) < 0.02 ? wanted : mood + (wanted - mood) * Math.min(1, dt * 6); shine(); moving = true; }
+      const front = Math.abs(at - i) < 0.3 ? it : null;
+      if (front !== playing) { playing?.thing.play?.(false); playing = front; playing?.thing.play?.(true); moving = true; }
+      if (playing?.thing.live?.()) moving = true;
       pace(gap, moving, now);
-      if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.dataset.site; } }
-    }
+      if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.id; theme(); dirty = true; } }
+    } else if (playing) { playing.thing.play?.(false); playing = null; }
     requestAnimationFrame(tick);
   };
 
   // the slow parts of a first drawing, done ahead: pictures sent to the graphics chip one at a time, then the shaders
   theme();
   const pictures = new Set();
-  scene.traverse((o) => { for (const m of [o.material].flat()) for (const k of ['map', 'bumpMap', 'alphaMap', 'emissiveMap']) if (m?.[k]) pictures.add(m[k]); });
+  scene.traverse((o) => { for (const m of [o.material].flat()) for (const k of ['map', 'bumpMap', 'alphaMap', 'emissiveMap']) if (m?.[k]) pictures.add(m[k]); if (o.material?.uniforms?.map) pictures.add(o.material.uniforms.map.value); });
   for (const picture of pictures) { await pause(); renderer.initTexture(picture); }
   for (const it of items) { await pause(); await renderer.compileAsync(it.turn, camera, scene); } // one thing at a time, for browsers that cannot compile in the background
   await pause();
@@ -168,16 +195,16 @@ export async function mount(canvas, sections, { still = false, only = null, show
   resize(); at = where();
   addEventListener('resize', () => { resize(); dirty = true; });
   new MutationObserver(() => { theme(); dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme(); dirty = true; });
+  night.addEventListener('change', () => { theme(); dirty = true; });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; dirty = true; }).observe(canvas);
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); lost = true; document.documentElement.classList.remove('has-stage'); });
   // drag sideways to turn the thing in front of you; up and down still scrolls the page
   canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX }; vel = 0; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', (e) => { if (!drag) return; vel = (e.clientX - drag.x) * 0.008; drag.x = e.clientX; items[Math.round(at)].turn.rotation.y += vel; dirty = stale = true; });
+  canvas.addEventListener('pointermove', (e) => { if (!drag) return; vel = (e.clientX - drag.x) * 0.008; drag.x = e.clientX; const { turn, thing } = items[Math.round(at)]; turn.rotation.y += vel; if (thing.flat) turn.rotation.y = clamp(turn.rotation.y, -0.5, 0.5); dirty = stale = true; });
   for (const n of ['pointerup', 'pointercancel']) canvas.addEventListener(n, () => { drag = null; });
   draw(at);
   requestAnimationFrame(tick);
-  document.documentElement.dataset.showing = items[Math.round(at)].el.dataset.site;
+  document.documentElement.dataset.showing = items[Math.round(at)].el.id; theme();
 
   // Draw each of the others once, into a single pixel, so none of them stops the page the first time it is scrolled to.
   // The real view is drawn again in the same task, so the pixel is never seen.

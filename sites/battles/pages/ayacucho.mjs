@@ -12,16 +12,25 @@ page({
 <div class="theatre">
 <div class="title"><h1>Ayacucho</h1><p>9 December 1824, in the Andes of Peru. The strategy: use the ground.</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="The battlefield carved from a block of white stone, seen from behind the patriot line, with a mountain at the far end. Small carved soldiers move across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="The battlefield carved from a block of white stone, seen from among the soldiers, with a mountain at the far end. Two carved armies fight across it. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving carving. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 7</p>
   <h2 id="title">Morning on the pampa</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>9 December 1824.</strong> High in the Andes of Peru, above the village of Quinua.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--blue"></i><span><strong>Blue:</strong> Sucre’s patriots, about 5,800 men, Colombians and Peruvians.</span></li>
+      <li><i class="k k--carmine"></i><span><strong>Red:</strong> the royal army, about 7,000 men, most of them born in the Andes.</span></li>
+    </ul>
+    <p class="opening__why">It is the last big royal army in South America. If it loses, Spanish rule on the continent is over.</p>
+  </div>
   <dl class="lesson">
     <div><dt>Sucre wants</dt><dd id="patriots">Hold the plain, and let them come down to him.</dd></div><div><dt>The viceroy wants</dt><dd id="royalists">Attack the smaller army before it can slip away.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> the gully in front of the blue line. The red divisions have to cross it, and they do not cross together.</p>
   <p class="lesson__why" id="why">Sucre stood on a small plain with a slope and a gully in front of the royal army. They had to come to him.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: stand on good ground, and let the enemy come at you in pieces.</p>
@@ -49,7 +58,7 @@ page({
 <div class="prose">
 <aside class="prose__side">
 <h2>Reading the picture</h2>
-<p>You are looking east from behind Sucre’s line, so north is on your left. One figure stands for about <span id="scale">20</span> soldiers.</p>
+<p>Most steps look east from Sucre’s side, with north on your left. A few look back the other way. One figure stands for about <span id="scale">20</span> soldiers.</p>
 <p>A figure that lies down and loses its paint has been killed or wounded. Sucre and the viceroy are each shown as one rider in a cocked hat.</p>
 <ul class="key">
   <li><i class="k k--blue"></i><span>Blue coats: the patriots. Colombians carry yellow, blue and red; Peruvians carry red and white.</span></li>
@@ -101,6 +110,7 @@ page({
   <li><strong>The carving.</strong> The carving is our own design in the manner of <em>piedra de Huamanga</em>, a soft white alabaster quarried near the city of Huamanga, about 12 km from the battlefield.</li>
   <li><strong>The craft.</strong> Carvers there had worked it since the 1600s, at first for saints and nativity scenes, painted and touched with gold leaf. In the years after the battle they carved soldiers, figures of the new nation, and the vicuña standing over the lion of Spain, and they began to leave more of the stone bare. In 1825 Bolívar renamed the city Ayacucho after the victory.</li>
   <li><strong>The paint.</strong> The ground is painted the way the figures are: green for the pampa, ochre for the bare slopes, blue in the two ravines, and a carmine and gold border round the block. The mountain is left closer to bare stone. In the dark theme the block is lit as if by a lamp.</li>
+  <li><strong>The cloth.</strong> When Monet’s battalions are caught in the gully, the picture changes to woven cloth. That is our own design too. Each band is one battalion. Some units are left out so the weave stays clear.</li>
   <li><strong>What is ours.</strong> So this style belongs to the place and to the time. What is ours is the idea of a whole battlefield cut from one block: the old carvers made single figures and small groups, not maps. No piece in a museum has been copied.</li>
   <li><strong>Today.</strong> The craft is alive in Ayacucho today, and Peru named it part of the nation’s cultural heritage in 2019.</li>
   <li><strong>The lettering.</strong> The names in the stone are in Spanish, as a carver of the time would have cut them. The lettering is Ibarra Real Nova, a revival of type made in Madrid in the 1770s, of the kind printers in Spanish America still used in the 1820s.</li>

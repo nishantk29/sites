@@ -6,6 +6,7 @@ import { tripBlock, setTripFrom, wireHandoff } from './handoff.js';
 import { initStationWall } from './station-wall.js';
 import { initDockCards } from './docks.js';
 import { orderStops, orderNote } from './order.js';
+import { lirrModel } from './learn/which-train.js';
 import { bulletHtml, esc, readStops, writeStops, loadJson, MAX_STOPS, SYS_WORD, bulletLink, railLink, lineName, paint } from './shared.js';
 
 const FETCH_MS = 20000;
@@ -106,9 +107,12 @@ function rowHtml(g, sys, rem) {
   const branch = r ? (r.short || r.name || '').replace(/ Branch$/, '') : '';
   const mark = r ? railLink(r, lineName('lirr', g.route, r)) : lineBullet(sys, g.route, sys === 'path' ? g.color : undefined);
   const sub = branch && branch !== g.headsign ? `<span class="branch">${esc(branch)} Branch</span>` : '';
-  return `<li class="row" data-testid="arrival" aria-label="${esc(ariaFor(g, sys, rem))}">
+  // Only the Long Island Rail Road names the car. Once the first train has left, the number belongs to no row.
+  const seen = sys === 'lirr' && rem.length === g.times.length ? lirrModel(g.car) : null;
+  const next = seen ? `Next: ${seen.model} ${seen.kind.endsWith('locomotive') ? 'locomotive' : 'car'} ${seen.number}` : '';
+  return `<li class="row" data-testid="arrival" aria-label="${esc(ariaFor(g, sys, rem) + (next ? `. ${next}` : ''))}">
     ${mark}
-    <span class="dest">${esc(g.headsign).replaceAll('-', '-<wbr>')}${sub}</span>
+    <span class="dest">${esc(g.headsign).replaceAll('-', '-<wbr>')}${sub}${next ? `<span class="branch">${esc(next)}</span>` : ''}</span>
     <span class="times" aria-hidden="true">${times}</span>
   </li>`;
 }
@@ -508,6 +512,7 @@ async function sortNearest() {
 }
 
 // ---------- the map's station panel ----------
+
 function renderDetail() {
   const box = $('map-detail');
   if (!box) return;
@@ -516,7 +521,8 @@ function renderDetail() {
   if (!detail.id) {
     // The city is the front page: under it, your saved stops, a short scroll away.
     const mine = state.stops.map((id) => cardHtml(id, { scope: 'map-stop', testid: 'map-stop-card', actions: '' }).replace(' data-station-id=', ' data-map-station=').replace(/ data-testid="/g, ' data-map-copy="')).join('');
-    box.innerHTML = '<p class="detail-empty">Tap a station on the map to see its next trains, or a train to ride along.</p>' + (mine ? `<h2 class="mine">Your stops</h2>${mine}` : '');
+    box.innerHTML = '<p class="detail-empty">Tap a station on the map to see its next trains, or a train to ride along.</p>' + (mine ? `<h2 class="mine">Your stops</h2>${mine}` : '')
+      + '<p class="detail-link"><a href="/learn/">Learn about the trains and stations</a></p>';
     if (mine) paint(box);
     return;
   }
@@ -526,7 +532,9 @@ function renderDetail() {
   const close = `<button type="button" class="nk-btn nk-btn--secondary icon-only" data-detail-close aria-label="Close ${esc(name)}" data-tip><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
   const st = state.stations.get(detail.id);
   const trip = st ? tripBlock({ lat: st.lat, lon: st.lon, name: st.name }, esc) : '';
-  const foot = `<div class="detail-foot"><button type="button" class="nk-btn ${saved ? 'nk-btn--danger' : 'nk-btn--primary'}" data-detail-toggle ${full ? 'aria-disabled="true"' : ''}>${saved ? 'Remove stop' : 'Add stop'}</button>${full ? `<p class="note">You can save up to ${MAX_STOPS} stops. Remove one to add another.</p>` : ''}</div>${trip}`;
+  // Every subway, PATH and Long Island Rail Road stop has a page, but not the railroad's staff-only stop (lirr:86); the Worker turns the stop id into its address (test/unit/learn.test.js).
+  const story = /^(sub|path|lirr):(?!86$)/.test(detail.id) ? `<p class="detail-link"><a href="/learn/stations/${esc(detail.id.replace('sub:', ''))}">The history of ${esc(name)}</a></p>` : '';
+  const foot = `${story}<div class="detail-foot"><button type="button" class="nk-btn ${saved ? 'nk-btn--danger' : 'nk-btn--primary'}" data-detail-toggle ${full ? 'aria-disabled="true"' : ''}>${saved ? 'Remove stop' : 'Add stop'}</button>${full ? `<p class="note">You can save up to ${MAX_STOPS} stops. Remove one to add another.</p>` : ''}</div>${trip}`;
   const was = document.activeElement;
   const key = was && box.contains(was) ? (was.dataset.expand ? ['expand', was.dataset.expand] : was.hasAttribute('data-detail-toggle') ? ['detail-toggle', ''] : null) : null;
   box.innerHTML = cardHtml(detail.id, { src: detail, scope: 'detail', testid: 'detail-card', actions: close, foot });

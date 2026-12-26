@@ -1,7 +1,8 @@
 // Server-rendered pages. Plain HTML: search is a GET form, every download is a link, and the theme is a cookie the
-// Worker reads, so nothing here needs a script. The one it has only moves the drawings.
+// Worker reads, so nothing here needs a script. The two it has only move the drawings and draw the glass.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
+import { HOW, howFor, howIndex, howPage, howTitle } from './how.js';
 import { header, footer, notFound as siteNotFound, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 
 const SITE = 'Manuals';
@@ -31,9 +32,8 @@ function head(theme) {
 
 // The family's one-row top bar: the name and one menu. Light or dark is a page here, not a button, so no script is needed.
 // Away from the front page a search row sits under it, in the same band.
-function top({ current, q = '', front = false, icon, theme }) {
-  const darkIcon = theme ? icon : '/favicon-dark.svg';
-  const bar = header({ name: SITE, icon, darkIcon, help: { href: '/help' }, current, theme: false, settings: { href: '/settings', label: 'Light or dark' }, menu: true });
+function top({ current, q = '', front = false }) {
+  const bar = header({ name: SITE, help: { href: '/help' }, current, theme: false, settings: { href: '/settings', label: 'Light or dark' }, menu: true });
   return front ? bar : `${bar}\n<div class="finder">${searchForm({ q, compact: true })}</div>`;
 }
 
@@ -50,18 +50,23 @@ export function page({ title, description, body, noindex = false, current = '', 
 <meta name="color-scheme" content="${theme ?? 'light dark'}">
 ${colors}${noindex ? '\n<meta name="robots" content="noindex">' : ''}
 ${icons}
+<link rel="preload" href="/fonts/atkinson-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/jost-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/base.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/ds/css/glass.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/glass.css">
 </head>
-<body>
+<body${hero ? ' data-glass="over"' : ''}>
 <a class="skip" href="#main">Skip to content</a>
-${top({ current, q, front: !!hero, icon, theme })}
+${top({ current, q, front: !!hero })}
 ${hero}
 ${body.startsWith('<main') ? body : `<main id="main" class="page">\n${body}\n</main>`}
-${footer({ credits: 'manuals' })}${EGG_SCRIPT}${`${hero}${body}`.includes('data-ink=') ? '\n<script type="module" src="/ink/play.js"></script>' : ''}
+${footer({ credits: 'manuals', name: SITE })}${EGG_SCRIPT}
+<script type="module" src="/ink/glass.js"></script>${`${hero}${body}`.includes('data-ink=') ? '\n<script type="module" src="/ink/play.js"></script>' : ''}${body.includes('data-how=') ? '\n<script type="module" src="/ink/how-play.js"></script>' : ''}
 </body>
 </html>`;
 }
@@ -147,10 +152,13 @@ export function fileNameFor(entry, doc) {
 // Where a file comes from, said on every row.
 export const sourceLabel = (entry) => (entry.docs.some((d) => d.source === 'internet-archive') ? 'Internet Archive scan' : "Maker's own");
 
+// Some models carry their maker's name already ("Apple Watch"): don't say it twice.
+export const fullName = ({ brand, model }) => (model.startsWith(`${brand} `) ? model : `${brand} ${model}`);
+
 // One model as a row. The whole row opens the model's page, where the files are.
 function modelRow(entry) {
   return `<li><a class="row" href="/m/${entry.brandSlug}/${entry.modelSlug}">
-  <span class="row__name">${esc(entry.brand)} ${esc(entry.model)}</span>
+  <span class="row__name">${esc(fullName(entry))}</span>
   <span class="row__kind">${esc(entry.category)}</span>
   <span class="row__docs">${plural(entry.docs.length, 'file')}</span>
   <span class="row__from">${sourceLabel(entry)}</span>${CHEVRON}
@@ -167,6 +175,9 @@ function brandRow(b) {
 
 const rows = (items) => `<ul class="rows">${items.join('')}</ul>`;
 
+// How big the whole collection is, the imported library and the catalog together. The hub's front page reads it too.
+export const sizeWords = (library, entries, brands) => `${(library.total + entries.length).toLocaleString('en-US')} manuals from ${brands.length} brands`;
+
 export function home({ entries, brands, library = null, types = new Map() }) {
   const names = [...brands.map((b) => b.name), ...entries.map((e) => `${e.brand} ${e.model}`)];
   const hero = `<div class="hero"><div class="hero__in">
@@ -175,7 +186,7 @@ export function home({ entries, brands, library = null, types = new Map() }) {
   <h1>Find the manual</h1>
   <p class="hero__lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
   ${searchForm({ names, focus: true })}
-  <p class="hero__count">${library ? `${(library.total + entries.length).toLocaleString('en-US')} manuals from ${brands.length} brands.` : `${entries.length} models from ${brands.length} brands.`}</p>
+  <p class="hero__count">${library ? `${sizeWords(library, entries, brands)}.` : `${entries.length} models from ${brands.length} brands.`}</p>
   </div>
 </div></div>`;
   const body = `<section class="block" aria-labelledby="types-h">
@@ -185,6 +196,13 @@ export function home({ entries, brands, library = null, types = new Map() }) {
 <section class="block" aria-labelledby="brands-h">
   <h2 id="brands-h">Who made it?</h2>
   ${letters(brands)}
+</section>
+<section class="block how-home" aria-labelledby="how-h">
+  <a class="how-home__art" href="/how/${HOW[0].slug}" aria-label="${howTitle(HOW[0])}"><svg viewBox="${HOW[0].view}" aria-hidden="true" focusable="false"><use href="/art/${HOW[0].art}.svg#ink"/></svg></a>
+  <div><h2 id="how-h">How does it work?</h2>
+  <p>Watch a machine come apart, with every part explained in plain words.</p>
+  <ul class="links">${HOW.slice(0, 5).map((h) => `<li><a href="/how/${h.slug}">${h.title}</a></li>`).join('')}</ul>
+  <p class="how-link"><a href="/how">See them all</a></p></div>
 </section>
 ${searchElsewhere()}`;
   return { title: 'Manuals: the maker\'s PDF, named properly', description: 'Type a brand or model and download the maker\'s own manual as a PDF with a clear file name.', body, hero };
@@ -291,20 +309,25 @@ export function model(entry) {
     ? `<p class="support"><a href="${esc(entry.supportUrl)}" rel="noopener noreferrer"><span>${esc(entry.brand)} support page for ${esc(entry.model)}</span>${ARROW}</a></p>`
     : '';
   const group = groupOf(entry);
+  const how = howFor(entry.category);
   const body = `<section class="top top--art">
   <div><p class="crumbs"><a href="/b/${entry.brandSlug}">${esc(entry.brand)}</a> <a href="/t/${group.slug}">${group.name}</a></p>
-  <h1>${esc(entry.brand)} ${esc(entry.model)}</h1>
+  <h1>${esc(fullName(entry))}</h1>
   <p class="sub">${esc([entry.category, sourceLabel(entry)].filter(Boolean).join('. '))}</p></div>
   ${art(group.slug)}
 </section>
 <section class="block">
   <ul class="docs">${items}</ul>
   ${support}
+  ${how ? `<p class="how-link"><a href="/how/${how.slug}">${howTitle(how)} ${ARROW}</a></p>` : ''}
   <p class="sub">Files come from the maker when you ask for them. If the maker's server turns us away, you get the maker's own link instead.</p>
 </section>
-${searchElsewhere(`${entry.brand} ${entry.model}`)}`;
-  return { title: `${entry.brand} ${entry.model} manual | ${SITE}`, description: `Download the ${entry.brand} ${entry.model} manual from ${entry.brand} as a PDF with a clear file name.`, body };
+${searchElsewhere(fullName(entry))}`;
+  return { title: `${fullName(entry)} manual | ${SITE}`, description: `Download the ${fullName(entry)} manual from ${entry.brand} as a PDF with a clear file name.`, body };
 }
+
+export const how = (entry, models) => howPage(entry, models, esc);
+export { howIndex };
 
 // One library manual as a row: the whole row opens its reading page.
 const readHref = (url) => `/read/${esc(url.split('/details/')[1])}`;

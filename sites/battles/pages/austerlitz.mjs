@@ -10,18 +10,28 @@ page({
   preload: '/fonts/prata-latin-400-normal.woff2',
   main: `<main id="main" class="battle">
 <div class="theatre">
-<div class="title"><h1>Austerlitz</h1><p>2 December 1805, Moravia. The strategy: set a trap.</p><p class="hour" id="hour">7:00 am</p></div>
+<div class="title"><h1>Austerlitz</h1><p>2 December 1805, Moravia, now in the Czech Republic. The strategy: set a trap.</p><p class="hour" id="hour">7:00 am</p></div>
 <div class="stage" id="stage">
-  <canvas id="field" tabindex="0" role="img" aria-label="A watercolour of the battlefield seen from the air, looking north. Mist lies in the valleys and three armies move across the hills. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A watercolour of the battle seen from among the soldiers. Mist lies in the valleys and three armies move across the hills. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving watercolour. The battle is still told here, step by step.</p>
 </div>
 <section class="chapter" aria-live="polite">
   <p class="chapter__count" id="phase">1 of 8</p>
   <h2 id="title">Seven in the morning: down from the heights</h2>
+  <div class="opening" data-opening>
+    <p class="opening__when"><strong>2 December 1805.</strong> A foggy valley in Moravia, now the Czech Republic.</p>
+    <ul class="opening__sides">
+      <li><i class="k k--french"></i><span><strong>Blue:</strong> Napoleon’s French, about 73,000 men.</span></li>
+      <li><i class="k k--russian"></i><span><strong>Green:</strong> the Russians.</span></li>
+      <li><i class="k k--austrian"></i><span><strong>White:</strong> the Austrians. Together 73,000 to 85,000.</span></li>
+    </ul>
+    <p class="opening__why">It is Napoleon’s most famous victory. Within weeks Austria makes peace and the Russian army goes home.</p>
+  </div>
   <dl class="lesson">
     <div><dt>Napoleon wants</dt><dd id="napoleon">Look weak, and wait.</dd></div><div><dt>The Allies want</dt><dd id="allies">Go round his right and cut the road to Vienna.</dd></div>
   </dl>
+  <p class="opening__watch" data-opening><strong>Watch for</strong> the Pratzen heights in the middle. Napoleon gives them up on purpose, then takes them back.</p>
   <p class="lesson__why" id="why">Napoleon left the heights to them on purpose. His right looked thin, and they went for it.</p>
   <div class="lesson__end" id="end" hidden>
     <p>The idea: look weak in one place, and strike where the enemy has left himself thin.</p>
@@ -49,14 +59,14 @@ page({
 <div class="prose">
 <aside class="prose__side">
 <h2>Reading the picture</h2>
-<p>One painted group stands for about <span id="scale">50</span> soldiers. Those lying down have been killed or wounded. Those standing apart without weapons were taken prisoner.</p>
-<p>The view starts facing north, with the French on the left. Later it turns: up the heights from the French side, and south over the ponds. Figures, houses and trees are drawn many times larger than life so you can make them out.</p>
+<p>One painted figure stands for about <span id="scale">50</span> soldiers. Those lying down have been killed or wounded. Those standing apart without weapons were taken prisoner.</p>
+<p>You stand among the soldiers, a little above their heads. The view starts below the heights, with the first Russian column coming down toward you out of the sunrise. Later it goes from the villages up to the heights, then to the north, and last to the ponds at dusk. Figures, houses and trees are drawn many times larger than life so you can make them out.</p>
 <ul class="key">
   <li><i class="k k--french"></i><span>Blue coats: the French</span></li>
   <li><i class="k k--russian"></i><span>Green coats: the Russians</span></li>
   <li><i class="k k--austrian"></i><span>White coats: the Austrians</span></li>
 </ul>
-<p>The hills are real, built from satellite height measurements, but drawn about five times taller than they are so they can be read from the air. The Pratzen heights rise only about 100 m above the streams.</p>
+<p>The hills are real, built from satellite height measurements, but drawn about five times taller than they are so you can see how the ground rises. The Pratzen heights rise only about 100 m above the streams.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table class="compare">
   <thead><tr><th scope="col"><span class="vh">What is counted</span></th><th scope="col">France</th><th scope="col">Allies</th></tr></thead>
@@ -106,13 +116,14 @@ page({
   <li><strong>The trap.</strong> Napoleon left the heights to tempt the Allies down, but he settled the final attack only the day before, and the Allies left the plateau more slowly than he expected. Later accounts make the plan look neater than it was.</li>
   <li><strong>Why the Allies lost.</strong> Weyrother was given the blame at the time. Stutterheim, who fought on the Allied side, blamed poor information about where the French were, and a plan made for an enemy who was not standing where they thought. The late fourth column mattered too.</li>
   <li><strong>The sun of Austerlitz.</strong> The sun rising over the mist became part of Napoleon’s legend. He called on it again in 1812, on the morning of Borodino. How suddenly the mist cleared, and at what minute, is our guess.</li>
-  <li><strong>Where each unit stood.</strong> The order of events is well recorded. The places between two reported moments, the lanes and the old pond shores are estimates.</li>
+  <li><strong>Where each unit stood.</strong> The order of events is well recorded. The places between two reported moments, the lanes and the old pond shores are estimates. A few guns and horsemen are drawn a little to one side, so they do not cover the foot soldiers.</li>
 </ul>
 <h2>About the art</h2>
 <ul class="points">
   <li><strong>The army’s artists.</strong> Napoleon’s army had its own artists. Surveyors of the war ministry’s map office walked the battlefields and painted them from above in watercolour, each view fixed to an hour of the day.</li>
-  <li><strong>This picture.</strong> This picture is our own work in that manner. It does <em>not</em> copy any one painting.</li>
+  <li><strong>This picture.</strong> This picture is our own work in that manner, except that you stand among the men instead of looking down on them. It does <em>not</em> copy any one painting.</li>
   <li><strong>The best-known paintings.</strong> The best-known <a href="https://collections.louvre.fr/en/ark:/53355/cl020212309">watercolours of Austerlitz, by Siméon Fort</a>, were made about 30 years after the battle.</li>
+  <li><strong>The glass picture.</strong> At nine o’clock the picture changes to cut and frosted glass. That is our own design too. The slope looks steeper and nearer than the real one, and one foot soldier there stands for about 85 men.</li>
   <li><strong>How to read it.</strong> It is also the winner’s way of seeing the day.</li>
 </ul>
 <h2>Sources</h2>

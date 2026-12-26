@@ -1,0 +1,45 @@
+{
+ "id": "sub:H08",
+ "story": [
+  [
+   "Frank Avenue",
+   "The full name here is Beach 44th Street-Frank Avenue. Frank Avenue was the old name of the cross street, before the streets of the Rockaways were renamed. The street became Beach 44th Street, but the station kept both.",
+   [
+    "taf",
+    "nysub"
+   ]
+  ],
+  [
+   "From trolley to subway",
+   "This began as a trolley stop. Long Island Rail Road trains started calling here in 1922. In August 1940 the stop was moved 758 feet east, and by April 10, 1942, it had been rebuilt above the street. It joined the subway in 1956.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "Fish that drift north",
+   "Jill Parisi covered the glass block walls with made-up sea creatures in 2011. She was thinking of the tropical fish that the Gulf Stream carries to these waters. The title, Coom Barooom, is from a William Carlos Williams poem and copies the sound of waves.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "taf": [
+   "TrainsAreFun, Far Rockaway Branch",
+   "http://trainsarefun.com/lirr/farrockawaybranch/farrockawaybranch.htm"
+  ],
+  "nysub": [
+   "nycsubway.org, IND Rockaway Line",
+   "https://www.nycsubway.org/wiki/IND_Rockaway_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Beach 44th Street station",
+   "https://en.wikipedia.org/wiki/Beach_44th_Street_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Coom Barooom",
+   "https://mta.info/agency/arts-design/collection/coom-barooom"
+  ]
+ }
+}

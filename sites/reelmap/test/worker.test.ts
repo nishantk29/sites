@@ -27,6 +27,7 @@ function mockTmdb(url: string): Response {
   const u = new URL(url);
   const p = u.pathname.replace('/3', '');
   if (p === '/search/multi') return Response.json(fixtureSearch(u.searchParams.get('query') ?? ''));
+  if (p === '/trending/all/week') return Response.json(fixtureSearch('e'));
   if (p === '/watch/providers/regions') return Response.json(fixtureRegions());
   if (p.startsWith('/watch/providers/')) return Response.json(fixtureProviders());
   const m = /^\/(movie|tv)\/(\d+)$/.exec(p);
@@ -89,6 +90,7 @@ describe('proxy', () => {
 describe('caching', () => {
   it.each([
     ['/api/search?q=tide', TTL.search],
+    ['/api/popular', TTL.popular],
     ['/api/title/tv/900102', TITLE_TTL],
     ['/api/regions', TTL.lists],
     ['/api/providers', TTL.lists],
@@ -105,7 +107,7 @@ describe('caching', () => {
   });
 
   it('uses the right TTL values', () => {
-    expect(TTL).toEqual({ search: 600, details: 86400, providers: 43200, lists: 604800 });
+    expect(TTL).toEqual({ search: 600, details: 86400, popular: 21600, providers: 43200, lists: 604800 });
     expect(TITLE_TTL).toBe(43200);
   });
 

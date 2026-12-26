@@ -10,16 +10,23 @@ The older noir spec (Limelight wordmark, blood drips, Rubik, 2x motion) is retir
 
 ## What Mafia keeps
 
-- **Colour.** Only the five kit variables, set once on `:root` in `styles.css`: `--f-accent` gold `#E0AE52`,
-  `--f-on-accent` and `--f-bg` `#1B1410`, `--f-ink` `#F1E6D2`, `--f-display-font: var(--f-ui-font)`. Night deepens the
-  ground (`html[data-phase="night"]{--f-bg:#150F0C}`). The printed guide (`print.css`) sets the same five on cream paper.
+- **Colour.** Only the five kit variables on `:root` in `styles.css`: gold accent `#E0AE52`, burgundy-black ground, pale ink.
+  Night turns the ground midnight blue (`html[data-phase="night"]`). The printed guide (`print.css`) sets the same five on
+  cream paper and keeps the burgundy top bar.
+- **The town (2026-12-24, `public/js/town.js`, `public/town.css`, loaded last).** One full field of sky, edge to edge, leads
+  each screen, with a row of roofs and lit windows along its foot: burgundy with the sun by day, deep blue with the moon at
+  night, the winners' colour at the end. The roofs are the colour of the ground, so the page grows out of them. The choices
+  sit under the field on phones and beside it on laptops. It is the same picture for the living and the dead, for every role.
+  Its colours are variables on `body`, not `:root`. The sun or moon sits behind the roofs at the right, never behind words.
+- **Playing cards.** Players are cards: on the green table, in the Host's pickers and in the news that someone is out. A
+  role card's back is burgundy with a gold line and the mask.
 - **Art.** The low-opacity night and day scenery behind the page (`.bg-scene`, the only place an endless animation is
   allowed), the role cards and card art, the seating table, the Mafia mark, and the team inks: town `#8DB6E8`, mafia
   `#F26B66`, third side `#B996F0`. These are literals in the CSS, not extra `:root` variables.
 
 ## Rules on top of the standard
 
-1. **One gold primary per screen** (`.f-btn--primary`); everything else is `.f-btn--secondary`, and `.f-btn--danger` is
+1. **One filled primary per screen** (`.f-btn--primary`), Start night included; everything else is `.f-btn--secondary`, and `.f-btn--danger` is
    only for ending a game. `test/one-gold.test.js` checks it on the host screens.
 2. **Play screens put their tools in a play bar** (`div.f-playbar` above the console, sticky under the top bar): room code, Undo / Redo,
    roles, menu. On a phone the title gives way and the chips show icons only.
@@ -50,3 +57,7 @@ The older noir spec (Limelight wordmark, blood drips, Rubik, 2x motion) is retir
 
 ## The day vote on phones (2026-12-23)
 By day each player's phone leads with what to do now. At the vote step, living players on their own phones tap who they want out; picks stay hidden until everyone is in, or the Host shows them. The Host still taps who is out, and pointing works as before. The ballot lives beside the room (`src/ballot.js`), so it is not an Undo step, does not change saved rooms and never reaches the TV.
+
+## Title face (2026-12-25)
+
+Titles use Federo, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

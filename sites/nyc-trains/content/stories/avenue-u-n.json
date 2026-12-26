@@ -1,0 +1,46 @@
+{
+ "id": "sub:N09",
+ "story": [
+  [
+   "A tiled station house",
+   "The street-level building dates from 1915, when the Sea Beach line opened on June 22. The stations on this stretch shared one basic design, with tiles in red, brown and green on light tan. Avenue U joined the National Register of Historic Places in 2005.",
+   [
+    "grav",
+    "wiki"
+   ]
+  ],
+  [
+   "Down in the trench",
+   "Trains here run below the street but under the open sky. The old Sea Beach railroad ran at street level. A contract awarded on October 6, 1913, put four tracks into a long open cut instead. Only the outer two are normally used.",
+   [
+    "haer",
+    "wiki"
+   ]
+  ],
+  [
+   "Cookies in the sky",
+   "Sally Gil made 14 glass mosaics for the platforms in 2018. She filled the sky over Gravesend with things from the neighborhood. Look for Italian rainbow cookies, a Mexican concha, a quail egg and the station’s own entrance house.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "grav": [
+   "The Gravesend Gazette, When the Sea Beach Line Was New, 2016",
+   "https://gravesendgazette.com/2016/01/16/when-the-sea-beach-line-was-new"
+  ],
+  "wiki": [
+   "Wikipedia, Avenue U station (BMT Sea Beach Line)",
+   "https://en.wikipedia.org/wiki/Avenue_U_station_(BMT_Sea_Beach_Line)"
+  ],
+  "haer": [
+   "Library of Congress, Historic American Engineering Record, Stillwell Avenue Station",
+   "https://tile.loc.gov/storage-services/master/pnp/habshaer/ny/ny1800/ny1863/data/ny1863data.pdf"
+  ],
+  "art": [
+   "MTA Arts & Design, Edges of a South Brooklyn Sky",
+   "https://mta.info/agency/arts-design/collection/edges-of-south-brooklyn-sky"
+  ]
+ }
+}

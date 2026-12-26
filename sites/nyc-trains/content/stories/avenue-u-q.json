@@ -1,0 +1,50 @@
+{
+ "id": "sub:D37",
+ "story": [
+  [
+   "A signal stop",
+   "Avenue U was a stop at street level when Homecrest was being built, around 1900. A sign in a photo from then says trains stop only on a signal from the platform. East of Ocean Avenue there were just farms and marshes.",
+   [
+    "enright",
+    "wiki"
+   ]
+  ],
+  [
+   "Up on the bank",
+   "The Brighton line once crossed the streets at ground level. Between 1905 and 1907 the builders raised it onto a long bank of earth, using soil dug from a railroad trench nearby. The new Avenue U station opened on August 23, 1907. Shops followed.",
+   [
+    "fny",
+    "nycsub"
+   ]
+  ],
+  [
+   "Weeds on the wall",
+   "Tall wildflowers climb the stair wall. They are Brooklyn Seeds, a glass mosaic by Jason Middlebrook from 2011. He picked plants that push up through sidewalk cracks and grow in alleys, such as milkweed, goldenrod and burdock.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "enright": [
+   "Joe Enright, Old Photos of the Brighton and LIRR, Part 4, 2022",
+   "https://joeenright.com/2022/10/02/old-photos-of-the-brighton-lirr-part-4"
+  ],
+  "wiki": [
+   "Wikipedia, Avenue U station (Brighton Line)",
+   "https://en.wikipedia.org/wiki/Avenue_U_station_(BMT_Brighton_Line)"
+  ],
+  "fny": [
+   "Forgotten New York, Brighton line, 1905, 2020",
+   "https://forgotten-ny.com/2020/05/brighton-line-1905"
+  ],
+  "nycsub": [
+   "nycsubway.org, BMT Brighton Line",
+   "http://nycsubway.org/wiki/BMT_Brighton_Line"
+  ],
+  "art": [
+   "MTA Arts & Design, Brooklyn Seeds",
+   "https://mta.info/agency/arts-design/collection/brooklyn-seeds"
+  ]
+ }
+}

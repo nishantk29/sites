@@ -1,0 +1,57 @@
+{
+ "id": "sub:M19",
+ "story": [
+  [
+   "The name",
+   "Bowery comes from bouwerie, a Dutch word for farm. Dutch settlers laid out a row of farms here in the 1600s, and the road that reached them became Bowery Lane. The largest farm was kept for the head of the colony. Peter Stuyvesant bought it in 1651.",
+   [
+    "nni",
+    "vp"
+   ]
+  ],
+  [
+   "Built, then empty",
+   "Work on this part of the line began in August 1907 and was almost done by the end of 1910. No passengers came until August 1913. The trains had to wait for the big station at Chambers Street to be ready.",
+   [
+    "brennan"
+   ]
+  ],
+  [
+   "Trains that skipped it",
+   "So few people used Bowery that J and Z trains skipped it for years. From 1988 until September 1, 1999, they ran past without stopping on weekdays, from 6 a.m. to 8 p.m., while M trains served the station.",
+   [
+    "nut"
+   ]
+  ],
+  [
+   "The closed platform",
+   "Only half of the station is open. It was built with two wide platforms, and trains toward Brooklyn used the other one. In September 2004 those trains moved over to this platform, and the old side was closed.",
+   [
+    "brennan",
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "nni": [
+   "New Netherland Institute, Bowery No. 1",
+   "https://newnetherlandinstitute.org/history-and-heritage/digital-exhibitions/a-tour-of-new-netherland/manhattan/bowery-no-1"
+  ],
+  "vp": [
+   "Village Preservation, Peter Stuyvesant's Bouweries",
+   "https://villagepreservation.org/2019/03/12/peter-stuyvesants-bouweries-and-their-legacy-today"
+  ],
+  "brennan": [
+   "Joseph Brennan, Abandoned Stations: Bowery",
+   "http://www.columbia.edu/~brennan/abandoned/bowery.html"
+  ],
+  "nut": [
+   "The SubwayNut, Bowery",
+   "https://subwaynut.com/bmt/boweryj/index.php"
+  ],
+  "wiki": [
+   "Wikipedia, Bowery station",
+   "https://en.wikipedia.org/wiki/Bowery_station"
+  ]
+ }
+}

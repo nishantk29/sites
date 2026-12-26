@@ -1,0 +1,50 @@
+{
+ "id": "sub:126",
+ "story": [
+  [
+   "Alice on the 1",
+   "The 1 train station opened with the first subway on October 27, 1904. Most of its old tile is gone, but one original plaque is in the New York Transit Museum. Since 1994 Liliana Porter’s mosaics have shown Alice in Wonderland pulling back a curtain, because Broadway’s theaters are close by.",
+   [
+    "nycsub",
+    "alice"
+   ]
+  ],
+  [
+   "C over E",
+   "The C and E use a different station, on Eighth Avenue. It has two levels. The upper one opened in 1932. At first the city planned no stop here for trains to Queens. A local group asked for one, and in 1926 the city agreed. That lower level opened on August 19, 1933, and E trains use it.",
+   [
+    "wiki"
+   ]
+  ],
+  [
+   "The Garden above",
+   "Madison Square Garden stood beside the Eighth Avenue station from 1925 to 1968. An office tower, Worldwide Plaza, took its place in 1989. Matt Mullican’s black granite wall, 68 feet long, tells the story of the site, from countryside with a cabin to the old Garden.",
+   [
+    "nut",
+    "mullican"
+   ]
+  ]
+ ],
+ "sources": {
+  "nycsub": [
+   "nycsubway.org, IRT West Side Line",
+   "https://nycsubway.org/wiki/IRT_West_Side_Line"
+  ],
+  "alice": [
+   "MTA Arts & Design, Alice: The Way Out",
+   "https://www.mta.info/agency/arts-design/collection/alice-the-way-out"
+  ],
+  "wiki": [
+   "Wikipedia, 50th Street station (IND lines)",
+   "https://en.wikipedia.org/wiki/50th_Street_station_(IND_lines)"
+  ],
+  "nut": [
+   "The SubwayNut, 50 Street (C,E) Downtown Side",
+   "https://subwaynut.com/ind/50c_downtown/index.php"
+  ],
+  "mullican": [
+   "MTA Arts & Design, Untitled (50 St)",
+   "https://mta.info/agency/arts-design/collection/untitled-50-st"
+  ]
+ }
+}

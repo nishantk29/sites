@@ -4,11 +4,15 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-11-15",
   // Regenerates src/generated/registry.js from data/politicians/*.json, checks sources and renders the share cards.
-  "build": { "command": "npm run build" },
+  // Then writes dist/: public/ plus every page of the guide (not committed).
+  "build": { "command": "npm run build && node scripts/build-dist.mjs" },
+  // Only the review page, photos and the promise tracker's old addresses run the Worker (and count toward the daily request
+  // limit, docs/deploying.md). Everything else is a file, with its headers in public/_headers.
   "assets": {
-    "directory": "public",
+    "directory": "dist",
     "binding": "ASSETS",
-    "run_worker_first": true
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/review", "/review.json", "/review/*", "/photo/*", "/zohran-mamdani", "/zohran-mamdani/*", "/eric-adams", "/eric-adams/*", "/bill-de-blasio", "/bill-de-blasio/*", "/michael-bloomberg", "/michael-bloomberg/*", "/rudy-giuliani", "/rudy-giuliani/*", "/david-dinkins", "/david-dinkins/*", "/ed-koch", "/ed-koch/*"]
   },
   "kv_namespaces": [
     // Review queue + job state. Local dev uses a simulated namespace automatically.
@@ -20,6 +24,8 @@
     "crons": ["0 13 * * 1", "30 11 * * *"]
   },
   "routes": [
+    { "pattern": "cityhall.hatethespurs.com", "custom_domain": true },
+    // Old addresses: page loads forward to the new one (public/app.js, packages/hosts); /review stays on receipts (src/worker.js).
     { "pattern": "receipts.hatethespurs.com", "custom_domain": true },
     { "pattern": "promises.hatethespurs.com", "custom_domain": true }
   ],

@@ -1,0 +1,56 @@
+{
+ "id": "sub:H09",
+ "story": [
+  [
+   "New Venice",
+   "Frederick Lancaster bought this sandy, marshy land in 1892 and planned a resort. He called it New Venice, and the plan was to have canals with gondolas. The money ran short and the marsh was filled in for houses. The area was renamed Edgemere, and the station still carries that name.",
+   [
+    "parks",
+    "boa",
+    "sey",
+    "nysub"
+   ]
+  ],
+  [
+   "A stop for hotel guests",
+   "Lancaster’s grand Edgemere Hotel opened by the ocean on June 22, 1895. The Long Island Rail Road opened a station for its guests the day before. The hotel is gone. The station was moved 600 feet east in 1940, raised above the street, and became a subway stop in 1956.",
+   [
+    "sey",
+    "wiki"
+   ]
+  ],
+  [
+   "A spiral of heads",
+   "George Bates made the glass block walls in 2011 and named them Symphonic Convergence. On the southbound side, the heads of many people overlap to form a deep blue spiral. On the northbound side there is a big circle with waving bands of color.",
+   [
+    "art"
+   ]
+  ]
+ ],
+ "sources": {
+  "parks": [
+   "NYC Parks, Rockaway Community Park history",
+   "https://www.nycgovparks.org/parks/rockaway-community-park/history"
+  ],
+  "boa": [
+   "City of New York, Edgemere and Arverne study, 2014",
+   "https://www.nyc.gov/assets/oer/downloads/pdf/rockaway-boa.pdf"
+  ],
+  "sey": [
+   "Vincent Seyfried, The Long Island Rail Road, Volume 5",
+   "http://www.trainsarefun.com/lirr/Seyfried/LIRR_Volume-5_Seyfried_Queens-Borough-Library.pdf"
+  ],
+  "nysub": [
+   "nycsubway.org, IND Rockaway Line",
+   "https://www.nycsubway.org/wiki/IND_Rockaway_Line"
+  ],
+  "wiki": [
+   "Wikipedia, Beach 36th Street station",
+   "https://en.wikipedia.org/wiki/Beach_36th_Street_station"
+  ],
+  "art": [
+   "MTA Arts & Design, Symphonic Convergence 1&2",
+   "https://www.mta.info/agency/arts-design/collection/symphonic-convergence-1-2"
+  ]
+ }
+}

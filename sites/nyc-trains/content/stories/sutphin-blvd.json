@@ -1,0 +1,53 @@
+{
+ "id": "sub:F04",
+ "story": [
+  [
+   "The name",
+   "John H. Sutphin was a banker who spent 10 terms as Queens county clerk. He also gave land near the site of the Long Island Rail Road’s Jamaica station. The boulevard is named for him.",
+   [
+    "chron"
+   ]
+  ],
+  [
+   "A mayor in overalls",
+   "The subway reached here on April 24, 1937. At noon Mayor La Guardia put on a motorman’s overalls and took the controls of a ten-car train, starting from Parsons Boulevard. He drove for a minute or two. The public got on at 1 p.m.",
+   [
+    "nyt",
+    "wiki"
+   ]
+  ],
+  [
+   "Yellow for a reason",
+   "The yellow tile band is part of a color code. On the subway lines the city built itself, local stations in a row shared one color. The color changed at the next express station. The name signs here are white letters on black, with a yellow border.",
+   [
+    "wiki",
+    "fny"
+   ]
+  ],
+  [
+   "The other Sutphin",
+   "For years this was the closest subway stop to the Long Island Rail Road. On December 11, 1988, a second Sutphin Boulevard station opened on Archer Avenue. The number of riders here fell sharply.",
+   [
+    "wiki"
+   ]
+  ]
+ ],
+ "sources": {
+  "chron": [
+   "Queens Chronicle, The story of Sutphin, 2012",
+   "https://www.qchron.com/qboro/i_have_often_walked/the-story-of-sutphin/article_8b460fdd-7402-593f-8358-5287395a2b79.html"
+  ],
+  "nyt": [
+   "The New York Times, New Subway Link to Jamaica Opened, 1937",
+   "https://nytimes.com/1937/04/25/archives/new-subway-link-to-jamaica-opened-la-guardia-city-officials-and.html"
+  ],
+  "wiki": [
+   "Wikipedia, Sutphin Boulevard station (IND Queens Boulevard Line)",
+   "https://en.wikipedia.org/wiki/Sutphin_Boulevard_station_(IND_Queens_Boulevard_Line)"
+  ],
+  "fny": [
+   "Forgotten New York, 4th Avenue IND Station, 2018",
+   "https://forgotten-ny.com/2018/11/4th-avenue-ind-station"
+  ]
+ }
+}
