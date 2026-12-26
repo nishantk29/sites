@@ -2514,10 +2514,17 @@
     },
     {
       "id": "R-281",
+<<<<<<< HEAD
       "rule": "Phone Help: no word split in two, no word alone on a heading's last line, little words and numbers stay with the word they belong to, names in one list are one size, and each drawing starts where its name starts",
       "source": "owner ask 2026-12-26",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
+=======
+      "rule": "NYC Trains: when a visitor's live location is outside New York, or can't be used, Times Square stands in and the page says so",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/order.test.js",
+>>>>>>> origin/main
       "status": "enforced",
       "note": ""
     }

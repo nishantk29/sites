@@ -8,6 +8,22 @@ export function northToSouth(stations) {
   return [...stations].sort((a, b) => b.lat - a.lat || byName(a, b));
 }
 
+// Times Sq-42 St stands in when we can't use where you are: you are outside New York, or your browser won't say.
+export const FALLBACK_ID = 'sub:127';
+const AWAY_M = 10000; // every corner of the five boroughs is within this of a station; so is anyone who could walk or drive to one
+/** Is this point too far from every station for "nearest" to mean anything? No answer (false) until the stations load. */
+export const isAway = (stations, here) => stations.length > 0 && stations.every((s) => distanceM(here.lat, here.lon, s.lat, s.lon) > AWAY_M);
+
+const WHY = {
+  away: 'You’re outside New York',
+  denied: 'Location is off for this site in your browser',
+  unavailable: 'We couldn’t find your location',
+};
+/** "You're outside New York, so this is Times Square." Says out loud that it is not your nearest station. */
+export function insteadNote(why, what) {
+  return `${WHY[why]}, so ${what}.${why === 'denied' ? ' To see what’s near you, allow location in your browser settings.' : ''}`;
+}
+
 /** Stations nearest first from `here` ({ lat, lon }); each gets a `d` (metres) beside it as { s, d }. */
 export function nearestFirst(stations, here) {
   return stations.map((s) => ({ s, d: distanceM(here.lat, here.lon, s.lat, s.lon) })).sort((a, b) => a.d - b.d || byName(a.s, b.s));
@@ -28,10 +44,10 @@ export function orderStops(stopIds, stationById, here) {
   return [...stopIds].sort((a, b) => dist(a) - dist(b));
 }
 
-export function orderNote(here, problem = '') {
+export function orderNote(here, why = '') {
+  if (why) return insteadNote(why, 'stations start from Times Square');
   if (here) return 'Nearest first, from where you are. Your location stays on this phone.';
-  const base = 'Stations run north to south. Your stops stay in the order you added them.';
-  return problem ? `${problem} ${base}` : base;
+  return 'Stations run north to south. Your stops stay in the order you added them.';
 }
 
 /**
@@ -55,8 +71,8 @@ export function orderLines(items, here) {
   return withD.sort((a, b) => (a.it.rank != null && b.it.rank != null ? a.it.rank - b.it.rank : b.lat - a.lat) || a.it.key.localeCompare(b.it.key)).map((x) => ({ ...x.it, d: null }));
 }
 
-export function orderLinesNote(here, problem = '') {
+export function orderLinesNote(here, why = '') {
+  if (why) return insteadNote(why, 'lines start from Times Square');
   if (here) return 'Lines nearest first, from where you are. Your location stays on this phone.';
-  const base = 'Subway lines are grouped by trunk, as on the map. Stations on a line keep their running order.';
-  return problem ? `${problem} ${base}` : base;
+  return 'Subway lines are grouped by trunk, as on the map. Stations on a line keep their running order.';
 }

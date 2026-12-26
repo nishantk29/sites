@@ -61,3 +61,14 @@ test('a typed address is the only thing sent to GeoSearch; the page sends no coo
   for (const u of geo) expect(new URL(u).searchParams.get('text')).toMatch(/^a place by/i);
   expect(outside.filter((u) => !u.includes('geosearch.planninglabs.nyc') && !u.includes('tiles.openfreemap.org'))).toEqual([]);
 });
+
+test('from outside New York, directions start at Times Square and say so', async ({ page }) => {
+  await page.addInitScript(() => { navigator.geolocation.getCurrentPosition = (ok) => ok({ coords: { latitude: 25.2, longitude: 55.27 } }); });
+  await page.goto('/#map');
+  await page.waitForFunction(() => document.getElementById('net-map').dataset.ready === '1');
+  await page.getByTestId('dir-toggle').click();
+  await page.locator('#dir-to').fill('a place by Union Sq');
+  await page.locator('#dir-go').click();
+  await expect(page.locator('.dir-out')).toContainText('You’re outside New York, so this starts at Times Square.');
+  await expect(page.locator('.dir-out')).toContainText('A Place By Union Sq');
+});
