@@ -39,7 +39,7 @@ export function plan(root = ROOT) {
     const ds = path.join(site, 'public/ds');
     // A site opts into the design-system copy by holding ds.lock (the egg below may create ds/ alone).
     if (fs.existsSync(path.join(ds, 'ds.lock'))) {
-      for (const rel of ['css', 'fonts', 'js'].flatMap((d) => fs.readdirSync(path.join(pkg, d)).map((f) => `${d}/${f}`))) {
+      for (const rel of ['css', 'fonts'].flatMap((d) => fs.readdirSync(path.join(pkg, d)).map((f) => `${d}/${f}`))) {
         const file = path.join(ds, rel);
         if (!CHROME_FILES.includes(rel) && !fs.existsSync(file)) continue;
         const want = fs.readFileSync(path.join(pkg, rel));

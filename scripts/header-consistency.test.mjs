@@ -3,8 +3,6 @@
 //   - the bar is exactly as tall (56px) and has one menu button, 52px square, the same distance from the right edge
 //   - the logo is the same 32px tile at the same left and top
 //   - the menu holds Home, the family link (Game Night or All sites), the light/dark button, then help (How to play or Help)
-// A glass site (docs/design-standard.md, "Glass") has its own two pieces instead: the menu keeps the family's width, right edge and
-// order, both pieces are 48px tall on one line, and the menu has one more choice, Solid header.
 // Only colour and font may differ between apps. The markup itself is held by scripts/foundation-check.mjs (header must equal the
 // shared render), so this test proves what the eye sees: a site whose own CSS or markup drifts fails here by name.
 // Env: PW_DIR (folder with playwright installed), HEADER_DYNAMIC=0 skips the three Worker sites, HEADER_ONLY=games/hub,sites/power.
@@ -31,7 +29,7 @@ async function measure(page, openMenu) {
     if (!hd) return null;
     const box = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(innerWidth - r.right) }; };
     const btn = hd.querySelector('[popovertarget]');
-    return { glass: !!document.querySelector('link[href$="/ds/css/glass.css"]'), brand: box(hd.querySelector('.nk-top__brand')), height: Math.round(hd.getBoundingClientRect().height), logo: box(hd.querySelector('img, svg')), button: box(btn) };
+    return { height: Math.round(hd.getBoundingClientRect().height), logo: box(hd.querySelector('img, svg')), button: box(btn) };
   });
   if (!m || !m.button || !openMenu) return { ...m, items: [] };
   await page.locator('header [popovertarget]').first().click();
@@ -82,17 +80,12 @@ function same(app, w, m, ref) {
     {
       assert.ok(m, `${NOTE(app.id, w)}: no <header> on the home page`);
       assert.ok(m.button, `${NOTE(app.id, w)}: no menu button in the header (one button with popovertarget)`);
-      if (m.glass) {
-        assert.deepEqual({ w: m.button.w, right: m.button.right }, { w: ref.button.w, right: ref.button.right }, `${NOTE(app.id, w)}: the menu button is not on the family's edge`);
-        assert.deepEqual([m.brand.h, m.button.h, m.brand.y], [48, 48, m.button.y], `${NOTE(app.id, w)}: the name and the menu are not two 48px pieces on one line`);
-      } else {
-        assert.equal(m.height, ref.height, `${NOTE(app.id, w)}: the bar is ${m.height}px tall, the family bar is ${ref.height}px`);
-        assert.deepEqual({ w: m.button.w, h: m.button.h, right: m.button.right, y: m.button.y }, { w: ref.button.w, h: ref.button.h, right: ref.button.right, y: ref.button.y }, `${NOTE(app.id, w)}: the menu button is not where the family's is`);
-        assert.deepEqual({ x: m.logo.x, y: m.logo.y, w: m.logo.w, h: m.logo.h }, { x: ref.logo.x, y: ref.logo.y, w: ref.logo.w, h: ref.logo.h }, `${NOTE(app.id, w)}: the logo is not where the family's is`);
-      }
+      assert.equal(m.height, ref.height, `${NOTE(app.id, w)}: the bar is ${m.height}px tall, the family bar is ${ref.height}px`);
+      assert.deepEqual({ w: m.button.w, h: m.button.h, right: m.button.right, y: m.button.y }, { w: ref.button.w, h: ref.button.h, right: ref.button.right, y: ref.button.y }, `${NOTE(app.id, w)}: the menu button is not where the family's is`);
+      assert.deepEqual({ x: m.logo.x, y: m.logo.y, w: m.logo.w, h: m.logo.h }, { x: ref.logo.x, y: ref.logo.y, w: ref.logo.w, h: ref.logo.h }, `${NOTE(app.id, w)}: the logo is not where the family's is`);
       // Home first, help last, and between them only the family link, light/dark and a Settings link. A site that keeps light/dark on
       // its Settings page (Power, Reelmap) has no button; the front page has no family link above itself.
-      const mid = m.items.slice(1, -1).filter((it) => !(m.glass && /^(Solid|Glass) header$/.test(it)));
+      const mid = m.items.slice(1, -1);
       assert.equal(m.items[0], 'Home', `${NOTE(app.id, w)}: the menu starts with ${JSON.stringify(m.items[0])}, not Home`);
       assert.match(m.items.at(-1), /^(How to play|Help)$/, `${NOTE(app.id, w)}: the menu ends with ${JSON.stringify(m.items.at(-1))}, not help`);
       assert.ok(!m.language.length || (m.language.length === 1 && m.language[0] === 0), `${NOTE(app.id, w)}: the language row is not the one last thing in the menu`);

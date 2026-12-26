@@ -32,7 +32,7 @@ const themeHead = () => fs.readFileSync(path.join(APP, 'public/help.html'), 'utf
 function page({ title, description, body, current }) {
   const nav = [['/learn/', 'Learn'], ['/learn/trains', 'The trains'], ...CHAPTERS.map((c) => [`/learn/${c.slug}`, c.nav]), ['/learn/stations/', 'Stations'], ['/', 'Live times']]
     .map(([href, label]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${label}</a>`).join('');
-  const bar = { name: 'NYC Trains', help: { href: '/help' } }, foot = { credits: 'nyc-trains', name: 'NYC Trains' };
+  const bar = { name: 'NYC Trains', help: { href: '/help' } }, foot = { credits: 'nyc-trains' };
   return fill(`<!doctype html>
 <html lang="en">
 <head>
@@ -47,10 +47,7 @@ ${themeHead()}
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/components.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
-<link rel="stylesheet" href="/ds/css/glass.css">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="/glass.css">
-<script type="module" src="/glass.js"></script>
 <link rel="stylesheet" href="/learn/learn.css">
 </head>
 <body>
