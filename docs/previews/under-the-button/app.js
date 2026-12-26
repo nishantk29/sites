@@ -7,7 +7,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)');
 const cable = $('cable');
 const down = $('down');
 const STOPS = [
-  { title: 'Tap Like on the phone', text: 'Or press Next to go one step at a time.', at: [cable, 0] },
+  { title: 'Tap Like on the phone', text: 'Watch where your tap goes: to another computer and back. Or press Next to go one step at a time.', at: [cable, 0] },
   { title: 'The app notices', text: 'A few lines of code wait for a tap. They are called an event listener.', at: [cable, 0] },
   { title: 'A request sets off', text: 'The phone sends a short message, a request: “I like photo 42.” It goes by radio, then by cable.', at: [cable, 0.55] },
   { title: 'A server reads it', text: 'A server is a computer that waits for requests. It checks who you are and whether you may do this.', at: [cable, 1] },
@@ -60,7 +60,7 @@ function show(to, done) {
   $('stop-text').textContent = STOPS[to].text;
   $('count').textContent = to ? `Step ${to} of 5` : '5 steps';
   $('back').disabled = to === 0;
-  $('next').textContent = to === 5 ? 'Start again' : 'Next';
+  $('next').textContent = to === 5 ? 'Replay' : 'Next';
   $('like').setAttribute('aria-pressed', to === 5);
   $('likes').textContent = to === 5 ? 129 : 128;
   $('packet').toggleAttribute('hidden', to === 0);
@@ -108,13 +108,13 @@ $('test').onclick = () => {
 
 // From one laptop to everyone's phone. Everything shown is invented.
 const SHIP = [
-  ['Set up', 'Your own copy', 'An environment is everything the code needs to run: tools, settings, and packages, which are pieces of code other people wrote. Passwords and keys, called secrets, stay in a file that is never shared.', '$ git clone https://github.com/example/photo-app\n$ npm install        # fetch the packages\n$ npm run dev        # run it on this laptop\nReady at http://localhost:3000'],
+  ['Set up', 'Your own copy', 'An environment is everything the code needs to run: tools, settings, and packages, which are pieces of code other people wrote. Passwords and keys, called secrets, stay in a file that is never shared.', '$ git clone …/example/photo-app\n# fetch the packages\n$ npm install\n# run it on this laptop\n$ npm run dev\nReady at localhost:3000'],
   ['Save', 'Branch and commit', 'Git keeps the history of a project. A branch is a side copy of the line of work, so nothing half-done affects anyone. A commit is a saved snapshot with a note.', '$ git switch -c like-button\n$ git add like.js\n$ git commit -m "Add a Like button"'],
   ['Share', 'Open a pull request', 'GitHub is a website that holds Git projects, called repositories. A pull request says: here is my branch, please look, then add it to the main copy.', '$ git push -u origin like-button\n\nPull request: Add a Like button\n  like-button  →  main\n  1 file changed'],
   ['Check', 'Machines check first', 'GitHub can run the tests by itself on every pull request. A red cross stops the change until it is fixed. This is often called continuous integration.', 'Checks\n  ✓ tests          42 passed\n  ✓ style          no problems\n  ✓ build          done'],
   ['Review', 'A person reads it', 'Another programmer reads the lines that changed. Lines starting with a minus are removed, lines starting with a plus are added.', '- likes = likes + 1\n+ if (!alreadyLiked) likes = likes + 1\n\nReviewer: a second tap counted twice.\nFixed now. Approved.'],
-  ['Rehearse', 'Staging', 'The same app usually runs in separate places. Development is your laptop. Staging is a private copy that behaves like the real one, with pretend people.', 'development   your laptop        only you\nstaging       a private server   the team\nproduction    the live server    everyone'],
-  ['Release', 'Live, then watched', 'Releasing is called deploying. Servers mostly run Linux, a free operating system. The team watches error records, called logs, and can go back to the old version.', '$ ssh deploy@server     # sign in to the server\n$ tail -n 3 app.log     # read the last lines\n12:00:01 POST /like 200\n12:00:04 POST /like 200\n12:00:09 POST /like 200   # 200 means it worked'],
+  ['Rehearse', 'Staging', 'The same app usually runs in separate places. Development is your laptop. Staging is a private copy for the team that behaves like the real one, with pretend people. Production is the live one everyone uses.', 'development: your laptop\nstaging: a private server\nproduction: the live server'],
+  ['Release', 'Live, then watched', 'Releasing is called deploying. Servers mostly run Linux, a free operating system. The team watches error records, called logs, and can go back to the old version.', '# sign in to the server\n$ ssh deploy@server\n# read the last lines\n$ tail -n 2 app.log\n12:00:04 POST /like 200\n12:00:09 POST /like 200\n# 200 means it worked'],
 ];
 let at = 0;
 const dots = SHIP.map(([short], i) => {
@@ -141,36 +141,29 @@ $('s-back').onclick = () => ship(at - 1);
 $('s-next').onclick = () => ship(at + 1);
 ship(0);
 
-const MAP = {
-  'On your computer': [
-    ['Command line', 'Telling a computer what to do by typing.'],
-    ['Editors', 'Where code is written, with help spotting mistakes.'],
-    ['Languages', 'Why there are many, and what each suits.'],
-    ['Environments and packages', 'Why it works on one machine and not another.'],
-    ['Linux and operating systems', 'The program that runs all the other programs.'],
-    ['Files and folders', 'How a project is laid out.'],
-  ],
-  'Between computers': [
-    ['How the web works', 'Addresses, requests and answers.'],
-    ['APIs', 'The agreed way one program asks another for something.'],
-    ['Security', 'Keeping secrets, passwords and people safe.'],
-  ],
-  'On the server': [
-    ['Servers', 'Computers that answer, day and night.'],
-    ['Databases', 'Keeping information and finding it again.'],
-    ['Cloud and containers', 'Renting computers, and packing an app to move it.'],
-  ],
-  'Among people': [
-    ['Git', 'Undo and history for a whole project.'],
-    ['GitHub', 'Repositories, branches, pull requests and automatic checks.'],
-    ['Testing', 'Catching faults before people do.'],
-    ['Releases', 'Development, staging and live copies.'],
-    ['Open source', 'Code anyone may read, use and improve.'],
-    ['Programmers', 'Roles, a normal day, and working with AI.'],
-  ],
-};
-for (const [place, topics] of Object.entries(MAP)) {
-  const group = document.createElement('div');
-  group.innerHTML = `<h3>${place}</h3><dl>${topics.map(([t, d]) => `<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`;
-  $('map').append(group);
+// The menu: closes by its button, Esc, a tap outside, or Back.
+const menu = $('menu');
+$('open-menu').onclick = () => { history.pushState({ menu: true }, ''); menu.showModal(); };
+const shut = () => menu.close();
+$('close-menu').onclick = shut;
+menu.onclick = (event) => { if (event.target === menu) shut(); };
+menu.onclose = () => { if (history.state?.menu) history.back(); };
+addEventListener('popstate', () => { if (menu.open) shut(); });
+for (const link of menu.querySelectorAll('a')) {
+  link.onclick = (event) => {
+    event.preventDefault();
+    history.replaceState(null, '');
+    shut();
+    document.querySelector(link.getAttribute('href')).scrollIntoView();
+  };
+}
+
+// Light or dark: the device decides unless the reader picks.
+for (const radio of menu.querySelectorAll('input[name="theme"]')) {
+  radio.checked = radio.value === (document.documentElement.dataset.theme || '');
+  radio.onchange = () => {
+    if (radio.value) document.documentElement.dataset.theme = radio.value;
+    else delete document.documentElement.dataset.theme;
+    try { localStorage.setItem('theme', radio.value); } catch { /* private tab */ }
+  };
 }

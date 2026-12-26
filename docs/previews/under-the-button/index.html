@@ -4,16 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2a1f6b" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#05061a" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex">
 <title>Under the Button</title>
 <meta name="claude:search" content="Under the Button explains how programming and programmers work by following a Like button from tap to server. Press through the steps, change a few lines of code, run a test and follow the change to release.">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/read.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/code.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<noscript><style>.steps,.caption,#track,.stage,.result,#verdict,#open-menu{display:none!important}</style></noscript>
 </head>
 <body>
-<header><a href="#top">Under the Button</a></header>
+<header><a href="#top">Under the Button</a>
+<button type="button" id="open-menu" aria-label="Menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></header>
+<dialog id="menu" aria-label="Menu">
+  <button type="button" id="close-menu" class="quiet">Close</button>
+  <nav>
+    <a href="#top">The trip of one tap</a>
+    <a href="#code">Change the code</a>
+    <a href="#ship">From laptop to phone</a>
+    <a href="#people">What programmers do</a>
+    <a href="#all">Topics still to come</a>
+  </nav>
+  <fieldset>
+    <legend>Light or dark</legend>
+    <label><input type="radio" name="theme" value=""> Same as device</label>
+    <label><input type="radio" name="theme" value="light"> Light</label>
+    <label><input type="radio" name="theme" value="dark"> Dark</label>
+  </fieldset>
+</dialog>
 
 <main id="top">
 <section class="hero">
@@ -22,8 +44,9 @@
     <p class="lead">How programming works, and what programmers do, told through one button.</p>
     <div class="caption" aria-live="polite">
       <h2 id="stop-title">Tap Like on the phone</h2>
-      <p id="stop-text">Or press Next to go one step at a time.</p>
+      <p id="stop-text">Watch where your tap goes: to another computer and back. Or press Next to go one step at a time.</p>
     </div>
+    <noscript><p>Turn on JavaScript to follow the tap step by step, run the code and see each release step.</p></noscript>
     <div class="steps">
       <button type="button" id="back" class="quiet" disabled>Back</button>
       <button type="button" id="next">Next</button>
@@ -33,12 +56,12 @@
 
   <div class="scene">
     <svg viewBox="0 0 400 440" role="img" aria-label="A cut-away drawing: a phone on a hill, a cable along the sea floor, and a server with its database across the water.">
-      <rect class="sky" width="400" height="440"/>
+      <rect class="sky" x="-600" width="1600" height="440"/>
       <circle class="sun" cx="208" cy="62" r="26"/>
-      <path class="hill" d="M0 214Q60 176 150 214L150 440H0Z"/>
-      <path class="sea" d="M140 222q16-8 32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0V440H140Z"/>
-      <path class="floor" d="M0 392Q90 350 170 392T290 372L400 360V440H0Z"/>
-      <path class="land" d="M254 228Q300 204 400 214V440H288Q262 340 254 228Z"/>
+      <path class="hill" d="M-600 214H0Q60 176 150 214L150 440H-600Z"/>
+      <path class="sea" d="M140 222q16-8 32 0t32 0t32 0t32 0t32 0t32 0t32 0t32 0H1000V440H140Z"/>
+      <path class="floor" d="M-600 392H0Q90 350 170 392T290 372L400 360V440H-600Z"/>
+      <path class="land" d="M254 228Q300 204 400 214H1000V440H288Q262 340 254 228Z"/>
       <!-- server building -->
       <path class="wall" d="M284 128h96v92h-96z"/><path class="roof" d="M276 128l56-30 56 30z"/>
       <g class="rack"><path d="M296 144h72v14h-72zM296 166h72v14h-72zM296 188h72v14h-72z"/></g>
@@ -102,7 +125,7 @@ heart = "red"
 message = "You liked this"</textarea>
     <div class="steps">
       <button type="button" id="run">Run</button>
-      <button type="button" id="reset" class="quiet">Start again</button>
+      <button type="button" id="reset" class="quiet">Undo changes</button>
     </div>
     <p class="result" aria-live="polite"><svg id="r-heart" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20S2 13.6 2 7.3C2 4.4 4.3 2 7.2 2c2 0 3.8 1.1 4.8 2.8C13 3.1 14.8 2 16.8 2 19.7 2 22 4.4 22 7.3 22 13.6 12 20 12 20z"/></svg> <b id="r-likes">128</b> likes <span id="r-message"></span></p>
     <p id="r-error" class="bad" role="alert"></p>
@@ -148,11 +171,12 @@ message = "You liked this"</textarea>
   </div>
 </section>
 
-<section id="people">
+<section id="people" class="pair">
   <div class="words">
     <h2>What programmers do all week</h2>
     <p>Typing code is one part. In a 2026 survey of programmers, this is how many did each thing in a typical week.</p>
   </div>
+  <div>
   <dl class="bars">
     <div style="--v:90"><dt>Write or edit code</dt><dd>90%</dd></div>
     <div style="--v:83"><dt>Find and fix faults</dt><dd>83%</dd></div>
@@ -160,9 +184,8 @@ message = "You liked this"</textarea>
     <div style="--v:63"><dt>Decide how to build things</dt><dd>63%</dd></div>
     <div style="--v:56"><dt>Write explanations</dt><dd>56%</dd></div>
     <div style="--v:52"><dt>Release software</dt><dd>52%</dd></div>
-  </dl>
+  <p class="small">Stack Overflow Developer Survey 2026, 24,714 answers. People chose to answer, so it is not a count of every programmer.</p></div>
   <div class="words">
-    <p class="small">Stack Overflow Developer Survey 2026, 24,714 answers. People chose to answer, so it is not a count of every programmer.</p>
     <h3>Who else touches the button</h3>
     <p>A <strong>designer</strong> decides how it looks and feels. A <strong>product manager</strong> decides whether it is worth building. A <strong>tester</strong> tries to break it. Someone <strong>on call</strong> gets the alert if it fails at night. In a small team one person does several of these.</p>
     <h3>Working with AI</h3>
@@ -172,15 +195,15 @@ message = "You liked this"</textarea>
 
 <section id="all">
   <div class="words">
-    <h2>What the rest of the site would cover</h2>
-    <p>Only the Like button is built so far. These would each get a page with something to try.</p>
+    <h2>Topics still to come</h2>
+    <p>Each will get its own page, with something to try.</p>
   </div>
-  <div id="map" class="map"></div>
+  <div class="map"><div><h3>On your computer</h3><dl><dt>Command line</dt><dd>Telling a computer what to do by typing.</dd><dt>Editors</dt><dd>Where code is written, with help spotting mistakes.</dd><dt>Languages</dt><dd>Why there are many, and what each suits.</dd><dt>Environments and packages</dt><dd>Why it works on one machine and not another.</dd><dt>Linux and operating systems</dt><dd>The program that runs all the other programs.</dd><dt>Files and folders</dt><dd>How a project is laid out.</dd></dl></div><div><h3>Between computers</h3><dl><dt>How the web works</dt><dd>Addresses, requests and answers.</dd><dt>APIs</dt><dd>The agreed way one program asks another for something.</dd><dt>Security</dt><dd>Keeping secrets, passwords and people safe.</dd></dl></div><div><h3>On the server</h3><dl><dt>Servers</dt><dd>Computers that answer, day and night.</dd><dt>Databases</dt><dd>Keeping information and finding it again.</dd><dt>Cloud and containers</dt><dd>Renting computers, and packing an app to move it.</dd></dl></div><div><h3>Among people</h3><dl><dt>Git</dt><dd>Undo and history for a whole project.</dd><dt>GitHub</dt><dd>Repositories, branches, pull requests and automatic checks.</dd><dt>Testing</dt><dd>Catching faults before people do.</dd><dt>Releases</dt><dd>Development, staging and live copies.</dd><dt>Open source</dt><dd>Code anyone may read, use and improve.</dd><dt>Programmers</dt><dd>Roles, a normal day, and working with AI.</dd></dl></div></div>
 </section>
 
 <section id="sources">
   <div class="words">
-    <h2>Sources</h2>
+    <details><summary>Sources for this page</summary>
     <ul id="source-list">
       <li><a href="https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/How_the_Web_works">MDN: How the web works</a></li>
       <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview">MDN: Overview of HTTP</a></li>
@@ -192,11 +215,11 @@ message = "You liked this"</textarea>
       <li><a href="https://survey.stackoverflow.co/2026/work/data/role-functions">Stack Overflow 2026: what people do at work</a></li>
       <li><a href="https://survey.stackoverflow.co/2026/ai/data">Stack Overflow 2026: AI tools</a></li>
       <li><a href="https://cs50.harvard.edu/x/faqs">CS50x: time needed</a></li>
-    </ul>
+    </ul></details>
   </div>
 </section>
 </main>
-<footer>Under the Button. A preview, December 2026.</footer>
+<footer>Under the Button, December 2026</footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
