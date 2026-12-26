@@ -34,7 +34,7 @@ const gridIcon = (cls) => svg(cls, '<path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5z
 export const allIcon = gridIcon;
 // The one menu (owner, 2026-12-22): the top bar is the logo, the name and one button; the way home, light/dark and help are behind it.
 // The browser's popover does the opening, Escape and click-away, so there is no script. items: the rows' HTML, in order.
-export const menu = ({ p, items }) => `<button type="button" class="${p}nav-btn" popovertarget="${p}nav" aria-label="Site menu" title="Menu">${svg(`${p}nav-btn__icon`, '<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>`
+export const menu = ({ p, items, word = false }) => `<button type="button" class="${p}nav-btn" popovertarget="${p}nav" aria-label="Site menu" title="Menu">${word ? `<span class="${p}nav-btn__word">Menu</span>` : ''}${svg(`${p}nav-btn__icon`, '<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>`
   + `<nav class="${p}nav" id="${p}nav" popover aria-label="Site menu">${items.join('')}</nav>`;
 export const searchIcon = (cls) => svg(cls, '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>');
 
