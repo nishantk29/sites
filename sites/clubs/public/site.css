@@ -2,6 +2,7 @@
    an Art Deco face; text in Figtree. */
 @font-face { font-family: "Limelight"; src: url("/fonts/limelight-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Abril Fatface"; src: url("/fonts/abril-fatface-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Alfa Slab One"; src: url("/fonts/alfa-slab-one-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-700.woff2") format("woff2"); font-weight: 700 900; font-display: block; }
 
@@ -155,3 +156,21 @@ caption { text-wrap: balance; }
 .c-head { fill: #f0d9bd; } .c-head--blue { fill: #4f83e0; } .c-blue { fill: #1d5fd1; stroke: #fff; stroke-width: 2; } .c-pole { stroke: #efe6d2; stroke-width: 4; }
 .c-sign { fill: #0b3d91; stroke: #efe6d2; stroke-width: 3; } .c-name { fill: #fff; font: 400 var(--nk-fs-h2) var(--font-display); }
 .c-hurdle { fill: none; stroke: #fff; stroke-width: 5; } .c-ball { fill: #9a5427; stroke: #1d1416; stroke-width: 3; } .c-seam { stroke: #1d1416; stroke-width: 2; }
+
+/* Liverpool: the Kop in 1928. Deep crimson, a grey Mersey sky, a slate roof, a ship's mast, heavy painted slab letters. */
+.club-liverpool {
+  --font-display: "Alfa Slab One", Georgia, serif;
+  --accent: #7d0c22; --accent-ink: #ffffff; --link: #7d0c22; --red: #7d0c22; --on-red: #ffffff;
+  --cloud: #c3ced1; --slate: #3c4650; --shade: #241c22; --brick: #8a4430; --iron: #efe9dc; --spar: #6b4a2b; --scarf: #c8102e; --turf: #2e7d43; --turf-2: #276d3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .club-liverpool { --accent: #ff8a96; --accent-ink: #1f0a0e; --link: #ff9aa4; --red: #7d0c22;
+    --cloud: #1b2329; --slate: #262d35; --shade: #140f13; --brick: #572a1f; --iron: #b9b2a4; --spar: #8a6440; --scarf: #a80d27; --turf: #1f5a30; --turf-2: #1a4e29; }
+}
+:root[data-theme="dark"] .club-liverpool { --accent: #ff8a96; --accent-ink: #1f0a0e; --link: #ff9aa4; --red: #7d0c22;
+  --cloud: #1b2329; --slate: #262d35; --shade: #140f13; --brick: #572a1f; --iron: #b9b2a4; --spar: #8a6440; --scarf: #a80d27; --turf: #1f5a30; --turf-2: #1a4e29; }
+.k-sky { fill: var(--cloud); } .k-roof { fill: var(--slate); } .k-shade { fill: var(--shade); } .k-wall { fill: var(--brick); } .k-post { fill: var(--iron); }
+.k-rib { stroke: var(--iron); stroke-width: 2; opacity: .35; } .k-head { fill: #f0d9bd; } .k-head--red { fill: var(--scarf); } .k-scarf { fill: var(--scarf); } .k-stripe { fill: #fff; }
+.k-mast { stroke: var(--spar); stroke-width: 10; fill: none; } .k-stay { stroke: var(--spar); stroke-width: 2; fill: none; } .k-grass { fill: var(--turf); } .k-grass2 { fill: var(--turf-2); } .k-line { fill: #fff; }
+/* The slab face is wide: its year column needs more room, or "2001 to 2006" drops its last year. */
+@media (min-width: 48rem) { .club-liverpool .chapter { grid-template-columns: 20rem minmax(0, 1fr); } }

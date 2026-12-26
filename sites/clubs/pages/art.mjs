@@ -110,3 +110,27 @@ ${rect(-2400, 530, 6000, 4, 'c-line')}
 <circle cx="180" cy="526" r="16" class="c-ball"/><path d="M164 526h32M180 510v32" class="c-seam"/>
 </svg>`;
 }
+
+// The Kop as rebuilt in 1928: one long roof, scarves held up under it, and the Great Eastern's top mast alongside.
+const kopHeads = (x, y, cols, rows) => many(rows, (r) => many(cols, (c) => `<circle cx="${x + c * 21 + (r % 2) * 10}" cy="${y + r * 22}" r="5" class="k-head${(c * 5 + r * 3) % 4 === 0 ? ' k-head--red' : ''}"/>`));
+const scarf = (x, y) => rect(x, y, 58, 12, 'k-scarf') + rect(x + 12, y, 7, 12, 'k-stripe') + rect(x + 39, y, 7, 12, 'k-stripe');
+
+export function kop(label) {
+  return `<svg class="stand" viewBox="0 40 1200 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
+${rect(-2400, -1000, 6000, 1700, 'k-sky')}
+<path d="M300 250 360 150H1040l60 100z" class="k-roof"/>
+${many(17, (i) => `<path d="M${380 + i * 40} 154l${(i - 8) * 3} 92" class="k-rib"/>`)}
+${rect(290, 246, 820, 18, 'k-post')}
+${rect(300, 264, 800, 216, 'k-shade')}
+${kopHeads(316, 292, 37, 8)}
+${[[350, 300], [520, 344], [690, 290], [860, 366], [990, 312], [430, 408], [760, 420]].map(([x, y]) => scarf(x, y)).join('')}
+${many(7, (i) => rect(300 + i * 132, 264, 8, 216, 'k-post'))}
+<path d="M196 480V70M150 150h92M168 222h56" class="k-mast"/>
+<path d="M196 76 96 480M196 76 290 250M150 150 196 222M242 150 196 222" class="k-stay"/>
+<path d="M201 74h78l-18 17 18 17h-78z" class="k-scarf"/>
+${rect(-2400, 480, 6000, 40, 'k-wall')}${rect(-2400, 480, 6000, 6, 'k-post')}
+${rect(-2400, 520, 6000, 50, 'k-grass')}
+${many(30, (i) => rect(-2400 + i * 200, 520, 100, 50, 'k-grass2'))}
+${rect(-2400, 524, 6000, 4, 'k-line')}
+</svg>`;
+}
