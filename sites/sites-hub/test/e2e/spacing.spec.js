@@ -38,6 +38,7 @@ for (const [width, height] of [[394, 859], [394, 700], [375, 548], [320, 568], [
       const out = [], box = (e) => e.getBoundingClientRect(), sites = [...document.querySelectorAll('.site')];
       const marks = [...document.querySelectorAll('.where li')], count = document.querySelector('.where__count');
       const dash = (tick) => { const r = box(tick), s = getComputedStyle(tick), left = r.left + parseFloat(s.paddingLeft); return { left, right: left + parseFloat(getComputedStyle(tick, '::before').width) }; };
+      const ink = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); }; // the letters, not the box they sit in
       for (const site of sites) {
         site.scrollIntoView({ behavior: 'instant' });
         await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
@@ -46,8 +47,9 @@ for (const [width, height] of [[394, 859], [394, 700], [375, 548], [320, 568], [
         const left = box(name).left, style = getComputedStyle(desc);
         for (const [e, what] of [[desc, 'description'], [fact, 'fact'], [go, 'link']]) must(Math.abs(box(e).left - left) <= 1, `the ${what} starts at ${box(e).left}, the name at ${left}`);
         must(Math.abs(dash(marks[0].firstElementChild).left - left) <= 1, `the marks start at ${dash(marks[0].firstElementChild).left}, the name at ${left}`);
-        const right = document.documentElement.clientWidth - left, end = phone ? dash(marks.at(-1).firstElementChild).right : box(count).right;
+        const right = document.documentElement.clientWidth - left, end = phone ? dash(marks.at(-1).firstElementChild).right : ink(count).right;
         must(Math.abs(end - right) <= 1, `the row of marks ends at ${end}, the page's text edge is ${right}`);
+        if (phone) must(Math.abs(ink(count).left - left) <= 1, `the count starts at ${ink(count).left}, the name at ${left}`);
         const room = (e) => { const s = getComputedStyle(e); return s.maxWidth === 'none' ? 'all' : s.maxWidth; };
         must(room(desc) === room(fact), `the description may be ${room(desc)} wide, the fact ${room(fact)}`);
         must(parseFloat(style.lineHeight) / parseFloat(style.fontSize) <= 1.5, `description lines are ${style.lineHeight} apart`);

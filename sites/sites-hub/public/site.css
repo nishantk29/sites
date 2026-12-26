@@ -97,11 +97,12 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .tick{display:grid;box-sizing:border-box;place-items:center start;width:2.75rem;height:var(--control-h)}
 .tick::before{content:"";width:1.5rem;height:4px;background:var(--ink-3)}
 .tick[aria-current]::before{width:2.25rem;height:12px;background:var(--mark)}
-.where__count{margin:0;width:5em;height:1.5em;line-height:1.5;contain:strict;font-variant-numeric:tabular-nums;white-space:nowrap}
+.where__count{margin:0;width:5em;text-align:end;height:1.5em;line-height:1.5;contain:strict;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* A phone: the count above the marks, which run edge to edge; their tap targets overlap a little. */
 @media (max-width:39.99rem) and (orientation:portrait){
   :root{--where-h:calc(var(--control-h) + var(--s5) + env(safe-area-inset-bottom,0px))}
   .where{flex-direction:column-reverse;align-items:start;gap:0}
+  .where__count{text-align:start}
   .where ol{width:100%;gap:var(--s2)}
   .where li{flex:1}
   .tick{height:2.75rem;--spill:calc((2.75rem - 100%) / 2);margin-inline:calc(-1 * var(--spill));padding-inline:var(--spill)}
