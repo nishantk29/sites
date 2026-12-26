@@ -71,9 +71,10 @@ test('every table has a name on each of its header cells, and a link in the read
   assert.match(read('../public/css/home.css'), /\.chips \.nk-btn \{[^}]*min-width: 44px/, 'every filter word is as wide as a finger');
 });
 
-test('Red Cliffs opens lit enough to see, with both fleets in the picture', () => {
-  const night = read('../public/js/red-cliffs/night.js');
-  assert.doesNotMatch(night, /smoothstep\(\.68,\.34,v\.x\)/, 'the old shade that kept the left side dark for words laid over it is gone');
-  const shot = read('../public/js/red-cliffs/main.js').match(/const WIDE = \[\s*\{ x: [-\d.]+, z: [-\d.]+, dist: (\d+)/)?.[1];
-  assert.ok(Number(shot) >= 180, 'the first wide shot stands back far enough to hold both fleets');
+test('Red Cliffs opens lit enough to see, and shows each fleet from its own deck within the first step', async () => {
+  const { stageAt } = await import('../public/js/red-cliffs/stages.js'), { CHAPTERS } = await import('../public/js/red-cliffs/battle.js'), shown = [0, CHAPTERS[1].t - 1].flatMap((t) => Object.keys(stageAt(t).stage.names(t)));
+  for (const fleet of ['caoFleet', 'zhouFleet']) assert.ok(shown.includes(fleet), `${fleet} is seen before the first clash`);
+  const night = read('../public/js/red-cliffs/night.js'), page = read('../public/red-cliffs/index.html');
+  const amb = night.match(/moon: \{[^}]*uAmb: \[([\d., ]+)\]/)[1].split(',').map(Number); assert.ok(Math.max(...amb) >= 0.25, 'the moonlit pictures are light enough to read');
+  assert.match(page, /<svg id="chart"[^>]*aria-label="[^"]*river from above/); assert.match(page, /<p id="where">On Cao Cao’s ship/, 'the page says where the first picture stands before any script runs');
 });
