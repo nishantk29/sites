@@ -7,7 +7,7 @@ import { CHECKED, SOURCES, GROUPS } from '../content/trains.mjs';
 import { CHAPTERS, SOURCES as CHAPTER_SOURCES } from '../content/chapters.mjs';
 import { car, glaze } from './learn/tiles.mjs';
 import { lirrModel } from '../public/learn/which-train.js';
-import { tileOf } from '../src/lib/station-page.js';
+import { tileOf, unbroken, whole } from '../src/lib/station-page.js';
 
 const APP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (file) => JSON.parse(fs.readFileSync(path.join(APP, file), 'utf8'));
@@ -91,13 +91,10 @@ const artOf = (id) => GROUPS.flatMap((g) => g.trains).find((t) => t.id === id).a
 function chapterPage(c) {
   const body = `<div class="lead"><div class="learn-hero"><h1>${c.title}</h1><p>${c.lede}</p></div>
 <div class="hero__wall">${car(artOf(c.art), { hero: true })}</div></div>
-<div class="story">${c.sections.map(([h, p]) => `<section><h2>${h}</h2><p>${p}</p></section>`).join('\n')}</div>
+<div class="story">${c.sections.map(([h, p]) => `<section><h2>${h}</h2><p>${unbroken(p)}</p></section>`).join('\n')}</div>
 ${sourceList([...new Set(c.sections.flatMap((x) => x[2]))], CHAPTER_SOURCES)}`;
   return page({ title: c.title, description: c.description, body, current: `/learn/${c.slug}` });
 }
-
-// keep "42 St" on one line
-const whole = (name) => esc(name).replace(/ (St|Sq)$/, '&nbsp;$1');
 
 const BOROUGHS = ['Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island'];
 const trainsOf = (s) => [...new Set(s.platforms.flatMap((p) => p.trains.split(' ')))].join(' ');
