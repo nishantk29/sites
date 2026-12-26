@@ -74,7 +74,7 @@ page({
   <li><i class="k k--khaki"></i><span>Khaki and white helmets, seen from the side: Italian soldiers</span></li>
   <li><i class="k k--tarbush"></i><span>White uniforms and red caps, seen from the side: askari, Eritrean soldiers in Italian service</span></li>
 </ul>
-<p>Prisoners are not shown apart: the figures still standing at the end on Baratieri’s side include the men who were captured and the men who got away.</p>
+<p>The prisoners led to the camps in the evening and the women carrying water are extra figures, not counted. The figures still standing at the end on Baratieri’s side include the men who were captured and the men who got away.</p>
 <h2>The numbers</h2>
 <div class="table-wrap"><table class="compare compare--panel" role="table">
   <caption class="vh">What was counted on each side</caption>

@@ -21,7 +21,7 @@ export const VIEWS = [ // seconds, eye x and z, height above the ground, looking
   // Dabormida's brigade in its valley, with nobody left to help it.
   [84, 11, -38, 4, -16, -33, 0.09], [93, 8, -41, 4, -18, -33, 0.09], [100, 20, -47, 4, -10, -38, 0.09],
   // Evening on the saddle where it began: the court among the fallen.
-  [100, -15, 27, 4, -40, 23, 0.09], [112, -18.5, 26.2, 3.6, -41, 23.6, 0.07],
+  [100, -15, 27, 4, -40, 23, 0.09], [112, -16.6, 26, 3.7, -41, 23.8, 0.065],
 ];
 const smooth = (u) => u * u * (3 - 2 * u);
 /** Where the eye stands and looks at a moment, on the path. */
