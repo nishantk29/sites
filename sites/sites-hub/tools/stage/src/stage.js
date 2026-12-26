@@ -81,11 +81,13 @@ export async function mount(canvas, sections, { still = false, only = null, show
     // on a wide screen the last site shares its screen with the foot, which pushes the top of the canvas out of view by this much
     foot = wide && !still ? Math.max(0, H - items.at(-1).el.offsetHeight) / H : 0;
     // sharp on a phone's 3x screen, but a budget of pixels so a big laptop canvas stays smooth
-    sharp = still ? 2 : Math.min(devicePixelRatio || 1, 3, Math.sqrt(3.2e6 / Math.max(1, W * H)));
+    sharp = still ? 2 : Math.min(devicePixelRatio || 1, 3, Math.sqrt(5.4e6 / Math.max(1, W * H)));
     quick = sharp;
     renderer.setPixelRatio(sharp);
     renderer.setSize(W, H, false);
     camera.aspect = W / H;
+    // a flat picture is drawn in exactly the pixels it will fill
+    items.forEach((it, i) => it.thing.fit?.(it.size.x / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * (frame(i).dist - it.size.z / 2)) * H * sharp, sharp));
   };
 
   // Where the camera stands for item i: far enough that the whole thing fits the part of the canvas left for it.
@@ -93,15 +95,15 @@ export async function mount(canvas, sections, { still = false, only = null, show
     const it = items[i], c = it.box.getCenter(new THREE.Vector3()), gone = i === items.length - 1 ? foot : 0;
     // wide screens: the words are on the left, so the thing stands to the right; phones: the picture has its own band above the words, so it fills that
     // wide screens: the words keep a 24rem column on the left (site.css), so the thing is drawn in what is left to its right
-    const colEnd = Math.max(24, (W - 1180) / 2) + 24 * 16 + 56, free = Math.max(120, W - colEnd - 24);
-    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * (it.thing.flat ? 1 : 0.86) / W)) : it.thing.flat ? 0.98 : 0.9, tall = still ? 0.9 : wide ? (it.thing.flat ? 0.8 : 0.66) * (1 - gone) : it.thing.flat ? 0.96 : 0.8;
+    const side = Math.max(24, (W - 1184) / 2), colEnd = side + 24 * 16 + 64, free = Math.max(120, W - colEnd - side); // 1184: --maxw
+    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * (it.thing.flat ? 1 : 0.86) / W)) : it.thing.flat ? 0.94 : 0.9, tall = still ? 0.9 : wide ? (it.thing.flat ? 0.8 : 0.66) * (1 - gone) : it.thing.flat ? 0.9 : 0.8;
     const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
     const w = Math.hypot(it.size.x, it.size.z * 0.55);
     const dist = Math.max(w / (2 * Math.tan(fov) * camera.aspect * room), it.size.y / (2 * Math.tan(fov) * tall)) + it.size.z / 2;
     const half = Math.tan(fov) * dist;
     const shift = wide && !still ? -half * camera.aspect * ((colEnd + free / 2) - W / 2) / (W / 2) : 0;
-    const lift = still ? 0.04 : wide ? gone - 0.12 : -0.02;
-    return { x: c.x * 0.3 + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
+    const lift = still ? 0.04 : wide ? gone - 0.07 : -0.02;
+    return { tilt: it.thing.flat ? 0 : 0.2, x: c.x * 0.3 + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
   };
   const look = new THREE.Vector3();
   let stale = true, fresh = false, lit = null; // stale: the shadows are out of date; fresh: the last frame redrew them
@@ -111,7 +113,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
     const a = frame(i), b = frame(j), m = (p) => a[p] + (b[p] - a[p]) * k;
     const d = m('dist') + Math.sin(Math.PI * k) * 3.4;
     look.set(m('x'), m('y'), m('z'));
-    camera.position.set(look.x, look.y + d * 0.2, look.z + d * 0.98);
+    camera.position.set(look.x, look.y + d * m('tilt'), look.z + d * Math.sqrt(1 - m('tilt') ** 2));
     camera.lookAt(look);
     camera.updateProjectionMatrix();
     // the light stands over whichever thing is nearer, so its shadows stay put while the camera walks
@@ -176,8 +178,9 @@ export async function mount(canvas, sections, { still = false, only = null, show
       if (mood !== wanted) { mood = Math.abs(wanted - mood) < 0.02 ? wanted : mood + (wanted - mood) * Math.min(1, dt * 6); shine(); moving = true; }
       const front = Math.abs(at - i) < 0.3 ? it : null;
       if (front !== playing) { playing?.thing.play?.(false); playing = front; playing?.thing.play?.(true); moving = true; }
+      const held = !moving; // only the picture itself moves, which costs the same at any size
       if (playing?.thing.live?.()) moving = true;
-      pace(gap, moving, now);
+      pace(gap, moving && !held, now);
       if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.id; theme(); dirty = true; } }
     } else if (playing) { playing.thing.play?.(false); playing = null; }
     requestAnimationFrame(tick);

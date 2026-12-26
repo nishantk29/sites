@@ -5,8 +5,9 @@ import { card } from './kit.js';
 const PLAYS = 9, RESTS = 7;
 
 export function mount(canvas) {
-  return card((width, height) => {
-    const plate = floor(canvas, { width, height, broken: true });
+  return card((wide_, high, dense) => {
+    const width = wide_ / dense, height = high / dense;
+    const plate = floor(canvas, { width, height, dpr: dense, broken: true });
     if (!plate) return null;
     const wide = (width / height) * 100;
     return {

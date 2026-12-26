@@ -14,6 +14,7 @@
       "light": "public/art/card.webp",
       "dark": "public/art/card-dark.webp"
     },
+    "list": { "light": "public/art/list.webp", "dark": "public/art/list-dark.webp" },
     "motion": "public/art/card.js",
     "alt": "A wall of glazed tile reading Brooklyn Bridge, with a train below"
   }

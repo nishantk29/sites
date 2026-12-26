@@ -27,25 +27,31 @@ export function panel({ art, artDark, motion }) {
   g.add(face);
 
   // The moving picture draws on a canvas of its own. Only the thing in front of you plays; the rest hold still.
-  let show = null, moving = null, rested = false;
+  // It is made as many pixels wide as it will be seen (`fit`), so it is never stretched or shrunk, which would blur it.
+  let show = null, moving = null, rested = false, night_ = false, want = [FACE, 1], made = 0;
   const wear = (t) => { paint.uniforms.map.value = t; };
   const load = (dark) => {
-    show?.destroy(); moving?.dispose(); show = moving = null; wear(dark ? night : day);
+    show?.destroy(); moving?.dispose(); show = moving = null; made = 0; night_ = dark; wear(dark ? night : day);
     if (!motion) return;
     const own = document.createElement('canvas');
     try { show = motion.mount(own, { dark }) ?? null; } catch { show = null; }
-    if (!show) return;
-    show.size(wide, high, 1);
-    moving = picture(own);
+    if (show) show.canvas = own;
   };
   return {
     group: g, height: TALL, flat: true,
     act(t) { g.rotation.y = -0.5 * (1 - smooth(t)); },
     theme: load,
     // The still stays up until start() has a picture to show. A start() that returns false keeps the still.
+    fit(pixels, dense) { want = [Math.round(pixels), dense]; },
     async play(on) {
+      if (!on) { show?.stop(); return; }
+      if (made && Math.abs(made / want[0] - 1) > 0.04) load(night_); // the window changed size
       if (!show) return;
-      if (!on) { show.stop(); return; }
+      if (!made) {
+        const [pixels, dense] = want;
+        made = pixels; show.size(pixels / dense, pixels / ratio / dense, dense);
+        moving = picture(show.canvas); moving.generateMipmaps = false; moving.minFilter = THREE.LinearFilter;
+      }
       const mine = show;
       rested = false;
       if (await mine.start() !== false && mine === show) wear(moving);
