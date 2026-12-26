@@ -14,11 +14,12 @@ export const vec = (v) => `vec3(${v.map((q) => q.toFixed(2)).join()})`;
 const any = (what, list) => (list.length ? list.map((n) => `${what} == ${n}.0`).join(' || ') : 'false');
 /**
  * The program text. `poses`: how many poses there are. `hold`: the tools a man may take in both hands. `busy`: the ones he works
- * with while his bow waits in the left. `drawn`: the number that means a bow with an arrow on it. `mount`: what he rides, or
+ * with while his bow waits in the left. `drawn`: the number that means a bow with an arrow on it. `shield`: his left hand holds a
+ * shield instead, which stands upright, turns outwards as he takes it to his side (or rides) and lies flat over a raised arm. `mount`: what he rides, or
  * nothing: { sits, glsl }, where he sits and has his left foot, and the functions rock() for the whole animal and beast() for its
  * parts; and, if it has them, `along`, which moves a rider forward or back, and `fallen`, how far the beast shifts as it goes over.
  */
-export const skeleton = ({ poses, hold, busy, drawn, bow = LONGBOW }, mount = null) => `
+export const skeleton = ({ poses, hold, busy, drawn, bow = LONGBOW, shield = false }, mount = null) => `
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN;
 layout(location=2) in vec4 aM;  // dye, what it is made of, which bone, and one spare number
 layout(location=3) in vec4 i0;  // place, size
@@ -77,7 +78,7 @@ void man(int j, float aux, inout vec3 p, inout vec3 n) {
   else if (j == ${BONE.bow} || j == ${BONE.string} || j == ${BONE.arrow}) {
     // The bow stands in the left hand; drawn, its tips come back and its string and arrow run to the right hand.
     float drawn = i4.y == ${drawn}.0 ? 1.0 : 0.0; bool busy = ${any('i4.y', busy)};
-    vec3 y = normalize(busy ? vec3(0.2, 0.95, 0.3) : w), aim = drawn > 0.5 ? normalize(hL - hR + 1e-3) : vec3(0, 0, 1), x = normalize(cross(y, aim)); aim = cross(x, y); m = mat3(x, y, aim); o = hL;
+${shield ? `    float up = smoothstep(39.0, 59.0, hL.y - hipY); vec3 y = normalize(vec3(0.0, 1.05 - up, 0.05 - up)), aim = normalize(vec3(${mount ? '1.5' : 'clamp((hL.x - 6.0) * 0.055, -0.5, 1.4)'} * (1.0 - up), up, 1.0 - 0.5 * up)),` : `    vec3 y = normalize(busy ? vec3(0.2, 0.95, 0.3) : w), aim = drawn > 0.5 ? normalize(hL - hR + 1e-3) : vec3(0, 0, 1),`} x = normalize(cross(y, aim)); aim = cross(x, y); m = mat3(x, y, aim); o = hL${shield && mount ? ' + vec3(9.0, 2.0, -3.0) * (1.0 - up)' : ''};
     float pull = drawn * clamp(distance(hL, hR) / 48.0, 0.0, 1.0);
     if (j == ${BONE.bow}) { p.z -= pull * ${bow.bend.toFixed(1)} * p.y * p.y / ${(bow.tip * bow.tip).toFixed(1)}; p.y *= 1.0 - 0.07 * pull; }
     if (j == ${BONE.string}) { vec3 tip = o + m * vec3(0, sign(aux) * ${bow.tip.toFixed(1)} * (1.0 - 0.07 * pull), ${(-bow.set).toFixed(1)} - pull * ${bow.bend.toFixed(1)}), nock = drawn > 0.5 ? hR : o + m * vec3(0, 0, ${(-bow.set).toFixed(1)}); o = mix(tip, nock, abs(aux) - 1.0); p.y = 0.0; }

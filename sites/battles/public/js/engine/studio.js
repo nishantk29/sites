@@ -169,6 +169,6 @@ export function studio(canvas, { carve, carved, shape }) {
     gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.useProgram(ink.p); bind(0, colour, ink.at.uColour); bind(1, form, ink.at.uForm); bind(2, depth, ink.at.uDepth);
     gl.uniform2f(ink.at.uPx, 1 / tw, 1 / th); gl.uniform1f(ink.at.uUnit, unit); also?.(ink.at); gl.bindVertexArray(whole); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindVertexArray(null);
   }
-  const self = { gl, small, program, texture, painted, buffer, quad, bind, send, put, near, start, lay, hand, everyone, everything, shadows, finish, keep, tall: () => th, onchange: null };
+  const self = { gl, small, program, texture, form, painted, buffer, quad, bind, send, put, near, start, lay, hand, everyone, everything, shadows, finish, keep, tall: () => th, onchange: null };
   return self;
 }
