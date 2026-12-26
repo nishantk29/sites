@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { whole } from '../public/js/engine/parts.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const slugs = readdirSync(join(root, 'pages')).filter((f) => f.endsWith('.mjs') && f !== 'site.mjs').map((f) => f.replace('.mjs', ''));
@@ -28,6 +29,16 @@ for (const slug of slugs) {
   });
 }
 
+test('every close-up is made ready in small pieces, so that the battle does not stop for it', async () => {
+  for (const slug of slugs) {
+    const main = scripts(slug).find((s) => /mountMoment\(\{[\s\S]*?\.\.\.(battle\.)?MOMENT/.test(s)), art = main.match(/art: drawn\((\w+),/)?.[1] ?? main.match(/art: (\w+)/)?.[1];
+    assert.ok(art ? scripts(slug).some((s) => s.includes(`export function* ${art}(`)) : /\* art\(/.test(main), slug);
+  }
+  // Counted: how many pieces the longest pieces of work are cut into.
+  const count = (work) => { let n = 0; while (!work.next().done) n++; return n; }, [pocket, mud, tray, siege] = await Promise.all([load('cannae', 'pocket'), load('agincourt', 'mud'), load('adwa', 'tray'), load('malta', 'siege')]);
+  assert.ok(count(pocket.plain(pocket.viewFor(390, 344))) > 60); assert.ok(count(mud.field(mud.viewFor(390, 344))) > 100); assert.ok(count(tray.bound()) > 100); assert.ok(count(siege.harbourPicture()) > 20);
+});
+
 test('no two moments use the same material or the same trick', () => {
   for (const cell of [2, 3]) assert.equal(new Set(slugs.map((s) => row(s)[cell])).size, slugs.length);
 });
@@ -36,7 +47,7 @@ test('no two moments use the same material or the same trick', () => {
 const DRAWS = {
   cannae: async () => { const p = await load('cannae', 'pocket'), data = new Float32Array(p.MOST * p.FLOATS); return (view, t) => [...data.subarray(0, p.men(data, p.viewFor(...view), t) * p.FLOATS)]; },
   gettysburg: async () => { const f = await load('gettysburg', 'field'); return (view, t) => { const up = [], flat = []; f.pieces(t, up, flat); return [...up, ...flat].flat(); }; },
-  agincourt: async () => { const m = await load('agincourt', 'mud'), made = {}; return (view, t) => { const f = made[view] ??= m.field(m.viewFor(...view)); return [...f.data.subarray(0, f.draw(t) * m.FLOATS)]; }; },
+  agincourt: async () => { const m = await load('agincourt', 'mud'), made = {}; return (view, t) => { const f = made[view] ??= whole(m.field(m.viewFor(...view))); return [...f.data.subarray(0, f.draw(t) * m.FLOATS)]; }; },
   panipat: async () => { const p = await load('panipat', 'press'); return (view, t) => p.drops(p.viewFor(...view), t, []).flat(); },
   malta: async () => { const s = await load('malta', 'siege'); return (view, t) => { const lists = Object.keys(s.KINDS).map(() => []); s.men(t, lists); return lists.flat(2); }; },
   austerlitz: async () => { const m = await load('austerlitz', 'mist'); return (view, t) => { const out = []; m.people(m.viewFor(...view), t, out); return out.flat(); }; },

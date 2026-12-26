@@ -25,11 +25,12 @@ const army = buildArmy(UNITS, 1896);
 
 export const SIDE = 176, HALF = SIDE / 2;
 /** For every square of ground: when Baratieri's men first bind it and in what, then the same for Menelik's. */
-export function bound() {
+export function* bound() {
   const map = new Float32Array(SIDE * SIDE * 4).fill(999), rand = rng(12), late = Float32Array.from({ length: SIDE * SIDE }, () => rand()), p = [0, 0];
   for (const unit of army) {
     if (unit.kind === 'staff') continue; const slot = unit.side === 'italy' ? 0 : 2, dye = dyeOf(unit), pad = unit.side === 'italy' ? 1.5 : 2.6, start = unit.side === 'italy' ? 20 : 60;
     for (let t = 0; t <= END + 12; t += 0.25) {
+      if (t % 4 === 0) yield;
       const pose = poseAt(unit.keys, t); if (pose.alive < 0.05 || (unit.side === 'italy' && pose.alive < 0.56)) break; const a = (-pose.a * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), hw = pose.w / 2 + pad, hd = pose.d / 2 + pad, reach = Math.hypot(hw, hd), [cx, cz] = spot(pose.x, pose.z);
       for (let j = Math.max(0, Math.floor(cz - reach + HALF)); j <= Math.min(SIDE - 1, cz + reach + HALF); j++) for (let i = Math.max(0, Math.floor(cx - reach + HALF)); i <= Math.min(SIDE - 1, cx + reach + HALF); i++) {
         const dx = -(j + 0.5 - HALF) - pose.x, dz = -(i + 0.5 - HALF) - pose.z, u = (dx * c - dz * s) / hw, v = (dx * s + dz * c) / hd, k = j * SIDE + i, edge = u * u * u * u + v * v * v * v + late[k] * 0.45; if (edge > 1.15) continue;

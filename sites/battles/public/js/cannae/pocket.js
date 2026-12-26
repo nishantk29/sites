@@ -18,9 +18,9 @@ for (const unit of army) { const line = LINES[unit.id]; if (!line) continue; con
 function stand(unit, f, t) { const p = poseAt(unit.keys, Math.min(t, f.falls)); const k = f.line ? ease((t - f.line.from) / (f.line.to - f.line.from)) : 0; place(p, k ? f.u + (f.line.u - f.u) * k : f.u, k ? f.v + (f.line.v - f.v) * k : f.v, spot); const loose = 0.3 + p.wild * 0.7; return { x: spot[0] + f.jx * loose, z: spot[1] + f.jz * loose, p }; }
 
 /** The plain: every stone's place in the rows, its place in the rings, when it goes, and when it is lost. */
-export function plain(view) {
+export function* plain(view) {
   const rand = rng(1831), S = view.stone, X = view.wide / 2 + 2, stones = [], cell = 2, grid = new Map(), key = (x, z) => Math.floor(x / cell) * 4096 + Math.floor(z / cell);
-  for (let z = view.top - 1, j = 0; z < view.top + view.high + 2; z += S, j++) for (let x = -X + (j % 3) * S * 0.33; x < X; x += S) {
+  for (let z = view.top - 1, j = 0; z < view.top + view.high + 2; z += S, j++, yield) for (let x = -X + (j % 3) * S * 0.33; x < X; x += S) {
     const s = { x: x + (rand() - 0.5) * 0.1 * S, z: z + (rand() - 0.5) * 0.08 * S + Math.sin(x * 0.16 + z * 0.05) * 0.35, a: Math.cos(x * 0.16 + z * 0.05) * 0.056 + (rand() - 0.5) * 0.12, w: S * (0.84 + rand() * 0.1), h: S * (0.84 + rand() * 0.08), start: 1e6, long: 1, out: 1e6, seed: rand() };
     const pick = rand(); s.dye = pick < 0.08 ? SCRUB[Math.floor(rand() * 3)] : PLAIN[Math.floor(rand() * 6)];
     s.to = s; stones.push(s); if (Math.hypot(s.x, s.z - RING.z) < RING.r) { const k = key(s.x, s.z); grid.has(k) ? grid.get(k).push(s) : grid.set(k, [s]); }
@@ -28,7 +28,9 @@ export function plain(view) {
   // Each place in the rings is filled by a free stone from close by, so nothing travels far.
   const slots = []; for (let r = S * 0.5, n = 0; r < RING.r - S * 0.5; r += S, n++) { const many = Math.max(1, Math.round((2 * Math.PI * r) / S)); for (let i = 0; i < many; i++) { const a = ((i + (n % 2) * 0.5) / many) * Math.PI * 2; slots.push({ x: Math.cos(a) * r, z: RING.z + Math.sin(a) * r, a: a + Math.PI / 2, r, n, wide: (2 * Math.PI * r) / many, luck: rand() }); } }
   slots.sort((p, q) => q.r - p.r + (p.luck - q.luck) * 2);
+  yield; let done = 0;
   for (const slot of slots) {
+    if (++done % 40 === 0) yield;
     const mark = view.bands.find((b) => slot.n >= b.at && slot.n < b.at + b.wide), stray = mark ? 26 : 0.8, wantX = slot.x + (rand() - 0.5) * stray, wantZ = slot.z + (rand() - 0.5) * stray; let best = null, near = 1e9;
     for (let ring = 0; ring < 34 && (!best || ring < 2); ring++) for (let i = -ring; i <= ring; i++) for (let j = -ring; j <= ring; j++) { if (Math.max(Math.abs(i), Math.abs(j)) !== ring) continue; for (const s of grid.get(key(wantX + i * cell, wantZ + j * cell)) ?? []) { if (s.taken) continue; const d = (s.x - wantX) ** 2 + (s.z - wantZ) ** 2; if (d < near) { near = d; best = s; } } }
     if (!best) continue; best.taken = true;
@@ -40,7 +42,7 @@ export function plain(view) {
   // A stone goes when the man standing on it does.
   const lost = new Map(), lostKey = (x, z) => Math.round(x / 1.6) * 4096 + Math.round(z / 1.6);
   for (const unit of army) for (const f of unit.figures) if (f.falls < 200) { const at = stand(unit, f, f.falls), k = lostKey(at.x, at.z), item = { x: at.x, z: at.z, t: f.falls }; lost.has(k) ? lost.get(k).push(item) : lost.set(k, [item]); }
-  for (const s of stones) for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const d of lost.get(lostKey(s.x + i * 1.6, s.z + j * 1.6)) ?? []) { const place_ = d.t > s.start + s.long * 0.5 ? s.to : s; if (Math.hypot(place_.x - d.x, place_.z - d.z) < 0.78 + s.seed * 0.35) s.out = Math.min(s.out, d.t + s.seed * 0.9); }
+  yield; for (const s of stones) { if (++done % 400 === 0) yield; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const d of lost.get(lostKey(s.x + i * 1.6, s.z + j * 1.6)) ?? []) { const place_ = d.t > s.start + s.long * 0.5 ? s.to : s; if (Math.hypot(place_.x - d.x, place_.z - d.z) < 0.78 + s.seed * 0.35) s.out = Math.min(s.out, d.t + s.seed * 0.9); } }
   return stones;
 }
 

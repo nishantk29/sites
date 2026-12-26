@@ -12,6 +12,7 @@ import { MAN, POSES, facing, moveMan } from './drill.js';
 import { PROPS, prop } from './props.js';
 import { eyeAt, stageAt } from './stages.js';
 import * as P from './tesserae.js';
+import { room } from '../engine/room.js';
 
 const { sin, cos, floor, max, min, hypot, atan2, PI } = Math, WHITE = [1, 1, 1], HELD = Object.fromEntries(Object.entries(TOOL).map(([k, v]) => [v, k]));
 const WEIGHT = { dust: 0.10, bird: 0.5, citadel: 0.6,  tuft: 0.25, reeds: 0.35, dart: 0.5, shot: 0.3, romans: 0.8, africans: 0.8, gauls: 0.8, spaniards: 0.8, horse: 0.8, numids: 0.8, helms: 0.8, teals: 0.8, manes: 0.8 }, UNSHADED = new Set(['bird', 'dart', 'shot', 'citadel', 'rise', 'tuft', 'dust'].flatMap((k) => [k, `${k}-`]));
@@ -75,7 +76,7 @@ export function create(canvas) {
   const still = matchMedia('(prefers-reduced-motion: reduce)'), k = kit({ near, put, send, small }), at = {}, stone = small ? STONE.small : STONE.large, crowd = [men, riders]; let shown = null, wiped = -1, sheet = null;
 
   function draw({ t, clock, viewProj, eye }) {
-    if (gl.isContextLost()) return; const { stage } = stageAt(t), { leg } = eyeAt(t, at), now = performance.now(), light = lightAt(stage, t), tall = canvas.clientHeight || 340, dot = 0.5751 / tall; // the lens takes in 0.575 of a metre at a metre's distance
+    if (gl.isContextLost()) return; const { stage } = stageAt(t), { leg } = eyeAt(t, at), now = performance.now(), light = lightAt(stage, t), tall = room(canvas).tall || 340, dot = 0.5751 / tall; // the lens takes in 0.575 of a metre at a metre's distance
     // A new picture for each new place the reader is set down in.
     if (shown !== null && shown !== leg && !still.matches) { sheet = shop.keep(ink, (a) => { gl.uniform1f(a.uStone, stone); gl.uniform1f(a.uWipe, 1); bind(3, dye, a.uOld); }); wiped = now; } shown = leg;
     k.clear(tall, { t, clock, eye, wind: light.wind }); shop.start(viewProj); stage.draw(k);

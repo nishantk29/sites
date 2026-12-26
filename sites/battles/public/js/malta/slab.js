@@ -5,6 +5,7 @@ import { FOLK } from './folk.js';
 import { carve } from './near.js';
 import { PROPS } from './props.js';
 import { AREA, FLAGPOLE, KINDS, SHARDS, boats, fire, gunsAt, harbourPicture, men, night, shard, sun } from './siege.js';
+import { settled } from '../engine/parts.js';
 const M = { lapis: 0, honey: 1, white: 2, porphyry: 3, verde: 4, black: 5, giallo: 6, bardiglio: 7, sienna: 8, brass: 9 };
 const NOISE = `float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){return noise(p)*.55+noise(p*2.1+3.)*.29+noise(p*4.3+7.)*.16;}
 vec2 vein(vec2 p,float wide){float w=fbm(p*.5);return vec2(smoothstep(wide,0.,abs(sin(p.x*.8+p.y*1.1+w*8.))),w);}
@@ -66,10 +67,11 @@ function cutIn(m, size, own = [M.porphyry, M.bardiglio], { y = 0, oars = false }
 }
 // A man on a round foot of black stone with a brass edge. The plainer one is for his shadow and his reflection.
 const HIGH = 1.72, FOOT = [[0, 0, 5], [0.42, 0, 5], [0.42, 0.05, 5], [0.4, 0.07, 9], [0.35, 0.1, 9], [0.33, 0.11, 5], [0, 0.11, 5]];
-const statue = (kind, own, foot = true) => [carve(kind), FOLK[kind][0]].map((m, i) => { const body = cutIn(m, HIGH, own, { y: foot ? 0.1 : 0 }); return foot ? { out: [...body.out, ...mesh().turned(FOOT, { sides: i ? 8 : 20 }).out] } : body; });
+// Each is a pair of jobs, the fine one and the plain one, so that they can be cut one after the other.
+const statue = (kind, own, foot = true) => [() => carve(kind), () => FOLK[kind][0]].map((shape, i) => () => { const body = cutIn(shape(), HIGH, own, { y: foot ? 0.1 : 0 }); return foot ? { out: [...body.out, ...mesh().turned(FOOT, { sides: i ? 8 : 20 }).out] } : body; });
 const MAN = [];
-MAN[KINDS.janissaries] = () => statue('janissary', [M.lapis, M.bardiglio]); MAN[KINDS.sipahis] = () => statue('sipahi', [M.verde, M.brass]); MAN[KINDS.gunner] = () => statue('corsair', [M.verde, M.giallo]);
-MAN[KINDS.elmo] = () => statue('garrison', [M.porphyry, M.bardiglio]); MAN[KINDS.rower] = () => statue('hand', [M.sienna, M.white], false);
+MAN[KINDS.janissaries] = statue('janissary', [M.lapis, M.bardiglio]); MAN[KINDS.sipahis] = statue('sipahi', [M.verde, M.brass]); MAN[KINDS.gunner] = statue('corsair', [M.verde, M.giallo]);
+MAN[KINDS.elmo] = statue('garrison', [M.porphyry, M.bardiglio]); MAN[KINDS.rower] = statue('hand', [M.sienna, M.white], false);
 const GUN = cutIn(PROPS.gun, 1.9), BASKET = cutIn(PROPS.gabion, 1.5);
 const BALL = mesh().turned(Array.from({ length: 8 }, (_, i) => [Math.sin((i / 7) * Math.PI), 1 - Math.cos((i / 7) * Math.PI), 5]), { y: -1 }), CHIP = mesh().turned([[0, -0.6, 1], [0.7, -0.1, 1], [0.5, 0.5, 1], [0, 0.7, 1]], { sides: 4 });
 const BOAT = cutIn(PROPS.hull, 2.7, [M.porphyry, M.giallo], { oars: true });
@@ -77,12 +79,12 @@ const FLAG = (() => { const m = mesh().box(0, 0, 0, 0.1, 5.9, 0.1, M.brass), n =
   for (let i = 0; i < n; i++) { const cross = i > 7 && i < 12, l = Math.hypot(w, at(i + 1) - at(i)), no = [-(at(i + 1) - at(i)) / l, 0, w / l]; for (const [y, h, k] of [[3.9, 0.68, cross ? 2 : 3], [4.58, 0.44, 2], [5.02, 0.68, cross ? 2 : 3]]) for (const side of [1, -1]) { const p = (u, v) => [0.06 + (i + u) * w, y + v * h, at(i + u) + side * 0.045]; for (const q of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) m.out.push(...p(...q), ...no.map((v) => v * side), k); } }
   return m; })();
 
-function shards() {
+function* shards() {
   const out = [], put = (p, n, k, s, i, mortar) => out.push(...p, ...n, k, i, s.x, s.z, mortar);
-  SHARDS.forEach((s, i) => { const n = s.poly.length, k = s.yard ? (s.seed < 0.5 ? M.white : M.bardiglio) : M.honey, small = s.poly.map(([x, z]) => { const d = Math.hypot(x - s.x, z - s.z) || 1, q = Math.max(0.6, 1 - 0.07 / d); return [s.x + (x - s.x) * q, s.z + (z - s.z) * q]; }), H = s.tall;
+  for (let i = 0; i < SHARDS.length; i++) { if (i % 12 === 0) yield; const s = SHARDS[i], n = s.poly.length, k = s.yard ? (s.seed < 0.5 ? M.white : M.bardiglio) : M.honey, small = s.poly.map(([x, z]) => { const d = Math.hypot(x - s.x, z - s.z) || 1, q = Math.max(0.6, 1 - 0.07 / d); return [s.x + (x - s.x) * q, s.z + (z - s.z) * q]; }), H = s.tall;
     for (let j = 0; j < n; j++) { const a = s.poly[j], b = s.poly[(j + 1) % n], c = small[(j + 1) % n], d = small[j], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = (b[1] - a[1]) / l, nz = -(b[0] - a[0]) / l; const tri = (p, no, mo = 0) => p.forEach((q) => put(q, no, k, s, i, mo));
       tri([[s.x, H, s.z], [c[0], H, c[1]], [d[0], H, d[1]]], [0, 1, 0]); const bev = [nx * 0.7, 0.7, nz * 0.7]; tri([[d[0], H, d[1]], [c[0], H, c[1]], [b[0], H - 0.06, b[1]]], bev); tri([[d[0], H, d[1]], [b[0], H - 0.06, b[1]], [a[0], H - 0.06, a[1]]], bev); tri([[a[0], H - 0.06, a[1]], [b[0], H - 0.06, b[1]], [b[0], 0, b[1]]], [nx, 0, nz]); tri([[a[0], H - 0.06, a[1]], [b[0], 0, b[1]], [a[0], 0, a[1]]], [nx, 0, nz]);
-      tri([[s.x, H, s.z], [b[0], H, b[1]], [a[0], H, a[1]]], [0, 1, 0], 1); } });
+      tri([[s.x, H, s.z], [b[0], H, b[1]], [a[0], H, a[1]]], [0, 1, 0], 1); } }
   return new Float32Array(out);
 }
 function camera(view) {
@@ -90,14 +92,17 @@ function camera(view) {
   const V = [r, u, f], T = V.map((v) => -dot(v, eye)), kx = s / aspect, zz = (b + a) / (b - a), zw = (-2 * a * b) / (b - a), m = new Float32Array(16); for (let i = 0; i < 3; i++) { m[i * 4] = r[i] * kx; m[i * 4 + 1] = u[i] * s; m[i * 4 + 2] = f[i] * zz; m[i * 4 + 3] = f[i]; } m[12] = T[0] * kx; m[13] = T[1] * s; m[14] = T[2] * zz + zw; m[15] = T[2]; return { m, eye };
 }
 /** Lays the slab in a canvas. Returns { frame(clock, now) } or null when it can't be drawn. */
-export function slab(canvas, view, { width, height, dpr = 1 }) {
+export function* slab(canvas, view, { width, height, dpr = 1 }) {
   canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
   const gl = canvas.getContext('webgl', { antialias: true, stencil: true }), many = gl?.getExtension('ANGLE_instanced_arrays'); if (!many || !gl.getExtension('OES_texture_float') || !gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS)) return null;
-  const make = (vs, fs, names) => { const p = gl.createProgram(); names.forEach((n, i) => gl.bindAttribLocation(p, i, n)); for (const [k, text] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(k); gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); } gl.linkProgram(p); const u = {}; return { p, u: (n) => (u[n] ??= gl.getUniformLocation(p, n)) }; };
+  const make = (vs, fs, names) => { const p = gl.createProgram(); names.forEach((n, i) => gl.bindAttribLocation(p, i, n)); for (const [k, text] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(k); gl.shaderSource(s, text); gl.compileShader(s); gl.attachShader(p, s); } gl.linkProgram(p); const u = {}; return { p, u: (n) => (u[n] ??= gl.getUniformLocation(p, n)) }; };
   const piece = make(PIECE_V, PIECE_F, ['a_at', 'a_n', 'a_k', 'a_i', 'a_j']), star = make(SHARD_V, PIECE_F, ['a_at', 'a_n', 'a_k', 'a_who']), floor = make(GROUND_V, GROUND_F, ['p']), buffer = (d, use = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, use); return b; };
-  const load = (m) => { const d = new Float32Array(m.out); return { at: buffer(d), n: d.length / 7 }; }, kinds = [...MAN.map((make) => make()), ...[GUN, BASKET, BALL, CHIP, BOAT, FLAG].map((m) => [m, m])].map(([fine, plain]) => [load(fine), load(plain)]), lists = kinds.map(() => []), places = kinds.map(() => buffer(200 * 32, gl.DYNAMIC_DRAW)), shardData = shards(), shardAt = buffer(shardData), quad = buffer(new Float32Array([AREA.x, AREA.z, AREA.x + AREA.w, AREA.z, AREA.x, AREA.z + AREA.h, AREA.x + AREA.w, AREA.z + AREA.h]));
+  const load = (m) => { const d = new Float32Array(m.out); return { at: buffer(d), n: d.length / 7 }; }, kinds = [];
+  for (const jobs of [...MAN, ...[GUN, BASKET, BALL, CHIP, BOAT, FLAG].map((m) => [() => m, () => m])]) { const pair = []; for (const job of jobs) { yield; pair.push(load(job())); } kinds.push(pair); }
+  const lists = kinds.map(() => []), places = kinds.map(() => buffer(200 * 32, gl.DYNAMIC_DRAW)), shardData = yield* shards(), shardAt = buffer(shardData), quad = buffer(new Float32Array([AREA.x, AREA.z, AREA.x + AREA.w, AREA.z, AREA.x, AREA.z + AREA.h, AREA.x + AREA.w, AREA.z + AREA.h]));
   const texture = (unit, w, h, type, data, filter) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, type, data); };
-  texture(0, 256, 256, gl.UNSIGNED_BYTE, harbourPicture(256), gl.LINEAR); const state = new Float32Array(SHARDS.length * 8), one = []; texture(1, 2, SHARDS.length, gl.FLOAT, null, gl.NEAREST);
+  const harbour = yield* harbourPicture(256); if (!(yield* settled(gl, [piece.p, star.p, floor.p]))) return null;
+  texture(0, 256, 256, gl.UNSIGNED_BYTE, harbour, gl.LINEAR); const state = new Float32Array(SHARDS.length * 8), one = []; texture(1, 2, SHARDS.length, gl.FLOAT, null, gl.NEAREST);
   const cam = camera(view), lamps = new Float32Array(32), glow = [], lights = []; gl.viewport(0, 0, canvas.width, canvas.height); gl.enable(gl.DEPTH_TEST);
   const attr = (i, size, stride, off, each = 0) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, size, gl.FLOAT, false, stride * 4, off * 4); many.vertexAttribDivisorANGLE(i, each); };
   const common = (P, S, dark, flip, shade) => { gl.useProgram(P.p); gl.uniformMatrix4fv(P.u('u_cam'), false, cam.m); gl.uniform3fv(P.u('u_eye'), cam.eye); gl.uniform3fv(P.u('u_sun'), S); gl.uniform1f(P.u('u_dark'), dark); gl.uniform4fv(P.u('u_lamps'), lamps); gl.uniform1f(P.u('u_flip'), flip); gl.uniform1f(P.u('u_shade'), shade); };

@@ -17,6 +17,7 @@ import { VIEWS } from './views.js';
 import { PAINTED, paintGround, paintNames } from './paint.js';
 import { chance, clamp, ease } from './tools.js';
 import * as S from './shaders.js';
+import { room } from '../engine/room.js';
 
 const PER = 16; // numbers for each thing drawn: place and turn, size tilt phase stride, two colours each with a spare
 const MAN = 20; // and for a man, what he did a moment ago and how much of it is still in him
@@ -202,7 +203,7 @@ export function create(canvas, army) {
     if (slow > 1200) { share = Math.max(least, share - 0.25); slow = 0; }
   }
   function age() {
-    const wide = canvas.clientWidth;
+    const { wide } = room(canvas);
     if (canvas.width === pw && canvas.height === ph && wide === oldFor) return;
     pw = canvas.width; ph = canvas.height; oldFor = wide;
     gl.bindTexture(gl.TEXTURE_2D, old); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, pw, ph, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
@@ -213,7 +214,7 @@ export function create(canvas, army) {
     gl.bindVertexArray(wallVao); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function size() {
-    const point = canvas.width / Math.max(1, canvas.clientWidth), over = point < 1.5 ? 1.5 : 1, boost = over * share;
+    const point = canvas.width / Math.max(1, room(canvas).wide), over = point < 1.5 ? 1.5 : 1, boost = over * share;
     least = Math.min(1, Math.max(0.5, 1 / (point * over))); // never less than one dot for each screen point
     const w = Math.round(canvas.width * boost), h = Math.round(canvas.height * boost);
     if (w === tw && h === th) return;
@@ -251,7 +252,7 @@ export function create(canvas, army) {
   const scene = { draw, nameHeight };
   function draw({ t, clock: now, viewProj, eye, cam }) {
     if (gl.isContextLost()) return;
-    clock = now; view = viewProj; wideness = canvas.height / canvas.width; tallness = canvas.clientHeight || 340;
+    clock = now; view = viewProj; wideness = canvas.height / canvas.width; tallness = room(canvas).tall || 340;
     pace(); size(); age();
     const night = nightAt(t), warm = warmAt(t), low = clamp(1 - (eye[1] - 9) / 22);
     carved = waiting = false; cn = 0; fires = [];
