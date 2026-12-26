@@ -1,7 +1,8 @@
 // The armies on the ground: finds what every man is doing at a moment (ranks.js), picks the full or the far-off model for him
 // and draws them all, first their long shadows and then themselves. strokes.js swings the joints.
 import { buildModels, near as carve, FLOATS } from './figures.js';
-import { orders, stand, drillBook, track, walked, gait, heading, volley, roles, mounted, CYCLE, ROUND } from './ranks.js';
+import { smooth } from '../engine/timeline.js';
+import { orders, stand, drillBook, track, walked, manner, gait, volley, roles, mounted, CYCLE, ROUND } from './ranks.js';
 import { TROOP_VS, TROOP_FS, SPAN } from './strokes.js';
 
 const EACH = 16; // numbers for one figure: place and size, way and stride, act, own
@@ -10,7 +11,9 @@ const TRADE = { '': 0, taken: 1, drum: 2, officer: 3, flag: 4, gunner: 5, lance:
 const NEAR = 420;      // how many figures a frame may be drawn in full
 const CLOSE = 260000;  // how many corners the carved ones nearest the reader may take, and from what part of the picture's height
 const TALL = 0.105;
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), PI = Math.PI;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), PI = Math.PI, mix = (a, b, k) => a + (b - a) * k, ease = (v) => smooth(clamp(v));
+const turned = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
+const AFTER = 0.3; // a man who is hit goes on for this part of a second's walk
 
 export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, fires, taken, duration }) {
   const { data: shape, parts } = buildModels(), names = Object.keys(parts), number = new Map(names.map((n, i) => [n, i]));
@@ -19,21 +22,21 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
   const model = (side, kind, role = '') => number.get(`${side}-${kind}${role && `:${role}`}`) ?? number.get(`${side}-foot${role && `:${role}`}`);
   const most = army.reduce((n, u) => n + u.figures.length * (u.kind === 'gun' ? 8 : 1), extras.length + 8);
   const rough = new Float32Array(most * EACH), sorted = new Float32Array(most * EACH), big = new Float32Array(most), part = new Uint16Array(most), distant = new Uint16Array(most);
-  const kinds = names.length, tally = new Uint16Array(kinds * 2), start = new Uint16Array(kinds * 2), fill = new Uint16Array(kinds * 2), xy = [0, 0], next = [0, 0];
+  const kinds = names.length, tally = new Uint16Array(kinds * 2), start = new Uint16Array(kinds * 2), fill = new Uint16Array(kinds * 2), xy = [0, 0], next = [0, 0], now = {};
 
   for (const u of army) {
-    u.book = drillBook(u); u.path = track(u, duration); u.roles = roles(u); u.horse = mounted(u.kind);
+    u.book = drillBook(u); u.path = track(u, duration); u.manner = manner(u, duration); u.roles = roles(u); u.horse = mounted(u.kind);
     u.models = u.figures.map((f, i) => (u.kind === 'gun' ? model(u.side, 'gun') : u.kind === 'staff' ? model('france', i ? 'staff' : 'chief') : model(u.side, u.kind, u.roles[i])));
     u.distant = u.kind === 'gun' ? model(u.side, 'gun') : model(u.side, u.kind, 'far');
     u.lost = u.figures.filter((f, i) => { f.i = i; return f.falls !== Infinity; }).sort((a, b) => a.falls - b.falls);
     const from = u.taken ? taken(u.taken) : Infinity, tall = SIZE[u.kind];
     u.figures.forEach((f, i) => {
       if (f.falls === Infinity) return;
-      const o = orders(u, f.falls); stand(o, f, i, xy);
-      const [x, z] = xy, way = (o.pose.a * PI) / 180 + f.jx * 1.4, y = heightAt(x, z), side = f.luck > 0.55 ? 1 : -1;
+      const o = orders(u, f.falls), was = { ...stance(u, o, orders(u, Math.min(duration, f.falls + 0.25)), f, i, f.falls - 0.001, fireAt(u, o.pose, f.falls)) }, on = Math.min(1, 2.2 / (was.speed + 0.01)) * AFTER;
+      const x = was.x + was.dx * on, z = was.z + was.dz * on, way = (o.pose.a * PI) / 180 + f.jx * 1.4, y = heightAt(x, z), side = f.luck > 0.55 ? 1 : -1;
       // The slope he lies along, from the ground under his head.
       const hx = x - Math.sin(way) * side * tall, hz = z + Math.cos(way) * side * tall;
-      f.end = { x, z, y, way, slope: -side * Math.atan2(heightAt(hx, hz) - y, tall), out: isWet(x, z) ? 'gone' : f.falls >= from && f.luck > 0.2 ? 'taken' : 'fallen' };
+      f.was = was; f.end = { x, z, y, way, slope: -side * Math.atan2(heightAt(hx, hz) - y, tall), out: isWet(x, z) ? 'gone' : f.falls >= from && f.luck > 0.2 ? 'taken' : 'fallen' };
     });
   }
 
@@ -76,56 +79,73 @@ export function mountTroops(gl, { program, army, extras = [], heightAt, isWet, f
   const shot = (x, y, z, dx, dz, age, seed, size) => { const s = shots[shotCount] ?? (shots[shotCount] = {}); shotCount++; s.x = x; s.y = y; s.z = z; s.dx = dx; s.dz = dz; s.age = age; s.seed = seed; s.size = size; };
 
   function fallen(u, f, i, t, tall) {
-    const e = f.end, since = t - f.falls, luck = f.luck;
-    if (e.out === 'gone') { if (since < 1.8) add(u.models[i], u.distant, e.x, e.y - since * 0.75, e.z, tall, e.way, 0, 0, 0, 0, 0, 0, 0.25 * clamp(since), luck, 1, 0, 0); return; }
-    if (u.kind === 'gun') { add(u.models[i], u.distant, e.x, e.y, e.z, tall, e.way, 0, 0, 0.12 * (luck - 0.5), 0, 0, 0, 0, luck, 0, 0, 0.12); return; }
-    if (e.out === 'taken') { add(u.models[i], u.distant, e.x, e.y, e.z, tall * 0.97, e.way + 2 * luck, 0, 0, 0, 0, 0, 0, 0, luck, TRADE.taken, 0, 0.16); return; }
-    add(u.models[i], u.distant, e.x, e.y, e.z, tall, e.way, f.phase, 0, e.slope, 0, 0, 0, clamp(since / 0.9), luck, 0, 0, 0.12 + 0.40 * clamp(since / 26));
+    const e = f.end, was = f.was, since = t - f.falls, luck = f.luck, down = ease(since / 0.7), up = 1 - ease(since / 0.4), x = mix(was.x, e.x, down), z = mix(was.z, e.z, down);
+    if (e.out === 'gone') { if (since < 1.8) add(u.models[i], u.distant, x, e.y - since * 0.75, z, tall, turned(was.way, e.way, down), was.stride, was.legs * up, 0, was.aim * up, was.thrust * up, was.ram * up, 0.25 * clamp(since), luck, 1, 0, 0); return; }
+    if (u.kind === 'gun') { battery(u, f, i, t, was.x, was.z, was.way, was.speed * up, 0, was.stride, since); return; }
+    if (e.out === 'taken') { add(u.models[i], u.distant, x, heightAt(x, z), z, tall * 0.97, turned(was.way, e.way + 2 * luck, down), was.stride, was.legs * up, 0, was.aim * up, was.thrust * up, was.ram * up, 0, luck, TRADE.taken, 0, 0.16 * down); return; }
+    add(u.models[i], u.distant, x, heightAt(x, z), z, tall, turned(was.way, e.way, down), was.stride, was.legs * up, e.slope * down, was.aim * up, was.thrust * up, was.ram * up, clamp(since / 0.9), luck, 0, 0, 0.12 + 0.40 * clamp(since / 26));
   }
-  // A gun with its four men; on the road two horses draw it, trail first.
-  function battery(u, f, i, t, x, z, way, speed, firing, stride) {
-    const s = Math.sin(way), c = Math.cos(way), tall = SIZE.gun, spot = (a, b) => [x + a * c - b * s, z + a * s + b * c], rolling = speed > 0.12;
-    const at = firing && !rolling ? (t + i * 1.9 + f.luck) % 6.5 : 4, back = at < 1.4 ? Math.exp(-at * 2.2) * Math.min(1, at * 14) : 0, [gx, gz] = spot(0, back * 0.55);
-    add(u.models[i], u.distant, gx, heightAt(gx, gz), gz, tall, rolling ? way + PI : way, rolling ? -stride * 2 : back * 2, 0, rolling ? 0 : Math.atan2(heightAt(...spot(0, 0.8)) - heightAt(...spot(0, -0.5)), -1.3) * 0.7, 0, 0, 0, 0, f.luck, 0, 0, 0);
-    if (rolling) for (const k of [-0.3, 0.3]) { const [hx, hz] = spot(k, -1.75); add(number.get('team'), number.get('team:far'), hx, heightAt(hx, hz), hz, 1.1, way, stride + k * 4, gait(speed), 0, 0, 0, 0, 0, clamp(f.luck + k), 0, 0, 0); }
-    const crew = model(u.side, 'foot', 'gunner'), far = model(u.side, 'foot', 'far');
+  // A gun with its four men. On the road two horses draw it, trail first; when it halts it swings round to face the enemy and the
+  // team is led about to stand behind it. `lost`: seconds since it was given up, when the men run for it.
+  function battery(u, f, i, t, x, z, way, speed, firing, stride, lost = 0) {
+    const s = Math.sin(way), c = Math.cos(way), tall = SIZE.gun, spot = (a, b) => [x + a * c - b * s, z + a * s + b * c], hitch = ease(walked(u.manner.hitch, t - lost)), set = 1 - hitch, serves = firing * ease((set - 0.9) / 0.1);
+    const at = (t + i * 1.9 + f.luck) % 6.5, back = Math.exp(-at * 2.2) * Math.min(1, at * 14) * serves, [gx, gz] = spot(0, back * 0.55);
+    add(u.models[i], u.distant, gx, heightAt(gx, gz), gz, tall, way + PI * hitch, -stride * 2 + back * 2, 0, Math.atan2(heightAt(...spot(0, 0.8)) - heightAt(...spot(0, -0.5)), -1.3) * 0.7 * (1 - 2 * hitch), 0, 0, 0, 0, f.luck, 0, 0, 0.12 * clamp(lost));
+    // The team: in front on the march, then round by the right to the rear, nose away from the enemy.
+    const round = PI * set, far0 = mix(1.75, 3.4, set), going = hitch * set * 4;
+    for (const k of [-0.3, 0.3]) { const [hx, hz] = spot(Math.sin(round) * (far0 + 1.4 - k) + k * Math.cos(round), -Math.cos(round) * far0); add(number.get('team'), number.get('team:far'), hx, heightAt(hx, hz), hz, 1.1, way + round, stride + round * 2 + k * 4, Math.max(gait(speed), going), 0, 0, 0, 0, 0, clamp(f.luck + k), 0, 0, 0); }
+    if (lost > 7) return; const crew = model(u.side, 'foot', 'gunner'), far = model(u.side, 'foot', 'far'), run = ease(lost / 0.8);
     for (let k = 0; k < 4; k++) {
-      const side = k % 2 ? 1 : -1, [mx, mz] = spot(side * (k < 2 ? 0.62 : 0.72), k < 2 ? -0.35 : 0.75), busy = firing && !rolling ? (k < 2 ? clamp(Math.sin((at - 2.2) * 1.5)) : clamp(Math.sin((at - 1) * 2)) * 0.8) : 0;
-      add(crew, far, mx, heightAt(mx, mz), mz, 1.12, way + (rolling ? 0 : (-side * PI) / 2.4 * (k < 2 ? 1 : 0.7)), stride * 2.6 + k, gait(speed), 0, 0, busy, 0, 0, (f.luck * 7 + k * 0.29) % 1, TRADE.gunner, 0, 0);
+      const side = k % 2 ? 1 : -1, off = Math.max(0, lost - 0.4 - k * 0.12) * 2.4, [mx, mz] = spot(side * ((k < 2 ? 0.62 : 0.72) + off * 0.2), (k < 2 ? -0.35 : 0.75) + off), busy = serves * (k < 2 ? clamp(Math.sin((at - 2.2) * 1.5)) : clamp(Math.sin((at - 1) * 2)) * 0.8);
+      add(crew, far, mx, heightAt(mx, mz), mz, 1.12, way + mix(((-side * PI) / 2.4) * (k < 2 ? 1 : 0.7) * set, PI, run), stride * 2.6 + k + off * 6, Math.max(gait(speed), run * 1.4), 0, 0, busy, 0, 0, (f.luck * 7 + k * 0.29) % 1, TRADE.gunner, 0, 0);
     }
-    if (at < 2.6 && firing && !rolling) { const [px, pz] = spot(0, -1.0); shot(px, heightAt(px, pz) + 0.85, pz, s, -c, at, f.phase + i, 2.4); }
+    if (at < 2.6 && serves > 0.6) { const [px, pz] = spot(0, -1.0); shot(px, heightAt(px, pz) + 0.85, pz, s, -c, at, f.phase + i, 2.4); }
+  }
+
+  /** How hard a unit is firing, 0 to 1: it opens and ceases over a second, and as it comes up to the place. */
+  function fireAt(u, pose, t) {
+    let most = 0; if (u.kind === 'staff') return 0;
+    for (const f of fires) if (t > f.t0 && t < f.t1) most = Math.max(most, ease((t - f.t0) / 0.8) * ease((f.t1 - t) / 0.8) * ease((f.r + 4 + Math.min(pose.w, 10) / 2 - Math.hypot(f.x - pose.x, f.z - pose.z)) / 1.2));
+    return most;
+  }
+  // What one living man is doing. `o` and `q` are his unit's orders now and a quarter of a second on. The answer is overwritten by the next call.
+  function stance(u, o, q, f, i, t, firing) {
+    const { pose } = o, luck = f.luck, face = (pose.a * PI) / 180, cycle = u.horse ? 2.3 : CYCLE.foot;
+    stand(o, f, i, xy); stand(q, f, i, next); const x = xy[0], z = xy[1], dx = (next[0] - x) * 4, dz = (next[1] - z) * 4, speed = Math.hypot(dx, dz);
+    // He goes the way his unit goes, bent a little to his own path when it wheels.
+    const bound = walked(u.manner.way, t - luck * 0.4), own = Math.sin(Math.atan2(dx, -dz) - bound) * ease((speed - 0.5) / 0.8) * 0.5, way = bound + own + (luck - 0.5) * (0.16 + pose.wild * 0.7), front = Math.cos(way - face);
+    now.x = x; now.z = z; now.dx = dx; now.dz = dz; now.speed = speed; now.way = way; now.aim = now.ram = now.kick = now.thrust = 0; now.since = -1;
+    now.stride = (walked(u.path, t) / cycle) * PI * 2 + (u.kind === 'gun' ? 0 : f.jx * (u.horse ? 3 : 1.3));
+    if (u.kind === 'gun') return now;
+    if (u.horse) { now.legs = Math.min(1.6, ease((speed - 0.04) / 0.45) * 0.42 + speed * 0.42); now.thrust = u.kind === 'staff' ? 0 : clamp((pose.wild - 0.25) * 2) * clamp(front * 2); return now; }
+    const role = u.roles[i], steady = clamp(1 - (speed - 0.35) * 2.5) * clamp(front * 2), hand = role === '' ? ease((pose.wild * 0.75 - luck) / 0.1 + 1) : 0, v = mix(o.from[i * 2 + 1], o.to[i * 2 + 1], o.k);
+    now.legs = gait(speed); now.thrust = Math.max(hand, role === 'officer' ? 1 : 0) * clamp(pose.wild * 2) * clamp(front * 2);
+    // Volleys go by companies, a man here and there a little late; only the front ranks fire.
+    const fires = role === '' ? firing * steady * (1 - hand) * clamp((0.68 - v) / 0.08) : 0;
+    if (fires > 0) {
+      const c = (t + mix(Math.floor(o.from[i * 2] * 3.99), Math.floor(o.to[i * 2] * 3.99), o.k) * 1.35 + face + luck * 0.35 + pose.wild * f.phase * 0.5) % ROUND.long, r = volley(c < 0 ? c + ROUND.long : c);
+      now.aim = r.up * fires; now.ram = r.load * fires; now.kick = r.kick * fires; if (fires > 0.6) now.since = r.since;
+    }
+    return now;
   }
 
   /** Every figure for time t. Returns the shots whose smoke still hangs at a muzzle. */
   function muster(t, viewProj, high, open) {
-    n = shotCount = 0; vp = viewProj; tallness = high * 1.74; const live = fires.filter((f) => t >= f.t0 && t <= f.t1);
+    n = shotCount = 0; vp = viewProj; tallness = high * 1.74;
     for (const u of army) {
-      for (const f of u.lost) { if (f.falls > t) break; if (seen(f.end.x, f.end.y, f.end.z, 2)) fallen(u, f, f.i, t, SIZE[u.kind]); }
+      for (const f of u.lost) { if (f.falls > t) break; if (seen(f.end.x, f.end.y, f.end.z, 2)) fallen(u, f, f.i, t, SIZE[u.kind] * (u.horse || u.kind === 'gun' ? 1 : 0.95 + f.luck * 0.1)); }
       const o = orders(u, t), ground = heightAt(o.pose.x, o.pose.z); if (!seen(o.pose.x, ground, o.pose.z, Math.hypot(o.pose.w, o.pose.d * o.room) / 2 + 4)) continue;
-      const q = orders(u, Math.min(duration, t + 0.25)), { pose } = o, tall = SIZE[u.kind], face = (pose.a * PI) / 180, cycle = u.horse ? 2.3 : CYCLE.foot;
-      const stride = (walked(u.path, t) / cycle) * PI * 2, firing = u.kind !== 'staff' && live.some((f) => Math.hypot(f.x - pose.x, f.z - pose.z) < f.r + 4 + Math.min(pose.w, 10) / 2);
+      const q = orders(u, Math.min(duration, t + 0.25)), tall = SIZE[u.kind], firing = fireAt(u, o.pose, t);
       for (let i = 0; i < u.figures.length; i++) {
         const f = u.figures[i], luck = f.luck; if (f.falls <= t) continue;
-        stand(o, f, i, xy); let x = xy[0], z = xy[1], y = heightAt(x, z); if (!seen(x, y, z, 3)) continue;
-        stand(q, f, i, next);
-        const dx = next[0] - x, dz = next[1] - z, speed = Math.hypot(dx, dz) * 4, way = heading(face, dx, dz, speed, luck) + (luck - 0.5) * (0.16 + pose.wild * 0.7);
+        stand(o, f, i, xy); let x = xy[0], z = xy[1], y = heightAt(x, z); if (!seen(x, y, z, u.kind === 'gun' ? 6 : 3)) continue;
+        const m = stance(u, o, q, f, i, t, firing);
         // Nobody stands on open water: the living keep to the edge of a hole.
         if (isWet(x, z)) for (const [hx, hz, r] of open) { const a = x - hx, b = z - hz, d = Math.hypot(a, b) || 1; if (d < r) { x = hx + (a / d) * r; z = hz + (b / d) * r; y = heightAt(x, z); } }
-        const front = Math.cos(way - face), v = o.from[i * 2 + 1] + (o.to[i * 2 + 1] - o.from[i * 2 + 1]) * o.k, across = o.from[i * 2] + (o.to[i * 2] - o.from[i * 2]) * o.k;
-        if (u.kind === 'gun') { battery(u, f, i, t, x, z, way, speed, firing, stride); continue; }
-        if (u.horse) {
-          const legs = speed < 0.06 ? 0 : Math.min(1.6, 0.42 + speed * 0.42), thrust = u.kind === 'staff' ? 0 : clamp((pose.wild - 0.25) * 2) * clamp(front * 3);
-          add(u.models[i], u.distant, x, y, z, tall, way, stride + f.jx * 3, legs, 0, 0, thrust, 0, 0, luck, u.side === 'russia' && u.kind === 'horse' ? TRADE.lance : 0, 0, 0); continue;
-        }
-        const legs = gait(speed), role = u.roles[i], steady = clamp(1 - (speed - 0.35) * 2.5) * clamp(front * 3), hand = role === '' && luck < pose.wild * 0.75;
-        let aim = 0, ram = 0, kick = 0, thrust = hand || role === 'officer' ? clamp(pose.wild * 2) * clamp(front * 3) : 0;
-        // Volleys go by companies, a man here and there a little late; only the front ranks fire.
-        if (firing && steady > 0 && role === '' && !hand && v < 0.62) {
-          const c = (t + Math.floor(across * 3.99) * 1.35 + face + luck * 0.35 + pose.wild * f.phase * 0.5) % ROUND.long, r = volley(c < 0 ? c + ROUND.long : c);
-          aim = r.up * steady; ram = r.load * steady; kick = r.kick * steady;
-          if (r.since > 0 && r.since < 2.6 && steady > 0.6) { const s = Math.sin(way), co = Math.cos(way); shot(x + (s * 1.05 + co * 0.1) * tall, y + 0.86 * tall, z + (-co * 1.05 + s * 0.1) * tall, s, -co, r.since, f.phase, 1.5); }
-        }
-        add(u.models[i], u.distant, x, y, z, tall * (0.95 + luck * 0.1), way, stride + f.jx * 1.3, legs, 0, aim, thrust, ram, 0, luck, TRADE[role], kick, 0);
+        if (u.kind === 'gun') { battery(u, f, i, t, x, z, m.way, m.speed, firing, m.stride); continue; }
+        if (u.horse) { add(u.models[i], u.distant, x, y, z, tall, m.way, m.stride, m.legs, 0, 0, m.thrust, 0, 0, luck, u.side === 'russia' && u.kind === 'horse' ? TRADE.lance : 0, 0, 0); continue; }
+        if (m.since > 0 && m.since < 2.6) { const s = Math.sin(m.way), c = Math.cos(m.way); shot(x + (s * 1.05 + c * 0.1) * tall, y + 0.86 * tall, z + (-c * 1.05 + s * 0.1) * tall, s, -c, m.since, f.phase, 1.5); }
+        add(u.models[i], u.distant, x, y, z, tall * (0.95 + luck * 0.1), m.way, m.stride, m.legs, 0, m.aim, m.thrust, m.ram, 0, luck, TRADE[u.roles[i]], m.kick, 0);
       }
     }
     for (const e of extras) { const s = e.at(t); if (s) { const y = heightAt(s[0], s[1]); if (seen(s[0], y, s[1], 3)) add(number.get(e.part), number.get(`${e.part}:far`) ?? number.get(e.part), s[0], y, s[1], e.size, s[2], s[3], s[4], 0, 0, 0, 0, 0, e.luck, e.trade ?? 1, 0, 0); } }

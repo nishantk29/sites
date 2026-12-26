@@ -8,6 +8,7 @@ import { drillBook, orders, stand } from '../public/js/austerlitz/ranks.js';
 import { eyeAt, VIEWS } from '../public/js/austerlitz/views.js';
 import { buildModels, near, FLOATS, JOINT } from '../public/js/austerlitz/figures.js';
 import { SPAN } from '../public/js/austerlitz/strokes.js';
+import { drawCountry } from '../public/js/austerlitz/country.js';
 import { ground } from './fixtures/austerlitz-ground.mjs';
 
 const army = buildArmy(UNITS); for (const u of army) u.book = drillBook(u);
@@ -48,6 +49,28 @@ test('nobody walks through the reader', () => {
     for (const u of army) {
       const o = orders(u, t); if (Math.hypot(o.pose.x - e.x, o.pose.z - e.z) > 22) continue;
       u.figures.forEach((f, i) => { if (f.falls > t) { stand(o, f, i, xy); const far = Math.hypot(xy[0] - e.x, xy[1] - e.z); assert.ok(far > 1.4 || Math.abs(turnTo(e, ...xy)) > 1, `at ${t}s a man of ${u.id} is ${far.toFixed(1)} away`); } });
+    }
+  }
+});
+
+test('no house stands in the reader’s way, and nobody near him walks through a wall', () => {
+  // The country is drawn with a pen on a canvas; here the pen draws nothing and only the list of houses is read.
+  const pen = new Proxy({}, { get: (o, k) => o[k] ?? (() => pen), set: (o, k, v) => { o[k] = v; return true; } });
+  globalThis.document = { createElement: () => ({ getContext: () => pen }) };
+  const { houses } = drawCountry(ground, () => false), xy = [0, 0]; delete globalThis.document;
+  const apart = ([hx, , hz, turn, wide, , long], x, z) => { const c = Math.cos(turn), s = Math.sin(turn), dx = x - hx, dz = z - hz; return Math.hypot(Math.max(0, Math.abs(c * dx - s * dz) - wide / 2), Math.max(0, Math.abs(s * dx + c * dz) - long / 2)); };
+  assert.ok(houses.length > 100);
+  for (let t = 0; t <= DURATION; t += 0.5) {
+    if (hidden(t)) continue;
+    const e = eyeAt(t), close = houses.filter((h) => Math.hypot(h[0] - e.x, h[2] - e.z) < 12);
+    for (const h of close) {
+      const gap = apart(h, e.x, e.z), at = `at ${t}s a house at ${h[0].toFixed(1)}, ${h[2].toFixed(1)}`;
+      assert.ok(gap > 1 || Math.abs(turnTo(e, h[0], h[2])) > 1.2, `${at} is ${gap.toFixed(1)} from the eye`);
+      assert.ok(gap > 7 || Math.abs(turnTo(e, h[0], h[2])) > 0.24, `${at} fills the picture`);
+    }
+    for (const u of army) {
+      const o = orders(u, t); if (Math.hypot(o.pose.x - e.x, o.pose.z - e.z) > 30) continue;
+      u.figures.forEach((f, i) => { if (f.falls <= t) return; stand(o, f, i, xy); if (Math.abs(turnTo(e, ...xy)) < 0.35) for (const h of close) assert.ok(apart(h, ...xy) > 0, `at ${t}s a man of ${u.id} stands in the house at ${h[0].toFixed(1)}, ${h[2].toFixed(1)}`); });
     }
   }
 });
