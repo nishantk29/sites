@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5c21b">
+<title>Which Tool</title>
+<meta name="claude:search" content="A preview of a small site that helps anyone find a free tool that needs no sign-up. You pick a job from a workshop wall of tools, then get one pick for your kind of phone or computer, with three short steps in large type.">
+<style>
+@font-face{font-family:Stencil;src:url(fonts/saira-stencil.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Familjen;src:url(fonts/familjen-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Familjen;src:url(fonts/familjen-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --wall:#14634a;--hole:#0d4a37;--paint:#093628;--on-wall:#fff;
+  --ground:#fff;--ink:#14201b;--soft:#3f4f48;
+  --bar:#f5c21b;--on-bar:#14201b;--steel:#e8eeeb;--handle:#f5c21b;--red:#e8573a;--link:#0f5a43;--on-link:#fff;
+}
+@media (prefers-color-scheme:dark){:root{
+  --wall:#0c3a2c;--hole:#072a1f;--paint:#051f17;
+  --ground:#101614;--ink:#eef3f1;--soft:#bccac3;
+  --steel:#cfd9d5;--link:#7fd3b3;--on-link:#08231a;
+}}
+*{box-sizing:border-box;margin:0}
+html{font-size:112.5%}
+body{font:400 1.15rem/1.5 Familjen,system-ui,sans-serif;background:var(--ground);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{background:var(--bar);color:var(--on-bar);padding:.25rem max(1.25rem,calc(50% - 26rem))}
+.keep{white-space:nowrap}
+p,li{text-wrap:pretty}
+header a{font:1.6rem/1.7 Stencil,sans-serif;color:inherit;text-decoration:none;display:inline-block;min-height:48px}
+main{flex:1;display:flex;flex-direction:column}
+.wall{flex:1;background:var(--wall) radial-gradient(circle,var(--hole) 0 3.5px,transparent 4px) 0 0/32px 32px;color:var(--on-wall);padding:1rem 1.25rem 1.5rem}
+.inner{max-width:52rem;margin:0 auto}
+h1{font:clamp(1.45rem,6vw,2.6rem)/1.1 Stencil,sans-serif;text-wrap:balance}
+.wall p{margin-top:.4rem}
+.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem 1rem;margin-top:1rem;list-style:none;padding:0}
+.job{width:100%;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.25rem 0;line-height:1.2;text-align:center;text-wrap:balance;color:inherit;text-decoration:none;font-weight:700}
+.job svg{width:4rem;height:auto;overflow:visible}
+.job .shadow{fill:var(--paint);stroke:var(--paint);stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.job .tool{transition:transform .2s ease}
+.job:active .tool{transform:translate(6px,-7px) rotate(-6deg)}
+.big{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:.6rem 1rem;border:3px solid currentColor;text-align:center;font-weight:700;text-decoration:none;color:inherit;line-height:1.25;text-wrap:balance}
+.wall .big{margin-top:1rem;min-height:56px}
+.step{width:100%;max-width:54.5rem;margin:0 auto;padding:.5rem 1.25rem 3rem}
+.step>*{max-width:36rem}
+.back{min-height:56px;padding:.25rem 0;font-weight:700;color:var(--link);text-decoration:underline}
+h2{font:clamp(1.5rem,7vw,2rem)/1.15 Stencil,sans-serif;margin-top:.5rem}
+h3{font-size:1.6rem;line-height:1.2;margin-top:1.25rem}
+.stack{display:grid;gap:.9rem;margin-top:1.25rem}
+.device{margin-top:1rem;color:var(--soft)}
+.device button{min-height:48px;text-decoration:underline;font-weight:700;color:var(--link);padding:.25rem 0}
+.by{color:var(--soft);margin-top:.25rem}
+ol{margin-top:1rem;padding-left:1.5rem}
+li+li{margin-top:.6rem}
+.jobs li+li{margin-top:0}
+.safe{margin-top:1rem}
+.go{margin-top:1.5rem;background:var(--link);border-color:var(--link);color:var(--on-link)}
+.checked{color:var(--soft);margin-top:1.5rem;font-size:1rem}
+.paid{margin-top:2.5rem;border-top:3px solid var(--ink)}
+.paid p{margin-top:.75rem}
+.paid .big{margin-top:1.25rem}
+footer{background:var(--paint);color:#fff;padding:1.25rem max(1.25rem,calc(50% - 26rem));font-size:1rem}
+@media (min-width:44rem){.jobs{grid-template-columns:repeat(3,1fr);gap:2rem 1.5rem}.job svg{width:6rem}.wall .big{max-width:24rem;margin-inline:auto}.jobs{gap:2rem 1.5rem}}
+/* A tall tablet: keep the wall of tools in the middle, not stuck to the top. */
+@media (min-width:44rem) and (min-height:56rem){.wall{display:flex;flex-direction:column;justify-content:center}.inner{width:100%}.job svg{width:8rem}.jobs{gap:3.5rem 1.5rem;margin-top:2.5rem}.wall .big{margin-top:2.5rem}}
+/* A phone on its side: more tools across. */
+@media (max-height:30rem) and (orientation:landscape){.jobs{grid-template-columns:repeat(6,1fr)}.job svg{width:4rem}}
+@media (max-height:40rem) and (max-width:30rem){header a{font-size:1.5rem}.wall{padding:.6rem 1rem 1rem}h1{font-size:1.4rem}.wall p{display:none}.jobs{gap:.25rem .75rem;margin-top:.5rem}.job{gap:.15rem;font-size:1.05rem}.job svg{width:2.9rem}.wall .big{margin-top:.6rem;min-height:52px}}
+@media (prefers-reduced-motion:reduce){.job .tool{transition:none}}
+</style>
+</head>
+<body>
+<header><a href="#home">Which Tool</a></header>
+<main>
+  <section class="wall" id="home" aria-labelledby="ask">
+    <div class="inner">
+      <h1 id="ask">What do you need to do?</h1>
+      <p>Free tools with no <span class="keep">sign-up</span>. Nobody pays to be listed.</p>
+      <noscript><style>#more{display:none}</style><p><b>This page needs JavaScript to show the tools.</b> Turn it on in your browser settings, then reload.</p></noscript>
+      <ul class="jobs" id="jobs"></ul>
+      <button class="big" id="more" type="button" aria-expanded="false">Show more jobs</button>
+    </div>
+  </section>
+  <section class="step" id="step" hidden></section>
+</main>
+<footer>Preview. Made by hatethespurs.</footer>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <g id="pencil"><path d="M62 8l20 20-48 48-27 9 9-27z"/></g>
+    <g id="camera"><path d="M12 26h18l7-12h18l7 12h16a5 5 0 015 5v45a5 5 0 01-5 5H12a5 5 0 01-5-5V31a5 5 0 015-5z"/></g>
+    <g id="code"><path d="M10 10h70v70H10z"/></g>
+    <g id="parcel"><path d="M45 6l37 18v42L45 86 8 66V24z"/></g>
+    <g id="clamp"><path d="M14 6h56v16H32v40h20v-8h18v22H14zM54 26h12v24H54zM48 80h24v8H48z"/></g>
+    <g id="scissors"><path d="M28 6l22 40 22-40 6 8-19 42c10-3 20 4 20 15a14 14 0 11-28 0V59l-1-2-1 2v12a14 14 0 11-28 0c0-11 10-18 20-15L22 14z"/></g>
+    <g id="talk"><path d="M6 10h54v40H34L20 64V50H6zM66 30h18v40H74v14L60 70H36V56h30z"/></g>
+    <g id="clipboard"><path d="M16 14h16l4-8h18l4 8h16v74H16z"/></g>
+    <g id="key"><path d="M30 8a24 24 0 016 47v5h12v10H36v6h12v10H24V55A24 24 0 0130 8z"/></g>
+    <g id="glass"><path d="M38 6a32 32 0 0126 51l22 22-10 10-22-22A32 32 0 1138 6z"/></g>
+    <g id="gauge"><path d="M45 14a38 38 0 0138 38v18H7V52a38 38 0 0138-38z"/></g>
+  </defs>
+</svg>
+
+<script>
+const jobs = [
+  { id: 'pdf', name: 'Edit a PDF', art: 'pencil', fill: 'var(--handle)',
+    detail: '<path fill="#14201b" d="M7 85l5-15 10 10z"/><path fill="var(--red)" d="M62 8l20 20-10 10-20-20z"/>' },
+  { id: 'scan', name: 'Scan a paper', art: 'camera', fill: 'var(--steel)',
+    detail: '<circle cx="46" cy="53" r="19" fill="#14201b"/><circle cx="46" cy="53" r="9" fill="#7fb8e6"/>' },
+  { id: 'qr', name: 'Make a QR code', art: 'code', fill: '#fff',
+    detail: '<path fill="#14201b" d="M18 18h22v22H18zm32 0h22v22H50zM18 50h22v22H18zm32 0h9v9h-9zm13 13h9v9h-9z"/><path fill="#fff" d="M25 25h8v8h-8zm32 0h8v8h-8zM25 57h8v8h-8z"/>' },
+  { id: 'send', name: 'Send a big file', art: 'parcel', fill: '#d99a5b',
+    detail: '<path fill="none" stroke="#14201b" stroke-width="3" d="M8 24l37 19 37-19M45 43v43"/><path fill="var(--steel)" d="M22 17l37 19v14l8-4V32L30 13z"/>' },
+  { id: 'shrink', name: 'Make a photo smaller', art: 'clamp', fill: 'var(--red)',
+    detail: '<path fill="var(--steel)" d="M54 26h12v24H54zM48 80h24v8H48z"/>' },
+  { id: 'cutout', name: 'Remove a background', art: 'scissors', fill: 'var(--steel)',
+    detail: '<g fill="none" stroke="var(--red)" stroke-width="7"><circle cx="30" cy="71" r="9"/><circle cx="70" cy="71" r="9"/></g>' },
+  { id: 'translate', name: 'Translate something', art: 'talk', fill: '#7fb8e6',
+    detail: '<path fill="var(--handle)" d="M66 30h18v40H74v14L60 70H36V56h30z"/>' },
+  { id: 'cv', name: 'Make a CV', art: 'clipboard', fill: '#d99a5b',
+    detail: '<path fill="#fff" d="M24 24h42v56H24z"/><path fill="#14201b" d="M31 34h28v5H31zm0 13h28v4H31zm0 11h20v4H31z"/><path fill="var(--steel)" d="M32 14h4l4-8h10l4 8h4v9H32z"/>' },
+  { id: 'password', name: 'Keep passwords safe', art: 'key', fill: 'var(--handle)',
+    detail: '<circle cx="30" cy="30" r="9" fill="#14201b"/>' },
+  { id: 'link', name: 'Check a link', art: 'glass', fill: 'var(--red)',
+    detail: '<circle cx="38" cy="38" r="21" fill="var(--steel)"/>' },
+  { id: 'speed', name: 'Test internet speed', art: 'gauge', fill: '#7fb8e6',
+    detail: '<path fill="none" stroke="#14201b" stroke-width="6" stroke-linecap="round" d="M45 56l18-22"/><circle cx="45" cy="56" r="7" fill="#14201b"/>' }
+];
+
+const first = ['pdf', 'scan', 'send', 'password', 'link', 'speed'];
+const devices = { ios: 'iPhone or iPad', android: 'Android phone or tablet', win: 'Windows computer', mac: 'Mac', linux: 'Linux computer' };
+const all = Object.keys(devices);
+const on = (keys, pick) => Object.fromEntries(keys.split(' ').map(k => [k, pick]));
+const pick = (name, by, steps, safe, url, go) => ({ name, by, steps, safe, url, go });
+const stays = 'Your file stays on your device.';
+
+const bento = (page, last) => pick('BentoPDF', 'A free website. Its code is public.',
+  ['Press the green button below.', 'Choose your PDF.', last], stays, `https://bentopdf.com/${page}.html`, 'Open BentoPDF');
+const firefox = steps => pick('Firefox', 'A free web browser from Mozilla. Its code is public.', steps, stays,
+  'https://support.mozilla.org/en-US/kb/view-pdf-files-firefox-or-choose-another-viewer', 'How to get started');
+const preview = (steps, url) => pick('Preview', 'Made by Apple. Already on your device.', steps, stays, url, 'See Apple’s guide');
+const libre = pick('LibreOffice', 'Free office programs. Their code is public.',
+  ['Install LibreOffice and open it.', 'Choose Open File and pick your PDF.', 'Click a word, change it, then choose File and Export as PDF.'],
+  'Your file stays on your computer. The page may look a little different afterwards.', 'https://www.libreoffice.org/download/download-libreoffice/', 'Get LibreOffice');
+const chrome = steps => pick('Chrome', 'A free web browser from Google.', steps, 'You do not need to sign in to Chrome.',
+  'https://support.google.com/chrome/answer/10051760', 'See Google’s guide');
+const keepSafe = 'You choose one main password. If you forget it, nobody can get your passwords back, so write it down somewhere safe.';
+
+// Paid tools are options beside the free pick. Each one is added only when the owner chooses it.
+const paid = {
+  password: device => ({
+    name: '1Password', price: 'US$3.99 a month for one person, or US$5.99 for a family of five, paid yearly. New customers pay less the first year.',
+    adds: device === 'ios' || device === 'mac' ? 'The same passwords on Windows and Android too, not only on Apple devices.'
+      : 'Keeps your passwords the same on all your devices. With the free pick you move the file yourself.',
+    catch: 'You have to make an account.', url: 'https://1password.com/pricing/password-manager', go: 'See 1Password’s prices' })
+};
+
+// Each job is either a set of picks by device, or a short question that leads to those sets.
+const info = {
+  pdf: { ask: 'What do you want to do?', options: {
+    fill: { label: 'Fill in or sign it', picks: {
+      ios: preview(['Open your PDF in the Preview app.', 'Tap a box and type.', 'Add your signature, then save.'], 'https://support.apple.com/guide/iphone/fill-out-and-sign-pdf-forms-iphd7e3c0c74/ios'),
+      mac: preview(['Open your PDF in Preview.', 'Click a box and type.', 'Add your signature, then save.'], 'https://support.apple.com/guide/preview/fill-out-and-sign-pdf-forms-prvw35725/mac'),
+      ...on('win linux', firefox(['Open your PDF with Firefox.', 'Click a box and type. Use the signature button to sign.', 'Save your copy.'])),
+      android: bento('sign-pdf', 'Add your signature, then save.') } },
+    pages: { label: 'Move, remove or join pages', picks: {
+      ios: preview(['Open your PDF in the Preview app.', 'Show the small pictures of the pages.', 'Drag a page to move it, or delete it.'], 'https://support.apple.com/guide/iphone/add-delete-rotate-move-or-crop-pdf-pages-iphbf4977cff/ios'),
+      mac: preview(['Open your PDF in Preview.', 'Show the small pictures of the pages.', 'Drag a page to move it, or delete it.'], 'https://support.apple.com/guide/preview/add-delete-or-move-pdf-pages-prvw11793/mac'),
+      ...on('win linux android', bento('organize-pdf', 'Move or delete pages, then save.')) } },
+    small: { label: 'Make it smaller', picks: on(all.join(' '), bento('compress-pdf', 'Press Compress PDF, then save.')) },
+    words: { label: 'Change the words', picks: on('win mac linux', libre) } } },
+  scan: { picks: {
+    ios: pick('Notes', 'Made by Apple. Already on your device.', ['Open Notes and start a new note.', 'Tap the paperclip, then Scan Documents.', 'Hold it over the paper, then tap Done.'], 'The scan is saved in your Notes.', 'https://support.apple.com/en-us/108963', 'See Apple’s guide'),
+    android: pick('MakeACopy', 'A free scanner app. Its code is public.', ['Install MakeACopy.', 'Point the camera at the paper.', 'Save it as a PDF.'], 'It works with no internet, so your paper stays on the phone.', 'https://github.com/egdels/makeacopy', 'Get MakeACopy'),
+    ...on('win mac linux', pick('NAPS2', 'A free scanning program. Its code is public. You need a scanner.', ['Install NAPS2.', 'Put the paper in your scanner and press Scan.', 'Save it as a PDF.'], stays, 'https://www.naps2.com/', 'Get NAPS2')) } },
+  send: { ask: 'Where is the other person?', options: {
+    near: { label: 'In the same home', picks: on(all.join(' '), pick('LocalSend', 'A free app. Its code is public.', ['Install LocalSend on both devices.', 'Join both to the same Wi-Fi.', 'Choose the file, then tap the other device.'], 'Your file goes straight across your own Wi-Fi.', 'https://localsend.org/', 'Get LocalSend')) },
+    far: { label: 'Somewhere else', picks: on(all.join(' '), pick('PairDrop', 'A free website. Its code is public.', ['You both open PairDrop at the same time.', 'One of you makes a room and reads out its code.', 'Choose the file and send it.'], 'Only share the code with the person you are sending to.', 'https://pairdrop.net/', 'Open PairDrop')) } } },
+  password: { picks: {
+    ...on('ios mac', pick('Passwords', 'Made by Apple. Already on your device.', ['Open the Passwords app.', 'Press the plus button.', 'Type the website, your name and the password.'], 'Your passwords are locked with your device’s own lock.', 'https://support.apple.com/en-us/120758', 'See Apple’s guide')),
+    ...on('win linux', pick('KeePassXC', 'A free password program. Its code is public.', ['Install KeePassXC.', 'Make a new password file and choose a main password.', 'Add each website with its password.'], keepSafe, 'https://keepassxc.org/', 'Get KeePassXC')),
+    android: pick('Keepass2Android', 'A free password app. Its code is public.', ['Install Keepass2Android.', 'Make a new password file and choose a main password.', 'Add each website with its password.'], keepSafe, 'https://github.com/PhilippC/keepass2android', 'Get Keepass2Android') } },
+  link: { picks: on(all.join(' '), pick('Safe Browsing check', 'A free website from Google.', ['Copy the web address. Do not open it.', 'Open the check and paste the address.', 'Read whether Google found anything unsafe.'], 'A clean result does not prove a link is safe. If it asks for money or a password and you did not expect it, close it.', 'https://transparencyreport.google.com/safe-browsing/search', 'Open the check')) },
+  speed: { picks: on(all.join(' '), pick('LibreSpeed', 'A free website. Its code is public.', ['Close videos and downloads.', 'Open LibreSpeed and press Start.', 'Wait. Download is how fast things arrive.'], 'The test server sees your internet address while it runs.', 'https://librespeed.org/', 'Open LibreSpeed')) },
+  qr: { picks: {
+    ios: chrome(['Open the web page in Chrome.', 'Tap the Share button.', 'Tap Create QR Code.']),
+    android: chrome(['Open the web page in Chrome.', 'Tap the three dots, then Share.', 'Tap QR Code.']),
+    ...on('win mac linux', chrome(['Open the web page in Chrome.', 'Click the three dots, then Cast, save and share.', 'Click Create QR code.'])) } },
+  shrink: { picks: on(all.join(' '), pick('Squoosh', 'A free website from Google’s Chrome team. Its code is public.', ['Open Squoosh and choose your photo.', 'Move the Quality slider until the number says it is smaller.', 'Press the download arrow.'], 'Your photo stays on your device. The site counts visits.', 'https://squoosh.app/', 'Open Squoosh')) },
+  cutout: { picks: {
+    ios: pick('Photos', 'Made by Apple. Already on your device.', ['Open your photo.', 'Press and hold on the person or thing.', 'Tap Copy or Share.'], stays, 'https://support.apple.com/guide/iphone/lift-a-subject-from-the-photo-background-iphfe4809658/ios', 'See Apple’s guide'),
+    mac: preview(['Open your photo in Preview.', 'Click Remove Background.', 'Save it.'], 'https://support.apple.com/guide/preview/remove-a-background-or-extract-an-image-prvw15636/mac'),
+    win: pick('Paint', 'Made by Microsoft. Comes with Windows 11.', ['Open your photo in Paint.', 'Click Remove background.', 'Save it.'], stays, 'https://www.microsoft.com/windows/paint', 'About Paint'),
+    ...on('android linux', pick('Background Remover', 'A free website by Addy Osmani.', ['Open the website.', 'Choose your photo and wait.', 'Save the new picture.'], 'Your photo stays on your device.', 'https://bg.addy.ie/', 'Open the website')) } },
+  translate: { ask: 'What do you want to translate?', options: {
+    web: { label: 'A web page', picks: on(all.join(' '), pick('Firefox', 'A free web browser from Mozilla. Its code is public.', ['Open the web page in Firefox.', 'Choose Translate from the address bar or menu.', 'Pick your language.'], 'The translating happens on your device.', 'https://support.mozilla.org/en-US/kb/website-translation', 'See how')) },
+    words: { label: 'Words I type', picks: {
+      ios: pick('Translate', 'Made by Apple. Already on your device.', ['Open the Translate app.', 'Choose the two languages.', 'Type your words.'], 'Download the languages and your words stay on the phone.', 'https://support.apple.com/guide/iphone/translate-words-and-phrases-iphd74cb450f/ios', 'See Apple’s guide'),
+      ...on('android win mac linux', pick('Google Translate', 'A free website from Google.', ['Open Google Translate.', 'Choose the two languages.', 'Type or paste your words.'], 'Your words are sent to Google, so leave out private details.', 'https://translate.google.com/', 'Open Google Translate')) } } } },
+  cv: { picks: on(all.join(' '), pick('Europass', 'A free website run by the European Union. Anyone can use it.', ['Open the CV maker and choose Start from scratch.', 'Fill in the boxes.', 'Choose a layout and save the PDF.'], 'What you type is kept for 48 hours after your last visit.', 'https://europa.eu/europass/eportfolio/screen/cv-editor?lang=en', 'Open the CV maker')) }
+};
+
+const art = j => `<svg viewBox="0 0 90 94" aria-hidden="true"><use href="#${j.art}" class="shadow"/><g class="tool" fill="${j.fill}"><use href="#${j.art}"/>${j.detail}</g></svg>`;
+// Keeps the last two words together so none sits alone on a line.
+const together = t => t.replace(/ (\S+)$/, '\u00a0$1');
+const item = j => `<li${first.includes(j.id) ? '' : ' class="extra" hidden'}><a class="job" href="#${j.id}">${art(j)}<span>${together(j.name)}</span></a></li>`;
+const list = document.getElementById('jobs');
+const more = document.getElementById('more');
+const home = document.getElementById('home');
+const step = document.getElementById('step');
+list.innerHTML = [...jobs].sort((a, b) => (first.indexOf(a.id) + 1 || 99) - (first.indexOf(b.id) + 1 || 99)).map(item).join('');
+more.addEventListener('click', () => {
+  const open = more.getAttribute('aria-expanded') !== 'true';
+  more.setAttribute('aria-expanded', open);
+  more.textContent = open ? 'Show fewer jobs' : 'Show more jobs';
+  list.querySelectorAll('.extra').forEach(li => { li.hidden = !open; });
+});
+
+function guess() {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/Android/.test(ua)) return 'android';
+  if (/Windows/.test(ua)) return 'win';
+  if (/Macintosh/.test(ua)) return 'mac';
+  return /Linux/.test(ua) ? 'linux' : '';
+}
+let device = guess();
+let choosing = false;
+
+const deviceButtons = () => `<h3>What are you using?</h3><div class="stack">${all.map(k => `<button type="button" class="big" data-device="${k}">${devices[k]}</button>`).join('')}</div>`;
+
+function answer(picks, extra) {
+  if (choosing || !device) return deviceButtons();
+  const who = `<p class="device">For your ${devices[device]}. <button type="button" data-change>Change</button></p>`;
+  const p = picks[device];
+  if (!p) return `${who}<h3>No free tool for this</h3><p class="safe">We found no free, safe tool that does this on a phone or tablet. A Windows, Mac or Linux computer can do it.</p>`;
+  return `${who}<h3>Use ${p.name}</h3><p class="by">${p.by}</p>
+    <ol>${p.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    <p class="safe">${p.safe}</p>
+    <a class="big go" href="${p.url}" rel="noopener">${p.go}</a>
+    ${extra ? paidOption(extra(device)) : ''}
+    <p class="checked">Nobody pays to be listed, and we get no money from these links. Last checked <span class="keep">26 December 2026</span>.</p>`;
+}
+
+const paidOption = o => `<section class="paid" aria-label="Paid option">
+    <h3>Paid option: ${o.name}</h3>
+    <p>You do not need to pay. The free tool above does the job.</p>
+    <p><b>What paying adds:</b> ${o.adds}</p>
+    <p><b>Price:</b> ${o.price}</p>
+    <p><b>Also:</b> ${o.catch}</p>
+    <a class="big" href="${o.url}" rel="noopener">${o.go}</a>
+  </section>`;
+
+function render() {
+  const [id, sub] = location.hash.slice(1).split('-');
+  const job = jobs.find(j => j.id === id);
+  home.hidden = !!job;
+  step.hidden = !job;
+  if (!job) return;
+  const x = info[id];
+  const option = x.options && x.options[sub];
+  const back = option ? `#${id}` : '#home';
+  const body = x.options && !option
+    ? `<h3>${x.ask}</h3><div class="stack">${Object.entries(x.options).map(([k, o]) => `<a class="big" href="#${id}-${k}">${o.label}</a>`).join('')}</div>`
+    : answer(option ? option.picks : x.picks, paid[id]);
+  step.innerHTML = `<a class="back" href="${back}">&larr; Back</a><h2 tabindex="-1">${together(option ? option.label : job.name)}</h2>${body}`;
+}
+
+step.addEventListener('click', e => {
+  if (e.target.closest('[data-change]')) choosing = true;
+  else if (e.target.closest('[data-device]')) { device = e.target.closest('[data-device]').dataset.device; choosing = false; }
+  else return;
+  render();
+  step.querySelector('h2').focus({ preventScroll: true });
+});
+addEventListener('hashchange', () => {
+  choosing = false;
+  render();
+  scrollTo(0, 0);
+  step.querySelector('h2')?.focus({ preventScroll: true });
+});
+render();
+</script>
+</body>
+</html>
