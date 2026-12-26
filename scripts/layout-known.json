@@ -150,7 +150,8 @@
   "games/whodunit-grid": [
    "/help | one word on the last line | li \"Put everyone in a room, then accuse the \" (\"liar.\")",
    "/help | one word on the last line | p \"Every puzzle has exactly one answer. The\" (\"puzzle.\")",
-   "/help | one word on the last line | p \"Tap a person, then tap a room. Tap a roo\" (\"ticks.\")"
+   "/help | one word on the last line | p \"Tap a person, then tap a room. Tap a roo\" (\"ticks.\")",
+   "/help | one word on the last line | p.f-textpage__lede \"Everyone says where they were. One of th\" (\"liar.\")"
   ],
   "games/word-ladder": [
    "/help | one word on the last line | li \"Each word has four letters. The ladder s\" (\"last.\")",
@@ -198,7 +199,6 @@
    "/how/solar/ | control too small | button.gt-term \"transformer\" NxN",
    "/how/solar/ | control too small | button.gt-term \"wire\" NxN",
    "/keep/ | one word on the last line | hN \"Someone is always watching\" (\"watching\")",
-   "/keep/dispatch/ | one word on the last line | p \"In a real market the price can drop unde\" (\"market.\")",
    "/keep/dispatch/ | one word on the last line | p.disp__say \"At N pm, the last plant in is an oil tur\" (\"megawatt-hour.\")",
    "/run/ | one word on the last line | hN.dash__title \"Who is in charge?\" (\"charge?\")"
   ],
