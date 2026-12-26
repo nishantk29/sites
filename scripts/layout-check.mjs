@@ -224,6 +224,15 @@ const results = new Map(); // "url | kind | what" -> set of "engine size scheme"
 const shots = [];
 const add = (url, kind, what, where) => { const k = JSON.stringify([url, kind, what]); if (!results.has(k)) results.set(k, new Set()); results.get(k).add(where); };
 
+// WebKit applies upgrade-insecure-requests to 127.0.0.1 too, which a local server cannot answer: the page is then
+// photographed with no styles (Reelmap). Drop that one directive from the page itself, as scripts/header-align.e2e.mjs does.
+async function allowHttp(route) {
+  if (route.request().resourceType() !== 'document' || !/^http:\/\/(localhost|127\.0\.0\.1)/.test(route.request().url())) return route.fallback();
+  const res = await route.fetch(); const headers = res.headers(); const csp = headers['content-security-policy'];
+  if (csp) headers['content-security-policy'] = csp.replace(/;?\s*upgrade-insecure-requests/, '');
+  return route.fulfill({ response: res, headers });
+}
+
 const browsers = {};
 for (const engine of engines) {
   const launch = process.env.HTTPS_PROXY && urls.some((u) => !/localhost|127\.0\.0\.1/.test(u)) ? { proxy: { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } } : {};
@@ -234,7 +243,12 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
   const z = SIZES[size], where = `${engine} ${size} ${scheme}`, id = `${slug(url)}--${engine}-${scheme}-${size}`;
   const ctx = await browsers[engine].newContext({ viewport: { width: z.width, height: z.height }, colorScheme: scheme, hasTouch: z.phone, deviceScaleFactor: z.scale || 1, serviceWorkers: 'block', ...(z.phone && engine === 'webkit' ? { isMobile: true } : {}) });
   if (noLive) await ctx.route((u) => u.pathname.startsWith('/api/') || !/^(localhost|127\.0\.0\.1)$/.test(u.hostname), (r) => r.abort());
+  if (engine === 'webkit' && url.startsWith('http:')) await ctx.route('**/*', allowHttp);
   const page = await ctx.newPage();
+  // Every other check measures the styled page, so a page that lost a stylesheet of its own must say so.
+  const noStyle = (req) => { if (req.resourceType() === 'stylesheet' && new URL(req.url()).hostname === new URL(url).hostname) add(url, 'stylesheet did not load', new URL(req.url()).pathname, where); };
+  page.on('requestfailed', noStyle);
+  page.on('response', (r) => { if (r.status() >= 400) noStyle(r.request()); });
   page.on('pageerror', (e) => add(url, 'script error', e.message.slice(0, 120), where));
   try {
     const res = await page.goto(url, { waitUntil: 'load', timeout: 45000 });
