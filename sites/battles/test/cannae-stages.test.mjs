@@ -16,6 +16,7 @@ import { RING } from '../public/js/cannae/pocket.js';
 import { PROPS, prop } from '../public/js/cannae/props.js';
 import { kit } from '../public/js/cannae/scene.js';
 import { STAGES, eyeAt, stageAt } from '../public/js/cannae/stages.js';
+import { nobodySnaps } from './snaps.mjs';
 
 const dyes = dyeTable(), army = buildArmy(UNITS, 216), unit = (id) => army.find((u) => u.id === id), hidden = (t) => t >= MOMENT.from && t < MOMENT.to;
 const kindOf = (row) => Object.keys(ROW).findLast((k) => ROW[k] <= row);
@@ -75,15 +76,8 @@ test('nobody runs faster than legs can carry, no horse gallops faster than a hor
   }
 });
 
-test('nobody snaps from one pose to another: hands and feet go no faster than a blow, and legs and heads start and stop', () => {
-  const step = 1 / 30, mix = (a, b, k) => a + (b - a) * k, limb = (d, part) => [0, 1, 2].map((i) => mix(POSES[d[11]][part][i], mix(POSES[d[8]][part][i], POSES[d[9]][part][i], d[10]), d[12]));
-  const people = (t) => { const { men, eye } = look(t, { clock: t }), seen = new Map(); for (const m of men) if (away(m, eye) < 25) { const id = `${m.kind} ${m.numbers[15]}`; seen.set(id, seen.has(id) ? null : m); } return seen; };
-  let was = null; for (let t = 0; t < DURATION; t += step) {
-    if (hidden(t) || (was && eyeAt(t).leg !== eyeAt(t - step).leg)) { was = null; continue; } const now = people(t);
-    for (const [id, m] of now) { const a = was?.get(id)?.numbers, b = m?.numbers; if (!a || !b) continue; const moved = Math.max(...['fL', 'fR', 'hL', 'hR'].map((q) => { const [p, r] = [limb(a, q), limb(b, q)]; return Math.hypot(p[0] - r[0], p[1] - r[1], p[2] - r[2]); }));
-      if (moved > 18) assert.fail(`${stageAt(t).stage.id} at ${t.toFixed(2)}s: a ${m.kind} moves a hand or a foot ${(moved * MAN).toFixed(2)} m at once`); assert.ok(Math.abs(a[14] - b[14]) < 0.45 && Math.abs(a[22] - b[22]) < 0.3 && Math.abs(a[24] - b[24]) < 0.2 && Math.abs(a[6] - b[6]) < 0.2 && Math.cos(a[4] - b[4]) > 0.9, `${stageAt(t).stage.id} at ${t.toFixed(2)}s: a ${m.kind} starts, stops or turns at once`); }
-    was = now;
-  }
+test('nobody snaps from one pose to another: hands and feet go no faster than a blow, and nobody starts, stops or turns at once', () => {
+  nobodySnaps({ men: (t) => { const l = look(t, { clock: t }); return l.men.filter((m) => away(m, l.eye) < 25).map((m) => m.numbers); }, poses: POSES, man: MAN, until: DURATION, cuts: (t, was) => hidden(t) || eyeAt(t).leg !== eyeAt(was).leg, where: (t) => stageAt(t).stage.id });
 });
 
 test('every job gives a whole pose at every moment, and a man who has fallen stays where he fell', () => {

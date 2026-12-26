@@ -54,7 +54,7 @@ export function kit({ near, put, send, small }) {
       send(l.body, 0, g, d, shade); const bare = m.tool === TOOL.cap; send(bare ? 'bareHead' : `${l.head}Head`, 0, g, d, sharp); if (l.vest) send('vest', 0, g, d, false); if (m.tool) send(HELD[m.tool], 0, g, d, sharp);
     },
     /** Men in a line, each doing the same job in his own time. */
-    line(kind, n, [x0, z0], [x1, z1], yaw, job, y, seed = 1, more = {}) { for (let i = 0; i < n; i++) { const s = share(seed * 13.7 + i * 3.1), u = n > 1 ? i / (n - 1) : 0; k.man(kind, i + floor(seed), { x: x0 + (x1 - x0) * u + (s - 0.5) * 0.5, z: z0 + (z1 - z0) * u + (share(seed + i) - 0.5) * 0.6, yaw: yaw + (s - 0.5) * 0.5, job, seed: s, ...more }, y); } },
+    line(kind, n, [x0, z0], [x1, z1], yaw, job, y, seed = 1, more = {}) { for (let i = 0; i < n; i++) { const s = share(seed * 13.7 + i * 3.1), u = n > 1 ? i / (n - 1) : 0; k.man(kind, i + floor(seed), { x: x0 + (x1 - x0) * u + (s - 0.5) * 0.5, z: z0 + (z1 - z0) * u + (share(seed + i) - 0.5) * 0.6, yaw: yaw + (s - 0.5) * 0.5, job, seed: s, ...more, next: more.next?.map(([at, then]) => [at + 0.4 * s, then]) }, y); } },
     fire(x, y, z, size = 1, n = 1, spread = 1) { for (let i = 0; i < n; i++) { const a = i * 2.4, r = spread * sqrt(i / n); k.put('fire', x + cos(a) * r, y - 0.1, z + sin(a) * r, { size: size * (0.75 + 0.5 * share(i + x)), turn: i, room: 1.4 }); } },
     /** Smoke that keeps rising from one spot: `size` where it leaves and where it goes, `rise` how high, `drift` how far the wind takes it. */
     smoke(x, y, z, { from = 1.5, to = 9, rise = 60, drift = [30, 10], n = 22, rate = 0.05, colour = [0.24, 0.22, 0.26], seed = 1, thick = 1 } = {}) {

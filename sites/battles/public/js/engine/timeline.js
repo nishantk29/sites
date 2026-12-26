@@ -22,13 +22,37 @@ export function fillKeys(keys) {
   return keys.map((k) => (last = { ...last, ...k }));
 }
 
+// A unit marked `through` keeps walking at the points along its way instead of stopping at each one. Every key gets the
+// speed it is passed at: none where the unit turns back or halts, otherwise between the speeds before and after, and never
+// so fast that it would overshoot a key. A leap of more than FAR is a unit being brought on or taken off, not a march.
+const STEPS = ['x', 'z', 'w', 'd', 'a', 'b'], FAR = 200;
+function passThrough(keys) {
+  const legs = keys.slice(1).map((b, i) => {
+    const a = keys[i], took = b.t - a.t, leap = took <= 0 || Math.hypot(b.x - a.x, b.z - a.z) > FAR;
+    return { took, speed: leap ? null : Object.fromEntries(STEPS.map((f) => [f, (b[f] - a[f]) / took])) };
+  });
+  return keys.map((key, i) => {
+    const p = legs[i - 1], q = legs[i], go = {};
+    for (const f of STEPS) {
+      const v = p?.speed?.[f] ?? null, w = q?.speed?.[f] ?? null;
+      if (v === null || w === null) go[f] = i > 0 && p && !p.speed && w !== null ? w : 0; // brought on already marching
+      else go[f] = v * w <= 0 ? 0 : (3 * (p.took + q.took)) / ((2 * q.took + p.took) / v + (q.took + 2 * p.took) / w);
+    }
+    return { ...key, go };
+  });
+}
+
 export function poseAt(keys, t) {
   let i = 0;
   while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
-  const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)];
-  const u = b.t > a.t ? smooth(Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t)))) : 0;
+  const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)], took = b.t - a.t;
+  const along = took > 0 ? Math.min(1, Math.max(0, (t - a.t) / took)) : 0, u = smooth(along);
   const out = {};
   for (const f of FIELDS) out[f] = a[f] + (b[f] - a[f]) * u;
+  if (a.go) {
+    const left = 1 - along, start = took * along * left * left, end = -took * along * along * left;
+    for (const f of STEPS) out[f] += a.go[f] * start + b.go[f] * end;
+  }
   return out;
 }
 
@@ -57,7 +81,7 @@ export function fallTime(keys, left) {
 export function buildArmy(units, seed = 216) {
   const rand = rng(seed);
   return units.map((unit) => {
-    const keys = fillKeys(unit.keys);
+    const keys = unit.through ? passThrough(fillKeys(unit.keys)) : fillKeys(unit.keys);
     const first = keys[0];
     const cols = Math.max(1, Math.round(Math.sqrt((unit.figures * first.w) / Math.max(1, first.d))));
     const rows = Math.ceil(unit.figures / cols);

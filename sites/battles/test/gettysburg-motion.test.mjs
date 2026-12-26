@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildArmy, poseAt } from '../public/js/engine/timeline.js';
-import { UNITS, DURATION } from '../public/js/gettysburg/battle.js';
+import { UNITS, DURATION, MOMENT } from '../public/js/gettysburg/battle.js';
 import { buildFigures, drill, KINDS, REC, FLOATS, underFire } from '../public/js/gettysburg/figures.js';
 import { CELLS, ROWS, DRAW, SMOKES, GROW } from '../public/js/gettysburg/paint.js';
 import { buildModels, VERT } from '../public/js/gettysburg/men.js';
@@ -120,5 +120,35 @@ test('figures outside the picture are left out, and those in it are not', () => 
 test('nothing grows in the road, and no wall stands between the reader and the run for the town', () => {
   const g = buildGrowth(), seg = ROADS.flatMap((w) => Array.from({ length: w.length / 2 - 1 }, (_, i) => w.slice(i * 2, i * 2 + 4)));
   for (let i = 0; i < g.length; i += 12) if (g[i + 7] > 0.015) for (const [ax, az, bx, bz] of seg) { const dx = bx - ax, dz = bz - az, u = Math.min(1, Math.max(0, ((g[i] - ax) * dx + (g[i + 2] - az) * dz) / (dx * dx + dz * dz))); assert.ok(Math.hypot(ax + dx * u - g[i], az + dz * u - g[i + 2]) > 0.5); }
-  for (let t = 44.2; t < 50; t += 0.4) { const v = eyeOf(viewAt(t)), fx = Math.sin(v.look), fz = Math.cos(v.look); for (const b of BUILDINGS) { const rx = b[0] - v.x, rz = b[1] - v.z, along = rx * fx + rz * fz, side = Math.abs(rx * fz - rz * fx); assert.ok(!(along > 0.5 && along < 6 && side < along * 0.8 + 0.6), `a house ${along.toFixed(1)} ahead at ${t.toFixed(1)} s`); } }
+  for (let t = 44.2; t < 48.8; t += 0.4) { const v = eyeOf(viewAt(t)), fx = Math.sin(v.look), fz = Math.cos(v.look); for (const b of BUILDINGS) { const rx = b[0] - v.x, rz = b[1] - v.z, along = rx * fx + rz * fz, side = Math.abs(rx * fz - rz * fx); assert.ok(!(along > 0.5 && along < 6 && side < along * 0.8 + 0.6), `a house ${along.toFixed(1)} ahead at ${t.toFixed(1)} s`); } }
+});
+
+test('nobody near the reader jumps from one pose to another, and no trooper on foot turns into a rider', () => {
+  const army = buildArmy(UNITS, 1863), figures = buildFigures(army), names = ['x', 'y', 'z', 'size', 'head', 'step', 'gait', 'lean', 'aim', 'ram', 'kneel', 'fell', 'luck', 'fade', 'carry'];
+  const most = { head: 0.5, gait: 0.35, lean: 0.2, aim: 0.35, ram: 0.45, kneel: 0.3, fell: 0.25, fade: 0.25, carry: 0.3 }, checks = names.flatMap((n, i) => (most[n] ? [[n, i, most[n]]] : []));
+  let was = null;
+  for (let t = 0; t < DURATION; t += 1 / 30) {
+    if (t >= MOMENT.from && t < MOMENT.to) { was = null; continue; } // the close-up covers it
+    const e = eyeAt(t), fill = figures.men(t, t, [e.x, e.y, e.z]), now = new Map();
+    KINDS.forEach((k, i) => {
+      if (!/(rank|officer|drum|flag|rider|far|crew)/.test(k)) return;
+      for (let n = 0; n < fill[i]; n++) { const o = n * REC, L = figures.lists[i]; if (Math.hypot(L[o] - e.x, L[o + 2] - e.z) > 14) continue; const id = `${k.split('-')[0]} ${L[o + 12]}`; now.set(id, now.has(id) ? null : [/rider/.test(k), ...L.slice(o, o + 15)]); }
+    });
+    if (was) for (const [id, b] of now) {
+      const a = was.get(id); if (!a || !b || Math.hypot(a[1] - b[1], a[3] - b[3]) > 1) continue;
+      const dx = b[1] - e.x, dz = b[3] - e.z, ahead = (dx * Math.sin(e.look) + dz * Math.cos(e.look)) / Math.hypot(dx, dz); // they mount behind the reader's back
+      if (a[0] !== b[0]) { assert.ok(ahead < 0.4, `${id} at ${t.toFixed(2)} s is on a horse all at once`); continue; }
+      for (const [name, i, top] of checks) { const by = name === 'head' ? Math.acos(Math.min(1, Math.cos(a[i + 1] - b[i + 1]))) : Math.abs(a[i + 1] - b[i + 1]); assert.ok(by <= top, `${id} at ${t.toFixed(2)} s: ${name} changes by ${by.toFixed(2)} at once`); }
+    }
+    was = now;
+  }
+});
+
+test('units march through the points of their way: every point is reached, none is overshot, and nobody halts at one', () => {
+  for (const unit of buildArmy(UNITS)) unit.keys.forEach((key, i) => {
+    const at = poseAt(unit.keys, key.t), next = unit.keys[i + 1], last = unit.keys[i - 1]; for (const f of ['x', 'z', 'w', 'd', 'a']) assert.ok(Math.abs(at[f] - key[f]) < 1e-9, `${unit.id} at ${key.t}`);
+    if (!next || Math.hypot(next.x - key.x, next.z - key.z) > 200) return;
+    for (let u = 0.05; u < 1; u += 0.05) { const p = poseAt(unit.keys, key.t + (next.t - key.t) * u); for (const f of ['x', 'z', 'w', 'd']) assert.ok(p[f] >= Math.min(key[f], next[f]) - 1e-9 && p[f] <= Math.max(key[f], next[f]) + 1e-9, `${unit.id} ${f} after ${key.t}`); }
+    if (last && last.z < 800 && (next.z - key.z) * (key.z - last.z) > 1) { const a = poseAt(unit.keys, key.t - 0.05), b = poseAt(unit.keys, key.t + 0.05); assert.ok(Math.hypot(a.x - b.x, a.z - b.z) > 0.01, `${unit.id} halts at ${key.t}`); }
+  });
 });

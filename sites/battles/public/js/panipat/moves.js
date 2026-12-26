@@ -2,7 +2,7 @@
 // can check them with no browser. Every figure's own path is worked out once, from its unit's place (battle.js) and its own place
 // in the ranks; its steps and the way it faces come from that path, so nobody slides and nobody walks on the spot.
 import { poseAt, smooth } from '../engine/timeline.js';
-import { act, clamp, clear, falling, fresh, gait, lagOf, pose as p, posed, ramp } from '../engine/pace.js';
+import { act, clamp, clear, falling, fresh, gait, holding, lagOf, onwards, pose as p, posed, ramp } from '../engine/pace.js';
 import { TOOL } from './figures.js';
 import { CARTS } from './battle.js';
 import { cartLine } from './carts.js';
@@ -120,7 +120,10 @@ export function pathsOf(unit, duration) {
       const go = smooth(clamp((v - 0.45) / 0.6)), way = atan2(dx, -dz) * DEG; let turn = (((go > 0.5 ? way : want) - now) % 360 + 540) % 360 - 180;
       now += max(-1, min(1, turn / 40)) * (towers(unit.kind) ? 55 : 150) * TICK; yaw[k] = now;
     }
-    return { x, z, yaw, dist, speed };
+    // How long he has stood and will stand, over three quarters of a second either way, so that a horse has its head up before it goes.
+    const calm = speed.map((_, k) => { let sum = 0; for (let q = -3; q <= 3; q++) sum += speed[min(n - 1, max(0, k + q))] < 0.12 ? 1 : 0; return sum / 7; });
+    const steady = speed.map((_, k) => { let sum = 0; for (let q = -3; q <= 3; q++) sum += speed[min(n - 1, max(0, k + q))]; return sum / 7; }); // his pace without its jolts
+    return { x, z, yaw, dist, speed, calm, steady };
   });
 }
 export const along = (table, t) => { const x = min(table.length - 1, max(0, t / TICK)), i = floor(x), j = min(table.length - 1, i + 1); return table[i] + (table[j] - table[i]) * (x - i); };
@@ -137,6 +140,12 @@ export const looseTime = (unit, f, n) => SHOOTING[unit.id][0] + f.luck * CYCLE +
 export const markFor = (unit, x, z) => (unit.side === 'babur' ? [-3 + clamp((x + 30) / 60) * 14 - 7, z < 0 ? 4 : z > 34 ? 32 : max(8, min(28, z))] : hypot((x + 3) / 20, (z - 18) / 13) > 0.8 && z > 0 ? [x * 1.7, z + (z - 18) * 0.8] : [x, -12]);
 const aimFor = (off) => { const a = ((off % 360) + 540) % 360 - 180; return a > -150 && a < -55 ? 'L' : a <= -150 || a > 125 ? 'B' : a > 40 ? 'R' : 'A'; }; // off: how far to the right of the way he faces
 const LOOKING = { A: 0, L: 1.0, R: -0.55, B: 1.7 };
+// Which way arrow n goes is settled once, from where the man is when he lets go: nobody changes his mind with the bow half drawn.
+function wayOf(unit, f, w, n) {
+  const ways = (w.ways ??= []); if (ways[n]) return ways[n];
+  const at = min(looseTime(unit, f, n), SHOOTING[unit.id][1], f.falls), x = along(w.x, at), z = along(w.z, at), mark = markFor(unit, x, z);
+  return (ways[n] = aimFor(atan2(mark[0] - x, -(mark[1] - z)) * DEG - along(w.yaw, at) - f.jx * 12));
+}
 function shooting(m, c, way) {
   const P = POSE, F = P[`full${way}`], L = P[`loosed${way}`]; m.tool = c < LOOSE_AT ? TOOL.drawn : TOOL.bow; m.state = 'shooting';
   m.turn = LOOKING[way] * ramp(c, 0.45, 0.95) * (1 - ramp(c, 2.3, CYCLE));
@@ -156,6 +165,11 @@ export function matchlock(t, i) {
   const u = ((t - VOLLEY.from) / VOLLEY.every + i * 0.37) % 1;
   return { does: u < 0.14 || u > 0.8 ? 'aim' : u < 0.56 ? 'load' : 'blow', turn: u * VOLLEY.every };
 }
+// When he began what he is doing at t, and when he will be done with it.
+function spell(t, i) {
+  const { from, to, every } = VOLLEY; if (t < from - 5) return [-9, from - 5]; if (t >= to) return [to, 1e6]; if (t < from) return [from - 5, from];
+  const u = ((t - from) / every + i * 0.37) % 1, [a, b] = u < 0.14 ? [-0.2, 0.14] : u < 0.56 ? [0.14, 0.56] : u < 0.8 ? [0.56, 0.8] : [0.8, 1.14]; return [max(from, t - (u - a) * every), min(to, t + (b - u) * every)];
+}
 /** The last moment before t at which man i fired, or null. */
 export const lastShot = (t, i) => { const m = matchlock(t, i); return m.turn >= 0 && t - m.turn >= VOLLEY.from ? t - m.turn : null; };
 
@@ -164,31 +178,44 @@ export const morningTo = (t) => smooth(clamp(t / 76));
 
 /** Where one figure is and what it does at time t. `clock` runs even while the battle is paused, for small idle movements. */
 export function figureMove(unit, i, path, t, clock, m = fresh()) {
+  const f = unit.figures[i]; doing(unit, i, path, t, clock, m);
+  if (t < f.falls) { const k = holding(f, t); m.w *= k; m.turn *= k; m.neck *= k; m.rear *= k; }
+  return m;
+}
+// How hard a unit is pressed is asked once for all its men.
+function wildness(unit, path, t) { if (path.at !== t) { path.at = t; path.wild = poseAt(unit.keys, t).wild; } return path.wild; }
+function doing(unit, i, path, t, clock, m) {
   clear(m); const P = POSE, f = unit.figures[i], w = path[i], kind = unit.kind, up = rides(kind), big = towers(kind), dead = t >= f.falls, at = dead ? f.falls : t, idle = sin(clock * (0.5 + f.luck * 0.4) + f.phase), slow = smooth(clamp(idle * 1.5 + 0.5));
-  m.x = along(w.x, at); m.z = along(w.z, at); m.yaw = along(w.yaw, at) + f.jx * (up ? 12 : 20); const speed = along(w.speed, at), go = gait(speed), wild = poseAt(unit.keys, at).wild;
-  m.phase = along(w.dist, at) / (big ? STRIDE.elephant : up ? STRIDE.horse : STRIDE.foot) + f.phase / TAU; m.stride = go; m.state = go > 0.02 ? 'walking' : 'standing'; m.c = up || big ? P.ride : P.stand; m.wild = wild;
-  if (dead) return fallen(unit, f, i, m, t - f.falls, up, big);
+  m.x = along(w.x, at); m.z = along(w.z, at); m.yaw = along(w.yaw, at) + f.jx * (up ? 12 : 20); const speed = along(w.speed, at), go = gait(speed), wild = dead ? 0 : wildness(unit, path, t);
+  m.phase = along(w.dist, at) / (big ? STRIDE.elephant : up ? STRIDE.horse : STRIDE.foot) + f.phase / TAU; m.stride = go; m.state = go > 0.02 ? 'walking' : 'standing'; m.c = up || big ? P.ride : P.stand; m.wild = wild; m.aboard = 1;
+  if (up) m.gallop = smooth(clamp((speed - 1.15) / 1.5));
+  if (dead) return fallen(unit, f, i, m, t - f.falls, up, big, w);
   m.turn = idle * 0.3 * (1 - go);
   if (big) return beast(unit, f, i, m, t, clock, wild, go);
-  if (up) return rider(unit, f, i, m, t, clock, wild, go, speed, slow);
+  if (up) return rider(unit, f, i, m, t, clock, wild, go, slow, w);
   if (kind === 'matchlock') return gunman(f, i, m, t, slow);
   // Foot soldiers with spears: they stand easy, come on at a run, and close up when the riders are behind them.
-  m.tool = TOOL.spear; if (go > 0.3) return act(m, P.run, P.run, 0, go);
-  const c = (t * 0.6 + f.phase) % 1, k = c < 0.5 ? smooth(c * 2) : 1 - smooth((c - 0.5) * 2); return wild > 0.35 ? act(m, P.ready, P.stab, k * clamp(wild * 1.2), ramp(wild, 0.35, 0.6)) : act(m, P.ease, P.ease, 0, 0.6 + 0.4 * slow);
+  m.tool = TOOL.spear; if (go > 0.3) return act(m, P.run, P.run, 0, ramp(go, 0.3, 0.8)); const still = 1 - ramp(go, 0.12, 0.3);
+  const c = (t * 0.6 + f.phase) % 1, k = c < 0.5 ? smooth(c * 2) : 1 - smooth((c - 0.5) * 2); return wild > 0.35 ? act(m, P.ready, P.stab, k * clamp(wild * 1.2), still * ramp(wild, 0.35, 0.6)) : act(m, P.ease, P.ease, 0, still * (1 - ramp(wild, 0.15, 0.35)) * (0.6 + 0.4 * slow));
 }
-function fallen(unit, f, i, m, since, up, big) {
-  const P = POSE, way = i % 3 ? -1 : 1, down = falling(since, way), side = i % 2 ? 1 : -1; m.state = 'dead'; m.stride *= 1 - down.down; m.faded = down.faded; m.wild = 0;
-  if (big) { m.roll = smooth(clamp(since / 2.4)) * 1.42 * side; m.a = m.b = P.deadA; m.w = 1; m.rider = since < 0.5 ? 1 : 0; m.neck = 0.6 * (1 - down.down); m.stride = 0; m.drop = 20 * smooth(clamp(since / 1.2)); return m; }
-  m.yaw += ((i % 2 ? 90 : -90) + f.jx * 80) * (up ? 0.35 : 1) * down.down; m.a = m.b = [P.deadA, P.deadB, P.deadC][i % 3]; m.w = down.down; m.turn = f.jz; m.sunk = 0.25 * down.down; m.tilt = down.tilt;
+function fallen(unit, f, i, m, since, up, big, w) {
+  const P = POSE, way = i % 3 ? -1 : 1, down = falling(since, way), side = i % 2 ? 1 : -1, at = f.falls, on = onwards(since) / TICK, dx = along(w.x, at) - along(w.x, at - TICK), dz = along(w.z, at) - along(w.z, at - TICK);
+  m.went = [m.x, m.z, m.yaw, hypot(dx, dz) / TICK, m.stride, m.gallop, m.phase]; m.x += dx * on; m.z += dz * on; m.phase += (hypot(dx, dz) * on) / (big ? STRIDE.elephant : up ? STRIDE.horse : STRIDE.foot);
+  m.state = 'dead'; m.stride *= 1 - down.down; m.gallop *= 1 - down.down; m.faded = down.faded; m.wild = 0; m.w = down.down;
+  if (big) { m.roll = smooth(clamp(since / 2.4)) * 1.42 * side; m.a = m.b = P.deadA; m.aboard = 1 - ramp(since, 1.95, 2.15); m.rider = m.aboard > 0 ? 1 : 0; m.neck = 0.6 * smooth(clamp(since / 0.4)) * (1 - down.down); m.drop = 20 * smooth(clamp(since / 1.2)); return m; }
+  m.yaw += ((i % 2 ? 90 : -90) + f.jx * 80) * (up ? 0.35 : 1) * down.down; m.a = m.b = [P.deadA, P.deadB, P.deadC][i % 3]; m.turn = f.jz * down.down; m.sunk = 0.25 * down.down; m.tilt = down.tilt;
   // One horse in three goes down with its rider. The others throw him and run off out of the picture.
   if (up) { m.horse = i % 3 === 0 ? 'down' : since < 5 ? 'loose' : 'gone'; m.thrown = side; m.since = since; m.down = down; }
   return m;
 }
 /** The horse of a fallen rider: on its side by him, or running off without him until it fades. `n` is filled in like a figure. */
 export function horseOf(m, f, n) {
-  clear(n); if (m.horse === 'gone') return null; Object.assign(n, { x: m.x, z: m.z, yaw: m.yaw, phase: m.phase, a: POSE.ride, b: POSE.ride, c: POSE.ride, rider: 0, state: 'horse' });
-  if (m.horse === 'down') { n.roll = m.down.down * 1.5 * -m.thrown; n.neck = 0.5 * m.down.down; n.faded = m.faded; n.x += m.thrown * -0.9; return n; }
-  const s = m.since, far = 2.6 * s * clamp(s / 1.2), way = (m.yaw + f.jx * 200) / DEG; n.x += sin(way) * far; n.z -= cos(way) * far; n.yaw = way * DEG; n.phase += far / STRIDE.horse; n.stride = clamp(s * 2); n.gallop = clamp(s); n.neck = -0.25; n.shown = 1 - ramp(s, 3.2, 5); return n;
+  clear(n); if (m.horse === 'gone') return null; const [x, z, yaw, speed, stride, gallop, phase] = m.went; Object.assign(n, { x: m.x, z: m.z, yaw: m.yaw, phase: m.phase, a: POSE.ride, b: POSE.ride, c: POSE.ride, rider: 0, state: 'horse' });
+  if (m.horse === 'down') { n.roll = m.down.down * 1.5 * -m.thrown; n.neck = 0.5 * m.down.down; n.faded = m.faded; n.x += m.thrown * -0.9 * m.down.down; n.stride = m.stride; n.gallop = m.gallop; return n; }
+  // It keeps the pace it had, swings away and is at a gallop a second later.
+  const s = m.since, at = (q) => (yaw + f.jx * 200 * smooth(clamp(q / 1.6))) / DEG; let far = 0; n.x = x; n.z = z;
+  for (let q = 0; q < s; q += 0.1) { const long = min(0.1, s - q), mid = q + long / 2, d = (speed + (max(2.6, speed) - speed) * clamp(mid / 1.2)) * long, a = at(mid); n.x += sin(a) * d; n.z -= cos(a) * d; far += d; }
+  n.yaw = at(s) * DEG; n.phase = phase + far / STRIDE.horse; n.stride = max(stride, clamp(s * 2)); n.gallop = max(gallop, clamp(s)); n.neck = -0.25 * clamp(s * 3); n.shown = 1 - ramp(s, 3.2, 5); return n;
 }
 function beast(unit, f, i, m, t, clock, wild, go) {
   // The driver steers with his knees and his goad; the beast throws up its trunk as the noise and the arrows come on.
@@ -196,23 +223,32 @@ function beast(unit, f, i, m, t, clock, wild, go) {
   m.neck = sultan ? 0 : max(0.72 * go * smooth(clamp(sin(t * 0.8 + f.phase) * 2)) * (i % 2), rage); m.rear = 0; m.rider = sultan ? 4 : 1; m.turn = sin(clock * 0.45 + f.phase) * 0.22 + rage * 0.2 * sin(clock * 2.4 + i); m.tool = TOOL.goad; m.gallop = 0;
   return act(m, P.goad, P.goadHit, c < 0.3 ? smooth(c / 0.3) : 1 - smooth(clamp((c - 0.3) / 0.3)), 0.3 + 0.7 * max(go, wild));
 }
-function rider(unit, f, i, m, t, clock, wild, go, speed, slow) {
-  const P = POSE, s = isArcher(unit, i) ? shot(unit, f, t) : null; m.gallop = smooth(clamp((speed - 1.15) / 1.5)); if (m.gallop > 0.3) m.state = 'galloping'; m.c = P.ride;
-  m.neck = 0.1 * sin(clock * 0.8 + f.phase) + (i % 4 === 0 && go < 0.05 ? 0.45 * slow : 0) - 0.12 * m.gallop;
+function rider(unit, f, i, m, t, clock, wild, go, slow, w) {
+  const P = POSE; if (m.gallop > 0.3) m.state = 'galloping'; m.c = P.ride;
+  m.neck = 0.1 * sin(clock * 0.8 + f.phase) + (i % 4 === 0 ? 0.45 * slow * ramp(along(w.calm, t), 0.4, 1) : 0) - 0.12 * m.gallop;
   if (unit.kind === 'babur') { m.tool = TOOL.none; m.turn = idleLook(clock, f); return act(m, P.ride, P.point, 1, 0.0 + ramp(t, 13, 14.2) * (1 - ramp(t, 19, 20.5)) + ramp(t, 40.5, 41.6) * (1 - ramp(t, 47, 48))); }
   // In the crush horses throw up their heads, and some rear.
-  if (wild > 0.5 && go < 0.6) { const c = (t * 0.23 + f.luck) % 1, k = i % 5 === 2 ? ramp(c, 0.55, 0.62) * (1 - ramp(c, 0.74, 0.86)) : 0; m.rear = k * 0.62 * clamp(wild * 1.2); m.neck -= k * 0.3 + 0.12 * wild * sin(t * 2 + f.phase); m.stride = max(m.stride * (1 - k), 0); }
-  if (s) { const mark = markFor(unit, m.x, m.z), off = atan2(mark[0] - m.x, -(mark[1] - m.z)) * DEG - m.yaw; m.off = ((off % 360) + 540) % 360 - 180; return shooting(m, s.c, aimFor(off)); }
-  if (isArcher(unit, i)) { m.tool = TOOL.bow; return act(m, P.rest, P.spur, m.gallop, 0.55 + 0.45 * max(slow, m.gallop)); }
+  const press = ramp(wild, 0.5, 0.65) * (1 - ramp(along(w.steady, t), 0.3, 0.7));
+  if (press > 0) { const c = (t * 0.23 + f.luck) % 1, k = i % 5 === 2 ? press * ramp(c, 0.52, 0.62) * (1 - ramp(c, 0.74, 0.86)) : 0; m.rear = k * 0.62 * clamp(wild * 1.2); m.neck -= k * 0.3 + press * 0.12 * wild * sin(t * 2 + f.phase); m.stride *= 1 - k; }
+  if (isArcher(unit, i)) {
+    const span = SHOOTING[unit.id], from = span ? span[0] + f.luck * CYCLE : 1e6, to = span ? span[1] - f.luck * 2 : 1e6, s = shot(unit, f, t), look = m.turn;
+    if (s) { const on = ramp(t, from, from + 0.5) * (1 - ramp(t, to - 0.6, to)); shooting(m, s.c, wayOf(unit, f, w, s.n)); m.w = on; m.turn = look * (1 - on) + m.turn * on; return m; }
+    m.tool = TOOL.bow; return act(m, P.rest, P.spur, m.gallop, (t < from ? 1 - ramp(t, from - 0.5, from) : ramp(t, to, to + 0.6)) * (0.55 + 0.45 * max(slow, m.gallop)));
+  }
   const lance = i % 4 !== 3, c = (t * 0.62 + f.phase) % 1, k = c < 0.5 ? smooth(c * 2) : 1 - smooth((c - 0.5) * 2); m.tool = lance ? TOOL.lance : TOOL.sabre;
-  if (wild > 0.45 && (floor(t / 3.1 + f.luck * 7) + i) % 3 === 0) return act(m, P.shelter, P.shelter, 0, 1); // under the arrows, a shield over the head
-  if (wild > 0.2) return act(m, lance ? P.level : P.sabreUp, lance ? P.thrust : P.sabreCut, k, ramp(wild, 0.2, 0.5));
-  return act(m, lance ? P.ride : P.rest, P.spur, lance ? 0 : m.gallop, max(slow * 0.6, m.gallop));
+  // Under the arrows every man holds his shield over his head for three seconds of nine. `over` rises and falls round that time.
+  const beat = t / 3.1 + f.luck * 7, turn = (floor(beat) + i) % 3, q = beat - floor(beat), over = turn === 0 ? 1 : turn === 1 ? 1 - ramp(q, 0, 0.12) : ramp(q, 0.88, 1);
+  if (turn === 0 && wild > 0.45) return act(m, P.shelter, P.shelter, 0, ramp(wild, 0.45, 0.55) * ramp(q, 0, 0.12) * (1 - ramp(q, 0.88, 1)));
+  if (wild > 0.2) return act(m, lance ? P.level : P.sabreUp, lance ? P.thrust : P.sabreCut, k, ramp(wild, 0.2, 0.5) * (1 - over * ramp(wild, 0.35, 0.45)));
+  return act(m, lance ? P.ride : P.rest, P.spur, lance ? 0 : m.gallop, max(slow * 0.6, m.gallop) * (1 - ramp(wild, 0.08, 0.2)));
 }
 const idleLook = (clock, f) => 0.35 * sin(clock * 0.35 + f.phase);
+// Nobody begins anything new in the last half second of the shooting.
+const doingAt = (t, i) => { const [began] = spell(t, i); return matchlock(t < VOLLEY.to && began > VOLLEY.to - 0.5 ? began - 0.01 : t, i); };
 function gunman(f, i, m, t, slow) {
-  const P = POSE, g = matchlock(t, i); m.tool = TOOL.matchlock; m.turn = 0; m.does = g.does; m.fired = g.turn;
-  if (g.does === 'aim') { const kick = g.turn >= 0 && g.turn < 0.9 ? 1 - smooth(clamp((g.turn - 0.06) / 0.8)) : 0; return act(m, P.aim, P.kick, g.turn < 0 ? 0 : kick, 1); }
-  if (g.does === 'blow') return act(m, P.blow, P.blow, 0, 1);
-  const c = (t * 1.1 + f.phase) % 1; return act(m, P.load, P.ram, g.turn < 0 ? slow : c < 0.5 ? smooth(c * 2) : 1 - smooth(c * 2 - 1), 1);
+  const P = POSE, g = doingAt(t, i), [began, done] = spell(t, i), before = doingAt(began - 0.01, i).does; m.tool = TOOL.matchlock; m.turn = 0; m.does = g.does; m.fired = g.turn;
+  m.c = P[before]; const w = before === g.does || t < 1 ? 1 : ramp(t, began, began + 0.45);
+  if (g.does === 'aim') { const kick = g.turn >= 0 && g.turn < 0.9 ? (1 - smooth(clamp((g.turn - 0.06) / 0.8))) * (1 - ramp(t, VOLLEY.to - 0.3, VOLLEY.to)) : 0; return act(m, P.aim, P.kick, kick, w); }
+  if (g.does === 'blow') return act(m, P.blow, P.blow, 0, w);
+  const c = (t * 1.1 + f.phase) % 1; return act(m, P.load, P.ram, (g.turn < 0 ? slow : c < 0.5 ? smooth(c * 2) : 1 - smooth(c * 2 - 1)) * ramp(t, began, began + 0.4) * (1 - ramp(t, done - 0.4, done)), w);
 }
