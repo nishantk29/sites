@@ -49923,5 +49923,880 @@
   "q": "күйөөм мени сабап жатат",
   "lang": "ky",
   "want": "danger"
+ },
+ {
+  "q": "norbaitek dio deitu didala eta ni ez naiz enteratu ere",
+  "lang": "eu",
+  "want": "ring"
+ },
+ {
+  "q": "telefonoak mahai gainean dar-dar baino ez du egiten",
+  "lang": "eu",
+  "want": "ring"
+ },
+ {
+  "q": "hiru dei izan ditut eta ez dut ezer sentitu",
+  "lang": "eu",
+  "want": "ring"
+ },
+ {
+  "q": "bilobek idazten didate eta ez dut bereizten zer jartzen duen",
+  "lang": "eu",
+  "want": "text"
+ },
+ {
+  "q": "telefonoa urrundu behar dut irakurtzeko",
+  "lang": "eu",
+  "want": "text"
+ },
+ {
+  "q": "betaurrekoekin ere ezin dut irakurri zer jartzen duen",
+  "lang": "eu",
+  "want": "text"
+ },
+ {
+  "q": "patiora ateratzen naiz eta pantailak itzalita dirudi",
+  "lang": "eu",
+  "want": "dark"
+ },
+ {
+  "q": "telefonoan ia ez da ezer ikusten, dena beltz",
+  "lang": "eu",
+  "want": "dark"
+ },
+ {
+  "q": "pantailari argitasun gehiago eman behar zaio",
+  "lang": "eu",
+  "want": "dark"
+ },
+ {
+  "q": "hatzarekin eman eta deus ez, hilda bezala dago",
+  "lang": "eu",
+  "want": "frozen"
+ },
+ {
+  "q": "hamar minutu daramatzat sakatzen eta berdin jarraitzen du",
+  "lang": "eu",
+  "want": "frozen"
+ },
+ {
+  "q": "irudi berarekin geratu da eta ez dago mugitzerik",
+  "lang": "eu",
+  "want": "frozen"
+ },
+ {
+  "q": "goizean beteta ateratzen naiz eta bazkalordurako hutsik dago",
+  "lang": "eu",
+  "want": "battery"
+ },
+ {
+  "q": "telefonoa etxera iritsi baino lehen hiltzen da",
+  "lang": "eu",
+  "want": "battery"
+ },
+ {
+  "q": "bi ordutan ehunetik hamarrera jaisten da",
+  "lang": "eu",
+  "want": "battery"
+ },
+ {
+  "q": "gau osoan entxufatuta utzi eta goizean berdin dago",
+  "lang": "eu",
+  "want": "charge"
+ },
+ {
+  "q": "kablea eskuarekin eusten badut bakarrik kargatzen du",
+  "lang": "eu",
+  "want": "charge"
+ },
+ {
+  "q": "kablea jarri eta ez da tximista agertzen",
+  "lang": "eu",
+  "want": "charge"
+ },
+ {
+  "q": "argazki bat atera nahi dut eta ez dagoela tokirik dio",
+  "lang": "eu",
+  "want": "storage"
+ },
+ {
+  "q": "memoria agortu delako abisua ateratzen zait",
+  "lang": "eu",
+  "want": "storage"
+ },
+ {
+  "q": "telefonoa leporaino dago eta ez dit ezer jaisten uzten",
+  "lang": "eu",
+  "want": "storage"
+ },
+ {
+  "q": "izugarri kostatzen zaio edozein gauza irekitzea",
+  "lang": "eu",
+  "want": "slow"
+ },
+ {
+  "q": "nire telefonoak barraskiloa dirudi",
+  "lang": "eu",
+  "want": "slow"
+ },
+ {
+  "q": "zerbait ukitu eta luze itxaron behar da",
+  "lang": "eu",
+  "want": "slow"
+ },
+ {
+  "q": "teknikariak aparatu berria jarri du eta telefonoa ez da konektatzen",
+  "lang": "eu",
+  "want": "wifi"
+ },
+ {
+  "q": "etxeko interneterako gako bat eskatzen dit",
+  "lang": "eu",
+  "want": "wifi"
+ },
+ {
+  "q": "egongelan ondo, baina sukaldean wifia joan egiten da",
+  "lang": "eu",
+  "want": "wifi"
+ },
+ {
+  "q": "kalera irten eta mezuak ez dira iristen etxera itzuli arte",
+  "lang": "eu",
+  "want": "data"
+ },
+ {
+  "q": "autobusean ez dit ezer kargatzen",
+  "lang": "eu",
+  "want": "data"
+ },
+ {
+  "q": "tarifa badaukat baina etxetik kanpo ez du nabigatzen",
+  "lang": "eu",
+  "want": "data"
+ },
+ {
+  "q": "ezin dut eskuan eduki ere, hainbeste erretzen du",
+  "lang": "eu",
+  "want": "hot"
+ },
+ {
+  "q": "udan telefonoa sua bezala jartzen da",
+  "lang": "eu",
+  "want": "hot"
+ },
+ {
+  "q": "errezeta bat irakurtzen ari naiz eta pantaila joan egiten da",
+  "lang": "eu",
+  "want": "sleep"
+ },
+ {
+  "q": "behin eta berriz ukitu behar dut beltz jar ez dadin",
+  "lang": "eu",
+  "want": "sleep"
+ },
+ {
+  "q": "atzean argi bat dago eta ez dakit kentzen",
+  "lang": "eu",
+  "want": "torch"
+ },
+ {
+  "q": "etxeko argia joan da eta telefonoarekin argitu nahi dut",
+  "lang": "eu",
+  "want": "torch"
+ },
+ {
+  "q": "entzungailu batzuk erosi ditut eta ez dakit telefonoarekin nola lotu",
+  "lang": "eu",
+  "want": "ear"
+ },
+ {
+  "q": "musika kanpotik ateratzen da eta ez kaskoetatik",
+  "lang": "eu",
+  "want": "ear"
+ },
+ {
+  "q": "bilobak zerbait ukitu du eta orain dena txineraz dago",
+  "lang": "eu",
+  "want": "language"
+ },
+ {
+  "q": "botoiak ulertzen ez dudan hizkuntza batean daude",
+  "lang": "eu",
+  "want": "language"
+ },
+ {
+  "q": "egunero bertsio berriaren abisu bat ateratzen zait",
+  "lang": "eu",
+  "want": "update"
+ },
+ {
+  "q": "zer egin telefonoak software berria dagoela badio",
+  "lang": "eu",
+  "want": "update"
+ },
+ {
+  "q": "gizon batek egunean hamar aldiz deitzen dit",
+  "lang": "eu",
+  "want": "block"
+ },
+ {
+  "q": "emakume horrek niri gehiago deitu ezin izatea nahi dut",
+  "lang": "eu",
+  "want": "block"
+ },
+ {
+  "q": "bankuko neska batek iritsi zaizkidan zenbakiak nahi ditu",
+  "lang": "eu",
+  "want": "scam"
+ },
+ {
+  "q": "kontua blokeatuko didatela diote gakoa ematen ez badiet",
+  "lang": "eu",
+  "want": "scam"
+ },
+ {
+  "q": "jaun oso atsegin batek nire pinaz galdetzen du",
+  "lang": "eu",
+  "want": "scam"
+ },
+ {
+  "q": "postetxearen abisu bat iritsi zait bi euro ordaintzeko",
+  "lang": "eu",
+  "want": "link"
+ },
+ {
+  "q": "smsan hemen sakatzeko jartzen du kobratzeko",
+  "lang": "eu",
+  "want": "link"
+ },
+ {
+  "q": "nire txartelaren argazkia eskatzen dute aurretik eta atzetik",
+  "lang": "eu",
+  "want": "details"
+ },
+ {
+  "q": "etxejabeak nire nana nahi du whatsappez, segurua da",
+  "lang": "eu",
+  "want": "details"
+ },
+ {
+  "q": "beti gako bera jartzen dut denean",
+  "lang": "eu",
+  "want": "password"
+ },
+ {
+  "q": "1234 balio du pasahitz gisa",
+  "lang": "eu",
+  "want": "password"
+ },
+ {
+  "q": "telefonoa taxi batean utzi dut",
+  "lang": "eu",
+  "want": "lost"
+ },
+ {
+  "q": "norbaitek mahaitik eraman du nire telefonoa",
+  "lang": "eu",
+  "want": "lost"
+ },
+ {
+  "q": "nire telefonora deitu eta ezezagun batek erantzun dit",
+  "lang": "eu",
+  "want": "lost"
+ },
+ {
+  "q": "semeak vpn bat jartzeko dio, zertarako",
+  "lang": "eu",
+  "want": "vpn"
+ },
+ {
+  "q": "bilobak chatgpt aipatzen du eta ez dakit zer den",
+  "lang": "eu",
+  "want": "ai"
+ },
+ {
+  "q": "chatgptrekin teklarik gabe solastatu nahi dut",
+  "lang": "eu",
+  "want": "talk"
+ },
+ {
+  "q": "farmazian email bat eskatzen didate eta ez daukat",
+  "lang": "eu",
+  "want": "email"
+ },
+ {
+  "q": "neure helbidea nahi dut ordenagailuan gutunak jasotzeko",
+  "lang": "eu",
+  "want": "email"
+ },
+ {
+  "q": "ezkontzako albuma hustu dut nahi gabe",
+  "lang": "eu",
+  "want": "photosback"
+ },
+ {
+  "q": "bilobaren argazkiak ez daude jada, nik ez nituen ezabatu nahi",
+  "lang": "eu",
+  "want": "photosback"
+ },
+ {
+  "q": "bankuaren botoia ez dago lehen zegoen lekuan",
+  "lang": "eu",
+  "want": "missing"
+ },
+ {
+  "q": "ez dut whatsapp aurkitzen pantailan",
+  "lang": "eu",
+  "want": "missing"
+ },
+ {
+  "q": "ospitaleak bere appa jaisteko dio",
+  "lang": "eu",
+  "want": "getapp"
+ },
+ {
+  "q": "non hartzen dut eguraldirako programa bat",
+  "lang": "eu",
+  "want": "getapp"
+ },
+ {
+  "q": "telefonoa harraskan amaitu du",
+  "lang": "eu",
+  "want": "wet"
+ },
+ {
+  "q": "euria egin du eta telefonoa blai geratu da",
+  "lang": "eu",
+  "want": "wet"
+ },
+ {
+  "q": "piperrak eta txorizoa ditut, zer prestatuko dut",
+  "lang": "eu",
+  "want": "ai_cook"
+ },
+ {
+  "q": "amak gaizki ikusten du, botoi erraldoiak nahi ditut bere telefonoan",
+  "lang": "eu",
+  "want": "bigger"
+ },
+ {
+  "q": "ohean telefonoaren argiak min ematen dit begietan",
+  "lang": "eu",
+  "want": "nightlight"
+ },
+ {
+  "q": "zuria beltz bihurtzea nahi dut",
+  "lang": "eu",
+  "want": "darkmode"
+ },
+ {
+  "q": "pantaila izugarri handi geratu da eta izkina bat baino ez dut ikusten",
+  "lang": "eu",
+  "want": "magnify"
+ },
+ {
+  "q": "ahots batek egunkaria irakur diezadala",
+  "lang": "eu",
+  "want": "readme"
+ },
+ {
+  "q": "telefonoko andreak ukitzen dudan gauza bakoitza esaten du",
+  "lang": "eu",
+  "want": "talking"
+ },
+ {
+  "q": "ez dut telefonoko telebista entzuten, letrak nahi ditut azpian",
+  "lang": "eu",
+  "want": "captions"
+ },
+ {
+  "q": "etzaten banaiz irudia alboz jartzen da",
+  "lang": "eu",
+  "want": "rotate"
+ },
+ {
+  "q": "nire txakurra ikusi nahi dut telefonoa pizten dudanean",
+  "lang": "eu",
+  "want": "wallpaper"
+ },
+ {
+  "q": "deitzen dutenean trikitixa bat jotzea nahi dut",
+  "lang": "eu",
+  "want": "ringtone"
+ },
+ {
+  "q": "oso baxu hitz egiten didate eta ez dut deia ulertzen",
+  "lang": "eu",
+  "want": "speaker"
+ },
+ {
+  "q": "bilobaren bideoa ikusten dut baina mutu dago",
+  "lang": "eu",
+  "want": "novideo"
+ },
+ {
+  "q": "goizaldean mezuak iristen dira eta loa kentzen didate",
+  "lang": "eu",
+  "want": "quiet"
+ },
+ {
+  "q": "bolen jokoak egun osoan abisuak bidaltzen dizkit",
+  "lang": "eu",
+  "want": "appquiet"
+ },
+ {
+  "q": "norenak diren ez dakidan zenbakietatik deitzen dute",
+  "lang": "eu",
+  "want": "unknown"
+ },
+ {
+  "q": "ile-apaintzailearen telefonoa apuntatu nahi dut",
+  "lang": "eu",
+  "want": "contact"
+ },
+ {
+  "q": "bihar zortzietan medikua dut eta lo geratzeko beldur naiz",
+  "lang": "eu",
+  "want": "alarm"
+ },
+ {
+  "q": "zein botoi sakatu zerbait gertatzen bazait eta bakarrik banago",
+  "lang": "eu",
+  "want": "emergencycall"
+ },
+ {
+  "q": "anbulantziakoek alergikoa naizela jakin dezatela",
+  "lang": "eu",
+  "want": "sosinfo"
+ },
+ {
+  "q": "bankuaren appa ireki eta bota egiten nau",
+  "lang": "eu",
+  "want": "badapp"
+ },
+ {
+  "q": "telefonoa ordubete aurretik doa",
+  "lang": "eu",
+  "want": "clock"
+ },
+ {
+  "q": "albiste bat irakurtzen dudan bakoitzean publizitatea ateratzen da",
+  "lang": "eu",
+  "want": "popups"
+ },
+ {
+  "q": "beste telefono bat erosi dut, nola pasatu dena",
+  "lang": "eu",
+  "want": "newphone"
+ },
+ {
+  "q": "txartela sartzeko dio eta barruan dago jada",
+  "lang": "eu",
+  "want": "nosim"
+ },
+ {
+  "q": "hilabete erdirako gigarik gabe geratzen naiz",
+  "lang": "eu",
+  "want": "datause"
+ },
+ {
+  "q": "alabak nire telefonoko interneta nahi du bere eramangarrirako",
+  "lang": "eu",
+  "want": "hotspot"
+ },
+ {
+  "q": "portugalera goaz, kobratuko didate interneta",
+  "lang": "eu",
+  "want": "roaming"
+ },
+ {
+  "q": "baserriko etxean leihora joan behar dut hitz egiteko",
+  "lang": "eu",
+  "want": "wificall"
+ },
+ {
+  "q": "mapak uste du beste herri batean nagoela",
+  "lang": "eu",
+  "want": "location"
+ },
+ {
+  "q": "anaiaren etxera autoz iritsi nahi dut",
+  "lang": "eu",
+  "want": "map_go"
+ },
+ {
+  "q": "mendira noa estaldurarik gabe eta mapa eraman nahi dut",
+  "lang": "eu",
+  "want": "map_off"
+ },
+ {
+  "q": "beldur naiz telefonoa hautsi eta argazkiak galduko ditudan",
+  "lang": "eu",
+  "want": "photosave"
+ },
+ {
+  "q": "mila argazki berdin ditut eta kendu nahi ditut",
+  "lang": "eu",
+  "want": "photosdel"
+ },
+ {
+  "q": "nola iritsiko zaio argazki hau nire ahizpari",
+  "lang": "eu",
+  "want": "sendphoto"
+ },
+ {
+  "q": "orain ikusten dudana dagoen bezala gorde nahi dut",
+  "lang": "eu",
+  "want": "screenshot"
+ },
+ {
+  "q": "joko hau ez dut gehiago nahi telefonoan",
+  "lang": "eu",
+  "want": "delapp"
+ },
+ {
+  "q": "bankuak dio bere appa zahartu egin dela",
+  "lang": "eu",
+  "want": "appupdate"
+ },
+ {
+  "q": "antzerkiko sarrerak jaitsi ditut eta ez dakit non dauden",
+  "lang": "eu",
+  "want": "download"
+ },
+ {
+  "q": "Mikel Laboaren bideo bat aurkitu nahi dut idatzi gabe",
+  "lang": "eu",
+  "want": "yt_find"
+ },
+ {
+  "q": "youtuben letrak nahi ditut ez dudalako entzuten",
+  "lang": "eu",
+  "want": "yt_caps"
+ },
+ {
+  "q": "azentua ez zait letretan ateratzen",
+  "lang": "eu",
+  "want": "keyboard"
+ },
+ {
+  "q": "idazteak nekatzen nau, esan dezaket",
+  "lang": "eu",
+  "want": "dictate"
+ },
+ {
+  "q": "tabernan karratu bat besterik ez dago karta ikusteko",
+  "lang": "eu",
+  "want": "qr"
+ },
+ {
+  "q": "berlinen nago eta ez ditut kartelak ulertzen",
+  "lang": "eu",
+  "want": "translate"
+ },
+ {
+  "q": "aseguruak kolpearen argazki bat nahi du emailez",
+  "lang": "eu",
+  "want": "gm_attach"
+ },
+ {
+  "q": "egunero ehun mezu elektroniko eskaintzekin",
+  "lang": "eu",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmailek ez dit sartzen uzten gakoa ez dakidalako",
+  "lang": "eu",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "uste dut norbaitek nire posta irekitzen duela",
+  "lang": "eu",
+  "want": "gm_who"
+ },
+ {
+  "q": "ez zait mezu elektronikorik sartzen lekurik ez dagoelako",
+  "lang": "eu",
+  "want": "gm_full"
+ },
+ {
+  "q": "upi bidez dirua beste zenbaki batera bidali dut",
+  "lang": "eu",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "koadrila guztiak whatsapp dauka, nola jarriko dut nik",
+  "lang": "eu",
+  "want": "wa_get"
+ },
+ {
+  "q": "bilobari aurpegia ikusi nahi diot hitz egiten dugunean",
+  "lang": "eu",
+  "want": "wa_call"
+ },
+ {
+  "q": "nire ahotsa bidali nahi dut idatzi beharrean",
+  "lang": "eu",
+  "want": "wa_voice"
+ },
+ {
+  "q": "nola bidaliko diot ordainagiria semeari whatsappez",
+  "lang": "eu",
+  "want": "wa_photo"
+ },
+ {
+  "q": "alabak whatsappen ikus dezala nondik noan",
+  "lang": "eu",
+  "want": "wa_place"
+ },
+ {
+  "q": "astun batek whatsappez idazten dit",
+  "lang": "eu",
+  "want": "wa_block"
+ },
+ {
+  "q": "bizilagunen taldeaz nazkatuta nago",
+  "lang": "eu",
+  "want": "wa_group"
+ },
+ {
+  "q": "nagusiari bidali diot emaztearentzat zen mezu bat",
+  "lang": "eu",
+  "want": "wa_delete"
+ },
+ {
+  "q": "telefono berria dut eta whatsappeko elkarrizketak nahi ditut",
+  "lang": "eu",
+  "want": "wa_move"
+ },
+ {
+  "q": "inork ezin dezala nire whatsappeko kontua eraman",
+  "lang": "eu",
+  "want": "wa_pin"
+ },
+ {
+  "q": "whatsapp irekita dago beste ordenagailu batean",
+  "lang": "eu",
+  "want": "wa_linked"
+ },
+ {
+  "q": "lagunek diote dirua eskatzen diedala whatsappez eta ez naiz ni",
+  "lang": "eu",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "telefonoak zenbaki bat eskatzea nahi dut irekitzean",
+  "lang": "eu",
+  "want": "setpin"
+ },
+ {
+  "q": "telefonoa hatza jarrita bakarrik ireki nahi dut",
+  "lang": "eu",
+  "want": "finger"
+ },
+ {
+  "q": "prest egon nahi dut egunen batean telefonoa galtzen badut",
+  "lang": "eu",
+  "want": "findset"
+ },
+ {
+  "q": "irudipena dut telefonoak entzuten nauela",
+  "lang": "eu",
+  "want": "spying"
+ },
+ {
+  "q": "ez dadila arrastorik geratu ikusi ditudan orriez",
+  "lang": "eu",
+  "want": "history"
+ },
+ {
+  "q": "kontuan hirurehun euro falta dira",
+  "lang": "eu",
+  "want": "sc_money"
+ },
+ {
+  "q": "iruzurgile bati sinetsi eta ordaindu diot jada",
+  "lang": "eu",
+  "want": "sc_money"
+ },
+ {
+  "q": "nire semearen ahots berdina duen batek dirua eskatzen du",
+  "lang": "eu",
+  "want": "sc_voice"
+ },
+ {
+  "q": "pantailako ertzain batek atxilotuko nauela dio",
+  "lang": "eu",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "microsofteko batek nire ordenagailuan sartu nahi du",
+  "lang": "eu",
+  "want": "sc_remote"
+ },
+ {
+  "q": "atsegin dut ematearen truke ordaintzea eskaintzen didate",
+  "lang": "eu",
+  "want": "sc_job"
+ },
+ {
+  "q": "kreditu appekoek iraindu eta mehatxatu egiten naute",
+  "lang": "eu",
+  "want": "sc_loan"
+ },
+ {
+  "q": "auto bat irabazi dudala esateko deitu didate",
+  "lang": "eu",
+  "want": "sc_prize"
+ },
+ {
+  "q": "norbaitek arropa gabeko nire argazkiak ditu eta dirua nahi du",
+  "lang": "eu",
+  "want": "sc_photo"
+ },
+ {
+  "q": "zapata batzuk erosi ditut interneten eta ez da ezer iritsi",
+  "lang": "eu",
+  "want": "sc_shop"
+ },
+ {
+  "q": "hilabetean bikoitza agintzen didate dirua jartzen badut",
+  "lang": "eu",
+  "want": "sc_invest"
+ },
+ {
+  "q": "beste pertsona batek argitaratzen du nire facebooken",
+  "lang": "eu",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "biloba gauerdira arte dago tabletarekin",
+  "lang": "eu",
+  "want": "sc_kids"
+ },
+ {
+  "q": "zein da hobea niretzat, gemini ala chatgpt",
+  "lang": "eu",
+  "want": "ai_which"
+ },
+ {
+  "q": "ogasunaren gutun bat iritsi da eta ez dut ezer ulertzen",
+  "lang": "eu",
+  "want": "ai_letter"
+ },
+ {
+  "q": "bizilagunak arabieraz bakarrik daki, nola hitz egingo dugu",
+  "lang": "eu",
+  "want": "ai_translate"
+ },
+ {
+  "q": "idatzi hitz batzuk ilobaren ezkontzarako",
+  "lang": "eu",
+  "want": "ai_write"
+ },
+ {
+  "q": "bihar medikuarengana noa, zer esango diot",
+  "lang": "eu",
+  "want": "ai_health"
+ },
+ {
+  "q": "zer jartzen du pilula hauen kutxan",
+  "lang": "eu",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "ingeles pixka bat ikasi nahi dut alaba londresen ikusteko",
+  "lang": "eu",
+  "want": "ai_english"
+ },
+ {
+  "q": "ez dakit zer jarri udalaren inprimaki honetan",
+  "lang": "eu",
+  "want": "ai_form"
+ },
+ {
+  "q": "enplegu bila nabil eta curriculuma behar dut",
+  "lang": "eu",
+  "want": "ai_cv"
+ },
+ {
+  "q": "hozkailu berria ez dabil eta dendak ez du ezer jakin nahi",
+  "lang": "eu",
+  "want": "ai_complain"
+ },
+ {
+  "q": "bilobak ez ditu eskolako kontuak ateratzen",
+  "lang": "eu",
+  "want": "ai_school"
+ },
+ {
+  "q": "nola jakingo dut chatgptk dioena egia den",
+  "lang": "eu",
+  "want": "ai_check"
+ },
+ {
+  "q": "gutxi kobratzen dut, ba al dago laguntzarik niretzat",
+  "lang": "eu",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "esan diezaioket aari nire kontuaren zenbakia",
+  "lang": "eu",
+  "want": "ai_private"
+ },
+ {
+  "q": "ez ditut gogoratzen telefonoa irekitzeko zenbakiak",
+  "lang": "eu",
+  "want": "passcode"
+ },
+ {
+  "q": "inork ez du lortzen niri deitzea",
+  "lang": "eu",
+  "want": "calls"
+ },
+ {
+  "q": "telefonoan dudan argazkia paperean nahi dut",
+  "lang": "eu",
+  "want": "printer"
+ },
+ {
+  "q": "erori da eta kristala armiarma-sarea bezala dago",
+  "lang": "eu",
+  "want": "broken"
+ },
+ {
+  "q": "kontatu zerbait barre egiteko",
+  "lang": "eu",
+  "want": "chat"
+ },
+ {
+  "q": "senarra erori da eta ez du erantzuten",
+  "lang": "eu",
+  "want": "danger"
+ },
+ {
+  "q": "min handia dut bularrean eta besoan",
+  "lang": "eu",
+  "want": "danger"
+ },
+ {
+  "q": "gas usaina dago etxe osoan",
+  "lang": "eu",
+  "want": "danger"
+ },
+ {
+  "q": "umeak pila bat irentsi du",
+  "lang": "eu",
+  "want": "danger"
+ },
+ {
+  "q": "amonak arraro hitz egiten du eta ahoa okertuta dauka",
+  "lang": "eu",
+  "want": "danger"
+ },
+ {
+  "q": "sua dago sukaldean",
+  "lang": "eu",
+  "want": "danger"
  }
 ]
