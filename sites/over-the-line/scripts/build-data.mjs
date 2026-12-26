@@ -5,12 +5,14 @@
 //   node scripts/build-data.mjs [raw folder, default .raw]
 // Everything is a plain fact counted from the two sources. Nothing is typed in by hand here; the few hand-kept facts
 // (career totals of players who began before 2010, Golden Boot winners) live in scripts/known.mjs with their source.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readCsv } from './csv.mjs';
-import { forecast } from './forecast.mjs';
-import { CAREER, BOOTS } from './known.mjs';
+import { forecast, fitted } from './forecast.mjs';
+import { rounds } from './rounds.mjs';
+import { fixturesOf } from './fixtures.mjs';
+import { CAREER, BOOTS, club } from './known.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const raw = process.argv[2] || join(here, '../.raw');
@@ -19,8 +21,6 @@ const FIRST = 1992;
 const EVENTS_FROM = 2010; // the first season in which every goal has a named scorer
 const need = (ok, what) => { if (!ok) throw new Error(what); };
 
-const RENAME = { 'AFC Bournemouth': 'Bournemouth', 'Brighton & Hove Albion': 'Brighton', 'Brighton and Hove Albion': 'Brighton' };
-const club = (n) => RENAME[n] || n;
 const yearOf = (season) => +season.slice(0, 4);
 const day = (date, season) => Math.round((Date.parse(date) - Date.UTC(season, 7, 1)) / 864e5); // days since 1 August
 
@@ -186,4 +186,17 @@ const write = (f, data) => { const s = JSON.stringify(data); writeFileSync(join(
 write('league.json', { through, teams, seasons, matches, docked, champions });
 write('people.json', { through, stats: STATS, players, goals, managers, refs, refTeams, boots });
 write('forecast.json', forecast({ results, teams, club, matches, docked, now, through, goals, players }));
+
+// ---- the latest round, and a prediction for every match still to play ---------------------------------------------------
+const fixtures = fixturesOf(raw, now), file = join(out, 'predictions.json');
+const shots = new Map(readCsv(join(raw, 'nightly/match-xg.csv')).filter((r) => r.competition === 'Premier League' && +r.season === now).map((r) => [`${club(r.home)}|${club(r.away)}`, [+r.home_model_xg, +r.away_model_xg]]));
+const scorers = (f) => { // [side, name, minute, 0 goal 1 penalty 2 own goal]
+  const at = matchKey.get(`${now}|${f.h}|${f.a}`), list = []; for (let i = 0; i < goals[now].length; i += 5) if (goals[now][i] === at) list.push([goals[now][i + 2], players[goals[now][i + 3]]?.n || '', goals[now][i + 1], goals[now][i + 4]]);
+  return list.sort((x, y) => x[2] - y[2]);
+};
+const inPlay = [...new Set(fixtures.flatMap((f) => [f.h, f.a]))].sort((x, y) => teamId[x] - teamId[y]);
+const { round, predictions } = rounds({ ...fitted({ results, club, through }), fixtures, clubs: inPlay, docked: Object.fromEntries(docked.filter((d) => d[0] === now).map((d) => [teams[d[1]], d[2]])),
+  now: Date.now(), old: existsSync(file) ? JSON.parse(readFileSync(file)) : null, season: now, id: (c) => teamId[c], extra: (f) => ({ who: scorers(f), xg: shots.get(`${f.h}|${f.a}`) }) });
+write('round.json', { through, season: now, teams, ...round });
+write('predictions.json', predictions);
 console.log(`${seasons.length} seasons, ${top.length} matches, ${players.length} players, ${unnamed} goals with no scorer on record, through ${through}`);
