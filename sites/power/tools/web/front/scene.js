@@ -95,6 +95,23 @@ function ground_() { // a football ground with its floodlights
   g.userData.lamps = []; for (const x of [-1, 1]) for (const z of [-1, 1]) { const a = V(x * (w / 2 + 0.5), 0, z * (d / 2 + 0.5)); rod(g, a, a.clone().setY(2), 0.04, C.steel); box(g, 0.4, 0.26, 0.08, C.white, a.x, 1.95, a.z, 0.02); g.userData.lamps.push(a.clone().setY(2.08)); }
   return g;
 }
+// a transformer in its yard: a tank with cooling fins, and tall insulators on top. The high side is the taller three.
+function transformer(high = 1.1) {
+  const g = new Group();
+  box(g, 2.5, 0.16, 1.9, C.white, 0, 0, 0, 0.03); box(g, 1.7, 1.35, 1, C.teal, 0, 0.16, 0); box(g, 1.85, 0.12, 1.15, C.slate, 0, 1.5, 0, 0.03);
+  for (let i = 0; i < 6; i++) box(g, 0.1, 1.05, 0.34, C.teal, -0.65 + i * 0.26, 0.28, 0.62, 0.02);
+  const post = (x, z, h) => { const pts = [[0.05, 0]]; for (let y = 0.05; y < h; y += 0.13) pts.push([0.13, y], [0.06, y + 0.07]); lathe(g, [...pts, [0.05, h + 0.1], [0, h + 0.1]], C.copper, x, 1.6, z); };
+  for (const k of [-1, 0, 1]) { post(k * 0.55, -0.25, high); post(k * 0.38, 0.28, 0.35); }
+  g.userData.high = [-1, 0, 1].map((k) => V(k * 0.55, 1.7 + high, -0.25)); g.userData.low = [-1, 0, 1].map((k) => V(k * 0.38, 2.05, 0.28));
+  return g;
+}
+function gantry(w = 3, h = 3.1) { // the steel frame the lines come down on
+  const g = new Group();
+  for (const s of [-1, 1]) { rod(g, V(s * w / 2, 0, -0.18), V(s * w / 2, h, -0.05), 0.06, C.steel); rod(g, V(s * w / 2, 0, 0.18), V(s * w / 2, h, 0.05), 0.06, C.steel); for (let y = 0.5; y < h - 0.3; y += 0.6) rod(g, V(s * w / 2, y, -0.15), V(s * w / 2, y + 0.4, 0.13), 0.03, C.steel); }
+  rod(g, V(-w / 2 - 0.15, h, 0), V(w / 2 + 0.15, h, 0), 0.08, C.steel);
+  g.userData.hooks = [-1, 0, 1].map((k) => { rod(g, V(k * 0.85, h, 0), V(k * 0.85, h - 0.4, 0), 0.06, C.copper); return V(k * 0.85, h - 0.4, 0); });
+  return g;
+}
 function tree(s, m) { const g = new Group(); rod(g, V(0, 0, 0), V(0, 0.4 * s, 0), 0.06 * s, C.trunk); const a = add(g, new IcosahedronGeometry(0.42 * s, 3), m, 0, 0.8 * s, 0); a.scale.y = 1.25; return g; }
 function panels() { const g = new Group(); for (let r = 0; r < 3; r++) { const p = box(g, 2.6, 0.06, 0.62, C.panel, 0, 0, 0, 0.02); p.position.set(0, 0.42, r * 1.3); p.rotation.x = 0.55; box(g, 0.08, 0.4, 0.08, C.steel, -0.9, 0, r * 1.3); box(g, 0.08, 0.4, 0.08, C.steel, 0.9, 0, r * 1.3); } return g; }
 
@@ -131,6 +148,17 @@ Object.assign(LAYOUT, {
   run: { ...LONE, eye: { el: 0.36, az: 0, target: [0, 1.7, 0], span: 10 }, hall: [0, 0, 0.35], lands: [[0, 0.2, 4.4, 3.2]], trees: [[-3.5, 0.6, 1.1], [3.3, -0.9, 1.2]] },
 });
 
+// The path page's six stops, all to one scale, so the tower looks as tall beside the house as it is.
+const STOP = { ...LONE, size: [10, 7.4], eye: { el: 0.36, az: 0, target: [0, 1.95, 0], span: 9.6 }, lands: [[0, 0.2, 4.3, 2.8]] };
+Object.assign(LAYOUT, {
+  'stop-make': { ...STOP, eye: { ...STOP.eye, target: [-0.6, 2.35, 0], span: 11.4 }, plant: [0.5, -0.5, 0.25], lands: [[-0.5, 0, 5.2, 3.2]] },
+  'stop-up': { ...STOP, yard: { transformer: [-0.7, 0.7, 0.35, 1.2], gantry: [1.3, -0.9, 0.35] }, trees: [[-3.3, -0.3, 1.1], [3.3, 0.9, 0.9]] },
+  'stop-carry': { ...STOP, pylons: [[0, 0, 1.05]], trees: [[-2.6, 0.9, 1.2], [2.5, 1.1, 1], [3.1, 0.6, 0.8]], reach: true },
+  'stop-down': { ...STOP, yard: { transformer: [1, 0.8, -0.3, 0.8], gantry: [-1.2, -0.7, -0.3] }, trees: [[3.4, 0.4, 1], [-3.4, 1, 1.1]] },
+  'stop-deliver': { ...STOP, poles: [[-2.9, 0.9, 1.4], [0.1, 0.7, 1.45], [3.1, 0.2, 1.4]], homes: [[-1.4, -1, 0.2, 0], [1.8, -1.2, -0.15, 1]], trees: [[-3.5, -0.5, 1]] },
+  'stop-use': { ...STOP, house: [0.5, 0, -0.3], poles: [[-3, 0.8, 1.4]], trees: [[3.1, -0.8, 1.2], [3.3, 0.5, 0.8]] },
+});
+
 /** Everything in place. Returns the group, the line as points, the wind hubs, and where each part's name belongs. */
 export function build(kind) {
   const L = LAYOUT[kind], root = new Group(), put = (g, [x, z, r = 0]) => { g.position.set(x, 0, z); g.rotation.y = r; root.add(g); g.updateMatrixWorld(true); return g; };
@@ -146,6 +174,12 @@ export function build(kind) {
   if (!plantG || !home) { // a part on its own
     ARMS.forEach(([x, y], i) => between(pylons.map((p) => w(p, V(x, y, 0))), i));
     for (const h of hubs) { const r = rotor(1.75); r.position.copy(h); r.rotation.z = 0.3; root.add(r); }
+    if (L.yard) {
+      const t = put(transformer(L.yard.transformer[3]), L.yard.transformer), y = put(gantry(), L.yard.gantry);
+      t.userData.high.forEach((p, i) => string(sag(w(t, p), w(y, y.userData.hooks[i]), 0.12), 0.03, C.copper, false));
+    }
+    if (L.reach) for (const [x, y] of ARMS) for (const z of [-4.4, 4.4]) string(sag(w(pylons[0], V(x, y, 0)), w(pylons[0], V(x, y - 0.25, z)), 0.18), 0.03, C.copper, false); // wires running off both ways
+    if (!home && poles.length) for (const x of [-0.42, 0.42]) for (let k = 0; k < poles.length - 1; k++) string(sag(w(poles[k], V(x, 2.46, 0)), w(poles[k + 1], V(x, 2.46, 0)), 0.15), 0.03, C.copper, false);
     if (home) { const a = w(poles[0], V(0.42, 2.46, 0)); string(sag(a, w(home, home.userData.in), 0.2), 0.035, C.copper, false); }
     return { root, line, hubs, names: [], home: home && w(home, V(0, 1.2, 1.6)) };
   }

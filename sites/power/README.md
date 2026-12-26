@@ -32,6 +32,8 @@ The site is English only (owner, 2026-12-25: US-focused sites are). `i18n/site.j
 
 Power has its own look (owner direction, 2026-12-21): Archivo (wide, bold) for headings, IBM Plex Sans for text, tables, labels and inputs, thin rules instead of boxes, tabular numerals, four fixed colours for the four parts of a price. All of it is in `public/site.css`. Sizes stay on the shared type scale and spacing on the shared tokens, so the repo's foundation checks still apply. The two typefaces are self-hosted in `public/fonts/` with their licence texts. The shared header and footer blocks are filled by `npm run sync-ds` at the repo root.
 
+`public/js/volts.js` (the path, `/grid/`) and `public/js/keep.js` (the balance, `/keep/`) tell their story one step at a time with Next and Back. The path's six pictures are drawn by `tools/web/front/render.mjs` (`stop-make` to `stop-use`) like the front page's.
+
 ## The 3D machine pages
 
 `/how/gas-simple-cycle/`, `/how/gas-combined-cycle/`, `/how/nuclear/`, `/how/hydro/`, `/how/wind/`, `/how/solar/` and `/how/battery/` each show a plant, drawn live with three.js (MIT, built into `public/3d/`, licence beside it). The picture stays on screen while the story scrolls: the camera moves to each part, covers lift, and the machine comes apart. A word with a dotted underline lights its part. Dragging turns the machine, pointing at a part names it, and pressing a part goes to its step.
