@@ -54,6 +54,11 @@ button:disabled{opacity:.5;cursor:default}
   .top>.stage{grid-column:2;grid-row:1 / -1;align-self:stretch;display:grid;align-items:center;margin-block:calc(-1 * var(--f-s6));margin-left:0;padding-left:0}
   .lead-art{max-height:26rem}
 }
+/* The controls the script turns on keep their place while it loads, so nothing below them jumps. Without script they stay gone. */
+@media (scripting:enabled){
+  .players[hidden]{display:flex!important;visibility:hidden}
+  .settings-entry[hidden],#pick-next[hidden],#pick-info[hidden]{display:inline-flex!important;visibility:hidden}
+}
 /* players: the one quick filter. The chosen one is filled, the rest are plain words. */
 .players{display:flex;flex-wrap:wrap;align-items:center;gap:var(--f-s1);margin-top:var(--f-s4)}
 .players-label{flex-basis:100%;font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}

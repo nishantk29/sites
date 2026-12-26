@@ -94,3 +94,8 @@ test('each section stands on its own colour and says how much it holds (owner, 2
   for (const id of ['pick', 'party', 'cards', 'daily', 'action']) assert.equal(css.split(`--sec-${id}:#`).length - 1, 3, id);
   assert.match(idx, /data-shelf="party"[\s\S]*?class="shelf-count">\d+ games</);
 });
+
+test('the controls the script turns on keep their place while it loads, so the page does not jump', () => {
+  assert.match(css, /@media \(scripting:enabled\)\{[\s\S]*?\.players\[hidden\]\{display:flex!important;visibility:hidden\}/);
+  assert.match(css, /#pick-next\[hidden\],#pick-info\[hidden\]\{display:inline-flex!important;visibility:hidden\}/);
+});
