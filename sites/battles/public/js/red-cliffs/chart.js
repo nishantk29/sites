@@ -19,6 +19,6 @@ export function mountChart(player) {
   path('river', river()); const marks = UNITS.map((u) => ({ id: u.id, p: path(`mark mark--${u.kind === 'fireship' ? 'fire' : u.side}`, '') })); let last = NaN, drawn = NaN;
   (function follow() {
     requestAnimationFrame(follow); const { t } = player; if (t === last) return; last = t; const { where: words, at } = standing(t); say(where, words); here.setAttribute('transform', `translate(${round(at[0])} ${round(at[1])})`);
-    if (Math.abs(t - drawn) < 0.2 || !svg.getClientRects().length) return; drawn = t; for (const { id, p } of marks) p.setAttribute('d', dotsAt(id, t).map(([x, z]) => `M${x} ${z}h0`).join(''));
+    if (Math.abs(t - drawn) < 0.2) return; drawn = t; if (!svg.getClientRects().length) return; for (const { id, p } of marks) p.setAttribute('d', dotsAt(id, t).map(([x, z]) => `M${x} ${z}h0`).join(''));
   })();
 }

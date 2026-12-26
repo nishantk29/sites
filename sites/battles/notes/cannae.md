@@ -10,6 +10,8 @@ The old view from a few metres up, with one figure for 200 men, is gone; a small
 - `scene.js`: the kit the pictures are arranged with (`man`, `ranks`, `put`, `dust`, `volley`, `strew`, `tread`, `water`, `hill`) and the order of
   painting. `props.js`: everything carved that does not breathe, and the ranks far off, a row at a time.
 - `crew.js`: people and horses, their clothes and what they hold. `drill.js`: what they do, as poses on the clock.
+  To change what a man does part way, give him `next` ([[second, job], ...]), not a job that depends on the clock: `moveMan` then
+  takes him through one pose that suits both. Things that appear part way fall into place (`lost`) and dust begins little by little (`grow`).
 - `tesserae.js`: the mosaic. `daylight.js`: morning, noon, dust, evening. `stuff.js`: the numbers of the materials.
 - `chart.js`: the line that says where the reader stands, and the plan. `main.js`: the player and the close-up.
 - The close-up (`pocket.js`, `lay.js`, 56 to 72) is the floor that lays itself again, from the first version. Its ring is laid from 55 to 71.
