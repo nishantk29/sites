@@ -414,7 +414,7 @@ a {
 .search .nk-search__input:focus-visible {
   background-color: var(--milk);
   color: var(--on-milk);
-  box-shadow: 0 0 0 3px var(--enamel), var(--glow);
+  box-shadow: inset 0 0 0 3px var(--enamel), var(--glow); /* inset, so the field ends where the page's text does */
 }
 .search .nk-search__input::placeholder {
   color: #5c5140;
@@ -470,7 +470,7 @@ a {
 /* ---------- bands: a full width of colour, with the picture leading ---------- */
 .band {
   position: relative;
-  padding-bottom: var(--s7);
+  padding-bottom: var(--s6);
 }
 .hero {
   display: grid;
@@ -580,20 +580,13 @@ a {
 .below {
   display: grid;
   gap: var(--s7);
-  padding-top: var(--s4);
 }
 .below:empty {
   display: none;
 }
-.home-results .band {
-  padding-bottom: var(--s5);
-}
 .home-results .hero {
   grid-template-columns: minmax(0, 1fr);
   justify-items: start;
-}
-.home-results .below {
-  padding-top: var(--s5);
 }
 .your-setup {
   display: flex;
@@ -609,6 +602,16 @@ a {
   min-height: var(--tap);
   color: var(--ink);
   font-weight: 600;
+}
+/* On a phone the way to change them stands at the end of the lines it changes, not on a line of its own. */
+@media (max-width: 39.99rem) {
+  .your-setup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .your-setup a {
+    grid-area: 1 / 2 / span 2;
+  }
 }
 .setup-services {
   display: inline-flex;
@@ -729,7 +732,13 @@ kbd {
 /* Posters hang in the same red frames as the sign, with its light round them. */
 .card-title .poster,
 .title-art .poster {
-  box-shadow: 0 0 0 5px var(--enamel), var(--glow);
+  margin: var(--frame-w);
+  box-shadow: 0 0 0 var(--frame-w) var(--enamel), var(--glow);
+}
+/* The frame, not the picture in it, lines up with the page's edges. */
+.card-title,
+.title-art {
+  --frame-w: 5px;
 }
 .poster img,
 .poster .art {
@@ -813,7 +822,7 @@ kbd {
   border-radius: var(--r-poster);
 }
 .card-title .poster {
-  margin-bottom: var(--s2);
+  margin-bottom: calc(var(--s2) + var(--frame-w));
   transition: transform 200ms var(--ease-out);
 }
 @media (hover: hover) {
@@ -930,6 +939,9 @@ kbd {
   cursor: pointer;
   transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), box-shadow 240ms var(--ease-out);
 }
+.tile-blank {
+  cursor: default;
+}
 .tile-input {
   position: absolute;
   inset: 0;
@@ -985,10 +997,18 @@ kbd {
     grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
   }
 }
-@media (min-width: 30rem) {
-  .tiles-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Two to a row on a phone: an odd one out takes the whole row instead of leaving a hole beside it. */
+@media (max-width: 29.99rem) {
+  .tiles-radio:not(.tiles-3) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
+}
+/* Automatic has a line of its own, with Light and Dark side by side under it. */
+.tiles-3 > :first-child {
+  grid-column: 1 / -1;
+}
+.tiles.tiles-3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* ---------- first run ---------- */
@@ -1010,6 +1030,9 @@ kbd {
   padding-top: var(--s7);
 }
 @media (max-width: 55.99rem) {
+  .sign + .hero {
+    padding-top: var(--s4);
+  }
   .setup-services-q {
     padding-top: var(--s4);
   }
@@ -1080,7 +1103,8 @@ kbd {
   bottom: 0;
   z-index: 5;
   padding-bottom: env(safe-area-inset-bottom);
-  background: var(--tint);
+  background: var(--tint) var(--wall) 0 0 / 44px 8px;
+  box-shadow: 0 -1px var(--case-rim);
   /* Chrome skips the part of the sign's canvas hidden by a solid bar over its foot, and drops that strip from the wrong end: the
      top of the sign goes missing. A bar that is not quite solid hides nothing, so the whole canvas is drawn. */
   opacity: 0.999;
@@ -1093,6 +1117,7 @@ kbd {
 }
 .setup-actions > .nk-btn--primary {
   flex: 1 1 auto;
+  max-width: 26rem;
 }
 .setup-actions > .nk-btn--secondary {
   background: var(--fill);
@@ -1169,7 +1194,7 @@ kbd {
   padding-bottom: var(--s3);
 }
 .title-band {
-  padding-bottom: var(--s6);
+  padding-bottom: var(--s4);
 }
 .title-more {
   display: grid;
@@ -1278,6 +1303,9 @@ kbd {
   line-height: 1.2;
   white-space: normal;
   text-align: left;
+}
+.watch-via {
+  display: inline-block; /* the country stays in one piece when the button takes two lines */
 }
 .watch-cta .icon {
   fill: currentColor;
@@ -1500,9 +1528,9 @@ kbd {
   color: var(--ink-3);
 }
 .cc-chips {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr));
-  gap: var(--s1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -1510,11 +1538,9 @@ kbd {
 .cc {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--s1);
-  width: 100%;
+  gap: var(--s2);
   min-height: var(--control-h);
-  padding: 0 var(--s1);
+  padding: 0 var(--s3);
   border: 0;
   border-radius: 8px;
   background: var(--fill);
@@ -1574,6 +1600,7 @@ dialog.sheet::backdrop {
   background: var(--surface);
 }
 .sheet-title {
+  outline: none;
   flex: 1;
   min-width: 0;
   font-size: var(--nk-fs-lead);
@@ -1739,6 +1766,18 @@ dialog.sheet::backdrop {
 .nk-textpage,
 .nk-textpage .nk-textpage__section {
   border: 0;
+}
+/* The wall steps back where there is a lot to read. */
+body:has(.settings, .nk-textpage) {
+  background: color-mix(in srgb, var(--tint) 60%, transparent);
+}
+/* A link in a sentence keeps its tap height without pushing the lines apart. */
+.nk-textpage .tips a {
+  display: inline;
+  padding-block: var(--s3);
+}
+.nk-textpage .nk-notfound__list {
+  padding: 0;
 }
 .steps h3 {
   font-size: var(--nk-fs-body);
