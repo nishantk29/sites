@@ -2592,6 +2592,15 @@
       "check": "sites/over-the-line/test/rounds.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-290",
+      "rule": "Game Night's front page: each section stands on its own colour, says how much it holds, and facts never leave one alone on a line",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "games/hub/test/shelf.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
