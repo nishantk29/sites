@@ -17,6 +17,7 @@ import { VIEWS } from './views.js';
 import { PAINTED, paintGround, paintNames } from './paint.js';
 import { chance, clamp, ease } from './tools.js';
 import * as S from './shaders.js';
+import { finely } from '../engine/finely.js';
 import { room } from '../engine/room.js';
 
 const PER = 16; // numbers for each thing drawn: place and turn, size tilt phase stride, two colours each with a spare
@@ -194,14 +195,6 @@ export function create(canvas, army) {
   const colour = texture(gl.LINEAR), form = texture(gl.LINEAR), depth = texture(gl.NEAREST), target = gl.createFramebuffer();
   const old = texture(gl.LINEAR), oldTarget = gl.createFramebuffer();
   let tw = 0, th = 0, unit = 1, pw = 0, ph = 0, oldFor = 0;
-  // The scene is drawn at the screen's own size, and at less on a device that cannot keep up. The plaster stays sharp.
-  let share = 1, slow = 0, before = 0, least = 0.5;
-  function pace() {
-    const at = performance.now(), gap = at - before;
-    before = at;
-    slow = gap > 40 && gap < 1500 ? slow + Math.min(gap, 200) : Math.max(0, slow - 80);
-    if (slow > 1200) { share = Math.max(least, share - 0.25); slow = 0; }
-  }
   function age() {
     const { wide } = room(canvas);
     if (canvas.width === pw && canvas.height === ph && wide === oldFor) return;
@@ -213,9 +206,11 @@ export function create(canvas, army) {
     gl.useProgram(plaster.p); gl.uniform2f(plaster.at.uWall, wide, (wide * ph) / pw);
     gl.bindVertexArray(wallVao); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  function size() {
-    const point = canvas.width / Math.max(1, room(canvas).wide), over = point < 1.5 ? 1.5 : 1, boost = over * share;
-    least = Math.min(1, Math.max(0.5, 1 / (point * over))); // never less than one dot for each screen point
+  // The scene is drawn at the screen's own size, and at less on a device that cannot keep up, but never less than one dot for
+  // each screen point. The plaster stays sharp.
+  const share = finely();
+  function size(gap) {
+    const point = canvas.width / Math.max(1, room(canvas).wide), over = point < 1.5 ? 1.5 : 1, boost = over * share(gap, Math.min(1, Math.max(0.5, 1 / (point * over))));
     const w = Math.round(canvas.width * boost), h = Math.round(canvas.height * boost);
     if (w === tw && h === th) return;
     tw = w; th = h; unit = point * boost;
@@ -250,10 +245,10 @@ export function create(canvas, army) {
     return far > (sea ? 55 : 34) ? null : far > 9 ? Math.max(over, stood[1] + far * 0.05) : over;
   }
   const scene = { draw, nameHeight };
-  function draw({ t, clock: now, viewProj, eye, cam }) {
+  function draw({ t, clock: now, viewProj, eye, cam, gap }) {
     if (gl.isContextLost()) return;
     clock = now; view = viewProj; wideness = canvas.height / canvas.width; tallness = room(canvas).tall || 340;
-    pace(); size(); age();
+    size(gap); age();
     const night = nightAt(t), warm = warmAt(t), low = clamp(1 - (eye[1] - 9) / 22);
     carved = waiting = false; cn = 0; fires = [];
     for (const b of moving) b.n = 0;
