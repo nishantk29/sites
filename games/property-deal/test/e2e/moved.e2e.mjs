@@ -34,7 +34,7 @@ for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
 
     // the new address is not up yet: the old one plays on
     await page.goto(`${OLD}/`);
-    await press('Start a game');
+    await press('Pass the phone, or change level');
     await press('Pass the phone');
     await press('Deal the cards');
     for (let turn = 0; turn < 4; turn += 1) { await press('show my cards'); await press('End my turn'); if (await page.locator('.pd-counter').count()) break; }
