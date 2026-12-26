@@ -1,0 +1,82 @@
+// The layout check on every change (owner ask 2026-12-26): each changed app is started with `wrangler dev --local` and its
+// pages are opened by scripts/layout-check.mjs on an iPhone (Safari's bars showing) and then a laptop, in WebKit and
+// Chromium. A finding that is not in scripts/layout-known.json fails the run. So does a listed finding that is gone:
+// the list only shrinks.
+//   PW_DIR=<dir with playwright> node scripts/layout-ci.mjs [--out DIR] games/<name> sites/<name> [...]
+// Pages per app: scripts/impeccable-pages.json for sites, / and /help for games. SHARD=i/n takes every n-th app.
+import fs from 'node:fs';
+import net from 'node:net';
+import path from 'node:path';
+import { execFileSync, spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const readJson = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+
+export const pagesFor = (app, listed = readJson('scripts/impeccable-pages.json')) => listed[app] || (app.startsWith('games/') ? ['/', '/help'] : ['/']);
+
+// One key per fault: the page, the kind and the element. Sizes and counts differ between engines, so numbers become N.
+export const keyOf = (page, kind, what) => `${page} | ${kind} | ${what.replace(/\d+(\.\d+)?/g, 'N')}`;
+
+export function compare(found, known) {
+  return { fresh: found.filter((k) => !known.includes(k)), gone: known.filter((k) => !found.includes(k)) };
+}
+
+const freePort = () => new Promise((r) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); });
+
+async function startApp(app) {
+  const cwd = path.join(ROOT, app);
+  if (readJson(`${app}/package.json`).scripts?.build) execFileSync('npm', ['run', 'build'], { cwd, stdio: 'ignore' });
+  const port = await freePort();
+  const child = spawn('npx', ['wrangler', 'dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(await freePort())], { cwd, stdio: 'ignore', detached: true });
+  const stop = () => { try { process.kill(-child.pid); } catch {} };
+  let exited = false;
+  child.on('exit', () => { exited = true; });
+  const base = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 160 && !exited; i++) {
+    try { await fetch(`${base}/`); return { base, stop }; } catch { await new Promise((r) => setTimeout(r, 500)); }
+  }
+  stop();
+  throw new Error(`${app}: wrangler dev did not start`);
+}
+
+async function findings(app, out) {
+  const { base, stop } = await startApp(app);
+  const json = path.join(out, 'findings.json');
+  try {
+    // The iPhone is the deciding view, so it goes first.
+    execFileSync(process.execPath, [path.join(ROOT, 'scripts/layout-check.mjs'), '--out', out, '--json', json, '--no-sheets',
+      '--engines', 'webkit,chromium', '--schemes', 'light', '--sizes', 'phone,laptop', ...pagesFor(app).map((p) => base + p)], { stdio: 'inherit' });
+  } finally { stop(); }
+  const rows = JSON.parse(fs.readFileSync(json, 'utf8'));
+  return rows.map(([url, kind, what, where]) => ({ key: keyOf(url.slice(base.length), kind, what), what, where }));
+}
+
+async function main(args) {
+  const i = args.indexOf('--out');
+  const out = path.resolve(i < 0 ? 'layout-shots' : args.splice(i, 2)[1]);
+  const [shard, shards] = (process.env.SHARD || '0/1').split('/').map(Number);
+  const apps = args.filter((a) => fs.existsSync(path.join(ROOT, a, 'wrangler.jsonc'))).filter((_, n) => n % shards === shard);
+  const known = readJson('scripts/layout-known.json').apps;
+  let failed = 0;
+  for (const app of apps) {
+    console.log(`\n== ${app}`);
+    const dir = path.join(out, app.replace('/', '-'));
+    fs.mkdirSync(dir, { recursive: true });
+    let found;
+    try { found = await findings(app, dir); } catch (e) { console.log(`::error title=Layout::${app}: ${e.message.split('\n')[0]}`); failed++; continue; }
+    const { fresh, gone } = compare([...new Set(found.map((f) => f.key))], known[app] || []);
+    for (const key of fresh) {
+      const f = found.find((x) => x.key === key);
+      console.log(`::error title=Layout ${app}::${key} (${f.what}; ${f.where.join(', ')})`);
+    }
+    for (const key of gone) console.log(`::error title=Layout ${app}::fixed but still listed, remove it from scripts/layout-known.json: ${key}`);
+    // The lines to paste into the list, printed so a run's log is enough.
+    if (fresh.length || gone.length) console.log(`LAYOUT-FOUND ${JSON.stringify({ app, keys: [...new Set(found.map((f) => f.key))].sort() })}`);
+    failed += fresh.length + gone.length;
+  }
+  if (failed) console.log(`\n${failed} layout problem(s). The full-size iPhone pictures are in the layout-* artifact: open them.`);
+  return failed ? 1 : 0;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) process.exit(await main(process.argv.slice(2)));

@@ -1,0 +1,8 @@
+{
+  "rule": "A fix to one site ships alone; fixes to shared files ship together, one group open at a time",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": null,
+  "status": "manual",
+  "note": ""
+}

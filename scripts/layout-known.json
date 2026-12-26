@@ -1,0 +1,274 @@
+{
+ "about": "Layout faults that were already there when the check began (scripts/layout-ci.mjs). This list only shrinks.",
+ "apps": {
+  "games/arcade": [
+   "/ | control too small | button.ar-tile__go \"Breakwall\" NxN",
+   "/ | control too small | button.ar-tile__go \"Coil\" NxN",
+   "/ | control too small | button.ar-tile__go \"Dash Hollow\" NxN",
+   "/ | control too small | button.ar-tile__go \"Dropline\" NxN",
+   "/ | control too small | button.ar-tile__go \"Rally\" NxN",
+   "/ | control too small | button.ar-tile__go \"Stackfall\" NxN",
+   "/ | control too small | button.ar-tile__go \"Starfall\" NxN",
+   "/ | control too small | button.ar-tile__go \"Tilefit\" NxN",
+   "/ | control too small | button.ar-tile__go \"Volley\" NxN",
+   "/ | one word on the last line | p.ar-tile__tag \"A paddle duel with the computer.\" (\"computer.\")",
+   "/ | one word on the last line | p.ar-tile__tag \"Break the wall, catch the power-ups.\" (\"power-ups.\")",
+   "/ | one word on the last line | p.ar-tile__tag \"Fit the shapes. Clear the lines.\" (\"lines.\")",
+   "/ | one word on the last line | p.ar-tile__tag \"Hold the lane. Beat the boss.\" (\"boss.\")",
+   "/ | picture and words do not line up | ul.ar-grid \"Breakwall Break the wall, catch the powe\" starts Npx from the edge of the picture above it",
+   "/help | one word on the last line | li \"Breakwall: slide the paddle, keep the ba\" (\"capsules.\")",
+   "/help | one word on the last line | li \"Rally: a paddle duel with the computer, \" (\"it.\")",
+   "/help | one word on the last line | p.f-textpage__lede \"Pick a game and a level, and play. Every\" (\"visit.\")"
+  ],
+  "games/beeswax": [
+   "/help | one word on the last line | li \"Controller: stick or pad to turn, Start \" (\"pause.\")",
+   "/help | one word on the last line | li \"If an exhibit touches you, you end up in\" (\"all.\")",
+   "/help | one word on the last line | li \"Pick up a dust sheet and the next exhibi\" (\"seconds.\")",
+   "/help | one word on the last line | li \"The cat sits still until you cross its l\" (\"sight.\")",
+   "/help | one word on the last line | li \"The wax pot can’t hurt you, but it leave\" (\"on.\")",
+   "/help | one word on the last line | li \"When half the floor shines, something le\" (\"again.\")",
+   "/help | one word on the last line | summary \"What are the three marks beside each flo\" (\"floor?\")",
+   "/help | one word on the last line | summary \"What if the Host’s phone goes to sleep?\" (\"sleep?\")"
+  ],
+  "games/bluff-dice": [
+   "/help | one word on the last line | li \"If the table has fewer than the bid, the\" (\"one.\")",
+   "/help | one word on the last line | p.f-textpage__lede \"Be the last player with dice left. For N\" (\"players.\")"
+  ],
+  "games/brass-wallet": [
+   "/help | one word on the last line | summary \"What if someone taps the wrong thing?\" (\"thing?\")"
+  ],
+  "games/clue-board": [
+   "/help | one word on the last line | li \"Answer the top rung and your whole pot i\" (\"doubled.\")",
+   "/help | one word on the last line | li \"On your turn, pick a ladder. The Host re\" (\"loud.\")",
+   "/help | one word on the last line | li \"One person is the Host. The Host taps Ho\" (\"play.\")"
+  ],
+  "games/code-breaker": [
+   "/help | one word on the last line | li \"Swap just two cars and send again. How t\" (\"two.\")",
+   "/help | one word on the last line | li \"The counts never say which car is which.\" (\"out.\")",
+   "/help | one word on the last line | li \"Under each sent train you can see how ma\" (\"learned.\")"
+  ],
+  "games/council-night": [
+   "/ | odd heading break | hN.f-hN \"The Gilded Chamber\""
+  ],
+  "games/cribbage": [
+   "/help | one word on the last line | li \"The first player to reach N wins at on\" (\"count.\")",
+   "/help | one word on the last line | li \"The show: each player's four cards count\" (\"nobs\").\")"
+  ],
+  "games/early-round": [
+   "/help | one word on the last line | li \"Controller: stick to steer, A to slide, \" (\"pause.\")",
+   "/help | one word on the last line | summary \"What are the three marks beside each tra\" (\"track?\")",
+   "/help | one word on the last line | summary \"What if someone loses their connection?\" (\"connection?\")"
+  ],
+  "games/eights-wild": [
+   "/help | one word on the last line | li \"An eight is wild. Play it on anything, t\" (\"follow.\")"
+  ],
+  "games/four-groups": [
+   "/help | one word on the last line | p \"Tab to the words, use the arrow keys to \" (\"Enter.\")"
+  ],
+  "games/front-room": [
+   "/help | one word on the last line | li \"A statement goes up, such as \"I have eat\" (\"secret.\")",
+   "/help | one word on the last line | li \"All the endings go up without names. Pic\" (\"own.\")",
+   "/help | one word on the last line | li \"The artist scores the average of what th\" (\"pays.\")",
+   "/help | one word on the last line | li \"Your phone gives you something to draw. \" (\"once.\")"
+  ],
+  "games/gin-rummy": [
+   "/help | one word on the last line | li \"If the knocker has less deadwood, they s\" (\"N.\")",
+   "/help | one word on the last line | li \"On your turn, draw the top card of the s\" (\"back.\")",
+   "/help | one word on the last line | li \"Two players, ten cards each. The next ca\" (\"stock.\")"
+  ],
+  "games/hearts": [
+   "/help | one word on the last line | li \"Before play, each player passes three ca\" (\"repeats.\")",
+   "/help | one word on the last line | li \"Shooting the moon: take every heart and \" (\"N.\")",
+   "/help | one word on the last line | li \"Whoever holds the N of clubs leads it. A\" (\"next.\")",
+   "/help | one word on the last line | li \"You cannot lead a heart until a heart ha\" (\"hearts.\")"
+  ],
+  "games/hub": [
+   "/help | one word on the last line | li \"Tap how many people are playing, and the\" (\"page.\")",
+   "/help | one word on the last line | p.f-textpage__lede \"Pick a game and play it with the people \" (\"phone.\")",
+   "/help | one word on the last line | summary \"Can I add Game Night to my home screen?\" (\"screen?\")"
+  ],
+  "games/imposter-night": [
+   "/help | one word on the last line | li \"Each player looks at their role in priva\" (\"category.\")"
+  ],
+  "games/last-letter": [
+   "/help | one word on the last line | summary \"Can I change the settings during a game?\" (\"game?\")",
+   "/help | one word on the last line | summary \"Can someone who is out challenge a word?\" (\"word?\")"
+  ],
+  "games/lines-down": [
+   "/help | one word on the last line | li \"Keyboard: arrow keys or A and D to run, \" (\"pause.\")",
+   "/help | one word on the last line | li \"Washing lines throw you into the air. Ho\" (\"higher.\")",
+   "/help | one word on the last line | summary \"What are the glass shapes along the top?\" (\"top?\")"
+  ],
+  "games/number-path": [
+   "/help | one word on the last line | li \"A thick bar is a wall. The path cannot c\" (\"it.\")",
+   "/help | one word on the last line | p \"Drag from the end of your path, or tap t\" (\"Backspace.\")",
+   "/help | one word on the last line | p \"Every puzzle has exactly one solution. T\" (\"puzzle.\")",
+   "/help | one word on the last line | p.f-textpage__lede \"Draw one path over every square, steppin\" (\"again.\")"
+  ],
+  "games/odd-card": [
+   "/help | one word on the last line | li \"Play on everyone’s phones. Everyone join\" (\"round.\")",
+   "/help | one word on the last line | li \"Play on one phone. Pass one phone around\" (\"turn.\")",
+   "/help | one word on the last line | p \"Scores carry over between rounds. The Ho\" (\"round.\")",
+   "/help | one word on the last line | p \"The category is Food and the word is Piz\" (\"N.\")"
+  ],
+  "games/on-the-hour": [
+   "/help | one word on the last line | li \"Hold Tuck going downhill to gather speed\" (\"bottom.\")",
+   "/help | one word on the last line | li \"Keyboard: Space or the up arrow to jump,\" (\"pause.\")",
+   "/help | one word on the last line | li \"The watch counts down in seconds. Every \" (\"second.\")"
+  ],
+  "games/right-of-way": [
+   "/help | one word on the last line | li \"On a phone, slide your left thumb to ste\" (\"WASD.\")",
+   "/help | one word on the last line | p \"For example, a car ahead is going slower\" (\"back.\")"
+  ],
+  "games/slack-tide": [
+   "/help | one word on the last line | li \"A full row holding all five kinds: N mor\" (\"points.\")",
+   "/help | one word on the last line | li \"Kelp: each unbroken stack scores by its \" (\"N.\")",
+   "/help | one word on the last line | li \"Starfish: N point for each different kin\" (\"starfish.\")",
+   "/help | one word on the last line | li \"Three currents carry creatures. Take the\" (\"current.\")",
+   "/help | one word on the last line | p \"On a TV: open Slack Tide on the TV and c\" (\"Start.\")",
+   "/help | one word on the last line | p \"On one screen: choose Play on this scree\" (\"offline.\")",
+   "/help | one word on the last line | p.f-textpage__lede \"Take creatures from the tide, let them s\" (\"points.\")"
+  ],
+  "games/spades": [
+   "/help | one word on the last line | p \"Pick Easy, Medium or Hard on the setup s\" (\"offline.\")"
+  ],
+  "games/table-tools": [
+   "/help | one word on the last line | p.f-textpage__lede \"Three tools for a real table, on one pho\" (\"them.\")"
+  ],
+  "games/wards": [
+   "/help | one word on the last line | li \"Controller: the left stick to walk, A fo\" (\"pause.\")",
+   "/help | one word on the last line | li \"Every lock hides three keys with labels.\" (\"find.\")",
+   "/help | one word on the last line | li \"Phone or tablet: put your thumb anywhere\" (\"right.\")",
+   "/help | one word on the last line | li \"You have five brass pins. A blow costs o\" (\"behind.\")"
+  ],
+  "games/waystone": [
+   "/ | one word on the last line | span \"Lay it on a waystone\" (\"waystone\")",
+   "/help | one word on the last line | li \"Two to four players. Three waystones sta\" (\"pocket.\")",
+   "/help | one word on the last line | summary \"What do the numbers on a waystone mean?\" (\"mean?\")",
+   "/help | one word on the last line | summary \"What happens when the stones run out?\" (\"out?\")"
+  ],
+  "games/whodunit-grid": [
+   "/help | one word on the last line | li \"Put everyone in a room, then accuse the \" (\"liar.\")",
+   "/help | one word on the last line | p \"Every puzzle has exactly one answer. The\" (\"puzzle.\")",
+   "/help | one word on the last line | p \"Tap a person, then tap a room. Tap a roo\" (\"ticks.\")"
+  ],
+  "games/word-ladder": [
+   "/help | one word on the last line | li \"Each word has four letters. The ladder s\" (\"last.\")",
+   "/help | one word on the last line | li \"You cannot repeat a word on the same lad\" (\"ladder.\")"
+  ],
+  "sites/battles": [
+   "/ | one word on the last line | span.line__place \"United States. Hand-coloured lithograph\" (\"lithograph\")"
+  ],
+  "sites/manuals": [
+   "/ | one word on the last line | span.types__name \"Home and cleaning\" (\"cleaning\")",
+   "/ | one word on the last line | span.types__name \"Phones and wearables\" (\"wearables\")",
+   "/ | one word on the last line | span.types__name \"Tools and garden\" (\"garden\")",
+   "/m/pioneer-dj/ddj-flx4 | one word on the last line | hN \"Pioneer DJ DDJ-FLXN\" (\"DDJ-FLXN\")",
+   "/m/pioneer-dj/ddj-flx4 | one word on the last line | span \"Pioneer DJ support page for DDJ-FLXN\" (\"DDJ-FLXN\")"
+  ],
+  "sites/nyc-trains": [
+   "/learn/history | number split from its unit | p \"The city bought the IRT and the BMT for \" (\"$N\" / \"million\")",
+   "/learn/history | one word on the last line | a \"New York City Transit Authority, annual \" (\"N-N\")",
+   "/learn/stations/ | one word on the last line | span \"N St-Penn Station\" (\"Station\")",
+   "/learn/stations/avenue-x | control too small | a \"RN\" NxN",
+   "/learn/stations/avenue-x | number split from its unit | p \"Avenue X opened at noon on May N, N,\" (\"May\" / \"N,\")",
+   "/learn/stations/times-sq | control too small | a \"RN\" NxN",
+   "/learn/stations/times-sq | control too small | a \"RNA\" NxN",
+   "/learn/stations/times-sq | one word on the last line | p \"For decades the shuttle squeezed people \" (\"access.\")"
+  ],
+  "sites/phone-help": [
+   "/ | one word on the last line | div \"Your phone works again.\" (\"again.\")",
+   "/ | one word on the last line | span.name \"I forgot my Google password\" (\"password\")"
+  ],
+  "sites/power": [
+   "/cost/ | one word on the last line | th \"Combined cycle (CCGT)\" (\"(CCGT)\")",
+   "/cost/ | one word on the last line | th \"N-hour battery storage\" (\"storage\")",
+   "/cost/ | one word on the last line | th \"New nuclear (large light water reactor)\" (\"reactor)\")",
+   "/grid/ | control too small | a \"Try it with the voltage slider\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"One panel\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"backing with a junction box\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"clear film\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"frame\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"glass\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"inverter\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"lines\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"panels\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"rows of panels\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"silicon cells\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"transformer\" NxN",
+   "/how/solar/ | control too small | button.gt-term \"wire\" NxN",
+   "/keep/ | one word on the last line | hN \"Someone is always watching\" (\"watching\")",
+   "/keep/dispatch/ | one word on the last line | p \"In a real market the price can drop unde\" (\"market.\")",
+   "/keep/dispatch/ | one word on the last line | p.disp__say \"At N pm, the last plant in is an oil tur\" (\"megawatt-hour.\")",
+   "/run/ | one word on the last line | hN.dash__title \"Who is in charge?\" (\"charge?\")"
+  ],
+  "sites/promise-tracker": [
+   "/ | control too small | a \"Laws\" NxN",
+   "/about/ | control too small | a \"Laws\" NxN",
+   "/credits/ | control too small | a \"Laws\" NxN",
+   "/government/budget/ | control too small | a \"A stronger fiscal framework for New York\" NxN",
+   "/government/budget/ | control too small | a \"About the Financial Control Board\" NxN",
+   "/government/budget/ | control too small | a \"City Charter, section N: borough presi\" NxN",
+   "/government/budget/ | control too small | a \"City Charter, section N: the prelimina\" NxN",
+   "/government/budget/ | control too small | a \"City Charter, sections N and N: adop\" NxN",
+   "/government/budget/ | control too small | a \"Comptroller’s letter with the fiscal N\" NxN",
+   "/government/budget/ | control too small | a \"How a law or rule gets made\" NxN",
+   "/government/budget/ | control too small | a \"IBO explains: the process for setting pr\" NxN",
+   "/government/budget/ | control too small | a \"Inside the New York City budget process\" NxN",
+   "/government/budget/ | control too small | a \"Laws\" NxN",
+   "/government/budget/ | control too small | a \"Mayor Mamdani and Speaker Menin reach ha\" NxN",
+   "/government/budget/ | control too small | a \"N\" NxN",
+   "/government/budget/ | control too small | a \"Understanding New York City’s budget\" NxN",
+   "/government/council/ | control too small | a \"Bill drafting manual\" NxN",
+   "/government/council/ | control too small | a \"City Charter, section N: term limits\" NxN",
+   "/government/council/ | control too small | a \"City Charter, section N: who makes up t\" NxN",
+   "/government/council/ | control too small | a \"Green Book N\" NxN",
+   "/government/council/ | control too small | a \"Laws\" NxN",
+   "/government/council/ | control too small | a \"Legislation and the legislative process\" NxN",
+   "/government/council/ | control too small | a \"N\" NxN",
+   "/government/council/ | control too small | a \"The budget\" NxN",
+   "/government/council/ | control too small | a \"Understanding New York City’s budget\" NxN",
+   "/policies/climate/ | control too small | a \"A $N million cloudburst project\" NxN",
+   "/policies/climate/ | control too small | a \"A $N minimum wage\" NxN",
+   "/policies/climate/ | control too small | a \"Co-op residents rally against unfunded m\" NxN",
+   "/policies/climate/ | control too small | a \"Commission adopts Con Edison steam rate \" NxN",
+   "/policies/climate/ | control too small | a \"Executive Order N on worker heat\" NxN",
+   "/policies/climate/ | control too small | a \"Groundbreaking on coastal flood protecti\" NxN",
+   "/policies/climate/ | control too small | a \"Laws\" NxN",
+   "/policies/climate/ | control too small | a \"Mayor’s Management Report, fiscal N: \" NxN",
+   "/policies/climate/ | control too small | a \"N\" NxN",
+   "/policies/climate/ | control too small | a \"N% of large buildings meet climate emis\" NxN",
+   "/policies/climate/ | control too small | a \"NYCHA N annual plan summary\" NxN",
+   "/policies/free-buses/ | control too small | a \"Fare-free bus pilot: one-year evaluation\" NxN",
+   "/policies/free-buses/ | control too small | a \"Laws\" NxN",
+   "/policies/free-buses/ | control too small | a \"MTA boss Lieber still not sold on free b\" NxN",
+   "/policies/free-buses/ | control too small | a \"Make buses faster\" NxN",
+   "/policies/free-buses/ | control too small | a \"Mayor Mamdani calls to tax the rich to c\" NxN",
+   "/policies/free-buses/ | control too small | a \"More Aboard: expand Fair Fares NYC\" NxN",
+   "/policies/free-buses/ | control too small | a \"N\" NxN",
+   "/policies/free-buses/ | control too small | a \"Next Stop: an updated cost estimate for \" NxN",
+   "/policies/free-buses/ | control too small | a \"Op-ed: Mayor Mamdani makes his case for \" NxN",
+   "/policies/free-buses/ | control too small | a \"Public Authorities Law, section N\" NxN",
+   "/policies/free-buses/ | control too small | a \"What’s in the N State budget?\" NxN"
+  ],
+  "sites/reelmap": [
+   "/ | control too small | a.nk-foot__made \"Made by hatethespurs\" NxN",
+   "/ | control too small | a.nk-top__brand \"Reelmap\" NxN",
+   "/ | control too small | button.nk-nav-btn \"Site menu\" NxN",
+   "/ | one word on the last line | span.tile-name \"Amazon Prime Video\" (\"Video\")",
+   "/about | control too small | a.nk-foot__made \"Made by hatethespurs\" NxN",
+   "/about | control too small | a.nk-top__brand \"Reelmap\" NxN",
+   "/about | control too small | button.nk-nav-btn \"Site menu\" NxN",
+   "/search?q=dune | control too small | a.nk-foot__made \"Made by hatethespurs\" NxN",
+   "/search?q=dune | control too small | a.nk-top__brand \"Reelmap\" NxN",
+   "/search?q=dune | control too small | button.nk-nav-btn \"Site menu\" NxN",
+   "/settings | control too small | a.nk-foot__made \"Made by hatethespurs\" NxN",
+   "/settings | control too small | a.nk-top__brand \"Reelmap\" NxN",
+   "/settings | control too small | button.nk-nav-btn \"Site menu\" NxN"
+  ],
+  "sites/sites-hub": [
+   "/ | one word on the last line | hN.site__name \"City Hall Explained\" (\"Explained\")",
+   "/ | one word on the last line | span \"City Hall Explained\" (\"Explained\")"
+  ]
+ }
+}

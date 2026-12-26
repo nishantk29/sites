@@ -1,0 +1,8 @@
+{
+  "rule": "Every change runs the layout check on the changed apps, iPhone then laptop, in WebKit and Chromium; a new finding stops the merge and the list of old ones only shrinks",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/layout-ci.mjs",
+  "status": "enforced",
+  "note": ""
+}
