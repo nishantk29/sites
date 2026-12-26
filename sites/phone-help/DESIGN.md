@@ -39,7 +39,12 @@ Yellow (`#ffd21f`) fills the second object in a pair, which is the trouble itsel
 ## Other choices made on purpose
 
 - Words: say the thing. Comfort only where someone is being threatened. "If it still talks, tap once", not "Still talking? Tap once". Never call it easy.
-- Where the help stops: the front page and the scam, email and country pages say that numbers and government services cover India and the UAE only. Answers for one country carry its name.
+- Language and country (`place()` in app.js): one globe in the site's own pen line, the country's name under it, then only the languages spoken there, with every other one behind "All languages". The globe is an extra: the button under it opens all countries A to Z with a search, and that is the way for keyboards and screen readers. The country is guessed from the clock setting (`countries.js`), so nothing is asked, sent or kept; a choice made by hand wins.
+- Emergency numbers are shown only when independent lists agree. Where they do not, the page says so.
+- Where the help stops: the front page and the scam, email and country pages say that bank and government help covers India and the UAE only. Answers for one country carry its name.
+- What else a country page says (scam reports, phone companies, AI apps) comes from `local.js`. A gap is said out loud, never filled by a guess.
+- In the dark, a lesson's picture stands on its own blue (`#0f3a5c`), so a hand comes in from an edge that can be seen.
+- Letter sizes are in rem, so they grow with the size chosen in the browser; px only caps a heading.
 - The front page asks one question, shows the most asked problems, then the subjects as a plain list, so the two parts don't look alike.
 - The picture leads. The sentence under it says the same thing, and can be read aloud.
 - The moving picture plays twice, then rests on the frame that shows the tap. Reduced motion shows that frame only. Pause and replay sit on the picture.
