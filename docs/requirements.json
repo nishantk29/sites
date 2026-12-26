@@ -2235,7 +2235,7 @@
     },
     {
       "id": "R-250",
-      "rule": "Phone Help says near the top, and on its scam, email and country pages, that phone numbers and government services cover India and the UAE only",
+      "rule": "Phone Help says on its scam and country pages that bank and government services cover India and the UAE only; emergency numbers cover every country, and one that two lists do not confirm says so",
       "source": "owner ask 2026-12-25",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
@@ -2599,6 +2599,33 @@
       "source": "owner ask 2026-12-26",
       "scope": "all",
       "check": "games/hub/test/shelf.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-291",
+      "rule": "Phone Help covers every country: a globe, a list and a search to pick one, then only the languages spoken there, with every other language one tap away",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-292",
+      "rule": "Phone Help guesses the country from the phone's own time zone to save a step, asks no permission and sends or keeps nothing about where a person is",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-293",
+      "rule": "Phone Help shows local information for each country: where to report a scam, the phone companies and the AI apps offered there; a gap says that nothing was found and is never filled by a guess",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
       "status": "enforced",
       "note": ""
     }
