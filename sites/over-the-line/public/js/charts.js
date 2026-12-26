@@ -32,17 +32,19 @@ const D = {
   },
   // chance of each finishing place
   finish(c, x, w) {
-    const h = 210, base = h - 52, max = Math.max(...c.probs), k = w / 20, b = Math.min(k - 3, 40), in100 = (p) => (p >= 10 ? Math.round(p / 10) : p > 0 ? 'under 1' : 0), g = [], tips = [];
+    const h = 250, base = h - 52, head = 56, max = Math.max(...c.probs), k = w / 20, b = Math.min(k - 3, 40), in100 = (p) => (p >= 10 ? Math.round(p / 10) : p > 0 ? 'under 1' : 0), g = [], tips = [];
+    const need = `The claim needs ${c.from === c.to ? nth(c.from) : `${nth(c.from)} to ${nth(c.to)}`}`, x0 = k * (c.from - 1), x1 = k * c.to;
+    g.push(rect(x0, 24, x1 - x0, base - 24, 'band'), x0 + wide(need, 700) < w ? text(x0, 15, need, 'b') : text(x1, 15, need, 'b', 'end'));
     c.probs.forEach((p, i) => {
-      const cx = k * i + k / 2, y = p ? Math.max(2, (p / max) * (base - 28)) : 0, on = i + 1 >= c.from && i + 1 <= c.to;
-      g.push(on && rect(k * i, 0, k, base, 'band'), rect(cx - b / 2, base - y, b, y, on ? 'hi' : 'mark'));
-      if (p === max || (on && p >= 10 && c.from === c.to)) g.push(text(cx, base - y - 8, in100(p), 'b', 'middle'));
-      if ([1, 4, 10, 17, 20].includes(i + 1)) g.push(text(cx, base + 20, nth(i + 1), '', 'middle'));
+      const cx = k * i + k / 2, y = p ? Math.max(2, (p / max) * (base - head)) : 0, on = i + 1 >= c.from && i + 1 <= c.to;
+      g.push(rect(cx - b / 2, base - y, b, y, on ? 'hi' : 'mark'));
+      if (p === max) { const t = `${in100(p)} in 100`, half = wide(t, 700) / 2; g.push(text(Math.min(w - half, Math.max(half, cx)), base - y - 8, t, 'b', 'middle')); }
+      if ([1, 4, 10, 17, 20].includes(i + 1)) g.push(text(i ? Math.min(cx, w - 14) : 0, base + 20, nth(i + 1), '', i ? 'middle' : 'start'));
       tips.push([cx, `${nth(i + 1)}: ${in100(p)} in 100`]);
     });
-    const nx = k * (c.now - 0.5), t = `Now ${nth(c.now)}`, tw = wide(t) / 2;
+    const nx = k * (c.now - 0.5), t = `${nth(c.now)} today`, tw = wide(t, 700) / 2;
     g.push(line(0, base, w, base), s('path', { d: `M${nx} ${base + 27}l6 8h-12z`, class: 'mark' }), text(Math.min(w - tw, Math.max(tw, nx)), base + 50, t, 'b', 'middle'));
-    return { svg: board(w, h, g.filter(Boolean)), tips, say: `Most likely finish: ${nth(c.probs.indexOf(max) + 1)}, ${in100(max)} times in 100. Now ${nth(c.now)}.`, how: 'Left is the top of the table. The taller the column, the more often they finish there.' };
+    return { svg: board(w, h, g), tips, say: `Most likely finish: ${nth(c.probs.indexOf(max) + 1)}, ${in100(max)} times in 100. ${nth(c.now)} today. ${need}.`, how: 'Left is the top of the table. The taller the column, the more often they finish there.' };
   },
   table(c, x, w, o) {
     const n = c.rows.length, hi = new Set(c.hi || []), keep = new Set(), all = o.detail > 2;
@@ -139,7 +141,7 @@ const D = {
   },
   split(c, x, w) {
     let at = 0; const g = [], h = 64, in100 = (p) => Math.round(p.n * 100);
-    c.parts.forEach((p, i) => { const len = p.n * w; g.push(rect(at + (i ? 1.5 : 0), 0, len - 1.5, h, p.hi ? 'hi' : i % 2 ? 'soft' : 'mark')); if (len > 34) g.push(text(at + 10, 40, in100(p), `big ${p.hi || i % 2 === 0 ? 'on' : ''}`)); at += len; });
+    c.parts.forEach((p, i) => { const len = p.n * w; g.push(rect(at + (i ? 1.5 : 0), 0, len - 1.5, h, p.hi ? 'hi' : i % 2 ? 'soft' : 'mark')); if (len > 34) g.push(text(at + 10, 40, in100(p), 'big on')); at += len; });
     return { svg: board(w, h, g), key: c.parts.map((p, i) => [p.hi ? 'hi' : i % 2 ? 'soft' : 'mark', `${p.label}: ${in100(p)}`]), say: `In every 100: ${c.parts.map((p) => `${p.label} ${in100(p)}`).join(', ')}.`, note: 'In every 100.' };
   },
   versus(c, x, w) {
@@ -203,7 +205,7 @@ export function figure(chart, ctx, opt) {
     const notes = [opt.football < 2 && now.how, now.note || chart.note].filter(Boolean); more.textContent = notes.join(' '); more.hidden = !notes.length;
     if (now.tips?.length > 1) {
       for (const [k, v] of Object.entries({ role: 'slider', tabindex: 0, 'aria-label': `${chart.title}. ${now.say}`, 'aria-valuemin': 1, 'aria-valuemax': now.tips.length, 'aria-valuenow': at < 0 ? now.tips.length : at + 1, 'aria-valuetext': at < 0 ? now.say : now.tips[at][1] })) stage.setAttribute(k, v);
-      read.textContent = at < 0 ? (opt.hint ? 'Move along the chart to read each one.' : '') : now.tips[at][1]; if (at >= 0) point(at);
+      read.textContent = at < 0 ? (opt.hint ? 'Slide along the chart for each number.' : '') : now.tips[at][1]; if (at >= 0) point(at);
     } else { stage.setAttribute('role', 'img'); stage.setAttribute('aria-label', now.say); read.hidden = true; }
   };
   const find = (e) => { const b = now.svg.getBoundingClientRect(), px = ((e.clientX - b.left) / b.width) * width; let best = 0; now.tips.forEach((t, i) => { if (Math.abs(t[0] - px) < Math.abs(now.tips[best][0] - px)) best = i; }); point(best); };
