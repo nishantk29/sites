@@ -133,9 +133,9 @@ export function create(canvas, army) {
     return far > 105 ? null : Math.max(heads, Math.min(over, stood[1] + far * 0.13), stood[1] + far * 0.05); // from close by, low enough to be in the picture
   }
   const scene = { draw, nameHeight }, rigs = [foot, horse]; shop.onchange = () => scene.onchange?.();
-  function draw({ t, clock, viewProj, eye, cam }) {
+  function draw({ t, clock, viewProj, eye, cam, gap }) {
     if (gl.isContextLost()) return;
-    tallness = room(canvas).tall || 340; stood = eye; hour(t); shop.start(viewProj);
+    tallness = room(canvas).tall || 340; stood = eye; hour(t); shop.start(viewProj, gap);
     people(t, clock, 0.3); company((kind, look, p) => add(kind, look, p, t), t, clock); standing(t, clock);
     const wood = (at) => { gl.uniform3fv(at.uSun, day.sun); gl.uniform1f(at.uRain, day.rain); gl.uniform1f(at.uDusk, day.dusk); gl.uniform1f(at.uSunny, day.sunny); if (at.uView) gl.uniformMatrix4fv(at.uView, false, viewProj); if (at.uEye) gl.uniform3fv(at.uEye, eye); if (at.uClock) gl.uniform1f(at.uClock, clock); };
     const field = (at) => { bind(0, trod, at.uTrod); gl.uniform4f(at.uBox, -PICTURE.x, PICTURE.hinge, PICTURE.x, PICTURE.foot); gl.uniform1f(at.uT, t); gl.uniform1f(at.uLong, DURATION); };

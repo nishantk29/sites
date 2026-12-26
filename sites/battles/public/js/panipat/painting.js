@@ -105,8 +105,8 @@ export function create(canvas, army) {
   function nameHeight(u, x, z) { const heads = u.kind === 'sultan' ? 9 : towers(u.kind) ? 7.6 : u.kind === 'babur' ? 7 : horsed(u.kind) ? 5.6 : 3.4, far = hypot(x - stood[0], z - stood[2]); if (stood[1] > 14) return heads; return far > 36 ? null : max(min(heads, stood[1] + far * 0.21), stood[1] + far * 0.13); }
 
   const scene = { draw, nameHeight }; shop.onchange = () => scene.onchange?.();
-  function draw({ t, clock, viewProj, eye, cam }) {
-    if (gl.isContextLost()) return; tallness = room(canvas).tall || 340; stood = eye; hour(t); shop.start(viewProj); people(t, clock); standing(t, clock);
+  function draw({ t, clock, viewProj, eye, cam, gap }) {
+    if (gl.isContextLost()) return; tallness = room(canvas).tall || 340; stood = eye; hour(t); shop.start(viewProj, gap); people(t, clock); standing(t, clock);
     const tell = (at) => { gl.uniform3fv(at.uSun, day.sun); if (at.uMorn) gl.uniform1f(at.uMorn, day.morn); if (at.uView) gl.uniformMatrix4fv(at.uView, false, viewProj); if (at.uEye) gl.uniform3fv(at.uEye, eye); if (at.uClock) gl.uniform1f(at.uClock, clock); };
     const field = (at) => { bind(0, trod, at.uTrod); gl.uniform4f(at.uBox, -BOX.x, BOX.north, BOX.x, BOX.south); gl.uniform1f(at.uT, t); gl.uniform1f(at.uLong, DURATION); gl.uniform4f(at.uDitch, DITCH.from, DITCH.to, DITCH.z, DITCH.back); };
     shop.lay(sky, (at) => { tell(at); bind(1, clouds, at.uClouds); bind(2, band, at.uBand); });

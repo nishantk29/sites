@@ -16,7 +16,7 @@ The other nine battles (Red Cliffs, Agincourt, First Panipat, Siege of Malta, Au
 
 Plain HTML, CSS and ES modules. No framework and no bundler.
 
-- `public/js/engine/`: the shared player. `timeline.js` (where every unit is at any moment; pure and tested), `camera.js`, `gl.js` (WebGL2 tiles with shadows) `player.js` (clock, camera, controls, name tags) and `moment.js` (the one stretch of each battle that is drawn a second time, close up, in the material of its home page picture; `notes/moments.md` lists all ten and what was arranged in each).
+- `public/js/engine/`: the shared player. `timeline.js` (where every unit is at any moment; pure and tested), `camera.js`, `gl.js` (WebGL2 tiles with shadows) `finely.js` (fewer dots on a device that cannot keep up, and all of them again once it can), `player.js` (clock, camera, controls, name tags) and `moment.js` (the one stretch of each battle that is drawn a second time, close up, in the material of its home page picture; `notes/moments.md` lists all ten and what was arranged in each).
 - `public/js/<slug>/`: one battle. `battle.js` is the history (units, keyframes, chapters), the art file draws it, `main.js` mounts the player.
 - `battles.mjs`: the list of ten, with each one's age, place and map position. The home page is built from it.
 - `pages/*.mjs` and `build.mjs`: the pages are written to `public/` by `node pages.mjs`. Then `npm run sync-ds` at the repo root fills the shared top bar and footer.

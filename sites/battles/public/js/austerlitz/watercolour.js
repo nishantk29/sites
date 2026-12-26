@@ -3,6 +3,8 @@
 // lays out the land and air.js the smoke and mist.
 import { rng } from '../engine/timeline.js';
 import { project } from '../engine/camera.js';
+import { finely } from '../engine/finely.js';
+import { room } from '../engine/room.js';
 import { hourAt, at, FIRE, HOLES, PLACES, DURATION } from './battle.js';
 import { paintSheet, COLS, ROWS, SORT } from './trees.js';
 import { drawCountry } from './country.js';
@@ -222,9 +224,11 @@ function build(gl, canvas, army, img, redraw) {
 
   // The picture is drawn on a hidden sheet with smoothed edges, then washed onto the paper.
   // Where frames come slowly the hidden sheet is made smaller; the paper itself always stays sharp.
-  let W = 0, H = 0, FW = 0, FH = 0, scale = 1, sheet = null, sheetTo = null, rough = null, colourBuf = null, depthBuf = null;
-  function resize() {
-    const w = Math.round(canvas.width * scale), h = Math.round(canvas.height * scale);
+  let W = 0, H = 0, FW = 0, FH = 0, sheet = null, sheetTo = null, rough = null, colourBuf = null, depthBuf = null;
+  const share = finely();
+  function resize(gap) {
+    // On a fine screen never less than one dot for each screen point.
+    const scale = share(gap, Math.min(0.75, Math.max(0.5, room(canvas).wide / canvas.width || 0.5))), w = Math.round(canvas.width * scale), h = Math.round(canvas.height * scale);
     if (W === w && H === h && FW === canvas.width) return;
     W = w; H = h; FW = canvas.width; FH = canvas.height; nameRatio = Math.max(1, FW / canvas.clientWidth || 1);
     for (const t of [sheet]) if (t) gl.deleteTexture(t);
@@ -293,19 +297,11 @@ function build(gl, canvas, army, img, redraw) {
 
   if (document.fonts) Promise.all([document.fonts.load('32px Prata'), document.fonts.load('italic 32px Alegreya')]).then(() => { writeNames(); redraw(); }, () => {});
   const night = matchMedia('(prefers-color-scheme: dark)');
-  let stood = [0, 90, 0], shadeHour = -1, tagsWere = '', lastClock = -1, lastNow = 0, slow = 0, frames = 0;
-  function pace(clock) {
-    const now = performance.now(), ms = now - lastNow; lastNow = now;
-    if (clock === lastClock) return;
-    lastClock = clock; slow += Math.min(ms, 500); frames++;
-    if (frames < 45 && (slow < 2500 || frames < 5)) return;
-    if (slow / frames > 26 && scale > 0.5) scale = Math.max(0.5, scale - (slow / frames > 60 ? 0.25 : 0.15));
-    slow = frames = 0;
-  }
+  let stood = [0, 90, 0], shadeHour = -1, tagsWere = '';
 
-  function draw({ t, clock, viewProj, eye, cam }) {
+  function draw({ t, clock, viewProj, eye, cam, gap }) {
     const away = Math.max(30, cam.dist, eye[1] / Math.sin(Math.max(0.06, cam.pitch)));
-    pace(clock); resize(); stood = eye;
+    resize(gap); stood = eye;
     const hour = hourAt(t), sun = sunAt(hour), [sunTint, shadeTint, haze, skyTop, day, glare] = mixAt(LIGHT, hour), [top, mistThick] = mixAt(MIST, hour);
     const f = [viewProj[3], viewProj[7], viewProj[11]], fl = Math.hypot(...f); for (let i = 0; i < 3; i++) f[i] /= fl;
     const rl = Math.hypot(f[0], f[2]) || 1, right = [-f[2] / rl, 0, f[0] / rl], up = [-right[2] * f[1], right[2] * f[0] - right[0] * f[2], right[0] * f[1]];

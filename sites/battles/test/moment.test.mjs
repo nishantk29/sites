@@ -78,3 +78,20 @@ test('with motion turned off, a change made under a close-up is still drawn when
   assert.ok(draw.length < player.length && draw.indexOf('dirty = false;') > 0, 'the stage forgets a change only once it has drawn it');
   assert.equal(draw.split('covered()').length, 2, 'and asks whether it is covered in that one place');
 });
+
+test('with motion turned off a close-up is drawn twice at each step and then rests, because WebKit may keep a single drawing back', async () => {
+  const { mountMoment } = await import('../public/js/engine/moment.js');
+  const element = () => ({ hidden: false, clientWidth: 390, clientHeight: 220, classList: { add() {}, toggle() {} }, append() {}, prepend() {}, before() {}, remove() {}, insertBefore() {}, setAttribute() {}, addEventListener() {}, querySelector: () => null, getContext: () => null });
+  const real = {}, frames = [], fake = { document: { hidden: false, createElement: element, getElementById: (id) => (id === 'stage' ? element() : null), querySelector: () => null }, devicePixelRatio: 2, matchMedia: () => ({ matches: true, addEventListener() {} }),
+    requestAnimationFrame: (f) => { frames.push(f); }, IntersectionObserver: class { observe() {} }, ResizeObserver: class { observe() {} } };
+  for (const k in fake) { real[k] = Object.getOwnPropertyDescriptor(globalThis, k); Object.defineProperty(globalThis, k, { value: fake[k], configurable: true, writable: true }); }
+  try {
+    let drawn = 0, now = 0; const player = { t: 0 };
+    mountMoment({ player, from: 10, to: 20, art: () => ({ frame() { drawn++; } }) });
+    const run = (n) => { drawn = 0; for (let i = 0; i < n; i++) frames.shift()(now += 17); return drawn; };
+    run(5); player.t = 9; run(5);
+    player.t = 12; assert.equal(run(40), 2);
+    player.t = 14; assert.equal(run(40), 2);
+    assert.equal(run(40), 0);
+  } finally { for (const k in fake) if (real[k]) Object.defineProperty(globalThis, k, real[k]); else delete globalThis[k]; }
+});

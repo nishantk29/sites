@@ -61,7 +61,7 @@
 - The two Guards' horse stand about 1.4 units apart. Closer than that the horses ride through each other in front of the reader.
 - Cost (instanced corners in one frame at 1280 by 800): 0.3 to 0.85 million on the path, about what it was from the air (0.33 to 0.71).
   `NEAR` in `troops.js` caps how many figures get the full model.
-- On slow devices the hidden sheet shrinks to half size (`pace`); the paper stays sharp.
+- On slow devices the hidden sheet shrinks to half size and grows back once the device keeps up (`engine/finely.js`); the paper stays sharp.
 - Browser check: `PW_DIR=<folder with playwright> node test/e2e/austerlitz.mjs <out> <laptop|phone> <light|dark>`. Without a graphics chip it runs at
   2 to 4 frames a second, so allow about six minutes.
 

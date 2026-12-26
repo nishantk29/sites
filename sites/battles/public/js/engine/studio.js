@@ -4,6 +4,7 @@
 // to carve, who stands where and how to paint it.
 import { FIGURE } from './bones.js';
 import { PIN } from './anatomy.js';
+import { finely } from './finely.js';
 import { room } from './room.js';
 
 // Four carvings of everything: for the few beside the reader, for those behind them, for a crowd, for a crowd far off.
@@ -120,11 +121,10 @@ export function studio(canvas, { carve, carved, shape }) {
 
   // ---- The canvas the picture is laid down on before the ink ----
   const colour = texture(gl.LINEAR), form = texture(gl.LINEAR), depth = texture(gl.NEAREST), target = gl.createFramebuffer(), whole = quad([-1, -1, 3, -1, -1, 3]);
-  let tw = 0, th = 0, unit = 1, share = 1, slow = 0, before = 0, least = 0.5, full = [];
-  // Drawn at the screen's own size, and at less on a device that cannot keep up.
-  function pace() { const now = performance.now(), gap = now - before; before = now; slow = gap > 40 && gap < 1500 ? slow + Math.min(gap, 200) : Math.max(0, slow - 80); if (slow > 1200) { share = Math.max(least, share - 0.25); slow = 0; } }
-  function size() {
-    const point = canvas.width / Math.max(1, room(canvas).wide), over = point < 1.5 ? 1.5 : 1, boost = over * share; least = Math.min(1, Math.max(0.5, 1 / (point * over))); // never less than one dot for each screen point
+  let tw = 0, th = 0, unit = 1, full = []; const share = finely();
+  // Drawn at the screen's own size, and at less on a device that cannot keep up, but never less than one dot for each screen point.
+  function size(gap) {
+    const point = canvas.width / Math.max(1, room(canvas).wide), over = point < 1.5 ? 1.5 : 1, boost = over * share(gap, Math.min(1, Math.max(0.5, 1 / (point * over))));
     const w = Math.round(canvas.width * boost), h = Math.round(canvas.height * boost); if (w === tw && h === th) return; tw = w; th = h; unit = point * boost;
     for (const t of [colour, form]) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); }
     gl.bindTexture(gl.TEXTURE_2D, depth); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH24_STENCIL8, w, h, 0, gl.DEPTH_STENCIL, gl.UNSIGNED_INT_24_8, null); gl.bindFramebuffer(gl.FRAMEBUFFER, target);
@@ -135,8 +135,8 @@ export function studio(canvas, { carve, carved, shape }) {
 
   // ---- One frame, in this order ----
   /** Clears the lists. Everyone and everything is then sent with send() and put(). */
-  function start(viewProj) {
-    view = viewProj; wideness = canvas.height / canvas.width; pace(); size();
+  function start(viewProj, gap) {
+    view = viewProj; wideness = canvas.height / canvas.width; size(gap);
     for (const b of bins.values()) for (const l of b.lists) l.n = 0; for (const k in things) things[k].n = 0;
   }
   /** Lays down the sky. `tell` hands a program what all of them need to know. */
