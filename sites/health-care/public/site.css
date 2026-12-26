@@ -1,9 +1,9 @@
 /* Health Care: the American system, X-rayed. Film black and bone white; coral is only ever money.
    The top of each page is dark film with one thing seen through. The reading below sits on one plain ground, and follows the device.
    B612 Mono for headings and B612 for text, both drawn for cockpit screens. Nothing boxed. */
-@font-face{font-family:"B612 Mono";font-style:normal;font-weight:400 900;size-adjust:86%;font-display:swap;src:url("/fonts/b612-mono-700.woff2") format("woff2")}
-@font-face{font-family:"B612";font-style:normal;font-weight:400 500;size-adjust:92%;font-display:swap;src:url("/fonts/b612-400.woff2") format("woff2")}
-@font-face{font-family:"B612";font-style:normal;font-weight:600 900;size-adjust:92%;font-display:swap;src:url("/fonts/b612-700.woff2") format("woff2")}
+@font-face{font-family:"B612 Mono";font-style:normal;font-weight:400 900;size-adjust:86%;font-display:block;src:url("/fonts/b612-mono-700.woff2") format("woff2")}
+@font-face{font-family:"B612";font-style:normal;font-weight:400 500;size-adjust:92%;font-display:block;src:url("/fonts/b612-400.woff2") format("woff2")}
+@font-face{font-family:"B612";font-style:normal;font-weight:600 900;size-adjust:92%;font-display:block;src:url("/fonts/b612-700.woff2") format("woff2")}
 
 :root{
   --font:"B612",system-ui,sans-serif;--font-display:"B612 Mono",system-ui,sans-serif;

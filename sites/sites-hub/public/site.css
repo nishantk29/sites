@@ -1,8 +1,8 @@
 /* Sites hub. Its own top, bottom and ground (scripts/site-identity.json): a one-row top bar with a menu, one full screen per site
    and a large sign-off. No boxes: type, space and colour do the sorting.
    Shrikhand for the title and headings, Gabarito for everything else, both SIL OFL 1.1 and served from /fonts/. */
-@font-face{font-family:"Shrikhand";font-style:normal;font-weight:400;size-adjust:88%;font-display:swap;src:url("/fonts/shrikhand-400.woff2") format("woff2")}
-@font-face{font-family:"Gabarito";font-style:normal;font-weight:400 900;font-display:swap;src:url("/fonts/gabarito-var.woff2") format("woff2")}
+@font-face{font-family:"Shrikhand";font-style:normal;font-weight:400;size-adjust:88%;font-display:block;src:url("/fonts/shrikhand-400.woff2") format("woff2")}
+@font-face{font-family:"Gabarito";font-style:normal;font-weight:400 900;font-display:block;src:url("/fonts/gabarito-var.woff2") format("woff2")}
 :root{--font:"Gabarito",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
   --font-display:"Shrikhand",Georgia,"Times New Roman",serif;
   --tr-display:-0.015em;--tr-title1:-0.01em;--tr-title2:-0.005em;--tr-title3:0;--tr-lead:0;--tr-body:0}

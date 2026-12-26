@@ -2,11 +2,11 @@
    everything drawn or written on it, and one orange winter ball for the thing that matters. Charts sit straight on the grass.
    Russo One (heavy and broad, like a shirt number) for headings and verdicts, Sofia Sans for reading. */
 /* Russo One has one weight, so every weight asks for it. */
-@font-face{font-family:"Russo One";font-style:normal;font-weight:100 900;size-adjust:98%;font-display:swap;src:url("/fonts/russo-one-400.woff2") format("woff2")}
-@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:400;size-adjust:104%;font-display:swap;src:url("/fonts/sofia-sans-400.woff2") format("woff2")}
-@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:500;size-adjust:104%;font-display:swap;src:url("/fonts/sofia-sans-500.woff2") format("woff2")}
-@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:600;size-adjust:104%;font-display:swap;src:url("/fonts/sofia-sans-600.woff2") format("woff2")}
-@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:700;size-adjust:104%;font-display:swap;src:url("/fonts/sofia-sans-700.woff2") format("woff2")}
+@font-face{font-family:"Russo One";font-style:normal;font-weight:100 900;size-adjust:98%;font-display:block;src:url("/fonts/russo-one-400.woff2") format("woff2")}
+@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:400;size-adjust:104%;font-display:block;src:url("/fonts/sofia-sans-400.woff2") format("woff2")}
+@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:500;size-adjust:104%;font-display:block;src:url("/fonts/sofia-sans-500.woff2") format("woff2")}
+@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:600;size-adjust:104%;font-display:block;src:url("/fonts/sofia-sans-600.woff2") format("woff2")}
+@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:700;size-adjust:104%;font-display:block;src:url("/fonts/sofia-sans-700.woff2") format("woff2")}
 :root{
   --font:"Sofia Sans",system-ui,sans-serif;--font-display:"Russo One",system-ui,sans-serif;
   --grass:#186a3b;--mown:#135c32;--far:#0d4427;--ball:#ff9a3c;--on-ball:#08301a;--soft:#7fb594;--grid:#3d8259;--chalk:#fff;--chalk-2:#eaf5ee;--chalk-3:#d3e8da;--day:#eef5ef;--pen:#0c2c1a;--pen-2:#274636;--pen-3:#42604f;

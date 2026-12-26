@@ -1,10 +1,10 @@
 /* Battles: the pages stay quiet so the art can lead. Shared tokens; Alegreya for reading. Each battle's own
    stylesheet (css/<slug>.css) sets --battle-font, its headline face. */
-@font-face { font-family: Alegreya; src: url(/fonts/alegreya-latin-400-normal.woff2) format('woff2'); font-weight: 400; size-adjust: 106%; font-display: swap; }
-@font-face { font-family: Alegreya; src: url(/fonts/alegreya-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; size-adjust: 106%; font-display: swap; }
-@font-face { font-family: Alegreya; src: url(/fonts/alegreya-latin-600-normal.woff2) format('woff2'); font-weight: 600; size-adjust: 106%; font-display: swap; }
+@font-face { font-family: Alegreya; src: url(/fonts/alegreya-latin-400-normal.woff2) format('woff2'); font-weight: 400; size-adjust: 106%; font-display: block; }
+@font-face { font-family: Alegreya; src: url(/fonts/alegreya-latin-400-italic.woff2) format('woff2'); font-weight: 400; font-style: italic; size-adjust: 106%; font-display: block; }
+@font-face { font-family: Alegreya; src: url(/fonts/alegreya-latin-600-normal.woff2) format('woff2'); font-weight: 600; size-adjust: 106%; font-display: block; }
 /* The site's own title face. It has one weight, so normal and bold both ask for it. */
-@font-face { font-family: Grenze; src: url(/fonts/grenze-latin-800-normal.woff2) format('woff2'); font-weight: 400 800; size-adjust: 118%; font-display: swap; }
+@font-face { font-family: Grenze; src: url(/fonts/grenze-latin-800-normal.woff2) format('woff2'); font-weight: 400 800; size-adjust: 118%; font-display: block; }
 :root { --font: Alegreya, Georgia, serif; --font-display: Grenze, Alegreya, serif; --battle-font: Grenze, Alegreya, serif; }
 h1, h2, h3 { text-wrap: balance; }
 .home, .prose { max-width: 1100px; margin: 0 auto; padding: var(--s4); }
