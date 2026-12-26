@@ -14,7 +14,8 @@ const SHORT = { pl: /\[\[.+?\]\]|(^|[\s(„]|&nbsp;)([aiouwz]) (?=\S)/giu, uk: /
 const short = (s) => s.replace(SHORT[lang], (all, before, word) => (word ? `${before}${word}&nbsp;` : all)).replace(/PIN-(?=код)/g, 'PIN-\u2060');
 // Zulu joins its little words to borrowed ones with a hyphen (i-app, I-Wi-Fi), and a line must not end on it.
 const whole = (s) => s.replace(/\[\[.+?\]\]|(^|[\s(])((?:\p{L}{1,7}-)+)(?=[\p{L}\p{Nd}])/gu, (all, before, little) => (little ? before + little.replaceAll('-', '-\u2060') : all));
-const esc = (s) => { const out = String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); return SHORT[lang] ? short(short(out)) : lang === 'zu' ? whole(out) : out; };
+const ending = (s) => s.replace(/-(?=[\u0561-\u0587])/g, '-\u2060'); // Armenian joins its endings to foreign names with a hyphen: Wi-Fi-ը
+const esc = (s) => { const out = String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); return SHORT[lang] ? short(short(out)) : lang === 'zu' ? whole(out) : lang === 'hy' ? ending(out) : out; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window: the choice lasts for this visit */ } } };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const ico = (n, s = 28) => icon(n, 0, 0, s).replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
