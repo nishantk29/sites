@@ -179,17 +179,17 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 /* foundation-components:end */
 /* The sites' menu button is a 44px target, and its icon ends where the page's text does. Sites only, so here and not in the
    shared foundation block; the games' bar follows. */
-.nk-top .nk-nav-btn { width: 44px; height: 44px; margin-inline-end: calc((var(--s5) - var(--tap)) / 2); }
+.nk-top .nk-nav-btn { width: 44px; height: 44px; margin-inline-end: calc((var(--s5) - var(--tap)) / 2 - var(--s1)); } /* the drawn lines, not their 4px of air, end on the margin */
 /* "word": true on Phone Help and Which Tool only (owner, 2026-12-26): the word Menu beside the icon. Every other bar is the
    icon alone, named for screen readers. */
 .nk-top .nk-nav-btn:has(.nk-nav-btn__word) { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); width: auto; padding: 0 var(--s3);
-  margin-inline-end: calc(-1 * var(--s3)); font: inherit; font-size: var(--nk-fs-body); font-weight: var(--nk-w-bold); }
+  margin-inline-end: calc(-1 * (var(--s3) + var(--s1))); font: inherit; font-size: var(--nk-fs-body); font-weight: var(--nk-w-bold); }
 .nk-top .nk-nav[popover] { top: calc(env(safe-area-inset-top) + var(--nk-top-h) + var(--s1)); }
 /* Right-to-left pages (Arabic, Urdu): the menu button and its menu go to the far end from the name. Here and not in the
    shared foundation block, so the games (not translated) keep theirs untouched. */
 [dir="rtl"] .nk-nav-btn{margin:0 auto 0 0}
-[dir="rtl"] .nk-top .nk-nav-btn{margin-inline-end:calc((var(--s5) - var(--tap)) / 2)}
-[dir="rtl"] .nk-top .nk-nav-btn:has(.nk-nav-btn__word){margin-inline-end:calc(-1 * var(--s3))}
+[dir="rtl"] .nk-top .nk-nav-btn{margin-inline-end:calc((var(--s5) - var(--tap)) / 2 - var(--s1))}
+[dir="rtl"] .nk-top .nk-nav-btn:has(.nk-nav-btn__word){margin-inline-end:calc(-1 * (var(--s3) + var(--s1)))}
 [dir="rtl"] .nk-nav[popover]{left:max(var(--margin),calc((100% - var(--maxw)) / 2));right:auto}
 [dir="rtl"] .nk-nav[popover] > a,[dir="rtl"] .nk-nav[popover] > .nk-theme-toggle,[dir="rtl"] .nk-nav .nk-nav__item{text-align:right}
 
