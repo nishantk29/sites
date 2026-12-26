@@ -25,7 +25,8 @@
 .nk-top,.nk-foot,.line,.tune,.band{--ink:var(--chalk);--ink-2:var(--chalk-2);--ink-3:var(--chalk-3);--hairline:var(--chalk);--link:var(--chalk);--nk-ground-ink:var(--chalk);color:var(--ink)}
 
 h1,h2,h3,.verdict{font-family:var(--font-display);font-weight:850;line-height:1.02}
-.nk-top,.nk-foot{--bg:var(--far)}
+.nk-top,.nk-foot{background:var(--far);--bg:var(--far);box-shadow:none}
+.nk-foot .nk-foot__made{font-family:var(--font-display);font-weight:700}
 body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .nk-foot{margin-top:0}
 .nk-textpage{padding-bottom:var(--section-gap)}
@@ -41,13 +42,13 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .top{display:grid;grid-template-rows:auto calc(var(--paint)*4.17)}
 .top .paint{z-index:auto;top:auto;height:var(--paint)}
 .cam{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline-offset:-3px}
-.top__say{position:relative;display:grid;gap:var(--s4);align-content:start;padding:calc(var(--bar-h) + var(--s6)) var(--side) var(--s7);pointer-events:none}
+.top__say{position:relative;display:grid;gap:var(--s4);align-content:start;padding:var(--s6) var(--side) var(--s7);pointer-events:none}
 .top__say>*{pointer-events:auto;justify-self:start;max-width:100%}
 .top__say h1{font-size:var(--fs-display);text-wrap:balance}
 .top__say .lead{color:var(--ink-2);text-wrap:pretty}
 .top__say .ask{width:min(100%,40rem)}
 @media (min-width:900px){.top__say>*{max-width:calc(var(--at) - var(--side) - var(--paint))}}
-@media (max-width:899px){.top__say{padding-block:calc(var(--bar-h) + var(--s5)) calc(var(--s8) + var(--s4));gap:var(--s3)}.top__say .lead{font-size:var(--fs-body)}.answer .top__say{padding-bottom:var(--s7)}}
+@media (max-width:899px){.top__say{padding-block:var(--s5) calc(var(--s8) + var(--s4));gap:var(--s3)}.top__say .lead{font-size:var(--fs-body)}.answer .top__say{padding-bottom:var(--s7)}}
 
 /* claims, one stripe of mown grass each. The words keep to the near side of the line; the ball does the crossing */
 .line--claims{padding-block:0 calc(var(--s7) + var(--paint)*3);overflow:clip}

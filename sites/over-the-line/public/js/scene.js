@@ -7,8 +7,8 @@ const LINE = 0.06, R = 0.11, NEAR = 1.12, HEIGHT = 0.5; // metres: half the line
 const SPREAD = (2 * LINE) / HEIGHT, REACH = 2.06; // paint width over the depth of grass shown, and focal length over the same
 const PHI = (1 + Math.sqrt(5)) / 2;
 const unit = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
-export const PENT = [[0, 1, PHI], [0, 1, -PHI], [0, -1, PHI], [0, -1, -PHI]].flatMap(([a, b, c]) => [[a, b, c], [b, c, a], [c, a, b]]).map(unit);
-export const HEX = [];
+const PENT = [[0, 1, PHI], [0, 1, -PHI], [0, -1, PHI], [0, -1, -PHI]].flatMap(([a, b, c]) => [[a, b, c], [b, c, a], [c, a, b]]).map(unit);
+const HEX = [];
 for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) for (let k = j + 1; k < 12; k++) {
   const [a, b, c] = [PENT[i], PENT[j], PENT[k]], d = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
   if (d(a, b) > 0.4 && d(b, c) > 0.4 && d(a, c) > 0.4) HEX.push(unit([a[0] + b[0] + c[0], a[1] + b[1] + c[1], a[2] + b[2] + c[2]]));
@@ -155,7 +155,6 @@ export function createScene(canvas, { turf = false, paint = null, say = null } =
       g.save(); g.translate(sx, sy); g.scale(1, 0.34); const s = g.createRadialGradient(0, 0, 0, 0, 0, r * k); s.addColorStop(0, `rgba(3,20,10,${a * 1.7})`); s.addColorStop(0.55, `rgba(3,20,10,${a})`); s.addColorStop(1, 'rgba(3,20,10,0)'); g.fillStyle = s; g.fillRect(-r * 2, -r * 2, r * 4, r * 4); g.restore();
     }
     paintBall(ball, r, spin, { skin, light: THEMES[theme].light }); g.drawImage(ball, cx - ball.width / 2, cy - ball.height / 2); g.globalAlpha = 1;
-    canvas.dispatchEvent(new Event('drawn')); // the glass at the top of the page follows it
   }
   // a narrow screen shows less of the pitch, so a ball at rest stays inside the picture
   const inside = (v) => { const r = (R * F) / NEAR; return v < -1 ? v : Math.max(((r + 10 * dpr - hx) * NEAR) / F, Math.min(((W - r - 10 * dpr - hx) * NEAR) / F, v)); };

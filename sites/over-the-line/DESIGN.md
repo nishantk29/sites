@@ -7,7 +7,6 @@ The whole page is the pitch, and the goal line decides. The line starts at the f
 - **The grass and the paint** are repeating pictures (`public/turf/`), drawn by `scripts/turf.mjs`. The opening picture is drawn live by `public/js/scene.js` and fades into them.
 - **Charts** are chalk drawn straight on the grass, with no boxes. The help, method and missing pages sit off the pitch, on a pale green ground by day and a near black one at night.
 - **One standout moment**: the goal-line camera. Ball short of the line is no, on it is it depends, over it is yes. The ball's place comes from the answer, and always agrees with the word.
-- **Glass**: the name and the menu are two small goals with a net set in the glass, over the pitch at the top and in the stand's shade below it. The page ends in the back of a net of glass cord, and scrolling puts the ball in it (`public/js/glass.js`). The rules are in `docs/design-standard.md`, "Glass".
 - **Colour**: green, white, and one orange winter ball. Orange marks the thing the claim is about and nothing else.
 - **Type**: Russo One, heavy and broad like a shirt number, for headings and verdicts. Sofia Sans for reading.
 - **Readers choose**: how well they know football and how much they want. New to it adds how to read each chart and drawn football words.
