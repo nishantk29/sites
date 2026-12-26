@@ -19,10 +19,11 @@ const row = ({ slug, name, year, place, art, ready }) => {
   const { era, region } = WHERE[slug], still = ready && pictured(slug);
   return `  <li class="${[ready && 'is-open', still && 'has-still'].filter(Boolean).join(' ')}" data-slug="${slug}" data-era="${era}" data-region="${region}" data-plan="${PLAN[slug][0]}">${still ? `<img class="line__still" src="/stills/${slug}.webp" alt="" width="640" height="400" loading="lazy" decoding="async">` : ''}<span class="line__year">${year}</span> ${ready ? `<a href="/${slug}/">${name}</a>` : `<span class="line__name">${name}</span>`} <span class="line__place">${place}${art ? `. ${art}` : ''}${ready ? '' : '. Not ready yet'}</span></li>`;
 };
-const chips = (group, label, all, items) => `<div class="chips" role="group" aria-label="${label}" data-filter="${group}">
+const chips = (group, label, all, items) => `<div class="filter"><p class="filter__name" id="by-${group}">${label}</p>
+  <div class="chips" role="group" aria-labelledby="by-${group}" data-filter="${group}">
     <button type="button" class="nk-btn nk-btn--secondary" aria-pressed="true" data-value="">${all}</button>
     ${items.map(([value, text, box]) => `<button type="button" class="nk-btn nk-btn--secondary" aria-pressed="false" data-value="${value}"${box ? ` data-box="${boxOf(box)}"` : ''}>${text}</button>`).join('\n    ')}
-  </div>`;
+  </div></div>`;
 const open = BATTLES.filter((b) => b.ready), first = open[0];
 const sayOpen = open.length === BATTLES.length ? 'All ten are ready.'
   : `${open.map((b) => b.name).join(', ').replace(/, ([^,]*)$/, ' and $1')} ${open.length === 1 ? 'is' : 'are'} ready; the others are being built.`;
@@ -106,20 +107,22 @@ page({
   file: 'help/index.html', current: '/help/',
   title: 'Help and FAQ - Battles',
   description: 'How to play and turn a battle, and where the facts come from.',
+  css: '/css/home.css',
   main: `<main id="main" class="nk-textpage">
 <h1>Help and FAQ</h1>
-<h2>How do I watch a battle?</h2>
-<p>Press <b>Play the battle</b>. <b>Back</b> and <b>Next</b> jump between the stages, and the slider takes you to any moment.</p>
-<h2>How do I look around?</h2>
-<p>Drag the picture to turn and tip it. On a phone, swipe across it; a swipe up or down scrolls the page as usual. To zoom, pinch or use <b>Closer</b> and <b>Farther</b>. With a keyboard, click the picture and use the arrow keys, plus, minus and the space bar. <b>Follow the action</b> hands the view back.</p>
-<h2>Is this exactly what happened?</h2>
-<p>No. The order of events comes from ancient and modern historians, but positions and timing are estimates. Each battle page says what is disputed and lists its sources.</p>
-<h2>Is the art from the time?</h2>
-<p>It is new work in the manner of the place and period. Where the manner is later than the battle, the page says so.</p>
+<section class="nk-textpage__section"><h2>How do I watch a battle?</h2>
+<p>Press <b>Play the battle</b>. <b>Back</b> and <b>Next</b> jump between the stages, and the slider takes you to any moment.</p></section>
+<section class="nk-textpage__section"><h2>How do I look around?</h2>
+<p>Drag the picture to turn and tip it. On a phone, swipe across it; a swipe up or down scrolls the page as usual. To zoom, pinch or use <b>Closer</b> and <b>Farther</b>. With a keyboard, click the picture and use the arrow keys, plus, minus and the space bar. <b>Follow the action</b> hands the view back.</p></section>
+<section class="nk-textpage__section"><h2>Is this exactly what happened?</h2>
+<p>No. The order of events comes from ancient and modern historians, but positions and timing are estimates. Each battle page says what is disputed and lists its sources.</p></section>
+<section class="nk-textpage__section"><h2>Is the art from the time?</h2>
+<p>It is new work in the manner of the place and period. Where the manner is later than the battle, the page says so.</p></section>
 </main>`,
 });
 
 page({
   file: '404.html', title: 'Page not found - Battles', description: 'There is no page at this address.',
-  main: `<main id="main" class="nk-textpage"><h1>Page not found</h1><p>There is nothing at this address. <a href="/">See the battles</a>.</p></main>`,
+  css: '/css/home.css',
+  main: '<!-- nk-notfound {"name":"Battles"} --><!-- /nk-notfound -->',
 });
