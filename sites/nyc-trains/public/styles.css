@@ -751,7 +751,7 @@ h1, h2, h3, .dest, .branch, .pick-name, .source-list a { text-wrap: balance; }
 
 /* The map credit, while it is open: its text starts clear of its own button, breaks into even lines, and on a narrow map sits above the Layers button. */
 .netmap { container-type: inline-size; }
-.netmap .maplibregl-ctrl-bottom-left > .maplibregl-ctrl-attrib.maplibregl-compact-show { padding: 0 var(--s2) 0 calc(44px + var(--s1)); width: max-content; max-width: calc(100cqw - 2 * var(--s2)); margin: 0 0 var(--s2) var(--s2); box-sizing: border-box; }
+.netmap .maplibregl-ctrl-bottom-left > .maplibregl-ctrl-attrib.maplibregl-compact-show { padding: 0 var(--s2) 0 calc(var(--tap) + var(--s1)); width: max-content; max-width: calc(100cqw - 2 * var(--s2)); margin: 0 0 var(--s2) var(--s2); box-sizing: border-box; }
 .netmap .maplibregl-ctrl-attrib-inner { text-wrap: balance; }
 .netmap .maplibregl-ctrl-attrib-inner a { padding-inline: 0; margin-right: var(--s2); }
 @container (max-width: 700px) { .netmap .maplibregl-ctrl-bottom-left > .maplibregl-ctrl-attrib.maplibregl-compact-show { max-width: min(20.5rem, calc(100cqw - 2 * var(--s4))); margin-bottom: calc(var(--control-h) + 2 * var(--s2)); } }
