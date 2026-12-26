@@ -52,7 +52,7 @@ export async function start(box) {
       g.globalAlpha = s.lit[k]; if (s.lit[k]) g.drawImage(lit, x * f, y * f, w * f, h * f, x, y, w, h);
     }
     g.globalAlpha = 1;
-    const r = u * 1.75; // blades as long as in the pictures further down
+    const r = u * 2.4; // blades as long as in the pictures further down
     L.hubs.forEach(([x, y], i) => { g.save(); g.translate(X(x), Y(y)); g.rotate(spin + i); g.drawImage(rotor, -r * 1.05, -r * 1.05, r * 2.1, r * 2.1); g.restore(); });
     const head = s.toKeep * stop + s.toHome * (1 - stop), run = pts.filter((p) => p.along <= head), next = pts[run.length];
     if (next && run.length) { const p = run.at(-1), k = (head - p.along) / (next.along - p.along); run.push({ x: p.x + (next.x - p.x) * k, y: p.y + (next.y - p.y) * k }); }
