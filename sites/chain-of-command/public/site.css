@@ -43,17 +43,24 @@ p, li, dd, td { text-wrap: pretty; }
 .nk-nav { background: var(--bar); color: var(--on-bar); }
 .nk-top__name { font: 700 22px/1.3 var(--font-display); }
 .nk-nav { font-family: var(--font); }
-.contents { max-width: 760px; margin: 0 auto; padding: var(--s6) var(--s5) 0; }
-.contents ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); column-gap: var(--s5); }
-.contents a { display: flex; align-items: center; min-height: 52px; border-top: 1px solid var(--line); font-weight: 600; }
-.contents p { margin-top: var(--s4); color: var(--soft); }
-main > section { padding: var(--s7) var(--s5); max-width: 760px; margin: 0 auto; }
-main > section.hero { max-width: 1200px; padding-top: var(--s5); display: grid; gap: var(--s5); }
-h1 { font-size: 64px; font-weight: 700; }
+/* One left and right edge for the bar, every section and the footer. */
+:root { --gutter: var(--s5); }
+@media (min-width: 900px) { :root { --gutter: var(--s7); } }
+.nk-top, .nk-foot { --margin: var(--gutter); --maxw: calc(1200px - 2 * var(--gutter)); }
+.nk-nav-btn { margin-inline-end: calc(-1 * var(--s4)); }
+.contents { max-width: 1200px; margin: 0 auto; padding: var(--s5) var(--gutter) 0; }
+.contents ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); column-gap: var(--s5); max-width: 680px; }
+.contents a { display: flex; align-items: center; min-height: 52px; font-weight: 600; line-height: 1.3; text-wrap: balance; }
+main > section { padding: var(--s7) var(--gutter); max-width: 1200px; margin: 0 auto; }
+main > section:not(.hero, .apart) > * { max-width: 680px; }
+main > section.hero { padding-block: var(--s4) var(--s6); display: grid; gap: var(--s5); }
+main > section.plain { padding-top: var(--s6); }
+.plain h1 { font-size: 44px; margin-bottom: var(--s4); }
+h1 { font-size: 52px; font-weight: 700; }
 h2 { font-size: 32px; font-weight: 700; margin-bottom: var(--s4); }
 h3 { font-size: 22px; font-weight: 600; margin: var(--s6) 0 var(--s2); }
 section p + p, section ul + p, section ol + p, section dl + p, section table + p { margin-top: var(--s4); }
-.lede { font-size: 20px; margin: var(--s2) 0 var(--s5); max-width: 30em; }
+.lede { font-size: 18px; margin: var(--s2) 0 var(--s4); max-width: 30em; }
 .views { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); max-width: 420px; }
 .views[hidden] { display: none; }
 .views button { min-height: 52px; border: 2px solid var(--ink); border-radius: 4px; background: transparent; font-weight: 600; cursor: pointer; }
@@ -61,7 +68,7 @@ section p + p, section ul + p, section ol + p, section dl + p, section table + p
 .says { margin-top: var(--s4); color: var(--soft); min-height: 3.1em; max-width: 30em; }
 .muster svg { display: block; width: 100%; height: auto; overflow: visible; }
 .muster text { fill: var(--ink); font: 600 20px 'Zilla Slab', Georgia, serif; }
-.muster figcaption { margin-top: var(--s4); font-size: 15px; color: var(--soft); }
+.muster figcaption { margin-top: var(--s3); max-width: 30em; font-size: 16px; color: var(--soft); }
 .d { fill: var(--ink); }
 .d.army { fill: var(--army); } .d.navy { fill: var(--navy); } .d.air { fill: var(--air); } .d.joint { fill: var(--joint); } .d.gend { fill: var(--gend); }
 [data-view='all'] .d { fill: var(--ink); }
@@ -70,14 +77,23 @@ section p + p, section ul + p, section ol + p, section dl + p, section table + p
 @media (prefers-reduced-motion: no-preference) {
   .d { transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), fill 0.3s, opacity 0.3s; }
 }
+/* On one column the sentence about the chosen view sits under the dots, so the dots make the first screen. */
+@media (max-width: 899.98px) {
+  .muster text { font-size: 23px; }
+  .hero__words { display: contents; }
+  main > section.hero { gap: 0; }
+  .muster { order: 1; margin-top: var(--s5); }
+  .says { order: 2; }
+}
+@media (max-width: 479.98px) { h2 { font-size: 28px; } }
 @media (min-width: 900px) {
-  main > section.hero { grid-template-columns: minmax(320px, 1fr) minmax(0, 520px); gap: var(--s8); align-items: start; padding-inline: var(--s7); }
+  main > section.hero { grid-template-columns: minmax(320px, 1fr) minmax(0, 520px); gap: var(--s8); align-items: start; }
   .hero__words { position: sticky; top: var(--s9); }
   h1 { font-size: 104px; }
 }
 
-.cite { font-size: 12px; line-height: 0; margin-left: var(--s1); white-space: nowrap; }
-.cite a { display: inline-block; min-width: 14px; padding: 0 var(--s1); text-align: center; color: var(--soft); }
+/* Inline links with no space before them, so a number never wraps away from its sentence. */
+.cite { font-size: 12px; line-height: 0; vertical-align: super; padding: 0 var(--s1); color: var(--soft); }
 
 .chain { list-style: none; margin: var(--s5) 0; }
 .chain li { position: relative; display: grid; gap: var(--s1); padding: 0 0 var(--s5) var(--s6); }
@@ -111,9 +127,10 @@ dt { font-size: 22px; font-weight: 700; }
 }
 
 /* Groups outside the state get their own ground, so they never read as part of the forces. */
-main > section.apart { max-width: none; background: var(--apart); color: var(--on-apart); }
-.apart > div { max-width: 720px; margin: 0 auto; }
-.apart .cite a { color: var(--on-apart); }
+main > section.apart { max-width: none; background: var(--apart); color: var(--on-apart); padding-inline: 0; }
+.apart > div { max-width: 1200px; margin: 0 auto; padding-inline: var(--gutter); }
+.apart > div > * { max-width: 680px; }
+.apart .cite { color: var(--on-apart); }
 
 .when { list-style: none; }
 .when li { display: grid; grid-template-columns: 72px 1fr; gap: var(--s3); padding: var(--s3) 0; border-top: 1px solid var(--line); }
@@ -122,9 +139,9 @@ main > section.apart { max-width: none; background: var(--apart); color: var(--o
 .egg__word { min-height: 44px; min-width: 44px; background: none; border: 0; text-decoration: underline dotted; text-underline-offset: 4px; cursor: pointer; }
 .egg__note { font-weight: 600; }
 
-#sources ol { padding-left: var(--s6); margin-top: var(--s4); font-size: 15px; }
+#sources ol { padding-left: var(--s6); margin-top: var(--s4); font-size: 16px; }
 #sources li { padding: var(--s1) 0; text-wrap: pretty; }
-.chain strong, .kinds caption, #sources li a { text-wrap: balance; }
+.chain strong, .kinds caption, .kinds th, #sources li a { text-wrap: balance; }
 #sources li a { display: flex; align-items: center; min-height: 44px; }
 #sources li:target { font-weight: 700; }
 

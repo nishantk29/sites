@@ -17,10 +17,10 @@ function numbered(html) {
   const marked = html.replace(
     /\{\{cite ([^}]+)\}\}/g,
     (_, keys) =>
-      `<sup class="cite">${keys
+      keys
         .split(' ')
-        .map((k) => `<a href="#source-${n(k)}" aria-label="Source ${n(k)}">${n(k)}</a>`)
-        .join(' ')}</sup>`,
+        .map((k) => `<a class="cite" href="#source-${n(k)}" aria-label="Source ${n(k)}">${n(k)}</a>`)
+        .join('&nbsp;'),
   );
   const unused = Object.keys(SOURCES).filter((k) => !order.includes(k));
   if (unused.length) throw new Error(`never cited: ${unused}`);
@@ -46,10 +46,10 @@ function figure() {
   const text = labels.map((l) => `<text x="0" y="${l.y}">${l.text}</text>`).join('');
   const data = JSON.stringify(muster.views);
   return `<figure class="muster">
-  <svg id="muster" data-view="service" viewBox="0 0 ${WIDTH} ${Math.ceil(muster.height)}" role="img" aria-labelledby="muster-said">
+  <svg id="muster" data-view="service" viewBox="0 0 ${WIDTH} ${Math.ceil(muster.height)}" role="img" aria-label="Each dot is about ${PER_DOT} people on active duty. Army 111,600, Navy 34,600, Air and Space Force 38,500, shared services 13,700, Gendarmerie 96,400.">
     <g class="names">${text}</g><g class="dots">${dots}</g>
   </svg>
-  <figcaption id="muster-said">Each dot is about ${PER_DOT} people on active duty. Army 111,600, Navy 34,600, Air and Space Force 38,500, shared services 13,700, Gendarmerie 96,400.${cite('keys', 'gend25')} The two sources count at different dates and in different ways, so read the total as approximate.</figcaption>
+  <figcaption>Each dot is about ${PER_DOT} people on active duty.${cite('keys', 'gend25')} The two sources count at different dates and in different ways, so read the total as approximate.</figcaption>
   <script type="application/json" id="muster-views">${data}</script>
 </figure>`;
 }
@@ -58,7 +58,7 @@ const SECTIONS = [
   ['orders', 'Who gives the orders'],
   ['services', 'The services'],
   ['gendarmerie', 'The gendarmerie'],
-  ['paramilitary', 'What “paramilitary” means'],
+  ['paramilitary', 'Paramilitaries'],
   ['outside', 'Armed groups outside the state'],
   ['money', 'Money, size and law'],
   ['history', 'How it got here'],
@@ -74,7 +74,6 @@ const foot = footer({ credits: 'chain-of-command', note: 'Not linked to any gove
 
 const contents = `<nav class="contents" aria-label="On this page">
   <ul>${SECTIONS.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul>
-  <p>Not written yet: ${LATER.join(', ')}.</p>
 </nav>`;
 
 const link = (rank, who, what, sources) =>
@@ -101,7 +100,7 @@ const body = `
     <p>France’s constitution splits the top of the chain in two. The President is head of the armed forces. The Government runs them day to day and answers to Parliament.${cite('const')}</p>
     <ol class="chain">
       ${link('head', 'President of the Republic', 'Head of the armed forces and chair of the top defence councils. Nuclear weapons have special rules of their own.', ['const', 'cema'])}
-      ${link('gov', 'Prime Minister and\u00a0Government', 'The Government has the armed forces at its disposal. The Prime Minister is responsible for national defence.', ['const'])}
+      ${link('gov', 'Prime Minister', 'The Government has the armed forces at its disposal. The Prime Minister is responsible for national defence.', ['const'])}
       ${link('min', 'Minister of the Armed Forces', 'Runs the ministry that employs the army, navy, air force and shared services.', ['cema'])}
       ${link('chief', 'Chief of the Defence Staff', 'The most senior officer. Commands military operations and advises the Government. The heads of the army, navy and air force answer to this officer.', ['cema'])}
       ${link('arms', 'Heads of the army, navy, and air and space force', 'Recruit, train and ready their own people.', ['cemas'])}
@@ -175,13 +174,13 @@ const body = `
   <section id="history">
     <h2>How it got here</h2>
     <ol class="when">
-      <li><b>1445</b> Charles VII sets up paid companies kept on in peace as well as war, the start of a standing army.${cite('army1445')}</li>
-      <li><b>1791</b> The royal mounted police, the maréchaussée, becomes the National Gendarmerie.${cite('gendhist')}</li>
-      <li><b>1831</b> The Foreign Legion is founded.${cite('legionhist')}</li>
-      <li><b>1934</b> The Air Force becomes a separate service.${cite('air')}</li>
-      <li><b>1966</b> President de Gaulle takes France out of NATO’s joint military command, while staying in the alliance. France returns in 2009.${cite('nato')}</li>
-      <li><b>2001</b> The last conscripts leave and the forces become fully professional.${cite('consc')}</li>
-      <li><b>2009</b> The gendarmerie moves to the Interior Ministry and keeps its military status.${cite('gendlaw')}</li>
+      <li><b>1445</b> <span>Charles VII sets up paid companies kept on in peace as well as war, the start of a standing army.${cite('army1445')}</span></li>
+      <li><b>1791</b> <span>The royal mounted police, the maréchaussée, becomes the National Gendarmerie.${cite('gendhist')}</span></li>
+      <li><b>1831</b> <span>The Foreign Legion is founded.${cite('legionhist')}</span></li>
+      <li><b>1934</b> <span>The Air Force becomes a separate service.${cite('air')}</span></li>
+      <li><b>1966</b> <span>President de Gaulle takes France out of NATO’s joint military command, while staying in the alliance. France returns in 2009.${cite('nato')}</span></li>
+      <li><b>2001</b> <span>The last conscripts leave and the forces become fully professional.${cite('consc')}</span></li>
+      <li><b>2009</b> <span>The gendarmerie moves to the Interior Ministry and keeps its military status.${cite('gendlaw')}</span></li>
     </ol>
     <p class="egg">The French navy built its ships in <button type="button" class="egg__word" aria-expanded="false" aria-controls="egg">arsenals</button>.</p>
     <p class="egg__note" id="egg" hidden>London’s Arsenal football club began in 1886 among workers at the Royal Arsenal in Woolwich. Its longest serving manager, Arsène Wenger, is French.</p>
@@ -215,6 +214,8 @@ export function page() {
 <title>France’s armed forces, explained | Chain of Command</title>
 <meta name="description" content="How France’s army, navy, air force and gendarmerie are organised, who commands them, and what paramilitary means there.">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111b30" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c2844" media="(prefers-color-scheme: dark)">
 ${THEME_HEAD}
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
@@ -238,6 +239,8 @@ function plain(title, words) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | Chain of Command</title>
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111b30" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c2844" media="(prefers-color-scheme: dark)">
 ${THEME_HEAD}
 <link rel="stylesheet" href="/ds/css/tokens.css">
 <link rel="stylesheet" href="/ds/css/chrome.css">
@@ -246,7 +249,7 @@ ${THEME_HEAD}
 <body>
 ${top}
 <main>
-  <section>
+  <section class="plain">
     <h1>${title}</h1>
 ${words}
   </section>
@@ -262,6 +265,7 @@ export const help = () =>
     'How to read this site',
     `    <p>Each country has one page. It starts with everyone on active duty, one dot for about ${PER_DOT} people. Press a button under the title to arrange the dots by service, by minister, to pick out the firefighters, or all together.</p>
     <p>The small numbers after a sentence lead to its source. Each source has a date.</p>
+    <p>France is the only country so far. ${LATER.slice(0, -1).join(', ')} and ${LATER.at(-1)} are not written yet.</p>
     <p>Forces of the state come first. Armed groups outside the state are on their own dark red band.</p>
     <p><a href="/">Go to France</a></p>`,
   );
