@@ -64,9 +64,18 @@ export function mountPlates(root = document) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !canPlay()) return;
   document.documentElement.classList.add('plays');
   const list = new Map([...root.querySelectorAll('[data-plate]')].map((box) => [box, plate(box, PLATES[box.dataset.plate])])), close = new Set(), seen = new Set();
-  const tell = (box) => list.get(box).show(close.has(box), seen.has(box));
+  // Making a picture can hold the page up for a moment, so it waits until the scrolling stops, and they are made one at a time,
+  // the one on screen first. The next screen's is made while this one is read.
+  const waiting = new Set(); let calm = 0;
+  async function work() {
+    calm = 0; const box = [...waiting].find((b) => seen.has(b)) ?? [...waiting][0]; if (!box) return;
+    waiting.delete(box); await list.get(box).show(close.has(box), seen.has(box)); if (waiting.size && !calm) calm = setTimeout(work, 30);
+  }
+  const rest = (wait) => { clearTimeout(calm); calm = setTimeout(work, wait); };
+  const tell = (box) => { waiting.add(box); if (!calm) rest(0); };
+  addEventListener('scroll', () => { if (waiting.size) rest(120); }, { passive: true });
   const watch = (set, options) => new IntersectionObserver((entries) => { for (const e of entries) { if (e.isIntersecting) set.add(e.target); else set.delete(e.target); tell(e.target); } }, options);
-  const nearby = watch(close, { rootMargin: '30% 0px' }), inView = watch(seen, { threshold: 0.45 });
+  const nearby = watch(close, { rootMargin: '100% 0px' }), inView = watch(seen, { threshold: 0.45 });
   for (const box of list.keys()) { nearby.observe(box); inView.observe(box); }
   new ResizeObserver(() => { for (const box of close) list.get(box).size(); }).observe(document.body);
   document.addEventListener('visibilitychange', () => { for (const box of seen) list.get(box).play(); });
