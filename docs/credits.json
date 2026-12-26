@@ -1357,6 +1357,15 @@
      ]
     },
     {
+     "name": "Alfa Slab One (typeface for Liverpool headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/alfa-slab-one",
+     "files": [
+      "public/fonts/alfa-slab-one-400.woff2",
+      "public/fonts/alfa-slab-one-OFL.txt"
+     ]
+    },
+    {
      "name": "Geist (typeface, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",
