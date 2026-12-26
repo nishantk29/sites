@@ -281,6 +281,11 @@ jobs:
       - name: Header, content and footer edges line up, the changed apps
         if: ${{ needs.plan.outputs.shadow_apps != '' }}
         run: PW_DIR="$RUNNER_TEMP/pw" node scripts/header-align.e2e.mjs ${{ needs.plan.outputs.shadow_apps }}
+      # The homepage's site screens: one left and one right edge, one text width, close lines, no large empty gap (sites/sites-hub/test/e2e/spacing.spec.js).
+      - name: Homepage spacing on every site's screen
+        if: ${{ contains(needs.plan.outputs.shadow_apps, 'sites/sites-hub') }}
+        working-directory: sites/sites-hub
+        run: npx playwright test spacing --project phone-light --trace off
       # Every arcade game at 320 and 390: no sideways scroll, controls on screen and at least 44px (games/arcade/test/layout.test.js).
       - name: Arcade controls fit a small phone
         if: ${{ needs.plan.outputs.browser_all == 'true' || contains(needs.plan.outputs.shadow_apps, 'games/arcade') }}

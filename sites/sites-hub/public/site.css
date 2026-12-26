@@ -82,30 +82,32 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .walk__sites{grid-area:1/1;min-width:0}
 .site{display:grid;gap:var(--s4);align-content:center;min-height:100vh;min-height:100svh;background:var(--tint);padding:var(--s5) var(--margin) calc(var(--where-h) + var(--s3))}
 .site__art{display:block;width:min(34rem,100%);height:auto;max-height:30svh;object-fit:contain;margin-inline:auto}
-.site__words{width:min(var(--maxw),100%);display:grid;gap:var(--s3);justify-items:start;align-content:center}
-.site__name{margin:0;text-wrap:balance;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
-.site__desc{margin:0;text-wrap:balance;max-width:30ch;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2)}
-.site__fact{margin:0;text-wrap:balance;max-width:40ch;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.site__words{width:min(var(--maxw),100%);display:grid;gap:var(--s2);justify-items:start;align-content:center}
+.site__name{margin:0;text-wrap:balance;font-size:var(--fs-display);line-height:var(--lh-title1);letter-spacing:var(--tr-display)}
+.site__desc{margin:0;text-wrap:pretty;font-size:var(--fs-lead);line-height:1.35;color:var(--ink-2)}
+.site__fact{margin:0;text-wrap:pretty;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .go{display:inline-flex;align-items:center;min-height:var(--control-h);margin-top:var(--s2);font-size:var(--fs-title3);font-weight:var(--w-strong);color:var(--ink);
   text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.18em;text-underline-offset:.3em}
 .go:hover{color:var(--ink);text-decoration-thickness:.34em}
 .jump:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:calc(-1 * var(--nk-ix-ring))}
 
 /* Where you are: a mark for each site and "2 of 7". */
-.where{min-width:0;position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:var(--s3);height:var(--where-h);
-  box-sizing:border-box;padding:0 var(--margin) env(safe-area-inset-bottom,0px);grid-area:1/1;align-self:end;background:var(--tint,var(--bg));color:var(--ink)}
-.where ol{display:flex;justify-content:center;max-width:100%;margin:0;padding:0;list-style:none}
+.where{min-width:0;position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);height:var(--where-h);
+  box-sizing:border-box;padding:0 max(var(--margin),calc((100% - var(--maxw)) / 2)) env(safe-area-inset-bottom,0px);grid-area:1/1;align-self:end;background:var(--tint,var(--bg));color:var(--ink)}
+.where ol{display:flex;max-width:100%;margin:0;padding:0;list-style:none}
 .where li{width:2.75rem;min-width:0}
-.where li:last-child{flex:none}
-.tick{display:grid;place-items:center;width:2.75rem;height:var(--control-h)}
+.tick{display:grid;box-sizing:border-box;place-items:center start;width:2.75rem;height:var(--control-h)}
 .tick::before{content:"";width:1.5rem;height:4px;background:var(--ink-3)}
 .tick[aria-current]::before{width:2.25rem;height:12px;background:var(--mark)}
 .where__count{margin:0;min-width:3.5em;font-variant-numeric:tabular-nums;white-space:nowrap}
-/* A narrow phone: the count sits above the marks, whose tap targets overlap a little. */
-@media (max-width:29.99rem){
+/* A phone: the count sits above the marks, which run from the text's left edge to its right; their tap targets overlap a little. */
+@media (max-width:39.99rem) and (orientation:portrait){
   :root{--where-h:calc(var(--control-h) + var(--s5) + env(safe-area-inset-bottom,0px))}
-  .where{flex-direction:column-reverse;gap:0}
-  .tick{height:2.75rem}
+  .where{flex-direction:column-reverse;align-items:start;gap:0}
+  .where ol{width:100%;gap:var(--s2)}
+  .where li{flex:1}
+  .tick{height:2.75rem;margin-inline:calc((100% - 2.75rem) / 2);padding-inline:calc((2.75rem - 100%) / 2)}
+  .tick::before,.tick[aria-current]::before{width:100%}
 }
 .go:focus-visible,.tick:focus-visible,.nk-top__brand:focus-visible,.nk-foot a:focus-visible,.pick__go:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
 @media (min-width:60rem),(orientation:landscape){
@@ -123,13 +125,13 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .has-stage .site{align-content:end;background:transparent;--ink:inherit;--ink-2:inherit;--ink-3:inherit;--mark:inherit}
 .has-stage .site__words>*{transition:color .5s ease}
 .has-stage .site__art{display:none}
-/* A phone held upright: the picture has its own band at the top and the words their own room under it. The band is solid, so words
-   that scroll up go behind it and never over the picture. The margin lets go of the band when the last site moves up for the foot,
-   so the two leave together and the name is never cut. */
+/* Held upright: a solid band for the picture, the words under it, so words that scroll up go behind it. The band takes what the
+   words leave. Its margin lets go of it --up before the last site is in place: that much of the band goes to the foot. */
 @media (max-width:59.99rem) and (orientation:portrait){
-  .has-stage .walk{--stage-h:max(11rem,42svh)}
-  .has-stage .walk__stage{z-index:2;height:var(--stage-h);margin-bottom:calc(var(--last,var(--stage-h)) - var(--stage-h));background:var(--tint,var(--bg));transition:background-color .5s ease}
-  .has-stage .site{align-content:start;padding-top:calc(var(--stage-h) + var(--s4))}
+  .has-stage .walk{--stage-h:calc(100svh - var(--where-h) - 18.5rem);--up:7.5rem;--under:var(--s4)}
+  .has-stage .walk__stage{z-index:2;height:var(--stage-h);margin-bottom:calc(var(--last,var(--stage-h)) - var(--stage-h) + var(--up));background:var(--tint,var(--bg));transition:background-color .5s ease}
+  .has-stage .site{align-content:start;padding-top:calc(var(--stage-h) + var(--under))}
+  .has-stage .site:last-child{padding-top:calc(var(--stage-h) - var(--up) + var(--under))}
 }
 .has-stage .site__words{pointer-events:auto}
 @media (min-width:60rem),(orientation:landscape){
@@ -154,21 +156,13 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .site__words{gap:var(--s2)}
   .site__name{font-size:var(--fs-title1);line-height:var(--lh-title1)}
   .site__art{max-height:21svh}
-  .site__desc{font-size:var(--fs-body);line-height:var(--lh-body);max-width:40ch}
+  .site__desc{font-size:var(--fs-body);line-height:var(--lh-body)}
   .go{margin-top:0}
   .has-stage .site__words>*{max-width:min(28rem,100%)}
 }
 @media (max-width:59.99rem) and (orientation:portrait) and (max-height:44rem){
-  .has-stage .walk{--stage-h:calc(100svh - 24rem)}
-  .has-stage .site{padding-top:calc(var(--stage-h) + var(--s2))}
+  .has-stage .walk{--stage-h:calc(100svh - 22.5rem);--up:1.5rem;--under:var(--s2)}
 }
-/* A tablet held upright: a taller picture, and wider lines under it. */
-@media (min-width:40rem) and (max-width:59.99rem) and (orientation:portrait){
-  .has-stage .walk{--stage-h:56svh}
-  .site__desc{max-width:44ch}
-  .site__fact{max-width:70ch}
-}
-
 /* The last site leaves room for the sign-off under it. */
 .walk__sites>.site:last-child{min-height:calc(100vh - var(--foot-h));min-height:calc(100svh - var(--foot-h))}
 

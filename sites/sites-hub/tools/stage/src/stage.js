@@ -11,6 +11,7 @@ import { clamp, smooth } from './kit.js';
 // data/sites.json names the thing for each site; a site without one gets a panel with its own art.
 const MAKE = { gates, booklet, games, panel };
 const GAP = 14;
+const BAND = 0.92; // how much of its band's height a picture may fill on a phone
 
 // Hands the page back between two pieces of setup, so a tap or a scroll is never stuck behind all of it at once.
 const pause = () => new Promise((done) => (window.requestIdleCallback ? requestIdleCallback(() => done(), { timeout: 100 }) : setTimeout(done, 0)));
@@ -75,20 +76,26 @@ export async function mount(canvas, sections, { still = false, only = null, show
     if (dark !== after) { after = dark; for (const it of items) it.thing.theme?.(dark); }
   };
 
-  let W = 0, H = 0, wide = false, foot = 0, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
+  let W = 0, H = 0, edge = 16, wide = false, foot = 0, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
   const resize = () => {
     W = canvas.clientWidth; H = canvas.clientHeight; wide = matchMedia('(min-width:60rem),(orientation:landscape)').matches; // the same test as site.css: words beside the picture, or under it
     // on a wide screen the last site shares its screen with the foot, which pushes the top of the canvas out of view by this much
-    foot = wide && !still ? Math.max(0, H - items.at(-1).el.offsetHeight) / H : 0;
+    const top = (it) => parseFloat(getComputedStyle(it.el).paddingTop) || 0;
+    foot = still ? 0 : Math.max(0, wide ? H - items.at(-1).el.offsetHeight : top(items[0]) - top(items.at(-1))) / H; // on a phone the band itself gives way (site.css, --up)
     // sharp on a phone's 3x screen, but a budget of pixels so a big laptop canvas stays smooth
     sharp = still ? 2 : Math.min(devicePixelRatio || 1, 3, Math.sqrt(5.4e6 / Math.max(1, W * H)));
     quick = sharp;
     renderer.setPixelRatio(sharp);
     renderer.setSize(W, H, false);
-    camera.aspect = W / H;
+    camera.aspect = W / H; edge = margin();
+    // on a phone a flat picture takes the text's own width and as much of its band's height as it can draw to
+    items.forEach((it, i) => { if (it.thing.shape) it.size.x = it.thing.shape(wide || still ? 9 : (W - 2 * edge) / (H * BAND * (i === items.length - 1 ? 1 - foot : 1))); });
     // a flat picture is drawn in exactly the pixels it will fill
     items.forEach((it, i) => it.thing.fit?.(it.size.x / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * (frame(i).dist - it.size.z / 2)) * H * sharp, sharp));
   };
+
+  // the page's side margin, so a picture on a phone starts and ends where the text does
+  const margin = () => parseFloat(getComputedStyle(items[0].el).paddingLeft) || 16;
 
   // Where the camera stands for item i: far enough that the whole thing fits the part of the canvas left for it.
   const frame = (i) => {
@@ -96,14 +103,17 @@ export async function mount(canvas, sections, { still = false, only = null, show
     // wide screens: the words are on the left, so the thing stands to the right; phones: the picture has its own band above the words, so it fills that
     // wide screens: the words keep a 24rem column on the left (site.css), so the thing is drawn in what is left to its right
     const side = Math.max(24, (W - 1184) / 2), colEnd = side + 24 * 16 + 64, free = Math.max(120, W - colEnd - side); // 1184: --maxw
-    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * (it.thing.flat ? 1 : 0.86) / W)) : it.thing.flat ? 0.94 : 0.9, tall = still ? 0.9 : wide ? (it.thing.flat ? 0.8 : 0.66) * (1 - gone) : it.thing.flat ? 0.9 : 0.8;
+    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * (it.thing.flat ? 1 : 0.86) / W)) : 1 - 2 * edge / W, tall = still ? 0.9 : wide ? (it.thing.flat ? 0.8 : 0.66) * (1 - gone) : (it.thing.flat ? BAND : 0.8) * (1 - gone);
     const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
-    const w = Math.hypot(it.size.x, it.size.z * 0.55);
+    const w = Math.hypot(it.size.x, it.size.z * (it.thing.depth ?? 0.55));
     const dist = Math.max(w / (2 * Math.tan(fov) * camera.aspect * room), it.size.y / (2 * Math.tan(fov) * tall)) + it.size.z / 2;
     const half = Math.tan(fov) * dist;
     const shift = wide && !still ? -half * camera.aspect * ((colEnd + free / 2) - W / 2) / (W / 2) : 0;
-    const lift = still ? 0.04 : wide ? gone - 0.07 : -0.02;
-    return { tilt: it.thing.flat ? 0 : 0.2, x: c.x * 0.3 + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
+    // on a phone a picture that leaves room to spare stands nearer its name than the top of the screen
+    const spare = Math.max(0, 1 - gone - it.size.y / (2 * half));
+    const lift = still ? 0.04 : wide ? gone - 0.07 : gone + spare * 0.36;
+    // x: on a phone it is centred on the text, a real thing together with the shadow to its right
+    return { tilt: it.thing.flat ? 0 : 0.2, x: (wide || still ? c.x * 0.3 : c.x + (it.thing.flat ? 0 : half * camera.aspect * 0.07)) + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
   };
   const look = new THREE.Vector3();
   let stale = true, fresh = false, lit = null; // stale: the shadows are out of date; fresh: the last frame redrew them
