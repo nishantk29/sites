@@ -1,7 +1,7 @@
 // Layout check: node scripts/layout-check.mjs --out DIR URL [URL...]
 // Opens each page at a small iPhone and a large iPhone (Safari's bars showing), an iPad and a laptop, in WebKit and
 // Chromium, light and dark. It saves pictures and lists what a script can see: sideways scroll, text cut off or
-// overlapping, awkward line breaks, controls off screen or too small, and the next button not reachable without scrolling.
+// overlapping, awkward line breaks, edges that nearly line up, sideways scroll with larger text, controls off screen or too small, and the next button not reachable without scrolling.
 // A clean report is not a pass: a person still opens every sheet-*.jpg and judges spacing, balance and whether text
 // sits beside the picture it explains.
 //
@@ -154,6 +154,19 @@ function measure({ phone }) {
       if ((amount && UNIT.test(after)) || (MONTH.test(before) && /^\d{1,2}(st|nd|rd|th)?[.,;:)]*$/.test(after))) found.push(['number split from its unit', `${name(el)} ("${before}" / "${after}")`]);
     }
   }
+  // Blocks of words that almost share a left edge read as a mistake: the same edge, or a clear indent.
+  const edges = new Map();
+  for (const el of all) {
+    if (!/^(H[1-6]|P|UL|OL)$/.test(el.tagName) || !seen(el) || /center|right|end/.test(getComputedStyle(el).textAlign)) continue;
+    if (el.closest('table, pre, nav, [popover]')) continue;
+    const words = [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+    if (!words) continue;
+    const range = document.createRange(); range.selectNodeContents(words);
+    const q = range.getClientRects()[0];
+    if (q && q.width > 1 && q.left >= 0 && q.left < 80) { const k = Math.round(q.left); if (!edges.has(k)) edges.set(k, []); edges.get(k).push(el); }
+  }
+  const main = [...edges].sort((a, b) => b[1].length - a[1].length)[0];
+  if (main && main[1].length > 2) for (const [left, els] of edges) if (Math.abs(left - main[0]) >= 2 && Math.abs(left - main[0]) <= 6) found.push(['left edges do not line up', `${name(els[0])} starts ${left - main[0]}px from the rest`]);
   window.scrollTo(sx, sy);
   return found;
 }
@@ -200,6 +213,13 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
     const full = `${id}--full.jpg`;
     await page.screenshot({ path: path.join(out, full), type: 'jpeg', quality: 60, fullPage: true, ...(tall > 16000 ? { clip: { x: 0, y: 0, width: z.width, height: 16000 } } : {}) });
     for (const [kind, what] of await page.evaluate(measure, { phone: z.phone })) add(url, kind, what, where);
+    if (size === 'se') { // a phone with its text set large must still not scroll sideways
+      const style = await page.addStyleTag({ content: 'html { font-size: 150% !important }' });
+      await page.waitForTimeout(300);
+      const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (wide > 1) add(url, 'larger text', `page is ${wide}px wider than the screen with text at 150%`, where);
+      await style.evaluate((el) => el.remove());
+    }
     const scrolled = [];
     const screens = Math.min(8, Math.ceil(tall / z.height));
     for (let i = 1; i < screens; i += 1) {
