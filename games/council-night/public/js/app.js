@@ -232,7 +232,7 @@ function home() {
   const mine = Object.keys(localStorage).filter((k) => k.startsWith(`${KEY}.player.`)).map((k) => k.slice(KEY.length + 8));
   return `<main id="main" class="f-wrap home">
     <div class="f-pane f-pane--lead"><section class="f-hero home-hero">${chamberPicture()}
-      <p class="home-meta">5 to 10 players, one phone each</p><h1 class="f-h1">The Gilded&nbsp;Chamber</h1>
+      <p class="home-meta">5 to 10 players, one phone each</p><h1 class="f-h1">The Gilded Chamber</h1>
       <p class="f-lede">Most players are Loyalists. The Syndicate hide among them, and one of them is the Boss.</p>
       <p class="f-text">Vote in governments and pass policies. Find the Boss before they take over.</p>
       <div class="pile" role="img" aria-label="The policy pile holds 6 Reforms and 11 Decrees"><span class="pile-r"><b>6</b>Reforms</span><span class="pile-d"><b>11</b>Decrees</span></div>
@@ -241,8 +241,8 @@ function home() {
       <section class="f-box f-card home-actions">
         <button type="button" class="f-btn f-btn--primary" data-a="goHost">Host a game</button>
         <button type="button" class="f-btn f-btn--secondary" data-a="goJoinStep">Join a game</button>
+        <a class="f-btn f-btn--secondary" href="#/rules">How to play</a>
         ${mine.map((c) => `<p class="resume-row" data-room="${esc(c)}"><a class="resume" href="#/play/${esc(c)}">Rejoin <b class="code">${esc(c)}</b></a><button type="button" class="f-btn f-btn--secondary resume-x" data-a="forgetRoom" data-v="${esc(c)}" aria-label="Forget room ${esc(c)} on this phone">${ui('x')}</button></p>`).join('')}</section>
-      <ul class="f-list home-links"><li><a class="f-row" href="#/rules"><span class="f-row__main"><b>How to play</b><br><span class="f-row__meta">Roles, voting, policies and how to win.</span></span></a></li></ul>
     </div>
   </main>`;
 }

@@ -239,8 +239,8 @@ function home() {
       <section class="f-box f-card path home-actions">
         <button type="button" class="f-btn f-btn--primary" data-a="goHost">Host a game</button>
         <button type="button" class="f-btn f-btn--secondary" data-a="goJoinStep">Join a game</button>
+        <a class="f-btn f-btn--secondary" href="#/rules">How to play</a>
         ${mine.map((c) => `<p class="resume-row" data-room="${esc(c)}"><a class="resume" href="#/play/${esc(c)}">Back to table <b class="code">${esc(c)}</b></a><button type="button" class="f-btn f-btn--secondary ico" data-a="forgetRoom" data-v="${esc(c)}" aria-label="Forget table ${esc(c)} on this phone">${ui('x')}</button></p>`).join('')}</section>
-      <ul class="f-list home-links"><li><a class="f-row" href="#/rules"><span class="f-row__main">How to play</span><span class="f-row__meta">Steps, table sizes, roles</span></a></li></ul>
     </div>
   </main>`;
 }
