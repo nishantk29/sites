@@ -2541,6 +2541,15 @@
     },
     {
       "id": "R-284",
+      "rule": "Over the Line's front page shows how to read the ball, says what the answers are based on (match records for the past, the site's own 10,000 simulations for the future) and who runs the simulations, and heads each group of claims with what it holds",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/rows.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-285",
       "rule": "Homepage lines break at natural points: no word alone on a last line, and names such as New York stay together",
       "source": "owner ask 2026-12-26",
       "scope": "all",
