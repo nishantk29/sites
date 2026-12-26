@@ -163,3 +163,8 @@ html[data-fx="off"] *{animation:none!important;transition:none!important}
 
 /* The game's own title face; everything else is the kit's Rubik. */
 @font-face{font-family:"Stardos Stencil";src:url("/fonts/stardos-stencil.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+
+/* The front page on a phone: the train is long and low, so its picture gets the page's width and only the height it fills. */
+@media (max-width:40rem) and (orientation:portrait){
+  .f-std main:has([data-act="new"],[data-act="resume"]) > section:first-child > div:first-child{width:100%;max-width:26rem;height:auto;aspect-ratio:12 / 5;background-size:cover;background-position:50% 53%}
+}

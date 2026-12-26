@@ -112,7 +112,7 @@ function setupScreen() {
   const form = h('form', { class: 'stack', id: 'tq-setup', onsubmit: onStart },
     choiceGroup('Crowd', 'crowd', CROWDS.map((c) => [c, CROWD_LABELS[c]]), state.crowd),
     choiceGroup('Level', 'level', levelOptions(), state.level),
-    h('details', { class: 'who' },
+    h('details', { class: 'who f-more' },
       h('summary', {}, 'Names for Pick someone (optional)'),
       h('label', { class: 'field' },
         h('span', {}, 'Names'),
