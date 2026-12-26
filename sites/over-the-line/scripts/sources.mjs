@@ -8,7 +8,7 @@ const RAW = 'https://raw.githubusercontent.com/';
 export const SOURCES = {
   results: { // Sean Elvidge: every league result, updated nightly
     base: `${RAW}seanelvidge/England-football-results/main/`,
-    files: ['League_Results.csv', 'League_Results_Additional.csv', 'Club_Points_Adjustments.csv'],
+    files: ['League_Results.csv', 'League_Results_Additional.csv', 'Club_Points_Adjustments.csv', 'Club_Honours.csv'],
   },
   nightly: { // Matchday Nightly: goals, cards, squads, managers and referees, updated weekly
     base: `${RAW}nightlydata-official/english-football-analytics-open-data/main/data/`,

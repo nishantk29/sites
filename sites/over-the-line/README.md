@@ -13,7 +13,7 @@ Everything runs in the reader's browser. There is no server code (`public/_heade
 - `public/js/model.js` is the forecast's arithmetic. The build runs it 10,000 times for `forecast.json`; `/simulations/` (`public/js/sims.js`) runs the same code with the same ratings and seed in the reader's browser, so it lands on the same chances.
 - `/matches/` (`public/js/matches.js`) shows the latest round and a prediction for every match left. `scripts/rounds.mjs` works both out from the season's fixtures (`scripts/fixtures.mjs`) into `round.json` and `predictions.json`. A prediction is final two hours before kick-off and later builds keep it, so never delete `predictions.json`: it is the record of how they did.
 - `scripts/backtest.mjs` runs the forecast on past seasons and writes `record.json`, which `/method/` quotes.
-- `.github/workflows/over-the-line-refresh.yml` does the download, build and tests, and opens a pull request.
+- The site refreshes itself after every round. Each morning `.github/workflows/over-the-line-refresh.yml` runs `scripts/due.mjs`, which says whether a round has finished that the site does not have; if so it rebuilds, tests, opens a pull request, waits for CI, merges, deploys and checks the live file. If any step fails the site keeps its old numbers and the run shows red. To run it by hand, tick `force` in the Actions tab.
 
 ## Tests
 

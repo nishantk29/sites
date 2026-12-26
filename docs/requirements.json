@@ -2592,6 +2592,15 @@
       "check": "sites/over-the-line/test/rounds.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-290",
+      "rule": "Over the Line refreshes its results, forecast, latest round and predictions by itself after every round, and keeps the old numbers when a check fails",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/refresh.test.js",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
