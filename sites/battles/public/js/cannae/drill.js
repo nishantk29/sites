@@ -63,11 +63,13 @@ function jobAt(man, t) {
   const q = man.path, leg = legAt(q, t), fast = pace(q, leg) > 1.2; if (leg === q.length - 1) return man.then ?? job; if (STRIDES.has(job)) return job;
   return fast ? (man.rides ? 'ride' : 'run') : leg === q.length - 2 ? man.then ?? job : job;
 }
+/** Which way he faces on a leg if nobody says: along it, and where he stands still the way he came, or the way he will go. */
+const headingOn = (q, leg) => { const goes = (k) => pace(q, k) > 0.02; let k = Math.min(leg, q.length - 2); while (k >= 0 && !goes(k)) k--; if (k < 0) k = q.findIndex((_, i) => goes(i)); return k < 0 ? 0 : atan2(q[k + 1][1] - q[k][1], q[k][2] - q[k + 1][2]); };
 /** Where he is on his path. A rider with something to do at the end of it pulls up over the last stretch. */
 function along(man, t, m) {
   const q = man.path, leg = legAt(q, t), [a, b] = leg < 0 ? [q[0], q[0]] : leg > q.length - 2 ? [q.at(-1), q.at(-1)] : [q[leg], q[leg + 1]], all = b[0] - a[0], pull = man.rides && man.then && leg === q.length - 2 ? Math.min(0.9, all / 2) : 0, v = all && 1 / (all - pull / 2), left = b[0] - t, slow = pull > 0 && left < pull;
   const u = slow ? 1 - (v * left * left) / (2 * pull) : v * (t - a[0]), long = hypot(b[1] - a[1], b[2] - a[2]), step = (k) => (man.rides ? PACE + (LEAP - PACE) * ramp(pace(q, k), 3.6, 7.5) : STRIDE);
-  m.x = a[1] + (b[1] - a[1]) * u; m.z = a[2] + (b[2] - a[2]) * u; m.speed = long * v * (slow ? left / pull : 1); m.heading = long > 0.05 ? atan2(b[1] - a[1], -(b[2] - a[2])) : 0;
+  m.x = a[1] + (b[1] - a[1]) * u; m.z = a[2] + (b[2] - a[2]) * u; m.speed = long * v * (slow ? left / pull : 1); m.heading = headingOn(q, leg);
   m.phase = long * u / step(leg); for (let k = 0; k < leg && k < q.length - 1; k++) m.phase += (pace(q, k) * (q[k + 1][0] - q[k][0])) / step(k); if (man.back) m.phase = -m.phase;
 }
 const before = {}, after = {};

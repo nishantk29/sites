@@ -81,7 +81,7 @@ test('nobody snaps from one pose to another: hands and feet go no faster than a 
   let was = null; for (let t = 0; t < DURATION; t += step) {
     if (hidden(t) || (was && eyeAt(t).leg !== eyeAt(t - step).leg)) { was = null; continue; } const now = people(t);
     for (const [id, m] of now) { const a = was?.get(id)?.numbers, b = m?.numbers; if (!a || !b) continue; const moved = Math.max(...['fL', 'fR', 'hL', 'hR'].map((q) => { const [p, r] = [limb(a, q), limb(b, q)]; return Math.hypot(p[0] - r[0], p[1] - r[1], p[2] - r[2]); }));
-      if (moved > 18) assert.fail(`${stageAt(t).stage.id} at ${t.toFixed(2)}s: a ${m.kind} moves a hand or a foot ${(moved * MAN).toFixed(2)} m at once`); assert.ok(Math.abs(a[14] - b[14]) < 0.45 && Math.abs(a[22] - b[22]) < 0.3 && Math.abs(a[24] - b[24]) < 0.2 && Math.abs(a[6] - b[6]) < 0.2, `${stageAt(t).stage.id} at ${t.toFixed(2)}s: a ${m.kind} starts or stops at once`); }
+      if (moved > 18) assert.fail(`${stageAt(t).stage.id} at ${t.toFixed(2)}s: a ${m.kind} moves a hand or a foot ${(moved * MAN).toFixed(2)} m at once`); assert.ok(Math.abs(a[14] - b[14]) < 0.45 && Math.abs(a[22] - b[22]) < 0.3 && Math.abs(a[24] - b[24]) < 0.2 && Math.abs(a[6] - b[6]) < 0.2 && Math.cos(a[4] - b[4]) > 0.9, `${stageAt(t).stage.id} at ${t.toFixed(2)}s: a ${m.kind} starts, stops or turns at once`); }
     was = now;
   }
 });
