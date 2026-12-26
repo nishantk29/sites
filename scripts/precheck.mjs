@@ -4,6 +4,8 @@
 //   npm run precheck                     apps changed vs origin/main (commits, staged, unstaged and new files)
 //   npm run precheck -- --base <ref>     compare with another ref
 //   npm run precheck -- --apps "games/hub sites/power"
+//   npm run precheck -- --checks-only    everything but the apps' unit tests (CI's quick job)
+//   npm run precheck -- --unit-only      only the changed apps' unit tests (CI's unit job, beside the browser jobs)
 //   npm run precheck -- --fix-stamps     restamp the stale service workers it finds, then check again (games that still
 //                                        commit their stamp; build-time-stamped games need nothing)
 //
@@ -19,6 +21,8 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 const fixStamps = args.includes('--fix-stamps');
+const checksOnly = args.includes('--checks-only');
+const unitOnly = args.includes('--unit-only');
 const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8' }).trim();
 
 // Repo test files that check registration and markers (credits, security headers, theme head script, kit and design
@@ -121,13 +125,8 @@ async function stamps(apps) {
   }
 }
 
-async function main() {
-  const t0 = Date.now();
-  const base = opt('--base') || 'origin/main';
-  const files = changedFiles(base);
-  const apps = opt('--apps') !== undefined ? opt('--apps').split(/\s+/).filter(Boolean) : appsOf(files);
-  console.log(`Precheck vs ${base}: ${files.length} changed file(s); apps: ${apps.join(' ') || '(none)'}`);
-
+// Everything that is not an app's own unit tests.
+async function repoChecks(files, apps) {
   await stamps(apps);
 
   for (const [title, a, fix] of DRIFT) if (!run(`Drift: ${title}`, process.execPath, a).ok) fail(`${title} drifted from the package`, fix);
@@ -146,8 +145,18 @@ async function main() {
     const r = run('Lockfile in sync with package.json', 'npm', ['ci', '--dry-run', '--ignore-scripts', '--no-audit', '--no-fund']);
     if (!r.ok) fail('package-lock.json is out of sync with a package.json', 'npm install at the repo root, then commit package-lock.json');
   }
+}
 
-  for (const app of apps) {
+async function main() {
+  const t0 = Date.now();
+  const base = opt('--base') || 'origin/main';
+  const files = changedFiles(base);
+  const apps = opt('--apps') !== undefined ? opt('--apps').split(/\s+/).filter(Boolean) : appsOf(files);
+  console.log(`Precheck vs ${base}: ${files.length} changed file(s); apps: ${apps.join(' ') || '(none)'}`);
+
+  if (!unitOnly) await repoChecks(files, apps);
+
+  for (const app of checksOnly ? [] : apps) {
     const pkg = join(root, app, 'package.json');
     if (!existsSync(pkg) || !JSON.parse(readFileSync(pkg, 'utf8')).scripts?.test) { console.log(`\n== ${app}: no test script, skipped`); continue; }
     const dir = join(root, app);

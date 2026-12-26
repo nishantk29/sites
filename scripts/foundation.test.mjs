@@ -45,8 +45,8 @@ test('the older token names point at the shared values', () => {
     const [r, , b] = TOKENS.match(new RegExp(`--${name}: #([0-9a-f]{6});`))[1].match(/../g).map((h) => parseInt(h, 16));
     assert.ok(r > b, `--${name} is a warm paper neutral (red above blue), not a cool grey`);
   }
-  assert.match(TOKENS, /--bar-h: 58px;/);
-  assert.match(KIT, /--f-bar-h:58px;/);
+  assert.match(TOKENS, /--bar-h: calc\(clamp\(48px, 40px \+ 2vw, 60px\) \+ 2px\);/);
+  assert.match(KIT, /--f-bar-h:calc\(clamp\(48px, 40px \+ 2vw, 60px\) \+ 2px\);/);
   assert.match(TOKENS, new RegExp(`--ink: ${GROUND_INK.toLowerCase()};`));
   const siteFs = { display: 'display', title1: 'h1', title2: 'h2', title3: 'h3', lead: 'lead', body: 'body', callout: 'body', sub: 'small', foot: 'small' };
   for (const [old, step] of Object.entries(siteFs)) assert.match(TOKENS, new RegExp(`--fs-${old}: var\\(--nk-fs-${step}\\);`), old);
@@ -105,13 +105,13 @@ test('chrome rule: only the shared top bar and footer, byte for byte', () => {
   for (const el of [gh, gf, sh, sf, games.header({ name: 'Hub', family: false }), sites.header({ name: 'Hub', help: { href: '/help/' }, family: 'none' }), games.footer({ note: 'Icons by Lucide.' })]) {
     assert.equal(isSharedChrome(el), true, el.slice(0, 80));
   }
-  // the settings link in place of the button is accepted for Reelmap by name, and for no other app
+  // the settings link in place of the inline Settings row is accepted by name (Reelmap; Power since 2026-12-26), and for no other app
   const withSettings = sites.header({ name: 'Reelmap', help: { href: '/about', label: 'How it works and FAQ' }, settings: { href: '/settings', label: 'Settings' } });
   assert.equal(isSharedChrome(withSettings, 'sites/reelmap'), true);
-  assert.equal(isSharedChrome(withSettings, 'sites/power'), false);
+  assert.equal(isSharedChrome(withSettings, 'sites/battles'), false);
   assert.equal(isSharedChrome(withSettings), false);
   assert.equal(chromeMarkup('index.html', `<body>${withSettings}</body>`, 'sites/reelmap'), 0);
-  assert.equal(chromeMarkup('index.html', `<body>${withSettings}</body>`, 'sites/power'), 1);
+  assert.equal(chromeMarkup('index.html', `<body>${withSettings}</body>`, 'sites/battles'), 1);
   assert.equal(isSharedChrome(gh.replace('Game Night</span>', 'All games</span>')), false);
   assert.equal(isSharedChrome('<header class="bar"><a href="/">All games</a></header>'), false);
   assert.equal(chromeMarkup('index.html', `<body>${gh}<main></main>${gf}</body>`), 0);

@@ -632,7 +632,7 @@ Reused code, fonts and data:
 
 Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work.
 
-## The Big Six
+## Football History
 
 `sites/clubs`
 
@@ -644,6 +644,11 @@ Reused code, fonts and data:
 
 - [Limelight (typeface for headings)](https://fontsource.org/fonts/limelight), SIL Open Font License 1.1. Files: `public/fonts/limelight-400.woff2`, `public/fonts/limelight-OFL.txt`
 - [Figtree (typeface for text)](https://fontsource.org/fonts/figtree), SIL Open Font License 1.1. Files: `public/fonts/figtree-400.woff2`, `public/fonts/figtree-700.woff2`, `public/fonts/figtree-OFL.txt`
+- [Abril Fatface (typeface for Chelsea headings)](https://fontsource.org/fonts/abril-fatface), SIL Open Font License 1.1. Files: `public/fonts/abril-fatface-400.woff2`, `public/fonts/abril-fatface-OFL.txt`
+- [Alfa Slab One (typeface for Liverpool headings)](https://fontsource.org/fonts/alfa-slab-one), SIL Open Font License 1.1. Files: `public/fonts/alfa-slab-one-400.woff2`, `public/fonts/alfa-slab-one-OFL.txt`
+- [Yeseva One (typeface for Manchester City headings)](https://fontsource.org/fonts/yeseva-one), SIL Open Font License 1.1. Files: `public/fonts/yeseva-one-400.woff2`, `public/fonts/yeseva-one-OFL.txt`
+- [Arvo (typeface for Manchester United headings)](https://fontsource.org/fonts/arvo), SIL Open Font License 1.1. Files: `public/fonts/arvo-700.woff2`, `public/fonts/arvo-OFL.txt`
+- [Old Standard TT (typeface for Tottenham headings)](https://fontsource.org/fonts/old-standard-tt), SIL Open Font License 1.1. Files: `public/fonts/old-standard-tt-700.woff2`, `public/fonts/old-standard-tt-OFL.txt`
 - [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
 - [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
 

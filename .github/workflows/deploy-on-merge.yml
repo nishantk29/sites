@@ -13,6 +13,10 @@ on:
       - 'games/**'
       - '!games/mafia-night/**'
       - 'sites/**'
+      # Shared files some apps read when they are built (scripts/deploy-apps.mjs picks which).
+      - 'packages/**'
+      - 'scripts/i18n/**'
+      - 'scripts/stamp-assets.mjs'
   # Started by the Automerge workflow, because a merge made with the workflow token does not trigger the push above.
   workflow_dispatch:
     inputs:
@@ -33,15 +37,12 @@ jobs:
         with:
           fetch-depth: 2
       - id: pick
-        name: Changed games that have a wrangler.jsonc
+        name: Apps this change reaches
         run: |
           before="${{ inputs.before || github.event.before }}"
           if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before" 2>/dev/null; then before=HEAD~1; fi
-          # Entries are folder paths (games/hub, sites/nyc-trains). Sites count too when they have a wrangler.jsonc.
-          apps=$(git diff --name-only "$before" HEAD -- games sites | awk -F/ 'NF>2{print $1"/"$2}' | sort -u | while read -r d; do
-            [ "$d" = games/mafia-night ] && continue
-            [ -f "$d/wrangler.jsonc" ] && echo "$d"
-          done | jq -R . | jq -sc .)
+          # Folder paths (games/hub, sites/nyc-trains): changed folders, and apps built from a changed shared file.
+          apps=$(git diff --name-only "$before" HEAD | node scripts/deploy-apps.mjs)
           echo "apps=$apps" >> "$GITHUB_OUTPUT"
           echo "Deploying: $apps"
 
@@ -126,6 +127,38 @@ jobs:
       - name: Room check
         run: node scripts/room-smoke.mjs --game "$(basename "$APP")" --wait 120
         if: ${{ startsWith(matrix.app, 'games/') }}
+
+  # The layout check again, on the live front page of each app just released, on an iPhone in Safari's engine
+  # (scripts/layout-ci.mjs --live). One page load an app. A new finding turns the run red; nothing is rolled back.
+  layout:
+    needs: [plan, deploy]
+    if: ${{ always() && needs.plan.outputs.apps != '[]' && needs.plan.outputs.apps != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APPS: ${{ needs.plan.outputs.apps }}
+      PW_VERSION: 1.65.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Playwright and WebKit
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          npm i "playwright@$PW_VERSION" >/dev/null
+          npx playwright install webkit >/dev/null
+          npx playwright install-deps webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
+      - name: Layout check on the live front pages
+        run: PW_DIR="$RUNNER_TEMP/pw" node scripts/layout-ci.mjs --live --out "$RUNNER_TEMP/layout" $(echo "$APPS" | jq -r '.[]')
+      - name: Keep the pictures
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-layout
+          path: ${{ runner.temp }}/layout
+          retention-days: 14
+          if-no-files-found: ignore
 
   # After any deploy, every game with rooms is checked, not only the ones that changed, so a room that broke
   # some other way shows up here too. Mafia Night's own workflow may still be deploying, hence the wait.

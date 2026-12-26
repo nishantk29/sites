@@ -17,6 +17,9 @@
 import './prefetch.js';
 // The hidden Arsenal easter egg (type "coyg"); it wires itself up in a browser, like prefetch.
 import './egg.js';
+// The safety net under the home screen's buttons; it wires itself up in a browser too. Loaded on the side, so a phone that
+// has this file and not that one (an older offline copy) still opens the game.
+if (typeof document !== 'undefined') import('./trace.js').catch(() => {});
 
 // ---- saving and resuming ----------------------------------------------------------------------------------------------
 

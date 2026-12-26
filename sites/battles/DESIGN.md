@@ -71,6 +71,7 @@ Each battle's picture and panel carry that battle's own colours, in light and da
 
 - Light and dark follow the device. The picture keeps its own colours in both; the panel beside it is the same in both.
 - Text contrast is 4.5:1 or better. Tags use fixed paper and ink colours so they stay readable over any part of the picture; the panel's words are light on the battle's deep colour.
+- A battle opens on its own first frame as a still, and the moving picture fades in over the same view. The names come with it. The stage is never an empty box.
 - Under reduced motion the camera does not drift, the home pictures are stills, and the map jumps instead of gliding. The battle still plays when the visitor presses Play, because that is the content they asked for.
 - If the browser cannot draw the picture, the page says so and the chapters still read as text.
 

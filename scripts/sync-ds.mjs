@@ -28,7 +28,7 @@ export function sites(root = ROOT) {
 }
 
 // The top bar and footer need these in every site, whether or not the site held them before.
-const CHROME_FILES = ['css/chrome.css', 'fonts/instrument-serif-400.woff2', 'fonts/instrument-serif-OFL.txt'];
+const CHROME_FILES = ['css/chrome.css', 'js/top.js', 'fonts/instrument-serif-400.woff2', 'fonts/instrument-serif-OFL.txt'];
 
 // Returns [{ file, want }] for every file that differs from what the sync would write.
 export function plan(root = ROOT) {
@@ -39,7 +39,7 @@ export function plan(root = ROOT) {
     const ds = path.join(site, 'public/ds');
     // A site opts into the design-system copy by holding ds.lock (the egg below may create ds/ alone).
     if (fs.existsSync(path.join(ds, 'ds.lock'))) {
-      for (const rel of ['css', 'fonts'].flatMap((d) => fs.readdirSync(path.join(pkg, d)).map((f) => `${d}/${f}`))) {
+      for (const rel of ['css', 'fonts', 'js'].flatMap((d) => (fs.existsSync(path.join(pkg, d)) ? fs.readdirSync(path.join(pkg, d)) : []).map((f) => `${d}/${f}`))) {
         const file = path.join(ds, rel);
         if (!CHROME_FILES.includes(rel) && !fs.existsSync(file)) continue;
         const want = fs.readFileSync(path.join(pkg, rel));

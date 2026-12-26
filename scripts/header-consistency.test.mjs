@@ -1,9 +1,7 @@
 // One header everywhere (owner ask 2026-12-23: "look at all the websites. The header should be consistent"). Opens the home page of
-// every app, game and site, in Chromium at phone and laptop width, and compares its top bar with its family's reference: Gin
-// Rummy for games, Battles for sites.
-//   - the bar is exactly as tall and has one menu button, the same size, the same distance from the right edge
-//   - on sites (owner, 2026-12-26: tighter, and following the screen) it is 48px on a phone and 60px on a laptop, the button is
-//     44px and its icon ends at the page's margin; games are still 56px and 52px until their bar follows
+// every app, game and site, in Chromium at phone and laptop width, and compares its top bar with Gin Rummy's, the reference:
+//   - the bar is exactly as tall (48px on a phone, 60px on a laptop: owner, 2026-12-26) and has one menu button, 44px square,
+//     the same distance from the right edge
 //   - the logo is the same 32px tile at the same left and top
 //   - the menu holds Home, the family link (Game Night or All sites), the light/dark button, then help (How to play or Help)
 // Only colour and font may differ between apps. The markup itself is held by scripts/foundation-check.mjs (header must equal the
@@ -19,13 +17,13 @@ try { pw = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/` : import.
 let browser;
 if (pw) { try { browser = await pw.chromium.launch(); } catch (e) { console.log(`# chromium not available: ${String(e.message).split('\n')[0]}`); } }
 const only = process.env.HEADER_ONLY ? process.env.HEADER_ONLY.split(',') : null;
-const apps = browser ? await startApps({ dynamic: process.env.HEADER_DYNAMIC !== '0', only: only && [...new Set([...only, 'games/gin-rummy', 'sites/battles'])] }) : [];
+const apps = browser ? await startApps({ dynamic: process.env.HEADER_DYNAMIC !== '0', only: only && [...new Set([...only, 'games/gin-rummy'])] }) : [];
 test.after(async () => { await browser?.close(); apps.forEach((a) => a.stop()); });
 
 const SIZES = [[390, 844, 'phone'], [1280, 800, 'laptop']];
-const reference = (id) => (id.startsWith('sites/') ? 'sites/battles' : 'games/gin-rummy');
-// [bar height, button size] by width; a site's icon sits one page margin (16px phone, 32px laptop) from the right edge.
-const SITE_BAR = { 390: [48, 44], 1280: [60, 44] };
+const REFERENCE = 'games/gin-rummy';
+// [bar height, button size] by width.
+const BAR = { 390: [48, 44], 1280: [60, 44] };
 
 // Runs in the page: the bar's geometry and what the open menu lists, in order.
 async function measure(page, openMenu) {
@@ -68,7 +66,7 @@ const NOTE = (id, w) => `${id} at ${w}px`;
 for (const [w, h, name] of SIZES) {
   for (const app of apps) {
     test(`${name}: ${app.id} has the family header`, async () => {
-      const ref = await shoot(apps.find((a) => a.id === reference(app.id)), w, h);
+      const ref = await shoot(apps.find((a) => a.id === REFERENCE), w, h);
       const m = await shoot(app, w, h);
       const known = KNOWN[`${app.id}@${name}`];
       if (known) {
@@ -91,7 +89,7 @@ function same(app, w, m, ref) {
       if (m.word) assert.deepEqual({ h: m.button.h, y: m.button.y }, { h: ref.button.h, y: ref.button.y }, `${NOTE(app.id, w)}: the menu button is not where the family's is`);
       else assert.deepEqual({ w: m.button.w, h: m.button.h, right: m.button.right, y: m.button.y }, { w: ref.button.w, h: ref.button.h, right: ref.button.right, y: ref.button.y }, `${NOTE(app.id, w)}: the menu button is not where the family's is`);
       assert.deepEqual({ x: m.logo.x, y: m.logo.y, w: m.logo.w, h: m.logo.h }, { x: ref.logo.x, y: ref.logo.y, w: ref.logo.w, h: ref.logo.h }, `${NOTE(app.id, w)}: the logo is not where the family's is`);
-      if (app.id.startsWith('sites/')) assert.deepEqual([m.height, m.word ? SITE_BAR[w][1] : m.button.w], SITE_BAR[w], `${NOTE(app.id, w)}: a site's bar and button are not ${SITE_BAR[w]}`);
+      assert.deepEqual([m.height, m.word ? BAR[w][1] : m.button.w], BAR[w], `${NOTE(app.id, w)}: the bar and button are not ${BAR[w]}`);
       // Home first, help last, and between them only the family link, light/dark and a Settings link. A site that keeps light/dark on
       // its Settings page (Power, Reelmap) has no button; the front page has no family link above itself.
       const mid = m.items.slice(1, -1);

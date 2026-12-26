@@ -233,5 +233,14 @@
  "On a Japanese destroyer, near Kaga": "कागा के पास, एक जापानी विध्वंसक पर",
  "{0}:{1} am": "{0}:{1} (पूर्वाह्न)",
  "{0}:{1} pm": "{0}:{1} (अपराह्न)",
- "A small chart of the sea around Midway, north at the top. Red marks are Japanese, blue marks American, and a ring shows where you are.": "मिडवे के आसपास के समुद्र का छोटा नक्शा, उत्तर ऊपर है। लाल निशान जापानी हैं, नीले अमेरिकी, और एक छल्ला बताता है कि आप कहाँ हैं।"
+ "A small chart of the sea around Midway, north at the top. Red marks are Japanese, blue marks American, and a ring shows where you are.": "मिडवे के आसपास के समुद्र का छोटा नक्शा, उत्तर ऊपर है। लाल निशान जापानी हैं, नीले अमेरिकी, और एक छल्ला बताता है कि आप कहाँ हैं।",
+ "Settings": "सेटिंग्स",
+ "Light or dark": "हल्का या गहरा",
+ "Automatic": "अपने-आप",
+ "Light": "हल्का",
+ "Dark": "गहरा",
+ "Text size": "अक्षरों का आकार",
+ "Standard": "सामान्य",
+ "Large": "बड़ा",
+ "Largest": "सबसे बड़ा"
 }

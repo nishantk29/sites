@@ -12,7 +12,7 @@ body { position: relative; background: var(--bg); color: var(--ink); }
 .battle h1, .chapter h2, .prose h2 { font-weight: 400; }
 .theatre .lesson dt { color: #ffa8a0; }
 .theatre .lesson div:first-child dt { color: #b4cdff; }
-.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 15px; color: #f0d9b8; margin: 0 0 var(--s2); }
+.theatre .chapter .lesson__where { font-family: Alegreya, serif; font-size: 0.9375rem; color: #f0d9b8; margin: 0 0 var(--s2); }
 .theatre .chapter .lesson__where a { color: #ffd98a; }
 .tag { border-bottom-color: #ff7a70; }
 .tag--america { border-bottom-color: #8fb0ff; }
@@ -32,8 +32,8 @@ body { position: relative; background: var(--bg); color: var(--ink); }
    180px wide like its own drawing, so its one word is as large as it says. */
 .watch svg { display: none; width: 100%; height: auto; }
 .theatre .title .watch p { margin: 0; }
-.theatre .title .watch #where { display: block; font-family: Alegreya, serif; font-size: 15px; line-height: 1.4; color: #f0dcc6; }
-#chart .sea { fill: #2f5f93; } #chart .land { fill: #ecd9b0; } #chart text { font-family: Alegreya, serif; font-size: 15px; fill: #f3ead6; }
+.theatre .title .watch #where { display: block; font-family: Alegreya, serif; font-size: 0.9375rem; line-height: 1.4; color: #f0dcc6; }
+#chart .sea { fill: #2f5f93; } #chart .land { fill: #ecd9b0; } #chart text { font-family: Alegreya, serif; font-size: 0.9375rem; fill: #f3ead6; }
 #chart #here { fill: none; stroke: #ffd98a; stroke-width: 1.6; }
 .mark--japan { fill: #ff8a7a; } .mark--america { fill: #cfe0ff; }
 /* The place has a row of its own on a phone, so the picture does not move when the words get longer. */

@@ -163,5 +163,10 @@
  "1 game for 5+ players": "Mchezo 1 wa wachezaji 5+",
  "{0} games for 5+ players": "Michezo {0} ya wachezaji 5+",
  "Dark mode": "Hali ya giza",
- "Light mode": "Hali ya mwanga"
+ "Light mode": "Hali ya mwanga",
+ "Light or dark": "Mwangaza au giza",
+ "Text size": "Ukubwa wa maandishi",
+ "Standard": "Kawaida",
+ "Large": "Kubwa",
+ "Largest": "Kubwa zaidi"
 }

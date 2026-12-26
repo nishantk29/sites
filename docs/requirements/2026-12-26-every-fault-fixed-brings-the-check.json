@@ -1,0 +1,8 @@
+{
+  "rule": "Every fault fixed brings the check that would have caught it",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": null,
+  "status": "manual",
+  "note": ""
+}

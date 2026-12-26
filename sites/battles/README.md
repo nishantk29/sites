@@ -49,6 +49,7 @@ npm test                                     # node --test test/*.test.mjs
 - `test/e2e/play.mjs`: plays the whole battle in Chromium at laptop and phone size with every control and saves screenshots of the opening, the encirclement and the end. It serves `public/` itself. Run it as `PW_DIR=<folder that holds node_modules/playwright> node test/e2e/play.mjs <screenshot folder> [light|dark]`; `QUICK=1` skips the full play. It takes about twelve minutes without a graphics card.
 - `test/e2e/plates.mjs`: takes the last moment of each home page picture (`public/plates/`: wide, square, and a strip for the opening). Run it after a picture changes.
 - `test/e2e/stills.mjs`: takes one still of each ready battle (`public/stills/<slug>.webp`) for its row on the home page. Run it after a battle's art changes, then `node pages.mjs`. A ready battle without a still is listed in words only.
+- `test/e2e/openings.mjs`: takes each battle's first frame (`public/openings/`), which stands in the picture's place until the moving one is drawn. Run it after a battle's art or opening shot changes.
 
 ## Not done
 

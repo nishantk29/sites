@@ -1,0 +1,8 @@
+{
+  "rule": "Text size is a setting on every app, under Settings, on top of the device's own size, and remembered across sites",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/theme-toggle.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

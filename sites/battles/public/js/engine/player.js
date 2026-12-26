@@ -45,7 +45,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   const army = buildArmy(UNITS, seed);
-  let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, again = false, visible = true, scrolled = -1e9, blank = true;
+  let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, again = false, visible = true, scrolled = -1e9, blank = true, drawn = false;
   let cam = { ...(still.matches ? SHOTS[0] : WHOLE) };
   let auto = true, shift = 0, lift = 0, covered = () => false;
 
@@ -125,6 +125,8 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
       if (lift) for (let i = 0; i < 16; i += 4) viewProj[i + 1] -= lift * viewProj[i + 3];
       scene.draw({ t, clock, viewProj, eye, cam, gap, duration: DURATION });
       label(viewProj);
+      // The first frame is on the screen by the next one: the still that stood in its place goes, and the names come.
+      if (!drawn && scene.ready !== false) { drawn = true; requestAnimationFrame(() => stage.classList.add('is-drawn')); }
     }
 
     function label(m) {

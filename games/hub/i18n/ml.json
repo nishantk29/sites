@@ -163,5 +163,10 @@
  "1 game for 5+ players": "5+ പേർക്ക് 1 കളി",
  "{0} games for 5+ players": "5+ പേർക്കുള്ള കളികൾ: {0}",
  "Dark mode": "ഡാർക്ക് മോഡ്",
- "Light mode": "ലൈറ്റ് മോഡ്"
+ "Light mode": "ലൈറ്റ് മോഡ്",
+ "Light or dark": "ലൈറ്റ് അല്ലെങ്കിൽ ഡാർക്ക്",
+ "Text size": "അക്ഷര വലുപ്പം",
+ "Standard": "സാധാരണ",
+ "Large": "വലുത്",
+ "Largest": "ഏറ്റവും വലുത്"
 }

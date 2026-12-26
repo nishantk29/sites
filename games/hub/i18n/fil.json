@@ -163,5 +163,10 @@
  "1 game for 5+ players": "1 laro para sa 5+ manlalaro",
  "{0} games for 5+ players": "{0} laro para sa 5+ manlalaro",
  "Dark mode": "Madilim na mode",
- "Light mode": "Maliwanag na mode"
+ "Light mode": "Maliwanag na mode",
+ "Light or dark": "Maliwanag o madilim",
+ "Text size": "Laki ng teksto",
+ "Standard": "Karaniwan",
+ "Large": "Malaki",
+ "Largest": "Pinakamalaki"
 }

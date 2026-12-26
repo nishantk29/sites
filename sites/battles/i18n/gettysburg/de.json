@@ -191,5 +191,14 @@
  "Switch to light mode": "Zum hellen Modus wechseln",
  "{0} of {1}": "{0} von {1}",
  "{0} July, {1} am": "{0}. Juli, {1-} Uhr",
- "{0} July, {1} pm": "{0}. Juli, {1+} Uhr"
+ "{0} July, {1} pm": "{0}. Juli, {1+} Uhr",
+ "Settings": "Einstellungen",
+ "Light or dark": "Hell oder dunkel",
+ "Automatic": "Automatisch",
+ "Light": "Hell",
+ "Dark": "Dunkel",
+ "Text size": "Textgröße",
+ "Standard": "Standard",
+ "Large": "Groß",
+ "Largest": "Am größten"
 }

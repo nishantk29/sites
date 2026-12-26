@@ -2,7 +2,7 @@
 //   PW_DIR=/path/with/node_modules node scripts/sw-offline.e2e.mjs [game ...]     (default: hearts waystone; WebKit only)
 //   SHOTS=/some/dir  also saves a 390-wide screenshot of the home screen while offline
 // Per game, in WebKit at phone size: (1) load online so the service worker installs and precaches, (2) go offline (the
-// server refuses connections and the context is offline), reload, expect the home screen and start a game, (3) a link that
+// server refuses connections), reload, expect the home screen and start a game, (3) a link that
 // hangs (the server accepts and never answers): the cached page must be on screen in under 3.5 s.
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -20,6 +20,7 @@ let pub;
 const sockets = new Set();
 const server = createServer((req, res) => {
   if (mode === 'hang') return; // never answer
+  if (mode === 'down') return req.socket.destroy(); // Playwright's own offline switch fails every page load in WebKit
   let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (p.endsWith('/')) p += 'index.html';
   if (p.endsWith('.html') && p !== '/index.html') { res.writeHead(307, { location: p.slice(0, -5) }); return res.end(); } // like the asset server
@@ -54,7 +55,7 @@ for (const g of games) {
   check(have >= want, `${g}: precached ${have} of ${want} files while online`);
 
   // Offline.
-  mode = 'down'; cut(); await ctx.setOffline(true);
+  mode = 'down'; cut();
   await page.reload({ waitUntil: 'load' });
   const primary = page.locator('main button, main a.f-btn, main .f-btn').first();
   await primary.waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
@@ -70,7 +71,7 @@ for (const g of games) {
   check(help, `${g}: /help renders offline`);
 
   // A link that hangs.
-  await ctx.setOffline(false); mode = 'hang';
+  mode = 'hang';
   const t0 = Date.now();
   await page.goto(base + '/', { waitUntil: 'commit', timeout: 20000 });
   await page.locator('main button, main a.f-btn, main .f-btn').first().waitFor({ state: 'visible', timeout: 20000 });

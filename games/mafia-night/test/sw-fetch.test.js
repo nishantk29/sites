@@ -1,7 +1,7 @@
 // Runs public/sw.js in a fake service-worker scope, so the caching strategy is checked by behaviour, not by regex.
-// Policy since 2026-12-17 (scripts/cache-policy.test.mjs): a cached page, script or stylesheet is served from the cache at
-// once and revalidated in the background; uncached requests go to the network; lookups read only this version's cache and
-// activation deletes every other cache (2026-12-10: cached code from an older build used to meet newer files).
+// Policy (packages/game-kit/sw-core.js): a page and all its files come from one whole build. Opening a page asks the server
+// which build is live; a newer one is opened when it is whole, else the saved one. Nothing writes a page, script or stylesheet
+// into an installed build, lookups never read another build's cache, and activation deletes the older ones.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -16,10 +16,12 @@ const ORIGIN = 'https://mafianight.hatethespurs.com';
 class FakeResponse {
   constructor(body, { status = 200 } = {}) { this.body = body; this.status = status; this.ok = status >= 200 && status < 300; this.redirected = false; this.type = 'basic'; }
   clone() { return new FakeResponse(this.body, { status: this.status }); }
+  async text() { return this.body; }
+  async json() { return JSON.parse(this.body); }
   static error() { return new FakeResponse('error', { status: 0 }); }
 }
 
-function scope({ online = true, network = (p) => `net:${p}` } = {}) {
+function scope({ online = true, live = VERSION, network = (p) => (p === '/sw.js' ? `const VERSION = '${live}';` : `net:${p}`) } = {}) {
   const stores = new Map(); // insertion-ordered, like CacheStorage
   const open = async (name) => {
     if (!stores.has(name)) stores.set(name, new Map());
@@ -29,6 +31,7 @@ function scope({ online = true, network = (p) => `net:${p}` } = {}) {
   const caches = {
     open,
     keys: async () => [...stores.keys()],
+    has: async (n) => stores.has(n),
     delete: async (n) => stores.delete(n),
     // CacheStorage.match reads caches oldest first; the worker must never rely on it.
     match: async (k) => { for (const m of stores.values()) { const hit = m.get(typeof k === 'string' ? k : new URL(k.url).pathname); if (hit) return hit; } },
@@ -45,12 +48,13 @@ function scope({ online = true, network = (p) => `net:${p}` } = {}) {
     location: { origin: ORIGIN },
     addEventListener: (t, fn) => { handlers[t] = fn; },
     skipWaiting: async () => {},
+    registration: { update: async () => {} },
     clients: { claim: async () => {}, matchAll: async () => [] },
   };
-  vm.runInNewContext(SRC, { self, caches, fetch, Response: FakeResponse, URL, Promise, console, Set, AbortController, setTimeout, clearTimeout });
+  vm.runInNewContext(SRC, { self, caches, fetch, Response: FakeResponse, URL, Promise, console, Set, Map, Date, JSON, AbortController, setTimeout, clearTimeout });
   const get = async (p, mode = 'cors') => {
     let out; const req = { method: 'GET', url: ORIGIN + p, mode, headers: { has: () => false } };
-    handlers.fetch({ request: req, respondWith: (pr) => { out = pr; }, waitUntil: () => {} });
+    handlers.fetch({ request: req, clientId: 'page', resultingClientId: mode === 'navigate' ? 'page' : '', respondWith: (pr) => { out = pr; }, waitUntil: () => {} });
     const res = await out; await new Promise((r) => setTimeout(r, 5)); // let the background cache write land
     return res;
   };
@@ -58,14 +62,32 @@ function scope({ online = true, network = (p) => `net:${p}` } = {}) {
   return { stores, open, fetched, get, lifecycle, setOnline: (v) => { online = v; } };
 }
 
-test('a cached navigation is answered from the cache at once, then revalidated for the next visit', async () => {
+test('the live build: a page opens from the cache, and the only question to the server is which build is live', async () => {
   const sw = scope();
   const c = await sw.open(CACHE);
   await c.put('/', new FakeResponse('cached shell'));
-  const res = await sw.get('/', 'navigate');
-  assert.equal(res.body, 'cached shell', 'the cached page is what the visitor sees now');
-  assert.deepEqual(sw.fetched, ['/'], 'one background revalidate');
-  assert.equal((await c.match('/')).body, 'net:/', 'and the next visit gets the fresh copy');
+  assert.equal((await sw.get('/', 'navigate')).body, 'cached shell');
+  assert.deepEqual(sw.fetched, ['/sw.js']);
+  assert.equal((await c.match('/')).body, 'cached shell', 'nothing writes into an installed build');
+});
+
+test('a newer build that is whole: the page and its scripts all come from it', async () => {
+  const sw = scope({ live: '1111111111' });
+  await (await sw.open(CACHE)).put('/', new FakeResponse('old shell'));
+  await (await sw.open(CACHE)).put('/js/app.js', new FakeResponse('old app'));
+  const next = await sw.open('mafia-night-1111111111');
+  for (const [k, v] of [['/__whole', ''], ['/', 'new shell'], ['/js/app.js', 'new app']]) await next.put(k, new FakeResponse(v));
+  assert.equal((await sw.get('/', 'navigate')).body, 'new shell');
+  assert.equal((await sw.get('/js/app.js')).body, 'new app');
+});
+
+test('a newer build that is not whole in time: everything comes from the saved one', async () => {
+  const sw = scope({ live: '1111111111' });
+  await (await sw.open(CACHE)).put('/', new FakeResponse('old shell'));
+  await (await sw.open(CACHE)).put('/js/app.js', new FakeResponse('old app'));
+  await (await sw.open('mafia-night-1111111111')).put('/', new FakeResponse('new shell'));
+  assert.equal((await sw.get('/', 'navigate')).body, 'old shell');
+  assert.equal((await sw.get('/js/app.js')).body, 'old app');
 });
 
 test('offline, a navigation is the cached shell and an unknown navigation falls back to it', async () => {
@@ -75,16 +97,15 @@ test('offline, a navigation is the cached shell and an unknown navigation falls 
   assert.equal((await sw.get('/nowhere', 'navigate')).body, 'cached shell');
 });
 
-test('cached JS and CSS are served from the cache at once and refreshed in the background; uncached ones use the network', async () => {
+test('scripts and styles come from the installed build and are never replaced one by one', async () => {
   const sw = scope();
   const c = await sw.open(CACHE);
-  await c.put('/js/app.js', new FakeResponse('old app'));
-  assert.equal((await sw.get('/js/app.js')).body, 'old app');
-  assert.equal((await c.match('/js/app.js')).body, 'net:/js/app.js', 'the fresh copy replaces the cached one for the next visit');
-  assert.equal((await sw.get('/js/new.js')).body, 'net:/js/new.js', 'not cached: network');
-  assert.equal((await c.match('/js/new.js')).body, 'net:/js/new.js');
+  await c.put('/js/app.js', new FakeResponse('app'));
+  assert.equal((await sw.get('/js/app.js')).body, 'app');
+  assert.deepEqual(sw.fetched, []);
+  assert.equal((await sw.get('/js/new.js')).body, 'net:/js/new.js', 'not in the build: network');
+  assert.equal(await c.match('/js/new.js'), undefined, 'and not kept');
   sw.setOnline(false);
-  assert.equal((await sw.get('/js/app.js')).body, 'net:/js/app.js', 'offline, the last copy is served');
   assert.equal((await sw.get('/js/missing.js')).status, 0, 'a missing script is a network error, never the HTML shell');
 });
 

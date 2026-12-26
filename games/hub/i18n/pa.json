@@ -163,5 +163,10 @@
  "1 game for 5+ players": "5+ ਖਿਡਾਰੀਆਂ ਲਈ 1 ਗੇਮ",
  "{0} games for 5+ players": "5+ ਖਿਡਾਰੀਆਂ ਲਈ ਗੇਮਾਂ: {0}",
  "Dark mode": "ਡਾਰਕ ਮੋਡ",
- "Light mode": "ਲਾਈਟ ਮੋਡ"
+ "Light mode": "ਲਾਈਟ ਮੋਡ",
+ "Light or dark": "ਹਲਕਾ ਜਾਂ ਗੂੜ੍ਹਾ",
+ "Text size": "ਅੱਖਰਾਂ ਦਾ ਆਕਾਰ",
+ "Standard": "ਆਮ",
+ "Large": "ਵੱਡਾ",
+ "Largest": "ਸਭ ਤੋਂ ਵੱਡਾ"
 }

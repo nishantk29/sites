@@ -4,6 +4,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import home from './pages/home.mjs';
 import arsenal from './pages/arsenal.mjs';
 import spurs from './pages/spurs.mjs';
+import chelsea from './pages/chelsea.mjs';
+import liverpool from './pages/liverpool.mjs';
+import city from './pages/city.mjs';
+import united from './pages/united.mjs';
+import tottenham from './pages/tottenham.mjs';
 import help from './pages/help.mjs';
 
 const theme = readFileSync(new URL('../battles/public/help/index.html', import.meta.url), 'utf8')
@@ -12,10 +17,10 @@ const theme = readFileSync(new URL('../battles/public/help/index.html', import.m
 const missing = {
   file: '404.html',
   path: '/404',
-  title: 'Page not found | The Big Six',
+  title: 'Page not found | Football History',
   description: 'That page does not exist.',
   textpage: true,
-  main: '<h1>Page not found</h1>\n<div class="nk-textpage__section"><p>That one went wide of the post.</p>\n<p><a class="nk-btn nk-btn--primary" href="/">Back to the clubs</a></p></div>',
+  main: '<h1>Page not found</h1>\n<div class="nk-textpage__section"><p>That one went wide of the post.</p>\n<p><a class="nk-btn nk-btn--primary" href="/">Back to the front page</a></p></div>',
 };
 
 // Straight quotes become curly ones, and a score or a season (2-1, 2003-04) stays on one line. Only words between tags
@@ -24,10 +29,10 @@ export const tidy = (html) => html.replace(/>([^<]+)</g, (_, words) => `>${words
   .replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”').replace(/'/g, '’')
   .replace(/\b\d+-\d+\b/g, '<span class="nb">$&</span>')}<`);
 
-export const PAGES = [home, arsenal, spurs, help, missing].map((page) => ({ ...page, main: tidy(page.main) }));
+export const PAGES = [home, arsenal, spurs, chelsea, liverpool, city, united, tottenham, help, missing].map((page) => ({ ...page, main: tidy(page.main) }));
 
-export function render({ file, path, title, description, main, script, textpage }) {
-  const header = { name: 'The Big Six', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };
+export function render({ file, path, title, description, main, script, textpage, theme: club }) {
+  const header = { name: 'Football History', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };
   if (path === '/' || path === '/help/') header.current = path;
   return `<!doctype html>
 <html lang="en">
@@ -48,7 +53,7 @@ ${theme}
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body>
+<body${club ? ` class="club-${club}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nk-header ${JSON.stringify(header)} --><!-- /nk-header -->
 <main id="main"${textpage ? ' class="nk-textpage"' : ''}>

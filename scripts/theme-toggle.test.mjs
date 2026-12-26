@@ -1,7 +1,7 @@
-// The light/dark button on every game and site (packages/foundation/theme.mjs; owner decision 2026-12-10).
-// Part 1 needs no browser: the shared script, cookie and CSP hash, and that every page carries the head script and the button.
+// The light/dark choice on every game and site (packages/foundation/theme.mjs; owner decisions 2026-12-10 and 2026-12-26).
+// Part 1 needs no browser: the shared script, cookie and CSP hash, and that every page carries the head script and the menu's Settings row.
 // Part 2 drives every app's home (and a deeper page where one exists) in Playwright Chromium and WebKit (Safari), at 390x844:
-// the button exists, is a 52px target between the family link and help, labels itself per state, a tap switches the ground,
+// Settings sits in the menu between the family link and help, holds Automatic, Light and Dark as 52px targets, a pick switches the ground,
 // the choice survives a reload and travels to a second app through the shared cookie, the theme is set before the body
 // exists (no flash), the system setting still works with no choice, an explicit dark looks the same as the system dark,
 // the app's accent colours do not change with the choice, and the header never wraps into an ellipsis at 390, 360 and 320.
@@ -11,7 +11,7 @@ import test from 'node:test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
-import { THEME_SCRIPT, THEME_HEAD, themeCookie, themeButton } from '../packages/foundation/theme.mjs';
+import { THEME_SCRIPT, THEME_HEAD, themeCookie, themeSettings } from '../packages/foundation/theme.mjs';
 import { THEME_SCRIPT_HASH } from '../packages/foundation/theme-hash.mjs';
 import { startApps, ROOT } from './theme-apps.mjs';
 
@@ -31,8 +31,29 @@ test('the head script is the one place that reads the choice: cookie first, loca
   assert.match(THEME_SCRIPT, /localStorage/);
   assert.match(THEME_SCRIPT, /setAttribute\('data-theme'/);
   assert.match(THEME_SCRIPT, /prefers-color-scheme: dark/);
-  assert.match(themeButton('f-'), /aria-label="Switch to dark mode"[^>]*aria-pressed="false"/);
-  assert.doesNotMatch(themeButton('nk-').replace(/<svg[\s\S]*?<\/svg>/g, ''), /[A-Za-z]{3,}\s*<\/button>/, 'icon only: no label text');
+  assert.deepEqual([...themeSettings('f-').matchAll(/data-theme-choice="([a-z]+)" aria-pressed="([a-z]+)"><span>([A-Za-z]+)</g)].map((m) => m.slice(1)),
+    [['auto', 'true', 'Automatic'], ['light', 'false', 'Light'], ['dark', 'false', 'Dark']]);
+  assert.match(themeSettings('nk-'), /^<details class="nk-settings" data-theme-settings><summary>[\s\S]*<span>Settings<\/span><\/summary>/, 'closed until Settings is pressed');
+});
+
+test('Text size sits under Settings: Standard, Large and Largest, saved for every app and applied before first paint', () => {
+  assert.deepEqual([...themeSettings('f-').matchAll(/data-text-choice="([a-z]+)" aria-pressed="([a-z]+)"><span>([A-Za-z]+)</g)].map((m) => m.slice(1)),
+    [['standard', 'true', 'Standard'], ['large', 'false', 'Large'], ['largest', 'false', 'Largest']]);
+  assert.match(THEME_SCRIPT, /size\(okz\(get\('text'\)\)\);/);
+  for (const f of ['packages/game-kit/family.css', 'packages/nk-design-system/css/chrome.css']) {
+    assert.match(read(f), /:root\[data-text="large"\]\{font-size:112\.5%\}\s*:root\[data-text="largest"\]\{font-size:125%\}/, f);
+  }
+  for (const f of ['sites/power/public/settings/index.html', 'sites/promise-tracker/src/render.js', 'sites/reelmap/src/client/views/settings.ts', 'sites/manuals/src/render.js']) {
+    assert.match(read(f), /data-text-choice|name="text"/, `${f}: a site with its own Settings page offers it there`);
+  }
+});
+
+// Text set in px would not grow with the setting, so site styles size type in rem (or a token).
+test('no site sizes type in px', () => {
+  const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }) : []).flatMap((e) => (['ds', 'vendor', 'node_modules', 'dist', '.wrangler'].includes(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.css') ? [path.join(d, e.name)] : []));
+  for (const app of fs.readdirSync(path.join(ROOT, 'sites'))) for (const f of [...walk(path.join(ROOT, 'sites', app, 'public')), ...walk(path.join(ROOT, 'sites', app, 'src/client'))]) {
+    assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /(?<![\w-])(font-size|font)\s*:[^;}]*(?<![\w.-])\d*\.?\d+px/, path.relative(ROOT, f));
+  }
 });
 
 test('the sites whose Content-Security-Policy allows only hashed inline scripts carry the current hash', () => {
@@ -41,7 +62,7 @@ test('the sites whose Content-Security-Policy allows only hashed inline scripts 
   }
 });
 
-// Manuals follows the system and keeps the choice on its own Settings page (owner ask 2026-12-21): no header button and
+// Manuals follows the system and keeps the choice on its own Settings page (owner ask 2026-12-21): no inline choices and
 // no inline script, so no hash. Its Worker reads the same cookie and writes data-theme on <html>; sites/manuals/test/
 // worker.test.mjs covers the page and the cookie, and the browser part below checks the result in both engines.
 const NO_BUTTON = new Set(['sites/manuals']);
@@ -66,7 +87,7 @@ test('a site with a settings page offers Automatic, Light and Dark there, and it
     const html = read(`${app}/public${at}index.html`);
     assert.deepEqual([...html.matchAll(/<input type="radio" name="theme" value="([a-z]+)"/g)].map((m) => m[1]), ['auto', 'light', 'dark'], `${app}${at}`);
     assert.ok(html.includes(THEME_HEAD), `${app}${at}: head script`);
-    assert.doesNotMatch(html, /<button[^>]*data-theme-toggle/, `${app}${at}: no header button`);
+    assert.doesNotMatch(html, /data-theme-settings/, `${app}${at}: no inline choices`);
   }
 });
 function pages(dir) {
@@ -75,7 +96,7 @@ function pages(dir) {
   if (fs.existsSync(dir)) walk(dir);
   return out;
 }
-test('every page with the shared top bar also has the head script before any stylesheet, and the button once', () => {
+test('every page with the shared top bar also has the head script before any stylesheet, and one way to the choice', () => {
   let n = 0;
   for (const group of PAGE_DIRS) for (const app of fs.readdirSync(path.join(ROOT, group))) {
     for (const dir of ['public', 'src/client']) for (const file of pages(path.join(ROOT, group, app, dir))) {
@@ -88,9 +109,12 @@ test('every page with the shared top bar also has the head script before any sty
       // A site listed with "themeOn" in scripts/site-identity.json keeps the choice on a settings page and has no header button.
       const bare = SETTINGS[`${group}/${app}`];
       if (onSettings) {
-        assert.equal((html.match(/<[a-z]+[^>]*\sdata-theme-toggle/g) || []).length, 0, `${rel}: no header button, the choice is on ${onSettings.path}`);
+        assert.equal((html.match(/<[a-z]+[^>]*\sdata-theme-settings/g) || []).length, 0, `${rel}: no header button, the choice is on ${onSettings.path}`);
         assert.equal((html.match(new RegExp(`<a class="nk-top__icon-link nk-top__settings" href="${onSettings.path}"`, 'g')) || []).length, 1, `${rel}: one settings link`);
-      } else assert.equal((html.match(/<button[^>]*data-theme-toggle/g) || []).length, bare ? 0 : 1, `${rel}: ${bare ? 'no header button' : 'one button'}`);
+      } else {
+        assert.equal((html.match(/<details[^>]*data-theme-settings/g) || []).length, bare ? 0 : 1, `${rel}: ${bare ? 'no inline choices' : 'one Settings row'}`);
+        if (bare) assert.ok(html.includes(`<a class="nk-top__icon-link nk-top__settings" href="${bare}"`), `${rel}: Settings in the menu`);
+      }
       n++;
     }
   }
@@ -106,7 +130,7 @@ const lum = (rgb) => {
 
 // Everything a check needs, read in the page.
 const INSPECT = () => {
-  const d = document.documentElement, b = document.querySelector('[data-theme-toggle]');
+  const d = document.documentElement, b = document.querySelector('[data-theme-settings] > summary');
   const bgOf = () => { for (const el of [document.body, d]) { const c = getComputedStyle(el).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; } return 'rgb(255, 255, 255)'; };
   const toRgb = (c) => { if (/^rgba?\(/.test(c)) return c; const k = document.createElement('canvas'); k.width = k.height = 1; const x = k.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#000'; x.fillStyle = c; x.fillRect(0, 0, 1, 1); const [r, g, bl] = x.getImageData(0, 0, 1, 1).data; return `rgb(${r}, ${g}, ${bl})`; };
   const names = new Set();
@@ -118,7 +142,8 @@ const INSPECT = () => {
   const r = b?.getBoundingClientRect();
   const fam = document.querySelector('.f-family-link, .nk-family-link'), help = document.querySelector('.f-header-help, .nk-top__icon-link');
   const order = b ? [fam && (fam.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? 'fam<btn' : (fam ? 'fam>btn' : 'nofam'), help && (b.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING) ? 'btn<help' : 'btn>help'] : [];
-  return { has: !!b, w: r?.width, h: r?.height, label: b?.getAttribute('aria-label'), pressed: b?.getAttribute('aria-pressed'), text: b?.textContent.trim(),
+  const choices = [...document.querySelectorAll('[data-theme-choice]')];
+  return { has: !!b, w: r?.width, h: r?.height, pressed: choices.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.getAttribute('data-theme-choice')).join(), sizes: choices.map((c) => c.getBoundingClientRect().height), text: b?.textContent.trim(),
     dataTheme: d.getAttribute('data-theme'), bg: toRgb(bgOf()), ink: toRgb(getComputedStyle(document.body).color), accents, order, seen: window.__themeSeen ?? null };
 };
 // Nishant, 2026-12-10: the choice swaps ground, ink and surface only; each app keeps its own accent colours in both themes.
@@ -216,6 +241,17 @@ async function newCtx(browser, opts) {
   });
   return ctx;
 }
+// The way a person does it: open the menu, press Settings, pick one.
+async function openSettings(page) {
+  const summary = page.locator('[data-theme-settings] > summary').first();
+  if (!await summary.isVisible()) await page.locator('[popovertarget]').first().click();
+  if (!await page.locator('[data-theme-settings]').first().evaluate((e) => e.open)) await summary.click();
+}
+async function choose(page, value) {
+  await openSettings(page);
+  await page.locator(`[data-theme-choice="${value}"]`).first().click();
+  await page.waitForTimeout(500); // colour transitions settle
+}
 const OPTS = (colorScheme, width = 390, height = 844) => ({ viewport: { width, height }, colorScheme, serviceWorkers: 'block' });
 
 // An app in CHOICE_ON_SETTINGS_PAGE: the same promises as the button, made through its settings page.
@@ -229,6 +265,7 @@ async function choiceOnSettingsPage(browser, engine, app, pagePath, rule) {
   const s0 = await page.evaluate(INSPECT);
   assert.equal(s0.has, false, `${where}: no header button`);
   assert.equal(s0.dataTheme, null, `${where}: no choice yet, nothing forced`);
+  await page.locator('[popovertarget]').first().click(); // the settings link is a row in the menu
   const link = await page.evaluate(() => { const a = document.querySelector('.nk-top__settings'), r = a?.getBoundingClientRect(); return a ? { href: a.getAttribute('href'), w: r.width, h: r.height, label: a.getAttribute('aria-label') } : null; });
   assert.ok(link, `${where}: a settings link in the header`);
   assert.equal(link.href, rule.path);
@@ -329,26 +366,21 @@ for (const [engine, browser] of launched) {
         const page = await ctx.newPage();
         const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
         await page.goto(app.base + pagePath, { waitUntil: 'load' });
-        // A button kept in the shared menu is reached the way a person reaches it: open the menu first.
-        if (await page.locator('[popover] [data-theme-toggle]').count()) await page.locator('[popovertarget]').first().click();
+        if (await page.locator('[data-theme-settings]').count()) await openSettings(page);
         const s0 = await page.evaluate(INSPECT);
         if (SETTINGS[app.id]) { await settingsFlow(ctx, page, app, where, s0); await ctx.unrouteAll({ behavior: 'ignoreErrors' }).catch(() => {}); await ctx.close(); continue; }
-        assert.ok(s0.has, `${where}: the button exists`);
+        assert.ok(s0.has, `${where}: Settings is in the menu`);
         assert.ok(s0.w >= 51.5 && s0.h >= 51.5, `${where}: 52px target, got ${s0.w}x${s0.h}`);
-        assert.equal(s0.text, '', `${where}: icon only`);
-        assert.deepEqual(s0.order, [app.id === 'games/hub' || app.id === 'sites/sites-hub' ? s0.order[0] : 'fam<btn', 'btn<help'], `${where}: between the family link and help`);
+        assert.ok(s0.sizes.length === 3 && s0.sizes.every((h) => h >= 51.5), `${where}: three 52px choices, got ${s0.sizes}`);
         const startDark = AUTO_DARK.has(app.id);
-        assert.equal(s0.pressed, String(startDark), `${where}: aria-pressed at rest`);
-        assert.equal(s0.label, startDark ? 'Switch to light mode' : 'Switch to dark mode', `${where}: label at rest`);
+        assert.equal(s0.pressed, 'auto', `${where}: Automatic at rest`);
         assert.ok(s0.dataTheme === null, `${where}: no choice yet, nothing forced`);
-        // tap
-        await page.locator('[data-theme-toggle]').first().click();
-        await page.waitForTimeout(500); // colour transitions settle
-        const s1 = await page.evaluate(INSPECT);
+        // pick the other one
         const goingDark = !startDark;
-        assert.equal(s1.dataTheme, goingDark ? 'dark' : 'light', `${where}: tap sets data-theme`);
-        assert.equal(s1.pressed, String(goingDark), `${where}: aria-pressed after tap`);
-        assert.equal(s1.label, goingDark ? 'Switch to light mode' : 'Switch to dark mode', `${where}: label after tap`);
+        await choose(page, goingDark ? 'dark' : 'light');
+        const s1 = await page.evaluate(INSPECT);
+        assert.equal(s1.dataTheme, goingDark ? 'dark' : 'light', `${where}: the pick sets data-theme`);
+        assert.equal(s1.pressed, goingDark ? 'dark' : 'light', `${where}: the pick shows as chosen`);
         const L0 = lum(s0.bg), L1 = lum(s1.bg);
         if (goingDark) { assert.ok(L0 > 0.6 && L1 < 0.08, `${where}: ground ${s0.bg} -> ${s1.bg}`); } else { assert.ok(L0 < 0.08 && L1 > 0.6, `${where}: ground ${s0.bg} -> ${s1.bg}`); }
         assert.ok(Math.abs(lum(s0.ink) - lum(s1.ink)) > 0.3, `${where}: ink changes with the ground`);
@@ -376,11 +408,9 @@ for (const [engine, browser] of launched) {
         const o = await p2.evaluate(INSPECT);
         assert.equal(o.dataTheme, s1.dataTheme, `${where}: ${other.id} follows the same choice`);
         await p2.close();
-        // tap back to the device's scheme: nothing stays saved, and the open page follows the device again
-        if (await page.locator('[popover] [data-theme-toggle]').count()) await page.locator('[popovertarget]').first().click();
-        await page.locator('[data-theme-toggle]').first().click();
-        await page.waitForTimeout(500);
-        assert.equal((await page.evaluate(INSPECT)).dataTheme, null, `${where}: matching the device clears the choice`);
+        // Automatic: nothing stays saved, and the open page follows the device again
+        await choose(page, 'auto');
+        assert.equal((await page.evaluate(INSPECT)).dataTheme, null, `${where}: Automatic clears the choice`);
         assert.ok(!(await ctx.cookies()).some((c) => c.name === 'theme'), `${where}: cookie removed`);
         if (!startDark) {
           await page.emulateMedia({ colorScheme: 'dark' });
@@ -400,8 +430,7 @@ for (const [engine, browser] of launched) {
             assert.equal(sys[scheme].dataTheme, null, `${where}: ${scheme} system, no data-theme`);
           }
           assert.ok(lum(sys.light.bg) > 0.6 && lum(sys.dark.bg) < 0.08, `${where}: system light ${sys.light.bg} dark ${sys.dark.bg}`);
-          assert.equal(sys.dark.pressed, 'true'); assert.equal(sys.dark.label, 'Switch to light mode');
-          assert.equal(sys.light.pressed, 'false');
+          assert.equal(sys.dark.pressed, 'auto'); assert.equal(sys.light.pressed, 'auto');
           near(sys.dark.bg, s1.bg, `${where}: explicit dark ground = system dark ground`);
           near(sys.dark.ink, s1.ink, `${where}: explicit dark ink = system dark ink`);
           sameAccents(sys.dark.accents, sys.light.accents, where);
@@ -413,8 +442,7 @@ for (const [engine, browser] of launched) {
       const game = apps.find((a) => a.id === 'games/two-truths') || apps.find((a) => a.kind === 'game' && a !== hub);
       const ctx = await newCtx(browser, OPTS('light')); const p = await ctx.newPage();
       await p.goto(hub.base + '/');
-      if (await p.locator('[popover] [data-theme-toggle]').count()) await p.locator('[popovertarget]').first().click();
-      await p.locator('[data-theme-toggle]').first().click();
+      await choose(p, 'dark');
       await p.goto(game.base + '/'); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'dark', `${engine}: game follows the hub`);
       await p.goBack(); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'dark', `${engine}: back at the hub, still dark`);
       await p.goto(game.base + '/help'); assert.equal(await p.evaluate(() => document.documentElement.dataset.theme), 'dark');
@@ -425,7 +453,7 @@ for (const [engine, browser] of launched) {
   test(`${engine}: a site with the choice on its Settings page has no header button, follows the device, and saves Automatic, Light or Dark`, async () => {
     for (const app of apps.filter((a) => SETTINGS_CHOICE[a.id])) {
       const where = `${engine} ${app.id}`;
-      const theme = (p) => p.evaluate(() => ({ dataTheme: document.documentElement.getAttribute('data-theme'), bg: getComputedStyle(document.body).backgroundColor, button: document.querySelectorAll('[data-theme-toggle]').length, checked: document.querySelector('[data-appearance]:checked')?.value ?? null }));
+      const theme = (p) => p.evaluate(() => ({ dataTheme: document.documentElement.getAttribute('data-theme'), bg: getComputedStyle(document.body).backgroundColor, button: document.querySelectorAll('[data-theme-settings]').length, checked: document.querySelector('[data-appearance]:checked')?.value ?? null }));
       // no choice: the device decides, on every page, and there is no button
       for (const scheme of ['light', 'dark']) {
         const c = await newCtx(browser, OPTS(scheme)); const p = await c.newPage();
@@ -487,24 +515,24 @@ for (const [engine, browser] of launched) {
   });
 }
 
-// The dark logo and favicon must follow every press, not just the first: the script rewrites each <source>/<link> media to
+// The dark logo and favicon must follow every pick, not just the first: the script rewrites each <source>/<link> media to
 // all / not all, so it has to remember which scheme each one was for (found 2026-12-21: a second press stopped switching).
 for (const [engine, browser] of launched) {
-  test(`${engine}: the dark logo and favicon switch back and forth on every press`, async () => {
+  test(`${engine}: the dark logo and favicon switch back and forth on every pick`, async () => {
     const page = await browser.newPage();
     const html = `<!doctype html><html><head><script>${THEME_SCRIPT}</script>
       <link rel="icon" href="/l.svg" media="(prefers-color-scheme: light)"><link rel="icon" href="/d.svg" media="(prefers-color-scheme: dark)"></head>
       <body><picture><source id="sd" media="(prefers-color-scheme: dark)" srcset="/d.svg"><img src="/l.svg" alt=""></picture>
-      <button data-theme-toggle>t</button></body></html>`;
+      <button data-theme-choice="dark">d</button><button data-theme-choice="light">l</button><button data-theme-choice="auto">a</button></body></html>`;
     // a real-looking origin (served by the test, never fetched), so the cookie and localStorage work as on the live sites
     await page.route('https://toggle-test.hatethespurs.com/**', (r) => r.fulfill({ contentType: 'text/html', body: html }));
     await page.goto('https://toggle-test.hatethespurs.com/');
     const media = () => page.evaluate(() => [document.documentElement.getAttribute('data-theme'), document.getElementById('sd').getAttribute('media')]);
     const seen = [];
-    for (let i = 0; i < 4; i++) { await page.click('[data-theme-toggle]'); seen.push(await media()); }
-    // every other press matches the device again: the choice is forgotten and the authored media query comes back
+    for (const pick of ['dark', 'light', 'auto', 'dark', 'auto']) { await page.click(`[data-theme-choice="${pick}"]`); seen.push(await media()); }
+    // Automatic forgets the choice and the authored media query comes back
     for (const [theme, m] of seen) assert.equal(m, theme === null ? '(prefers-color-scheme: dark)' : theme === 'dark' ? 'all' : 'not all', JSON.stringify(seen));
-    assert.deepEqual(seen.map((x) => x[0]), ['dark', null, 'dark', null], JSON.stringify(seen));
+    assert.deepEqual(seen.map((x) => x[0]), ['dark', 'light', null, 'dark', null], JSON.stringify(seen));
     await page.close();
   });
 }

@@ -233,5 +233,14 @@
  "On a Japanese destroyer, near Kaga": "Auf einem japanischen Zerstörer, nahe der Kaga",
  "{0}:{1} am": "{0-}:{1} Uhr",
  "{0}:{1} pm": "{0+}:{1} Uhr",
- "A small chart of the sea around Midway, north at the top. Red marks are Japanese, blue marks American, and a ring shows where you are.": "Eine kleine Karte des Meeres um Midway, Norden ist oben. Rote Zeichen sind japanisch, blaue amerikanisch, und ein Ring zeigt, wo du bist."
+ "A small chart of the sea around Midway, north at the top. Red marks are Japanese, blue marks American, and a ring shows where you are.": "Eine kleine Karte des Meeres um Midway, Norden ist oben. Rote Zeichen sind japanisch, blaue amerikanisch, und ein Ring zeigt, wo du bist.",
+ "Settings": "Einstellungen",
+ "Light or dark": "Hell oder dunkel",
+ "Automatic": "Automatisch",
+ "Light": "Hell",
+ "Dark": "Dunkel",
+ "Text size": "Textgröße",
+ "Standard": "Standard",
+ "Large": "Groß",
+ "Largest": "Am größten"
 }

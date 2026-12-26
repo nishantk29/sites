@@ -51,14 +51,19 @@ jobs:
             run=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$HEAD_SHA&event=pull_request&per_page=1" --jq '.workflow_runs[0] | "\(.status) \(.conclusion)"')
             [ "$run" = "completed success" ] || { echo "CI for $HEAD_SHA is not green yet ($run); the CI-finished path will merge it."; exit 0; }
           fi
-          info=$(gh pr view "$PR" --repo "$REPO" --json labels,isDraft,state,headRefOid,baseRefName)
+          info=$(gh pr view "$PR" --repo "$REPO" --json labels,isDraft,state,headRefOid,baseRefName,changedFiles)
           [ "$(echo "$info" | jq -r .state)" = OPEN ] || { echo "PR is not open."; exit 0; }
           [ "$(echo "$info" | jq -r .baseRefName)" = main ] || { echo "Not aimed at main."; exit 0; }
           echo "$info" | jq -e '.labels[].name | select(. == "automerge")' >/dev/null || { echo "No automerge label."; exit 0; }
           [ "$(echo "$info" | jq -r .isDraft)" = false ] || { echo "PR is a draft."; exit 0; }
           [ "$(echo "$info" | jq -r .headRefOid)" = "$HEAD_SHA" ] || { echo "PR changed after CI ran; waiting for the next run."; exit 0; }
           before=$(gh api "repos/$REPO/commits/main" --jq .sha)
-          mafia=$(gh pr diff "$PR" --repo "$REPO" --name-only | grep -c '^games/mafia-night/' || true)
+          # The files list, not `gh pr diff`: that refuses a PR over 300 files, and Mafia Night was then left out without
+          # a word. A call that fails stops this step before the merge, and a list cut short (the API stops at 3000)
+          # deploys Mafia Night anyway.
+          files=$(gh api --paginate "repos/$REPO/pulls/$PR/files?per_page=100" --jq '.[].filename')
+          mafia=$(printf '%s\n' "$files" | grep -c '^games/mafia-night/' || true)
+          [ "$(printf '%s\n' "$files" | grep -c .)" -ge "$(echo "$info" | jq -r .changedFiles)" ] || mafia=1
           gh pr merge "$PR" --repo "$REPO" --squash --match-head-commit "$HEAD_SHA"
           gh workflow run deploy-on-merge.yml --repo "$REPO" --ref main -f before="$before"
           # Mafia Night has its own workflow (live smoke test), so start it when this PR touched the game.
