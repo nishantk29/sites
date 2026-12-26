@@ -7,6 +7,7 @@ import { makeFlow } from './flow.js';
 import { LOOK, COATED } from './gas.js';
 import { SL, AXIS, ROWS, Z0, Z1, HERO, NORMAL, DC, AC, sunAt, buildSolar } from './sl-scene.js';
 import { SHOTS } from './sl-shots.js';
+import { ARROWS } from './sl-arrows.js';
 
 const NAMES = { rows: 'Panel rows', panel: 'One panel', glass: 'Glass', film: 'Clear film', cells: 'Silicon cells', back: 'Backing and junction box', cable: 'Cables', inverter: 'Inverter', grid: 'Transformer and power lines', ground: 'Plant site' };
 const STEP_OF = { rows: 'shine', panel: 'apart', glass: 'apart', film: 'apart', cells: 'dc', back: 'apart', cable: 'dc', inverter: 'ac', grid: 'volt' };
@@ -76,7 +77,7 @@ run({
   clear: { [SL.GLASS]: 0.12, [SL.FILM]: 0.08 },
   coated: new Set([...COATED, SL.CELL, SL.CAB]),
   heat: {},
-  names: NAMES, stepOf: STEP_OF, shots: SHOTS, pieces,
+  names: NAMES, stepOf: STEP_OF, shots: SHOTS, arrows: ARROWS, pieces,
   sun: sunAt,
   move: (p) => (p.rise ? NORMAL.map((n) => n * p.rise) : [0, 0, 0]),
   lift: 0, floor: FLOOR - 0.3, floorDrop: 0,
@@ -86,7 +87,7 @@ run({
   solid: true,
   flames: [],
   lamps: [{ at: [17.5, 2.5, 3], hex: 0xffd9ad, reach: 9, power: 6, always: true }],
-  flows: (small) => [makeFlow(small ? 500 : 1300, light), makeFlow(small ? 110 : 200, direct, 11), makeFlow(14, swing, 13)],
+  flows: (small) => [makeFlow(small ? 150 : 390, light), makeFlow(small ? 33 : 60, direct, 11), makeFlow(14, swing, 13)],
   light: { at: [20, 36, 18], to: [1, -2, -3], angle: 0.8, far: 130 },
   span: [-20, 30],
 });

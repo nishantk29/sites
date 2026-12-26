@@ -69,10 +69,10 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
         <p class="gt-flat">This is a still picture. The moving 3D plant needs a browser with 3D graphics. The steps describe the whole plant.</p>
       </div>
       <figcaption class="gt-bar">
-        <button type="button" class="nk-btn nk-btn--primary" id="gt-play" aria-label="Pause the machine">Pause</button>
-        <label class="gt-speed">Speed <input type="range" id="gt-speed" min="20" max="200" step="10" value="100"></label>
-        <button type="button" class="nk-btn nk-btn--secondary" id="gt-reset" aria-label="Reset the view">Reset</button>
-        <span class="gt-note">Shown in slow motion. Real shafts turn 60 times a second.</span>
+        <button type="button" class="nk-btn nk-btn--secondary" id="gt-back" aria-label="Back one step" disabled>Back</button>
+        <button type="button" class="nk-btn nk-btn--primary" id="gt-next">Next</button>
+        <button type="button" class="nk-btn nk-btn--secondary" id="gt-play" aria-label="Pause the machine">Pause</button>
+        <span class="gt-note">One day, sped up.</span>
       </figcaption>
     </figure>
     <div class="gt-story">
@@ -80,31 +80,36 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
         <p class="nu-crumb"><a href="/how/">Making power</a> · 5 of 7</p>
         <h1 class="gt-title" id="gt-title">Grid battery</h1>
         <p class="gt-lede">A grid battery buys power when it is cheap or plentiful, holds it for a few hours and sells it back at the evening peak, losing a little along the way.</p>
-        <p class="gt-hint">Scroll to take it apart. Drag the picture to turn it, or press a part to go to its step.</p>
+        <p class="gt-hint">Press Next to go through it one step at a time, or scroll. Drag the picture to turn it.</p>
       </section>
       <section class="gt-step" data-shot="night" aria-labelledby="gt-night">
         <p class="gt-step__n">Step 1 of 5</p>
         <h2 id="gt-night">Night and morning</h2>
+        <p class="gt-watch"><strong>Watch:</strong> the racks are dark because they are empty.</p>
         <p>Overnight demand is low and the battery sits empty, its <button type="button" class="gt-term" data-part="cells">racks of cells</button> dark. It waits for the cheapest hours of the day.</p>
       </section>
       <section class="gt-step" data-shot="charge" aria-labelledby="gt-charge">
         <p class="gt-step__n">Step 2 of 5</p>
         <h2 id="gt-charge">Midday: charge</h2>
+        <p class="gt-watch"><strong>Watch:</strong> power comes in from the solar farm, and the racks light up from the bottom.</p>
         <p>At midday <button type="button" class="gt-term" data-part="solar">solar farms</button> make more power than people use, so the price drops. The battery charges for about four hours and its <button type="button" class="gt-term" data-part="cells">racks</button> fill up.</p>
       </section>
       <section class="gt-step" data-shot="hold" aria-labelledby="gt-hold">
         <p class="gt-step__n">Step 3 of 5</p>
         <h2 id="gt-hold">Afternoon: hold</h2>
+        <p class="gt-watch"><strong>Watch:</strong> the racks stay lit. No power moves in or out.</p>
         <p>Full, the battery holds its charge through the afternoon. A <button type="button" class="gt-term" data-part="cooling">cooling unit</button> on each <button type="button" class="gt-term" data-part="racks">container</button> keeps the cells at a steady temperature.</p>
       </section>
       <section class="gt-step" data-shot="peak" aria-labelledby="gt-peak">
         <p class="gt-step__n">Step 4 of 5</p>
         <h2 id="gt-peak">Evening peak: discharge</h2>
+        <p class="gt-watch"><strong>Watch:</strong> the racks go dark as power flows out to the town.</p>
         <p>As the sun sets, demand in <button type="button" class="gt-term" data-part="town">town</button> peaks and the price climbs. The <button type="button" class="gt-term" data-part="inverter">inverter</button> turns the battery's direct current into grid power and the <button type="button" class="gt-term" data-part="grid">transformer</button> steps it up to line voltage.</p>
       </section>
       <section class="gt-step" data-shot="round" aria-labelledby="gt-round">
         <p class="gt-step__n">Step 5 of 5</p>
         <h2 id="gt-round">The round trip</h2>
+        <p class="gt-watch"><strong>Watch:</strong> less power comes out than went in.</p>
         <p>Of every 100 MWh that went in, about 82 came back out. The rest was lost as heat in the <span class="gt-nb"><button type="button" class="gt-term" data-part="cells">cells</button>,</span> the <button type="button" class="gt-term" data-part="inverter">inverter</button> and the <span class="gt-nb"><button type="button" class="gt-term" data-part="cooling">cooling</button>.</span> The gap between the cheap and the peak price has to pay for that loss and for the plant.</p>
       </section>
     </div>

@@ -22,5 +22,5 @@ export const SHOTS = {
     label: [['Draft tube', 'draft', [13, -1.4, 2]], ['Back to the river', 'river', [20, -0.9, 1.5]]] },
   back: { target: [4, 3, 0], az: -0.14, el: 0.2, box: [27, 14], cover: 1, apart: 0, flow: 1, back: true, focus: null,
     tall: { target: [4, 3, 0], az: -0.2, el: 0.24, box: [18, 17] },
-    label: [['Water goes back up', 'penstock', [0, 4.6, 1.6]], ['Turbine works as a pump', 'turb', [10.6, -0.3, 2.6]], ['Generator works as a motor', 'gen', [10.6, 4.2, 2.6]]] },
+    label: [['Turbine works as a pump', 'turb', [10.6, -0.3, 2.6]], ['Generator works as a motor', 'gen', [10.6, 4.2, 2.6]]] },
 };
