@@ -1,5 +1,5 @@
 /* Sites hub. Its own top, bottom and ground (scripts/site-identity.json): a one-row top bar with a menu, one full screen per site
-   and a large sign-off. No boxes: type, space and colour do the sorting.
+   and a large sign-off.
    Shrikhand for the title and headings, Gabarito for everything else, both SIL OFL 1.1 and served from /fonts/. */
 @font-face{font-family:"Shrikhand";font-style:normal;font-weight:400;size-adjust:88%;font-display:block;src:url("/fonts/shrikhand-400.woff2") format("woff2")}
 @font-face{font-family:"Gabarito";font-style:normal;font-weight:400 900;font-display:block;src:url("/fonts/gabarito-var.woff2") format("woff2")}
@@ -27,21 +27,22 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .nk-top__name{font-size:var(--fs-title3);line-height:var(--lh-title3);min-width:0;overflow-wrap:anywhere}
 .mast{margin:0;min-width:0;font-size:inherit;font-weight:var(--w-regular)}
 
-/* The first screen: every site as a band of its own colour, rows on a phone, columns when wide. The marks bar needs room at its foot. */
-.intro{display:flex;flex-direction:column;gap:var(--s3);padding-bottom:var(--where-h);min-height:calc(100vh - var(--top-h));min-height:calc(100svh - var(--top-h))}
+/* The first screen: every site as a band of its own colour, rows on a phone, columns when wide. */
+.intro{display:flex;flex-direction:column;gap:var(--s3);min-height:calc(100vh - var(--top-h));min-height:calc(100svh - var(--top-h))}
+/* A translated page has a note above this. */
+.i18n-note+.intro{min-height:calc(100svh - var(--top-h) - 6.75rem)}
 .intro__line{margin:0;font-family:var(--font-display);font-size:var(--fs-title2);line-height:var(--lh-title2);text-wrap:balance;color:var(--ink)}
 .index{flex:1;display:grid;grid-auto-rows:minmax(var(--control-h),1fr);margin:0;padding:0;list-style:none}
 .index li{display:grid;min-width:0}
 .jump{display:flex;align-items:center;gap:var(--s4);min-width:0;padding-inline:max(var(--margin),calc((100% - var(--maxw)) / 2));background:var(--tint);color:var(--ink);
   font-family:var(--font-display);font-size:var(--fs-title3);line-height:var(--lh-title3);text-decoration:none}
-.jump__art{display:block;flex:none;width:5.5rem;height:3rem;object-fit:contain}
+.jump__art{display:block;flex:none;width:5.5rem;height:clamp(2.6rem,6.2svh,4.5rem);object-fit:contain}
 .jump span{min-width:0;text-wrap:balance}
 .jump:hover span{text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.18em;text-underline-offset:.3em}
 @media (min-width:60rem),(orientation:landscape){
   .index{grid-template-columns:repeat(auto-fit,minmax(6rem,1fr));grid-auto-rows:auto;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
   .jump{flex-direction:column;justify-content:center;gap:var(--s3);padding:var(--s3) var(--s2);text-align:center}
-  /* equal room for each picture and two lines for each name */
-  .jump__art{width:100%;height:auto;aspect-ratio:3/2}
+  .jump__art{width:100%;height:auto;aspect-ratio:5/4}
   .jump span{min-height:2lh}
   @media (max-width:75rem){.jump{padding-inline:var(--s1);font-size:var(--fs-body);line-height:var(--lh-body)}}
 }
@@ -76,14 +77,15 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .home .nk-foot{box-sizing:border-box;min-height:var(--foot-h)}
 
 /* One screen per site. Without the stage: its still picture and its words on its own tint. */
-.walk{position:relative;background:var(--tint,var(--bg));transition:background-color .5s ease}
+.walk{display:grid;position:relative;background:var(--tint,var(--bg));transition:background-color .5s ease}
 .walk__stage{display:none}
+.walk__sites{grid-area:1/1;min-width:0}
 .site{display:grid;gap:var(--s4);align-content:center;min-height:100vh;min-height:100svh;background:var(--tint);padding:var(--s5) var(--margin) calc(var(--where-h) + var(--s3))}
 .site__art{display:block;width:min(34rem,100%);height:auto;max-height:30svh;object-fit:contain;margin-inline:auto}
 .site__words{width:min(var(--maxw),100%);display:grid;gap:var(--s3);justify-items:start;align-content:center}
 .site__name{margin:0;text-wrap:balance;font-size:var(--fs-display);line-height:var(--lh-display);letter-spacing:var(--tr-display)}
-.site__desc{margin:0;text-wrap:pretty;max-width:30ch;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2)}
-.site__fact{margin:0;text-wrap:pretty;max-width:40ch;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.site__desc{margin:0;text-wrap:balance;max-width:30ch;font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2)}
+.site__fact{margin:0;text-wrap:balance;max-width:40ch;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .go{display:inline-flex;align-items:center;min-height:var(--control-h);margin-top:var(--s2);font-size:var(--fs-title3);font-weight:var(--w-strong);color:var(--ink);
   text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:.18em;text-underline-offset:.3em}
 .go:hover{color:var(--ink);text-decoration-thickness:.34em}
@@ -91,7 +93,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 
 /* Where you are: a mark for each site and "2 of 7". */
 .where{min-width:0;position:sticky;bottom:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:var(--s3);height:var(--where-h);
-  box-sizing:border-box;padding:0 var(--margin) env(safe-area-inset-bottom,0px);margin-top:calc(-1 * var(--where-h));background:var(--tint,var(--bg));color:var(--ink)}
+  box-sizing:border-box;padding:0 var(--margin) env(safe-area-inset-bottom,0px);grid-area:1/1;align-self:end;background:var(--tint,var(--bg));color:var(--ink)}
 .where ol{display:flex;justify-content:center;max-width:100%;margin:0;padding:0;list-style:none}
 .where li{width:2.75rem;min-width:0}
 .where li:last-child{flex:none}
@@ -113,12 +115,10 @@ html:has(body.home){scroll-snap-type:y mandatory}
 }
 
 /* With the stage: one canvas stays put behind the screens and the things pass across it as you scroll. */
-.has-stage .walk{display:grid}
 .has-stage .walk__stage{grid-area:1/1;align-self:start;display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .has-stage #stage{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .has-stage #stage:active{cursor:grabbing}
-.has-stage .where{grid-area:1/1;align-self:end;margin-top:0}
-.has-stage .walk__sites{grid-area:1/1;position:relative;min-width:0;pointer-events:none}
+.has-stage .walk__sites{position:relative;pointer-events:none}
 /* The ground behind the words is the site on show, so on the way from one to the next the words wear its ink too. */
 .has-stage .site{align-content:end;background:transparent;--ink:inherit;--ink-2:inherit;--ink-3:inherit;--mark:inherit}
 .has-stage .site__words>*{transition:color .5s ease}
@@ -127,7 +127,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
    that scroll up go behind it and never over the picture. The margin lets go of the band when the last site moves up for the foot,
    so the two leave together and the name is never cut. */
 @media (max-width:59.99rem) and (orientation:portrait){
-  .has-stage .walk{--stage-h:clamp(11rem,38svh,26rem)}
+  .has-stage .walk{--stage-h:max(11rem,42svh)}
   .has-stage .walk__stage{z-index:2;height:var(--stage-h);margin-bottom:calc(var(--last,var(--stage-h)) - var(--stage-h));background:var(--tint,var(--bg));transition:background-color .5s ease}
   .has-stage .site{align-content:start;padding-top:calc(var(--stage-h) + var(--s4))}
 }
@@ -136,15 +136,13 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .has-stage .site{grid-template-columns:minmax(0,calc(var(--maxw)));align-content:center}
   .has-stage .site__words{grid-column:1;pointer-events:none}
   .has-stage .site__words>*{pointer-events:auto;max-width:min(24rem,100%)}
-  .has-stage .site__name{max-width:min(34rem,100%)}
-  @media (max-width:75rem){.has-stage .site__name{max-width:min(24rem,100%)}}
 }
 @media (prefers-reduced-motion:reduce){.walk,.has-stage .walk__stage{transition:none}}
 
 /* The first words run the full width; the bands under them reach both edges. */
 .home .intro{width:100%}
 .intro__line{padding:var(--s4) max(var(--margin),calc((100% - var(--maxw)) / 2)) 0}
-.intro .pick{padding:0 max(var(--margin),calc((100% - var(--maxw)) / 2)) var(--s3)}
+.intro .pick{padding:0 max(var(--margin),calc((100% - var(--maxw)) / 2)) calc(var(--s3) + env(safe-area-inset-bottom,0px))}
 
 /* Short screens (a small phone, a phone on its side): tighter type and spacing, so each screen still holds a whole site. */
 @media (max-height:44rem){
@@ -161,15 +159,20 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .has-stage .site__words>*{max-width:min(28rem,100%)}
 }
 @media (max-width:59.99rem) and (orientation:portrait) and (max-height:44rem){
-  .has-stage .walk{--stage-h:27svh}
+  .has-stage .walk{--stage-h:calc(100svh - 24rem)}
   .has-stage .site{padding-top:calc(var(--stage-h) + var(--s2))}
+}
+/* A tablet held upright: a taller picture, and wider lines under it. */
+@media (min-width:40rem) and (max-width:59.99rem) and (orientation:portrait){
+  .has-stage .walk{--stage-h:56svh}
+  .site__desc{max-width:44ch}
+  .site__fact{max-width:70ch}
 }
 
 /* The last site leaves room for the sign-off under it. */
 .walk__sites>.site:last-child{min-height:calc(100vh - var(--foot-h));min-height:calc(100svh - var(--foot-h))}
 
-/* The end: the same deep shade, generous room, the sign-off in the heading face and one quiet link. The one fine detail is a
-   thin rule in the sites' colours. */
+/* The end: the same deep shade, generous room, the sign-off in the heading face and one quiet link. A thin rule in the sites' colours. */
 .nk-foot{border:0;margin-top:0}
 .nk-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0}
 .nk-foot__in::before{content:"";flex:0 0 100%;height:3px;background:0 0 / 100% 100%}

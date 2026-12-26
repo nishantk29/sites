@@ -2,6 +2,8 @@
    The top of each page is dark film with one thing seen through. The reading below sits on one plain ground, and follows the device.
    B612 Mono for headings and B612 for text, both drawn for cockpit screens. Nothing boxed. */
 @font-face{font-family:"B612 Mono";font-style:normal;font-weight:400 900;size-adjust:86%;font-display:block;src:url("/fonts/b612-mono-700.woff2") format("woff2")}
+/* A typewriter comma sits in a space as wide as a letter ("$2, 110"), so headings take their punctuation from the text face. */
+@font-face{font-family:"B612 Mono";font-style:normal;font-weight:400 900;size-adjust:92%;font-display:block;unicode-range:U+2C,U+2E,U+3A,U+3B,U+2019;src:url("/fonts/b612-700.woff2") format("woff2")}
 @font-face{font-family:"B612";font-style:normal;font-weight:400 500;size-adjust:92%;font-display:block;src:url("/fonts/b612-400.woff2") format("woff2")}
 @font-face{font-family:"B612";font-style:normal;font-weight:600 900;size-adjust:92%;font-display:block;src:url("/fonts/b612-700.woff2") format("woff2")}
 
@@ -31,7 +33,8 @@ header.nk-top{border-bottom:0}
 .nk-top__name,.nk-foot__made{font-family:var(--font-display)}
 body{padding-bottom:0;margin:0}
 h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance}
-.hc dt{text-wrap:balance}
+/* short labels break into even lines, never one word alone */
+.hc dt,.hc b,.hc a>span,.hc summary,.hc th,.hc td{text-wrap:balance}
 
 .hc-sections{background:var(--film)}
 .hc-sections ul{display:flex;gap:var(--s5);list-style:none;margin:0 auto;padding:0 var(--margin);box-sizing:border-box;width:min(var(--maxw) + 2 * var(--margin),100%);overflow-x:auto;scrollbar-width:none;position:relative}
@@ -142,6 +145,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 
 /* the bill */
 .hc-pick{display:flex;flex-wrap:wrap;gap:var(--s3)}
+@media (max-width:30rem){.hc-pick{display:grid}} /* one choice a row, never two and a stray */
 .hc-pick button{font:inherit;font-weight:600;font-size:var(--fs-body);min-height:52px;padding:0 var(--s4);background:none;color:var(--ink);border:2px solid var(--bar);border-radius:4px;cursor:pointer}
 .hc-pick button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 [data-example]>*+*{margin-top:var(--s5)}

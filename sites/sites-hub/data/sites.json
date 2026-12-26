@@ -13,12 +13,12 @@
   },
   {
     "host": "reelmap",
-    "fact": "Looks in every country a service covers"
+    "fact": "Checks every country where a service works"
   },
   {
     "host": "phonehelp",
     "dir": "sites/phone-help",
-    "fact": "Each fix checked against the phone maker’s own help pages"
+    "fact": "Step-by-step fixes, wherever you live"
   },
   {
     "host": "manuals",
@@ -27,12 +27,12 @@
   },
   {
     "host": "power",
-    "fact": "Making, moving and paying for power"
+    "fact": "Making power, moving it and paying for it"
   },
   {
     "host": "health",
     "dir": "sites/health-care",
-    "fact": "United States only. One broken wrist, from visit to bill"
+    "fact": "United States only. One broken wrist, from first visit to final bill"
   },
   {
     "host": "gamenight",
@@ -47,6 +47,6 @@
   {
     "host": "overtheline",
     "dir": "sites/over-the-line",
-    "fact": "English football. Says yes, no or it depends"
+    "fact": "English football only. The answer is yes, no or it depends"
   }
 ]

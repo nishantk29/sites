@@ -134,3 +134,6 @@ th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--ru
 /* No single word alone on a last line: short lines are evened out, longer ones only keep their last words together. */
 main p, main li, main dd, main .note { text-wrap: pretty; }
 .line li p, .line li span, .opening__sides li > span, .theatre .title > p, .prose .note, .key li > span { text-wrap: balance; }
+
+/* short labels and table cells break into even lines, never one word alone */
+.opening__sides li > div, .line__place, td, th, .prose h2 { text-wrap: balance; }
