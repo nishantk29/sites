@@ -406,7 +406,12 @@ export function initMapView(ctx) {
     if (scroll) reveal();
   }
   // On a phone the details sit under the map, so bring them into view; from 768px they are beside it.
-  function reveal() { if (innerWidth < 768) $('map-detail').scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' }); }
+  // Beside the station list on a laptop they share the map's column, which fills the window once the tile wall is scrolled past.
+  function reveal() {
+    const behavior = reduce.matches ? 'auto' : 'smooth';
+    if (innerWidth < 768) $('map-detail').scrollIntoView({ block: 'nearest', behavior });
+    else if ($('views').dataset.tab === 'stations' && $('views').getBoundingClientRect().top > 0) $('views').scrollIntoView({ block: 'start', behavior });
+  }
   const fit = () => { S.mode = 'city'; refit(); };
   const zoomBy = (d) => S.map?.easeTo({ zoom: S.map.getZoom() + d, duration: reduce.matches ? 0 : 200 });
   $('zoom-in').addEventListener('click', () => zoomBy(1));

@@ -1,0 +1,9 @@
+{
+  "id": "R-288",
+  "rule": "Over the Line has a page (/simulations/) that plays the season out in front of the reader with the published forecast's own program, ratings and seed: rate every club, play a match, finish the season, count 10,000; with its record on past seasons and what it does not know",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/over-the-line/test/sims.test.js",
+  "status": "enforced",
+  "note": ""
+}

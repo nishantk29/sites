@@ -1,0 +1,9 @@
+{
+  "id": "R-072",
+  "rule": "Four groups shows each group's difficulty by colour, a name and a shape (never colour alone), and its content never uses the names of other word games",
+  "source": "owner ask 2026-12-13 (Four groups)",
+  "scope": "all",
+  "check": "games/four-groups/test/bank.test.js",
+  "status": "enforced",
+  "note": "Tier shape, name and letter are checked in bank.test.js. Keyboard play (arrow keys, one tab stop, focus kept after redraw), focus rings, 44px taps, 15px text and reduced motion were checked by hand in WebKit, not by a test."
+}

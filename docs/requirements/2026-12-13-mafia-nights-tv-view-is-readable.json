@@ -1,0 +1,9 @@
+{
+  "id": "R-088",
+  "rule": "Mafia Night's TV view is readable from 3m: body text 28px or more, key numbers 64px, no scrolling, nothing clipped at 1920x1080 and 1280x720 (4 to 20 players), and a smaller fallback on a phone",
+  "source": "owner ask 2026-12-13",
+  "scope": "games",
+  "check": "games/mafia-night/test/tv-layout.test.js",
+  "status": "enforced",
+  "note": "CSS rules enforced in the unit suite; the measured 1920x1080 / 1280x720 / 390 check is games/mafia-night/test/e2e/tv-layout.e2e.mjs, run by hand (Mafia browser tests are not in CI)."
+}

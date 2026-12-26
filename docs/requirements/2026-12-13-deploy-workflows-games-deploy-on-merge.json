@@ -1,0 +1,9 @@
+{
+  "id": "R-061",
+  "rule": "Deploy workflows: games deploy on merge to main only, PRs deploy nothing, no deploy by hand",
+  "source": "owner decision 2026-12-09",
+  "scope": "all",
+  "check": "scripts/auto-deploy-workflows.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-014",
+  "rule": "Nothing under 15px text",
+  "source": "owner ask 2026-12-10",
+  "scope": "all",
+  "check": "scripts/foundation.test.mjs",
+  "status": "enforced",
+  "note": "Type rule fails anything under 15px in CSS."
+}

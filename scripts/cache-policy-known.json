@@ -33,6 +33,10 @@
    "count": 1,
    "why": "fonts and icons"
   },
+  "sites/manuals/src/lib/library.js": {
+   "count": 1,
+   "why": "server-side Cache API entry for a database lookup (brand list, model-line chips), not a page"
+  },
   "sites/manuals/src/worker.js": {
    "count": 1,
    "why": "proxied PDFs, not a page"

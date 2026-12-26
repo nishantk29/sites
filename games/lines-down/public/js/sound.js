@@ -44,9 +44,10 @@ export function makeSound(settings) {
   const strings = new Map();
 
   function open() { // browsers only allow sound after a touch or a key
-    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => {}); return; }
     const AC = globalThis.AudioContext || globalThis.webkitAudioContext; if (!AC) return;
-    ac = new AC(); out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 4; out.connect(ac.destination);
+    try { ac = new AC(); } catch { return; } // no sound, but the game still starts
+    out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 4; out.connect(ac.destination);
     music = ac.createGain(); fx = ac.createGain(); music.connect(out); fx.connect(out); levels();
     echo = ac.createDelay(1); echo.delayTime.value = 0.41; const back = ac.createGain(); back.gain.value = 0.32; const soft = ac.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 1700; echo.connect(soft); soft.connect(back); back.connect(echo); soft.connect(music);
     const n = ac.sampleRate, b = ac.createBuffer(1, n, n), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; hiss = b;
@@ -123,6 +124,6 @@ export function makeSound(settings) {
     slide(v) { if (rail) { rail.g.gain.setTargetAtTime(v ? Math.min(0.2, 0.03 + v * 0.02) : 0, ac.currentTime, 0.04); rail.band.frequency.setTargetAtTime(700 + v * 240, ac.currentTime, 0.05); } },
     start(world) { tune = { gorge: GORGE, pass: PASS, works: WORKS }[world] || TERRACES; beat = 0; next = 0; boss = false; clearInterval(timer); timer = setInterval(run, 60); }, stop() { clearInterval(timer); if (rail) rail.g.gain.setTargetAtTime(0, ac.currentTime, 0.02); },
     parts(n, fight) { part = n; if (fight !== boss) { boss = fight; beat = 0; } },
-    rest() { ac?.suspend(); }, wake() { ac?.resume(); },
+    rest() { ac?.suspend().catch(() => {}); }, wake() { ac?.resume().catch(() => {}); },
   };
 }

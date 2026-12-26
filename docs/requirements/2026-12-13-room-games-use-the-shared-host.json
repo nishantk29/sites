@@ -1,0 +1,9 @@
+{
+  "id": "R-012",
+  "rule": "Room games use the shared host, join and lobby views with the standard wording",
+  "source": "design standard (Host, join and lobby)",
+  "scope": "games",
+  "check": "scripts/e2e-lobby.mjs",
+  "status": "enforced",
+  "note": "Each room game has test/e2e/lobby.e2e.mjs calling lobbyFlow."
+}

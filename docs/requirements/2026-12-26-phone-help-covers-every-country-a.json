@@ -1,0 +1,9 @@
+{
+  "id": "R-291",
+  "rule": "Phone Help covers every country: a globe, a list and a search to pick one, then only the languages spoken there, with every other language one tap away",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

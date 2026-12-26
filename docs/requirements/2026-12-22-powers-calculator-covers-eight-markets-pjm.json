@@ -1,0 +1,9 @@
+{
+  "id": "R-138",
+  "rule": "Power's calculator covers eight markets: PJM, ERCOT, MISO, CAISO, NYISO, ISO-NE, SPP and the Southeast",
+  "source": "owner ask 2026-12-22",
+  "scope": "all",
+  "check": "sites/power/test/data.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-152",
+  "rule": "Every app, game and site wears one header: a 56px bar, the name and menu button in the same place, no logo, and a menu of Home, the family link, light/dark and help; only colour and font differ",
+  "source": "owner ask 2026-12-23",
+  "scope": "all",
+  "check": "scripts/header-consistency.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

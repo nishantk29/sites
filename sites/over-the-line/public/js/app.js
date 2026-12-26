@@ -16,7 +16,9 @@ const home = $('#home'), out = $('#answer'), opt = { football: 2, detail: 2 };
 try { Object.assign(opt, JSON.parse(localStorage.getItem('over-the-line'))); } catch { /* private window, or nothing saved */ }
 
 let engine = null, loading = null, last = null, turn = 0;
-const json = async (n) => { const r = await fetch(`/data/${n}.json`); if (!r.ok) throw new Error(n); return r.json(); };
+const get = async (n) => { const r = await fetch(`/data/${n}.json`); if (!r.ok) throw new Error(n); return r.json(); };
+// a dropped connection often comes straight back, so each file is asked for twice before the page says it cannot load
+const json = (n) => get(n).catch(() => new Promise((ok) => { setTimeout(ok, 800); }).then(() => get(n)));
 const load = () => (loading ??= Promise.all(['league', 'people', 'forecast'].map(json)).then(([league, people, forecast]) => (engine = createEngine({ league, people, forecast }))).catch((e) => { loading = null; throw e; }));
 
 const cams = {};
@@ -75,7 +77,7 @@ function body() {
 // where the answer comes from, in a sentence, with the way to the whole of it
 function based(a) {
   const to = day(engine.L.through), model = a.terms.includes('forecast'), next = a.charts[0]?.type === 'split';
-  return make('p', 'based-on', !model ? `Counted from the match records up to ${to}. ` : next ? `Worked out from both clubs’ results up to ${to}. ` : `From 10,000 simulations of the matches left, run by this site’s own program on results up to ${to}. `,
+  return make('p', 'based-on', a.asof ? `Counted from this season’s player numbers up to ${day(a.asof)}. ` : !model ? `Counted from the match records up to ${to}. ` : next ? `Worked out from both clubs’ results up to ${to}. ` : `From 10,000 simulations of the matches left, run by this site’s own program on results up to ${to}. `,
     Object.assign(make('a', 'plain', model ? 'How that works' : 'See the sources'), { href: model ? '/simulations/' : '/method/' }));
 }
 

@@ -1,0 +1,9 @@
+{
+  "id": "R-065",
+  "rule": "Work on a branch and a PR; never push to main, force-push or deploy by hand",
+  "source": "AGENTS.md (Working rules)",
+  "scope": "all",
+  "check": null,
+  "status": "manual",
+  "note": "Branch protection holds the line; nothing in the repo tests it."
+}

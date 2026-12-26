@@ -1,0 +1,9 @@
+{
+  "id": "R-055",
+  "rule": "HTML, CSS, JS and sw.js revalidate on every load; only hashed files, fonts and icons cache long",
+  "source": "AGENTS.md (Coding rules)",
+  "scope": "all",
+  "check": "scripts/cache-policy.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

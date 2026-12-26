@@ -1,0 +1,9 @@
+{
+  "id": "R-029",
+  "rule": "Every logo is dark-safe: a site or game draws a mark with nothing behind it (see the ledger entry on marks), and an app that still has a tile keeps enough glyph contrast",
+  "source": "design standard (Logo)",
+  "scope": "all",
+  "check": "scripts/logo-tiles.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

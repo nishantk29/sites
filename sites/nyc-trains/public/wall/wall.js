@@ -228,7 +228,7 @@ export async function tileWall(canvas, o) {
 
   let strands = [], split = foot;
   if (o.picture) {
-    const b = bridge(w, h, deck, small, narrow), r = narrow ? w * 0.085 : Math.min(h * 0.15, w * 0.05), cx = narrow ? w * 0.93 : w * 0.925, cy = narrow ? h * 0.62 : h * 0.3;
+    const b = bridge(w, h, deck, small, narrow), r = narrow ? w * 0.085 : Math.min(h * 0.15, w * 0.05), cx = narrow ? w * (o.loose ? 0.88 : 0.93) : w * 0.925, cy = narrow ? h * 0.62 : h * 0.3;
     split = deck - Math.round((deck - sky * (narrow ? 0.92 : 0.86)) / small) * small;
     strands = b.rows.filter((q) => q.zone !== 'steel' || q.size > small * 0.6);
     const ring = (q, zone) => ({ path: Array.from({ length: 73 }, (_, i) => [cx + Math.cos((i / 72) * 6.2832) * q, cy + Math.sin((i / 72) * 6.2832) * q]), size: small, zone });

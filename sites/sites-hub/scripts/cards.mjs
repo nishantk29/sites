@@ -61,13 +61,14 @@ export function readCard(dir) {
     out[mode] = { tint, ink, soft, mark, deep: light(tint) < 0.18 };
   }
 
-  // The lettering of its name. A web font needs a small file of just those letters (tools/names.mjs).
+  // The lettering of its name. "size" evens out a face that looks much smaller or larger than the others at the same size.
+  // A web font needs a small file of just those letters (tools/names.mjs).
   if (card.font) {
     if (![400, 700, 900].includes(card.weight ?? 700)) fail('"weight" is 400, 700 or 900, like the rest of the page');
     const family = value(base, card.font), first = family.split(',')[0].trim().replace(/["']/g, '');
     const face = list.filter(([s]) => s === '@font-face').map(([, b]) => new Map(declared(b, /([\w-]+)\s*:\s*([^;]+)/g)))
       .find((f) => f.get('font-family').replace(/["']/g, '') === first && covers(f, card.weight ?? 700));
-    out.font = { family, weight: card.weight ?? 700, style: face?.get('font-style') ?? 'normal' };
+    out.font = { family, size: card.size ?? 1, weight: card.weight ?? 700, style: face?.get('font-style') ?? 'normal' };
     if (face) {
       out.font.file = find(path.join('public', /url\(["']?([^"')]+)/.exec(face.get('src'))[1]));
       out.font.stamp = crypto.createHash('sha256').update(fs.readFileSync(out.font.file)).update(card.name).digest('hex').slice(0, 16);
@@ -75,9 +76,9 @@ export function readCard(dir) {
   }
 
   if (card.art) {
-    const { still, motion } = card.art, both = typeof still === 'string' ? { light: still } : still;
+    const { still, list, motion } = card.art, pair = (v) => (typeof v === 'string' ? { light: v } : v), both = pair(still);
     if (!card.art.alt || card.art.alt.length < 20) fail('"art" needs an "alt" that says what the picture shows');
-    out.art = { ink: !!card.art.ink, alt: card.art.alt, light: find(both.light), dark: both.dark && find(both.dark), motion: motion && find(motion) };
+    out.art = { ink: !!card.art.ink, alt: card.art.alt, light: find(both.light), dark: both.dark && find(both.dark), list: list && Object.fromEntries(Object.entries(pair(list)).map(([k, f]) => [k, find(f)])), motion: motion && find(motion) };
     if (out.art.motion) out.art.motion = parts(out.art.motion, (why) => fail(`${motion}: ${why}`));
   }
   return out;
@@ -115,7 +116,7 @@ export function placeArt(sites, dir = path.join(HUB, 'public/art/cards')) {
   const put = (from, name) => { const file = `${name}${path.extname(from)}`; fs.copyFileSync(from, path.join(dir, file)); return `/art/cards/${file}`; };
   const move = (files, host) => { fs.mkdirSync(path.join(dir, host)); files.forEach((f, i) => fs.copyFileSync(f, path.join(dir, host, i ? path.basename(f) : 'card.js'))); return `/art/cards/${host}/card.js`; };
   return new Map(sites.filter((s) => s.art).map((s) => [s.host, {
-    light: put(s.art.light, s.host), dark: s.art.dark && put(s.art.dark, `${s.host}-dark`), motion: s.art.motion && move(s.art.motion, s.host),
+    light: put(s.art.light, s.host), dark: s.art.dark && put(s.art.dark, `${s.host}-dark`), list: s.art.list && { light: put(s.art.list.light, `${s.host}-list`), dark: s.art.list.dark && put(s.art.list.dark, `${s.host}-list-dark`) }, motion: s.art.motion && move(s.art.motion, s.host),
   }]));
 }
 
@@ -134,10 +135,13 @@ export function cardsCss(sites, placed = new Map()) {
   // A one-colour ink drawing is black in its file, so on a deep ground it is turned over.
   const turned = (scope, mode) => sites.filter((s) => s.art?.ink && s.thing === 'booklet').map(({ host: h, [mode]: c }) => `${scope}.site--${h} .site__art,${scope}.jump--${h} .jump__art{filter:${c.deep ? 'invert(1)' : 'none'}}\n`).join('');
   // Art with a picture of its own for the dark.
-  const swapped = (scope) => sites.filter((s) => placed.get(s.host)?.dark).map(({ host: h }) => `${scope} .site--${h} .site__art,${scope} .jump--${h} .jump__art{content:url("${placed.get(h).dark}")}\n`).join('');
+  const swapped = (scope) => sites.flatMap(({ host: h }) => {
+    const own = placed.get(h), small = own?.list ?? own, into = (at, file) => (file ? [`${scope} ${at}{content:url("${file}")}\n`] : []);
+    return [...into(`.site--${h} .site__art`, own?.dark), ...into(`.jump--${h} .jump__art`, small?.dark)];
+  }).join('');
   // The thin rule at the foot: one stretch for each site, in whichever of its colours is the liveliest there.
   return `/* Written by scripts/build.mjs from each site's card.json. Do not edit. */
-${sites.filter((s) => s.font?.file && lettered(s)).map((s) => `@font-face{font-family:"${s.host} name";font-style:${s.font.style};font-weight:${s.font.weight};font-display:swap;src:url("/fonts/names/${s.host}.woff2") format("woff2")}\n`).join('')}:root{${set('light')}}
+${sites.filter((s) => s.font?.file && lettered(s)).map((s) => `@font-face{font-family:"${s.host} name";font-style:${s.font.style};font-weight:${s.font.weight};${s.font.size === 1 ? '' : `size-adjust:${Math.round(s.font.size * 100)}%;`}font-display:block;src:url("/fonts/names/${s.host}.woff2") format("woff2")}\n`).join('')}:root{${set('light')}}
 @media (prefers-color-scheme:dark){${auto}{${set('dark')}}}
 ${chosen}{${set('dark')}}
 ${sites.map(({ host: h }) => `.site--${h},.jump--${h},:root[data-showing="${h}"] .walk{--tint:var(--t-${h});--ink:var(--i-${h});--ink-2:var(--i2-${h});--ink-3:var(--i3-${h});--mark:var(--m-${h});--stage-dark:var(--d-${h})}\n.tick--${h}{--mark:var(--m-${h})}`).join('\n')}

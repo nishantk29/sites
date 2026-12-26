@@ -1,0 +1,9 @@
+{
+  "id": "R-001",
+  "rule": "Header: the app's name on the left in its own lettering, linking to the app home (no logo in the bar, owner 2026-12-25)",
+  "source": "design standard (Page shell)",
+  "scope": "all",
+  "check": "scripts/site-chrome.test.mjs",
+  "status": "enforced",
+  "note": "Games: scripts/foundation.test.mjs and design-standard.test.mjs template-shell."
+}

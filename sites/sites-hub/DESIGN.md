@@ -1,0 +1,36 @@
+# Homepage design
+
+Read this before changing how the site looks. If a change alters anything here, update this page in the same pull request.
+
+## The idea
+
+A directory of the sites, where each one gets a band and a screen in its own colour, lettering and art. The page takes its looks from the sites themselves (each site's `card.json`).
+
+## Colours
+
+| Use | Light | Dark |
+|---|---|---|
+| Page and text | `#ffffff`, `#0d0f13` | `#0c0e12`, `#f2f4f8` |
+| Header and footer | `#2b0a16` with `#fff4f6` text | `#220812` |
+| Button | `#c8102e` | `#ff574b` |
+
+Each site's band and screen use that site's own colours.
+
+## Fonts
+
+Shrikhand for the title, the list and the header name. Gabarito for reading. Each site's name is set in that site's own lettering.
+
+## Art
+
+Each site's own art, laid straight on its colour with no frame, moving where the site's art moves. Stills stand in without JavaScript or WebGL and under reduced motion.
+
+## What to avoid
+
+- Cards, boxes or frames round the pictures.
+- A look for a site that the site itself does not have.
+- Gradients, pill badges and glass.
+
+## Other choices made on purpose
+
+- The layout stays: a first screen that lists every site, then one screen per site, settling one screen at a time.
+- How the cards are built and how to add a site: `README.md`.

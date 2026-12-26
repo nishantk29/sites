@@ -1,0 +1,9 @@
+{
+  "id": "R-164",
+  "rule": "Policy Receipts says an AI, not a person, set the statuses that no program checks, on every page that mentions who set them",
+  "source": "owner ask 2026-12-23",
+  "scope": "all",
+  "check": "sites/promise-tracker/test/pages.test.js",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-078",
+  "rule": "Hearts computer players are deterministic under the game seed (same state gives the same move) so tests replay whole games, and play sensibly: duck points, dump the queen of spades, pass the queen and high hearts, void suits",
+  "source": "owner ask 2026-12-13 (Hearts)",
+  "scope": "games/hearts",
+  "check": "games/hearts/test/engine.test.js",
+  "status": "enforced",
+  "note": ""
+}

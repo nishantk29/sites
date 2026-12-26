@@ -1,0 +1,9 @@
+{
+  "id": "R-074",
+  "rule": "Every app's canonical link, og:url, og:image and twitter:image use the host in its own app.json",
+  "source": "owner ask 2026-12-13",
+  "scope": "all",
+  "check": "scripts/check-meta-hosts.mjs",
+  "status": "enforced",
+  "note": ""
+}

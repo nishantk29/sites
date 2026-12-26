@@ -1,0 +1,9 @@
+{
+  "id": "R-225",
+  "rule": "Phone Help: every page in a translated language says that no native speaker has read it yet",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": null,
+  "status": "gap",
+  "note": ""
+}
