@@ -28,3 +28,16 @@ test('no claim is listed twice on the front page', () => {
   const claims = [...read('index.html').matchAll(/<li><a href="\/\?q=([^"]+)"/g)].map((m) => m[1]);
   assert.equal(new Set(claims).size, claims.length);
 });
+
+test('the front page says how to read the ball, what the answers are based on and who runs the simulations', async () => {
+  const html = read('index.html'), json = (n) => JSON.parse(read(`data/${n}.json`));
+  const { createEngine } = await import('../public/js/ask.js');
+  const engine = createEngine({ league: json('league'), people: json('people'), forecast: json('forecast'), pitch: json('pitch') });
+  const key = [...html.matchAll(/<li data-t="[^"]+" data-v="(\w+)">.*?href="\/\?q=([^"]+)"/g)];
+  assert.deepEqual(key.map((m) => m[1]), ['yes', 'depends', 'no']);
+  for (const [, verdict, q] of key) assert.equal(engine.ask(q.replaceAll('+', ' ')).verdict, verdict, q); // the examples stay true to the balls beside them
+  assert.match(html, /What the answers are based on/);
+  assert.match(html, /every Premier League result since 1992/);
+  assert.match(html, /This site’s own program plays the rest of the season 10,000 times/);
+  assert.match(read('method/index.html'), /id="simulations"[\s\S]*written for it by Claude/);
+});

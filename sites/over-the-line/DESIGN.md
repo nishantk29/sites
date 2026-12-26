@@ -3,10 +3,12 @@
 The whole page is the pitch, and the goal line decides. The line starts at the far post in the opening picture, comes towards the reader until it is as wide as a strip of paint, and carries on down the page at that width (`.paint`, placed by `--at` and `--paint`). It ends at the corner, where it meets the touchline. Day theme is mown grass, night theme is the same grass under floodlights.
 
 - **Claims cross the line**: each claim on the front page is a stripe of grass with its own ball. Press it and the ball rolls: short of the line is no, on it is it depends, over it is yes. The short answer appears under the claim, with a link to the numbers (`public/js/rows.js`).
+- **The page explains itself in order**: how to read the ball (three balls lying where a yes, an it depends and a no lie, each with a real example), what the answers are based on, then the claims. A solid dark board across the pitch opens each part and says in one sentence what is in it.
 - **Words stay on the near side of the line.** Only balls cross it.
 - **The grass and the paint** are repeating pictures (`public/turf/`), drawn by `scripts/turf.mjs`. The opening picture is drawn live by `public/js/scene.js` and fades into them.
 - **Charts** are chalk drawn straight on the grass, with no boxes. The help, method and missing pages sit off the pitch, on a pale green ground by day and a near black one at night.
 - **One standout moment**: the goal-line camera. Ball short of the line is no, on it is it depends, over it is yes. The ball's place comes from the answer, and always agrees with the word.
+- **One idea in each chart**, with the finding as its title and the labels on the drawing. Normal shows two charts, Everything shows them all.
 - **Colour**: green, white, and one orange winter ball. Orange marks the thing the claim is about and nothing else.
 - **Type**: Russo One, heavy and broad like a shirt number, for headings and verdicts. Sofia Sans for reading.
 - **Readers choose**: how well they know football and how much they want. New to it adds how to read each chart and drawn football words.
