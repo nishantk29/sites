@@ -6,11 +6,11 @@ import { legs } from '../engine/glide.js';
 
 export const VIEWS = [
   // Seven o'clock: beside the road as the first Russian column comes down off the heights with the sunrise behind it.
-  [0, -17, 1.26, 35.4, -4, 32, 0.08], [11, -23.4, 0.38, 37.4, -9, 36.6, 0.075],
+  [0, -19, 1.05, 35.9, -4, 32, 0.08], [11, -23.4, 0.38, 37.4, -9, 36.6, 0.075],
   // In front of Saint-Hilaire's men, who stand hidden in the mist below the heights.
   [11, -12.8, 2.24, -3.6, -22, -9.6, 0.12], [20, -14, 1.91, -4.4, -22, -9.6, 0.11],
   // Telnitz, from behind the few French who hold it, as Dokhturov's column comes at the houses.
-  [20, -53, 0.58, 44.4, -38, 41.6, 0.12], [42, -51.4, 0.34, 44.2, -38, 41, 0.11],
+  [20, -52.8, 0.75, 45.4, -39, 41.2, 0.11], [42, -51.4, 0.6, 45.2, -38, 41, 0.1],
   // Up the slope behind Saint-Hilaire; the close-up in glass covers most of this.
   [42, -23, 1.94, 0, -8, 9, 0.02], [62, -15.4, 2.9, 5.6, -4, 14, 0.1],
   // The heights: along the firing line from its right, Kamensky's Russians in front of it.
@@ -21,7 +21,7 @@ export const VIEWS = [
   [84, -0.4, 4.29, -45.4, 20, -42, 0.1], [94, 3.4, 4.48, -45, 22, -41.6, 0.1],
   // The Guards: behind the battalion that is ridden down, then beside the French Guard's horse as it goes in.
   [94, -1.6, 4.39, -2.6, 9, -9, 0.09], [100, -0.6, 4.33, -3, 9, -9, 0.08],
-  [100, 9.6, 4.51, 0.6, 12.6, -7, 0.11], [106.4, 11, 4.47, 1, 14.6, -6, 0.1],
+  [100, 9.6, 4.45, 1.8, 12.6, -7, 0.11], [106.4, 11, 4.42, 2.2, 14.6, -6, 0.1],
   // The one wide view: from the summit over the heads of the men going down, to the three columns in the valley and the ponds.
   [106.4, -8.4, 8.02, 12.6, -31, 40, 0.13], [118, -9.4, 7.59, 13.6, -32, 42, 0.12],
   // Przybyszewski's column with Legrand's men in front of it and Saint-Hilaire's behind.

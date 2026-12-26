@@ -47,7 +47,17 @@
   always grows the same thing, and little where men have marched. No tree stands between the eye and what it looks at (`low` in `TREE_VS`).
 - Flags: the French 1804 pattern (white lozenge, red and blue corners, gold letters and wreaths), the Russian 1797 cross with the eagle in the middle, the
   Austrian eagle in a flamed border. The letters are strokes, not words.
-- The chapel above Augezd, where the accounts put Napoleon at the end, stands beside him in the last picture, a little south of its true place.
+- The chapel above Augezd, where the accounts put Napoleon at the end, stands behind him in the last picture and beside the road in the first one, a
+  little south of its true place.
+- Nobody jumps from one job to the next: `manner` in `ranks.js` eases how each unit walks and turns, `fireAt` in `troops.js` lets the muskets come up and go
+  down, a man who falls starts from the stance he was hit in (`f.was`), and a gun with its team swings round instead of flipping. Units march through the
+  points of their way (`through` in `battle.js`) and halt only where two points stand in one place. A test holds hands, legs and headings to believable speeds.
+- Houses are drawn to the soldiers' own size (they were half as high), so six or eight stand for a village, with windows, doors and laid roofs near to
+  (`built` in `shaders.js`). `country.js` lays them clear of the marching men: `LAID` for villages set by hand, `OPEN` for ground kept empty. A test fails when a
+  house blocks the eye or a man near it stands in a wall, so move the house, not the test, after changing a unit's way or a view.
+- Telnitz from 20 to 41 s: the French hold the gap between the houses, Kienmayer's Austrians come at it, and Friant's men run in past the reader at about half
+  past eight and push them out. The accounts put his counter-attack between eight and nine and let him hold the village only for minutes.
+- The two Guards' horse stand about 1.4 units apart. Closer than that the horses ride through each other in front of the reader.
 - Cost (instanced corners in one frame at 1280 by 800): 0.3 to 0.85 million on the path, about what it was from the air (0.33 to 0.71).
   `NEAR` in `troops.js` caps how many figures get the full model.
 - On slow devices the hidden sheet shrinks to half size (`pace`); the paper stays sharp.
