@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Tool</title>
+<meta name="claude:search" content="A preview of a small site that helps a newcomer find a free online tool. You pick a job from a workshop wall of tools and get one to three picks, each with its cost, account and what it collects. Editing a PDF is worked through.">
+<style>
+@font-face{font-family:Stencil;src:url(fonts/saira-stencil.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Familjen;src:url(fonts/familjen-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Familjen;src:url(fonts/familjen-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  color-scheme:light dark;
+  --wall:#14634a;--hole:#0d4a37;--paint:#093628;--on-wall:#fff;
+  --ground:#fff;--ink:#14201b;--soft:#4d5c55;--line:#c9d3ce;
+  --bar:#f5c21b;--on-bar:#14201b;--steel:#e8eeeb;--handle:#f5c21b;--red:#e8573a;--link:#0f5a43;--on-link:#fff;
+}
+@media (prefers-color-scheme:dark){:root{
+  --wall:#0c3a2c;--hole:#072a1f;--paint:#051f17;
+  --ground:#101614;--ink:#eef3f1;--soft:#a9b8b1;--line:#33423c;
+  --bar:#f5c21b;--steel:#cfd9d5;--link:#7fd3b3;--on-link:#08231a;
+}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.5 Familjen,system-ui,sans-serif;background:var(--ground);color:var(--ink)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+header{background:var(--bar);color:var(--on-bar);padding:.6rem 1.25rem;position:sticky;top:0;z-index:2}
+header a{font:2rem/1.2 Stencil,sans-serif;color:inherit;text-decoration:none;display:inline-block;min-height:44px}
+main{display:grid}
+.wall{background:var(--wall) radial-gradient(circle,var(--hole) 0 3.5px,transparent 4px) 0 0/32px 32px;color:var(--on-wall);padding:1.5rem 1.25rem 1.75rem}
+h1{font:clamp(1.9rem,8vw,2.75rem)/1.08 Stencil,sans-serif;text-wrap:balance}
+.wall p{margin-top:.5rem;max-width:32ch}
+.jobs{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem .75rem;margin-top:1.5rem;list-style:none;padding:0}
+.job{width:100%;display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.25rem 0;line-height:1.2;text-wrap:balance}
+.job svg{width:100%;max-width:6.5rem;height:auto;overflow:visible}
+.job .tool{transition:transform .25s ease}
+.job .shadow{fill:var(--paint);stroke:var(--paint);stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.job[aria-pressed=true] .tool{transform:translate(7px,-9px) rotate(-7deg)}
+.job[aria-pressed=true] span{background:var(--bar);color:var(--on-bar);padding:.1rem .45rem;font-weight:700}
+.answer{padding:1.75rem 1.25rem 2.5rem;scroll-margin-top:4.5rem}
+h2{font:2.25rem/1.1 Stencil,sans-serif}
+h3{font-size:1.375rem;line-height:1.25}
+fieldset{border:0;padding:0;margin-top:1rem}
+legend{font-weight:700;margin-bottom:.6rem;padding:0}
+.needs{display:flex;flex-wrap:wrap;gap:.75rem}
+.needs button{min-height:44px;padding:.4rem .9rem;border:2px solid var(--ink)}
+.needs button[aria-pressed=true]{background:var(--ink);color:var(--ground)}
+.pick{padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.who{color:var(--soft);font-weight:700}
+.pick p{margin-top:.4rem;max-width:60ch}
+dl{display:grid;grid-template-columns:6.5rem 1fr;gap:.35rem .75rem;margin-top:.8rem;max-width:36rem}
+dt{font-weight:700}
+dd{margin:0}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:.9rem;padding:.4rem 1rem;border:2px solid var(--link);color:var(--link);text-decoration:none;font-weight:700}
+.pick:first-of-type .go{background:var(--link);color:var(--on-link)}
+.tip{margin-top:1.25rem;max-width:60ch}
+.checked{color:var(--soft);margin-top:1.25rem;max-width:60ch}
+footer{background:var(--paint);color:#fff;padding:1.5rem 1.25rem}
+@media (min-width:52rem){
+  header{padding-inline:2.5rem}
+  main{grid-template-columns:minmax(24rem,44%) 1fr}
+  .wall{padding:2.5rem}
+  .jobs{gap:2.5rem 1.25rem;margin-top:2.5rem}
+  .job svg{max-width:8rem}
+  .answer{padding:2.5rem 3rem}
+  footer{padding-inline:2.5rem}
+}
+/* A short phone: all six jobs stay on the first screen. */
+@media (max-height:40rem) and (max-width:30rem){
+  .wall{padding-block:1rem}
+  h1{font-size:1.75rem}
+  .wall p{display:none}
+  .jobs{gap:.75rem;margin-top:1rem}
+  .job svg{max-width:4.75rem}
+}
+/* A phone on its side: all six tools in one row so the answer is closer. */
+@media (max-height:30rem) and (max-width:64rem){
+  header{position:static}
+  main{grid-template-columns:1fr}
+  .jobs{grid-template-columns:repeat(6,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.job .tool{transition:none}}
+</style>
+</head>
+<body>
+<header><a href="#top">Which Tool</a></header>
+<main id="top">
+  <section class="wall" aria-labelledby="ask">
+    <h1 id="ask">What do you need to do?</h1>
+    <p>Pick a job. You get one to three free tools and what each one asks of you.</p>
+    <ul class="jobs" id="jobs"></ul>
+  </section>
+  <section class="answer" id="answer" aria-live="polite"></section>
+</main>
+<footer>Preview. Made by hatethespurs.</footer>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <g id="pencil"><path d="M62 8l20 20-48 48-27 9 9-27z"/></g>
+    <g id="scissors"><path d="M28 6l22 40 22-40 6 8-19 42c10-3 20 4 20 15a14 14 0 11-28 0V59l-1-2-1 2v12a14 14 0 11-28 0c0-11 10-18 20-15L22 14z"/></g>
+    <g id="clamp"><path d="M14 6h56v16H32v40h20v-8h18v22H14zM54 26h12v24H54zM48 80h24v8H48z"/></g>
+    <g id="parcel"><path d="M45 6l37 18v42L45 86 8 66V24z"/></g>
+    <g id="mic"><path d="M45 5a18 18 0 0118 18v22a18 18 0 01-36 0V23A18 18 0 0145 5zM17 40h8c0 12 9 21 20 21s20-9 20-21h8c0 15-11 27-24 29v11h15v8H26v-8h15V69C28 67 17 55 17 40z"/></g>
+    <g id="book"><path d="M20 6h56v68H26a5 5 0 000 10h50v5H24c-7 0-11-5-11-11V15c0-5 3-9 7-9z"/></g>
+  </defs>
+</svg>
+
+<script>
+const jobs = [
+  { id: 'pdf', name: 'Edit a PDF', art: 'pencil', fill: 'var(--handle)',
+    detail: '<path fill="#14201b" d="M7 85l5-15 10 10z"/><path fill="var(--red)" d="M62 8l20 20-10 10-20-20z"/>' },
+  { id: 'video', name: 'Cut a video', art: 'scissors', fill: 'var(--steel)',
+    detail: '<g fill="none" stroke="var(--red)" stroke-width="7"><circle cx="30" cy="71" r="9"/><circle cx="70" cy="71" r="9"/></g>' },
+  { id: 'shrink', name: 'Make a file smaller', art: 'clamp', fill: 'var(--red)',
+    detail: '<path fill="var(--steel)" d="M54 26h12v24H54zM48 80h24v8H48z"/>' },
+  { id: 'send', name: 'Send a big file', art: 'parcel', fill: '#d99a5b',
+    detail: '<path fill="none" stroke="#14201b" stroke-width="3" d="M8 24l37 19 37-19M45 43v43"/><path fill="var(--steel)" d="M22 17l37 19v14l8-4V32L30 13z"/>' },
+  { id: 'type', name: 'Type up a recording', art: 'mic', fill: 'var(--steel)',
+    detail: '<path fill="#14201b" d="M27 24h36v5H27zm0 11h36v5H27z"/>' },
+  { id: 'read', name: 'Read a free book', art: 'book', fill: '#7fb8e6',
+    detail: '<path fill="#fff" d="M26 74h50v10H26a5 5 0 010-10z"/><path fill="#14201b" d="M32 22h32v6H32z"/>' }
+];
+
+const apple = {
+  name: 'Preview', who: 'If you have an iPhone, iPad or Mac',
+  dl: [['Free', 'Comes with the device'], ['Account', 'None extra'], ['Your file', 'Opens on your own device'], ['Collects', 'Covered by Apple’s privacy policy for the whole device']],
+  url: 'https://support.apple.com/guide/preview/fill-out-and-sign-pdf-forms-prvw35725/mac', go: 'Apple’s steps'
+};
+const firefox = {
+  name: 'Firefox', who: 'On a Windows, Mac or Linux computer',
+  dl: [['Free', 'Yes, open source'], ['Account', 'None'], ['Your file', 'Stays on your computer'], ['Collects', 'Sends Mozilla some technical data unless you turn that off in settings']],
+  url: 'https://support.mozilla.org/en-US/kb/view-pdf-files-firefox-or-choose-another-viewer', go: 'Firefox’s steps'
+};
+const pdf24 = {
+  name: 'PDF24', who: 'Nothing to install, in any browser',
+  dl: [['Free', 'Yes, paid for by ads'], ['Account', 'None'], ['Your file', 'Uploaded to servers in the EU and usually deleted an hour later'], ['Collects', 'Google’s ads on the site use cookies and see your IP address']]
+};
+
+const needs = [
+  { label: 'Fill in or sign it', picks: [
+    { ...apple, why: 'It is already there. Open the PDF, type in the boxes and add your signature.' },
+    { ...firefox, why: 'Open the PDF in Firefox to type, sign and save a copy. The signature is a drawing, not a legal e-signature.' },
+    { ...pdf24, why: 'Use this if you can’t install anything.', url: 'https://tools.pdf24.org/en/edit-pdf', go: 'Open PDF24' } ] },
+  { label: 'Move, remove or join pages', picks: [
+    { ...apple, why: 'Show the page thumbnails, then drag, delete or rotate pages.', url: 'https://support.apple.com/guide/iphone/add-delete-rotate-move-or-crop-pdf-pages-iphbf4977cff/ios', go: 'Apple’s steps' },
+    { ...firefox, why: 'The page sidebar joins PDFs and reorders or deletes pages. You need an up to date Firefox.' },
+    { ...pdf24, why: 'Has a separate button for each job: merge, split, remove.', url: 'https://tools.pdf24.org/en/', go: 'Open PDF24' } ] },
+  { label: 'Change the words', picks: [
+    { name: 'LibreOffice Draw', who: 'On a Windows, Mac or Linux computer',
+      why: 'Good for fixing a word or a number. Text opens in small separate pieces and the layout can shift.',
+      dl: [['Free', 'Yes, open source'], ['Account', 'None'], ['Your file', 'Stays on your computer'], ['Collects', 'Nothing unless you agree to it']],
+      url: 'https://www.libreoffice.org/download/download-libreoffice/', go: 'Get LibreOffice' } ],
+    tip: 'If someone can send you the original Word file, change that instead. A scanned page is a photo, so its words can’t be edited this way.' }
+];
+
+const art = j => `<svg viewBox="0 0 90 94" aria-hidden="true"><use href="#${j.art}" class="shadow"/><g class="tool" fill="${j.fill}"><use href="#${j.art}"/>${j.detail}</g></svg>`;
+
+const list = document.getElementById('jobs');
+const answer = document.getElementById('answer');
+list.innerHTML = jobs.map((j, i) => `<li><button class="job" data-id="${j.id}" aria-pressed="${i === 0}">${art(j)}<span>${j.name}</span></button></li>`).join('');
+
+const card = p => `<article class="pick">
+  <p class="who">${p.who}</p>
+  <h3>${p.name}</h3>
+  <p>${p.why}</p>
+  <dl>${p.dl.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+  <a class="go" href="${p.url}" rel="noopener">${p.go}</a>
+</article>`;
+
+let need = 0;
+function render(job) {
+  if (job.id !== 'pdf') {
+    answer.innerHTML = `<h2>${job.name}</h2><p class="tip">Not filled in yet. This preview has one job worked through: Edit a PDF.</p>`;
+    return;
+  }
+  const n = needs[need];
+  answer.innerHTML = `<h2>Edit a PDF</h2>
+    <fieldset><legend>What do you want to change?</legend><div class="needs">
+      ${needs.map((x, i) => `<button type="button" data-need="${i}" aria-pressed="${i === need}">${x.label}</button>`).join('')}
+    </div></fieldset>
+    ${n.picks.map(card).join('')}
+    ${n.tip ? `<p class="tip">${n.tip}</p>` : ''}
+    <p class="checked">Checked on each maker’s own site on 26 December 2026. Nobody pays to be listed.</p>`;
+}
+
+list.addEventListener('click', e => {
+  const b = e.target.closest('.job');
+  if (!b) return;
+  list.querySelectorAll('.job').forEach(x => x.setAttribute('aria-pressed', x === b));
+  render(jobs.find(j => j.id === b.dataset.id));
+  if (!matchMedia('(min-width:52rem)').matches) answer.scrollIntoView();
+});
+answer.addEventListener('click', e => {
+  const b = e.target.closest('[data-need]');
+  if (!b) return;
+  need = Number(b.dataset.need);
+  render(jobs[0]);
+  answer.querySelector(`[data-need="${need}"]`).focus({ preventScroll: true });
+});
+render(jobs[0]);
+</script>
+</body>
+</html>
