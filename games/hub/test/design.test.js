@@ -31,7 +31,7 @@ test('hidden games never reach the page: the runtime filters on visible and the 
   assert.match(rd('public/app.js'), /\(window\.GAMES \|\| \[\]\)\.filter\(\(g\) => g\.visible\)/);
   assert.match(rd('scripts/prerender-games.mjs'), /win\.GAMES\.filter\(\(g\) => g\.visible\)/);
 });
-test('the front page is one table: neither the top nor the pick paints a band of its own', () => {
+test('the top stays on the table and the pick takes its colour from its section, not a box of its own (owner, 2026-12-26)', () => {
   const css = stripCss(rd('public/styles.css'));
   for (const sel of ['.top', '.pick']) for (const [, body] of css.matchAll(new RegExp(`(?:^|[}\\n])\\s*\\${sel}(?:::before)?\\{([^}]*)\\}`, 'g'))) assert.doesNotMatch(body, /background/, sel);
 });
