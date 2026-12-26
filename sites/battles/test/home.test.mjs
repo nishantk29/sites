@@ -51,3 +51,28 @@ test('the map is drawn and is the size the page expects', () => {
   assert.ok(LAND.startsWith('M') && LAND.length > 10000);
   assert.ok(home.includes(`viewBox="0 0 ${MAP.width} ${MAP.height}"`));
 });
+
+test('each row of filters has its name on the page, the chosen word is underlined, and a strategy in the opening looks like a link', () => {
+  const css = readFileSync(new URL('../public/css/home.css', import.meta.url), 'utf8');
+  for (const [id, name] of [['plan', 'Strategy'], ['era', 'Age'], ['region', 'Place']]) {
+    assert.ok(home.includes(`<p class="filter__name" id="by-${id}">${name}</p>`), name);
+    assert.ok(home.includes(`aria-labelledby="by-${id}"`), `${name} names its row`);
+  }
+  assert.match(css, /\.chips \.nk-btn\[aria-pressed="true"\] \{[^}]*text-decoration: underline/, 'chosen is more than a colour');
+  assert.match(css, /\.plans a \{[^}]*text-decoration: underline/);
+  assert.match(css, /\.atlas \{[^}]*min-height: 100svh/, 'a short list does not make the page jump');
+});
+
+test('help and the page for a wrong address wear the site’s own colours, and each question sits with its answer', () => {
+  const read = (file) => readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8');
+  for (const file of ['help/index.html', '404.html']) assert.ok(read(file).includes('href="/css/home.css"'), file);
+  const help = read('help/index.html');
+  assert.equal((help.match(/<h2>/g) || []).length, (help.match(/<section class="nk-textpage__section"><h2>/g) || []).length);
+  assert.match(read('404.html'), /class="nk-btn nk-btn--primary" href="\/"/, 'one clear way back');
+});
+
+test('nothing heavy happens while the page scrolls: pictures are made, and a paused battle is drawn, once it stops', () => {
+  const read = (file) => readFileSync(new URL(`../public/js/${file}`, import.meta.url), 'utf8');
+  assert.match(read('plates.js'), /addEventListener\('scroll', \(\) => \{ if \(waiting\.size\) rest\(120\); \}/);
+  assert.match(read('engine/player.js'), /if \(!playing && !blank && now - scrolled < 150\) return;/);
+});

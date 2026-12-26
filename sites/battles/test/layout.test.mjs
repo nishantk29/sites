@@ -98,7 +98,7 @@ test('the Speed dropdown is drawn by the page, not the browser', () => {
   const css = read('../public/css/theatre.css');
   const rule = css.match(/\.theatre \.pick select \{[^}]*appearance: none[^}]*\}/);
   assert.ok(rule, 'the dropdown has appearance: none');
-  assert.match(rule[0], /background: #140e15 url\("\/caret\.svg"\)/, 'and its own dark background with a caret');
+  assert.match(rule[0], /background: var\(--deep\) url\("\/caret\.svg"\)/, 'and the battle’s own dark ground with a caret');
   assert.ok(read('../public/caret.svg').includes('<path'), 'the caret is a file of the site');
   assert.match(css, /\.theatre \.pick select option \{[^}]*color: #f6e9d4/, 'and readable options');
 });
