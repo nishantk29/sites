@@ -99,8 +99,8 @@ test.describe('with location allowed', () => {
     await picker.getByRole('button', { name: 'Show these on a map' }).click();
     const rows = picker.locator('.near-row');
     await expect(rows).toHaveCount(2);
-    await expect(rows.nth(0)).toContainText(/Subway, (L train|B, D, N, Q, R and W trains)/);
-    await expect(rows.nth(1)).toContainText(/Subway, (L train|B, D, N, Q, R and W trains)/);
+    await expect(rows.nth(0)).toContainText(/Subway, (L train|B, Q and R trains)/);
+    await expect(rows.nth(1)).toContainText(/Subway, (L train|B, Q and R trains)/);
     await expect(picker.locator('svg.map .mk')).toHaveCount(2);
     const pos = await picker.locator('svg.map .mk').evaluateAll((els) => els.map((e) => e.getAttribute('transform')));
     expect(new Set(pos).size).toBe(2);
@@ -113,13 +113,14 @@ test('permission denied: a clear message and search works as before', async ({ p
   const picker = await openPicker(page);
   await picker.getByTestId('locate').click();
   await expect(picker.getByRole('status')).toContainText('Location is off for this site');
-  await expect(picker.locator('svg.map')).toBeHidden();
+  await expect(picker.locator('#nearby-list .pick-name').first()).toHaveText('Times Sq-42 St');
+  await expect(picker.locator('.near-d, .pick-nearest')).toHaveCount(0);
   await picker.getByLabel('Search stations').fill('grand central');
   await picker.getByRole('button', { name: /Grand Central-42 St/ }).first().click();
   await expect(page.locator('[data-station-id="sub:631"]')).toBeVisible();
 });
 
-test('location unavailable, or nowhere near a station', async ({ page, context }) => {
+test('location unavailable, or nowhere near a station: the stations around Times Square, and a line saying so', async ({ page, context }) => {
   await page.addInitScript(() => { navigator.geolocation.getCurrentPosition = (ok, err) => err({ code: 2, message: 'unavailable' }); });
   const picker = await openPicker(page);
   await picker.getByTestId('locate').click();
@@ -128,7 +129,9 @@ test('location unavailable, or nowhere near a station', async ({ page, context }
   await ocean.addInitScript(() => { navigator.geolocation.getCurrentPosition = (ok) => ok({ coords: { latitude: 39, longitude: -68 } }); });
   const p2 = await openPicker(ocean);
   await p2.getByTestId('locate').click();
-  await expect(p2.getByRole('status')).toContainText('No stations within about 3 miles');
+  await expect(p2.getByRole('status')).toHaveText('You’re outside New York, so these are the stations around Times Square.');
+  await expect(p2.locator('#nearby-list .pick-name').first()).toHaveText('Times Sq-42 St');
+  await expect(p2.locator('.near-d, .pick-nearest')).toHaveCount(0);
 });
 
 test('map text is 15px or more and controls are 52px', async ({ page }) => {
