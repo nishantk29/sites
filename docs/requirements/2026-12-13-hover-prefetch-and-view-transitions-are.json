@@ -1,0 +1,9 @@
+{
+  "id": "R-054",
+  "rule": "Hover prefetch and view transitions are progressive enhancements and respect reduced motion",
+  "source": "design standard (Speed)",
+  "scope": "all",
+  "check": "scripts/web-nav-speed.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-098",
+  "rule": "Game Night hub is a launcher: Tonight's pick, a Players chip row (1, 2, 3-4, 5+) that filters every shelf, collection shelves (Party games, Card table, Daily puzzles, Helpers) that scroll sideways with snap on a phone, and a details sheet on a native dialog",
+  "source": "owner ask 2026-12-21",
+  "scope": "games/hub",
+  "check": "games/hub/test/shelf.test.js",
+  "status": "enforced",
+  "note": ""
+}

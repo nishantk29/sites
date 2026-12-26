@@ -142,6 +142,23 @@ const CASES = {
     await page.waitForTimeout(800);
     await start(page);
   },
+  // seen in a full recorded game, 2026-12-26: "or" covered the quarter's name on every two-colour card
+  'two-colour cards show both names': async (page) => {
+    await start(page);
+    await page.evaluate(() => {
+      const k = 'gk:property-deal:save', r = JSON.parse(localStorage.getItem(k)), g = r.state.game;
+      g.players[g.turn].hand = g.stock.filter((c) => c.kind === 'wild' && c.colours.length === 2).slice(0, 4);
+      localStorage.setItem(k, JSON.stringify(r));
+    });
+    await page.reload();
+    await page.waitForTimeout(400);
+    await tap(page, 'Resume game');
+    const gaps = await page.evaluate(() => [...document.querySelectorAll('.pd-face--wild')].flatMap((f) => {
+      const o = f.querySelector('.pd-badge').getBoundingClientRect();
+      return [...f.querySelectorAll('.pd-half > *')].map((e) => { const r = e.getBoundingClientRect(); return Math.max(r.top - o.bottom, o.top - r.bottom); });
+    }));
+    assert.ok(gaps.length && Math.min(...gaps) >= 0, `"or" covers a name or picture by ${-Math.min(...gaps)}px`);
+  },
 };
 
 let failed = 0;

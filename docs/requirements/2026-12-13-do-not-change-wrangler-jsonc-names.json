@@ -1,0 +1,9 @@
+{
+  "id": "R-066",
+  "rule": "Do not change wrangler.jsonc names, routes, domains or Durable Object bindings unless asked",
+  "source": "AGENTS.md (Working rules)",
+  "scope": "all",
+  "check": null,
+  "status": "manual",
+  "note": "Review item."
+}

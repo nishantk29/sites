@@ -1,0 +1,9 @@
+{
+  "id": "R-092",
+  "rule": "Gin Rummy has Easy, Medium and Hard computers (exact deadwood solver, determinized search), picker on the setup step, default Hard, remembered per game (games/gin-rummy/public/js/ai.js)",
+  "source": "owner ask 2026-12-15",
+  "scope": "all",
+  "check": "games/gin-rummy/test/ai.test.js",
+  "status": "enforced",
+  "note": ""
+}

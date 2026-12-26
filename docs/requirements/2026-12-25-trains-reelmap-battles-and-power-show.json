@@ -1,0 +1,9 @@
+{
+  "id": "R-232",
+  "rule": "Trains, Reelmap, Battles and Power show their own moving art on their homepage screens, rebuilt when a site changes that art",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "scripts/card-art.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

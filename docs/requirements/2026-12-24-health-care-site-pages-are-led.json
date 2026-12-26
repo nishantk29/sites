@@ -1,0 +1,9 @@
+{
+  "id": "R-214",
+  "rule": "Health Care site: pages are led by things to explore, the front page is a short map, one labelled example patient shows how each bill amount is worked out, plain layer first with a deeper layer to open",
+  "source": "owner ask 2026-12-23",
+  "scope": "all",
+  "check": "sites/health-care/test/pages.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

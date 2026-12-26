@@ -1,0 +1,9 @@
+{
+  "id": "R-184",
+  "rule": "Every site has its own art, logo source, fonts and one hidden Arsenal reference, original and without the club crest",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": null,
+  "status": "gap",
+  "note": ""
+}

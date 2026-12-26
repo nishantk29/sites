@@ -1,0 +1,9 @@
+{
+  "id": "R-166",
+  "rule": "Last Letter: a good word is ruled with one tap on its last letter, the letter pad is always on the turn screen, and the last ruling can be undone",
+  "source": "owner ask 2026-12-23",
+  "scope": "all",
+  "check": "games/last-letter/test/e2e/onephone.e2e.mjs",
+  "status": "enforced",
+  "note": ""
+}

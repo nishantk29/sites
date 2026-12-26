@@ -1,0 +1,9 @@
+{
+  "id": "R-102",
+  "rule": "Game Night hub has a Settings sheet: Theme (Automatic default, Light, Dark) on the shared theme cookie, Motion (Automatic, Reduce) and Clear recently played",
+  "source": "owner ask 2026-12-21",
+  "scope": "games/hub",
+  "check": "games/hub/test/shelf.test.js",
+  "status": "enforced",
+  "note": ""
+}

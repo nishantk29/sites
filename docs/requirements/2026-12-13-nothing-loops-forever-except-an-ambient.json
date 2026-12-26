@@ -1,0 +1,9 @@
+{
+  "id": "R-050",
+  "rule": "Nothing loops forever except an ambient background that turns off under reduced motion",
+  "source": "AGENTS.md (Design rules)",
+  "scope": "all",
+  "check": "scripts/check-checklist.mjs",
+  "status": "enforced",
+  "note": "motion check; interaction-states.test.mjs covers reduced motion on states."
+}

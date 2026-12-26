@@ -1,0 +1,8 @@
+{
+  "rule": "Site headers are slim and follow the screen (48px on a phone, 60px on a laptop) with the menu icon on the page's right edge",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/header-consistency.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

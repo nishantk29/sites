@@ -1,0 +1,9 @@
+{
+  "id": "R-073",
+  "rule": "Four groups play screen is never wider than the viewport at 390 and 1280",
+  "source": "owner ask 2026-12-13 (Four groups)",
+  "scope": "all",
+  "check": "games/four-groups/scripts/e2e-overflow.mjs",
+  "status": "enforced",
+  "note": ""
+}

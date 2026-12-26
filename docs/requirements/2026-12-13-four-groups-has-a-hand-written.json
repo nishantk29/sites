@@ -1,0 +1,9 @@
+{
+  "id": "R-071",
+  "rule": "Four groups has a hand-written bank of at least 150 categories in 4 tiers and at least 100 daily puzzles, every puzzle fair: 16 unique words, 4 groups of 4, exactly one solution, no word fitting two groups, no banned or crude word, deterministic date to puzzle mapping",
+  "source": "owner ask 2026-12-13 (Four groups)",
+  "scope": "all",
+  "check": "games/four-groups/test/bank.test.js",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-068",
+  "rule": "Policy Receipts shows one status per item, and a score for the sitting mayor only by the plain formula over promises with a written rule (Done 1, Working on it 0.5, others 0, Unknown left out), withheld below 40 ruled promises",
+  "source": "PRODUCT.md",
+  "scope": "sites/promise-tracker",
+  "check": "sites/promise-tracker/test/pages.test.js",
+  "status": "enforced",
+  "note": "Updated 2026-12-21 (owner: write rules, then publish). pages.test.js checks the formula, the methods page text and the threshold."
+}

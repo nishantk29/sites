@@ -1,0 +1,9 @@
+{
+  "id": "R-158",
+  "rule": "Four groups is now Gather, an original game: eighteen words in four sets of unknown size (3 to 6), built by linking; games saved on the old board still open",
+  "source": "owner ask 2026-12-23",
+  "scope": "all",
+  "check": "games/four-groups/test/engine.test.js",
+  "status": "enforced",
+  "note": ""
+}

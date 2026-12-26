@@ -36,13 +36,16 @@ test('automerge.yml waits for CI, needs the automerge label, skips drafts, and s
 });
 
 test('automerge.yml also merges when the label is added to a PR whose CI is already green, without checking out PR code', () => {
-  assert.match(am, /\n\s+pull_request_target:\n\s+types: \[labeled\]/);
+  // Not pull_request_target: GitHub blocks it by default on public repos, and every labelled run failed at startup.
+  assert.match(am, /\n\s+pull_request:\n\s+types: \[labeled\]/);
+  assert.doesNotMatch(am, /^\s+pull_request_target:/m);
+  assert.match(am, /head\.repo\.full_name == github\.repository/);
   assert.match(am, /github\.event\.label\.name == 'automerge'/);
   // The label path re-uses the latest CI run for the PR's current head commit and requires it to be completed and green.
   assert.match(am, /actions\/workflows\/ci\.yml\/runs\?head_sha=\$HEAD_SHA/);
   assert.match(am, /"completed success"/);
   assert.match(am, /--match-head-commit "\$HEAD_SHA"/);
-  // pull_request_target runs with write access: it must never check out or run the PR's code.
+  // This job runs with write access: it must never check out or run the PR's code.
   assert.doesNotMatch(am, /actions\/checkout/);
 });
 
