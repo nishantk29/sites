@@ -29,7 +29,7 @@ export const SHORT = {
 const DERBIES = [['north london derby', 'Arsenal', 'Tottenham Hotspur'], ['merseyside derby', 'Liverpool', 'Everton'], ['manchester derby', 'Manchester United', 'Manchester City'],
   ['tyne wear derby', 'Newcastle United', 'Sunderland'], ['tyne-wear derby', 'Newcastle United', 'Sunderland'], ['second city derby', 'Aston Villa', 'Birmingham City'], ['steel city derby', 'Sheffield United', 'Sheffield Wednesday'], ['m23 derby', 'Brighton', 'Crystal Palace'], ['east anglian derby', 'Ipswich Town', 'Norwich City']];
 const NICK = {
-  kdb: 'Kevin De Bruyne', 'de bruyne': 'Kevin De Bruyne', rvp: 'Robin van Persie', 'van persie': 'Robin van Persie', cr7: 'Cristiano Ronaldo', ronaldo: 'Cristiano Ronaldo', taa: 'Trent Alexander-Arnold', trent: 'Trent Alexander-Arnold',
+  eze: 'Eberechi Eze', white: 'Ben White', alisson: 'Alisson Becker',   kdb: 'Kevin De Bruyne', 'de bruyne': 'Kevin De Bruyne', rvp: 'Robin van Persie', 'van persie': 'Robin van Persie', cr7: 'Cristiano Ronaldo', ronaldo: 'Cristiano Ronaldo', taa: 'Trent Alexander-Arnold', trent: 'Trent Alexander-Arnold',
   vvd: 'Virgil van Dijk', 'van dijk': 'Virgil van Dijk', 'van nistelrooy': 'Ruud van Nistelrooy', 'de gea': 'David de Gea', bruno: 'Bruno Fernandes', 'son heung min': 'Son Heung-Min', 'heung min son': 'Son Heung-Min', son: 'Son Heung-Min', sonny: 'Son Heung-Min',
   'le tissier': 'Matt Le Tissier', auba: 'Pierre-Emerick Aubameyang', hernandez: 'Chicharito', henry: 'Thierry Henry', cole: 'Andy Cole', silva: 'Bernardo Silva', 'king kenny': '', thiago: 'Igor Thiago', gabriel: 'Gabriel Magalhães', jesus: 'Gabriel Jesus',
   isak: 'Alexander Isak', rice: 'Declan Rice', kane: 'Harry Kane', owen: 'Michael Owen', keane: 'Robbie Keane', saka: 'Bukayo Saka', palmer: 'Cole Palmer', foden: 'Phil Foden', gerrard: 'Steven Gerrard', wright: 'Ian Wright', bent: 'Darren Bent', walker: 'Kyle Walker',
@@ -128,7 +128,7 @@ export function createReader(L, P) {
       if (/^(club|player|boss|whistle)\d?$/.test(k) || /^\d/.test(k)) return;
       if (NICK[k] && full.has(plain(NICK[k])) && !(k === 'cole' && w[i + 1]?.startsWith('palmer'))) return man(full.get(plain(NICK[k]))[0], k);
       const list = k.includes(' ') || k.length > 3 ? last.get(k) || full.get(k) : full.get(k);
-      if (!list || (WORDS.has(k) && !(caps.has(k) && i > 0))) return;
+      if (!list || (WORDS.has(k) && !(caps.has(k) && (i > 0 || /^(is|isnt|has|will|plays)$/.test(w[1]))))) return;
       return bosses.has(k) && !P.players[list[0]].t && weight(list[0]) < 60 ? chief(k) : man(list[0], k);
     }, [3, 2, 1]);
     scan((k) => chief(k), [3, 2, 1]);
@@ -139,6 +139,10 @@ export function createReader(L, P) {
       let best; for (const [n, l] of last) if (!n.includes(' ') && n.length > 5 && near(k, n) && weight(l[0]) > 150 && (!best || weight(l[0]) > weight(best))) best = l[0];
       return best === undefined ? undefined : man(best, plain(P.players[best].n).split(' ').at(-1));
     }, [1]);
+
+    // players count in the order they are named, however they were found
+    const order = [...new Set([...t.matchAll(/\bplayer(\d+)\b/g)].map((m) => +m[1] - 1))];
+    if (order.length === c.players.length) { c.players = order.map((i) => c.players[i]); t = t.replace(/\bplayer(\d+)\b/g, (m, i) => `player${order.indexOf(+i - 1) + 1}`); }
 
     // "nobody has more titles than United" is "United have the most titles"
     c.nobody = /\b(nobody|no one|no team|no club|no side|no player|no other \w+|no striker|no manager)\b.*\b(more|better|higher|bigger)\b.*\bthan\b/.test(t);

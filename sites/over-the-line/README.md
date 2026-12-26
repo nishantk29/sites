@@ -7,6 +7,7 @@ Everything runs in the reader's browser. There is no server code (`public/_heade
 ## Parts
 
 - `public/js/read.js` turns a sentence into clubs, players, seasons, numbers and intent. `ask.js` hands that to `future.js` (this season), `myths.js` (sayings), `clubs.js`, or `men.js` (players), and refuses what the data does not hold.
+- `public/js/roles.js` answers "best right winger" and "better than" from this season: everyone in the same job, ranked on five or six measures and placed by the average. `scripts/roles.mjs` works out each regular's job at build time, because the source only says goalkeeper, defender, midfielder or forward. `form.through` in `people.json` is the date of those numbers, and `due.mjs` also asks for a refresh when the weekly player file is newer.
 - `public/js/league.js` and `people.js` count from the files in `public/data/`.
 - `public/js/charts.js` draws the charts, `scene.js` the goal line, `rows.js` the claims whose balls roll to their answers, `glossary.js` the football words. `app.js` lays out the page.
 - `public/data/` is built. `node scripts/sources.mjs` downloads the open data into `.raw/`, then `node scripts/build-data.mjs` rebuilds league, people and forecast. `pitch.json` (2017/18 touches) is built once by `build-pitch.mjs`.
