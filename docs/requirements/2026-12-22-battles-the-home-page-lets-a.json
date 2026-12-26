@@ -1,0 +1,9 @@
+{
+  "id": "R-125",
+  "rule": "Battles: the home page lets a visitor move between ages and places for all ten battles, and links only the battles that are ready",
+  "source": "owner ask 2026-12-21",
+  "scope": "sites/battles",
+  "check": "sites/battles/test/home.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

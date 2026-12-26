@@ -1,0 +1,9 @@
+{
+  "id": "R-008",
+  "rule": "Games get the kit top bar and footer through the sync-kit marker blocks, with no drift",
+  "source": "design standard (Page shell)",
+  "scope": "games",
+  "check": "scripts/kit.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-274",
+  "rule": "Battles, Midway: the reader stands among the crews on the decks, in a gun pit and beside the squadrons, everything at true size; aircraft, losses and hits in each picture match the battle's own record second by second, nothing pops in, and the page says where the reader stands",
+  "source": "owner ask 2026-12-24 7:15 pm ET",
+  "scope": "all",
+  "check": "sites/battles/test/midway-stages.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

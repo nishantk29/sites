@@ -1,0 +1,9 @@
+{
+  "id": "R-099",
+  "rule": "Hub tiles share one border, one ink per theme and one lightness band for every cover in light and dark; no filled tag pills",
+  "source": "owner ask 2026-12-21",
+  "scope": "games/hub",
+  "check": "games/hub/test/filter.test.js",
+  "status": "enforced",
+  "note": ""
+}

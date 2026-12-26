@@ -1,0 +1,9 @@
+{
+  "id": "R-210",
+  "rule": "Power explains who invests in power plants, what the cost of money does to the price, and who promises to buy",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/power/test/mix-loan.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-060",
+  "rule": "Foundation, kit and design-system copies match their source",
+  "source": "design standard (Shared foundation)",
+  "scope": "all",
+  "check": "scripts/foundation.test.mjs",
+  "status": "enforced",
+  "note": "sync-kit and sync-ds drift checks also run in precheck."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-043",
+  "rule": "No em dashes, NaN or undefined in visible page text",
+  "source": "docs/voice.md",
+  "scope": "all",
+  "check": "scripts/check-checklist.mjs",
+  "status": "enforced",
+  "note": ""
+}

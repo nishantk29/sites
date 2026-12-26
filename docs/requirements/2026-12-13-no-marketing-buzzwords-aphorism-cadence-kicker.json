@@ -1,0 +1,9 @@
+{
+  "id": "R-045",
+  "rule": "No marketing buzzwords, aphorism cadence, kicker labels or emoji as UI",
+  "source": "docs/voice.md",
+  "scope": "all",
+  "check": "scripts/check-impeccable.mjs",
+  "status": "enforced",
+  "note": "The design detector; every app should have zero findings."
+}

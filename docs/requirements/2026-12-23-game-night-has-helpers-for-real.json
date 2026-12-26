@@ -1,0 +1,9 @@
+{
+  "id": "R-176",
+  "rule": "Game Night has helpers for real tables (score keeper, turn timer, first player picker), private drafts and hidden until approved",
+  "source": "owner ask 2026-12-23",
+  "scope": "all",
+  "check": "games/table-tools/test/shape.test.js",
+  "status": "enforced",
+  "note": "Released on the owner's yes, 2026-12-24. Still not listed on Game Night."
+}

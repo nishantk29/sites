@@ -1,0 +1,9 @@
+{
+  "id": "R-062",
+  "rule": "A deployed game answers its room smoke test",
+  "source": "docs/deploying.md",
+  "scope": "games",
+  "check": "scripts/room-smoke.mjs",
+  "status": "enforced",
+  "note": "Runs after each deploy; the test checks what it visits."
+}

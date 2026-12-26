@@ -1,0 +1,9 @@
+{
+  "id": "R-269",
+  "rule": "A site's or game's logo is a mark with a shape of its own: no square tile behind it; phone icons keep a full background in the app's colour",
+  "source": "owner ask 2026-12-25 (I dont like the square logos / I think we can do better)",
+  "scope": "all",
+  "check": "scripts/logo-tiles.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

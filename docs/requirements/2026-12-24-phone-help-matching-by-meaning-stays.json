@@ -1,0 +1,9 @@
+{
+  "id": "R-224",
+  "rule": "Phone Help: matching by meaning stays off until it knows every answer and stays inside the free allowance",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/phone-help/test/meaning.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

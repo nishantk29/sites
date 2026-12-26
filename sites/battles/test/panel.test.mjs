@@ -78,3 +78,11 @@ test('Red Cliffs opens lit enough to see, and shows each fleet from its own deck
   const amb = night.match(/moon: \{[^}]*uAmb: \[([\d., ]+)\]/)[1].split(',').map(Number); assert.ok(Math.max(...amb) >= 0.25, 'the moonlit pictures are light enough to read');
   assert.match(page, /<svg id="chart"[^>]*aria-label="[^"]*river from above/); assert.match(page, /<p id="where">On Cao Cao’s ship/, 'the page says where the first picture stands before any script runs');
 });
+
+test('the slider and the Names box are drawn by the page, so they show on the dark ground of every battle', () => {
+  assert.match(theatre, /\.scrub input::-webkit-slider-runnable-track \{[^}]*background: var\(--line\)/);
+  assert.match(theatre, /\.scrub input::-moz-range-track \{[^}]*background: var\(--line\)/);
+  assert.match(read('../public/js/engine/player.js'), /scrub\.style\.setProperty\('--at'/, 'the gold part follows the clock');
+  assert.match(theatre, /\.pick input \{ appearance: none/);
+  assert.doesNotMatch(theatre, /background: #140e15/, 'the pace menu stands on the battle’s own colour');
+});

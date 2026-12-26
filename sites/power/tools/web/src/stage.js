@@ -437,6 +437,9 @@ function start(m) {
       } else if (p.tracks) p.mesh.rotation.z = sunTilt > 8 ? 0 : sunTilt;
       else if (p.lean) p.mesh.rotation.x = p.lean;
       else if (p.layer === 'rotor') p.mesh.rotation[p.axis || 'x'] = angle * (p.spin || 1);
+      // on a wide screen, a part that would stand behind the opening words stays away until its own step
+      if (shot.away) p.mesh.visible = !(leftInset && shot.away === p.part) && p.mesh.visible;
+      else if (!p.mesh.visible && p.layer !== 'cover') p.mesh.visible = true;
     }
     // the floor goes down with the base when the machine comes apart
     floor.position.y = m.floor - 0.01 + m.floorDrop * now.apart;

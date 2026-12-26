@@ -1,0 +1,9 @@
+{
+  "id": "R-150",
+  "rule": "Battles: the words (title, telling, buttons, clock and date) sit on a solid panel of their own and never lie over the moving picture: under it on a phone like a caption bar, beside it on a laptop. The picture holds still at each step for as long as the words take to read (Read along).",
+  "source": "owner ask 2026-12-23",
+  "scope": "all",
+  "check": "sites/battles/test/panel.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

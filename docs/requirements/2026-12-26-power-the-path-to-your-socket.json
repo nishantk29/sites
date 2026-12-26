@@ -1,0 +1,9 @@
+{
+  "id": "R-280",
+  "rule": "Power: the path to your socket and the balance dial go one step at a time, with the words, the picture and the button on one phone screen",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/power/test/grid.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

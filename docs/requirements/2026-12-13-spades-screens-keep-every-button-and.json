@@ -1,0 +1,9 @@
+{
+  "id": "R-081",
+  "rule": "Spades screens keep every button and pane inside the 16px phone inset and never scroll sideways at 390 (bid, play, trick end, score, game over)",
+  "source": "owner ask 2026-12-13 (Spades)",
+  "scope": "all",
+  "check": null,
+  "status": "gap",
+  "note": ""
+}

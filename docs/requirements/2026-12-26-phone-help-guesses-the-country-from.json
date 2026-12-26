@@ -1,0 +1,9 @@
+{
+  "id": "R-292",
+  "rule": "Phone Help guesses the country from the phone's own time zone to save a step, asks no permission and sends or keeps nothing about where a person is",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-295",
+  "rule": "Over the Line answers claims about current players from this season's numbers, and says who was compared, on what, and up to when",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/over-the-line/test/roles.test.js",
+  "status": "enforced",
+  "note": ""
+}

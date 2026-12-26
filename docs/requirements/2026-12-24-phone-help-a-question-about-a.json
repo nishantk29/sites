@@ -1,0 +1,9 @@
+{
+  "id": "R-221",
+  "rule": "Phone Help: a question about a scam, a link, an account or a password is not sent to a phone fix, every answer shows or links to a safety lesson, and the search is scored on questions it never learned from",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

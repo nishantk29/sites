@@ -1,0 +1,9 @@
+{
+  "id": "R-279",
+  "rule": "Power: a newcomer can follow every machine animation. Each step says what to watch, shows the flow with one to three moving arrows, and moves on with Next and Back",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/power/test/how-gas-simple-cycle.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

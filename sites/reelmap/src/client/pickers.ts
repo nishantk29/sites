@@ -25,7 +25,9 @@ export function servicePicker(initial: ReadonlySet<number>, onChange: (ids: Set<
   const chosen = new Set(initial);
   const input = h('input', { class: 'nk-search__input', type: 'search', placeholder: 'Find another service', 'aria-label': 'Find another service', autocomplete: 'off', 'data-testid': 'services-search' });
   const count = h('p', { class: 'small tnum', role: 'status', 'data-testid': 'services-count' });
-  const list = h('ul', { class: 'tiles', 'aria-label': 'Services', 'data-testid': 'services-list' }, h('li', { class: 'empty' }, 'Loading services…'));
+  const list = h('ul', { class: 'tiles', 'aria-label': 'Services', 'data-testid': 'services-list', 'aria-busy': 'true' },
+    // Blank cases hold the room, so nothing under the list moves when the services arrive.
+    Array.from({ length: POPULAR }, () => h('li', { class: 'tile tile-blank', 'aria-hidden': 'true' })));
   let all: Provider[] = [];
   let names: string[] = [];
 
@@ -61,12 +63,16 @@ export function servicePicker(initial: ReadonlySet<number>, onChange: (ids: Set<
   api
     .providers()
     .then((ps) => {
+      list.removeAttribute('aria-busy');
       all = mergeProviders([...ps, ...extra]).sort(byPopularity);
       names = all.filter((p) => isMineProvider(p, chosen)).map((p) => p.name);
       render();
       updateCount();
     })
-    .catch(() => clear(list, h('li', { class: 'empty' }, "Services didn't load. Check your connection and reload the page.")));
+    .catch(() => {
+      list.removeAttribute('aria-busy');
+      clear(list, h('li', { class: 'empty' }, "Services didn't load. Check your connection and reload the page."));
+    });
 
   const el = h('div', { class: 'picker' }, list, h('label', { class: 'nk-search__field' }, icon('search', 'icon nk-search__icon'), input), count);
   return { el, ids: () => new Set(chosen) };
