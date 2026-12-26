@@ -2655,6 +2655,24 @@
       "check": "sites/over-the-line/test/look.test.js",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-297",
+      "rule": "Play always moves on: a game's first button shows the next screen even when the browser refuses or never answers history, sound, full screen, screen lock or service workers",
+      "source": "owner report 2026-12-26",
+      "scope": "games",
+      "check": "scripts/home-buttons.e2e.mjs",
+      "status": "enforced",
+      "note": "Council, Mafia and Quest have their own start screens and are not covered"
+    },
+    {
+      "id": "R-298",
+      "rule": "Rooftops: both names on a two-colour card can be read in full",
+      "source": "recorded play-through 2026-12-26",
+      "scope": "games/property-deal",
+      "check": "games/property-deal/test/e2e/new-game.e2e.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
