@@ -122,6 +122,8 @@ h1, h2, h3 { text-wrap: balance; }
 .sources { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s3); }
 .prose .sources li { margin: 0; }
 .sources .note { display: block; }
+/* A source with no note under it is one short line: the room around it takes the tap too. */
+.sources a:only-child { display: block; padding: var(--s3) 0; margin: calc(-1 * var(--s3)) 0; }
 .k--red { background: #9e2b1e; } .k--purple { background: #6d2c55; } .k--teal { background: #1d6a68; }
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; max-width: 560px; }
@@ -141,7 +143,7 @@ th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--ru
 .compare--panel tbody th { font-size: 17px; }
 /* No single word alone on a last line: short lines are evened out, longer ones only keep their last words together. */
 main p, main li, main dd, main .note { text-wrap: pretty; }
-.line li p, .line li span, .opening__sides li > span, .theatre .title > p, .prose .note, .key li > span { text-wrap: balance; }
+.line li p, .line li span, .opening__sides li > span, .theatre .title > p, .prose .note, .key li > span, .lesson div { text-wrap: balance; }
 
 /* short labels and table cells break into even lines, never one word alone */
 .opening__sides li > div, .line__place, td, th, .prose h2 { text-wrap: balance; }
