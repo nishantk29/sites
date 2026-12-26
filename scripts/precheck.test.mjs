@@ -17,6 +17,12 @@ test('the quick job runs precheck and every browser job waits for it; audits sta
   const needs = ci.match(/\n  test:\n    needs: \[([^\]]*)\]/)[1];
   assert.match(needs, /quick/);
   assert.doesNotMatch(needs, /audits/);
+  // The unit tests moved out of `quick` so they hold nothing back; the required check still waits for them.
+  assert.match(needs, /\bunit\b/);
+  assert.match(ci, /precheck\.mjs --checks-only/);
+  assert.match(ci, /precheck\.mjs --unit-only/);
+  const nightly = readFileSync(new URL('../.github/workflows/audits.yml', import.meta.url), 'utf8');
+  assert.match(nightly, /schedule:[\s\S]*node scripts\/audits\.mjs/);
 });
 
 test('audits finds rule findings at any depth', () => {

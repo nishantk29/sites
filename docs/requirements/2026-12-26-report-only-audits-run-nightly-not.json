@@ -1,0 +1,8 @@
+{
+  "rule": "Report-only audits run nightly, not on pull requests, and unit tests run beside the browser checks, so checks are quicker and none is dropped",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/precheck.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

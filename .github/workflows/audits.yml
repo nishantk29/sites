@@ -1,0 +1,67 @@
+# Report-only audits (scripts/audits.mjs): unslop-anything over the source and Lighthouse (mobile and desktop) against every
+# app under wrangler dev. Nightly, not on pull requests, so they hold up no change (2026-12-26). They block nothing; results
+# are in the job summary and the audits-* artifacts. docs/deploying.md ("Audits") says how to make one of them blocking.
+name: Nightly audits
+
+on:
+  schedule:
+    - cron: '17 7 * * *' # about 2 or 3 AM in New York
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PW_VERSION: 1.65.2
+
+jobs:
+  audits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ['0/4', '1/4', '2/4', '3/4']
+    env:
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - name: Install dependencies (wrangler)
+        run: npm ci
+      - name: Install Playwright
+        id: pw
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          npm i "playwright@$PW_VERSION" >/dev/null
+          echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
+      - name: Cache the browser
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium
+      - name: Install the browser
+        run: |
+          cd "$RUNNER_TEMP/pw"
+          npx playwright install chromium >/dev/null
+          npx playwright install-deps chromium >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
+          echo "CHROME_PATH=$(node -p 'require("playwright").chromium.executablePath()')" >> "$GITHUB_ENV"
+      - name: unslop-anything and Lighthouse (report-only)
+        run: |
+          i=${PART%/*}; n=${PART#*/}
+          all=$(for a in games/* sites/*; do [ -f "$a/wrangler.jsonc" ] && echo "$a"; done)
+          apps=$(printf '%s\n' $all | grep . | awk -v i="$i" -v n="$n" '(NR-1)%n==i' | tr '\n' ' ')
+          OUT="$RUNNER_TEMP/audits" node scripts/audits.mjs $apps
+      - name: Keep the audit JSON
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: audits-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/audits
+          retention-days: 14
+          if-no-files-found: ignore
