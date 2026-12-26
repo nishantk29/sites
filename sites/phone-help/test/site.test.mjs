@@ -296,4 +296,5 @@ test('in the grid of problems every drawing starts at the edge of its name, stan
   const css = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8'), app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
   assert.match(app, /const pic = .*NEXT/, 'an arrow says that a problem can be tapped');
   assert.match(css, /\.pic \.art\{height:[^}]*align-items:flex-end/);
+  assert.match(css, /\.tie\{display:inline-block;/, 'Safari does not break the line before words held together unless they are a block of their own: the name ran past its column');
 });
