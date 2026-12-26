@@ -50,8 +50,8 @@ body.up .up-questions a { display: flex; align-items: center; min-height: var(--
 body.up .up-questions a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .up-promises { background: var(--surface); padding: var(--s7) 0; border-top: var(--s3) solid var(--water); }
 .up-picks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); }
-body.up .up-picks a { display: inline-flex; align-items: center; min-height: var(--control-h); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title3); line-height: 1.1; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; color: inherit; }
-body.up .up-picks a[aria-current] { text-decoration-thickness: 5px; text-decoration-color: var(--gate); }
+body.up .up-picks a { display: inline-flex; align-items: center; min-height: var(--control-h); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title3); line-height: 1.35; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; color: inherit; }
+body.up .up-picks a[aria-current] { text-decoration-thickness: 3px; text-decoration-color: var(--gate); }
 .up-answer > h3 { margin: 0; font-size: var(--fs-title2); line-height: 1.12; }
 .up-now { margin: var(--s3) 0 var(--s5); max-width: 34em; font-size: var(--fs-lead); line-height: 1.4; }
 .up-group { border-left: var(--s4) solid var(--rule); padding: 0 0 var(--s5) var(--s5); }
@@ -82,7 +82,7 @@ body.up .up-compass a { color: inherit; display: inline-flex; align-items: cente
 .up-reach .up-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s7); }
 .up-reach p { margin: var(--s3) 0 0; max-width: 24em; }
 .up-plans { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); align-content: start; }
-body.up .up-plans a { text-wrap: balance; display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-title3); line-height: 1.12; padding-block: var(--s2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; color: inherit; }
+body.up .up-plans a { text-wrap: balance; display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-title3); line-height: 1.35; padding-block: var(--s2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; color: inherit; }
 body.up .up-plans a:hover { text-decoration-thickness: 3px; }
 
 /* A page's own river runs from top to bottom, with the words on its banks. */
