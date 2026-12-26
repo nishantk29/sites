@@ -35,5 +35,6 @@ Righteous for headings and the name, round built shapes that sit well in station
 
 ## Other choices made on purpose
 
-- Tabs are plain words with the current one underlined.
+- Tabs are plain words with the current one underlined, in one row on the black band under the header, on the front page and the learn pages alike. Changing tabs never moves them. On a phone the learn row swipes and fades at its edges.
+- The page opens on its tab before the first paint (the small script at the end of `main` in index.html, same rule as `showView`), so nothing jumps.
 - How the map and live data work: `README.md`.

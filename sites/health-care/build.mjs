@@ -31,7 +31,7 @@ const ending = (path) => { const n = NEXT[path]; return n ? `<div class="hc-end"
 const MONTH = 'January|February|March|April|May|June|July|August|September|October|November|December';
 const whole = (html) => html.replace(/(\d) (billion|trillion|million|years?|months?|days?|hours|people)\b/g, '$1&nbsp;$2')
   .replace(new RegExp(`\\b(${MONTH}) (\\d)`, 'g'), '$1&nbsp;$2').replace(/\b(Part|Phase|Level|Step) ([A-D\d])\b/g, '$1&nbsp;$2')
-  .replace(/<(h1|h2|p class="hc-lede")[^>]*>[\s\S]*?<\/(h1|h2|p)>/g, (m) => m.replace(/United States(?!<)/g, '<span class="hc-keep">United States</span>'));
+  .replace(/<(h1|h2|p class="hc-(?:lede|only)")[^>]*>[\s\S]*?<\/(h1|h2|p)>/g, (m) => m.replace(/United States(?!<)/g, '<span class="hc-keep">United States</span>'));
 
 function page({ file, path, title, description, main, script }) {
   const header = { name: 'US Health Care', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };
@@ -68,4 +68,4 @@ ${script || path ? '<script type="module" src="/js/app.js"></script>\n' : ''}<!-
 }
 
 for (const p of [home, visit, paying, care, drugs, cost, rules, training, fields, words, help]) page(p);
-page({ file: '404.html', title: 'Page not found - Health Care', description: 'This page is not here.', main: '<main id="main" class="nk-textpage"><h1>Page not found</h1><p>There is nothing at this address. <a href="/">See how health care works in the United States</a>.</p></main>' });
+page({ file: '404.html', title: 'Page not found - Health Care', description: 'This page is not here.', main: '<!-- nk-notfound {"name":"US Health Care"} --><!-- /nk-notfound -->' });

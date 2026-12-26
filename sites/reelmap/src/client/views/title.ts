@@ -152,7 +152,7 @@ function mount(root: HTMLElement, d: TitleDetail, front: Sign): () => void {
   };
   const ctx = () => ({ mine: state.mine, home: visitorCountry(), preferred: prefs.region() });
   const watch = (p: { provider: { id: number }; cc: string }) => openWatchSheet({ detail: d, providerId: p.provider.id, cc: p.cc });
-  const via = (p: WatchPick) => (p.needsVpn ? `${p.provider.name} via ${countryName(p.cc)}` : p.provider.name);
+  const via = (p: WatchPick) => (p.needsVpn ? `${p.provider.name} via ${place(p.cc)}` : p.provider.name);
 
   /* ---------- head ---------- */
   const art = h('div', { class: 'title-art' }, poster({ title: d.title, year: d.year, type: d.type, path: d.poster, sizes: '(min-width: 60rem) 16rem, 6rem', eager: true }));
@@ -197,7 +197,6 @@ function mount(root: HTMLElement, d: TitleDetail, front: Sign): () => void {
     front.light(picks.length ? picks.length + 1 : 1);
     if (picks.length) {
       const best = picks[0]!;
-      const name = countryName(best.cc);
       clear(
         watchCard,
         h(
@@ -208,14 +207,14 @@ function mount(root: HTMLElement, d: TitleDetail, front: Sign): () => void {
             'span',
             null,
             h('span', { id: 'watch-h', class: 'watch-h' }, best.needsVpn ? `${best.provider.name} has it ${inCountry(best.cc)}` : `${best.provider.name} has it where you are`),
-            h('span', { class: 'watch-type' }, `${flag(best.cc)} ${name} · ${best.type === 'stream' ? 'In your subscription' : OFFER_LABELS[best.type]}`),
+            h('span', { class: 'watch-type' }, `${flag(best.cc)} ${best.type === 'stream' ? 'In your subscription' : OFFER_LABELS[best.type]}`),
           ),
         ),
         h(
           'button',
           { class: 'nk-btn nk-btn--primary watch-cta', type: 'button', 'data-testid': 'watch-primary', 'aria-haspopup': 'dialog', onclick: () => watch(best) },
           icon('play'),
-          h('span', null, `Watch on ${via(best)}`),
+          h('span', null, `Watch on ${best.provider.name}`, best.needsVpn ? [' ', h('span', { class: 'watch-via' }, `via ${place(best.cc)}`)] : null),
         ),
         h('ol', { class: 'watch-steps', 'data-testid': 'watch-steps' }, manualSteps(prefs.vpn(), place(best.cc), best.provider.name, best.needsVpn).map((s) => h('li', null, s))),
         picks.length > 1
@@ -355,9 +354,9 @@ function mount(root: HTMLElement, d: TitleDetail, front: Sign): () => void {
                 null,
                 h(
                   'button',
-                  { class: 'cc', type: 'button', title: countryName(cc), 'aria-label': `${countryName(cc)}: watch on ${g.provider.name}`, onclick: () => openWatchSheet({ detail: d, providerId: pid, cc }) },
+                  { class: 'cc', type: 'button', 'aria-label': `${countryName(cc)}: watch on ${g.provider.name}`, onclick: () => openWatchSheet({ detail: d, providerId: pid, cc }) },
                   h('span', { class: 'flag', 'aria-hidden': 'true' }, flag(cc)),
-                  h('span', { class: 'cc-code' }, cc),
+                  h('span', { class: 'cc-name' }, countryName(cc)),
                 ),
               ),
             ),

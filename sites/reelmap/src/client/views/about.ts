@@ -9,7 +9,7 @@ function section(id: string, title: string, ...body: Child[]): HTMLElement {
 const howItWorks = () =>
   section(
     'how',
-    'How it works',
+    'Three steps',
     h(
       'ol',
       { class: 'steps' },
@@ -59,7 +59,7 @@ export function renderAbout(main: HTMLElement): void {
       hero(
         null,
         h('h1', { class: 'page-h', tabindex: -1 }, 'How Reelmap works'),
-        h('p', { class: 'lede' }, 'Reelmap finds a country where a streaming service you already pay for has the show you want, then gives you the steps to watch it there with your VPN.'),
+        h('p', { class: 'lede' }, 'Reelmap finds a country where a service you already pay for has the show, then tells you how to switch your VPN there.'),
       ),
     ),
     h('div', { class: 'nk-textpage' }, howItWorks(), tips(), about(), attribution(), h('p', null, h('a', { class: 'nk-btn nk-btn--primary', href: '/' }, 'Search for a show'))),

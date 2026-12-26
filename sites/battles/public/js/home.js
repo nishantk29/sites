@@ -61,6 +61,8 @@ filters.addEventListener('click', (event) => {
   const group = button.parentNode;
   for (const other of group.children) other.setAttribute('aria-pressed', String(other === button));
   chosen[group.dataset.filter] = button.dataset.value;
+  // On a phone the row swipes sideways: bring the word chosen, and a little of the next one, into view.
+  group.scrollTo({ left: button.offsetLeft - group.offsetLeft - group.clientWidth / 3, behavior: still.matches ? 'auto' : 'smooth' });
   if (group.dataset.filter === 'region') {
     from = box; goal = (button.dataset.box || map.dataset.world).split(' ').map(Number); began = performance.now();
     requestAnimationFrame(glide);

@@ -45,7 +45,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   const army = buildArmy(UNITS, seed);
-  let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, again = false, visible = true;
+  let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, again = false, visible = true, scrolled = -1e9, blank = true;
   let cam = { ...(still.matches ? SHOTS[0] : WHOLE) };
   let auto = true, shift = 0, lift = 0, covered = () => false;
 
@@ -83,18 +83,21 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
       canvas.height = Math.round(stageH * r);
       shift = Number(getComputedStyle(stage).getPropertyValue('--picture-shift')) || 0;
       lift = Number(getComputedStyle(stage).getPropertyValue('--picture-lift')) || 0;
-      dirty = true;
+      dirty = blank = true; // a canvas given a new size is wiped
     }
     new ResizeObserver(resize).observe(stage);
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
     resize();
 
+    addEventListener('scroll', () => { scrolled = performance.now(); }, { passive: true });
     function draw(now) {
       requestAnimationFrame(draw);
       // Battle time follows the real clock even on a slow device; the cap only covers a tab that was away.
       const gap = now - last || 0, dt = Math.min(0.25, gap / 1000);
       last = now;
       if (!visible || document.hidden) return;
+      // While the page scrolls, a battle that is not playing holds still, so that the scroll has the whole phone to itself.
+      if (!playing && !blank && now - scrolled < 150) return;
       const moving = !still.matches;
       const pace = moving ? paceAt(t) : 1;
       if (moving) clock += dt * pace;
@@ -112,7 +115,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
       // motion turned off it keeps asking, so that the picture underneath is right when the other one lifts.
       // Such a picture is drawn twice: WebKit may keep a single drawing back until the next one, and show the step before.
       if (covered() || (still.matches && !playing && !dirty && !again)) return;
-      again = dirty; dirty = false;
+      again = dirty; dirty = false; blank = false;
       // While the camera follows the action it also drifts a little from side to side, so the picture is never quite still.
       const drift = auto ? Math.sin(clock * 0.17) * 0.035 : 0;
       const { viewProj, eye } = view(drift ? { ...cam, yaw: cam.yaw + drift } : cam, canvas.width / canvas.height);
@@ -212,6 +215,7 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
 
   function sync() {
     scrub.value = String(t);
+    scrub.style.setProperty('--at', `${(t / DURATION) * 100}%`);
     const i = chapterAt(CHAPTERS, t);
     scrub.setAttribute('aria-valuetext', CHAPTERS[i].title);
     if (i === chapter) return;

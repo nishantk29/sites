@@ -22,7 +22,7 @@ Each battle's picture and panel carry that battle's own colours, in light and da
 - Alegreya for reading on every page.
 - Grenze for the site's own titles.
 - One headline face per battle, set through `--battle-font`: Cannae Cinzel, Red Cliffs ZCOOL XiaoWei, Agincourt Grenze Gotisch, Malta Della Respira, Panipat Aref Ruqaa, Austerlitz Prata, Ayacucho Ibarra Real Nova, Gettysburg Besley, Adwa Abyssinica SIL, Midway Zen Antique.
-- Ma Shan Zheng for the Chinese characters on Red Cliffs. The footer sign-off on the help page is Instrument Serif.
+- Ma Shan Zheng for the Chinese characters on Red Cliffs.
 
 ## Art
 
@@ -63,7 +63,7 @@ Each battle's picture and panel carry that battle's own colours, in light and da
 ### Home page
 
 - Each battle's screen leads with a picture made in one craft of its own place, or of the people who fought there, and no two share a material. It shows the battle's one deciding move, plays once, then rests. The words sit under it on a laptop (name on the left, the move on the right) and on a phone; beside it on a phone held sideways. The craft is named in one short line.
-- The ten battles are shown again below, twice: as dots on a world map and as a list in order of date. The filters (by age, by place) narrow both, and the map glides to the chosen place.
+- The ten battles are shown again below, twice: as dots on a world map and as a list in order of date. The filters (by strategy, age and place, each row named) narrow both; the chosen word takes the highlight colour and a thick underline, and the map glides to the chosen place.
 - The map is drawn with the Americas on the right, cut in the Atlantic at 30 degrees west, so the Pacific is one piece and Midway sits in the middle of its ocean.
 - A battle that is not ready is listed with its date and place and the word "Planned". It has no link, so nothing leads to an empty page.
 
