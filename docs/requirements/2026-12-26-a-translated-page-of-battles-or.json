@@ -1,0 +1,8 @@
+{
+  "rule": "A translated page of Battles or the homepage with a line left in English fails the tests",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/battles/test/i18n.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
