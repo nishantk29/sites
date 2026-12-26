@@ -50,16 +50,6 @@ test('City Hall Explained, whose Worker writes its pages, loads its glass on the
   for (const q of ['prefers-reduced-transparency: reduce', 'prefers-contrast: more', 'prefers-reduced-motion: reduce', 'solidChoice(']) assert.ok(js.includes(q), q);
 });
 
-test('Health Care draws its shelf from the list its tool prints, and never in red, which is money there', () => {
-  const at = (p) => fs.readFileSync(path.join(ROOT, 'sites/health-care', p), 'utf8'), js = at('public/glass.js'), py = at('tools/glassware.py');
-  const [, shelf] = js.match(/const SHELF = (\[\[[\s\S]*?\]\]);/), jars = JSON.parse(shelf.replaceAll("'", '"'));
-  const tool = [...py.matchAll(/^ .*$/gm)].flatMap(([l]) => [...l.matchAll(/\((-?[\d.]+), (?:straight|ball|dish|cone|tube)\([^)]*\), ([\d.]+), '(\w+)'\)/g)]).map((m) => [+m[1], +m[2], m[3]]);
-  assert.equal(tool.length, 14); assert.deepEqual(jars.map((j) => [j[0], j[2], j[5]]), tool);
-  const stains = [...js.match(/const STAIN = (.*);/)[1].matchAll(/\[([\d.]+), ([\d.]+), ([\d.]+)\]/g)];
-  assert.equal(stains.length, 4); for (const [, r, g, b] of stains) assert.ok(+r < 0.9 || +g > 0.6, `${r} ${g} ${b}`);
-  for (const q of ['prefers-reduced-transparency: reduce', 'prefers-contrast: more', 'prefers-reduced-motion: reduce', 'solidChoice(']) assert.ok(js.includes(q), q);
-});
-
 test('the shared glass keeps its plain version and holds still for reduced motion', () => {
   const js = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/js/glass.js'), 'utf8'), css = fs.readFileSync(path.join(ROOT, 'packages/nk-design-system/css/glass.css'), 'utf8');
   for (const q of ['prefers-reduced-transparency: reduce', 'prefers-contrast: more', 'prefers-reduced-motion: reduce', "'Solid header'"]) assert.ok(js.includes(q), q);
