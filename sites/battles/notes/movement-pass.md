@@ -36,6 +36,12 @@ second and fails when a hand moves faster than a blow, or somebody starts, stops
   never as a job chosen by the clock.
 - One field (Agincourt, Panipat): every pose is laid over the resting pose `c` by a weight `w`. Let the weight be 0 at the moment
   the pose changes. `holding(f, t)` lets go of everything just before a man falls; `onwards` carries him a little further.
+- A yes or no (it moves, it fires, it charges) is not a switch for its men: Gettysburg spreads each answer over a second and a
+  quarter in a table (`mannerOf`) and multiplies the pose by it.
+- `through: true` on a unit makes it march through the points of its way; without it a unit halts at every point and then sprints to
+  the next, which shows as soon as the reader stands beside the road.
+- Ask of every second who can be seen. At Gettysburg three views showed an empty field for four seconds, because the men came late
+  or stood behind a crest: bring them on earlier, or stand where they can be seen.
 - What is chosen once stays chosen: an archer's aim is settled before he draws.
 - A rider does not vanish from his saddle. He falls from where the saddle is, and a rearing horse has it behind and above.
 - Look at a strip of frames all the same: the test does not see what is drawn, only the numbers.
