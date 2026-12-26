@@ -2,9 +2,9 @@
    The shared warm paper, page frame and spacing rhythm (--page-top, --card-gap, --card-pad) come from the design system. */
 /* Type: Righteous for headings, round built shapes that sit in station tile; Overpass, drawn from highway signs, for reading.
    Both are SIL OFL 1.1, Latin subsets served from /fonts/. The footer sign-off stays in the design system's Instrument Serif. */
-@font-face { font-family: "Overpass"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/overpass-400.woff2") format("woff2"); }
-@font-face { font-family: "Overpass"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/overpass-700.woff2") format("woff2"); }
-@font-face { font-family: "Righteous"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/righteous-400.woff2") format("woff2"); size-adjust: 96%; }
+@font-face { font-family: "Overpass"; font-style: normal; font-weight: 400; font-display: block; src: url("/fonts/overpass-400.woff2") format("woff2"); }
+@font-face { font-family: "Overpass"; font-style: normal; font-weight: 700; font-display: block; src: url("/fonts/overpass-700.woff2") format("woff2"); }
+@font-face { font-family: "Righteous"; font-style: normal; font-weight: 400 700; font-display: block; src: url("/fonts/righteous-400.woff2") format("woff2"); size-adjust: 96%; }
 :root {
   --font: "Overpass", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --font-display: "Righteous", "Overpass", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
