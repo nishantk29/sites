@@ -3,8 +3,9 @@ import { PIN } from './anatomy.js';
 
 /** Finishes a carving: every facing one long, the numbers in a row. */
 export function finished(m) {
-  const v = m.v; for (let i = 0; i < v.length; i += PIN) { const l = Math.hypot(v[i + 3], v[i + 4], v[i + 5]) || 1; v[i + 3] /= l; v[i + 4] /= l; v[i + 5] /= l; }
-  return { v: new Float32Array(v), count: v.length / PIN };
+  const from = m.v, v = new Float32Array(from);
+  for (let i = 3; i < v.length; i += PIN) { const x = from[i], y = from[i + 1], z = from[i + 2], l = Math.sqrt(x * x + y * y + z * z) || 1; v[i] = x / l; v[i + 1] = y / l; v[i + 2] = z / l; }
+  return { v, count: v.length / PIN };
 }
 /** A box with five sides, open underneath. */
 export function box(m, x0, x1, y0, y1, z0, z1, colour, stuff) {

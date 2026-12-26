@@ -2,11 +2,12 @@
 // standing inside them. Each picture (stages.js) has its own small world in metres: a flight deck, a gun pit, the air beside a
 // squadron. This file prints them: it hands each picture what it needs to place ships, aircraft, men, smoke and water, lays the
 // blocks in order, and wipes from one sheet to the next. A frame depends only on the moment (t) and the idle clock.
+import { toCome } from '../engine/ahead.js';
 import { FIGURE } from '../engine/bones.js';
 import { clamp, fresh, ramp } from '../engine/pace.js';
 import { grainFor, studio } from '../engine/studio.js';
 import { smooth } from '../engine/timeline.js';
-import { hourAt } from './battle.js';
+import { DURATION, hourAt } from './battle.js';
 import { paintClouds } from './clouds.js';
 import { CARVED, LOOKS, ROW, TOOL, carve, dyeTable } from './crew.js';
 import { inksAt, sunAt } from './day.js';
@@ -72,6 +73,9 @@ export function kit({ near, put, send, small }) {
   return k;
 }
 
+/** A moment's stage and what its kit is told, for engine/ahead.js to look through before the reader gets there. */
+export function picture(t, eye) { const { stage } = stageAt(t); return { stage, now: { t, clock: t, eye, hour: hourAt(t), inside: stage.indoors?.(eye) ? 1 : 0, on: stage.on } }; }
+
 export function create(canvas) {
   const shop = studio(canvas, { carve, carved: CARVED, shape: MADE }); if (!shop) return null;
   const { gl, small, program, texture, painted, bind, send, put, near } = shop;
@@ -100,6 +104,7 @@ export function create(canvas) {
     const u = wiped < 0 ? 1 : min(1, (now - wiped) / 620); if (u >= 1) wiped = -1; else scene.onchange?.();
     shop.finish(ink, (at) => { gl.uniform1f(at.uWipe, smooth(u)); if (u < 1) bind(3, sheet, at.uOld); else bind(3, clouds, at.uOld); });
   }
+  shop.expect(toCome({ kit, small, until: DURATION, eyeAt, picture }));
   const scene = { draw, nameAt: (u, t) => stageAt(t).stage.names?.(t)[u.id] ?? null }; shop.onchange = () => scene.onchange?.();
   return scene;
 }

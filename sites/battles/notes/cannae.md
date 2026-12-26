@@ -9,6 +9,8 @@ The old view from a few metres up, with one figure for 200 men, is gone; a small
   picture instead of flying there.
 - `scene.js`: the kit the pictures are arranged with (`man`, `ranks`, `put`, `dust`, `volley`, `strew`, `tread`, `water`, `hill`) and the order of
   painting. `props.js`: everything carved that does not breathe, and the ranks far off, a row at a time.
+- Things (a rank far off) are made ahead, in the order the reader meets them: `engine/ahead.js` looks through the pictures and `studio.js`
+  makes what it finds in idle moments. A new big thing needs nothing more than to stand in `stages.js`; `test/ahead.test.mjs` checks it is found in time.
 - `crew.js`: people and horses, their clothes and what they hold. `drill.js`: what they do, as poses on the clock.
   To change what a man does part way, give him `next` ([[second, job], ...]), not a job that depends on the clock: `moveMan` then
   takes him through one pose that suits both. Things that appear part way fall into place (`lost`) and dust begins little by little (`grow`).

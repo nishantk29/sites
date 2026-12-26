@@ -8,6 +8,8 @@ small chart in the title band keeps the way.
 - `stages.js`: the sixteen pictures. Each says where it is, who is in it, and the reader's path (`eye`). A break between pictures is a clean cut: a
   new sheet is wiped in, and Next sets the reader down instead of flying 250 miles.
 - `scene.js`: the kit the pictures are arranged with (`near`, `put`, `hulls`, `trails`, `lamps`) and the order of printing.
+- Things (a carrier) are made ahead, in the order the reader meets them: `engine/ahead.js` looks through the pictures and `studio.js`
+  makes what it finds in idle moments. A new big thing needs nothing more than to stand in `stages.js`; `test/ahead.test.mjs` checks it is found in time.
 - `ships.js`, `wings.js`, `props.js`, `crew.js`: what is carved, each thing in a close cut and a far one. On a small screen the far cut is used sooner.
 - `drill.js`: what the crews do, as poses on the clock. `day.js`: the colours of the hour. `clouds.js`: the cloud strip.
 - `woodblock.js`: the inks. A flat colour, one indigo block for the shade, a wiped sky and sea, and the key line last.

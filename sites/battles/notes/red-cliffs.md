@@ -8,6 +8,8 @@ above the water is gone; a small chart in the title band keeps the way.
 - `stages.js`: the fourteen pictures. Each says where it is, who is in it, and the reader's path (`eye`). A break between pictures is a clean cut:
   Next sets the reader down instead of flying across the river. `fireship`, `blaze`, `camp` and `marsh` are the parts used more than once.
 - `scene.js`: the kit the pictures are arranged with (`ship`, `man`, `put`, `lamps`, `sparks`) and the order of painting.
+- Things (the marsh, a loaded fire ship) are made ahead, in the order the reader meets them: `engine/ahead.js` looks through the pictures and `studio.js`
+  makes what it finds in idle moments. A new big thing needs nothing more than to stand in `stages.js`; `test/ahead.test.mjs` checks it is found in time.
 - `boats.js`: the four ships (tower, covered, open, skiff) and their size. `props.js`: everything else that is carved. `crew.js`: people, their
   clothes and what they hold. `drill.js`: what they do, as poses on the clock.
 - `lacquer.js`: the paint, the painted flames and smoke. `scrolls.js`: the curling clouds. `stuff.js`: cloth, planks, scales. `night.js`: the sky,
