@@ -163,7 +163,7 @@ describe('each promise shows where it stands', () => {
       expect((page.split('up-group is-yes')[1].split('</ul>')[0].match(/<li>/g) || []).length, id).toBe(yes.length);
       for (const g of yes) for (const text of [said, page]) expect(text, id).toContain(g.url.replace(/&/g, '&amp;'));
     }
-    expect(answers['free-buses']).toMatch(/1 of 5 has said\syes/);
+    expect(answers['free-buses']).toMatch(/1\sof\s5 has said\syes/);
     expect(answers['rent-freeze']).toMatch(/All 3 have said\syes/);
   });
 });
