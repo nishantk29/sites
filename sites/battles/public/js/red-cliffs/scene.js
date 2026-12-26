@@ -15,6 +15,7 @@ import { nightAt } from './night.js';
 import { PROPS, prop } from './props.js';
 import { paintScrolls } from './scrolls.js';
 import { eyeAt, stageAt } from './stages.js';
+import { room } from '../engine/room.js';
 
 const { sin, cos, floor, max, min, sqrt, hypot, PI } = Math, WHITE = [1, 1, 1], HELD = Object.fromEntries(Object.entries(TOOL).map(([k, v]) => [v, k]));
 export const lesson = { mode: null };
@@ -103,7 +104,7 @@ export function create(canvas) {
     const pen = (a) => { for (const n of ['uZen', 'uMid', 'uHor', 'uFar']) if (a[n]) gl.uniform3fv(a[n], sight[n]); gl.uniform1f(a.uDay, sight.uDay); gl.uniform4fv(a.uBlaze, sight.uBlaze); gl.uniform4fv(a.uGlow, k.glows); gl.uniformMatrix4fv(a.uView, false, viewProj); gl.uniform3fv(a.uEye, eye); gl.uniform1f(a.uClock, clock); gl.uniform1f(a.uStill, stage.still ?? 0); ray(a, 0, 'uRayX'); ray(a, 1, 'uRayY'); ray(a, 3, 'uRayZ'); };
     // A new picture for each new place the reader is set down in.
     if (shown !== null && shown !== leg && !still.matches) { sheet = shop.keep(ink, (a) => { pen(a); gl.uniform1f(a.uWipe, 1); bind(3, scrolls, a.uOld); }); wiped = now; } shown = leg;
-    k.clear(canvas.clientHeight || 340, { t, clock, eye, mode: lesson.mode, wind: sight.wind }); shop.start(viewProj); stage.draw(k); k.kindle(viewProj);
+    k.clear(room(canvas).tall || 340, { t, clock, eye, mode: lesson.mode, wind: sight.wind }); shop.start(viewProj); stage.draw(k); k.kindle(viewProj);
     const tell = (a) => { for (const n of ['uSun', 'uKey', 'uAmb', 'uZen', 'uMid', 'uHor', 'uFar', 'uMoon', 'uMoonCol']) if (a[n]) gl.uniform3fv(a[n], sight[n]); for (const n of ['uClear', 'uMist', 'uDay']) gl.uniform1f(a[n], sight[n]); gl.uniform4fv(a.uBlaze, sight.uBlaze); gl.uniform4fv(a.uLamp, k.lamps); gl.uniform1f(a.uClock, clock); if (a.uView) gl.uniformMatrix4fv(a.uView, false, viewProj); gl.uniform3fv(a.uEye, eye); gl.uniform1f(a.uFloor, stage.floor ?? 1e5); gl.uniform4fv(a.uDeck, stage.deck ?? [-1e5, 1e5, -1e5, 1e5]); };
     shop.lay(sky, (a) => { tell(a); bind(0, scrolls, a.uClouds); gl.uniform2fv(a.uWay, stage.way ?? [0, 0]); gl.uniform1f(a.uCloud, stage.cloud ?? 1); gl.uniform1f(a.uHill, stage.hill ?? 1); gl.uniform4fv(a.uHull, k.hulls); gl.uniform4fv(a.uTrail, k.trails); });
     shop.hand(); for (const q of [men, riders]) { gl.useProgram(q.p); tell(q.at); gl.uniform4fv(q.at.uPose, poses); bind(0, dye, q.at.uDye); } gl.useProgram(things.p); tell(things.at); gl.uniform2fv(things.at.uWind, sight.wind);

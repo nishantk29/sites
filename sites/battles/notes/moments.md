@@ -12,6 +12,9 @@ What every one of them must do:
 - Read on a phone (about 390 by 390 points) and on a laptop (about 860 by 740). Compose twice; do not shrink one into the other.
 - Hold still, on a good frame, under reduced motion.
 - Cost little: one or two full-screen passes, or a few thousand pieces.
+- Be made ready in small pieces (`public/js/engine/parts.js`). The maker is a generator that yields between pieces, and `moment.js` works on it for a few
+  thousandths of a second in each picture, starting seven battle seconds early. Made in one go, eight of the ten froze the battle for a quarter to half a second
+  on a slow phone. `tools/motion-check.mjs ready <base-url> <slug>` prints the longest frames while it happens.
 
 | Battle | Step and clock | Material | What the material does | Arranged for the picture |
 |---|---|---|---|---|

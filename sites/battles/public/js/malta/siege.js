@@ -87,5 +87,5 @@ export const gunsAt = (t) => GUNS.flatMap((g) => t < g.from ? [] : Array.from({ 
 export const FLAGPOLE = [MID[0], YARD, MID[1]];
 /** The harbour as a picture: red is height on land, green is distance from the shore on water. */
 export const AREA = { x: -22, z: -92, w: 92, h: 92 };
-export function harbourPicture(n = 256) { const d = new Uint8Array(n * n * 4); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const g = ground(AREA.x + ((i + 0.5) / n) * AREA.w, AREA.z + ((j + 0.5) / n) * AREA.h), k = (j * n + i) * 4; d[k] = clamp(0.5 + (g > 0 ? g * 0.06 : g * 0.12)) * 255; d[k + 1] = clamp(g / 40) * 255; d[k + 3] = 255; } return d; }
+export function* harbourPicture(n = 256) { const d = new Uint8Array(n * n * 4); for (let j = 0; j < n; j++) { if (j % 8 === 0) yield; for (let i = 0; i < n; i++) { const g = ground(AREA.x + ((i + 0.5) / n) * AREA.w, AREA.z + ((j + 0.5) / n) * AREA.h), k = (j * n + i) * 4; d[k] = clamp(0.5 + (g > 0 ? g * 0.06 : g * 0.12)) * 255; d[k + 1] = clamp(g / 40) * 255; d[k + 3] = 255; } } return d; }
 export function viewFor(width, height) { const wide = width / height > 1.35; return { at: [wide ? 23.2 : 23.4, 0, wide ? -41 : -41.4], far: wide ? 29 : 33, pitch: 0.66, fov: 0.62, aspect: width / height }; }

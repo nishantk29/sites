@@ -14,31 +14,33 @@ const LANES = 13, rowY = (x) => 69 + x * 1.95, sizeAt = (x) => 0.92 + x * 0.013;
 /** How deep the men in one place stand in the mud, 0 to 1: it deepens where the vanguard has trodden. */
 export const depth = (clock) => 0.12 + 0.55 * ease((clock - 42) / 15) + 0.33 * ease((clock - 60) / 14);
 
-export function field(view) {
+export function* field(view) {
   const { W, scale, near, far } = view, turnOf = {}, rand = rng(1415), men = [], fixed = [];
   const sx = (z, c) => W / 2 - (z - c) * scale, centre = (t) => mix(near, far, ease((t - 41) / 19));
   for (const unit of buildArmy(UNITS, 1415)) {
     const kind = PLACED[unit.id]; if (!kind) continue;
     for (const f of unit.figures) {
-      const [x] = place(poseAt(unit.keys, 66), f.u, f.v); if (Math.abs(x) > LANES) continue;
+      yield; const [x] = place(poseAt(unit.keys, 66), f.u, f.v); if (Math.abs(x) > LANES) continue;
       const n = turnOf[kind] = (turnOf[kind] ?? 0) + 1 + (f.luck > 0.6 ? 1 : 0), pick = kind === 'archer' ? BOWMEN[n % 5] : COATS[n % 6];
-      men.push({ unit, f, kind, x, sewn: sewMan({ kind, coat: kind === 'english' ? 'cream' : pick[0], trim: pick[1], hose: pick[2] }, rand) });
+      const sewn = sewMan({ kind, coat: kind === 'english' ? 'cream' : pick[0], trim: pick[1], hose: pick[2] }, rand);
+      men.push({ unit, f, kind, x, row: Float32Array.from(sewn.flatMap((s) => [s.x, s.y, s.angle, s.long, s.thick, ...s.dye, s.luck, s.part])) });
     }
   }
   men.sort((a, b) => a.x - b.x);
 
   // The ground, in long laid rows. Each stitch is green until the vanguard has walked over it, then it is sewn again in brown.
   const ground = [], span = W / scale / 2 + 3, left = -((far + span) * scale), right = -((near - span) * scale);
-  for (let y = 38; y < 103; y += 1.25) for (let x = left + rand() * 6; x < right; x += 6.4) { const k = rand(); ground.push({ x: x + rand() * 2, y: y + rand() * 0.4, long: 6.2 + rand() * 2.4, luck: k, wave: rand(), dye: DYES[k < 0.5 ? 'green' : k < 0.88 ? 'moss' : 'tan'], mud: DYES[rand() < 0.62 ? 'mud' : rand() < 0.5 ? 'wet' : 'tan'] }); }
+  for (let y = 38; y < 103; y += 1.25, yield) for (let x = left + rand() * 6; x < right; x += 6.4) { const k = rand(); ground.push({ x: x + rand() * 2, y: y + rand() * 0.4, long: 6.2 + rand() * 2.4, luck: k, wave: rand(), dye: DYES[k < 0.5 ? 'green' : k < 0.88 ? 'moss' : 'tan'], mud: DYES[rand() < 0.62 ? 'mud' : rand() < 0.5 ? 'wet' : 'tan'] }); }
   const wood = [], put = (x, y, angle, long, thick, dye) => wood.push([x, y, angle, long, thick, ...dye]);
   for (let x = left; x < right + 8; x += 9 + rand() * 5) { const h = 8 + rand() * 7, r = 5.5 + rand() * 2.5, dim = (d) => (a, b, c, l, w, dye) => put(a, b, c, l, w, dye.map((v) => v * d)); stem(dim(0.6), [[x, 40], [x + 0.6, 40 - h]], 'tan', 1.5, rand); lay(dim(0.5 + rand() * 0.22), Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 6.283, q = 1 + 0.09 * Math.sin(a * 5 + x) + 0.05 * Math.sin(a * 3 + x * 2); return [x + Math.cos(a) * r * q, 38 - h - r * 0.4 + Math.sin(a) * r * 0.95 * q]; }), rand() < 0.5 ? 'green' : 'moss', 1.1 + rand() * 0.6, rand, 1.05); }
   // Arrows: loosed in flights from beside the English line until the archers drop their bows.
   const arrows = Array.from({ length: 84 }, (_, i) => { const flight = Math.floor(i / 12), when = 42 + flight * 2.5 + rand() * 0.5, c = mix(-8, 9, ease((when - 42) / 17)); return { when, z: c - 9 + rand() * 13, row: (rand() * 2 - 1) * 9, far: rand() }; }).sort((a, b) => a.row - b.row);
   const banners = [['king', 0.62, 'cross'], ['vanCentre', 0.3, 'albret']].map(([id, along, sign]) => ({ keys: men.find((m) => m.unit.id === id).unit.keys, along, sign, cloth: sewBanner(sign, rand) }));
-  const most = ground.length + wood.length + men.reduce((n, m) => n + m.sewn.length + 14, 0) + arrows.length * 12 + banners.reduce((n, b) => n + b.cloth.length, 0), data = new Float32Array(most * FLOATS);
+  const most = ground.length + wood.length + men.reduce((n, m) => n + m.row.length / 10 + 14, 0) + arrows.length * 12 + banners.reduce((n, b) => n + b.cloth.length, 0), data = new Float32Array(most * FLOATS);
 
+  let o = 0; // how far the row of stitches has been filled
   function draw(t) {
-    let o = 0; const c = centre(t), cam = W / 2 + c * scale, deep = depth(t);
+    o = 0; const c = centre(t), cam = W / 2 + c * scale, deep = depth(t);
     const put = (x, y, angle, long, thick, r, g, b, seed) => { if (x < -14 || x > W + 14) return; data[o] = x; data[o + 1] = y; data[o + 2] = angle; data[o + 3] = long; data[o + 4] = thick; data[o + 5] = r; data[o + 6] = g; data[o + 7] = b; data[o + 8] = seed; o += FLOATS; };
     for (const s of wood) put(s[0] + cam, s[1], s[2], s[3], s[4], s[5], s[6], s[7], 0.3);
     const van = poseAt(men.find((m) => m.unit.id === 'vanCentre').unit.keys, t), front = van.z + van.d / 2;
@@ -82,16 +84,23 @@ export function field(view) {
     joints.forEach((j, i) => { limb(i ? 1 : 3, j.hip, 0, 0, false); limb(i ? 2 : 4, j.hip + j.knee, -Math.sin(j.hip) * 6, Math.cos(j.hip) * 6, false); });
     limb(0, armAt + 0.18, 1, shoulder[1]); limb(5, 0, 0, 0); limb(6, bent, 0.5, -10); limb(7, armAt, shoulder[0], shoulder[1]); for (const i of [8, 9, 10]) limb(i, toolAt, shoulder[0] + hand[0], shoulder[1] + hand[1]);
     const floor = rowY(x) + sink * 0.4;
-    for (const s of man.sewn) {
-      if (kind === 'archer' && (bowUp ? s.part === 8 : s.part > 8)) continue;
-      const m = s.part * 5; let px = s.x, angle = s.angle + at[m + 4];
-      if (s.part === 10) { px -= pull * 5.5 * (1 - Math.abs(s.y) / 11.5) + 2.4; angle -= Math.sign(s.y) * pull * 0.45; }
-      const X = hipX + (px * at[m] - s.y * at[m + 1] + at[m + 2]) * S, Y = hipY + (px * at[m + 1] + s.y * at[m] + at[m + 3]) * size;
-      let A = faces < 0 ? Math.PI - angle : angle, r = s.dye[0], g = s.dye[1], b = s.dye[2], thick = s.thick * size, long = s.long * size;
+    // Every stitch of him passes through here in every picture, thousands in all, so his numbers lie in one plain row.
+    const row = man.row, flip = faces < 0;
+    for (let q = 0; q < row.length; q += 10) {
+      const part = row[q + 9]; if (kind === 'archer' && (bowUp ? part === 8 : part > 8)) continue;
+      const m = part * 5, sy = row[q + 1], luck = row[q + 8]; let px = row[q], angle = row[q + 2] + at[m + 4];
+      if (part === 10) { px -= pull * 5.5 * (1 - Math.abs(sy) / 11.5) + 2.4; angle -= Math.sign(sy) * pull * 0.45; }
+      const X = hipX + (px * at[m] - sy * at[m + 1] + at[m + 2]) * S; if (X < -14 || X > W + 14) continue;
+      const Y = hipY + (px * at[m + 1] + sy * at[m] + at[m + 3]) * size, long = row[q + 3] * size, thick = row[q + 4] * size, A = flip ? Math.PI - angle : angle;
+      data[o] = X; data[o + 1] = Y; data[o + 8] = luck;
       // The field takes him from the feet: a stitch below the mud line, or anywhere once he is down, is sewn over in brown.
-      const high = floor - Y, taken = Math.max(clamp((mudLine - high + (s.luck - 0.5) * 5) / 1.4), clamp((covered - s.luck) * 9));
-      if (taken > 0) { const k = taken * (0.75 + s.luck * 0.25), m = s.luck > 0.6 ? DYES.wet : DYES.mud; r = mix(r, m[0], k); g = mix(g, m[1], k); b = mix(b, m[2], k); long *= (1 + 0.5 * k) * (0.35 + 0.65 * Math.abs(taken - 0.5) * 2); thick *= 1 + 0.25 * k; let d = (A % Math.PI + Math.PI) % Math.PI; if (d > Math.PI / 2) d -= Math.PI; A = d * (1 - k * 0.85) + (s.luck - 0.5) * 0.5 * k; }
-      put(X, Y, A, long, thick, r, g, b, s.luck);
+      const mud = (mudLine - floor + Y + (luck - 0.5) * 5) / 1.4, over = (covered - luck) * 9, most = mud > over ? mud : over;
+      if (most > 0) {
+        const taken = most > 1 ? 1 : most, k = taken * (0.75 + luck * 0.25), dye = luck > 0.6 ? DYES.wet : DYES.mud, d = A - Math.PI * Math.floor(A / Math.PI + 0.5); // laid flat, the short way round
+        data[o + 2] = d * (1 - k * 0.85) + (luck - 0.5) * 0.5 * k; data[o + 3] = long * (1 + 0.5 * k) * (0.35 + 0.65 * Math.abs(taken - 0.5) * 2); data[o + 4] = thick * (1 + 0.25 * k);
+        data[o + 5] = mix(row[q + 5], dye[0], k); data[o + 6] = mix(row[q + 6], dye[1], k); data[o + 7] = mix(row[q + 7], dye[2], k);
+      } else { data[o + 2] = A; data[o + 3] = long; data[o + 4] = thick; data[o + 5] = row[q + 5]; data[o + 6] = row[q + 6]; data[o + 7] = row[q + 7]; }
+      o += FLOATS;
     }
     if (!french && kind !== 'archer') return;
     // Wet thread drags between the boot and the ground until it parts.
