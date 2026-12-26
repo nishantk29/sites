@@ -1,5 +1,7 @@
 // The hosted flow: CI runs on pull requests and deploys nothing; deploy-on-merge runs only on pushes to main
 // under games/, never touches Mafia Night or sites/, and never runs on a pull request or a schedule.
+import os from 'node:os';
+import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -47,6 +49,39 @@ test('automerge.yml also merges when the label is added to a PR whose CI is alre
   assert.match(am, /--match-head-commit "\$HEAD_SHA"/);
   // This job runs with write access: it must never check out or run the PR's code.
   assert.doesNotMatch(am, /actions\/checkout/);
+});
+
+// Runs the merge step's own script against a stand-in `gh`, so the choice to deploy Mafia Night is tried, not just read.
+function merge({ files, changed = files.length, listing = 0 }) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'automerge-'));
+  const script = am.slice(am.indexOf('        run: |\n') + '        run: |\n'.length).replace(/^ {10}/gm, '');
+  const info = JSON.stringify({ state: 'OPEN', baseRefName: 'main', labels: [{ name: 'automerge' }], isDraft: false, headRefOid: 'abc', changedFiles: changed });
+  fs.writeFileSync(path.join(tmp, 'files'), files.join('\n'));
+  fs.writeFileSync(path.join(tmp, 'gh'), `#!/bin/sh
+echo "$@" >> "${tmp}/calls"
+case "$*" in
+  "pr view"*) echo '${info}' ;;
+  *"/pulls/1/files"*) [ ${listing} -eq 0 ] || exit ${listing}; cat "${tmp}/files" ;;
+  *commits/main*) echo before ;;
+esac
+`, { mode: 0o755 });
+  const run = spawnSync('bash', ['-e', '-c', script], { encoding: 'utf8', env: { ...process.env, PATH: `${tmp}:${process.env.PATH}`, REPO: 'o/r', PR: '1', HEAD_SHA: 'abc', VIA_LABEL: 'false' } });
+  return { status: run.status, calls: fs.readFileSync(path.join(tmp, 'calls'), 'utf8') };
+}
+const many = Array.from({ length: 432 }, (_, i) => `games/hub/public/${i}.js`);
+
+test('a release of more than 300 files still deploys Mafia Night when it is among them', () => {
+  const { status, calls } = merge({ files: [...many, 'games/mafia-night/public/a.js'] });
+  assert.equal(status, 0);
+  assert.match(calls, /workflow run deploy-mafia-night\.yml/);
+  assert.doesNotMatch(merge({ files: many }).calls, /deploy-mafia-night/);
+});
+
+test('a file list that cannot be read stops the merge and shows as a failure; a short one deploys Mafia Night', () => {
+  const failed = merge({ files: many, listing: 1 });
+  assert.notEqual(failed.status, 0);
+  assert.doesNotMatch(failed.calls, /pr merge/);
+  assert.match(merge({ files: many, changed: 4000 }).calls, /workflow run deploy-mafia-night\.yml/);
 });
 
 test('deploy-on-merge.yml live check retries an address that does not resolve yet instead of failing at once', () => {
