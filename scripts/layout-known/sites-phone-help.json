@@ -1,0 +1,4 @@
+[
+ "/ | one word on the last line | div \"Your phone works again.\" (\"again.\")",
+ "/ | one word on the last line | span.name \"I forgot my Google password\" (\"password\")"
+]
