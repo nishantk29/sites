@@ -1366,6 +1366,33 @@
      ]
     },
     {
+     "name": "Yeseva One (typeface for Manchester City headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/yeseva-one",
+     "files": [
+      "public/fonts/yeseva-one-400.woff2",
+      "public/fonts/yeseva-one-OFL.txt"
+     ]
+    },
+    {
+     "name": "Arvo (typeface for Manchester United headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/arvo",
+     "files": [
+      "public/fonts/arvo-700.woff2",
+      "public/fonts/arvo-OFL.txt"
+     ]
+    },
+    {
+     "name": "Old Standard TT (typeface for Tottenham headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/old-standard-tt",
+     "files": [
+      "public/fonts/old-standard-tt-700.woff2",
+      "public/fonts/old-standard-tt-OFL.txt"
+     ]
+    },
+    {
      "name": "Geist (typeface, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",

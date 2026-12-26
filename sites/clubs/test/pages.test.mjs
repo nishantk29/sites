@@ -32,7 +32,7 @@ test('links within the site lead to a page, and to an anchor that exists', () =>
 });
 
 test('each history page ends with its sources', () => {
-  for (const file of ['arsenal/index.html', 'arsenal/spurs/index.html', 'chelsea/index.html', 'liverpool/index.html']) assert.match(read(file), /<h2>Sources<\/h2><ul><li><a href="https:/);
+  for (const file of ['arsenal/index.html', 'arsenal/spurs/index.html', 'chelsea/index.html', 'liverpool/index.html', 'manchester-city/index.html', 'manchester-united/index.html', 'tottenham/index.html']) assert.match(read(file), /<h2>Sources<\/h2><ul><li><a href="https:/);
 });
 
 test('words use curly quotes, and a score or a season never breaks across two lines', () => {
