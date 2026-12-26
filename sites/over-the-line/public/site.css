@@ -46,8 +46,8 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 @media (min-width:640px){.line{--paint:64px}}
 @media (min-width:900px){.line{--paint:80px;--at:70cqw;--side:max(var(--margin),calc((100cqw - var(--maxw))/2))}}
 .top{display:grid;grid-template-rows:auto calc(var(--paint)*4.17)}
-.top .paint{z-index:auto;top:auto;bottom:-1px;height:var(--paint);background-position:0 100%;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)} /* narrows with the camera's line, and tucks under the next strip */
-.answer .top .paint{bottom:0;mask-image:linear-gradient(#000 40%,transparent)}
+.top .paint{z-index:auto;top:auto;height:var(--paint);translate:0 1px;background-position:0 100%;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)} /* narrows with the camera's line, and tucks under the next strip */
+.answer .top .paint{mask-image:linear-gradient(#000 40%,transparent)}
 .cam{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline-offset:-3px}
 .top__say{position:relative;display:grid;gap:var(--s4);align-content:start;padding:var(--s6) var(--side) var(--s7);pointer-events:none}
 .top__say>*{pointer-events:auto;justify-self:start;max-width:100%}
