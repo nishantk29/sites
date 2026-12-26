@@ -2514,7 +2514,7 @@
     },
     {
       "id": "R-281",
-      "rule": "NYC Trains: when a visitor's live location is outside New York, or can't be used, Times Square stands in and the page says so",
+      "rule": "NYC Trains: when a visitor's live location is outside New York, or can't be used, Times Square stands in and the page says so; the station list starts there until someone sorts it by nearest",
       "source": "owner ask 2026-12-26",
       "scope": "all",
       "check": "sites/nyc-trains/test/unit/order.test.js",
