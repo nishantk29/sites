@@ -1,0 +1,9 @@
+[
+ "/learn/history | number split from its unit | p \"The city bought the IRT and the BMT for \" (\"$N\" / \"million\")",
+ "/learn/stations/ | one word on the last line | span \"N St-Penn Station\" (\"Station\")",
+ "/learn/stations/avenue-x | control too small | a \"RN\" NxN",
+ "/learn/stations/avenue-x | number split from its unit | p \"Avenue X opened at noon on May N, N,\" (\"May\" / \"N,\")",
+ "/learn/stations/times-sq | control too small | a \"RN\" NxN",
+ "/learn/stations/times-sq | control too small | a \"RNA\" NxN",
+ "/learn/stations/times-sq | one word on the last line | p \"For decades the shuttle squeezed people \" (\"access.\")"
+]
