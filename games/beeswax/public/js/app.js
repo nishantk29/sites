@@ -1,6 +1,6 @@
 // Beeswax: the home page, the list of floors, playing with friends, and the way into and out of a night (js/playing.js).
 import { homeHtml, startMascot } from './home.js';
-import { backStack, guardLeave, mountMenu, confirmSheet } from './play.js';
+import { backStack, guardLeave, mountMenu, confirmSheet, painted } from './play.js';
 import { makePlay, h, icon, ICONS, clock, lostWords } from './playing.js';
 import { makeProgress } from './progress.js';
 import { makeSound } from './sound.js';
@@ -37,7 +37,9 @@ function play(i, { run = false, push = true, together = false } = {}) {
     mount: now.bar, stack, config: { items: ['home', 'newRound', 'help'], labels: { newRound: 'Start the floor again' }, hints: { newRound: 'All the shine goes' }, extra: [{ id: 'floors', label: 'Choose floor' }] },
     ctx: () => ({ inProgress: !!now?.busy(), roundOver: true }), on: { newRound: again, floors: toFloors },
   });
-  if (now.start()) globalThis.beeswax = bench ? now.hand : undefined;
+  sound.open(); // here, inside the tap, or an iPhone keeps it silent
+  const shown = now; globalThis.beeswax = undefined;
+  painted().then(() => { if (now === shown && now.start()) globalThis.beeswax = bench ? now.hand : undefined; });
 }
 async function toFloors() { await stack.reset(); show('floors'); stack.push('floors'); }
 

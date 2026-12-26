@@ -2,11 +2,10 @@
 // The play helpers (js/play.js, docs/design-standard.md "Play helpers") save the drive, make Back step through screens,
 // ask before leaving, and put the game's choices in the menu.
 import { homeHtml, startMascot } from './home.js';
-import { savedGame, backStack, guardLeave, mountMenu } from './play.js';
+import { savedGame, backStack, guardLeave, mountMenu, painted } from './play.js';
 import { makeDrive } from './drive.js';
 import { makeStage } from './draw/stage.js';
 import { clock } from './core/rules.js';
-import { EMBLEM } from './art.js';
 
 const app = document.getElementById('app');
 const saved = savedGame({ key: 'right-of-way', version: 1 });
@@ -48,6 +47,7 @@ async function play({ resume = false, push = true } = {}) {
   close();
   app.replaceChildren(page('<main class="row-wait" id="main"><p role="status">Building the city…</p></main>'));
   if (push) stack.push('play');
+  await painted();
   try { picture = picture || await load(); } catch { app.replaceChildren(sorry('Check your connection, then try again.')); return; }
   if (!picture) { app.replaceChildren(sorry('This browser can’t draw the game. A newer version of Safari, Chrome, Edge or Firefox will.')); return; }
   if (!app.querySelector('.row-wait')) return; // left while it was loading
@@ -88,7 +88,6 @@ function show() {
   const main = page(homeHtml({
     title: 'Right of Way',
     tagline: 'Drive Sheikh Zayed Road past the towers of Dubai.',
-    emblem: EMBLEM,
     facts: ['1 player', '3.6 km', 'Plays offline'],
     primary: record ? { label: 'Carry on driving', act: 'resume', detail: `${clock(record.t)} on the clock` } : { label: 'Start driving', act: 'play' },
     secondary: record ? [{ label: 'Start again', act: 'play' }] : [],

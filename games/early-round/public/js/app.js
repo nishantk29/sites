@@ -1,7 +1,7 @@
 // Early Round: the home page, the list of tracks, choosing a cart, playing with friends, and the way into and out of a
 // race (js/playing.js).
 import { homeHtml, startMascot } from './home.js';
-import { backStack, guardLeave, mountMenu, confirmSheet } from './play.js';
+import { backStack, guardLeave, mountMenu, confirmSheet, painted } from './play.js';
 import { makeRace } from './playing.js';
 import { h, icon, ICONS, nth, time } from './words.js';
 import { PACES } from './core/bot.js';
@@ -43,7 +43,9 @@ function race(i, { push = true } = {}) {
     mount: now.bar, stack, config: { items: ['home', 'newRound', 'help'], labels: { newRound: 'Start again' }, hints: { newRound: 'Back to the line' }, extra: [{ id: 'tracks', label: 'Choose a track' }] },
     ctx: () => ({ inProgress: !!now?.busy(), roundOver: true }), on: { newRound: again, tracks: toTracks },
   });
-  if (now.start()) globalThis.earlyRound = bench ? now.hand : undefined;
+  sound.open(); // here, inside the tap, or an iPhone keeps it silent
+  const shown = now; globalThis.earlyRound = undefined;
+  painted().then(() => { if (now === shown && now.start()) globalThis.earlyRound = bench ? now.hand : undefined; });
 }
 async function toTracks() { await stack.reset(); show('tracks'); stack.push('tracks'); }
 async function toCarts(i) { await stack.reset(); track = i; show('tracks'); stack.push('tracks'); go('carts'); }

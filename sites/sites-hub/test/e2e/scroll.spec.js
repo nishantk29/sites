@@ -49,10 +49,12 @@ async function swipe(page, hasTouch, by, ms) {
   await page.waitForTimeout(600); // as a person would: the last scroll has finished before the next starts
   const cdp = await page.context().newCDPSession(page);
   const x = width / 2, y = by > 0 ? height * 0.8 : height * 0.2;
-  const touch = (type, at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at === undefined ? [] : [{ x, y: at }] });
-  await touch('touchStart', y);
-  for (let i = 1; i <= 8; i++) { await touch('touchMove', y - (by * i) / 8); await page.waitForTimeout(ms); }
-  await touch('touchEnd');
+  // each point carries the time a real finger would have been there, so a slow machine does not turn a flick into a drag
+  const start = Date.now() / 1000;
+  const touch = (type, i, at) => cdp.send('Input.dispatchTouchEvent', { type, timestamp: start + (i * ms) / 1000, touchPoints: at === undefined ? [] : [{ x, y: at }] });
+  await touch('touchStart', 0, y);
+  for (let i = 1; i <= 8; i++) { await touch('touchMove', i, y - (by * i) / 8); await page.waitForTimeout(ms); }
+  await touch('touchEnd', 8);
   await cdp.detach();
 }
 
@@ -167,5 +169,29 @@ test('every mark at the foot is on the screen and can be tapped, on the narrowes
   for (const s of SITES) {
     await expect(page.locator(`.tick--${s.host}`)).toBeInViewport({ ratio: 1 });
     expect(await page.locator(`.tick--${s.host}`).evaluate((e) => { const r = e.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === e; }), s.host).toBe(true);
+  }
+});
+
+test('nothing moves when the button and the 3D scene arrive', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => ({}); });
+  let arrive;
+  const held = new Promise((done) => { arrive = done; });
+  await page.route('**/{stage-3d,pick}.js', async (route) => {
+    await held;
+    const stage = route.request().url().includes('stage-3d');
+    return route.fulfill({ contentType: 'text/javascript', body: stage ? 'export const mount = (canvas, sections, { show }) => show();' : fs.readFileSync(path.join(ROOT, 'pick.js')) });
+  });
+  for (const [width, height] of [[394, 859], [394, 700], [375, 548]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'commit' });
+    await page.waitForSelector('footer.nk-foot', { state: 'attached' });
+    await page.evaluate(() => document.fonts.ready);
+    const tops = () => page.evaluate(() => [...document.querySelectorAll('.jump, .site__name, .go')].map((e) => Math.round(e.getBoundingClientRect().top + scrollY)));
+    const before = await tops();
+    arrive();
+    await page.waitForSelector('.has-stage #pick:not([hidden])', { state: 'attached' });
+    const after = await tops();
+    expect(before.map((y, i) => Math.abs(after[i] - y)).filter((by) => by > 1), `${width}x${height}`).toEqual([]);
   }
 });

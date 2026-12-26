@@ -632,6 +632,23 @@ Reused code, fonts and data:
 
 Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work.
 
+## The Big Six
+
+`sites/clubs`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [Limelight (typeface for headings)](https://fontsource.org/fonts/limelight), SIL Open Font License 1.1. Files: `public/fonts/limelight-400.woff2`, `public/fonts/limelight-OFL.txt`
+- [Figtree (typeface for text)](https://fontsource.org/fonts/figtree), SIL Open Font License 1.1. Files: `public/fonts/figtree-400.woff2`, `public/fonts/figtree-700.woff2`, `public/fonts/figtree-OFL.txt`
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+
+A supporter’s site, not connected with any club or league. No club crest is used.
+
 ## Health Care
 
 `sites/health-care`
