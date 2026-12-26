@@ -13,6 +13,10 @@ on:
       - 'games/**'
       - '!games/mafia-night/**'
       - 'sites/**'
+      # Shared files some apps read when they are built (scripts/deploy-apps.mjs picks which).
+      - 'packages/**'
+      - 'scripts/i18n/**'
+      - 'scripts/stamp-assets.mjs'
   # Started by the Automerge workflow, because a merge made with the workflow token does not trigger the push above.
   workflow_dispatch:
     inputs:
@@ -33,15 +37,12 @@ jobs:
         with:
           fetch-depth: 2
       - id: pick
-        name: Changed games that have a wrangler.jsonc
+        name: Apps this change reaches
         run: |
           before="${{ inputs.before || github.event.before }}"
           if [ -z "$before" ] || [ "$before" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$before" 2>/dev/null; then before=HEAD~1; fi
-          # Entries are folder paths (games/hub, sites/nyc-trains). Sites count too when they have a wrangler.jsonc.
-          apps=$(git diff --name-only "$before" HEAD -- games sites | awk -F/ 'NF>2{print $1"/"$2}' | sort -u | while read -r d; do
-            [ "$d" = games/mafia-night ] && continue
-            [ -f "$d/wrangler.jsonc" ] && echo "$d"
-          done | jq -R . | jq -sc .)
+          # Folder paths (games/hub, sites/nyc-trains): changed folders, and apps built from a changed shared file.
+          apps=$(git diff --name-only "$before" HEAD | node scripts/deploy-apps.mjs)
           echo "apps=$apps" >> "$GITHUB_OUTPUT"
           echo "Deploying: $apps"
 
