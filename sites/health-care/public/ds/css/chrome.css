@@ -185,6 +185,20 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-top .nk-nav-btn:has(.nk-nav-btn__word) { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); width: auto; padding: 0 var(--s3);
   margin-inline-end: calc(-1 * (var(--s3) + var(--s1))); font: inherit; font-size: var(--nk-fs-body); font-weight: var(--nk-w-bold); }
 .nk-top .nk-nav[popover] { top: calc(env(safe-area-inset-top) + var(--nk-top-h) + var(--s1)); }
+/* The bar slides away going down and returns going up (js/top.js), and the menu eases open. Reduced motion has neither.
+   A keyboard reaching into a bar that is away brings it back. */
+@media (prefers-reduced-motion: no-preference) {
+  .nk-top { transition: transform .25s var(--nk-ix-ease); }
+  .nk-top.nk-top--away:not(:focus-within) { transform: translateY(-100%); }
+  .nk-top .nk-nav[popover] { opacity: 0; transform: translateY(calc(-1 * var(--s2))); transition: opacity .18s var(--nk-ix-ease), transform .18s var(--nk-ix-ease), display .18s allow-discrete, overlay .18s allow-discrete; }
+  .nk-top .nk-nav[popover]:popover-open { opacity: 1; transform: none; }
+  @starting-style { .nk-top .nk-nav[popover]:popover-open { opacity: 0; transform: translateY(calc(-1 * var(--s2))); } }
+}
+/* A link inside a list's sentence stays on its line; the padding is its tap room. The 404 page's list starts on the edge.
+   Sites only, so here and not in the shared foundation block. */
+.nk-textpage li > a { display: inline; min-height: 0; padding-block: var(--s3); }
+.nk-textpage ul.nk-notfound__list { padding: 0; }
+.nk-textpage .nk-notfound__list a { display: inline-flex; }
 /* Right-to-left pages (Arabic, Urdu): the menu button and its menu go to the far end from the name. Here and not in the
    shared foundation block, so the games (not translated) keep theirs untouched. */
 [dir="rtl"] .nk-nav-btn{margin:0 auto 0 0}
