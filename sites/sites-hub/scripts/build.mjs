@@ -137,7 +137,7 @@ fs.writeFileSync('public/index.html', `${head({ title: 'Hate the Spurs', descrip
 ${top({ h1: true })}
 <main id="main">
 <div class="intro">
-  <p class="intro__line">${COUNT} small websites I built.</p>
+  <p class="intro__line">${COUNT} small websites I built. <a href="https://clubs.hatethespurs.com/arsenal/spurs/">Why hate the Spurs?</a></p>
   <ol class="index">
 ${jumps.join('\n')}
   </ol>

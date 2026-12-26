@@ -15,10 +15,14 @@ test('every site has a host, a name and a description, with no duplicate hosts',
 test('the built page links every site over https on the main domain', () => {
   for (const s of sites) assert.ok(html.includes(`href="https://${s.address ?? s.host}.hatethespurs.com/"`), s.host);
   // The shared footer also links the credits page, at its anchor for this site.
-  for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/[a-z0-9-]+\.hatethespurs\.com\/(credits\/#[a-z-]+)?$/);
+  for (const [, href] of html.matchAll(/href="(https?:[^"]+)"/g)) assert.match(href, /^https:\/\/[a-z0-9-]+\.hatethespurs\.com\/(credits\/#[a-z-]+|arsenal\/spurs\/)?$/);
 });
 
 const sections = () => [...html.matchAll(/<section class="site site--([a-z]+)"[\s\S]*?<\/section>/g)];
+
+test('the first screen asks why, and the question goes to the rivalry page', () => {
+  assert.match(html, /<p class="intro__line">[^<]*<a href="https:\/\/clubs\.hatethespurs\.com\/arsenal\/spurs\/">Why hate the Spurs\?<\/a><\/p>/);
+});
 
 test('the page lists every site once, in file order, with only the shared scripts plus pick.js and the stage', () => {
   const links = [...html.matchAll(/<a class="go" href="([^"]+)"/g)].map((m) => m[1]);
