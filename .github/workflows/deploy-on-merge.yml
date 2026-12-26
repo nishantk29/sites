@@ -128,6 +128,38 @@ jobs:
         run: node scripts/room-smoke.mjs --game "$(basename "$APP")" --wait 120
         if: ${{ startsWith(matrix.app, 'games/') }}
 
+  # The layout check again, on the live front page of each app just released, on an iPhone in Safari's engine
+  # (scripts/layout-ci.mjs --live). One page load an app. A new finding turns the run red; nothing is rolled back.
+  layout:
+    needs: [plan, deploy]
+    if: ${{ always() && needs.plan.outputs.apps != '[]' && needs.plan.outputs.apps != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APPS: ${{ needs.plan.outputs.apps }}
+      PW_VERSION: 1.65.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install Playwright and WebKit
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          npm i "playwright@$PW_VERSION" >/dev/null
+          npx playwright install webkit >/dev/null
+          npx playwright install-deps webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
+      - name: Layout check on the live front pages
+        run: PW_DIR="$RUNNER_TEMP/pw" node scripts/layout-ci.mjs --live --out "$RUNNER_TEMP/layout" $(echo "$APPS" | jq -r '.[]')
+      - name: Keep the pictures
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-layout
+          path: ${{ runner.temp }}/layout
+          retention-days: 14
+          if-no-files-found: ignore
+
   # After any deploy, every game with rooms is checked, not only the ones that changed, so a room that broke
   # some other way shows up here too. Mafia Night's own workflow may still be deploying, hence the wait.
   rooms:

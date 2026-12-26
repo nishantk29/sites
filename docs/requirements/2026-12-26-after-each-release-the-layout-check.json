@@ -1,0 +1,8 @@
+{
+  "rule": "After each release the layout check runs on the live front page of every released app, on an iPhone, with one page load each",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/layout-ci.mjs",
+  "status": "enforced",
+  "note": ""
+}
