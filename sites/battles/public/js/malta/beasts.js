@@ -97,23 +97,26 @@ function goat() {
 
 // A man in the saddle: the upper half of one of near.js's figures, moved up on to the horse, his hands brought to the reins and
 // the lance; his own legs are drawn again astride. The limbs `up` and `face` tell limbs.js to paint him as he stood.
-export function mounted(man) {
+export const BRAND = [0.168, 1.66, -0.29]; // where the flame of a rider's torch stands, on a rider one high
+export function mounted(man, brand = false) { // a lance in his right hand, or a torch held up in it
   const v = man.v, out = [], turn = (p, i, y0, a) => { const y = p[i] - y0, z = p[i + 1]; p[i] = y * cos(a) - z * sin(a) + y0; p[i + 1] = y * sin(a) + z * cos(a); };
   for (let i = 0; i < v.length; i += 12) {
     const limb = v[i + 10]; if ((limb >= L.thighL && limb <= L.shinR) || limb === L.weapon) continue;
     const p = [...v.slice(i, i + 12)], right = limb === L.armR || limb === L.foreR;
-    if (limb === L.foreL || limb === L.foreR) { turn(p, 1, 0.6, right ? 1.0 : 1.2); turn(p, 4, 0, right ? 1.0 : 1.2); }
-    if (limb >= L.armL && limb <= L.foreR) { turn(p, 1, 0.77, right ? 0.1 : 0.3); turn(p, 4, 0, right ? 0.1 : 0.3); }
+    if (limb === L.foreL || limb === L.foreR) { const a = !right ? 1.2 : brand ? 0.4 : 1.0; turn(p, 1, 0.6, a); turn(p, 4, 0, a); }
+    if (limb >= L.armL && limb <= L.foreR) { const a = !right ? 0.3 : brand ? 2.2 : 0.1; turn(p, 1, 0.77, a); turn(p, 4, 0, a); }
     if (limb === L.skirt) { const k = p[11]; p[0] *= 1 + k * 0.55; p[1] += k * 0.06; p[2] *= 1.1; p[11] = 0; }
     p[1] += SEAT[0]; p[2] += SEAT[1]; p[10] = limb === L.head ? L.face : L.up; if (p[9] === 10) p.splice(6, 4, 0.58, 0.62, 0.64, 6); out.push(...p); // the horse has the second colour, so his steel is plain
   }
   const m = horse(HIDE); rode(m);
-  pair((s) => { // thigh, boot and stirrup, then the lance in his right hand
+  pair((s) => { // thigh, boot and stirrup, then what is in his right hand
     m.pipe([[s * 0.07, 1.02, 0.07, 0.075, 0.075], [s * 0.16, 0.98, -0.03, 0.068, 0.07], [s * 0.216, 0.885, -0.15, 0.055, 0.056], [s * 0.218, 0.85, -0.14, 0.04, 0.04]], 10, '#8d959a', L.body, { cap: true });
     m.round([[s * 0.218, 0.9, -0.135, 0.05, 0.054], [s * 0.224, 0.78, -0.1, 0.046, 0.052], [s * 0.228, 0.62, -0.07, 0.036, 0.04], [s * 0.228, 0.575, -0.07, 0.036, 0.044]], 10, '#4a3a2e', L.body).pipe([[s * 0.228, 0.565, -0.03, 0.028, 0.026], [s * 0.228, 0.558, -0.1, 0.032, 0.024], [s * 0.23, 0.55, -0.18, 0.018, 0.014]], 8, '#4a3a2e', L.body, { cap: true, foot: true });
     m.pipe([[s * 0.224, 0.94, -0.08, 0.004, 0.009], [s * 0.236, 0.6, -0.09, 0.004, 0.009]], 4, STRAP, L.body).pipe([[s * 0.19, 0.543, -0.09, 0.008, 0.02], [s * 0.266, 0.543, -0.09, 0.008, 0.02]], 5, GOLD, L.body);
   });
-  m.pipe([[0.21, 0.88, 0.75, 0.016], [0.205, 1.08, 0, 0.018], [0.2, 1.32, -0.95, 0.013]], 8, '#8a6240', L.body, { foot: true }).pipe([[0.2, 1.31, -0.92, 0.018], [0.2, 1.335, -1.0, 0.026, 0.008], [0.199, 1.37, -1.14, 0.002]], 6, '#8d959a', L.body, { cap: true });
+  const held = (points) => points.map((p) => p.map((q) => q / 0.82)); // the horse is drawn larger than he stands; the hand is not
+  if (brand) m.pipe(held([[0.122, 1.2, -0.155, 0.013], [0.13, 1.36, -0.195, 0.015], [0.158, 1.58, -0.262, 0.017]]), 8, '#8a6240', L.up, { cap: true, foot: true }).pipe(held([[0.156, 1.55, -0.255, 0.024], [0.161, 1.6, -0.27, 0.036], [0.167, 1.66, -0.288, 0.032], [0.169, 1.68, -0.293, 0.01]]), 8, '#4a3a2e', L.up, { cap: true, foot: true });
+  else m.pipe([[0.21, 0.88, 0.75, 0.016], [0.205, 1.08, 0, 0.018], [0.2, 1.32, -0.95, 0.013]], 8, '#8a6240', L.body, { foot: true }).pipe([[0.2, 1.31, -0.92, 0.018], [0.2, 1.335, -1.0, 0.026, 0.008], [0.199, 1.37, -1.14, 0.002]], 6, '#8d959a', L.body, { cap: true });
   return pack(m, 0.72, 0.82, out);
 }
 

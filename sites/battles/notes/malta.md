@@ -30,6 +30,8 @@ seen as a map from high up. Now the reader stands among the men (`views.js`), an
   follows the units' own keys.
 - `scenes.js` is everything that is in nobody's count: gun teams with oxen, camps, camels and horses, farm families, people
   carrying stone and water, boats, gulls, De Valette's party at the breach, the siege tower, the ferry to the ships, the last sails.
+  When the tower is hit, those who push it run and the three on top go over with it; its dust stays low, so the breach is in view.
+- Every other rider from Mdina is a `bearer`: a rider whose right arm holds up a torch. `BRAND` in `beasts.js` is where its flame goes.
 - `views.js` is the camera path: rows of where the eye is and what it looks at. A line that repeats a time is a break, and the eye
   flies over the heads there (`engine/glide.js`). Next lands a second before the following step, so look at those frames first.
   The names painted on the ground show only from high up; a unit's own name stands over its heads (`nameHeight` in `fresco.js`).

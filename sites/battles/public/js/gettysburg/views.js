@@ -17,7 +17,7 @@ export const VIEWS = [
   ['e', 33, 4.2, -42.4, 2.1, 17, -51, 0.15], ['e', 44, 5.4, -41.9, 1.9, 17, -51, 0.15],
   // In the way of the beaten men as they run for the town, past us, with the first houses at our back; then behind them as they climb to the gatehouse and the guns.
   ['e', 44, 10.9, -33.4, 1.3, 11, -44, 0.13], ['e', 48.8, 10.4, -32.9, 1.35, 11.6, -44, 0.13],
-  ['e', 48.8, 11.4, -16, 1.7, 13.4, -6.4, 0.11], ['e', 53, 10.2, -13.2, 1.7, 13.4, -6.4, 0.1], ['e', 54, 10.3, -13, 1.7, 13.4, -6.4, 0.1],
+  ['e', 48.8, 5.4, -17, 2.4, 13, -8, 0.1], ['e', 53, 4.6, -14, 2.4, 13, -7, 0.1], ['e', 54, 4.6, -14, 2.4, 13, -7, 0.1],
   // The fishhook, the one wide view.
   ['o', 54, 10, 6, 92, 0.45, 0.66], ['o', 63, 9, 8, 80, 0.2, 0.6], ['o', 70, 8, 8, 66, 0.12, 0.52],
   // The Peach Orchard from behind the Third Corps's line, the grey lines coming out of the woods beyond.

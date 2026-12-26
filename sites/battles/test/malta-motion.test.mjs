@@ -10,6 +10,9 @@ import { GUNS, layStones, makeSmoke, sinceShot } from '../public/js/malta/smoke.
 import { makeScenes } from '../public/js/malta/scenes.js';
 import { makeSteady } from '../public/js/malta/steady.js';
 import { eyeAt } from '../public/js/malta/views.js';
+import { BRAND } from '../public/js/malta/beasts.js';
+import { carve } from '../public/js/malta/near.js';
+import { TOWER } from '../public/js/malta/battle.js';
 
 buildWorks(); // fills TOPS, the places along the walls
 const army = buildArmy(UNITS), unit = (id) => army.find((u) => u.id === id);
@@ -57,7 +60,7 @@ test('nobody near the reader jumps from one job, place or facing to another, and
   const steady = makeSteady(), e = {}, most = { place: 0.3, turn: 0.32, gait: 0.35, job: 0.12, fall: 0.35 }; let men, was = new Map(), leg = -1, clock = 0, seen = 0, changes = 0;
   const no = () => {}, far = (x, z) => Math.hypot(x - e.x, z - e.z), cast = { close: (x, z, d) => far(x, z) < Math.min(d, 26), depth: far, prop: no, puff: no, glow: no, blaze: no, torch: no, shot: no,
     man(kind, x, y, z, turn, size, what, beat, gait, { id = 0, fall = 0 } = {}) {
-      const dx = x - e.x, dz = z - e.z, d = Math.hypot(dx, dz); if (!id || kind === 'rider' || d > 20 || (dx * Math.sin(e.look) + dz * Math.cos(e.look)) / d < 0.7) return;
+      const dx = x - e.x, dz = z - e.z, d = Math.hypot(dx, dz); if (!id || kind === 'rider' || kind === 'bearer' || d > 20 || (dx * Math.sin(e.look) + dz * Math.cos(e.look)) / d < 0.7) return;
       const m = steady.man(id, x, y, z, turn, what, beat, gait); men.set(`${kind} ${id}`, { x: m.x, z: m.z, turn: m.turn, gait: m.gait, what, old: m.old, mix: m.mix, fall });
     } };
   const people = makeCrowd(army, cast), scenes = makeScenes(cast), smoke = makeSmoke(cast), share = (m, job) => (m.what === job ? 1 - m.mix : 0) + (m.old === job ? m.mix : 0);
@@ -84,4 +87,14 @@ test('a man who walks is drawn where he is, not behind it, and one who is set do
   let was = m.x, far = 0;
   for (let i = 90; i < 150; i++) { steady.begin(i / 30, i / 30); m = steady.man(1, 11, 0, 0, 0, DO.fight, i, 0); far = Math.max(far, Math.abs(m.x - was)); was = m.x; }
   assert.ok(far < 0.3 && Math.abs(m.x - 11) < 0.05, `${far.toFixed(2)} at once, ends at ${m.x.toFixed(2)}`);
+});
+
+test('a rider’s torch burns at the end of a stick he is holding', () => {
+  const { v } = carve('bearer'); let top = null, hand = false;
+  for (let i = 0; i < v.length; i += 12) {
+    if (!top || v[i + 1] > top[1]) top = [v[i], v[i + 1], v[i + 2]];
+    if (Math.hypot(v[i] - 0.13, v[i + 1] - 1.36, v[i + 2] + 0.19) < 0.06 && v[i + 10] === 17) hand = true;
+  }
+  assert.ok(Math.hypot(top[0] - BRAND[0], top[1] - BRAND[1], top[2] - BRAND[2]) < 0.05, `the stick ends at ${top.map((n) => n.toFixed(2))}`);
+  assert.ok(hand, 'his hand is round it');
 });

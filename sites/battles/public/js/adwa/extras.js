@@ -6,8 +6,9 @@ import { FIELD, HILLS, heightAt, streamDistance } from './land.js';
 import { PLACES } from './battle.js';
 
 // Where nothing grows, because a tree would stand between the reader's eye (views.js) and the people it is there to see:
-// x, z, how far round. Arimondi's brigade, Dabormida's, the court, and the first yards of the night march.
-const OPEN = [[14, -5, 12], [-2, -38, 11], [-34, 31, 9], [32, 29, 6]];
+// x, z, how far round. Arimondi's brigade, Dabormida's, the court, the first yards of the night march, and four spots the reader
+// walks right up to, where a tree would have to fade away before him.
+const OPEN = [[14, -5, 12], [-2, -38, 11], [-34, 31, 9], [32, 29, 6], [28, 39.8, 2], [6, 27.8, 2], [-29.5, 17.7, 1], [-10, 38, 1]];
 
 // Things that stand still: [cell, x, z, height, sways in the wind?]
 export function scenery() {
@@ -16,9 +17,9 @@ export function scenery() {
   for (let i = 0; i < 16; i++) { const a = rand() * 6.28, r = 2 + rand() * 7; out.push(['hut', ax + Math.cos(a) * r * 0.8, az + Math.sin(a) * r, 3.6 + rand() * 0.8]); }
   for (const [dx, dz] of [[0, -1], [-4, 6], [3, -8]]) out.push(['church', ax + dx, az + dz, 6]);
   // Churches the accounts name: Enda Abba Garima, Enda Kidane Meret and Mariam Shavitu.
-  out.push(['church', -47, 36, 5.4], ['church', PLACES.endaKidaneMeret[0] - 2, PLACES.endaKidaneMeret[1] - 8, 5.4], ['church', PLACES.mariamShavitu[0] - 3, PLACES.mariamShavitu[1] + 1, 5.6]);
+  out.push(['church', -47, 36, 5.4], ['church', PLACES.endaKidaneMeret[0] - 5, PLACES.endaKidaneMeret[1] - 9, 5.4], ['church', PLACES.mariamShavitu[0] - 3, PLACES.mariamShavitu[1] + 1, 5.6]);
   // Hamlets of round thatched houses on the valley floors the armies cross.
-  for (const [cx, cz, n] of [[-24, -36, 5], [44, 12, 5], [34, -22, 4], [-2, -50, 4], [20, 34, 4], [56, -30, 4], [-34, 20, 3], [8, 14, 3]]) {
+  for (const [cx, cz, n] of [[-24, -36, 5], [44, 12, 5], [34, -22, 4], [-2, -50, 4], [23, 23, 4], [56, -30, 4], [-34, 20, 3], [8, 14, 3]]) {
     for (let i = 0; i < n; i++) { const x = cx + (rand() - 0.5) * 9, z = cz + (rand() - 0.5) * 7; if (heightAt(x, z) < 2.5) out.push(['hut', x, z, 3.3 + rand() * 0.8]); }
   }
   // The camps round the town; the emperor's tent was red.
