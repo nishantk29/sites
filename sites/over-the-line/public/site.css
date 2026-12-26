@@ -31,7 +31,9 @@ h1,h2,h3,.verdict{font-family:var(--font-display);font-weight:850;line-height:1.
 .nk-foot .nk-foot__made{font-family:var(--font-display);font-weight:700}
 body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .nk-foot{margin-top:0}
-.nk-textpage{padding-bottom:var(--section-gap)}
+.nk-textpage{padding-block:var(--s7) var(--section-gap)}
+/* a link inside a sentence keeps the sentence's line height; the padding is its tap room */
+.nk-textpage li>a{display:inline;padding-block:var(--s3)}
 .nk-textpage a{text-decoration:underline;text-underline-offset:.18em}
 .board,.band{--edge:max(var(--margin),(100% - var(--maxw))/2)}
 .in{width:min(var(--maxw),100% - 2*var(--margin));margin-inline:auto}
@@ -105,17 +107,19 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .answer .ask__row{grid-template-columns:minmax(0,1fr) auto}
 .ask input::placeholder{color:var(--hint);opacity:1}
 @media (min-width:360px){.ask__row{grid-template-columns:minmax(0,1fr) auto}}
-.top__say .verdict{font-size:var(--fs-score);font-stretch:125%;font-weight:900;line-height:.95;margin-top:var(--s3);outline:0}
+.top__say .verdict{font-size:var(--fs-score);font-stretch:125%;font-weight:900;line-height:.95;margin-top:var(--s4);outline:0}
 .top__say .verdict[data-v="depends"]{font-stretch:88%}
 .top__say .verdict[data-v="unsure"]{font-size:var(--fs-display);line-height:1}
 .top__say .say{font-size:var(--fs-title3);line-height:1.35;text-wrap:balance;max-width:30em}
-.read{color:var(--ink-3);flex:1 0 100%;padding-block:var(--s2)}
+.read{color:var(--ink-3);flex:1 0 100%}
 .based-on{color:var(--ink-2)}
+.based-on .plain{display:inline;padding-block:var(--s3)}
 .under{color:var(--ink-2);max-width:var(--measure)}
 .under+.band__in{margin-top:var(--s5)}
 
 /* grass, mown one way and then the other */
 .band{background:var(--turf) 0 0/400px var(--grass);padding:var(--section-gap) var(--edge)}
+#body .band+.band{padding-top:0}
 .beyond.beyond{background:var(--far)}
 .band__in{display:grid;gap:var(--s7);align-items:start}
 .band h2,.line h2{font-size:var(--fs-title2)}
@@ -123,9 +127,11 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 @media (min-width:900px){.band__in--two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8)}.band__in--lead{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s8)}.band h2,.line h2{font-size:var(--fs-title1)}}
 
 /* how you want it told */
-.tune{background:var(--turf) 0 0/400px var(--grass);padding:var(--s3) var(--margin)}
-.tune .in{width:min(var(--maxw),100%);display:flex;flex-wrap:wrap;gap:var(--s1) var(--s7)}
+.tune{background:var(--turf) 0 0/400px var(--grass);padding:var(--s5) var(--margin) var(--s3)}
+.tune .in{width:min(var(--maxw),100%);display:flex;flex-wrap:wrap;gap:var(--s3) var(--s7)}
 .tune fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4);min-width:0}
+/* no answer, so nothing to tune */
+.top:has(.verdict[data-v="unsure"])+.tune{display:none}
 .tune legend{padding:0;color:var(--ink-3)}
 .tune label{position:relative;display:inline-flex;align-items:center;min-height:var(--tap);cursor:pointer}
 .tune input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
