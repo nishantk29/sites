@@ -3,7 +3,7 @@
     {
       "order": 320,
       "id": "wards",
-      "visible": false,
+      "visible": true,
       "kind": "game",
       "name": "Wards",
       "href": "https://wards.hatethespurs.com",

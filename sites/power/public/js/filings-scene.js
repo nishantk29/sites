@@ -81,9 +81,10 @@ export function copper(layout) {
 
 /** The nearest place on the copper to a point: how far, how far along, and which way it runs there. */
 export function nearest(runs, x, y) {
-  let best = { far: Infinity, along: 0, tx: 1, ty: 0 };
-  for (const run of runs) for (const q of run) { const far = Math.hypot(q.x - x, q.y - y); if (far < best.far) best = { far, along: q.along + (x - q.x) * q.tx + (y - q.y) * q.ty, tx: q.tx, ty: q.ty }; }
-  return best;
+  let best = null, least = Infinity;
+  for (const run of runs) for (const q of run) { const u = q.x - x, v = q.y - y, d = u * u + v * v; if (d < least) { least = d; best = q; } }
+  if (!best) return { far: Infinity, along: 0, tx: 1, ty: 0 };
+  return { far: Math.hypot(best.x - x, best.y - y), along: best.along + (x - best.x) * best.tx + (y - best.y) * best.ty, tx: best.tx, ty: best.ty };
 }
 
 /** How likely a filing is to lie at a point: thick by the parts and the copper, thin between, none where a name goes. */

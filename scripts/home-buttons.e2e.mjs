@@ -50,6 +50,17 @@ const noExtras = (how) => {
   set(navigator, 'serviceWorker', { register: act.later, ready: new Promise(() => {}), getRegistration: act.later, controller: null, addEventListener() {} });
   delete Document.prototype.startViewTransition;
 };
+// Notes when a game starts to build its picture before the screen the tap asked for has been drawn: on a slow phone the old
+// screen stays up all that time and Play looks dead (On the Hour took over 8 s on a slow machine, 2026-12-26).
+const watchOrder = () => {
+  let waiting = false;
+  addEventListener('click', () => { waiting = true; requestAnimationFrame(() => setTimeout(() => { waiting = false; })); }, true);
+  const real = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function getContext(kind, ...rest) {
+    if (waiting && /webgl/.test(kind)) window.builtTooSoon = true;
+    return real.call(this, kind, ...rest);
+  };
+};
 // What a player would call "something happened": another page, other words, a sheet, or the page moved.
 const look = () => `${location.href} ${scrollY} ${document.querySelectorAll('dialog[open]').length} ${document.querySelector('main')?.innerText ?? ''}`;
 
@@ -67,13 +78,14 @@ for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
     const page = await context.newPage();
     let error = '';
     page.on('pageerror', (e) => { error ||= e.message; });
+    await page.addInitScript(watchOrder);
     if (blocked) await page.addInitScript(blockStorage);
     else if (missing) await page.addInitScript(noExtras, missing.split(' ')[1]);
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
     let why = '';
     const found = await page.waitForSelector('.f-home', { timeout: 5000 }).then(() => true).catch(() => false);
     // A game without the shared home has nothing to tap here; one that only loses its home without storage is broken.
-    if (!found && missing && error) why = 'the home screen is missing';
+    if (!found && error) why = 'the home screen is missing';
     if (found) {
       await page.evaluate(() => document.fonts.ready);
       const at = await page.evaluate(() => {
@@ -86,8 +98,9 @@ for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
       else {
         const before = await page.evaluate(look);
         await page.touchscreen.tap(at.x, at.y);
-        const moved = await page.waitForFunction(({ fn, before }) => (0, eval)(`(${fn})()`) !== before, { fn: String(look), before }, { timeout: 8000 }).then(() => true).catch(() => false);
+        const moved = await page.waitForFunction(({ fn, before }) => (0, eval)(`(${fn})()`) !== before, { fn: String(look), before }, { timeout: 30000 }).then(() => true).catch(() => false);
         if (!moved) why = `a tap on "${at.label}" does nothing`;
+        else if (await page.evaluate(() => window.builtTooSoon)) why = `a tap on "${at.label}" builds the picture before showing the next screen`;
         else if (missing) {
           await page.waitForTimeout(700); // what follows the tap: the map, the sound, the first frame
           if (error) why = `a tap on "${at.label}" stops on an error`;
