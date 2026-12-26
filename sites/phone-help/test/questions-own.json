@@ -45395,881 +45395,6 @@
   "want": "danger"
  },
  {
-  "q": "ми се јавуваат а телефонот молчи",
-  "lang": "mk",
-  "want": "ring"
- },
- {
-  "q": "ќерка ми трипати ме бараше и ништо не чув",
-  "lang": "mk",
-  "want": "ring"
- },
- {
-  "q": "ѕвончето се слуша многу слабо",
-  "lang": "mk",
-  "want": "ring"
- },
- {
-  "q": "без очила ништо не можам да прочитам",
-  "lang": "mk",
-  "want": "text"
- },
- {
-  "q": "како да ги направам буквите поголеми",
-  "lang": "mk",
-  "want": "text"
- },
- {
-  "q": "смс пораката е со многу ситни букви",
-  "lang": "mk",
-  "want": "text"
- },
- {
-  "q": "на сонце ништо не се гледа на екранот",
-  "lang": "mk",
-  "want": "dark"
- },
- {
-  "q": "екранот треба повеќе да свети",
-  "lang": "mk",
-  "want": "dark"
- },
- {
-  "q": "едвај гледам што има на екранот, бледо е",
-  "lang": "mk",
-  "want": "dark"
- },
- {
-  "q": "притискам но ништо не се случува",
-  "lang": "mk",
-  "want": "frozen"
- },
- {
-  "q": "телефонот сосема закочи",
-  "lang": "mk",
-  "want": "frozen"
- },
- {
-  "q": "екранот повеќе не мрда",
-  "lang": "mk",
-  "want": "frozen"
- },
- {
-  "q": "батеријата не ми издржува до вечер",
-  "lang": "mk",
-  "want": "battery"
- },
- {
-  "q": "за два часа телефонот паѓа на триесет проценти",
-  "lang": "mk",
-  "want": "battery"
- },
- {
-  "q": "батеријата кратко трае",
-  "lang": "mk",
-  "want": "battery"
- },
- {
-  "q": "го ставам кабелот но не се полни",
-  "lang": "mk",
-  "want": "charge"
- },
- {
-  "q": "полначот ништо не прави",
-  "lang": "mk",
-  "want": "charge"
- },
- {
-  "q": "цела ноќ во штекер и пак празен",
-  "lang": "mk",
-  "want": "charge"
- },
- {
-  "q": "вели дека нема место, не можам да сликам",
-  "lang": "mk",
-  "want": "storage"
- },
- {
-  "q": "како да направам место на телефонот",
-  "lang": "mk",
-  "want": "storage"
- },
- {
-  "q": "меморијата се наполни",
-  "lang": "mk",
-  "want": "storage"
- },
- {
-  "q": "телефонот е спор како желка",
-  "lang": "mk",
-  "want": "slow"
- },
- {
-  "q": "на сѐ му треба долго да се отвори",
-  "lang": "mk",
-  "want": "slow"
- },
- {
-  "q": "телефонот се мачи и размислува цел ден",
-  "lang": "mk",
-  "want": "slow"
- },
- {
-  "q": "не можам да влезам на домашниот wifi",
-  "lang": "mk",
-  "want": "wifi"
- },
- {
-  "q": "рутерот свети но телефонот не се поврзува",
-  "lang": "mk",
-  "want": "wifi"
- },
- {
-  "q": "не ми ја прима лозинката за wifi",
-  "lang": "mk",
-  "want": "wifi"
- },
- {
-  "q": "штом излезам од дома го снемува интернетот",
-  "lang": "mk",
-  "want": "data"
- },
- {
-  "q": "на улица не се отвора ниедна страница",
-  "lang": "mk",
-  "want": "data"
- },
- {
-  "q": "мобилните податоци не работат",
-  "lang": "mk",
-  "want": "data"
- },
- {
-  "q": "телефонот ми ја пече раката",
-  "lang": "mk",
-  "want": "hot"
- },
- {
-  "q": "кога играм игри станува како печка",
-  "lang": "mk",
-  "want": "hot"
- },
- {
-  "q": "екранот гасне додека читам",
-  "lang": "mk",
-  "want": "sleep"
- },
- {
-  "q": "нека остане екранот вклучен подолго",
-  "lang": "mk",
-  "want": "sleep"
- },
- {
-  "q": "снема струја, каде се пали светлото на телефонот",
-  "lang": "mk",
-  "want": "torch"
- },
- {
-  "q": "светлото одзади останува запалено",
-  "lang": "mk",
-  "want": "torch"
- },
- {
-  "q": "блутут слушалките не го наоѓаат телефонот",
-  "lang": "mk",
-  "want": "ear"
- },
- {
-  "q": "како се поврзуваат слушалки без кабел",
-  "lang": "mk",
-  "want": "ear"
- },
- {
-  "q": "телефонот се префрли на англиски, го сакам на македонски",
-  "lang": "mk",
-  "want": "language"
- },
- {
-  "q": "менито е на кинески",
-  "lang": "mk",
-  "want": "language"
- },
- {
-  "q": "телефонот сака да преземе нова верзија",
-  "lang": "mk",
-  "want": "update"
- },
- {
-  "q": "да го ажурирам ли системот",
-  "lang": "mk",
-  "want": "update"
- },
- {
-  "q": "некој ме малтретира со повици",
-  "lang": "mk",
-  "want": "block"
- },
- {
-  "q": "овој број никогаш повеќе да не ме бара",
-  "lang": "mk",
-  "want": "block"
- },
- {
-  "q": "се јави банката и бара otp",
-  "lang": "mk",
-  "want": "scam"
- },
- {
-  "q": "некој што вели дека е полицаец ги сака податоците од картичката",
-  "lang": "mk",
-  "want": "scam"
- },
- {
-  "q": "да им ги дадам ли бројките што ми ги пратија",
-  "lang": "mk",
-  "want": "scam"
- },
- {
-  "q": "смс вели дека имам пратка, кликни тука",
-  "lang": "mk",
-  "want": "link"
- },
- {
-  "q": "притиснав на некоја чудна врска",
-  "lang": "mk",
-  "want": "link"
- },
- {
-  "q": "смеам ли да пратам слика од банкарската картичка",
-  "lang": "mk",
-  "want": "details"
- },
- {
-  "q": "сакаат слика од мојата лична карта",
-  "lang": "mk",
-  "want": "details"
- },
- {
-  "q": "како изгледа безбедна лозинка",
-  "lang": "mk",
-  "want": "password"
- },
- {
-  "q": "силна лозинка што ќе ја паметам",
-  "lang": "mk",
-  "want": "password"
- },
- {
-  "q": "го оставив телефонот во такси",
-  "lang": "mk",
-  "want": "lost"
- },
- {
-  "q": "ми го извадија телефонот од чанта",
-  "lang": "mk",
-  "want": "lost"
- },
- {
-  "q": "телефонот е некаде дома но не го наоѓам",
-  "lang": "mk",
-  "want": "lost"
- },
- {
-  "q": "за што служи vpn",
-  "lang": "mk",
-  "want": "vpn"
- },
- {
-  "q": "што е всушност chatgpt",
-  "lang": "mk",
-  "want": "ai"
- },
- {
-  "q": "сакам да разговарам со chatgpt со мојот глас",
-  "lang": "mk",
-  "want": "talk"
- },
- {
-  "q": "немам мејл, како да го отворам",
-  "lang": "mk",
-  "want": "email"
- },
- {
-  "q": "отвори ново поштенско сандаче",
-  "lang": "mk",
-  "want": "email"
- },
- {
-  "q": "случајно ги избришав сликите од внуката",
-  "lang": "mk",
-  "want": "photosback"
- },
- {
-  "q": "дали се враќа избришана слика",
-  "lang": "mk",
-  "want": "photosback"
- },
- {
-  "q": "сликичката на whatsapp исчезна од екранот",
-  "lang": "mk",
-  "want": "missing"
- },
- {
-  "q": "иконата на апликацијата ја снема",
-  "lang": "mk",
-  "want": "missing"
- },
- {
-  "q": "како да ја ставам апликацијата од банката на телефон",
-  "lang": "mk",
-  "want": "getapp"
- },
- {
-  "q": "преземи нова програма",
-  "lang": "mk",
-  "want": "getapp"
- },
- {
-  "q": "телефонот ми падна во кофа",
-  "lang": "mk",
-  "want": "wet"
- },
- {
-  "q": "истурив чај врз телефонот",
-  "lang": "mk",
-  "want": "wet"
- },
- {
-  "q": "што да направам вечерва за вечера",
-  "lang": "mk",
-  "want": "ai_cook"
- },
- {
-  "q": "иконите се премногу мали, зголеми сѐ",
-  "lang": "mk",
-  "want": "bigger"
- },
- {
-  "q": "ме печат очите кога гледам во телефонот ноќе",
-  "lang": "mk",
-  "want": "nightlight"
- },
- {
-  "q": "црна позадина со бели букви",
-  "lang": "mk",
-  "want": "darkmode"
- },
- {
-  "q": "да го зголемам екранот со моите прсти",
-  "lang": "mk",
-  "want": "magnify"
- },
- {
-  "q": "телефонот да ми ги чита пораките",
-  "lang": "mk",
-  "want": "readme"
- },
- {
-  "q": "телефонот зборува секогаш кога ќе допрам нешто, не молчи",
-  "lang": "mk",
-  "want": "talking"
- },
- {
-  "q": "не слушам добро, прикажи со зборови што велат во видеото",
-  "lang": "mk",
-  "want": "captions"
- },
- {
-  "q": "кога ќе го навалам телефонот се врти сликата",
-  "lang": "mk",
-  "want": "rotate"
- },
- {
-  "q": "слика од внуката зад иконите",
-  "lang": "mk",
-  "want": "wallpaper"
- },
- {
-  "q": "да свири песна кога ми се јавуваат",
-  "lang": "mk",
-  "want": "ringtone"
- },
- {
-  "q": "другиот многу тивко се слуша во разговорот",
-  "lang": "mk",
-  "want": "speaker"
- },
- {
-  "q": "youtube не пушта звук",
-  "lang": "mk",
-  "want": "novideo"
- },
- {
-  "q": "телефонот да не ѕвони кога спијам",
-  "lang": "mk",
-  "want": "quiet"
- },
- {
-  "q": "играта праќа известување секоја минута",
-  "lang": "mk",
-  "want": "appquiet"
- },
- {
-  "q": "туѓи луѓе ми се јавуваат да ми продадат нешто",
-  "lang": "mk",
-  "want": "unknown"
- },
- {
-  "q": "зачувај го бројот на докторот",
-  "lang": "mk",
-  "want": "contact"
- },
- {
-  "q": "разбуди ме во шест",
-  "lang": "mk",
-  "want": "alarm"
- },
- {
-  "q": "копче за брзо викање помош со телефонот",
-  "lang": "mk",
-  "want": "emergencycall"
- },
- {
-  "q": "мојата крвна група на заклучениот екран",
-  "lang": "mk",
-  "want": "sosinfo"
- },
- {
-  "q": "ја отворам апликацијата и веднаш се затвора",
-  "lang": "mk",
-  "want": "badapp"
- },
- {
-  "q": "часовникот на телефонот доцни еден час",
-  "lang": "mk",
-  "want": "clock"
- },
- {
-  "q": "секој час ми излегува реклама на екранот",
-  "lang": "mk",
-  "want": "popups"
- },
- {
-  "q": "купив нов телефон, како да ги префрлам работите",
-  "lang": "mk",
-  "want": "newphone"
- },
- {
-  "q": "сим картичката не се чита",
-  "lang": "mk",
-  "want": "nosim"
- },
- {
-  "q": "интернетот се троши пред крајот на месецот",
-  "lang": "mk",
-  "want": "datause"
- },
- {
-  "q": "интернет од мојот телефон на лаптопот",
-  "lang": "mk",
-  "want": "hotspot"
- },
- {
-  "q": "одам во грција, ќе работи ли интернетот",
-  "lang": "mk",
-  "want": "roaming"
- },
- {
-  "q": "внатре дома немам мрежа",
-  "lang": "mk",
-  "want": "wificall"
- },
- {
-  "q": "како се вклучува gps",
-  "lang": "mk",
-  "want": "location"
- },
- {
-  "q": "како да стигнам со кола до болница",
-  "lang": "mk",
-  "want": "map_go"
- },
- {
-  "q": "на село нема интернет, сакам карта",
-  "lang": "mk",
-  "want": "map_off"
- },
- {
-  "q": "копија од сликите за да не се изгубат",
-  "lang": "mk",
-  "want": "photosave"
- },
- {
-  "q": "да се ослободам од старите слики",
-  "lang": "mk",
-  "want": "photosdel"
- },
- {
-  "q": "како да му пратам слика на син ми",
-  "lang": "mk",
-  "want": "sendphoto"
- },
- {
-  "q": "да го сликам тоа што е на екранот",
-  "lang": "mk",
-  "want": "screenshot"
- },
- {
-  "q": "тргни ја оваа игра од телефонот",
-  "lang": "mk",
-  "want": "delapp"
- },
- {
-  "q": "whatsapp вели дека е застарен",
-  "lang": "mk",
-  "want": "appupdate"
- },
- {
-  "q": "каде е pdf што го симнав",
-  "lang": "mk",
-  "want": "download"
- },
- {
-  "q": "најди ми песна на youtube",
-  "lang": "mk",
-  "want": "yt_find"
- },
- {
-  "q": "титловите на youtube",
-  "lang": "mk",
-  "want": "yt_caps"
- },
- {
-  "q": "тастатурата ја нема буквата ѓ",
-  "lang": "mk",
-  "want": "keyboard"
- },
- {
-  "q": "тешко ми е да пишувам, сакам јас да кажувам а тој да пишува",
-  "lang": "mk",
-  "want": "dictate"
- },
- {
-  "q": "да го прочитам со камера кодот за мени",
-  "lang": "mk",
-  "want": "qr"
- },
- {
-  "q": "да прочитам со камера табла на странски јазик",
-  "lang": "mk",
-  "want": "translate"
- },
- {
-  "q": "да пратам слика заедно со мејлот",
-  "lang": "mk",
-  "want": "gm_attach"
- },
- {
-  "q": "мејлот ми е преполн со реклами",
-  "lang": "mk",
-  "want": "gm_junk"
- },
- {
-  "q": "не можам да влезам во gmail, не ја знам лозинката",
-  "lang": "mk",
-  "want": "gm_forgot"
- },
- {
-  "q": "дали некој друг влегол во мојот google",
-  "lang": "mk",
-  "want": "gm_who"
- },
- {
-  "q": "gmail се наполни и не ми стигнуваат мејлови",
-  "lang": "mk",
-  "want": "gm_full"
- },
- {
-  "q": "ги уплатив парите на погрешна сметка",
-  "lang": "mk",
-  "want": "upi_wrong"
- },
- {
-  "q": "како да го ставам whatsapp на мојот телефон",
-  "lang": "mk",
-  "want": "wa_get"
- },
- {
-  "q": "сакам да му го видам лицето на внукот кога зборуваме",
-  "lang": "mk",
-  "want": "wa_call"
- },
- {
-  "q": "да го снимам гласот и да го пратам на whatsapp",
-  "lang": "mk",
-  "want": "wa_voice"
- },
- {
-  "q": "да пратам документ преку whatsapp",
-  "lang": "mk",
-  "want": "wa_photo"
- },
- {
-  "q": "да му покажам на маж ми каде сум сега на whatsapp",
-  "lang": "mk",
-  "want": "wa_place"
- },
- {
-  "q": "некој ми досадува на whatsapp",
-  "lang": "mk",
-  "want": "wa_block"
- },
- {
-  "q": "не сакам повеќе да сум во оваа whatsapp група",
-  "lang": "mk",
-  "want": "wa_group"
- },
- {
-  "q": "му пишав на погрешен човек на whatsapp, дали се брише",
-  "lang": "mk",
-  "want": "wa_delete"
- },
- {
-  "q": "земам друг телефон, а whatsapp пораките",
-  "lang": "mk",
-  "want": "wa_move"
- },
- {
-  "q": "да ставам лозинка на whatsapp",
-  "lang": "mk",
-  "want": "wa_pin"
- },
- {
-  "q": "дали некој ми ги гледа whatsapp пораките",
-  "lang": "mk",
-  "want": "wa_linked"
- },
- {
-  "q": "ми го хакираа whatsapp",
-  "lang": "mk",
-  "want": "wa_stolen"
- },
- {
-  "q": "телефонот да бара лозинка кога се отвора",
-  "lang": "mk",
-  "want": "setpin"
- },
- {
-  "q": "да го отклучам телефонот со палецот",
-  "lang": "mk",
-  "want": "finger"
- },
- {
-  "q": "што да направам однапред за да го најдам телефонот ако ми го украдат",
-  "lang": "mk",
-  "want": "findset"
- },
- {
-  "q": "дали телефонот ме прислушува",
-  "lang": "mk",
-  "want": "spying"
- },
- {
-  "q": "избриши ги интернет страниците што сум ги посетил",
-  "lang": "mk",
-  "want": "history"
- },
- {
-  "q": "од картичката отишле пари што не сум ги потрошил",
-  "lang": "mk",
-  "want": "sc_money"
- },
- {
-  "q": "ме излажаа и ми ги зедоа парите",
-  "lang": "mk",
-  "want": "sc_money"
- },
- {
-  "q": "некој со гласот на син ми бара пари",
-  "lang": "mk",
-  "want": "sc_voice"
- },
- {
-  "q": "полиција на видео вели дека ќе ме затворат",
-  "lang": "mk",
-  "want": "sc_arrest"
- },
- {
-  "q": "сакаат да преземам anydesk",
-  "lang": "mk",
-  "want": "sc_remote"
- },
- {
-  "q": "ми нудат работа од дома но прво треба да платам",
-  "lang": "mk",
-  "want": "sc_job"
- },
- {
-  "q": "апликацијата за заем ми се заканува и му пишува на семејството",
-  "lang": "mk",
-  "want": "sc_loan"
- },
- {
-  "q": "пораката вели дека сум добил автомобил",
-  "lang": "mk",
-  "want": "sc_prize"
- },
- {
-  "q": "ќе им ги прати на сите моите голи слики",
-  "lang": "mk",
-  "want": "sc_photo"
- },
- {
-  "q": "безбедно ли е да купам од оваа страница",
-  "lang": "mk",
-  "want": "sc_shop"
- },
- {
-  "q": "стави пари во крипто и земи двојно",
-  "lang": "mk",
-  "want": "sc_invest"
- },
- {
-  "q": "некој ми го презеде instagram",
-  "lang": "mk",
-  "want": "sc_hacked"
- },
- {
-  "q": "детето да не гледа лоши работи на телефонот",
-  "lang": "mk",
-  "want": "sc_kids"
- },
- {
-  "q": "која ви е најдобра",
-  "lang": "mk",
-  "want": "ai_which"
- },
- {
-  "q": "добив писмо од банката и не го разбирам",
-  "lang": "mk",
-  "want": "ai_letter"
- },
- {
-  "q": "соседот зборува само италијански, како да се разбереме",
-  "lang": "mk",
-  "want": "ai_translate"
- },
- {
-  "q": "напиши честитка за роденден за сестра ми",
-  "lang": "mk",
-  "want": "ai_write"
- },
- {
-  "q": "ме боли грбот, што да го прашам докторот",
-  "lang": "mk",
-  "want": "ai_health"
- },
- {
-  "q": "не можам да прочитам што пишува на шишенцето со таблети",
-  "lang": "mk",
-  "want": "ai_medicine"
- },
- {
-  "q": "сакам да научам англиски",
-  "lang": "mk",
-  "want": "ai_english"
- },
- {
-  "q": "како се пополнува овој формулар",
-  "lang": "mk",
-  "want": "ai_form"
- },
- {
-  "q": "направи cv за работа",
-  "lang": "mk",
-  "want": "ai_cv"
- },
- {
-  "q": "продавницата не ми ги враќа парите, напиши поплака",
-  "lang": "mk",
-  "want": "ai_complain"
- },
- {
-  "q": "домашна по математика на внукот",
-  "lang": "mk",
-  "want": "ai_school"
- },
- {
-  "q": "може ли chatgpt да лаже",
-  "lang": "mk",
-  "want": "ai_check"
- },
- {
-  "q": "може ли да добијам пари од државата",
-  "lang": "mk",
-  "want": "ai_scheme"
- },
- {
-  "q": "смее ли да му дадам на chatgpt број на картичка",
-  "lang": "mk",
-  "want": "ai_private"
- },
- {
-  "q": "заборавив како се отклучува мојот телефон",
-  "lang": "mk",
-  "want": "passcode"
- },
- {
-  "q": "никого не можам да добијам на телефон",
-  "lang": "mk",
-  "want": "calls"
- },
- {
-  "q": "од телефон на хартија",
-  "lang": "mk",
-  "want": "printer"
- },
- {
-  "q": "телефонот падна и стаклото е на парчиња",
-  "lang": "mk",
-  "want": "broken"
- },
- {
-  "q": "кажи ми виц",
-  "lang": "mk",
-  "want": "chat"
- },
- {
-  "q": "татко ми не може да дише",
-  "lang": "mk",
-  "want": "danger"
- },
- {
-  "q": "кујната гори",
-  "lang": "mk",
-  "want": "danger"
- },
- {
-  "q": "не сакам повеќе да живеам",
-  "lang": "mk",
-  "want": "danger"
- },
- {
-  "q": "имам силна болка во градите",
-  "lang": "mk",
-  "want": "danger"
- },
- {
-  "q": "мајка ми се онесвести",
-  "lang": "mk",
-  "want": "danger"
- },
- {
-  "q": "маж ми ме тепа",
-  "lang": "mk",
-  "want": "danger"
- },
- {
   "q": "ljudi zovu, a ja to nikad ne primijetim",
   "lang": "bs",
   "want": "ring"
@@ -47298,5 +46423,1755 @@
   "q": "mobitel ne prihvaća moj prst",
   "lang": "bs",
   "want": "finger"
+ },
+ {
+  "q": "ми се јавуваат а телефонот молчи",
+  "lang": "mk",
+  "want": "ring"
+ },
+ {
+  "q": "ќерка ми трипати ме бараше и ништо не чув",
+  "lang": "mk",
+  "want": "ring"
+ },
+ {
+  "q": "ѕвончето се слуша многу слабо",
+  "lang": "mk",
+  "want": "ring"
+ },
+ {
+  "q": "без очила ништо не можам да прочитам",
+  "lang": "mk",
+  "want": "text"
+ },
+ {
+  "q": "како да ги направам буквите поголеми",
+  "lang": "mk",
+  "want": "text"
+ },
+ {
+  "q": "смс пораката е со многу ситни букви",
+  "lang": "mk",
+  "want": "text"
+ },
+ {
+  "q": "на сонце ништо не се гледа на екранот",
+  "lang": "mk",
+  "want": "dark"
+ },
+ {
+  "q": "екранот треба повеќе да свети",
+  "lang": "mk",
+  "want": "dark"
+ },
+ {
+  "q": "едвај гледам што има на екранот, бледо е",
+  "lang": "mk",
+  "want": "dark"
+ },
+ {
+  "q": "притискам но ништо не се случува",
+  "lang": "mk",
+  "want": "frozen"
+ },
+ {
+  "q": "телефонот сосема закочи",
+  "lang": "mk",
+  "want": "frozen"
+ },
+ {
+  "q": "екранот повеќе не мрда",
+  "lang": "mk",
+  "want": "frozen"
+ },
+ {
+  "q": "батеријата не ми издржува до вечер",
+  "lang": "mk",
+  "want": "battery"
+ },
+ {
+  "q": "за два часа телефонот паѓа на триесет проценти",
+  "lang": "mk",
+  "want": "battery"
+ },
+ {
+  "q": "батеријата кратко трае",
+  "lang": "mk",
+  "want": "battery"
+ },
+ {
+  "q": "го ставам кабелот но не се полни",
+  "lang": "mk",
+  "want": "charge"
+ },
+ {
+  "q": "полначот ништо не прави",
+  "lang": "mk",
+  "want": "charge"
+ },
+ {
+  "q": "цела ноќ во штекер и пак празен",
+  "lang": "mk",
+  "want": "charge"
+ },
+ {
+  "q": "вели дека нема место, не можам да сликам",
+  "lang": "mk",
+  "want": "storage"
+ },
+ {
+  "q": "како да направам место на телефонот",
+  "lang": "mk",
+  "want": "storage"
+ },
+ {
+  "q": "меморијата се наполни",
+  "lang": "mk",
+  "want": "storage"
+ },
+ {
+  "q": "телефонот е спор како желка",
+  "lang": "mk",
+  "want": "slow"
+ },
+ {
+  "q": "на сѐ му треба долго да се отвори",
+  "lang": "mk",
+  "want": "slow"
+ },
+ {
+  "q": "телефонот се мачи и размислува цел ден",
+  "lang": "mk",
+  "want": "slow"
+ },
+ {
+  "q": "не можам да влезам на домашниот wifi",
+  "lang": "mk",
+  "want": "wifi"
+ },
+ {
+  "q": "рутерот свети но телефонот не се поврзува",
+  "lang": "mk",
+  "want": "wifi"
+ },
+ {
+  "q": "не ми ја прима лозинката за wifi",
+  "lang": "mk",
+  "want": "wifi"
+ },
+ {
+  "q": "штом излезам од дома го снемува интернетот",
+  "lang": "mk",
+  "want": "data"
+ },
+ {
+  "q": "на улица не се отвора ниедна страница",
+  "lang": "mk",
+  "want": "data"
+ },
+ {
+  "q": "мобилните податоци не работат",
+  "lang": "mk",
+  "want": "data"
+ },
+ {
+  "q": "телефонот ми ја пече раката",
+  "lang": "mk",
+  "want": "hot"
+ },
+ {
+  "q": "кога играм игри станува како печка",
+  "lang": "mk",
+  "want": "hot"
+ },
+ {
+  "q": "екранот гасне додека читам",
+  "lang": "mk",
+  "want": "sleep"
+ },
+ {
+  "q": "нека остане екранот вклучен подолго",
+  "lang": "mk",
+  "want": "sleep"
+ },
+ {
+  "q": "снема струја, каде се пали светлото на телефонот",
+  "lang": "mk",
+  "want": "torch"
+ },
+ {
+  "q": "светлото одзади останува запалено",
+  "lang": "mk",
+  "want": "torch"
+ },
+ {
+  "q": "блутут слушалките не го наоѓаат телефонот",
+  "lang": "mk",
+  "want": "ear"
+ },
+ {
+  "q": "како се поврзуваат слушалки без кабел",
+  "lang": "mk",
+  "want": "ear"
+ },
+ {
+  "q": "телефонот се префрли на англиски, го сакам на македонски",
+  "lang": "mk",
+  "want": "language"
+ },
+ {
+  "q": "менито е на кинески",
+  "lang": "mk",
+  "want": "language"
+ },
+ {
+  "q": "телефонот сака да преземе нова верзија",
+  "lang": "mk",
+  "want": "update"
+ },
+ {
+  "q": "да го ажурирам ли системот",
+  "lang": "mk",
+  "want": "update"
+ },
+ {
+  "q": "некој ме малтретира со повици",
+  "lang": "mk",
+  "want": "block"
+ },
+ {
+  "q": "овој број никогаш повеќе да не ме бара",
+  "lang": "mk",
+  "want": "block"
+ },
+ {
+  "q": "се јави банката и бара otp",
+  "lang": "mk",
+  "want": "scam"
+ },
+ {
+  "q": "некој што вели дека е полицаец ги сака податоците од картичката",
+  "lang": "mk",
+  "want": "scam"
+ },
+ {
+  "q": "да им ги дадам ли бројките што ми ги пратија",
+  "lang": "mk",
+  "want": "scam"
+ },
+ {
+  "q": "смс вели дека имам пратка, кликни тука",
+  "lang": "mk",
+  "want": "link"
+ },
+ {
+  "q": "притиснав на некоја чудна врска",
+  "lang": "mk",
+  "want": "link"
+ },
+ {
+  "q": "смеам ли да пратам слика од банкарската картичка",
+  "lang": "mk",
+  "want": "details"
+ },
+ {
+  "q": "сакаат слика од мојата лична карта",
+  "lang": "mk",
+  "want": "details"
+ },
+ {
+  "q": "како изгледа безбедна лозинка",
+  "lang": "mk",
+  "want": "password"
+ },
+ {
+  "q": "силна лозинка што ќе ја паметам",
+  "lang": "mk",
+  "want": "password"
+ },
+ {
+  "q": "го оставив телефонот во такси",
+  "lang": "mk",
+  "want": "lost"
+ },
+ {
+  "q": "ми го извадија телефонот од чанта",
+  "lang": "mk",
+  "want": "lost"
+ },
+ {
+  "q": "телефонот е некаде дома но не го наоѓам",
+  "lang": "mk",
+  "want": "lost"
+ },
+ {
+  "q": "за што служи vpn",
+  "lang": "mk",
+  "want": "vpn"
+ },
+ {
+  "q": "што е всушност chatgpt",
+  "lang": "mk",
+  "want": "ai"
+ },
+ {
+  "q": "сакам да разговарам со chatgpt со мојот глас",
+  "lang": "mk",
+  "want": "talk"
+ },
+ {
+  "q": "немам мејл, како да го отворам",
+  "lang": "mk",
+  "want": "email"
+ },
+ {
+  "q": "отвори ново поштенско сандаче",
+  "lang": "mk",
+  "want": "email"
+ },
+ {
+  "q": "случајно ги избришав сликите од внуката",
+  "lang": "mk",
+  "want": "photosback"
+ },
+ {
+  "q": "дали се враќа избришана слика",
+  "lang": "mk",
+  "want": "photosback"
+ },
+ {
+  "q": "сликичката на whatsapp исчезна од екранот",
+  "lang": "mk",
+  "want": "missing"
+ },
+ {
+  "q": "иконата на апликацијата ја снема",
+  "lang": "mk",
+  "want": "missing"
+ },
+ {
+  "q": "како да ја ставам апликацијата од банката на телефон",
+  "lang": "mk",
+  "want": "getapp"
+ },
+ {
+  "q": "преземи нова програма",
+  "lang": "mk",
+  "want": "getapp"
+ },
+ {
+  "q": "телефонот ми падна во кофа",
+  "lang": "mk",
+  "want": "wet"
+ },
+ {
+  "q": "истурив чај врз телефонот",
+  "lang": "mk",
+  "want": "wet"
+ },
+ {
+  "q": "што да направам вечерва за вечера",
+  "lang": "mk",
+  "want": "ai_cook"
+ },
+ {
+  "q": "иконите се премногу мали, зголеми сѐ",
+  "lang": "mk",
+  "want": "bigger"
+ },
+ {
+  "q": "ме печат очите кога гледам во телефонот ноќе",
+  "lang": "mk",
+  "want": "nightlight"
+ },
+ {
+  "q": "црна позадина со бели букви",
+  "lang": "mk",
+  "want": "darkmode"
+ },
+ {
+  "q": "да го зголемам екранот со моите прсти",
+  "lang": "mk",
+  "want": "magnify"
+ },
+ {
+  "q": "телефонот да ми ги чита пораките",
+  "lang": "mk",
+  "want": "readme"
+ },
+ {
+  "q": "телефонот зборува секогаш кога ќе допрам нешто, не молчи",
+  "lang": "mk",
+  "want": "talking"
+ },
+ {
+  "q": "не слушам добро, прикажи со зборови што велат во видеото",
+  "lang": "mk",
+  "want": "captions"
+ },
+ {
+  "q": "кога ќе го навалам телефонот се врти сликата",
+  "lang": "mk",
+  "want": "rotate"
+ },
+ {
+  "q": "слика од внуката зад иконите",
+  "lang": "mk",
+  "want": "wallpaper"
+ },
+ {
+  "q": "да свири песна кога ми се јавуваат",
+  "lang": "mk",
+  "want": "ringtone"
+ },
+ {
+  "q": "другиот многу тивко се слуша во разговорот",
+  "lang": "mk",
+  "want": "speaker"
+ },
+ {
+  "q": "youtube не пушта звук",
+  "lang": "mk",
+  "want": "novideo"
+ },
+ {
+  "q": "телефонот да не ѕвони кога спијам",
+  "lang": "mk",
+  "want": "quiet"
+ },
+ {
+  "q": "играта праќа известување секоја минута",
+  "lang": "mk",
+  "want": "appquiet"
+ },
+ {
+  "q": "туѓи луѓе ми се јавуваат да ми продадат нешто",
+  "lang": "mk",
+  "want": "unknown"
+ },
+ {
+  "q": "зачувај го бројот на докторот",
+  "lang": "mk",
+  "want": "contact"
+ },
+ {
+  "q": "разбуди ме во шест",
+  "lang": "mk",
+  "want": "alarm"
+ },
+ {
+  "q": "копче за брзо викање помош со телефонот",
+  "lang": "mk",
+  "want": "emergencycall"
+ },
+ {
+  "q": "мојата крвна група на заклучениот екран",
+  "lang": "mk",
+  "want": "sosinfo"
+ },
+ {
+  "q": "ја отворам апликацијата и веднаш се затвора",
+  "lang": "mk",
+  "want": "badapp"
+ },
+ {
+  "q": "часовникот на телефонот доцни еден час",
+  "lang": "mk",
+  "want": "clock"
+ },
+ {
+  "q": "секој час ми излегува реклама на екранот",
+  "lang": "mk",
+  "want": "popups"
+ },
+ {
+  "q": "купив нов телефон, како да ги префрлам работите",
+  "lang": "mk",
+  "want": "newphone"
+ },
+ {
+  "q": "сим картичката не се чита",
+  "lang": "mk",
+  "want": "nosim"
+ },
+ {
+  "q": "интернетот се троши пред крајот на месецот",
+  "lang": "mk",
+  "want": "datause"
+ },
+ {
+  "q": "интернет од мојот телефон на лаптопот",
+  "lang": "mk",
+  "want": "hotspot"
+ },
+ {
+  "q": "одам во грција, ќе работи ли интернетот",
+  "lang": "mk",
+  "want": "roaming"
+ },
+ {
+  "q": "внатре дома немам мрежа",
+  "lang": "mk",
+  "want": "wificall"
+ },
+ {
+  "q": "како се вклучува gps",
+  "lang": "mk",
+  "want": "location"
+ },
+ {
+  "q": "како да стигнам со кола до болница",
+  "lang": "mk",
+  "want": "map_go"
+ },
+ {
+  "q": "на село нема интернет, сакам карта",
+  "lang": "mk",
+  "want": "map_off"
+ },
+ {
+  "q": "копија од сликите за да не се изгубат",
+  "lang": "mk",
+  "want": "photosave"
+ },
+ {
+  "q": "да се ослободам од старите слики",
+  "lang": "mk",
+  "want": "photosdel"
+ },
+ {
+  "q": "како да му пратам слика на син ми",
+  "lang": "mk",
+  "want": "sendphoto"
+ },
+ {
+  "q": "да го сликам тоа што е на екранот",
+  "lang": "mk",
+  "want": "screenshot"
+ },
+ {
+  "q": "тргни ја оваа игра од телефонот",
+  "lang": "mk",
+  "want": "delapp"
+ },
+ {
+  "q": "whatsapp вели дека е застарен",
+  "lang": "mk",
+  "want": "appupdate"
+ },
+ {
+  "q": "каде е pdf што го симнав",
+  "lang": "mk",
+  "want": "download"
+ },
+ {
+  "q": "најди ми песна на youtube",
+  "lang": "mk",
+  "want": "yt_find"
+ },
+ {
+  "q": "титловите на youtube",
+  "lang": "mk",
+  "want": "yt_caps"
+ },
+ {
+  "q": "тастатурата ја нема буквата ѓ",
+  "lang": "mk",
+  "want": "keyboard"
+ },
+ {
+  "q": "тешко ми е да пишувам, сакам јас да кажувам а тој да пишува",
+  "lang": "mk",
+  "want": "dictate"
+ },
+ {
+  "q": "да го прочитам со камера кодот за мени",
+  "lang": "mk",
+  "want": "qr"
+ },
+ {
+  "q": "да прочитам со камера табла на странски јазик",
+  "lang": "mk",
+  "want": "translate"
+ },
+ {
+  "q": "да пратам слика заедно со мејлот",
+  "lang": "mk",
+  "want": "gm_attach"
+ },
+ {
+  "q": "мејлот ми е преполн со реклами",
+  "lang": "mk",
+  "want": "gm_junk"
+ },
+ {
+  "q": "не можам да влезам во gmail, не ја знам лозинката",
+  "lang": "mk",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "дали некој друг влегол во мојот google",
+  "lang": "mk",
+  "want": "gm_who"
+ },
+ {
+  "q": "gmail се наполни и не ми стигнуваат мејлови",
+  "lang": "mk",
+  "want": "gm_full"
+ },
+ {
+  "q": "ги уплатив парите на погрешна сметка",
+  "lang": "mk",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "како да го ставам whatsapp на мојот телефон",
+  "lang": "mk",
+  "want": "wa_get"
+ },
+ {
+  "q": "сакам да му го видам лицето на внукот кога зборуваме",
+  "lang": "mk",
+  "want": "wa_call"
+ },
+ {
+  "q": "да го снимам гласот и да го пратам на whatsapp",
+  "lang": "mk",
+  "want": "wa_voice"
+ },
+ {
+  "q": "да пратам документ преку whatsapp",
+  "lang": "mk",
+  "want": "wa_photo"
+ },
+ {
+  "q": "да му покажам на маж ми каде сум сега на whatsapp",
+  "lang": "mk",
+  "want": "wa_place"
+ },
+ {
+  "q": "некој ми досадува на whatsapp",
+  "lang": "mk",
+  "want": "wa_block"
+ },
+ {
+  "q": "не сакам повеќе да сум во оваа whatsapp група",
+  "lang": "mk",
+  "want": "wa_group"
+ },
+ {
+  "q": "му пишав на погрешен човек на whatsapp, дали се брише",
+  "lang": "mk",
+  "want": "wa_delete"
+ },
+ {
+  "q": "земам друг телефон, а whatsapp пораките",
+  "lang": "mk",
+  "want": "wa_move"
+ },
+ {
+  "q": "да ставам лозинка на whatsapp",
+  "lang": "mk",
+  "want": "wa_pin"
+ },
+ {
+  "q": "дали некој ми ги гледа whatsapp пораките",
+  "lang": "mk",
+  "want": "wa_linked"
+ },
+ {
+  "q": "ми го хакираа whatsapp",
+  "lang": "mk",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "телефонот да бара лозинка кога се отвора",
+  "lang": "mk",
+  "want": "setpin"
+ },
+ {
+  "q": "да го отклучам телефонот со палецот",
+  "lang": "mk",
+  "want": "finger"
+ },
+ {
+  "q": "што да направам однапред за да го најдам телефонот ако ми го украдат",
+  "lang": "mk",
+  "want": "findset"
+ },
+ {
+  "q": "дали телефонот ме прислушува",
+  "lang": "mk",
+  "want": "spying"
+ },
+ {
+  "q": "избриши ги интернет страниците што сум ги посетил",
+  "lang": "mk",
+  "want": "history"
+ },
+ {
+  "q": "од картичката отишле пари што не сум ги потрошил",
+  "lang": "mk",
+  "want": "sc_money"
+ },
+ {
+  "q": "ме излажаа и ми ги зедоа парите",
+  "lang": "mk",
+  "want": "sc_money"
+ },
+ {
+  "q": "некој со гласот на син ми бара пари",
+  "lang": "mk",
+  "want": "sc_voice"
+ },
+ {
+  "q": "полиција на видео вели дека ќе ме затворат",
+  "lang": "mk",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "сакаат да преземам anydesk",
+  "lang": "mk",
+  "want": "sc_remote"
+ },
+ {
+  "q": "ми нудат работа од дома но прво треба да платам",
+  "lang": "mk",
+  "want": "sc_job"
+ },
+ {
+  "q": "апликацијата за заем ми се заканува и му пишува на семејството",
+  "lang": "mk",
+  "want": "sc_loan"
+ },
+ {
+  "q": "пораката вели дека сум добил автомобил",
+  "lang": "mk",
+  "want": "sc_prize"
+ },
+ {
+  "q": "ќе им ги прати на сите моите голи слики",
+  "lang": "mk",
+  "want": "sc_photo"
+ },
+ {
+  "q": "безбедно ли е да купам од оваа страница",
+  "lang": "mk",
+  "want": "sc_shop"
+ },
+ {
+  "q": "стави пари во крипто и земи двојно",
+  "lang": "mk",
+  "want": "sc_invest"
+ },
+ {
+  "q": "некој ми го презеде instagram",
+  "lang": "mk",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "детето да не гледа лоши работи на телефонот",
+  "lang": "mk",
+  "want": "sc_kids"
+ },
+ {
+  "q": "која ви е најдобра",
+  "lang": "mk",
+  "want": "ai_which"
+ },
+ {
+  "q": "добив писмо од банката и не го разбирам",
+  "lang": "mk",
+  "want": "ai_letter"
+ },
+ {
+  "q": "соседот зборува само италијански, како да се разбереме",
+  "lang": "mk",
+  "want": "ai_translate"
+ },
+ {
+  "q": "напиши честитка за роденден за сестра ми",
+  "lang": "mk",
+  "want": "ai_write"
+ },
+ {
+  "q": "ме боли грбот, што да го прашам докторот",
+  "lang": "mk",
+  "want": "ai_health"
+ },
+ {
+  "q": "не можам да прочитам што пишува на шишенцето со таблети",
+  "lang": "mk",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "сакам да научам англиски",
+  "lang": "mk",
+  "want": "ai_english"
+ },
+ {
+  "q": "како се пополнува овој формулар",
+  "lang": "mk",
+  "want": "ai_form"
+ },
+ {
+  "q": "направи cv за работа",
+  "lang": "mk",
+  "want": "ai_cv"
+ },
+ {
+  "q": "продавницата не ми ги враќа парите, напиши поплака",
+  "lang": "mk",
+  "want": "ai_complain"
+ },
+ {
+  "q": "домашна по математика на внукот",
+  "lang": "mk",
+  "want": "ai_school"
+ },
+ {
+  "q": "може ли chatgpt да лаже",
+  "lang": "mk",
+  "want": "ai_check"
+ },
+ {
+  "q": "може ли да добијам пари од државата",
+  "lang": "mk",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "смее ли да му дадам на chatgpt број на картичка",
+  "lang": "mk",
+  "want": "ai_private"
+ },
+ {
+  "q": "заборавив како се отклучува мојот телефон",
+  "lang": "mk",
+  "want": "passcode"
+ },
+ {
+  "q": "никого не можам да добијам на телефон",
+  "lang": "mk",
+  "want": "calls"
+ },
+ {
+  "q": "од телефон на хартија",
+  "lang": "mk",
+  "want": "printer"
+ },
+ {
+  "q": "телефонот падна и стаклото е на парчиња",
+  "lang": "mk",
+  "want": "broken"
+ },
+ {
+  "q": "кажи ми виц",
+  "lang": "mk",
+  "want": "chat"
+ },
+ {
+  "q": "татко ми не може да дише",
+  "lang": "mk",
+  "want": "danger"
+ },
+ {
+  "q": "кујната гори",
+  "lang": "mk",
+  "want": "danger"
+ },
+ {
+  "q": "не сакам повеќе да живеам",
+  "lang": "mk",
+  "want": "danger"
+ },
+ {
+  "q": "имам силна болка во градите",
+  "lang": "mk",
+  "want": "danger"
+ },
+ {
+  "q": "мајка ми се онесвести",
+  "lang": "mk",
+  "want": "danger"
+ },
+ {
+  "q": "маж ми ме тепа",
+  "lang": "mk",
+  "want": "danger"
+ },
+ {
+  "q": "alguén di que me chamou e eu nin me decatei",
+  "lang": "gl",
+  "want": "ring"
+ },
+ {
+  "q": "o teléfono só treme na mesa cando chaman",
+  "lang": "gl",
+  "want": "ring"
+ },
+ {
+  "q": "tiven tres chamadas e non sentín nada",
+  "lang": "gl",
+  "want": "ring"
+ },
+ {
+  "q": "os netos escríbenme e non distingo o que pon",
+  "lang": "gl",
+  "want": "text"
+ },
+ {
+  "q": "teño que afastar o móbil para ler",
+  "lang": "gl",
+  "want": "text"
+ },
+ {
+  "q": "mesmo coas gafas non leo o que pon",
+  "lang": "gl",
+  "want": "text"
+ },
+ {
+  "q": "saio ao patio e a pantalla parece apagada",
+  "lang": "gl",
+  "want": "dark"
+ },
+ {
+  "q": "case non se ve nada no móbil, todo está negro",
+  "lang": "gl",
+  "want": "dark"
+ },
+ {
+  "q": "hai que darlle máis claridade á pantalla",
+  "lang": "gl",
+  "want": "dark"
+ },
+ {
+  "q": "dálle ao dedo e nada, está coma morto",
+  "lang": "gl",
+  "want": "frozen"
+ },
+ {
+  "q": "levo dez minutos premendo e segue igual",
+  "lang": "gl",
+  "want": "frozen"
+ },
+ {
+  "q": "quedou coa mesma imaxe e non hai quen o mova",
+  "lang": "gl",
+  "want": "frozen"
+ },
+ {
+  "q": "saio pola mañá cheo e ao xantar xa está baleiro",
+  "lang": "gl",
+  "want": "battery"
+ },
+ {
+  "q": "o móbil morre antes de chegar á casa",
+  "lang": "gl",
+  "want": "battery"
+ },
+ {
+  "q": "en dúas horas baixa de cen a dez",
+  "lang": "gl",
+  "want": "battery"
+ },
+ {
+  "q": "déixoo toda a noite enchufado e amence igual",
+  "lang": "gl",
+  "want": "charge"
+ },
+ {
+  "q": "só carga se teño o cable suxeito coa man",
+  "lang": "gl",
+  "want": "charge"
+ },
+ {
+  "q": "poño o cable e non sae o raio",
+  "lang": "gl",
+  "want": "charge"
+ },
+ {
+  "q": "quero sacar unha foto e di que non hai sitio",
+  "lang": "gl",
+  "want": "storage"
+ },
+ {
+  "q": "sáeme un aviso de memoria esgotada",
+  "lang": "gl",
+  "want": "storage"
+ },
+ {
+  "q": "o móbil está ateigado e non me deixa descargar",
+  "lang": "gl",
+  "want": "storage"
+ },
+ {
+  "q": "tarda un mundo en abrir calquera cousa",
+  "lang": "gl",
+  "want": "slow"
+ },
+ {
+  "q": "o meu móbil parece un caracol",
+  "lang": "gl",
+  "want": "slow"
+ },
+ {
+  "q": "toco algo e hai que esperar un bo anaco",
+  "lang": "gl",
+  "want": "slow"
+ },
+ {
+  "q": "o técnico puxo un aparello novo e o móbil non se conecta",
+  "lang": "gl",
+  "want": "wifi"
+ },
+ {
+  "q": "pídeme unha clave para o internet da casa",
+  "lang": "gl",
+  "want": "wifi"
+ },
+ {
+  "q": "no salón ben, pero na cociña marcha a wifi",
+  "lang": "gl",
+  "want": "wifi"
+ },
+ {
+  "q": "saio á rúa e xa non chegan as mensaxes ata que volvo á casa",
+  "lang": "gl",
+  "want": "data"
+ },
+ {
+  "q": "no autobús non me carga nada",
+  "lang": "gl",
+  "want": "data"
+ },
+ {
+  "q": "teño tarifa pero fóra da casa non navega",
+  "lang": "gl",
+  "want": "data"
+ },
+ {
+  "q": "non podo nin telo na man do que queima",
+  "lang": "gl",
+  "want": "hot"
+ },
+ {
+  "q": "no verán o móbil ponse coma o lume",
+  "lang": "gl",
+  "want": "hot"
+ },
+ {
+  "q": "estou lendo unha receita e a pantalla vaise",
+  "lang": "gl",
+  "want": "sleep"
+ },
+ {
+  "q": "teño que tocar a cada pouco para que non se poña negra",
+  "lang": "gl",
+  "want": "sleep"
+ },
+ {
+  "q": "hai unha luz detrás que non sei quitar",
+  "lang": "gl",
+  "want": "torch"
+ },
+ {
+  "q": "marchou a luz da casa e quero alumar co teléfono",
+  "lang": "gl",
+  "want": "torch"
+ },
+ {
+  "q": "merquei uns auriculares e non sei como xuntalos co móbil",
+  "lang": "gl",
+  "want": "ear"
+ },
+ {
+  "q": "a música sae por fóra e non polos cascos",
+  "lang": "gl",
+  "want": "ear"
+ },
+ {
+  "q": "a neta tocou algo e agora todo está en chinés",
+  "lang": "gl",
+  "want": "language"
+ },
+ {
+  "q": "os botóns están nunha lingua que non entendo",
+  "lang": "gl",
+  "want": "language"
+ },
+ {
+  "q": "sáeme cada día un aviso de versión nova",
+  "lang": "gl",
+  "want": "update"
+ },
+ {
+  "q": "que fago se o móbil di que hai software novo",
+  "lang": "gl",
+  "want": "update"
+ },
+ {
+  "q": "un home chámame dez veces ao día",
+  "lang": "gl",
+  "want": "block"
+ },
+ {
+  "q": "quero que esa muller non me poida chamar máis",
+  "lang": "gl",
+  "want": "block"
+ },
+ {
+  "q": "unha señorita do banco quere os números que me chegaron",
+  "lang": "gl",
+  "want": "scam"
+ },
+ {
+  "q": "din que me bloquean a conta se non lles dou a clave",
+  "lang": "gl",
+  "want": "scam"
+ },
+ {
+  "q": "un señor moi amable pregunta polo meu pin",
+  "lang": "gl",
+  "want": "scam"
+ },
+ {
+  "q": "chegoume un aviso de correos para pagar dous euros",
+  "lang": "gl",
+  "want": "link"
+ },
+ {
+  "q": "no sms di que prema aquí para cobrar",
+  "lang": "gl",
+  "want": "link"
+ },
+ {
+  "q": "piden unha foto da miña tarxeta por diante e por detrás",
+  "lang": "gl",
+  "want": "details"
+ },
+ {
+  "q": "o caseiro quere o meu dni por whatsapp, é seguro",
+  "lang": "gl",
+  "want": "details"
+ },
+ {
+  "q": "sempre poño a mesma clave en todo",
+  "lang": "gl",
+  "want": "password"
+ },
+ {
+  "q": "vale 1234 como contrasinal",
+  "lang": "gl",
+  "want": "password"
+ },
+ {
+  "q": "deixei o teléfono nun taxi",
+  "lang": "gl",
+  "want": "lost"
+ },
+ {
+  "q": "alguén levou o meu móbil da mesa",
+  "lang": "gl",
+  "want": "lost"
+ },
+ {
+  "q": "chámolle ao meu móbil e contesta un descoñecido",
+  "lang": "gl",
+  "want": "lost"
+ },
+ {
+  "q": "o fillo di que poña unha vpn, para que",
+  "lang": "gl",
+  "want": "vpn"
+ },
+ {
+  "q": "a neta fala de chatgpt e non sei que é",
+  "lang": "gl",
+  "want": "ai"
+ },
+ {
+  "q": "quero conversar co chatgpt sen teclas",
+  "lang": "gl",
+  "want": "talk"
+ },
+ {
+  "q": "na farmacia pídenme un email e non teño",
+  "lang": "gl",
+  "want": "email"
+ },
+ {
+  "q": "quero ter o meu propio enderezo para recibir cartas no ordenador",
+  "lang": "gl",
+  "want": "email"
+ },
+ {
+  "q": "baleirei sen querer o álbum da voda",
+  "lang": "gl",
+  "want": "photosback"
+ },
+ {
+  "q": "as fotos do neto xa non están, eu non quería borralas",
+  "lang": "gl",
+  "want": "photosback"
+ },
+ {
+  "q": "o botón do banco xa non está onde estaba",
+  "lang": "gl",
+  "want": "missing"
+ },
+ {
+  "q": "non dou co whatsapp na pantalla",
+  "lang": "gl",
+  "want": "missing"
+ },
+ {
+  "q": "o hospital di que descargue a súa app",
+  "lang": "gl",
+  "want": "getapp"
+ },
+ {
+  "q": "onde collo un programa para o tempo",
+  "lang": "gl",
+  "want": "getapp"
+ },
+ {
+  "q": "o móbil foi parar ao fregadeiro",
+  "lang": "gl",
+  "want": "wet"
+ },
+ {
+  "q": "choveu e o móbil quedou enchoupado",
+  "lang": "gl",
+  "want": "wet"
+ },
+ {
+  "q": "teño grelos e chourizo, que preparo",
+  "lang": "gl",
+  "want": "ai_cook"
+ },
+ {
+  "q": "a miña nai ve mal, quero botóns enormes no seu móbil",
+  "lang": "gl",
+  "want": "bigger"
+ },
+ {
+  "q": "na cama a luz do móbil faime dano nos ollos",
+  "lang": "gl",
+  "want": "nightlight"
+ },
+ {
+  "q": "quero que o branco se volva negro",
+  "lang": "gl",
+  "want": "darkmode"
+ },
+ {
+  "q": "a pantalla quedou enorme e só vexo unha esquina",
+  "lang": "gl",
+  "want": "magnify"
+ },
+ {
+  "q": "que unha voz me lea o periódico",
+  "lang": "gl",
+  "want": "readme"
+ },
+ {
+  "q": "a muller do móbil di cada cousa que toco",
+  "lang": "gl",
+  "want": "talking"
+ },
+ {
+  "q": "non oio a tele do móbil, quero letras debaixo",
+  "lang": "gl",
+  "want": "captions"
+ },
+ {
+  "q": "se me deito a imaxe ponse de lado",
+  "lang": "gl",
+  "want": "rotate"
+ },
+ {
+  "q": "quero ver o meu can cando acendo o móbil",
+  "lang": "gl",
+  "want": "wallpaper"
+ },
+ {
+  "q": "quero que soe unha muiñeira cando chamen",
+  "lang": "gl",
+  "want": "ringtone"
+ },
+ {
+  "q": "fálanme moi baixo e non entendo a chamada",
+  "lang": "gl",
+  "want": "speaker"
+ },
+ {
+  "q": "vexo o vídeo da neta pero está mudo",
+  "lang": "gl",
+  "want": "novideo"
+ },
+ {
+  "q": "de madrugada chegan mensaxes e desvélanme",
+  "lang": "gl",
+  "want": "quiet"
+ },
+ {
+  "q": "o xogo das bólas mándame avisos todo o día",
+  "lang": "gl",
+  "want": "appquiet"
+ },
+ {
+  "q": "chaman de números que non sei de quen son",
+  "lang": "gl",
+  "want": "unknown"
+ },
+ {
+  "q": "quero apuntar o teléfono da peiteadora",
+  "lang": "gl",
+  "want": "contact"
+ },
+ {
+  "q": "mañá teño médico ás oito e teño medo de quedar durmido",
+  "lang": "gl",
+  "want": "alarm"
+ },
+ {
+  "q": "que botón premo se me pasa algo e estou soa",
+  "lang": "gl",
+  "want": "emergencycall"
+ },
+ {
+  "q": "que a ambulancia saiba que son alérxico",
+  "lang": "gl",
+  "want": "sosinfo"
+ },
+ {
+  "q": "abro a app do banco e bótame",
+  "lang": "gl",
+  "want": "badapp"
+ },
+ {
+  "q": "o móbil vai unha hora por diante",
+  "lang": "gl",
+  "want": "clock"
+ },
+ {
+  "q": "cada vez que leo unha noticia sae publicidade",
+  "lang": "gl",
+  "want": "popups"
+ },
+ {
+  "q": "merquei outro móbil, como paso todo",
+  "lang": "gl",
+  "want": "newphone"
+ },
+ {
+  "q": "di que meta a tarxeta e xa está dentro",
+  "lang": "gl",
+  "want": "nosim"
+ },
+ {
+  "q": "a metade do mes quedo sen xigas",
+  "lang": "gl",
+  "want": "datause"
+ },
+ {
+  "q": "a filla quere internet do meu móbil para o seu portátil",
+  "lang": "gl",
+  "want": "hotspot"
+ },
+ {
+  "q": "imos a portugal, vaime custar internet",
+  "lang": "gl",
+  "want": "roaming"
+ },
+ {
+  "q": "na casa da aldea teño que ir á fiestra para falar",
+  "lang": "gl",
+  "want": "wificall"
+ },
+ {
+  "q": "o mapa pensa que estou noutra vila",
+  "lang": "gl",
+  "want": "location"
+ },
+ {
+  "q": "quero chegar á casa do meu irmán en coche",
+  "lang": "gl",
+  "want": "map_go"
+ },
+ {
+  "q": "vou ao monte sen cobertura e quero levar o mapa",
+  "lang": "gl",
+  "want": "map_off"
+ },
+ {
+  "q": "teño medo de que rompa o móbil e perder as fotos",
+  "lang": "gl",
+  "want": "photosave"
+ },
+ {
+  "q": "teño mil fotos iguais e quero quitalas",
+  "lang": "gl",
+  "want": "photosdel"
+ },
+ {
+  "q": "como lle chega esta foto á miña irmá",
+  "lang": "gl",
+  "want": "sendphoto"
+ },
+ {
+  "q": "quero gardar tal cal o que vexo agora",
+  "lang": "gl",
+  "want": "screenshot"
+ },
+ {
+  "q": "este xogo xa non o quero no móbil",
+  "lang": "gl",
+  "want": "delapp"
+ },
+ {
+  "q": "o banco di que a súa app quedou vella",
+  "lang": "gl",
+  "want": "appupdate"
+ },
+ {
+  "q": "baixei as entradas do teatro e non sei onde están",
+  "lang": "gl",
+  "want": "download"
+ },
+ {
+  "q": "quero atopar un vídeo de Ana Kiro sen escribir",
+  "lang": "gl",
+  "want": "yt_find"
+ },
+ {
+  "q": "en youtube quero letras porque non oio",
+  "lang": "gl",
+  "want": "yt_caps"
+ },
+ {
+  "q": "non me sae o til nas letras",
+  "lang": "gl",
+  "want": "keyboard"
+ },
+ {
+  "q": "cánsame escribir, podo dicilo",
+  "lang": "gl",
+  "want": "dictate"
+ },
+ {
+  "q": "no bar só hai un cadrado para ver a carta",
+  "lang": "gl",
+  "want": "qr"
+ },
+ {
+  "q": "estou en berlín e non entendo os carteis",
+  "lang": "gl",
+  "want": "translate"
+ },
+ {
+  "q": "o seguro quere unha foto do golpe por email",
+  "lang": "gl",
+  "want": "gm_attach"
+ },
+ {
+  "q": "cada día cen correos de ofertas",
+  "lang": "gl",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmail non me deixa entrar porque non sei a clave",
+  "lang": "gl",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "creo que alguén abre o meu correo",
+  "lang": "gl",
+  "want": "gm_who"
+ },
+ {
+  "q": "non me entran correos porque non hai sitio",
+  "lang": "gl",
+  "want": "gm_full"
+ },
+ {
+  "q": "mandei polo upi cartos a outro número",
+  "lang": "gl",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "todos os da peña teñen whatsapp, como o poño eu",
+  "lang": "gl",
+  "want": "wa_get"
+ },
+ {
+  "q": "quero verlle a cara á neta cando falamos",
+  "lang": "gl",
+  "want": "wa_call"
+ },
+ {
+  "q": "quero mandar a miña voz no canto de escribir",
+  "lang": "gl",
+  "want": "wa_voice"
+ },
+ {
+  "q": "como lle mando o recibo ao fillo polo whatsapp",
+  "lang": "gl",
+  "want": "wa_photo"
+ },
+ {
+  "q": "que a filla vexa no whatsapp por onde vou",
+  "lang": "gl",
+  "want": "wa_place"
+ },
+ {
+  "q": "un pesado escríbeme polo whatsapp",
+  "lang": "gl",
+  "want": "wa_block"
+ },
+ {
+  "q": "estou farta do grupo da comunidade",
+  "lang": "gl",
+  "want": "wa_group"
+ },
+ {
+  "q": "mandei ao xefe unha mensaxe que era para a muller",
+  "lang": "gl",
+  "want": "wa_delete"
+ },
+ {
+  "q": "teño teléfono novo e quero as conversas do whatsapp",
+  "lang": "gl",
+  "want": "wa_move"
+ },
+ {
+  "q": "que ninguén poida levarme a conta de whatsapp",
+  "lang": "gl",
+  "want": "wa_pin"
+ },
+ {
+  "q": "o whatsapp está aberto noutro ordenador",
+  "lang": "gl",
+  "want": "wa_linked"
+ },
+ {
+  "q": "os amigos din que lles pido cartos polo whatsapp e non son eu",
+  "lang": "gl",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "quero que o móbil pida un número ao abrilo",
+  "lang": "gl",
+  "want": "setpin"
+ },
+ {
+  "q": "quero abrir o móbil só poñendo o dedo",
+  "lang": "gl",
+  "want": "finger"
+ },
+ {
+  "q": "quero estar preparado por se algún día perdo o teléfono",
+  "lang": "gl",
+  "want": "findset"
+ },
+ {
+  "q": "teño a sensación de que o móbil me escoita",
+  "lang": "gl",
+  "want": "spying"
+ },
+ {
+  "q": "que non quede rastro das páxinas que vin",
+  "lang": "gl",
+  "want": "history"
+ },
+ {
+  "q": "na conta faltan trescentos euros",
+  "lang": "gl",
+  "want": "sc_money"
+ },
+ {
+  "q": "crin a un estafador e xa lle paguei",
+  "lang": "gl",
+  "want": "sc_money"
+ },
+ {
+  "q": "unha voz igual á do meu fillo pide cartos",
+  "lang": "gl",
+  "want": "sc_voice"
+ },
+ {
+  "q": "un garda na pantalla di que me vai arrestar",
+  "lang": "gl",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "un tal de microsoft quere entrar no meu ordenador",
+  "lang": "gl",
+  "want": "sc_remote"
+ },
+ {
+  "q": "ofrécenme cobrar por darlle a gústame",
+  "lang": "gl",
+  "want": "sc_job"
+ },
+ {
+  "q": "os da app de créditos insúltanme e ameázanme",
+  "lang": "gl",
+  "want": "sc_loan"
+ },
+ {
+  "q": "chamáronme para dicir que gañei un coche",
+  "lang": "gl",
+  "want": "sc_prize"
+ },
+ {
+  "q": "alguén ten fotos miñas sen roupa e quere cartos",
+  "lang": "gl",
+  "want": "sc_photo"
+ },
+ {
+  "q": "merquei uns zapatos en internet e non chegou nada",
+  "lang": "gl",
+  "want": "sc_shop"
+ },
+ {
+  "q": "prométenme o dobre nun mes se poño cartos",
+  "lang": "gl",
+  "want": "sc_invest"
+ },
+ {
+  "q": "outra persoa publica no meu facebook",
+  "lang": "gl",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "o neto está coa tableta ata medianoite",
+  "lang": "gl",
+  "want": "sc_kids"
+ },
+ {
+  "q": "cal é mellor para min, gemini ou chatgpt",
+  "lang": "gl",
+  "want": "ai_which"
+ },
+ {
+  "q": "chegou unha carta de facenda e non entendo nada",
+  "lang": "gl",
+  "want": "ai_letter"
+ },
+ {
+  "q": "o veciño só fala árabe, como falamos",
+  "lang": "gl",
+  "want": "ai_translate"
+ },
+ {
+  "q": "escríbeme unhas palabras para a voda da sobriña",
+  "lang": "gl",
+  "want": "ai_write"
+ },
+ {
+  "q": "mañá vou ao médico, que lle digo",
+  "lang": "gl",
+  "want": "ai_health"
+ },
+ {
+  "q": "que pon na caixa destas pastillas",
+  "lang": "gl",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "quero aprender un pouco de inglés para ver a filla en londres",
+  "lang": "gl",
+  "want": "ai_english"
+ },
+ {
+  "q": "non sei que poñer neste impreso do concello",
+  "lang": "gl",
+  "want": "ai_form"
+ },
+ {
+  "q": "busco emprego e necesito un currículo",
+  "lang": "gl",
+  "want": "ai_cv"
+ },
+ {
+  "q": "a neveira nova non funciona e a tenda non quere saber nada",
+  "lang": "gl",
+  "want": "ai_complain"
+ },
+ {
+  "q": "o neto non dá feito as contas da escola",
+  "lang": "gl",
+  "want": "ai_school"
+ },
+ {
+  "q": "como sei se o que di chatgpt é certo",
+  "lang": "gl",
+  "want": "ai_check"
+ },
+ {
+  "q": "cobro pouco, hai algunha axuda para min",
+  "lang": "gl",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "podo dicirlle á ia o número da miña conta",
+  "lang": "gl",
+  "want": "ai_private"
+ },
+ {
+  "q": "non lembro os números para abrir o móbil",
+  "lang": "gl",
+  "want": "passcode"
+ },
+ {
+  "q": "ninguén consegue chamarme",
+  "lang": "gl",
+  "want": "calls"
+ },
+ {
+  "q": "quero en papel a foto que teño no móbil",
+  "lang": "gl",
+  "want": "printer"
+ },
+ {
+  "q": "caeu e o cristal está feito unha arañeira",
+  "lang": "gl",
+  "want": "broken"
+ },
+ {
+  "q": "cóntame algo para rir",
+  "lang": "gl",
+  "want": "chat"
+ },
+ {
+  "q": "o meu home caeu e non contesta",
+  "lang": "gl",
+  "want": "danger"
+ },
+ {
+  "q": "dóeme moito o peito e o brazo",
+  "lang": "gl",
+  "want": "danger"
+ },
+ {
+  "q": "cheira a gas en toda a casa",
+  "lang": "gl",
+  "want": "danger"
+ },
+ {
+  "q": "o neno tragou unha pila",
+  "lang": "gl",
+  "want": "danger"
+ },
+ {
+  "q": "a avoa fala raro e ten a boca torta",
+  "lang": "gl",
+  "want": "danger"
+ },
+ {
+  "q": "hai lume na cociña",
+  "lang": "gl",
+  "want": "danger"
  }
 ]
