@@ -116,7 +116,10 @@ for (const [size, viewport] of [['laptop', { width: 1280, height: 800 }], ['phon
   assert.ok(!burning.equals(opening), 'the picture at the fire is not the opening picture');
   log('slider');
 
-  // Names on and off.
+  // Names on and off, in a picture the close-up does not cover. A phone starts without them.
+  await page.locator('#scrub').fill('59');
+  if (size === 'phone') await page.check('#names');
+  await page.waitForTimeout(700);
   assert.ok(await page.locator('.tag:visible').count() > 0, 'names show');
   await page.uncheck('#names');
   await page.waitForTimeout(400);

@@ -169,7 +169,7 @@ export const STAGES = [
   { id: 'camp', where: () => 'In Cao Cao’s camp at Wulin', at: () => [-6, -20], from: 81, way: [0, 0], floor: 0, deck: [-200, 200, -200, 200], wind: [-0.25, -0.95], hill: 0.5,
     light: () => ({ sky: 'fire', moon: [0.9, 0.3, -1], key: [0.35, 0.6, -0.9], toward: [-0.2, -1], blaze: 1.25 }),
     eye: [[81, 1.9, 2.0, 8.5, -0.6, 1.9, -6], [87, 1.3, 1.95, 7.2, -0.9, 1.9, -6]],
-    names: () => ({ zhouFleet: null, caoArmy: [-1.4, 4.9, -22] }),
+    names: () => ({ zhouFleet: null, caoArmy: [2.5, 8.2, -22] }),
     draw(k) { camp(k); } },
 
   { id: 'marsh', where: () => 'On the road to Huarong', at: () => [-46, -51], from: 87, way: [0, 0], floor: 0.1, deck: [-200, 200, -200, 200], wind: [-0.5, 0.1], hill: 0.5, still: 1,
