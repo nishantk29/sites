@@ -53,6 +53,7 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <div class="theatre">
 <div class="title"><h1>Agincourt</h1><p>25 October 1415, northern France. The strategy: use the ground.</p></div>
 <div class="stage" id="stage">
+  <picture><source media="(max-width: 599px)" srcset="/openings/agincourt-small.webp"><img class="stage__still" src="/openings/agincourt.webp" alt="" fetchpriority="high"></picture>
   <canvas id="field" tabindex="0" role="img" aria-label="A painted battlefield between two autumn woods, seen from among the men. Archers, knights and horses move through the wet field under their banners. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving picture. The battle is still told here, step by step.</p>

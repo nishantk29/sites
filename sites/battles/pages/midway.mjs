@@ -19,6 +19,7 @@ page({
   <p id="where">On Akagi’s flight deck</p>
 </div></div>
 <div class="stage" id="stage">
+  <picture><source media="(max-width: 599px)" srcset="/openings/midway-small.webp"><img class="stage__still" src="/openings/midway.webp" alt="" fetchpriority="high"></picture>
   <canvas id="field" tabindex="0" role="img" aria-label="A woodblock print that moves. It follows the battle from the decks of the carriers, a gun pit on Midway and the air beside the planes, from before sunrise to night. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving print. The battle is still told here, step by step.</p>
