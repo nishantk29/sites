@@ -1,0 +1,9 @@
+{
+  "id": "R-223",
+  "rule": "Phone Help: 100 to 200 answers for people who struggle with phones or AI apps, every one in every language the site offers",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

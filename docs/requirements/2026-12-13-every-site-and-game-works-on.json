@@ -1,0 +1,9 @@
+{
+  "id": "R-026",
+  "rule": "Every site and game works on phone, tablet and laptop",
+  "source": "owner ask 2026-12-13",
+  "scope": "all",
+  "check": "scripts/smoke-browser.mjs",
+  "status": "manual",
+  "note": "Smoke covers 360, 390, landscape, 768 and 1280 for load and overflow, not for playing; look at each screen."
+}

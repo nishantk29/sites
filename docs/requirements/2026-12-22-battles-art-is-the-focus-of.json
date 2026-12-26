@@ -1,0 +1,9 @@
+{
+  "id": "R-124",
+  "rule": "Battles: art is the focus of the design. Each battle is drawn by the site's own code in the art of its own place and time (Cannae as a Roman floor mosaic) with a headline face to match, and the page says so when a style is later than its battle",
+  "source": "owner ask 2026-12-21",
+  "scope": "sites/battles",
+  "check": "sites/battles/test/e2e/play.mjs",
+  "status": "manual",
+  "note": "A person looks at the screenshots the play-through saves; sites/battles/DESIGN.md records the choices"
+}

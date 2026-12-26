@@ -1,0 +1,9 @@
+{
+  "id": "R-135",
+  "rule": "Power's machine-readable figures (NLR ATB, EIA STEO) are refreshed by a yearly GitHub Action with no model, which validates them and opens a pull request; hand-read sources show a last-checked date",
+  "source": "owner ask 2026-12-21",
+  "scope": "sites/power",
+  "check": "sites/power/test/refresh-data.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

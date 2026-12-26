@@ -1,0 +1,9 @@
+{
+  "id": "R-004",
+  "rule": "Header has a help icon to /help on every game and site",
+  "source": "owner ask 2026-12-10",
+  "scope": "all",
+  "check": "scripts/design-standard.test.mjs",
+  "status": "enforced",
+  "note": "header-links rule."
+}

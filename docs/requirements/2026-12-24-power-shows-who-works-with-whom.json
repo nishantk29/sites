@@ -1,0 +1,9 @@
+{
+  "id": "R-206",
+  "rule": "Power shows who works with whom on the grid, step by step, for a heatwave, a storm, a price rise and a new plant",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/power/test/grid.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

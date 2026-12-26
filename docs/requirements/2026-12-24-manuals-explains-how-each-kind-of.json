@@ -1,0 +1,9 @@
+{
+  "id": "R-205",
+  "rule": "Manuals explains how each kind of device works: one explainer per kind, linked from every model of that kind, in the site's ink style with real sources",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/manuals/test/how.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

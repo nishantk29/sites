@@ -1,0 +1,9 @@
+{
+  "id": "R-134",
+  "rule": "Power has no empty Prices page, no Lazard figures and no atb.nrel.gov link; the calculator has one sources table with a market switcher and units only in column headings",
+  "source": "owner ask 2026-12-21",
+  "scope": "sites/power",
+  "check": "sites/power/test/how-index.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

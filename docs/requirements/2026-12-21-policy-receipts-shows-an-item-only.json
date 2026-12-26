@@ -1,0 +1,9 @@
+{
+  "id": "R-160",
+  "rule": "Policy Receipts shows an item only with a written rule: checked by program with an agreeing check in data/checks.json, or set by hand with a rule that spells out all five statuses, names the deciding record and is dated; nothing held back appears on a page, in data.json or on a share card; people with nothing to show have no page",
+  "source": "owner decision 2026-12-21",
+  "scope": "sites/promise-tracker",
+  "check": "sites/promise-tracker/test/pages.test.js",
+  "status": "enforced",
+  "note": ""
+}

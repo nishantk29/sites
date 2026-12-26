@@ -89,6 +89,10 @@
 .pd-face--wild .pd-art{width:36px;height:30px}
 .pd-face--toll .pd-name,.pd-face--wild .pd-name{font-size:var(--f-fs-small)}
 .pd-badge{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);min-width:32px;padding:var(--f-s1) var(--f-s2);border-radius:var(--f-r-pill);background:#fff;color:#1B1A17;font-size:var(--f-fs-body);font-weight:var(--f-w-black);line-height:1.2}
+/* "or" sits on the seam, so each half keeps to its own edge and the word never covers a name */
+.pd-face--wild .pd-half{justify-content:flex-start}
+.pd-face--wild .pd-half + .pd-half{justify-content:flex-end}
+.pd-face--wild .pd-badge{padding-block:0;font-size:var(--f-fs-small)}
 /* every quarter's colour, side by side: the card that fits anywhere */
 .pd-any{flex:1;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:var(--f-s1);background:linear-gradient(115deg,#A93226 0 10%,#B4501B 0 20%,#8A6420 0 30%,#47702D 0 40%,#14756A 0 50%,#2F7590 0 60%,#2562A0 0 70%,#2B3150 0 80%,#6E3A86 0 90%,#B03A6C 0)}
 .pd-any .pd-name,.pd-any .pd-note{background:#fff;color:#1B1A17;padding:var(--f-s1) var(--f-s2);border-radius:var(--f-r-inset)}
@@ -227,6 +231,8 @@
   .pd-note{line-height:1.05}
   .pd-face--plot,.pd-face--toll,.pd-face--wild{padding:0}
   .pd-face--plot .pd-head{padding:var(--f-s1) 0;gap:0}
+  .pd-face--wild .pd-half{gap:0}
+  .pd-face--wild .pd-half .pd-art{width:26px;height:21px}
   .pd-face--plot .pd-art{width:26px;height:21px}
   .pd-ladder{padding:0}
   .pd-ladder__title{display:none}

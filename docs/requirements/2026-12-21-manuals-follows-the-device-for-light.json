@@ -1,0 +1,9 @@
+{
+  "id": "R-110",
+  "rule": "Manuals follows the device for light and dark; the choice (Automatic, Light, Dark) is on its Settings page, not a header button",
+  "source": "owner ask 2026-12-21",
+  "scope": "all",
+  "check": "sites/manuals/test/worker.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

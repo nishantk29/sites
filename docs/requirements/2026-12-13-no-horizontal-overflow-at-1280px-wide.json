@@ -1,0 +1,9 @@
+{
+  "id": "R-023",
+  "rule": "No horizontal overflow at 1280px wide",
+  "source": "owner ask 2026-12-13",
+  "scope": "all",
+  "check": "scripts/smoke-browser.mjs",
+  "status": "enforced",
+  "note": "Also 360, landscape and 768."
+}

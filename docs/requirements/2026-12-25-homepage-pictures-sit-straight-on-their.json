@@ -1,0 +1,9 @@
+{
+  "id": "R-246",
+  "rule": "Homepage pictures sit straight on their panel's colour: no frame, card edge or filled rectangle",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "scripts/card-art.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

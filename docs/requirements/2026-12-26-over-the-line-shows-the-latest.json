@@ -1,0 +1,9 @@
+{
+  "id": "R-289",
+  "rule": "Over the Line shows the latest round (results, what each did to the title and relegation, the biggest surprise) and a prediction for every match left, each saved before it is played and never changed after",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/over-the-line/test/rounds.test.js",
+  "status": "enforced",
+  "note": ""
+}

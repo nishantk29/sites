@@ -8,14 +8,16 @@
 #  - The label was added to a PR (pull_request_target, labeled): merge if the latest CI run for the PR's current head
 #    commit already finished green, so labelling a green PR merges it without re-running CI. If CI is still running
 #    or red, nothing happens here; the workflow_run path merges it when CI goes green.
-# pull_request_target runs this file as it is on main and never checks out the PR's code, so it is safe for the label path.
+# The label path used pull_request_target until GitHub began blocking that event on public repos by default (every run
+# ended in startup_failure). pull_request needs no setting: its token can write only for a branch in this repo, fork PRs
+# are skipped, and this workflow still never checks out the PR's code.
 name: Automerge
 
 on:
   workflow_run:
     workflows: [CI]
     types: [completed]
-  pull_request_target:
+  pull_request:
     types: [labeled]
 
 permissions:
@@ -31,7 +33,7 @@ jobs:
   merge:
     if: >-
       ${{ (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)
-      || (github.event_name == 'pull_request_target' && github.event.label.name == 'automerge' && github.event.pull_request.head.repo.full_name == github.repository) }}
+      || (github.event_name == 'pull_request' && github.event.label.name == 'automerge' && github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -39,7 +41,7 @@ jobs:
       REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number || github.event.workflow_run.pull_requests[0].number }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
-      VIA_LABEL: ${{ github.event_name == 'pull_request_target' }}
+      VIA_LABEL: ${{ github.event_name == 'pull_request' }}
     steps:
       - name: Merge when labelled, ready, green and unchanged since CI ran
         run: |
