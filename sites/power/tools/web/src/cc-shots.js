@@ -22,7 +22,7 @@ export const SHOTS = {
     label: [['High pressure blades', 'st', [24.6, 2.3, 8]], ['Low pressure blades', 'st', [28.6, 2.8, 8.4]], ['Second generator', 'gen2', [21.6, 2.8, 8]]] },
   cool: { target: [27.9, -0.9, 8.6], az: 0.22, el: 0.13, box: [5, 2.7], cover: 0, apart: 0, flow: 1, focus: ['cond', 'water', 'st', 'base2'],
     label: [['Condenser', 'cond', [27.6, -1.4, 9.1]], ['Cooling water', 'cond', [31.3, -1.6, 8.3]], ['Pump', 'water', [25.4, -1.1, 10]]] },
-  out: { target: [5, 6.4, 2.5], az: -0.8, el: 0.18, box: [30, 11.5], cover: 0, apart: 0, flow: 1, plume: 1, focus: null,
+  out: { target: [3.4, 6.4, 2.5], az: -0.8, el: 0.18, box: [30, 11.5], cover: 0, apart: 0, flow: 1, plume: 1, focus: null,
     tall: { target: [4.6, 5, 3], az: -1.05, el: 0.26, box: [18, 11.5] },
     label: [['First generator', 'gen', [-10, 2.1, 1]], ['Second generator', 'gen2', [20.4, 2.9, 8]]] },
 };

@@ -7,6 +7,7 @@ import { buildingArt, cardArt } from './art.js';
 import { streetArt } from './street.js';
 import { tell } from './story.js';
 import { arrive, moveOn } from './moved.js';
+import { keepFresh } from './fresh.js';
 import { savedGame, resumeAction, backStack, guardLeave, mountMenu, lastSetup, enterStarts } from './play.js';
 import { newGame, apply, legalMoves, actorOf, rentFor, fullColours, roofsOf, surveyCount, loosePlots, InvalidMove } from './engine.js';
 import { computerMoveAsync } from './ai.js';
@@ -84,6 +85,27 @@ function restore() {
   return true;
 }
 function resumeGame() { go(restore() ? 'play' : 'home'); }
+
+// One tap from the front page to a dealt hand: the computer players of last time, or one of them the first time.
+const setups = lastSetup('property-deal');
+function dealQuick() {
+  const last = setups.load();
+  const names = last?.mode === 'bot' && Array.isArray(last.names) ? last.names.filter((n) => typeof n === 'string' && n).slice(0, 4) : [];
+  startGame('bot', names.length ? names : ['Computer 1'], loadSkin());
+}
+
+// Nothing here may end in a button that does nothing. If a screen can't be drawn (a damaged save, a browser that lacks
+// something), say so and offer two ways on. The save stays where it is until new cards are dealt.
+function troubleScreen(err) {
+  console.error(err);
+  if (botTimer) { clearTimeout(botTimer); botTimer = null; }
+  session = null;
+  app.replaceChildren(h('main', { class: 'screen pd-setup', id: 'main' },
+    h('h1', { class: 'pd-h1' }, 'That didn\u2019t open'),
+    h('p', { class: 'f-text', role: 'alert' }, 'Something went wrong with this game. Deal a new one, or load a fresh copy of Rooftops and try again.'),
+    btn('Deal a new game', dealQuick),
+    btn('Load a fresh copy', () => (window.freshCopy ? window.freshCopy() : window.location.reload()), 'secondary')));
+}
 
 // Per-view state that is never saved: the selected card, discard picks, and undo history for this turn.
 function freshUi() {
@@ -167,9 +189,10 @@ const screens = {
       // With a game to resume there are two ways in; the facts step aside so both are on a small phone's first screen.
       facts: resume ? [] : ['2 to 5 players', 'Solo or pass the phone', 'First to raise the roofs'],
       steps: [{ icon: 'draw', text: 'Draw two, play up to three' }, { icon: 'cash', text: 'Bank coins and charge rent' }, { icon: 'house', text: 'Finish quarters for roofs' }],
-      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Start a game', act: 'setup' },
-      secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
+      primary: resume ? { label: 'Resume game', act: 'resume', detail: at } : { label: 'Play the computer', act: 'quick' },
+      secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'Pass the phone, or change level', act: 'setup' }, { label: 'How to play', href: '/help' }],
     }), 'text/html').body.firstElementChild);
+    main.querySelector('[data-act="quick"]')?.addEventListener('click', dealQuick);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);
     return main;
@@ -178,9 +201,8 @@ const screens = {
   setup: () => {
     // Opens as last time (mode, seats, names). Seats are four chips, not a select; names and skin are optional and tucked
     // away, so a returning player goes Start, Deal: two taps, and Deal is on screen without scrolling.
-    const setups = lastSetup('property-deal');
     const last = setups.load();
-    let mode = last && (last.mode === 'bot' || last.mode === 'pass') ? last.mode : 'pass';
+    let mode = last && (last.mode === 'bot' || last.mode === 'pass') ? last.mode : 'bot';
     let seats = last && [2, 3, 4, 5].includes(last.seats) ? last.seats : 3;
     const names = h('div', { class: 'pd-names' });
     const count = h('div', { class: 'pd-modes pd-seats', role: 'group', 'aria-labelledby': 'pd-seats-label' });
@@ -448,7 +470,7 @@ function dock(seat, mine) {
   const say = (text, cls = 'pd-dock__hint') => h('p', { class: `f-text ${cls}` }, text);
   const title = (text, ...more) => h('p', { class: 'f-text pd-dock__title', role: 'status' }, text, ...more);
   // the last thing anyone did, not just whose turn it became
-  const last = session.log.findLast((line) => !/(^Your|'s) turn\.$/.test(line));
+  const last = session.log.filter((line) => !/(^Your|'s) turn\.$/.test(line)).pop();
   if (!mine) {
     box.append(title(`${session.names[actorOf(g)]} is playing\u2026`), say(last ?? 'Their move shows here.', 'pd-dock__last'));
     return box;
@@ -474,7 +496,8 @@ function dock(seat, mine) {
     h('div', { class: 'pd-dock__state' }, title(who, pips),
       say(left ? `Tap a card to play it. ${left}\u00a0${left === 1 ? 'play' : 'plays'}\u00a0left.` : 'No plays left. End your turn.')),
     btn('End my turn', () => { session.selected = null; dispatch({ type: 'end' }); })));
-  if (last) box.append(say(last, 'pd-dock__last'));
+  const tip = firstTip(g, seat);
+  if (tip || last) box.append(say(tip ?? last, 'pd-dock__last'));
   const extra = [
     session.history.length ? btn('Undo', undo, 'secondary') : null,
     session.mode === 'pass' ? btn('Hide my cards', () => { session.shownFor = null; session.selected = null; draw(); }, 'secondary') : null,
@@ -482,6 +505,15 @@ function dock(seat, mine) {
   if (extra.length) box.append(h('div', { class: 'pd-options pd-bar__global' }, ...extra));
   if (session.message) box.append(h('p', { class: 'f-text pd-error', role: 'alert' }, session.message));
   return box;
+}
+
+// A new player's first two turns name a card to start with, and why.
+function firstTip(g, seat) {
+  if (g.turns > g.players.length * 2 || g.plays) return null;
+  const { hand } = g.players[seat];
+  const plot = hand.find((c) => c.kind === 'plot');
+  if (plot) return `Try ${nm(plot)}: plots build your town, and full quarters raise roofs.`;
+  return hand.some((c) => c.kind === 'money') ? 'Try a coin card: coins in the bank pay the rent you owe.' : null;
 }
 
 function undo() {
@@ -620,9 +652,11 @@ function resultScreen() {
 function show(name) {
   if (name !== 'play') session = null;
   if (botTimer) { clearTimeout(botTimer); botTimer = null; }
-  if (name === 'play' && !session) restore();
-  if (name === 'play') draw();
-  else app.replaceChildren(screens[name]());
+  try {
+    if (name === 'play' && !session) restore();
+    if (name === 'play') draw();
+    else app.replaceChildren(screens[name]());
+  } catch (err) { troubleScreen(err); }
   window.scrollTo(0, 0);
 }
 function go(name) {
@@ -631,6 +665,9 @@ function go(name) {
 }
 function draw() {
   if (!session) return show('home');
+  try { paint(); } catch (err) { troubleScreen(err); }
+}
+function paint() {
   const bar = h('div', { class: 'f-playbar' });
   const screen = screens.play();
   screen.prepend(bar);
@@ -641,8 +678,10 @@ function draw() {
   scheduleBot();
   const log = app.querySelector('.pd-ticker');
   if (log) log.scrollTop = log.scrollHeight;
-  if (session.shownFor !== session.scrolledFor || session.game.over) window.scrollTo(0, 0);
-  session.scrolledFor = session.shownFor;
+  // a new pair of eyes, or the computers' turn: back to the top, where the other players are
+  const view = `${session.shownFor}:${actorOf(session.game) === viewSeat()}`;
+  if (view !== session.scrolledFor || session.game.over) window.scrollTo(0, 0);
+  session.scrolledFor = view;
   // room at the foot of the page for an open panel, so every card can still be scrolled above it
   const open = app.querySelector('.pd-dock--card');
   const over = open && getComputedStyle(open).position === 'fixed' ? open.offsetHeight : 0;
@@ -666,8 +705,10 @@ function scheduleBot() {
     botTimer = null;
     const game = session.game;
     // The search runs in slices so the page stays responsive; an answer for a position that has moved on is dropped.
-    computerMoveAsync(game, level()).then((m) => {
-      if (!m || !session || session.game !== game) return;
+    // Should the search ever fail, any legal move will do: the game must not stop at "is playing".
+    computerMoveAsync(game, level()).catch(() => null).then((found) => {
+      if (!session || session.game !== game) return;
+      const m = found ?? legalMoves(game)[0];
       try {
         const { lines } = play(m);
         session.log = [...session.log, ...lines].slice(-LOG_KEEP);
@@ -681,8 +722,10 @@ function scheduleBot() {
 }
 
 arrive();
+if (new URLSearchParams(window.location.search).has('retry')) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.hash);
 startMascot();
 show('home');
-moveOn({ idle: () => session === null && stack.depth === 0 });
-
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+document.documentElement.dataset.ready = '1'; // index.html watches for this, and helps when it never comes
+const idle = () => session === null && stack.depth === 0;
+moveOn({ idle });
+try { if ('serviceWorker' in navigator) keepFresh({ registration: navigator.serviceWorker.register('/sw.js'), idle }); } catch { /* refused here: the game plays on without it */ }

@@ -2559,6 +2559,24 @@
     },
     {
       "id": "R-286",
+      "rule": "Power: one menu row under the top bar on phones, and each page's sources in one list at its foot",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/tidy.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-287",
+      "rule": "Power: every drawing is in one style, built from the machine pages' own models",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/tidy.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-288",
       "rule": "Homepage lines break at natural points: no word alone on a last line, and names such as New York stay together",
       "source": "owner ask 2026-12-26",
       "scope": "all",

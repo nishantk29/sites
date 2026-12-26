@@ -5,6 +5,7 @@ import { run } from './stage.js';
 import { makeFlow } from './flow.js';
 import { LOOK, COATED } from './gas.js';
 import { WD, AXIS, BLADE, SPIN, CABLE, buildWind } from './wd-scene.js';
+import { Mesh } from '../../film/src/geom.js';
 import { SHOTS } from './wd-shots.js';
 import { ARROWS } from './wd-arrows.js';
 
@@ -55,8 +56,18 @@ const power = {
   alpha: () => 0.9,
 };
 
+// ?sea=1 is for tools/web/plates.mjs only: the same turbines standing in the sea, for the calculator's offshore wind picture
+const SEA = 96, sea = typeof location !== 'undefined' && new URLSearchParams(location.search).has('sea');
+function atSea() {
+  const water = new Mesh();
+  water.bb(-22, 26, FLOOR - 0.2, FLOOR + 3.4, -44, 13, SEA, 0.3);
+  const all = buildWind().filter((p) => p.part !== 'grid' && p.part !== 'cable'), farm = all.filter((p) => p.part === 'farm');
+  const near = new Set(farm.slice(0, farm.length * 2 / 5)); // the two turbines close enough to stand on the same water
+  return [...all.filter((p) => p.part !== 'farm' || near.has(p)), { part: 'tower', layer: 'core', sector: -1, mesh: water }];
+}
+
 function pieces() {
-  return buildWind().map((p) => {
+  return (sea ? atSea() : buildWind()).map((p) => {
     const d = p.mesh.data(), groups = new Map();
     for (let i = 0; i < d.length; i += 7) { let g = groups.get(d[i + 6]); if (!g) groups.set(d[i + 6], (g = [])); g.push(d[i], d[i + 1], d[i + 2], d[i + 3], d[i + 4], d[i + 5]); }
     return { ...p, mesh: null, groups };
@@ -66,8 +77,9 @@ function pieces() {
 run({
   look: {
     ...LOOK, [WD.BLADE]: [0xe6e4de, 0.04, 0.34], [WD.SHELL]: [0xd5d3cc, 0.08, 0.4], [WD.TOWER]: [0xcfcdc6, 0.1, 0.46],
-    [WD.WHEEL]: [0xc9a86a, 1, 0.3], [WD.PINION]: [0xa9b6c6, 1, 0.24],
+    [WD.WHEEL]: [0xc9a86a, 1, 0.3], [WD.PINION]: [0xa9b6c6, 1, 0.24], ...(sea ? { [SEA]: [0x1b6fb8, 0.1, 0.12] } : {}),
   },
+  ...(sea ? { clear: { [SEA]: 0.5 } } : {}),
   coated: new Set([...COATED, WD.BLADE, WD.SHELL, WD.TOWER]),
   heat: {},
   names: NAMES, stepOf: STEP_OF, shots: SHOTS, arrows: ARROWS, pieces,
