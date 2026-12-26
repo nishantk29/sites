@@ -1,0 +1,9 @@
+{
+  "id": "R-067",
+  "rule": "Read the app's own DESIGN.md before changing its UI",
+  "source": "AGENTS.md (Design rules)",
+  "scope": "all",
+  "check": null,
+  "status": "manual",
+  "note": "Review item."
+}

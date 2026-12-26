@@ -1,0 +1,9 @@
+{
+  "id": "R-105",
+  "rule": "Card games animate every move (deal, draw, play, discard, trick sweep, score tally) through packages/card-table/motion.js: 150-250ms flights, transform and opacity only, a computer's play leaves its seat, nothing moves under reduced motion",
+  "source": "owner ask 2026-12-21",
+  "scope": "all",
+  "check": "packages/card-table/test/motion.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

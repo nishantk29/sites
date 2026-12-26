@@ -1,0 +1,9 @@
+{
+  "id": "R-278",
+  "rule": "Power's front page and its animation are easy to follow for someone new: one picture from plant to house, one light that moves, and one line of words that says what is happening",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/power/test/town.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

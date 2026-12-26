@@ -1,0 +1,9 @@
+{
+  "id": "R-007",
+  "rule": "Every page uses the shared top bar and footer, never its own header or footer",
+  "source": "design standard (Sites)",
+  "scope": "sites",
+  "check": "scripts/site-chrome.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

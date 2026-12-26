@@ -1,0 +1,9 @@
+{
+  "id": "R-204",
+  "rule": "A translated page that no native speaker has read says so, and links to the English",
+  "source": "coordinator relay of owner release ask 2026-12-25",
+  "scope": "all",
+  "check": "sites/battles/test/i18n.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-120",
+  "rule": "Reelmap has no light/dark button in its header: it follows the device, and the manual choice (Automatic, Light, Dark) is on its Settings page, using the shared theme cookie. A settings link sits in the header where the button would be.",
+  "source": "owner ask 2026-12-21",
+  "scope": "sites/reelmap",
+  "check": "scripts/theme-toggle.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

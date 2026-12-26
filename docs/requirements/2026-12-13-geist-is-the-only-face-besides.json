@@ -1,0 +1,9 @@
+{
+  "id": "R-048",
+  "rule": "Geist is the only face besides the footer sign-off",
+  "source": "AGENTS.md (Design rules)",
+  "scope": "games",
+  "check": "scripts/design-standard.test.mjs",
+  "status": "enforced",
+  "note": "own-font rule. Sites may ship their own faces (R-112)."
+}

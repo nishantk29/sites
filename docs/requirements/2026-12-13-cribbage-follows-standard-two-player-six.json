@@ -1,0 +1,9 @@
+{
+  "id": "R-085",
+  "rule": "Cribbage follows standard two-player six-card rules (Pagat): deal 6, discard 2 to the dealer's crib, his heels, the play to 31 with go, last card, fifteens, pairs and runs, the show of hand then crib with fifteens, pairs, runs, flush (crib needs five) and nobs, first to 121 wins at once; counting is automatic (no muggins); the computer is deterministic from its seed and beats a random player in at least 75% of 24 seeded games",
+  "source": "owner ask 2026-12-13 (Cribbage)",
+  "scope": "all",
+  "check": "games/cribbage/test/engine.test.js",
+  "status": "enforced",
+  "note": ""
+}

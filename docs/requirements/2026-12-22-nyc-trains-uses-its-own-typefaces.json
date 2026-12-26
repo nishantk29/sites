@@ -1,0 +1,9 @@
+{
+  "id": "R-115",
+  "rule": "NYC Trains uses its own typefaces, Barlow Semi Condensed for headings and Barlow for text, served from the site; on a laptop the map fills the height with its buttons and key on the map",
+  "source": "owner ask 2026-12-21",
+  "scope": "all",
+  "check": "sites/nyc-trains/test/unit/fonts.test.js",
+  "status": "enforced",
+  "note": ""
+}

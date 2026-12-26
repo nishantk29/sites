@@ -1,0 +1,9 @@
+{
+  "id": "R-282",
+  "rule": "Power: dates, numbers and units never split over two lines, no short last word is left alone, and each part of the site has one colour",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/power/test/tidy.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

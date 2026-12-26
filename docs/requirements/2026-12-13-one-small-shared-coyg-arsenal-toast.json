@@ -1,0 +1,9 @@
+{
+  "id": "R-033",
+  "rule": "One small shared \"coyg\" Arsenal toast script per site",
+  "source": "owner ask 2026-12",
+  "scope": "all",
+  "check": "packages/game-kit/egg.test.js",
+  "status": "enforced",
+  "note": "Covers the module (fires once, case-insensitive). The sites hub build test pins it as the only footer script."
+}

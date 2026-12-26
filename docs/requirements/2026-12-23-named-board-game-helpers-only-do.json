@@ -1,0 +1,9 @@
+{
+  "id": "R-177",
+  "rule": "Named board game helpers only do sums and tracking for owners: no publisher art, card text, rulebook text or logos, and no playable version; each sheet has worked examples",
+  "source": "owner ask 2026-12-23",
+  "scope": "all",
+  "check": "games/table-tools/test/games.test.js",
+  "status": "enforced",
+  "note": ""
+}

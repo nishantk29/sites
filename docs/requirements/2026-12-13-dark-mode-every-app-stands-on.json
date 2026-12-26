@@ -1,0 +1,9 @@
+{
+  "id": "R-020",
+  "rule": "Dark mode: every app stands on the dark ground with no light patches and 4.5:1 text",
+  "source": "design standard (Light and dark)",
+  "scope": "all",
+  "check": "scripts/dark-mode.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

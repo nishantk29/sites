@@ -1,0 +1,9 @@
+{
+  "id": "R-186",
+  "rule": "Battles: the Speed dropdown on every battle page is drawn by the page (appearance none, its own dark background and caret), so Safari and iPhone do not paint it as a white box with unreadable words.",
+  "source": "layout check 2026-12-24",
+  "scope": "all",
+  "check": "sites/battles/test/layout.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

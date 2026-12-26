@@ -1,0 +1,9 @@
+{
+  "id": "R-013",
+  "rule": "Type scale 15/17/20/22/28/40/64 px; sizes off the scale fail",
+  "source": "design standard (Shared foundation)",
+  "scope": "all",
+  "check": "scripts/foundation.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
