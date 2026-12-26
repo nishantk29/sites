@@ -1,7 +1,7 @@
 /* Gettysburg: Besley, a revival of the Clarendon type of 1845 that printers in the United States were using in the 1860s. The
    reading section is a deep brick red in the light theme and near black in the dark one. */
-@font-face { font-family: Besley; src: url(/fonts/besley-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
-@font-face { font-family: Besley; src: url(/fonts/besley-latin-600-italic.woff2) format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: Besley; src: url(/fonts/besley-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: block; }
+@font-face { font-family: Besley; src: url(/fonts/besley-latin-600-italic.woff2) format('woff2'); font-weight: 600; font-style: italic; font-display: block; }
 :root:root { --battle-font: Besley, serif; }
 :root:root { --deep: #1d1612; --gold: #f2c14e;
   --bg: #6b2820; --surface: #5a211a; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #b06a5c; --hairline: #fff1e8; --link: #ffd98a;

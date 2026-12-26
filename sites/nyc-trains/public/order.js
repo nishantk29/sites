@@ -1,15 +1,11 @@
-// The order of stations and stops: nearest first when we know where you are, otherwise north to south.
+// The order of stations and stops: nearest first when we know where you are, otherwise out from Times Square.
 import { distanceM } from './map.js';
 
 const byName = (a, b) => a.name.localeCompare(b.name, 'en', { numeric: true }) || a.id.localeCompare(b.id);
 
-/** Stations north to south (a stable order that needs no location). */
-export function northToSouth(stations) {
-  return [...stations].sort((a, b) => b.lat - a.lat || byName(a, b));
-}
-
 // Times Sq-42 St stands in when we can't use where you are: you are outside New York, or your browser won't say.
 export const FALLBACK_ID = 'sub:127';
+const TIMES_SQ = { lat: 40.75529, lon: -73.98749 }; // where that station is, for a list that a search has narrowed
 const AWAY_M = 10000; // every corner of the five boroughs is within this of a station; so is anyone who could walk or drive to one
 /** Is this point too far from every station for "nearest" to mean anything? No answer (false) until the stations load. */
 export const isAway = (stations, here) => stations.length > 0 && stations.every((s) => distanceM(here.lat, here.lon, s.lat, s.lon) > AWAY_M);
@@ -30,11 +26,12 @@ export function nearestFirst(stations, here) {
 }
 
 /**
- * The Stations list: every station in its place, nearest first with a location, north to south without.
+ * The Stations list: every station in its place, nearest first with a location, out from Times Square without
+ * (north to south would open on the far end of Long Island, where few trains run).
  * Saved stations keep their place; they only get a marker. Returns [{ s, d }] (d is null without a location).
  */
 export function orderStations(stations, here) {
-  return here ? nearestFirst(stations, here) : northToSouth(stations).map((s) => ({ s, d: null }));
+  return here ? nearestFirst(stations, here) : nearestFirst(stations, TIMES_SQ).map(({ s }) => ({ s, d: null }));
 }
 
 /** Saved stop ids, nearest first with a location; as they were added without one. */
@@ -47,7 +44,7 @@ export function orderStops(stopIds, stationById, here) {
 export function orderNote(here, why = '') {
   if (why) return insteadNote(why, 'stations start from Times Square');
   if (here) return 'Nearest first, from where you are. Your location stays on this phone.';
-  return 'Stations run north to south. Your stops stay in the order you added them.';
+  return 'Stations start from Times Square.';
 }
 
 /**

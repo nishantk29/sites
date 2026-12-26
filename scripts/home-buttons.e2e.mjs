@@ -2,6 +2,9 @@
 // "I can't start a new game", nothing happened on tap). With storage blocked, just reading localStorage throws; one such
 // read outside a try killed the setup screen, and with it the Start button, without a word. The tap is a real touch at the
 // button's place on a small iPhone's screen, so a covered button fails too.
+// The same goes for the extras a browser inside another app may refuse or never answer: history, full screen, sound, screen
+// lock, view transitions, service workers (owner report 2026-12-26: Play moved nothing on until a reload). There the tap
+// must also run to its end: a game that shows its board and then stops on an error is as stuck as a dead button.
 //   node scripts/home-buttons.e2e.mjs [games/hearts ...]     default: every game with a home screen
 // Env: PW_DIR, BROWSERS=chromium,webkit.
 import fs from 'node:fs';
@@ -30,6 +33,23 @@ const blockStorage = () => {
   Object.defineProperty(window, 'localStorage', refuse);
   Object.defineProperty(window, 'sessionStorage', refuse);
 };
+// refused: every extra throws or rejects. silent: every extra takes the call and never answers.
+const noExtras = (how) => {
+  const refuse = () => { throw new DOMException('Refused.', 'SecurityError'); };
+  const act = how === 'refused' ? { now: refuse, later: () => Promise.reject(new DOMException('Refused.', 'NotAllowedError')) }
+    : { now: () => {}, later: () => new Promise(() => {}) };
+  const set = (on, name, value) => { if (on) Object.defineProperty(on, name, { configurable: true, value }); };
+  for (const name of ['pushState', 'replaceState', 'go', 'back']) set(History.prototype, name, act.now);
+  for (const name of ['requestFullscreen', 'webkitRequestFullscreen']) set(Element.prototype, name, act.later);
+  for (const name of ['play', 'load']) set(HTMLMediaElement.prototype, name, name === 'play' ? act.later : act.now);
+  for (const AC of [window.AudioContext, window.webkitAudioContext]) for (const name of ['resume', 'suspend', 'close']) set(AC?.prototype, name, act.later);
+  if (how === 'refused') for (const name of ['AudioContext', 'webkitAudioContext']) set(window, name, function AudioContext() { refuse(); });
+  set(window.ScreenOrientation?.prototype, 'lock', act.later);
+  set(navigator, 'wakeLock', { request: act.later });
+  set(navigator, 'vibrate', act.now);
+  set(navigator, 'serviceWorker', { register: act.later, ready: new Promise(() => {}), getRegistration: act.later, controller: null, addEventListener() {} });
+  delete Document.prototype.startViewTransition;
+};
 // What a player would call "something happened": another page, other words, a sheet, or the page moved.
 const look = () => `${location.href} ${scrollY} ${document.querySelectorAll('dialog[open]').length} ${document.querySelector('main')?.innerText ?? ''}`;
 
@@ -40,18 +60,20 @@ let failed = 0;
 
 for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
   const browser = await pw[engine].launch();
-  const check = async (app, blocked) => {
+  const check = async (app, missing) => {
+    const blocked = missing === 'storage blocked';
     const srv = await serve(path.join(ROOT, app, 'public'));
     const context = await browser.newContext({ viewport: { width: 375, height: 548 }, hasTouch: true, serviceWorkers: 'block' });
     const page = await context.newPage();
     let error = '';
     page.on('pageerror', (e) => { error ||= e.message; });
     if (blocked) await page.addInitScript(blockStorage);
+    else if (missing) await page.addInitScript(noExtras, missing.split(' ')[1]);
     await page.goto(`http://127.0.0.1:${srv.address().port}/`);
     let why = '';
     const found = await page.waitForSelector('.f-home', { timeout: 5000 }).then(() => true).catch(() => false);
     // A game without the shared home has nothing to tap here; one that only loses its home without storage is broken.
-    if (!found && blocked && error) why = 'the home screen is missing';
+    if (!found && missing && error) why = 'the home screen is missing';
     if (found) {
       await page.evaluate(() => document.fonts.ready);
       const at = await page.evaluate(() => {
@@ -66,14 +88,18 @@ for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
         await page.touchscreen.tap(at.x, at.y);
         const moved = await page.waitForFunction(({ fn, before }) => (0, eval)(`(${fn})()`) !== before, { fn: String(look), before }, { timeout: 8000 }).then(() => true).catch(() => false);
         if (!moved) why = `a tap on "${at.label}" does nothing`;
+        else if (missing) {
+          await page.waitForTimeout(700); // what follows the tap: the map, the sound, the first frame
+          if (error) why = `a tap on "${at.label}" stops on an error`;
+        }
       }
     }
     if (why) failed += 1;
-    console.log(`${why ? 'FAIL   ' : found ? 'ok     ' : 'skipped'} ${engine} ${app}${blocked ? ', storage blocked' : ''}${why ? `: ${why} ${error}` : ''}`);
+    console.log(`${why ? 'FAIL   ' : found ? 'ok     ' : 'skipped'} ${engine} ${app}${missing ? `, ${missing}` : ''}${why ? `: ${why} ${error}` : ''}`);
     await context.close();
     srv.close();
   };
-  const jobs = apps.flatMap((app) => [[app, false], [app, true]]);
+  const jobs = apps.flatMap((app) => ['', 'storage blocked', 'extras refused', 'extras silent'].map((missing) => [app, missing]));
   await Promise.all([0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) await check(...j); }));
   await browser.close();
 }

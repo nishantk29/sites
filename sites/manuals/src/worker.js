@@ -135,6 +135,10 @@ export default {
     const fixed = `/${parts.slice(code === 'en' ? 0 : 1).join('/')}`;
     const [a, b, c, d] = parts;
 
+    if (a === 'count.json' && parts.length === 1) {
+      const hit = await globalThis.caches?.default.match(request).catch(() => null);
+      if (hit) return secure(hit);
+    }
     // One directory: the catalog and the library's index, joined (src/lib/directory.js).
     const lib = await libraryDirectory(env.DB);
     const everyBrand = mergeBrands(brands, lib);
@@ -144,9 +148,12 @@ export default {
       return secure(new Response(inLanguage(pages.page(spec, theme), fixed, code), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', vary: 'Cookie' } }));
     }
     // The size of the collection, for the hub's front page to show. Public numbers, so any page may read them.
+    // Kept at the edge for an hour so the hub's every visit does not cost the database a read.
     if (a === 'count.json' && parts.length === 1) {
       if (!lib.total) return secure(new Response(null, { status: 503, headers: { 'cache-control': 'no-store' } }));
-      return secure(new Response(JSON.stringify({ words: pages.sizeWords(lib, catalog, everyBrand) }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } }));
+      const res = new Response(JSON.stringify({ words: pages.sizeWords(lib, catalog, everyBrand) }), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } });
+      try { await globalThis.caches?.default.put(request, res.clone()); } catch {}
+      return secure(res);
     }
     if (a === 'search' && parts.length === 1) {
       const q = (url.searchParams.get('q') ?? '').trim().slice(0, 100);

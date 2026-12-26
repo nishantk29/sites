@@ -11,9 +11,10 @@ const AIR = [[0, 76, 2], [2, 81, 1], [3, 80, 1], [4, 81, 2], [6, 83, 3], [9, 80,
 export function makeSound(settings) {
   let ac = null, out, music, fx, room, timer = 0, beat = 0, next = 0, part = 0, late = false, hiss = null, run = 0, runAt = 0, glide = null;
   function open() { // browsers only allow sound after a touch or a key
-    if (ac) { if (ac.state === 'suspended') ac.resume(); return; }
+    if (ac) { if (ac.state === 'suspended') ac.resume().catch(() => {}); return; }
     const AC = globalThis.AudioContext || globalThis.webkitAudioContext; if (!AC) return;
-    ac = new AC(); out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 4; out.connect(ac.destination);
+    try { ac = new AC(); } catch { return; } // no sound, but the game still starts
+    out = ac.createDynamicsCompressor(); out.threshold.value = -14; out.ratio.value = 4; out.connect(ac.destination);
     music = ac.createGain(); fx = ac.createGain(); music.connect(out); fx.connect(out); levels();
     const n = ac.sampleRate, b = ac.createBuffer(1, n, n), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; hiss = b;
     // a big stone room: noise that dies away over two seconds
@@ -66,6 +67,6 @@ export function makeSound(settings) {
     slide(v) { if (glide) { const k = Math.max(0, v - 5.2); glide.g.gain.setTargetAtTime(k ? .02 + k * .016 : 0, ac.currentTime, .06); glide.band.frequency.setTargetAtTime(900 + k * 420, ac.currentTime, .06); } },
     start() { beat = 0; next = 0; part = 0; late = false; clearInterval(timer); timer = setInterval(tick, 60); }, stop() { clearInterval(timer); if (glide) glide.g.gain.setTargetAtTime(0, ac.currentTime, .02); },
     parts(n, hurry) { part = n; late = hurry; },
-    rest() { ac?.suspend(); }, wake() { ac?.resume(); },
+    rest() { ac?.suspend().catch(() => {}); }, wake() { ac?.resume().catch(() => {}); },
   };
 }

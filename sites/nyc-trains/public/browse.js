@@ -1,6 +1,6 @@
 // "Stations": every subway, LIRR and PATH station in one list (By station), or one line at a time in running order (By line).
 // Each row shows its lines and its next three trains, loaded only for rows on screen. Stations keep their place in the
-// order (north to south, or nearest first once you tap Sort by nearest); a saved one only gets a small "Saved" marker.
+// order (out from Times Square, or nearest first once you tap Sort by nearest); a saved one only gets a small "Saved" marker.
 import { esc, SYS_WORD, SYS_PREFIX, lineTitle, skipNote } from './shared.js';
 import { orderStations, orderLines, orderLinesNote, subwayRank } from './order.js';
 import { distanceText, distanceM } from './map.js';

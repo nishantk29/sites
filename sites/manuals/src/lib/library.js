@@ -53,8 +53,25 @@ export async function findNear(db, q) {
 
 export const titleFor = async (db, url) => (await db.prepare('SELECT title FROM docs WHERE url = ?1 LIMIT 1').bind(url).first())?.title ?? null;
 
+
+// The same answer for the same question is kept at the edge. A brand page scans the brand's id range (thousands of rows for
+// a big brand, and a rare kind reads the whole range to find its first rows), so without this a crawler walking the pages
+// spends the free 5 million daily reads. No cache (tests, local) just runs the query.
+async function kept(key, seconds, run) {
+  const cache = globalThis.caches?.default;
+  const at = new Request(`https://manuals-cache.invalid/${encodeURIComponent(key)}`);
+  const hit = await cache?.match(at).catch(() => null);
+  if (hit) return hit.json();
+  const value = await run();
+  try { await cache?.put(at, new Response(JSON.stringify(value), { headers: { 'cache-control': `public, max-age=${seconds}` } })); } catch {}
+  return value;
+}
+
 // One brand's manuals, in id order. Ids start with "<brand slug>/", so this is a range on the primary key; "0" sorts just after "/".
-export async function brandDocs(db, slug, after = '', limit = 50, device = null) {
+export function brandDocs(db, slug, after = '', limit = 50, device = null) {
+  return kept(`docs|${slug}|${after}|${limit}|${device}`, 3600, () => readBrandDocs(db, slug, after, limit, device));
+}
+async function readBrandDocs(db, slug, after, limit, device) {
   const from = after > `${slug}/` ? after : `${slug}/`;
   // Ids run `brand/model|kind|source`, so one model's documents sit side by side. Read a little past the page so a
   // model is never cut in half, then show one line per model with its other documents under it. Nothing is hidden or deleted.
@@ -87,11 +104,14 @@ export async function brandJumps(db, slug, device = null, now = Date.now()) {
   const key = `${slug}|${device}`;
   const have = jumps.get(key);
   if (have && now - have.at < 10 * 60 * 1000) return have.list;
+  const list = await kept(`jumps|${key}`, 86400, () => readJumps(db, slug, device));
+  jumps.set(key, { at: now, list });
+  return list;
+}
+async function readJumps(db, slug, device) {
   const from = slug.length + 2;
   const sql = `SELECT substr(id, ?3, 3) AS p, COUNT(*) AS n FROM docs WHERE id > ?1 AND id < ?2${device === null ? '' : " AND COALESCE(device, '') = ?4"} GROUP BY p HAVING n >= 5 ORDER BY p LIMIT 40`;
   const stmt = db.prepare(sql);
   const { results } = await (device === null ? stmt.bind(`${slug}/`, `${slug}0`, from) : stmt.bind(`${slug}/`, `${slug}0`, from, device)).all();
-  const list = results.map((r) => ({ prefix: r.p, n: r.n }));
-  jumps.set(key, { at: now, list });
-  return list;
+  return results.map((r) => ({ prefix: r.p, n: r.n }));
 }

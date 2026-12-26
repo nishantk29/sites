@@ -3,8 +3,8 @@
    same --land-* values, so the drawing and the page never disagree. Gloock for headings, Libre Franklin
    for text (both SIL OFL 1.1, licences in /fonts/). */
 /* Gloock has one weight, so every weight asks for it. */
-@font-face { font-family: "Gloock"; font-style: normal; font-weight: 400 900; size-adjust: 96%; font-display: swap; src: url("/fonts/gloock-400.woff2") format("woff2"); }
-@font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/libre-franklin-var.woff2") format("woff2"); }
+@font-face { font-family: "Gloock"; font-style: normal; font-weight: 400 900; size-adjust: 96%; font-display: block; src: url("/fonts/gloock-400.woff2") format("woff2"); }
+@font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 400 800; font-display: block; src: url("/fonts/libre-franklin-var.woff2") format("woff2"); }
 :root {
   --bar-h: 56px; /* this site's bar has no rule under it */
   --font: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
