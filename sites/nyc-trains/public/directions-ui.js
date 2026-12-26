@@ -1,5 +1,6 @@
 // The Directions form on the Map tab and what it shows. Logic is in directions.js; this wires it to the page and the map.
 import { esc, loadJson, bulletHtml, paint } from './shared.js';
+import { FALLBACK_ID, insteadNote } from './order.js';
 import { geocodeUrl, parsePlaces, pairsFor, rank, walkOnly } from './directions.js';
 
 // GeoSearch gives some labels in capitals ("350 5 AVENUE"); show them the way a person would write them.
@@ -52,8 +53,9 @@ export function initDirections(ctx) {
       if (fromText) from = { ...fromPlaces[0], label: nice(fromPlaces[0].label) };
       else {
         const r = await ctx.locate();
-        if (r.error) { say(`${r.error} Or type where you are starting from.`); return; }
-        from = { label: 'your location', lat: r.here.lat, lon: r.here.lon };
+        const sq = r.instead && ctx.stations().find((s) => s.id === FALLBACK_ID);
+        if (r.instead && !sq) { say('Type where you are starting from.'); return; }
+        from = sq ? { label: 'Times Square', lat: sq.lat, lon: sq.lon, note: insteadNote(r.instead, 'this starts at Times Square') } : { label: 'your location', lat: r.here.lat, lon: r.here.lon };
       }
       const to = { ...toPlaces[0], label: nice(toPlaces[0].label) };
       st.from = from; st.to = to;
@@ -80,9 +82,10 @@ export function initDirections(ctx) {
   function show() {
     const { trips, from, to } = st;
     const walk = walkOnly(from, to);
+    const startLine = from.note ? `<p class="dir-walk">${esc(from.note)}</p>` : '';
     const walkLine = walk ? `<p class="dir-walk">Or walk the whole way: about ${walk.minutes} min.</p>` : '';
     if (!trips.length) {
-      ctx.card(`<section class="dir-out"><h2>To ${esc(to.label)}</h2><p class="dir-none">No direct train between those two places right now. Try a nearer address, or check again in a minute.</p>${walkLine}</section>`);
+      ctx.card(`<section class="dir-out"><h2>To ${esc(to.label)}</h2>${startLine}<p class="dir-none">No direct train between those two places right now. Try a nearer address, or check again in a minute.</p>${walkLine}</section>`);
       draw(null);
       return;
     }
@@ -98,7 +101,7 @@ export function initDirections(ctx) {
       <button type="button" class="dir-pick" data-dir-trip="${i}" aria-expanded="${i === st.shown}">${routes}<span class="dir-head"><strong>${t.total} min</strong>${t.legs.length > 1 ? ', one change' : ''}</span><span class="dir-sub">train ${first.est ? 'in about' : 'in'} ${first.boardIn} min</span></button>
       <ol class="dir-steps">${steps.map((x) => `<li>${x}</li>`).join('')}</ol></li>`;
     }).join('');
-    ctx.card(`<section class="dir-out"><h2>To ${esc(to.label)}</h2><ul class="dir-trips">${items}</ul>${walkLine}<p class="dir-fine">Times use the live trains. Ride and walking times are estimates.</p></section>`);
+    ctx.card(`<section class="dir-out"><h2>To ${esc(to.label)}</h2>${startLine}<ul class="dir-trips">${items}</ul>${walkLine}<p class="dir-fine">Times use the live trains. Ride and walking times are estimates.</p></section>`);
     draw(trips[st.shown]);
   }
 

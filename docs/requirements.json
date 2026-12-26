@@ -2514,6 +2514,15 @@
     },
     {
       "id": "R-281",
+      "rule": "NYC Trains: when a visitor's live location is outside New York, or can't be used, Times Square stands in and the page says so",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/order.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-282",
       "rule": "Power: dates, numbers and units never split over two lines, no short last word is left alone, and each part of the site has one colour",
       "source": "owner ask 2026-12-26",
       "scope": "all",
@@ -2522,7 +2531,7 @@
       "note": ""
     },
     {
-      "id": "R-282",
+      "id": "R-283",
       "rule": "Power: money is written sign first with its unit in words ($53.05 per MWh), and industry terms are explained where they appear",
       "source": "owner ask 2026-12-26",
       "scope": "all",
