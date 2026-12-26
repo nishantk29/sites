@@ -10,5 +10,5 @@ export const SKIES = {
 /** Everything the paint needs to know about the light at a moment of a picture. `disc` is where the sun is drawn, if it stands behind what it should light. */
 export function lightAt(stage, t) {
   const s = stage.light(t), a = SKIES[s.sky], b = SKIES[s.to ?? s.sky], u = min(1, max(0, s.by ?? 0)), out = {}; for (const n in a) out[n] = blend(a[n], b[n], u);
-  out.uSun = unit(s.sun); out.uDisc = unit(s.disc ?? s.sun); if (s.dust !== undefined) out.uDust = s.dust; if (s.clear) out.uClear = s.clear; out.wind = stage.wind ?? [0.3, -0.1]; return out;
+  out.uSun = unit(s.sun); out.uDisc = unit(s.disc ?? s.sun); if (s.dust !== undefined) out.uDust = s.dust; if (s.clear) out.uClear = s.clear; out.wind = stage.wind ?? [0.3, 0.05]; return out;
 }

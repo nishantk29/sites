@@ -1,9 +1,10 @@
 // Cannae's page: hands the shared player this battle's history, its pictures and its camera, and keeps the strategy lines and the
-// small field plan in step with the clock.
+// small plan of the field in step with the clock.
 import { mountPlayer } from '../engine/player.js';
 import { mountLessons, readAlong } from '../engine/lessons.js';
 import { camOf, pathShot } from '../engine/glide.js';
 import { mountMoment, drawn } from '../engine/moment.js';
+import { mountChart } from './chart.js';
 import * as battle from './battle.js';
 import * as mosaic from './scene.js';
 import { floor } from './lay.js';
@@ -31,3 +32,4 @@ readAlong({ player, chapters: battle.CHAPTERS });
 // The floor lays itself round the legions, from the moment the Africans turn in until the ring is shut (pocket.js, lay.js).
 mountMoment({ player, ...battle.MOMENT, art: drawn(floor, viewFor), reveal: (box, k) => { box.style.clipPath = k < 1 ? `circle(${k * 88}% at 50% 50%)` : ''; } });
 mountLessons({ player, battle, sides: ['hannibal', 'rome'], again: 48 });
+mountChart(player);

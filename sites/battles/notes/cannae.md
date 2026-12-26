@@ -1,45 +1,42 @@
-# Cannae: the usual picture
+# Cannae: seen from among the men (third version, 26 December 2026)
 
-(The close-up of the floor laying itself again, 40 to 82 s, is in `notes/moments.md`; its files are `pocket.js` and `lay.js`.)
+A Roman mosaic of glass and stone that has come to life. The reader stands among the men, at true size: beside Hannibal on his rise, in front of
+the legions, by the river, inside the crush, on the field that evening. The battle is fourteen pictures, each a small world of its own in metres.
+The old view from a few metres up, with one figure for 200 men, is gone; a small plan in the title band keeps the way.
 
-## The idea
-A Roman floor mosaic that has come to life. The floor lies flat in a room of a villa, with its border, river and lettering,
-and out of it stand men and horses made of the same small stones. The reader stands near the ground among them.
+- `battle.js` is the history: steps, armies, losses, the close-up's times. Everything else reads it.
+- `stages.js`: the fourteen pictures. Each says where it is, who is in it, and the reader's path (`eye`). Next sets the reader down in a new
+  picture instead of flying there.
+- `scene.js`: the kit the pictures are arranged with (`man`, `ranks`, `put`, `dust`, `volley`, `strew`, `tread`, `water`, `hill`) and the order of
+  painting. `props.js`: everything carved that does not breathe, and the ranks far off, a row at a time.
+- `crew.js`: people and horses, their clothes and what they hold. `drill.js`: what they do, as poses on the clock.
+- `tesserae.js`: the mosaic. `daylight.js`: morning, noon, dust, evening. `stuff.js`: the numbers of the materials.
+- `chart.js`: the line that says where the reader stands, and the plan. `main.js`: the player and the close-up.
+- The close-up (`pocket.js`, `lay.js`, 56 to 72) is the floor that lays itself again, from the first version. Its ring is laid from 55 to 71.
 
-- Stones are never in the mesh. Every corner of a mesh carries its place in the maker's courses (`stones.js`): round an arm,
-  up a spear, in rings on a shield. The drawing program cuts the surface into stones along them: each with its own shade and
-  tilt, grout between, a glint when the sun finds it. Glass and gold (helmets, bosses, standards, the river) glint more.
-- The floor is painted once on a hidden canvas (`ground.js`: plain, scrub, river, hill, border, lettering) and cut into stones
-  the same way, one colour to a stone. The courses bend to follow the river. Past the border the plain floor of the room runs
-  to walls of Pompeian red.
-- Figures. `folk.js` builds each man and horse once with every limb marked; `limbs.js` bends them in the vertex shader:
-  standing, marching, charging, cutting, pushing behind the shield, throwing, running away, riding, lying dead. Two drawings
-  of each: a fine one near, a plain one far off and for every shadow.
-- `host.js` places the armies. What a man does comes from his unit's speed, `wild`, `alive` and `falls`, and from two volley
-  windows (`VOLLEYS`): the skirmish of 14 to 25 s, and the legions' javelins as the lines close. Steps are the ground a unit
-  has covered (`stepTable`), so a unit that stands does not walk. Horsemen and light troops face the way they go.
-- The fallen lie down where they fell, lose their colour and stay. Where units have fought or gone, the floor is trodden
-  bare (`worn`): stones go pale and some come out, most where the legions die.
-- `scenes.js` is everything in nobody's count: the two camps, olives and pines, the town on its hill, Hannibal on a white
-  horse with two standards behind the centre (Polybius 3.114 puts him there), the dog in the border, birds, loose stones
-  kicked up where men tread, javelins and sling stones in the air.
-- `views.js` is the camera path: low and close on one or two companies, high for the bow of the centre at the start and
-  over the legions at 39.3 and 82.4 s, where the close-up takes over and hands back.
+How the mosaic works:
+- Stones are cut in the drawing programs, not in the meshes. `cutAt` finds the stone a dot belongs to; `MID` takes every colour, light and
+  pattern at that stone's middle, so a stone has one colour. Light comes in five steps (`laid`).
+- On a man the courses follow the body; on faces, eyes and lips are cut to shape (`faceAt`). Sky and ground are laid in level rows.
+- The last pass (`INK_F`) lays two rows of ground along each outline (in sixteen directions, so a row stays straight until the outline turns),
+  draws the dark contour, and the mortar. Between pictures the stones are lifted to bare mortar and set again (`uWipe`).
+- Dust is loose stones, thinner near the reader, and nothing is outlined against it (0.25 in the form texture).
+- Red is Rome, purple Hannibal's centre, teal the Africans and his horsemen, as in the page's key.
 
-## Clothing
-Polybius 3.114: Spaniards in linen tunics bordered with purple, Gauls bare to the waist, the companies alternating; Africans
-in Roman arms taken in earlier battles. Romans carry the tall curved shield, a crested bronze helmet, mail or a bronze
-chest plate; one man in seventeen carries a standard. Numidians ride without bridle or saddle cloth. The colours of the
-page's key hold: red for Rome, purple for the centre, teal for the Africans and the horsemen.
+From the ancient writers (Polybius 3.107 to 117 first; Livy 22.44 to 52 and Plutarch, Fabius 15 to 16 where they add something):
+- Gisco and the joke (Plutarch 15). Maniples deeper than wide (3.113). Alternate companies of Spaniards in purple-bordered linen and Gauls bare to
+  the waist; Africans in Roman arms (3.114). Horsemen who get down and fight on foot (3.115); riders dragged off their horses (Livy 22.47).
+  Africans who turn in from both sides (3.115). Numidians who neither did nor took much harm (3.116). The outer ranks falling and the rest pressed
+  together (3.116). Lentulus and the wounded Paullus on a stone (Livy 22.49, Plutarch 16); the page says Polybius has only his death.
+- The wolf on the standards: Pliny, Natural History 10.16, five beasts before Marius. Wolf skins on the light troops: Polybius 6.22.
+- Ours, and the page says so: where each man stands, faces, light, the look of Hannibal's standards.
+- Left out: the wind in the Romans' faces (Livy has it, Polybius does not; a test holds the dust), Livy's story of the Numidians who
+  pretended to give themselves up, the elephants (none were left by then).
 
-## Left out on purpose
-- The wind. Livy has a south-east wind blow dust in the Romans' faces; Polybius does not, and the page says the picture
-  leaves it out. The stones in the air are only those kicked up under moving or fighting men, and they fall straight back.
-- Horsemen getting down to fight on foot (Polybius 3.115). The page does not say it, so they stay mounted.
-
-## Cost
-Corners a frame in the instanced draws, with shadows: 120 to 790 thousand on a laptop, 120 to 705 thousand on a phone (the most at 33 s, the clash), 777 thousand zoomed right out. Script a frame with the processor four times slower: middle 4.5 ms and 95th 9.1 ms from 28 to 38 s, 5.2 and 8.7 ms from 84 to 94 s. Things that cannot reach the picture are not sent; the fallen and far figures use the plain drawing; a fallen man's place is worked out once.
-
-## Checks
-`test/cannae-moves.test.mjs`: steps, the count of figures, the dead, what men do and when, the worn floor, and that the
-camera is low, joins the close-up, and keeps what each step speaks of in the picture on a phone, a small one and a laptop.
+Things to know before changing it:
+- Next lands one second before each step (0, 13, 30, 47, 62, 81, 100). Judge those pictures first, then the seconds between.
+- Judge a picture at the page's own shape: nearly square on a laptop, 390 by 343 on a phone.
+- In a pose, +x is the figure's left hand and +z the way it faces. North is -z: Hannibal's men face -z, Rome +z.
+- A name goes in the sky or on the hills, never over a head.
+- The chart's words and the line under the title count as page text: `scripts/i18n-strings.mjs cannae` lists them. Chinese may use only characters
+  the shipped font holds, so its page says "an animal" where the others say wolf. Put the wolf back when that font is cut again.

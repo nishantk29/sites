@@ -18,7 +18,7 @@ export const CHAPTERS = [
 // for in that picture, and the sentence shown beside it.
 export const MOMENT = {
   from: 56, to: 72, scale: '200',
-  says: 'The stones of the floor slide out of their straight rows and into a ring as Hannibal’s army closes round the legions. Where men fall, stones are missing.',
+  says: 'The same field from above, as a floor. Its stones slide out of straight rows and into a ring as Hannibal’s army closes round the legions. Where men fall, stones are missing.',
 };
 
 // A chapter's `focus` lists the units whose names show during it (all of them when it is left out).

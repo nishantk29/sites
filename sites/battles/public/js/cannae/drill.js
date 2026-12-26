@@ -42,7 +42,7 @@ export const JOBS = {
   // He throws at his own second (`at`), then draws his sword.
   volley: (m, c, s, k, t) => { const u = t - k.at; if (u < 0) { act(m, P.stand, P.throwA, ramp(u, -1.1, -0.35), 1); m.tool = TOOL.pilum; } else { act(m, u < 0.28 ? P.throwA : u < 0.9 ? P.throwB : P.throwC, u < 0.28 ? P.throwB : u < 0.9 ? P.throwC : P.guard, u < 0.28 ? smooth(u / 0.28) : u < 0.9 ? smooth((u - 0.28) / 0.62) : smooth(clamp((u - 0.9) / 0.7)), 1); m.tool = u < 0.22 ? TOOL.pilum : u < 1.2 ? 0 : TOOL.gladius; } },
   hurl: (m, c, s, k) => { const i = round(m, c * 0.9 + s * 9, [[P.stand, 0.9], [P.throwA, 0.7], [P.throwB, 0.24], [P.throwC, 0.6]]), u = m.k; m.tool = i === 3 || (i === 2 && u > 0.7) || (i === 0 && u < 0.5) ? 0 : (k.arm ?? TOOL.javelin); },
-  sling: (m, c, s) => { const all = 4.6, u = (((c + s * 17) % all) + all) % all, W = [P.whirlA, P.whirlB, P.whirlC, P.whirlD]; if (u < 1.1) { act(m, P.loadA, P.loadA, 0, 1); m.k = 0; } else if (u < 3.4) { const a = (u - 1.1) * (5 + 4 * clamp((u - 1.1) / 1.2)), i = floor(a) % 4; act(m, W[i], W[(i + 1) % 4], a - floor(a), 1); } else if (u < 3.62) act(m, P.whirlD, P.loose, smooth((u - 3.4) / 0.22), 1); else act(m, P.loose, P.loadA, smooth(clamp((u - 3.75) / 0.8)), 1); m.tool = TOOL.sling; },
+  sling: (m, c, s) => { const all = 4.6, u = (((c + s * 17) % all) + all) % all, W = [P.whirlA, P.whirlB, P.whirlC, P.whirlD]; if (u < 1.1) act(m, P.loadA, P.whirlA, ramp(u, 0.65, 1.1), 1); else if (u < 3.4) { const a = (u - 1.1) * (5 + 4 * clamp((u - 1.1) / 1.2)) * (19 / 20.7), i = floor(a) % 4; act(m, W[i], W[(i + 1) % 4], a - floor(a), 1); } else if (u < 3.62) act(m, P.whirlD, P.loose, smooth((u - 3.4) / 0.22), 1); else act(m, P.loose, P.loadA, smooth(clamp((u - 3.75) / 0.8)), 1); m.tool = TOOL.sling; },
   stab: (m, c, s, k) => { round(m, c * 1.15 + s * 9, s > 0.45 ? [[P.guard, 0.55], [P.guard, 0.5], [P.stab, 0.2], [P.guard, 0.45], [P.shoveB, 0.35]] : [[P.high, 0.6], [P.over, 0.22], [P.high, 0.5], [P.guard, 0.5], [P.stab, 0.2]]); m.tool = blade(k); }, cut: (m, c, s, k) => { round(m, c * 1.05 + s * 9, [[P.cutA, 0.65], [P.cutB, 0.24], [P.give, 0.6], [P.guard, 0.5]]); m.tool = k.arm ?? TOOL.spatha; }, thrust: (m, c, s, k) => { round(m, c * 1.1 + s * 9, [[P.high, 0.6], [P.over, 0.22], [P.high, 0.5]]); m.tool = k.arm ?? TOOL.spear; },
   shove: (m, c, s, k) => swap(m, P.shove, P.shoveB, c * 1.9 + s * 30, blade(k)), cover: (m, c, s, k) => swap(m, P.cover, P.guard, c * 1.0 + s * 30, blade(k)), roof: (m, c, s, k) => swap(m, P.roof, P.cover, (often(c, s, 0.6) - 0.5) * PI, blade(k)), give: (m, c, s, k) => { round(m, c + s * 9, [[P.give, 0.7], [P.guard, 0.5], [P.give, 0.4], [P.cover, 0.5]]); m.tool = blade(k); },
   pinned: (m, c, s, k) => { const n = floor(s * 97) % 6; swap(m, [P.pinned, P.pinnedB, P.heave, P.pinned, P.reach, P.pinnedB][n], [P.pinnedB, P.heave, P.pinned, P.reach, P.pinnedB, P.faint][n], c * (0.7 + s * 0.6) + s * 40, n === 2 ? 0 : k.arm ?? (n % 2 ? TOOL.gladius : TOOL.none)); m.turn = 0.5 * sin(c * 0.7 + s * 60); },
@@ -53,20 +53,41 @@ export const JOBS = {
   slash: (m, c, s, k) => { round(m, c * 1.05 + s * 9, [[P.swingA, 0.6], [P.swingB, 0.24], [P.ride, 0.6]]); m.tool = blade(k); m.neck = 0.16 * sin(c * 1.9 + s * 30); m.rear = 0.30 * often(c * 1.5, s, 1.35); }, dart: (m, c, s) => { const i = round(m, c * 0.9 + s * 9, [[P.ride, 0.7], [P.poiseA, 0.7], [P.poiseB, 0.24], [P.ride, 0.7]]); m.tool = i === 3 || (i === 2 && m.k > 0.7) ? 0 : TOOL.javelin; m.neck = -0.08; }, dragged: (m, c, s) => { swap(m, P.sway, P.ride, c * 1.3 + s * 9); m.neck = 0.2 * sin(c * 2 + s * 30); }, lookBack: (m, c, s) => { act(m, P.ride, P.back, 0.75 + 0.25 * wave(c * 0.5), 1); m.neck = -0.05; }, show: (m, c, s) => { act(m, P.ride, P.pointR, ramp(sin(c * 0.5 + s), -0.3, 0.4), 1); m.neck = 0.14 + 0.06 * sin(c); }, jest: (m, c, s) => { act(m, P.ride, P.jest, 0.55 + 0.45 * sin(c * 2.6 + s * 9) * ramp(sin(c * 0.5 + s * 9), -0.4, 0.5), 1); m.turn = 0.4 * sin(c * 0.5 + s * 30); m.neck = 0.15 + 0.08 * sin(c * 0.8 + s * 9); },
 };
 const STRIDES = new Set(['march', 'run', 'rush', 'give', 'shove', 'cover', 'pinned', 'cheer', 'idle', 'hold', 'stand', 'front', 'lead', 'kneel', 'ride', 'dash', 'joust', 'slash', 'dart', 'lookBack', 'show', 'jest', 'dragged']);
+const TURN = 0.32; // seconds to leave one job, and as long again to take up the next
+/** How fast a man goes on one leg of his path, in metres a second: before the first and after the last he stands. */
+const pace = (q, leg) => (leg < 0 || leg > q.length - 2 ? 0 : hypot(q[leg + 1][1] - q[leg][1], q[leg + 1][2] - q[leg][2]) / (q[leg + 1][0] - q[leg][0]));
+const legAt = (q, t) => { let i = -1; while (i < q.length - 1 && q[i + 1][0] <= t) i++; return i; };
+/** His job at a second: the last order he had (`next`), what waits at the end of his path (`then`), or just running if he is in a hurry. */
+function jobAt(man, t) {
+  let job = man.job; for (const [at, order] of man.next ?? []) if (t >= at) job = order; if (!man.path) return job;
+  const q = man.path, leg = legAt(q, t), fast = pace(q, leg) > 1.2; if (leg === q.length - 1) return man.then ?? job; if (STRIDES.has(job)) return job;
+  return fast ? (man.rides ? 'ride' : 'run') : leg === q.length - 2 ? man.then ?? job : job;
+}
+/** Where he is on his path. A rider with something to do at the end of it pulls up over the last stretch. */
+function along(man, t, m) {
+  const q = man.path, leg = legAt(q, t), [a, b] = leg < 0 ? [q[0], q[0]] : leg > q.length - 2 ? [q.at(-1), q.at(-1)] : [q[leg], q[leg + 1]], all = b[0] - a[0], pull = man.rides && man.then && leg === q.length - 2 ? Math.min(0.9, all / 2) : 0, v = all && 1 / (all - pull / 2), left = b[0] - t, slow = pull > 0 && left < pull;
+  const u = slow ? 1 - (v * left * left) / (2 * pull) : v * (t - a[0]), long = hypot(b[1] - a[1], b[2] - a[2]), step = (k) => (man.rides ? PACE + (LEAP - PACE) * ramp(pace(q, k), 3.6, 7.5) : STRIDE);
+  m.x = a[1] + (b[1] - a[1]) * u; m.z = a[2] + (b[2] - a[2]) * u; m.speed = long * v * (slow ? left / pull : 1); m.heading = long > 0.05 ? atan2(b[1] - a[1], -(b[2] - a[2])) : 0;
+  m.phase = long * u / step(leg); for (let k = 0; k < leg && k < q.length - 1; k++) m.phase += (pace(q, k) * (q[k + 1][0] - q[k][0])) / step(k); if (man.back) m.phase = -m.phase;
+}
+const before = {}, after = {};
 /**
  * One man at battle second `t`. He has a place and a job, or a `path` of [second, x, z] that he goes along, with his job at either
- * end of it. `falls` is when he is hit. The picture's idle clock moves those who stand, the battle's clock those who go.
+ * end of it; `next` is a list of [second, job] for when he is told something else. `falls` is when he is hit. The picture's idle
+ * clock moves those who stand, the battle's clock those who go. Round the second when his job changes he passes through one pose
+ * that suits both, and his legs start and stop over the same time, so that nobody snaps from one thing to another.
  */
 export function moveMan(man, t, clock, m) {
-  clear(m); const s = man.seed; let x = man.x, z = man.z, yaw = man.yaw, speed = 0, gone = 0, job = man.job; const now = man.falls === undefined ? t : Math.min(t, man.falls);
-  if (man.path) {
-    const q = man.path; let i = 0; while (i < q.length - 2 && q[i + 1][0] <= now) i++; const a = q[i], b = q[i + 1], long = hypot(b[1] - a[1], b[2] - a[2]), u = clamp((now - a[0]) / (b[0] - a[0])); x = a[1] + (b[1] - a[1]) * u; z = a[2] + (b[2] - a[2]) * u;
-    for (let k = 0; k < i; k++) gone += hypot(q[k + 1][1] - q[k][1], q[k + 1][2] - q[k][2]); gone += long * u; speed = u > 0 && u < 1 ? long / (b[0] - a[0]) : 0;
-    if (long > 0.05 && man.yaw === undefined) yaw = atan2(b[1] - a[1], -(b[2] - a[2])); if (man.back) gone = -gone; if (speed > 0.2 && !STRIDES.has(job)) job = man.rides ? 'ride' : 'run'; if (speed < 0.05 && man.then && u >= 1) job = man.then;
+  clear(m); const s = man.seed, now = man.falls === undefined ? t : Math.min(t, man.falls), q = man.path; JOBS[jobAt(man, now)](m, clock, s, man, t);
+  let calm = 1; for (const list of [q, man.next]) for (const [at] of list ?? []) if (abs(now - at) < TURN && jobAt(man, at - 0.001) !== jobAt(man, at)) calm = Math.min(calm, ramp(abs(now - at), 0, TURN));
+  if (calm < 1) { m.c = man.rides ? P.ride : P.guard; for (const part of ['w', 'turn', 'neck', 'rear']) m[part] *= calm; }
+  m.x = man.x; m.z = man.z; m.yaw = man.yaw ?? 0; m.speed = m.down = 0;
+  if (q) {
+    along(man, now, m); m.yaw = man.yaw ?? m.heading; let speed = m.speed;
+    for (const [at] of q) if (abs(now - at) < TURN) { along(man, at - 0.001, before); along(man, at, after); const u = ramp(now, at - TURN, at + TURN); speed += (after.speed - before.speed) * (now < at ? u : u - 1); }
+    if (speed > 0.05) { m.gallop = man.rides ? ramp(speed, 3.6, 7.5) : 0; m.phase += s; m.stride = ramp(speed, 0.05, man.rides ? 1.6 : 1.0); m.rear *= 1 - m.gallop; }
   }
-  JOBS[job](m, clock, s, man, t); m.x = x; m.z = z; m.yaw = yaw ?? 0; m.speed = speed; m.down = 0;
-  if (speed > 0.05) { m.gallop = man.rides ? ramp(speed, 3.6, 7.5) : 0; m.phase = gone / (man.rides ? PACE + (LEAP - PACE) * m.gallop : STRIDE) + s; m.stride = ramp(speed, 0.05, man.rides ? 1.6 : 1.0); if (m.gallop > 0.2) m.rear = 0; }
-  if (man.falls !== undefined && t > man.falls) { const f = falling(t - man.falls, s > 0.5 ? 1 : -1); m.down = f.down; m.stride *= 1 - f.down; m.tool = 0; m.rear = 0; if (man.rides) { m.tilt = (s > 0.5 ? 1 : -1) * f.down * 1.42; m.gallop *= 1 - f.down; } else { m.b = s > 0.5 ? P.lieA : P.lieB; m.k = f.down; m.tilt = f.tilt; } m.faded = f.faded * 0.75; }
+  if (man.falls !== undefined && t > man.falls) { const f = falling(t - man.falls, s > 0.5 ? 1 : -1), up = 1 - f.down; m.down = f.down; m.stride *= up; m.turn *= up; m.neck *= up; m.rear *= up; m.tool = 0; if (man.rides) { m.tilt = (s > 0.5 ? 1 : -1) * f.down * 1.42; m.gallop *= up; } else { m.c = s > 0.5 ? P.lieA : P.lieB; m.w *= up; m.tilt = f.tilt; } m.faded = f.faded * 0.75; }
   return m;
 }
 export const facing = (dx, dz) => atan2(dx, -dz);

@@ -2466,6 +2466,15 @@
       "check": "sites/battles/test/red-cliffs-stages.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-276",
+      "rule": "Battles, Cannae: the reader stands among the men at true size, in a Roman mosaic of glass and stone; Hannibal's middle gives ground without turning, the Africans wait and then turn in, the horsemen by the river fight on foot, nobody jumps or stands in the reader's face, and the page says where the reader stands",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/cannae-stages.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
