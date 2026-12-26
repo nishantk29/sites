@@ -1,6 +1,8 @@
 // The same X-ray for the homepage of all the sites: it develops each time its screen comes round, then rests (card.json).
 import { END, xray } from './xray.js';
 
+export const fixed = true; // in a squarer space the hand would stand up and leave both sides empty
+
 export function mount(canvas) {
   let art = null, now = 0, last = 0, frame = 0;
   const step = (at) => {
