@@ -84,4 +84,4 @@ function lane(name) {
   return l;
 }
 
-Promise.all(['league', 'forecast', 'record'].map(json)).then((d) => page(...d)).catch((e) => { console.error(e); $('now').textContent = 'The match data did not load. Check your connection, then open the page again.'; $('again').hidden = true; });
+Promise.all(['league', 'forecast', 'record'].map(json)).then((d) => page(...d)).catch((e) => { console.error(e); $('now').textContent = 'The match data did not load. Check your connection, then open the page again.'; $('again').hidden = true; }).finally(() => { $('main').dataset.ready = ''; });

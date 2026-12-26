@@ -57,4 +57,4 @@ function bar(N, m) {
   return b;
 }
 
-Promise.all(['round', 'predictions'].map(json)).then((d) => page(...d)).catch((e) => { console.error(e); $('when').textContent = 'The match data did not load. Check your connection, then open the page again.'; });
+Promise.all(['round', 'predictions'].map(json)).then((d) => page(...d)).catch((e) => { console.error(e); $('when').textContent = 'The match data did not load. Check your connection, then open the page again.'; }).finally(() => { $('main').dataset.ready = ''; });
