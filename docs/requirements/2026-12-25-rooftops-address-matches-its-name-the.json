@@ -1,0 +1,9 @@
+{
+  "id": "R-262",
+  "rule": "Rooftops' address matches its name; the old address keeps working and saved games come along",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "games/property-deal/test/e2e/moved.e2e.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-244",
+  "rule": "Keep the driving game off the Game Night front page until the owner says",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "games/right-of-way/app.json",
+  "status": "enforced",
+  "note": ""
+}

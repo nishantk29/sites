@@ -1,0 +1,9 @@
+{
+  "id": "R-084",
+  "rule": "Every deployable app has its own Worker name and route, and the route is the host in its app.json",
+  "source": "incident 2026-12-14 (Gin Rummy deployed over Spades)",
+  "scope": "all",
+  "check": "scripts/check-deploy-names.mjs",
+  "status": "enforced",
+  "note": ""
+}

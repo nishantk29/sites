@@ -1,0 +1,9 @@
+{
+  "id": "R-264",
+  "rule": "Game Night's front page is one violet table top (lilac by day, deep violet at night) with the pieces out on it, not bands of colour",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "games/hub/test/design.test.js",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-162",
+  "rule": "Policy Receipts has its own design (Newsreader and Public Sans, own palette); light or dark follows the device and the manual choice is on its Settings page, not a header button",
+  "source": "owner decision 2026-12-21",
+  "scope": "sites/promise-tracker",
+  "check": "scripts/theme-toggle.test.mjs",
+  "status": "enforced",
+  "note": "This site only. The own-font and forbidden-root-var rules cover games/* only by the same owner decision; the scope is in scripts/design-scope.json (PR 331)."
+}

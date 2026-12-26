@@ -1,0 +1,9 @@
+{
+  "id": "R-256",
+  "rule": "City Hall Explained opens with plain questions, has the same menu on every page marked where you are, and keeps the compass egg below the content",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "sites/promise-tracker/test/guide.test.js",
+  "status": "enforced",
+  "note": ""
+}

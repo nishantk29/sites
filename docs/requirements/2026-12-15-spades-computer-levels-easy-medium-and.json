@@ -1,0 +1,9 @@
+{
+  "id": "R-091",
+  "rule": "Spades computer levels: Easy, Medium and Hard on the home screen, tested for strength and speed",
+  "source": "owner ask 2026-12-15",
+  "scope": "all",
+  "check": "games/spades/test/ai-strength.test.js",
+  "status": "enforced",
+  "note": ""
+}

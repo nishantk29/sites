@@ -1,0 +1,9 @@
+{
+  "id": "R-169",
+  "rule": "Reelmap pages do not shift while loading (layout shift under 0.05 at 360, 1280 and 1920 wide), Settings and How it works use two columns on a laptop, and a single watch step is plain text, not a tick box",
+  "source": "owner asks 2026-12-23 and 2026-12-24",
+  "scope": "all",
+  "check": "sites/reelmap/e2e/app.spec.ts",
+  "status": "enforced",
+  "note": ""
+}

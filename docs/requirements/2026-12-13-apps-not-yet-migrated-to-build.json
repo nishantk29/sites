@@ -1,0 +1,9 @@
+{
+  "id": "R-038",
+  "rule": "Apps not yet migrated to build-time stamps restamp sw.js after a change in public/",
+  "source": "docs/deploying.md",
+  "scope": "games",
+  "check": "scripts/precheck.mjs",
+  "status": "manual",
+  "note": "precheck --fix-stamps does it; the list of unmigrated apps is in docs/deploying.md."
+}

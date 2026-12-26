@@ -1,0 +1,9 @@
+{
+  "id": "R-209",
+  "rule": "Power shows what makes US electricity by year and the technologies coming next, each with its status, source and date",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/power/test/mix-loan.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

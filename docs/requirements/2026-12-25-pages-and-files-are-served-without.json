@@ -1,0 +1,9 @@
+{
+  "id": "R-273",
+  "rule": "Pages and files are served without running a Worker, so a busy day cannot use up the free daily requests and take the sites down; only paths that need code run one",
+  "source": "outage 2026-12-25",
+  "scope": "all",
+  "check": "scripts/daily-limit.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

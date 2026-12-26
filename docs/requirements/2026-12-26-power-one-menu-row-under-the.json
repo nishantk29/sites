@@ -1,0 +1,9 @@
+{
+  "id": "R-286",
+  "rule": "Power: one menu row under the top bar on phones, and each page's sources in one list at its foot",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/power/test/tidy.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-075",
+  "rule": "Policy Receipts keeps the data files for earlier NYC mayors (Koch to Adams) in the repo; none of them is shown on the site",
+  "source": "owner ask 2026-12-13",
+  "scope": "all",
+  "check": "sites/promise-tracker/test/pages.test.js",
+  "status": "enforced",
+  "note": "Updated 2026-12-21 (owner: drop past mayors). pages.test.js: their pages and share cards answer 404 and the files are still in the registry."
+}
