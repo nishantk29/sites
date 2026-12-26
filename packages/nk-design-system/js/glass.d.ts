@@ -10,4 +10,3 @@ export function above(canvas: HTMLCanvasElement, foot: Element): void;
 export function sheet(canvas: HTMLCanvasElement, frag: string, names: string[]): {
   gl: WebGLRenderingContext; U: Record<string, WebGLUniformLocation | null>; picture(c: HTMLCanvasElement): void; draw(): void;
 } | null;
-export function solidChoice(menu: Element): void;

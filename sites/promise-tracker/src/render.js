@@ -130,7 +130,7 @@ function ogTags(og, siteName) {
   return `${tags.join('\n')}\n`;
 }
 
-export function layout({ title, description = '', body, noindex = false, current = '', og = null, canonical = '', name = SITE_NAME, help = { href: '/methodology/', label: 'How items are checked' }, styles = [], modules = [], bodyClass = 'rc', glass = false, preload = ['/fonts/public-sans-var.woff2', '/fonts/newsreader-var.woff2'] }) {
+export function layout({ title, description = '', body, noindex = false, current = '', og = null, canonical = '', name = SITE_NAME, help = { href: '/methodology/', label: 'How items are checked' }, styles = [], modules = [], bodyClass = 'rc', preload = ['/fonts/public-sans-var.woff2', '/fonts/newsreader-var.woff2'] }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -146,7 +146,7 @@ ${ogTags(og, name)}${preload.map((h) => `<link rel="preload" href="${h}" as="fon
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/styles.css">
-${(glass ? [...styles, '/ds/css/glass.css', '/glass.css'] : styles).map((h) => `<link rel="stylesheet" href="${h}">`).join('')}
+${styles.map((h) => `<link rel="stylesheet" href="${h}">`).join('')}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 </head>
@@ -156,8 +156,8 @@ ${siteHeader({ name, help, current, theme: false, menu: true, settings: { href: 
 <main id="main" tabindex="-1">
 ${body}
 </main>
-${siteFooter({ credits: 'promise-tracker', name: glass ? name : '' })}${EGG_SCRIPT}
-<script src="/app.js" defer></script>${(glass ? [...modules, '/glass.js'] : modules).map((h) => `<script type="module" src="${h}"></script>`).join('')}
+${siteFooter({ credits: 'promise-tracker' })}${EGG_SCRIPT}
+<script src="/app.js" defer></script>${modules.map((h) => `<script type="module" src="${h}"></script>`).join('')}
 </body>
 </html>`;
 }

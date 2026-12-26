@@ -175,7 +175,7 @@ export function mountGlass({ sources = () => [], under = () => [], gem = false, 
 export const night = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches; };
 
 /** A plain choice in the menu for people who want no see-through parts: iPhone Safari does not tell a site about Reduce Transparency. */
-export function solidChoice(menu) {
+function solidChoice(menu) {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'nk-nav__item glass-choice'; b.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M8 14.5l4-5M12.5 14.5l4-5"/></svg><span></span>';
   const root = document.documentElement, set = (on) => { root.classList.toggle('solid-bars', on); b.lastChild.textContent = on ? 'Glass header' : 'Solid header'; try { localStorage.setItem('solid-bars', on ? '1' : ''); } catch { /* private */ } };
   let was = false; try { was = localStorage.getItem('solid-bars') === '1'; } catch { /* private */ }
