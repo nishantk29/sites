@@ -17,7 +17,7 @@ body.up :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 body.up :is(h1, h2, h3), body.up :is(.up-links, .up-plans, .up-parts, .up-questions) a { text-wrap: balance; }
 body.up :is(p, li) { text-wrap: pretty; }
 .up-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
-.up-cite { white-space: nowrap; font-size: var(--fs-sub); }
+.up-cite { font-size: var(--fs-sub); }
 body.up .up-cite a { position: relative; display: inline-block; padding: 0 var(--s1); text-underline-offset: 3px; }
 .up-cite a::after { content: ""; position: absolute; inset: calc(-1 * var(--s2)) 0; }
 .up-back { font-size: var(--fs-sub); margin: 0; }
@@ -101,7 +101,10 @@ body.up .up-plans a:hover { text-decoration-thickness: 3px; }
 .up-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
 .up-steps li { display: grid; gap: var(--s1); }
 .up-when { font-weight: 600; }
-.up-tie { white-space: nowrap; }
+.up-tie { display: inline-block; max-width: 100%; }
+/* With the phone's text turned up, a long word or a kept-together date may break rather than push the page sideways. */
+body.up main { overflow-wrap: anywhere; }
+body.up main time, body.up .nk-foot__made { white-space: normal; }
 .up-key { font-size: var(--fs-sub); }
 @media (max-width: 900px) { .up-sec { grid-template-columns: minmax(0, 1fr); padding-left: 16%; } }
 /* Beside the river the column is narrow: smaller headings keep a long word on the screen. */
@@ -114,7 +117,7 @@ body.up .up-links a { display: inline-flex; align-items: center; min-height: var
 .up-level { padding: var(--s6) 0; }
 .up-level .up-wrap { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--s6); }
 .up-level h3 { margin: 0; font-size: var(--fs-title2); }
-.up-parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17em, 1fr)); gap: var(--s4) var(--s6); }
+.up-parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17em, 100%), 1fr)); gap: var(--s4) var(--s6); }
 .up-parts p { margin: 0; line-height: 1.45; max-width: 26em; }
 body.up .up-parts a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title3); line-height: 1.15; color: inherit; }
 .up-intro { background: var(--deep); color: var(--deep-ink); padding: var(--s6) 0; }
@@ -141,7 +144,7 @@ body.up .up-end a { color: inherit; font-weight: 600; }
   .up-level .up-wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   body.up .up-questions a { font-size: var(--fs-title3); }
   .up-nav ul { justify-content: space-between; gap: 0 var(--s3); }
-  .up-picks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5) var(--s4); align-items: start; }
+  .up-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s4); align-items: start; }
   body.up .up-picks a { min-height: var(--tap); font-size: var(--fs-lead); }
   .up-reach { padding: var(--s6) 0; }
   .up-reach .up-wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
