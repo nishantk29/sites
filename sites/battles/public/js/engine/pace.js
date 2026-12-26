@@ -21,6 +21,11 @@ export function falling(since, way) {
   return { down, tilt: way * (down * 1.5 + (since < 0.3 ? Math.sin(clamp(since / 0.3) * Math.PI) * 0.12 : 0)), faded: smooth(clamp((since - 1.6) / 3.2)) };
 }
 
+/** Whoever is hit on the move goes on a little way and comes to rest: how many seconds' worth of his pace he still covers. */
+export const onwards = (since, rolls = 0.9) => { const q = Math.min(since, rolls); return q - (q * q) / (2 * rolls); };
+/** 1 until four tenths of a second before he falls, then down to 0: whatever he was doing, he lets go of it. */
+export const holding = (f, t) => (f.falls - t > 0.4 ? 1 : ramp(t, f.falls, f.falls - 0.4));
+
 // A drawn pose: feet, hands and the line of the weapon in body units (hips at 47, shoulders at 77); lean, drop, nod and twist.
 export const pose = (fL, fR, hL, hR, w, lean = 0, drop = 0, nod = 0, twist = 0) => ({ fL, fR, hL, hR, w, lean, drop, nod, twist });
 /** The poses in the order the graphics card holds them, and where each stands in that list. */

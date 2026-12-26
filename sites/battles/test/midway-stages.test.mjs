@@ -10,12 +10,13 @@ import { camOf } from '../public/js/engine/glide.js';
 import { UNITS, CHAPTERS, DURATION, MOMENT, PLACES, hourAt } from '../public/js/midway/battle.js';
 import { MARKED, clockAt, standing } from '../public/js/midway/chart.js';
 import { CARVED, LOOKS, SLOTS, carve, dyeTable } from '../public/js/midway/crew.js';
-import { MAN } from '../public/js/midway/drill.js';
+import { MAN, POSES } from '../public/js/midway/drill.js';
 import { kit } from '../public/js/midway/scene.js';
 import { DECKS, SHIPS, halfDeck, ship } from '../public/js/midway/ships.js';
 import { PROPS, prop } from '../public/js/midway/props.js';
 import { STAGES, eyeAt, stageAt } from '../public/js/midway/stages.js';
 import { PLANES, plane } from '../public/js/midway/wings.js';
+import { nobodySnaps } from './snaps.mjs';
 
 const dyes = dyeTable(), army = buildArmy(UNITS), unit = (id) => army.find((u) => u.id === id), hidden = (t) => t >= MOMENT.from && t < MOMENT.to;
 // Where Next stops: a second before each following step, and the end. One of them is inside the close-up, which covers the picture.
@@ -71,6 +72,10 @@ test('people or aircraft are close enough to touch at every stop, at the size th
     assert.ok(close.length >= 1, `${stage.id} at ${t}s: nobody is near`);
     for (const m of men) assert.ok(m.size / MAN > 0.9 && m.size / MAN < 1.1, 'a man is as tall as a man');
   }
+});
+
+test('nobody snaps from one pose to another: hands and feet go no faster than a blow, and nobody starts, stops or turns at once', () => {
+  nobodySnaps({ men: (t) => { const l = look(t, t); return l.men.filter((m) => away(m, l.eye) < 25).map((m) => m.numbers); }, poses: POSES, man: MAN, until: DURATION, cuts: (t, was) => hidden(t) || eyeAt(t).leg !== eyeAt(was).leg, where: (t) => stageAt(t).stage.id });
 });
 
 test('men on a flight deck stand on it, not beside it', () => {

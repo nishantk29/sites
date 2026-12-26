@@ -5,7 +5,7 @@
 import { place, rng, smooth } from '../engine/timeline.js';
 import { DURATION, ESTIMATES } from './battle.js';
 import { HELM, LOOKS, ROW, TOOL, dyeTable } from './figures.js';
-import { MAN, figureMove, fresh, posesAt, tables, POSES } from './moves.js';
+import { MAN, figureMove, riderOf, fresh, posesAt, tables, POSES } from './moves.js';
 import { FIGURE } from '../engine/bones.js';
 import { PIN } from '../engine/anatomy.js';
 import { grainFor, studio } from '../engine/studio.js';
@@ -24,6 +24,7 @@ const clamp = (v) => Math.min(1, Math.max(0, v)), rad = Math.PI / 180, ramp = (t
 const TOO_NEAR = 4.4;
 const HEAD = { [HELM.bascinet]: 'bascinetHead', [HELM.kettle]: 'kettleHead', [HELM.hood]: 'hoodHead', [HELM.bare]: 'bareHead', [HELM.crown]: 'crownHead', [HELM.open]: 'openHead', [HELM.coif]: 'coifHead' };
 const GEAR = { [TOOL.spear]: ['spear'], [TOOL.bow]: ['bow'], [TOOL.drawn]: ['bow', 'arrow'], [TOOL.mallet]: ['mallet'], [TOOL.stake]: ['stake', 'bow'], [TOOL.sword]: ['sword'], [TOOL.crossbow]: ['crossbow'], [TOOL.axe]: ['axe'], [TOOL.cross]: ['cross'], [TOOL.staff]: ['staff'], [TOOL.sack]: ['sack'] };
+const ON_FOOT = { knight: [0, 2, 4, 3], rider: [3, 0, 2] }; // the man-at-arms with the same coat as each horseman
 const horsed = (kind) => kind === 'knight' || kind === 'rider' || kind === 'beast';
 const bodyOf = (kind, look) => (kind === 'priest' ? 'robe' : kind === 'herald' ? 'tabard' : look.long ? 'plateLong' : look.sleeve === look.legs && look.belt ? 'plate' : 'jack');
 
@@ -92,8 +93,8 @@ export function create(canvas, army) {
         if (flag >= 0) { held[flag] = [m.x, m.z, m.stride, m.phase, m.yaw]; if (!dead) { m.tool = 0; m.stuck = 0; } }
         if (kind === 'king') { m.tool = TOOL.sword; if (t < 12.5) { m.z -= 3.2 * (1 - ramp(t, 9.5, 12.5)); m.yaw += 180 * (1 - ramp(t, 8, 9.6)); } } // he stands out before his men and speaks to them, then takes his place
         add(kind, pick, m, t, 0.95 + f.jz * 0.13, f.luck, dead ? 1 : show, 0.95 + f.jx * 0.14);
-        // A rider whose horse goes down, or who is thrown at the stakes, lies beside it.
-        if (dead && horsed(kind)) { Object.assign(thrown, m, { x: m.x + (f.jx > 0 ? 2.2 : -2.2), z: m.z + 1.2 + f.jz, a: 21 + (pick % 3), b: 21 + (pick % 3), c: 0, w: 1, tilt: (m.roll > 0 ? 1 : -1) * Math.abs(m.roll), roll: 0, yaw: m.yaw + 70, rider: 1, sunk: 0.2 }); add('frenchArms', pick, thrown, t, 1, f.luck); }
+        // A rider whose horse goes down, or who is thrown at the stakes, falls beside it in his own colours.
+        if (horsed(kind) && m.rider === 0 && riderOf(unit, f, tb, t, thrown)) add('frenchArms', ON_FOOT[kind][pick % LOOKS[kind].length], thrown, t, 1, f.luck);
         // Earth flies up behind a galloping horse.
         if (kind === 'knight' && !dead && m.gallop > 0.25) for (let k = 0; k < 4; k++) { const c = (m.phase * 2 + f.luck + k * 0.27) % 1, r = m.yaw * rad, side = Math.sin(pick * 3.1 + k * 2.3) * 0.7; if (near(m.x, 1, m.z, 4)) put('clod', m.x - Math.sin(r) * (0.6 + c * 2.6) + side, 0.1 + 5.2 * c * (1 - c) * (0.7 + 0.3 * Math.sin(k * 5 + pick)), m.z + Math.cos(r) * (0.6 + c * 2.6) + side * 0.4, 0.16 + 0.10 * ((pick + k) % 3), c * 9 + k, c * 7); }
       });

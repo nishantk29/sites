@@ -11,11 +11,12 @@ import { UNITS, CHAPTERS, DURATION, MOMENT, RIVER, WHAT_IF } from '../public/js/
 import { BOATS, SHIPS, boat } from '../public/js/red-cliffs/boats.js';
 import { dotsAt, river, standing } from '../public/js/red-cliffs/chart.js';
 import { CARVED, LOOKS, SLOTS, carve, dyeTable } from '../public/js/red-cliffs/crew.js';
-import { JOBS, MAN, moveMan } from '../public/js/red-cliffs/drill.js';
+import { JOBS, MAN, POSES, moveMan } from '../public/js/red-cliffs/drill.js';
 import { SKIES, nightAt } from '../public/js/red-cliffs/night.js';
 import { PROPS, prop } from '../public/js/red-cliffs/props.js';
 import { kit } from '../public/js/red-cliffs/scene.js';
 import { STAGES, eyeAt, stageAt } from '../public/js/red-cliffs/stages.js';
+import { nobodySnaps } from './snaps.mjs';
 
 const dyes = dyeTable(), army = buildArmy(UNITS, 208), unit = (id) => army.find((u) => u.id === id), hidden = (t, mode) => !mode && t >= MOMENT.from && t < MOMENT.to;
 // Where Next stops: a second before each following step, and the end. One of them is inside the close-up, which covers the picture.
@@ -79,6 +80,10 @@ test('nobody runs faster than legs can carry, or turns up from nowhere in plain 
     if (eyeAt(t).stage !== eyeAt(t + 0.1).stage) continue; const was = look(t, { clock: t }).men, now = look(t + 0.1, { clock: t + 0.1 }).men, { eye } = look(t);
     for (const m of now) { if (away(m, eye) > 30 || !framed(t, [m.x, m.y + 1, m.z], SHAPES[0])) continue; const near = Math.min(...was.map((q) => Math.hypot(q.x - m.x, q.z - m.z))); assert.ok(near < 0.9, `${stageAt(t).stage.id} at ${t}s: a man moves ${(near * 10).toFixed(0)} m in a second at ${m.x.toFixed(1)}, ${m.z.toFixed(1)}`); }
   }
+});
+
+test('nobody snaps from one pose to another: hands and feet go no faster than a blow, and nobody starts, stops or turns at once', () => {
+  nobodySnaps({ men: (t) => { const l = look(t, { clock: t }); return l.men.filter((m) => away(m, l.eye) < 25).map((m) => m.numbers); }, poses: POSES, man: MAN, until: DURATION, cuts: (t, was) => hidden(t) || eyeAt(t).leg !== eyeAt(was).leg, where: (t) => stageAt(t).stage.id });
 });
 
 test('every job gives a whole pose at every moment, and a man who has fallen stays where he fell', () => {

@@ -73,9 +73,10 @@ export function studio(canvas, { carve, carved, shape }) {
   const meshes = new Map(), bins = new Map(), soon = new Map(), later = [];
   const part = (name, g) => meshes.get(name)?.[g];
   const cut = (name, g) => { const all = meshes.get(name) ?? []; if (!all[g]) { all[g] = load(carve(name, GRAINS[g]), PIN); meshes.set(name, all); } return all[g]; };
+  const shelves = [new Map(), new Map(), new Map(), new Map()]; // the same bins by rig and name: asked for thousands of times a frame
   const bin = (name, rig) => {
-    const key = name + '+'.repeat(rig); let b = bins.get(key);
-    if (!b) { cut(name, 3); b = { name, rig, lists: [...GRAINS, ...GRAINS].map(() => ({ data: new Float32Array(FIGURE * 16), n: 0, buffer: gl.createBuffer(), vaos: [] })) }; bins.set(key, b); }
+    let b = shelves[rig].get(name); if (b) return b; const key = name + '+'.repeat(rig);
+    cut(name, 3); b = { name, rig, lists: [...GRAINS, ...GRAINS].map(() => ({ data: new Float32Array(FIGURE * 16), n: 0, buffer: gl.createBuffer(), vaos: [] })) }; bins.set(key, b); shelves[rig].set(name, b);
     return b;
   };
   const vaoOf = (b, list, g) => (list.vaos[g] ??= dress(part(b.name, g), BODY, list.buffer, FIGURE));

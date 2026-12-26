@@ -1,12 +1,13 @@
 // What the men do, as plain functions of the clock: each job is a handful of drawn poses and the way it passes between them.
 // Nothing here knows about the drawing, so tests can run it.
-import { act, clamp, clear, falling, pose as p, posed, ramp } from '../engine/pace.js';
+import { act, clamp, pose as p, posed } from '../engine/pace.js';
 import { smooth } from '../engine/timeline.js';
+import { mover } from '../engine/way.js';
 import { TOOL } from './crew.js';
 
 export const MAN = 0.0168; // metres for each of the hundred parts of a man: 1.68 metres tall
 export const STRIDE = 76 * MAN; // ground covered by one full stride, left and right
-const { sin, cos, PI, floor, abs, hypot, atan2 } = Math;
+const { sin, cos, atan2 } = Math;
 const list = {
   stand: p([9, 0, 3], [-9, 0, -2], [16, 45, 5], [-16, 45, 6], [0, 1, 0.05], 0.02), ease: p([12, 0, 4], [-9, 0, -4], [6, 52, 15], [-7, 50, 15], [0, 1, 0], 0.0, 1, 0.05, 0.1), sleeves: p([8, 0, 2], [-8, 0, 0], [3, 57, 17], [-3, 57, 17], [1, 0, 0], -0.02, 0, 0.04), behind: p([9, 0, 3], [-9, 0, -2], [4, 44, -13], [-4, 44, -13], [0, 1, 0], -0.05, 0, -0.04),
   guard: p([10, 0, 4], [-10, 0, -3], [15, 46, 6], [-19, 58, 12], [0, 1, 0.02], 0.0), guardB: p([10, 0, 4], [-10, 0, -3], [13, 50, 10], [-19, 60, 12], [0.03, 1, 0.0], 0.03, 1, 0.08, 0.12), lean: p([12, 0, 6], [-8, 0, -6], [-10, 66, 16], [-14, 58, 17], [0.05, 1, -0.06], 0.14, 2, 0.12),
@@ -46,20 +47,6 @@ export const JOBS = {
   ride: (m, c, s) => { act(m, P.ride, P.rideB, wave(c * 0.7 + s * 9), 1); m.turn = 0.25 * sin(c * 0.4 + s * 40); m.neck = 0.10 + 0.08 * sin(c * 0.9 + s * 20); }, lookBack: (m, c, s) => { act(m, P.ride, P.lookBack, 0.75 + 0.25 * wave(c * 0.5), 1); m.neck = 0.12; },
 };
 const STRIDES = new Set(['run', 'carry', 'stand', 'charge', 'trudge', 'help', 'haulload', 'ride', 'lookBack', 'shy']);
-/**
- * One man at battle second `t`. He has a place and a job, or a `path` of [second, x, z] that he walks, with his job at either
- * end of it. `falls` is when he is hit. The picture's idle clock moves those who stand, the battle's clock those who walk.
- */
-export function moveMan(man, t, clock, m) {
-  clear(m); const s = man.seed; let x = man.x, z = man.z, yaw = man.yaw, speed = 0, gone = 0, job = man.job; const now = man.falls === undefined ? t : Math.min(t, man.falls);
-  if (man.path) {
-    const q = man.path; let i = 0; while (i < q.length - 2 && q[i + 1][0] <= now) i++; const a = q[i], b = q[i + 1], long = hypot(b[1] - a[1], b[2] - a[2]), u = clamp((now - a[0]) / (b[0] - a[0])); x = a[1] + (b[1] - a[1]) * u; z = a[2] + (b[2] - a[2]) * u;
-    for (let k = 0; k < i; k++) gone += hypot(q[k + 1][1] - q[k][1], q[k + 1][2] - q[k][2]); gone += long * u; speed = u > 0 && u < 1 ? long / (b[0] - a[0]) : 0;
-    if (long > 0.05 && (speed > 0 || man.yaw === undefined)) { yaw = atan2(b[1] - a[1], -(b[2] - a[2])); if (man.back) yaw += PI; } if (speed > 0.2 && !STRIDES.has(job)) job = 'run';
-  }
-  JOBS[job](m, clock, s, man); m.x = x; m.z = z; m.yaw = yaw ?? 0; m.speed = speed;
-  if (speed > 0.05) { m.phase = gone / (man.rides ? 2.6 : STRIDE) + s; m.stride = ramp(speed, 0.05, 1.0); }
-  if (man.falls !== undefined && t > man.falls) { const f = falling(t - man.falls, s > 0.5 ? 1 : -1), lie = s > 0.5 ? P.lieA : P.lieB; m.b = lie; m.k = f.down; m.tilt = f.tilt; m.faded = f.faded; m.stride *= 1 - f.down; m.tool = 0; }
-  return m;
-}
+/** A man on the move looks where he goes, and between two jobs he stands up straight for a moment. */
+export const { moveMan } = mover({ jobs: JOBS, strides: STRIDES, hurry: 0.2, rest: () => P.stand, lie: [P.lieA, P.lieB], step: (man) => (man.rides ? 2.6 : STRIDE), full: () => 1, leads: true });
 export const facing = (dx, dz) => atan2(dx, -dz);

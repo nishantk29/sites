@@ -3,9 +3,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { UNITS, DURATION, MOMENT, SHOTS } from '../public/js/panipat/battle.js';
-import { pathsFor, figureMove, fresh, horseOf, matchlock, lastShot, morningTo, shot, looseTime, isArcher, rides, towers, SHOOTING, VOLLEY, POSE, POSES, STRIDE } from '../public/js/panipat/moves.js';
+import { pathsFor, figureMove, fresh, horseOf, matchlock, lastShot, morningTo, along, MAN, shot, looseTime, isArcher, rides, towers, SHOOTING, VOLLEY, POSE, POSES, STRIDE } from '../public/js/panipat/moves.js';
 import { GUNS, recoil, company, bearersOf } from '../public/js/panipat/extras.js';
 import { buildArmy } from '../public/js/engine/timeline.js';
+import { eyeAt } from '../public/js/panipat/views.js';
+import { nearby, nobodySnaps } from './snaps.mjs';
 
 const army = buildArmy(UNITS, 1526), paths = pathsFor(army, DURATION), index = (id) => army.findIndex((u) => u.id === id), unit = (id) => army[index(id)];
 const ask = (id, i, t, clock = 0) => figureMove(unit(id), i, paths[index(id)], t, clock, fresh());
@@ -73,4 +75,9 @@ test('Babur’s own people keep beside him, and a standard is carried by a man w
   for (const t of [5, 62, 98]) { const b = { ...ask('babur', 0, t) }; let shade = 0; company((kind, look, m) => { if (kind === 'archer') { shade++; assert.ok(Math.hypot(m.x - b.x, m.z - b.z) < 2.5); } }, t, 0, paths[index('babur')][0]); assert.equal(shade, 1); }
   for (const u of army) for (const i of bearersOf(u)) assert.equal(u.figures[i].falls, Infinity, u.id);
   assert.ok(rides('archer') && !rides('foot'));
+});
+
+test('nobody near the reader snaps from one pose to another: hands and feet go no faster than a blow, and nobody starts, stops or turns at once', () => {
+  const m = fresh(), near = (ui, i, t, e, reach) => { if (army[ui].kind === 'gun') return null; const p = paths[ui][i], at = Math.min(t, army[ui].figures[i].falls); return Math.hypot(along(p.x, at) - e.x, along(p.z, at) - e.z) < reach + 2 ? figureMove(army[ui], i, paths[ui], t, t, m) : null; };
+  nobodySnaps({ men: nearby({ army, eye: eyeAt, metres: 0.0175 / MAN, move: near }), poses: POSES, man: 0.0175, until: DURATION, cuts: (t) => t >= MOMENT.from && t < MOMENT.to, where: () => 'Panipat' });
 });

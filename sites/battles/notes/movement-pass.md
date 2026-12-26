@@ -28,6 +28,18 @@ pass); the first version of the new one drew 2.4 million; the finished one draws
 - A smaller shadow map on small screens, and fewer grass tufts when the camera is far away.
 Keep each figure under 2,000 corners; small props out of the shadow pass.
 
+## Nobody snaps
+A man who changes what he is doing passes through a pose of rest; he does not have one pose in one frame and another in the next.
+A still never shows the fault and a film does. `test/snaps.mjs` looks at everybody within 25 metres of the reader thirty times a
+second and fails when a hand moves faster than a blow, or somebody starts, stops, turns or moves away at once.
+- Pictures told one by one (Cannae, Midway, Red Cliffs): `engine/way.js`. Give a man his jobs as `next: [[second, job], ...]`,
+  never as a job chosen by the clock.
+- One field (Agincourt, Panipat): every pose is laid over the resting pose `c` by a weight `w`. Let the weight be 0 at the moment
+  the pose changes. `holding(f, t)` lets go of everything just before a man falls; `onwards` carries him a little further.
+- What is chosen once stays chosen: an archer's aim is settled before he draws.
+- A rider does not vanish from his saddle. He falls from where the saddle is, and a rearing horse has it behind and above.
+- Look at a strip of frames all the same: the test does not see what is drawn, only the numbers.
+
 ## Proof
 - `tools/motion-check.mjs record ...` films the page one frame at a time. Film today's version and the new one with the same
   times and sizes. Open frames from each and look at them; say which you did not view.
