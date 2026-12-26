@@ -177,7 +177,7 @@ const link = (name, href) => href ? `<a href="${esc(href)}">${esc(name)}</a>` : 
 const creditItem = (a) => {
   const slug = a.app.slice('sites/'.length);
   const inspired = a.inspiredBy.map((i) => `<li>${link(i.name, i.url)}${i.by ? `, ${esc(i.by)}` : ''}</li>`).join('');
-  const reused = a.reusedCode.map((r) => `<li>${link(r.name, r.url)}, ${esc(r.licence)}</li>`).join('');
+  const reused = a.reusedCode.map((r) => `<li>${link(r.name, r.url)},&nbsp;${esc(r.licence)}</li>`).join('');
   const group = (head, items) => (items ? `<div class="credit__group"><h3>${head}</h3><ul>${items}</ul></div>` : '');
   return `<section class="nk-textpage__section credit" id="${slug}" aria-labelledby="${slug}-title">
   <h2 id="${slug}-title">${esc(a.title)}</h2>
