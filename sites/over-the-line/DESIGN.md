@@ -41,3 +41,5 @@ Russo One, heavy and broad like a shirt number, for headings and verdicts. Sofia
 - **Readers choose**: how well they know football and how much they want. New to it adds how to read each chart and drawn football words.
 - **Time in a match** is always six quarter hours, never minute by minute.
 - **Hidden**: ask about the Invincibles, or type COYG.
+- **The page explains itself in order**: how to read the ball (three balls where a yes, an it depends and a no lie, each with a real example), what the answers are based on, then the claims. A solid dark board across the pitch opens each part and says in one sentence what is in it.
+- **One idea in each chart**, with the finding as its title and the labels on the drawing. Normal shows two charts, Everything shows them all.
