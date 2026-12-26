@@ -1,9 +1,0 @@
-/* Reelmap in glass (/ds/css/glass.css has the shared part): the name and the menu each have a neon tube bent round them, and the
-   page ends on the cinema's glass doors after rain, with the lights of the street in every drop. */
-:root .nk-top.nk-top { --glass: #14383c; --glass-deep: #0a2427; --glass-r: 12px; --glass-pad: var(--s5); --ground: var(--band); }
-.nk-top.nk-top .nk-top__name { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.02em; }
-.nk-foot.nk-foot { background: #050f14; color: #f2f8f8; }
-.nk-foot .nk-foot__art { height: clamp(230px, 27vw, 340px); }
-.nk-foot :is(.nk-foot__name, .nk-foot__made) { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.01em; }
-.nk-foot .nk-foot__name { font-weight: 800; }
-.nk-foot a { color: inherit; }

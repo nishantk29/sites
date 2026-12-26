@@ -79,8 +79,7 @@ export interface Marquee {
   destroy(): void;
 }
 
-/** True where the browser draws 3D without a graphics chip, which is too slow for moving pictures. */
-export const software = (gl: WebGLRenderingContext) => {
+const software = (gl: WebGLRenderingContext) => {
   const info = gl.getExtension('WEBGL_debug_renderer_info');
   return /swiftshader|llvmpipe|software|basic render/i.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
 };
