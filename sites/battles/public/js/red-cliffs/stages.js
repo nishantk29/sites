@@ -118,7 +118,7 @@ export const STAGES = [
   { id: 'sailing', where: () => 'On Huang Gai’s ship, in the middle of the river', at: (t) => [-12, 4 - (t - 46) * 0.4], from: 46, way: [0, -3.4], floor: F.deck, deck: [-2.1, 2.1, -9.5, 9.5], wind: [-0.25, -0.95], hill: 0.7,
     light: () => ({ sky: 'dark', moon: [0.26, 0.26, -1], key: [0.6, 0.6, -0.1] }),
     eye: [[46, 1.5, 3.5, 11.0, -0.6, 3.1, -8], [52, 1.6, 3.4, 10.4, -1.0, 3.2, -12]],
-    names: () => ({ fireShips: [-15, 13, -30], caoFleet: [16, 10, -250] }),
+    names: () => ({ fireShips: [-15, 13, -30] }),
     draw(k) {
       const Y = F.deck, { t } = k, up = (d) => 0.16 + 0.84 * ramp(t, 45.6 + d, 50.2 + d), me = k.ship('fighter', 0, 0, 0, { side: SIDE.south, own: true, mast: -7.0, sail: ramp(t, 47.6, 51), hoist: up(0), dye: SAIL.red, speed: 1.2 }); me.put('cover', 0, Y, -1.8, { tint: [1, 0, 0], room: 7, spare: 2 }); me.light(0, Y + 3.2, -4.6, 7, 0);
       me.lantern(1.6, Y + 2.2, 3.9, 5); me.put('post', 1.6, Y, 4.3, {}); k.man('huanggai', 0, { x: -0.35, z: 5.4, yaw: 0.12, job: 'orders', seed: 0.52 }, Y); k.man('officerS', 1, { x: 0.75, z: 5.9, yaw: -0.4, job: 'court', seed: 0.33 }, Y); k.man('soldierS', 1, { x: -1.45, z: 5.9, yaw: 0.2, job: 'bearer', seed: 0.77 }, Y);
@@ -158,7 +158,7 @@ export const STAGES = [
   { id: 'crossing', where: () => 'On Zhou Yu’s ship, crossing after the fire', at: (t) => [8, -1 - (t - 74) * 0.8], from: 74, way: [0, -2.6], floor: F.deck, deck: [-2.1, 2.1, -9.5, 9.5], wind: [-0.25, -0.95], hill: 0.6,
     light: () => ({ sky: 'fire', moon: [0.9, 0.3, -1], key: [0.1, 0.55, -1], toward: [0, -1], blaze: 1.35 }),
     eye: [[74, 1.35, 3.35, 5.4, -0.5, 2.6, -8], [81, 1.1, 3.25, 4.2, -0.6, 2.75, -8]],
-    names: () => ({ zhouFleet: [-11, 7.6, -20], caoArmy: null }),
+    names: () => ({ zhouFleet: [-8.2, 7.6, -20], caoArmy: null }),
     draw(k) {
       const Y = F.deck, me = k.ship('fighter', 0, 0, 0, { side: SIDE.south, own: true, mast: null, oars: 7, speed: 1.2 }); me.put('drum', -0.35, Y, -3.6, { spare: 2 }); k.man('soldierS', 3, { x: -0.35, z: -2.55, yaw: 0, job: 'drum', seed: 0.5 }, Y); k.man('zhouyu', 0, { x: 0.95, z: -4.6, yaw: 0.05, job: 'orders', seed: 0.5 }, Y);
       k.line('guardS', 5, [-1.3, -5.2], [1.2, -7.6], 0.05, 'shield', Y, 3); k.line('soldierS', 5, [-1.5, -6.6], [1.3, -8.8], 0, 'cheer', Y + 0.2, 5); k.man('guardS', 1, { x: 1.35, z: -1.4, yaw: 0.05, job: 'guard', seed: 0.3 }, Y); k.man('soldierS', 1, { x: -1.55, z: -0.6, yaw: 0.1, job: 'guard', seed: 0.8 }, Y); me.light(0.8, Y + 2.6, 3.4, 4.4, 0);
@@ -185,6 +185,11 @@ export const STAGES = [
     draw(k) { marsh(k, 1); } },
 ];
 
+// A tent of Cao Cao's camp, from whole (0) to burnt. The cloth sinks in the fire until only the poles stand.
+function tent(k, x, y, z, turn, burnt) {
+  const left = 1 - clamp((burnt - 0.6) / 0.15); if (left < 1) k.put('tentframe', x, y, z, { turn, room: 4.4 }); if (left > 0.04) k.put('tent', x, y, z, { turn, tint: SIDE.cao, room: 4.4, spare: burnt, tall: left });
+}
+
 /** One of Huang Gai's ten: `lit` is how far the fire has taken hold, 0 to 1. */
 function fireship(k, x, z, turn, lit, i, t, { reach = 26, tilt = 0 } = {}) {
   const f = k.ship('fighter', x, z, turn, { side: SIDE.south, mast: -7.0, sail: lit < 0.97 ? 0.9 : null, dye: SAIL.red.map((v) => v * (1 - 0.5 * lit)), speed: 1.2, burn: lit * 0.75, roll: tilt }); if (!f.w) return f;
@@ -210,12 +215,12 @@ function blaze(k) {
   const me = k.ship('skiff', 0.7, -1.9, PI / 2 + 0.16, { own: true, speed: 0, y: 0.03 * sin(k.clock * 0.9), roll: 0.02 * sin(k.clock * 0.7) }), seen = -PI / 2 - 0.16; [['rowerS', -3.1, 'sit'], ['rowerS', -1.75, 'stand'], ['soldierS', -0.5, 'point'], ['rowerS', 1.0, 'sit'], ['rowerS', 2.5, 'cheer']].forEach(([kind, z, job], i) => me.man(kind, i, { x: 0.1 * sin(i * 3), z, yaw: seen + 0.3 * (seedOf(i, 4) - 0.5), job: held && job === 'cheer' ? 'stand' : job, seed: seedOf(i, 2) }, 0.22));
   for (let i = 0; i < 7; i++) k.put('debris', -16 + i * 6 + 3 * share(i), 0.05, -9 - 16 * share(i * 3), { size: 0.8 + share(i) * 0.6, turn: i, spare: 0.7 }); if (!held && !apart) for (let i = 0; i < 5; i++) k.man('soldierC', i, { x: -6 + i * 3.1 + share(i), z: -9 - 12 * share(i * 7), yaw: 2.6 + i, job: 'swim', seed: seedOf(i, 11) }, -1.12);
   // The camp on the bank behind.
-  k.put('bank', -20, 0, Z - 26, { turn: PI }); for (let i = 0; i < 11; i++) { const x = -62 + i * 11, z = Z - 38 - 8 * (i % 2), hot = mode ? 0 : ramp(t, 69 + share(i) * 4, 74); k.put(hot > 0.8 ? 'tentframe' : 'tent', x, 1.3, z, { tint: SIDE.cao, room: 4, spare: hot * 0.8 }); if (hot > 0.05) k.fire(x, 1.4, z, 5 * hot, 5, 2, i % 3 ? 0 : 26); }
+  k.put('bank', -20, 0, Z - 26, { turn: PI }); for (let i = 0; i < 11; i++) { const x = -62 + i * 11, z = Z - 38 - 8 * (i % 2), hot = mode ? 0 : ramp(t, 69 + share(i) * 4, 74); tent(k, x, 1.3, z, 0, hot * 0.8); if (hot > 0.05) k.fire(x, 1.4, z, 5 * hot, 5, 2, i % 3 ? 0 : 26); }
 }
 // ---- The camp ----
 function camp(k) {
   const { t } = k; k.put('bank', 0, -1.55, 40, { turn: PI, room: 200 }); const ground = 0;
-  [[-7.5, -7, 0.9], [6.6, -10, 0.5], [-11, -17, 0.7], [3.4, -20, 1], [-4.5, -29, 0.8], [11, -24, 0.9], [-17, -30, 1], [7, -36, 0.7], [18, -36, 0.6]].forEach(([x, z, hot], i) => { const all = clamp(hot + (t - 81) * 0.06); k.put(all > 0.92 ? 'tentframe' : 'tent', x, ground, z, { turn: i * 1.7, tint: SIDE.cao, room: 4.4, spare: all * 0.75 }); k.fire(x, ground + 0.6, z, 2.2 + 3.4 * all, 8, 2.4, 13 + 6 * all); if (i % 2 === 0) k.smoke(x, 5.4, z, { from: 2.2, to: 8, rise: 22, drift: 20, n: 8, rate: 0.07, colour: GLOOM, seed: i + 2 }); k.sparks(x, 2.5, z, { n: 14, rise: 9, drift: 12, spread: 2, seed: i * 7 }); });
+  [[-7.5, -7, 0.9], [6.6, -10, 0.5], [-11, -17, 0.7], [3.4, -20, 0.74], [-4.5, -29, 0.58], [11, -24, 0.9], [-17, -30, 1], [7, -36, 0.7], [18, -36, 0.6]].forEach(([x, z, hot], i) => { const all = clamp(hot + (t - 81) * 0.06); tent(k, x, ground, z, i * 1.7, all * 0.75); k.fire(x, ground + 0.6, z, 2.2 + 3.4 * all, 8, 2.4, 13 + 6 * all); if (i % 2 === 0) k.smoke(x, 5.4, z, { from: 2.2, to: 8, rise: 22, drift: 20, n: 8, rate: 0.07, colour: GLOOM, seed: i + 2 }); k.sparks(x, 2.5, z, { n: 14, rise: 9, drift: 12, spread: 2, seed: i * 7 }); });
   // Zhou Yu's light troops come up from the river; Cao Cao's men run, or stand for a moment and go down.
   const run = (kind, i, x0, z0, x1, z1, from, long, more = {}) => k.man(kind, i, { path: [[from, x0, z0], [from + long, x1, z1]], job: 'run', seed: seedOf(i, z0), ...more }, ground);
   run('guardS', 0, 1.9, 7.5, -2.4, -13, 80.3, 6.6, { job: 'charge' }); run('soldierS', 1, -0.9, 9, -4.2, -11, 80.2, 7, { job: 'charge' }); run('guardS', 2, 4.4, 5.5, 1.4, -15, 80.6, 6.8, { job: 'charge' }); run('soldierS', 0, -2.8, 6, -7.2, -12, 80.8, 6.6, { job: 'charge' }); run('soldierS', 3, 3.1, 11, 0.6, -9, 81.2, 6.8, { job: 'charge' }); run('guardS', 1, -4.4, 10, -6.4, -8, 81.6, 6.8, { job: 'charge' });
