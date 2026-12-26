@@ -73,7 +73,7 @@ test('regen --resolve settles a real merge: each branch added a rule and both ch
     assert.equal(r.status, 0, r.stdout + r.stderr);
     git('add', '-A'); git('commit', '-qm', rule);
   };
-  const before = ledger().length;
+  const before = new Set(ledger().map((e) => e.rule));
   change('theirs', 'rule from main'); change('ours', 'rule from the branch');
   assert.ok(!git('merge', 'theirs').ok, 'the stamp conflicts');
   assert.doesNotMatch(git('diff', '--name-only', '--diff-filter=U').stdout, /requirements/, 'the ledger does not');
@@ -81,7 +81,8 @@ test('regen --resolve settles a real merge: each branch added a rule and both ch
   const r = node('scripts/regen.mjs', '--resolve');
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.ok(git('commit', '-q', '--no-edit').ok);
-  assert.deepEqual(ledger().slice(before).map((e) => e.rule).sort(), ['rule from main', 'rule from the branch']);
+  // By rule, not by position: a real rule dated today can sort after these two.
+  assert.deepEqual(ledger().map((e) => e.rule).filter((r) => !before.has(r)).sort(), ['rule from main', 'rule from the branch']);
   const check = node('scripts/regen.mjs', '--check');
   assert.equal(check.status, 0, check.stdout + check.stderr);
 });
@@ -115,6 +116,6 @@ test('regen --resolve carries a branch that still edits docs/requirements.json o
   assert.ok(!existsSync(join(dir, 'docs/requirements.json')));
   assert.equal(ledger().length, now.length + 1);
   assert.equal(ledger().find((e) => e.id === old.at(-1).id).note, 'edited on the branch');
-  assert.equal(ledger().at(-1).rule, 'rule from the branch');
+  assert.equal(ledger().filter((e) => e.rule === 'rule from the branch').length, 1);
   assert.equal(git('status', '--porcelain').stdout, '', 'the merge commit carries everything');
 });

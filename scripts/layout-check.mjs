@@ -9,7 +9,10 @@
 //   --main SELECTOR  the button a first-time visitor needs; must be on the first screen
 //   --steps FILE     JSON list of button texts to tap in order, e.g. ["Play","Deal"]. Each must already be on screen:
 //                    Playwright's own click scrolls to a button by itself, which hides exactly this fault.
-//   --engines webkit,chromium   --schemes light,dark   --sizes se,max,ipad,laptop
+//   --engines webkit,chromium   --schemes light,dark   --sizes se,max,ipad,laptop (also: phone, the size CI uses)
+//   --json FILE      also write the findings as JSON (scripts/layout-ci.mjs compares them with the known list)
+//   --no-sheets      skip the contact sheets
+//   --no-live        refuse /api/ and other hosts, so a run does not change with the trains or the news
 //
 // URL may be live or local. WebKit is not preinstalled in cloud threads: see scripts/layout-check-webkit.sh.
 import fs from 'node:fs';
@@ -21,6 +24,7 @@ let pw;
 try { pw = require('playwright'); } catch { pw = createRequire('/opt/node-tools/node_modules/')('playwright'); }
 
 export const SIZES = {
+  phone: { label: 'iPhone 393x659', width: 393, height: 659, phone: true, scale: 2 },
   se: { label: 'small iPhone 375x548', width: 375, height: 548, phone: true },
   max: { label: 'large iPhone 430x739', width: 430, height: 739, phone: true },
   ipad: { label: 'iPad 820x1106', width: 820, height: 1106, phone: true },
@@ -32,10 +36,14 @@ const opt = (name, fallback) => { const i = args.indexOf(`--${name}`); return i 
 const out = path.resolve(opt('out', 'layout-shots'));
 const mainSel = opt('main', '');
 const stepsFile = opt('steps', '');
+const jsonFile = opt('json', '');
+const flag = (name) => { const i = args.indexOf(`--${name}`); if (i >= 0) args.splice(i, 1); return i >= 0; };
+const noSheets = flag('no-sheets');
+const noLive = flag('no-live');
 const steps = stepsFile ? JSON.parse(fs.readFileSync(stepsFile, 'utf8')) : [];
 const engines = opt('engines', 'webkit,chromium').split(',');
 const schemes = opt('schemes', 'light,dark').split(',');
-const sizes = opt('sizes', Object.keys(SIZES).join(',')).split(',');
+const sizes = opt('sizes', 'se,max,ipad,laptop').split(',');
 const urls = args;
 if (!urls.length) { console.error('Usage: node scripts/layout-check.mjs --out DIR URL [URL...]'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
@@ -167,8 +175,39 @@ function measure({ phone }) {
   }
   const main = [...edges].sort((a, b) => b[1].length - a[1].length)[0];
   if (main && main[1].length > 2) for (const [left, els] of edges) if (Math.abs(left - main[0]) >= 2 && Math.abs(left - main[0]) <= 6) found.push(['left edges do not line up', `${name(els[0])} starts ${left - main[0]}px from the rest`]);
+  // A picture stacked on its words, with left edges that nearly agree (owner ask 2026-12-26: the homepage panel).
+  for (const art of all) {
+    if (!art.matches('img, svg, canvas, video, picture') || art.closest('a, button, nav, header, footer') || !seen(art)) continue;
+    const a = art.getBoundingClientRect();
+    if (a.width < 60 || a.height < 40) continue;
+    const words = [...(art.parentElement?.children || [])].find((e) => /^(H[1-6]|P|UL|OL|DL)$/.test(e.tagName) && seen(e) && !/center|right|end/.test(getComputedStyle(e).textAlign) && e.getBoundingClientRect().top >= a.bottom - 2);
+    if (!words) continue;
+    const range = document.createRange(); range.selectNodeContents(words);
+    const q = range.getClientRects()[0];
+    if (!q) continue;
+    const off = Math.round(Math.abs(q.left - a.left)), centred = Math.abs(a.left + a.width / 2 - vw / 2) < 3;
+    if (off >= 2 && off <= 32 && !centred) found.push(['picture and words do not line up', `${name(words)} starts ${off}px from the edge of the picture above it`]);
+  }
   window.scrollTo(sx, sy);
   return found;
+}
+
+// The tallest band of the screen, as a share of its height, with no words, picture or control in it.
+function blank() {
+  const spans = [];
+  const add = (r) => { if (r.width > 1 && r.height > 1 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) spans.push([Math.max(0, r.top), Math.min(innerHeight, r.bottom)]); };
+  for (const el of document.body.querySelectorAll('*')) {
+    if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    if (el.matches('img, svg, canvas, video, iframe, input, select, textarea, button, hr') || getComputedStyle(el).backgroundImage.startsWith('url(')) add(el.getBoundingClientRect());
+    for (const n of el.childNodes) {
+      if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+      const range = document.createRange(); range.selectNodeContents(n);
+      for (const r of range.getClientRects()) add(r);
+    }
+  }
+  let end = 0, gap = 0;
+  for (const [top, bottom] of spans.sort((a, b) => a[0] - b[0])) { gap = Math.max(gap, top - end); end = Math.max(end, bottom); }
+  return Math.max(gap, innerHeight - end) / innerHeight;
 }
 
 // Is this element wholly on the first screen and not under something else (a fixed bar, a pop-up)?
@@ -193,7 +232,8 @@ for (const engine of engines) {
 
 for (const url of urls) for (const engine of engines) for (const scheme of schemes) for (const size of sizes) {
   const z = SIZES[size], where = `${engine} ${size} ${scheme}`, id = `${slug(url)}--${engine}-${scheme}-${size}`;
-  const ctx = await browsers[engine].newContext({ viewport: { width: z.width, height: z.height }, colorScheme: scheme, hasTouch: z.phone, deviceScaleFactor: 1, serviceWorkers: 'block', ...(z.phone && engine === 'webkit' ? { isMobile: true } : {}) });
+  const ctx = await browsers[engine].newContext({ viewport: { width: z.width, height: z.height }, colorScheme: scheme, hasTouch: z.phone, deviceScaleFactor: z.scale || 1, serviceWorkers: 'block', ...(z.phone && engine === 'webkit' ? { isMobile: true } : {}) });
+  if (noLive) await ctx.route((u) => u.pathname.startsWith('/api/') || !/^(localhost|127\.0\.0\.1)$/.test(u.hostname), (r) => r.abort());
   const page = await ctx.newPage();
   page.on('pageerror', (e) => add(url, 'script error', e.message.slice(0, 120), where));
   try {
@@ -225,6 +265,8 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
     for (let i = 1; i < screens; i += 1) {
       await page.evaluate((y) => scrollTo(0, y), Math.round(i * (tall - z.height) / (screens - 1)));
       await page.waitForTimeout(500);
+      // Not the last screen: a footer under a short page is not a fault.
+      if (z.phone && i < screens - 1 && await page.evaluate(blank) > 0.6) add(url, 'mostly empty screen', `screen ${i + 1} of ${screens}`, where);
       const file = `${id}--scroll${i}.jpg`;
       await page.screenshot({ path: path.join(out, file), type: 'jpeg', quality: 60 });
       scrolled.push(file);
@@ -255,7 +297,7 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
 const sheetBrowser = browsers[engines[0]];
 const data = (f) => `data:image/jpeg;base64,${fs.readFileSync(path.join(out, f)).toString('base64')}`;
 const sheets = [];
-for (const url of urls) for (const engine of engines) for (const scheme of schemes) {
+for (const url of noSheets ? [] : urls) for (const engine of engines) for (const scheme of schemes) {
   const set = shots.filter((s) => s.url === url && s.engine === engine && s.scheme === scheme);
   if (!set.length) continue;
   const fig = (s, f, style) => `<figure><figcaption>${SIZES[s.size].label}${s.step ? ` step ${s.step}` : ''}</figcaption><img src="${data(f)}" style="${style}"></figure>`;
@@ -282,4 +324,5 @@ for (const url of urls) {
   lines.push('', ...sheets.filter((s) => s.startsWith(`sheet-${slug(url)}--`)).map((s) => `- [ ] ${s}`), '');
 }
 fs.writeFileSync(path.join(out, 'report.md'), lines.join('\n'));
+if (jsonFile) fs.writeFileSync(jsonFile, JSON.stringify([...results].map(([k, w]) => [...JSON.parse(k), [...w]]), null, 1));
 console.log(`${results.size} findings, ${sheets.length} sheets to look at: ${path.join(out, 'report.md')}`);

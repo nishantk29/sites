@@ -1,0 +1,8 @@
+{
+  "rule": "Faults go ahead of new sites, pages and languages",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": null,
+  "status": "manual",
+  "note": ""
+}

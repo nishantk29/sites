@@ -62,6 +62,8 @@ jobs:
       browser_all: ${{ steps.apps.outputs.browser_all }}
       shadow_apps: ${{ steps.apps.outputs.shadow_apps }}
       audit_parts: ${{ steps.apps.outputs.audit_parts }}
+      layout: ${{ steps.apps.outputs.layout }}
+      layout_parts: ${{ steps.apps.outputs.layout_parts }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -97,11 +99,16 @@ jobs:
           echo "Unit tests for: $touched"; echo "Basics and browser checks for: $apps"
           # The per-app checks job splits into two halves when it covers more than six apps.
           if [ "$(printf '%s\n' $apps | grep -c .)" -gt 6 ]; then parts='["0/2","1/2"]'; audit_parts='["0/4","1/4","2/4","3/4"]'; else parts='["0/1"]'; audit_parts='["0/1"]'; fi
+          # Layout check: the changed apps, or every app when the check itself changed.
+          if echo "$changed" | grep -qE '^(scripts/(layout-check|layout-ci|impeccable-pages)|\.github/workflows/ci\.yml)'; then layout="$every"; else layout="$touched"; fi
+          layout=$(echo $layout)
+          if [ "$(printf '%s\n' $layout | grep -c .)" -gt 6 ]; then layout_parts='["0/4","1/4","2/4","3/4"]'; else layout_parts='["0/1"]'; fi
+          echo "Layout check for: $layout"
           echo "Rendered scan groups: $rendered; checks parts: $parts"
           echo "Interaction states, dark mode, no resting shadow for: $browser"
           [ -n "$shared" ] && { echo "Because these shared files changed:"; echo "$shared"; }
           { echo "list<<EOF"; echo "$apps"; echo "EOF"; echo "touched<<EOF"; echo "$touched"; echo "EOF"
-            echo "rendered=$rendered"; echo "parts=$parts"; echo "audit_parts=$audit_parts"; echo "browser=$browser"; echo "browser_all=$browser_all"; echo "shadow_apps=$shadow_apps"; } >> "$GITHUB_OUTPUT"
+            echo "rendered=$rendered"; echo "parts=$parts"; echo "layout=$layout"; echo "layout_parts=$layout_parts"; echo "audit_parts=$audit_parts"; echo "browser=$browser"; echo "browser_all=$browser_all"; echo "shadow_apps=$shadow_apps"; } >> "$GITHUB_OUTPUT"
 
   # The cheap checks first (scripts/precheck.mjs, the same set as `npm run precheck`). No browsers, no npm install at the root.
   # Every slower job needs this one, so a stale stamp or kit drift fails the PR in about a minute.
@@ -231,6 +238,56 @@ jobs:
           for app in ${{ matrix.sites }}; do [ -f "$app/package-lock.json" ] && (cd "$app" && npm ci --no-workspaces); done; true
       - name: Design detector on rendered site pages (Impeccable, wrangler dev --local; strict apps fail)
         run: node scripts/check-impeccable.mjs --rendered ${{ matrix.sites }}
+
+  # Layout (scripts/layout-ci.mjs): each changed app on an iPhone (Safari's bars showing) and a laptop, in WebKit and Chromium.
+  # New findings stop the merge; old ones are in scripts/layout-known.json. The full-size pictures are kept to be looked at.
+  layout:
+    needs: [plan, quick]
+    if: ${{ needs.plan.outputs.layout != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.layout_parts) }}
+    name: layout (${{ matrix.part }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - name: Install dependencies (wrangler)
+        run: |
+          npm ci
+          for app in ${{ needs.plan.outputs.layout }}; do [ -f "$app/package-lock.json" ] && (cd "$app" && npm ci --no-workspaces); done; true
+      - name: Install Playwright
+        id: pw
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          npm i "playwright@$PW_VERSION" >/dev/null
+          echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
+      - name: Cache the browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-chromium-webkit
+      - name: Install Chromium and WebKit
+        run: |
+          cd "$RUNNER_TEMP/pw"
+          npx playwright install chromium webkit >/dev/null
+          npx playwright install-deps chromium webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
+      - name: Layout, iPhone then laptop
+        run: SHARD=${{ matrix.part }} PW_DIR="$RUNNER_TEMP/pw" node scripts/layout-ci.mjs --out "$RUNNER_TEMP/layout" ${{ needs.plan.outputs.layout }}
+      - name: Keep the pictures
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: layout-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/layout
+          retention-days: 7
+          if-no-files-found: ignore
 
   # Interaction states (scripts/interaction-states.test.mjs) and dark mode (scripts/dark-mode.test.mjs), side by side in one
   # `node --test` run with one browser install, in Chromium and WebKit. `npm test` skips them because it has no browsers; here
@@ -398,7 +455,7 @@ jobs:
   # or if `quick` did not pass (then the browser jobs are skipped, and those skips must not read as a pass). A job skipped
   # because the PR does not touch what it checks counts as passed. `always()` keeps it from being skipped (a skipped required check would pass).
   test:
-    needs: [plan, quick, checks, rendered, browser-states, no-resting-shadow]
+    needs: [plan, quick, checks, rendered, layout, browser-states, no-resting-shadow]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -422,6 +479,7 @@ jobs:
                 quick: "npm run precheck   (generated files: npm run regen)",
                 checks: "npm run ready   (or: npm test; node scripts/check-basics.mjs \($apps); PW_DIR=<dir> node scripts/smoke-browser.mjs \($apps))",
                 rendered: "node scripts/check-impeccable.mjs --rendered <sites>",
+                layout: "node scripts/layout-ci.mjs <apps>",
                 "browser-states": "npm run ready -- --browser   (or: node --test scripts/interaction-states.test.mjs scripts/dark-mode.test.mjs; node scripts/no-resting-shadow.e2e.mjs \($shadow); node scripts/header-align.e2e.mjs \($shadow))",
                 "no-resting-shadow": "node scripts/no-resting-shadow.e2e.mjs; node scripts/header-align.e2e.mjs"
               }[.key] // "-";
