@@ -2,10 +2,12 @@
 // each picture, at the height of a man or a rider. Each picture (stages.js) is a small world of its own in metres. This file
 // gives it what it needs to place men, horses, ranks far off, shields on the ground and dust, lays the colours in order, and
 // passes from one picture to the next. A frame depends only on the moment (t) and the idle clock.
+import { toCome } from '../engine/ahead.js';
 import { FIGURE } from '../engine/bones.js';
 import { clamp, fresh } from '../engine/pace.js';
 import { grainFor, studio } from '../engine/studio.js';
 import { smooth } from '../engine/timeline.js';
+import { DURATION } from './battle.js';
 import { CARVED, LOOKS, ROW, TOOL, carve, dyeTable, tint } from './crew.js';
 import { lightAt } from './daylight.js';
 import { MAN, POSES, facing, moveMan } from './drill.js';
@@ -67,6 +69,9 @@ export function kit({ near, put, send, small }) {
   return k;
 }
 
+/** A moment's stage and what its kit is told, for engine/ahead.js to look through before the reader gets there. */
+export function picture(t, eye) { const { stage } = stageAt(t); return { stage, now: { t, clock: t, eye, wind: lightAt(stage, t).wind } }; }
+
 export function create(canvas) {
   const shop = studio(canvas, { carve, carved: CARVED, shape: prop }); if (!shop) return null;
   const { gl, small, program, texture, bind, send, put, near } = shop;
@@ -89,6 +94,7 @@ export function create(canvas) {
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, shop.form); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
     shop.finish(ink, (a) => { gl.uniform1f(a.uStone, stone); gl.uniform1f(a.uWipe, smooth(u)); bind(3, u < 1 ? sheet : dye, a.uOld); });
   }
+  shop.expect(toCome({ kit, small, until: DURATION, eyeAt, picture }));
   const scene = { draw, nameAt: (u, t) => stageAt(t).stage.names?.(t)[u.id] ?? null }; shop.onchange = () => scene.onchange?.();
   return scene;
 }
