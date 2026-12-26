@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clubs",
+  "compatibility_date": "2026-11-18",
+  // Files only, no Worker: file requests are free and keep working when the account's daily Worker requests run out
+  // (docs/deploying.md). Headers are in public/_headers.
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  },
+  "routes": [{ "pattern": "clubs.hatethespurs.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
