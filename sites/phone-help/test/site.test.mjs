@@ -280,3 +280,8 @@ test('what is said about a country is about a real one, on a secure or official 
   assert.ok(!SCAM.in && !SCAM.ae, 'India and the UAE keep their own number in fixes.js');
   assert.match(json('lang/en.json')['local.none'], /not found/);
 });
+
+test('letters grow with the size a person chose in the browser: sizes are in rem, and px only caps a heading', () => {
+  const css = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8');
+  for (const [size] of css.matchAll(/font(?:-size)?:[^;}]*\dpx[^;}]*/g)) assert.match(size, /rem.*max\([\d.]+vw,[\d.]+px\)/, size);
+});

@@ -78,8 +78,8 @@
 :lang(ko){--tall:1.34}:is(:lang(zh),:lang(ja)){--tall:1.34;line-break:strict}
 :is(:lang(zh),:lang(ja)) :is(h1,h2,p,.say,.name){word-break:keep-all;overflow-wrap:anywhere}/* large text breaks only between phrases (js/phrases.js) */
 :is(:lang(zh),:lang(ja)) .say{text-wrap:wrap}/* so short a last line is still a whole phrase */
-@media (min-width:640px){:is(:lang(ja),:lang(ko),:lang(bn),:lang(as),:lang(tr),:lang(sw),:lang(pa),:lang(it),:lang(pl),:lang(uk),:lang(ms),:lang(nl),:lang(ro),:lang(el),:lang(he),:lang(sr),:lang(lt),:lang(sl),:lang(et),:lang(ka),:lang(af),:lang(sq),:lang(bs),:lang(mk)) .top h1{font-size:clamp(1.875rem,4.2vw,3.125rem)}:is(:lang(ml),:lang(ta),:lang(te),:lang(kn),:lang(or),:lang(fi),:lang(hr),:lang(cs),:lang(hu),:lang(sv),:lang(no),:lang(sk),:lang(bg),:lang(lv),:lang(ca),:lang(gl),:lang(eu),:lang(be),:lang(ky),:lang(mn),:lang(ne),:lang(uz),:lang(az),:lang(kk),:lang(am),:lang(my),:lang(km),:lang(si),:lang(lo),:lang(hy)) .top h1{font-size:clamp(1.875rem,4vw,3rem)}}
-@media (max-width:420px){:is(:lang(hr),:lang(bs),:lang(fr),:lang(da),:lang(ca),:lang(kk),:lang(be),:lang(ky),:lang(mn),:lang(hy)) .top h1{font-size:clamp(1.625rem,7.6vw,2rem)}}/* long words beside the picture, or on a small phone */
+@media (min-width:640px){:is(:lang(ja),:lang(ko),:lang(bn),:lang(as),:lang(tr),:lang(sw),:lang(pa),:lang(it),:lang(pl),:lang(uk),:lang(ms),:lang(nl),:lang(ro),:lang(el),:lang(he),:lang(sr),:lang(lt),:lang(sl),:lang(et),:lang(ka),:lang(af),:lang(sq),:lang(bs),:lang(mk)) .top h1{font-size:min(clamp(1.875rem,4.2vw,3.125rem),max(5.25vw,30px))}:is(:lang(ml),:lang(ta),:lang(te),:lang(kn),:lang(or),:lang(fi),:lang(hr),:lang(cs),:lang(hu),:lang(sv),:lang(no),:lang(sk),:lang(bg),:lang(lv),:lang(ca),:lang(gl),:lang(eu),:lang(be),:lang(ky),:lang(mn),:lang(ne),:lang(uz),:lang(az),:lang(kk),:lang(am),:lang(my),:lang(km),:lang(si),:lang(lo),:lang(hy)) .top h1{font-size:min(clamp(1.875rem,4vw,3rem),max(5vw,30px))}}
+@media (max-width:420px){:is(:lang(hr),:lang(bs),:lang(fr),:lang(da),:lang(ca),:lang(kk),:lang(be),:lang(ky),:lang(mn),:lang(hy)) .top h1{font-size:min(clamp(1.625rem,7.6vw,2rem),max(9.5vw,26px))}}/* long words beside the picture, or on a small phone */
 :is(:lang(zh),:lang(ja)) .say :is(b,b>bdi){white-space:normal;display:inline}:lang(zh) b>bdi{quotes:"“" "”"}:lang(zh-Hant) b>bdi{quotes:"「" "」"}:lang(ja) b>bdi{quotes:"「" "」"}:lang(ko) b>bdi{quotes:"‘" "’"}:is(:lang(zh),:lang(ja),:lang(ko)) b>bdi::before{content:open-quote}:is(:lang(zh),:lang(ja),:lang(ko)) b>bdi::after{content:close-quote}/* no capital letter shows that a word is a button's name */
 
 body{background:var(--ground);color:var(--words);font-family:var(--font);font-size:1.125rem;margin:0}
@@ -102,7 +102,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 /* Beside the search when there is room: the phone fills the right half. */
 @media (min-width:740px){.top:not(.topic) .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-content:center}.top .hero{grid-column:2;grid-row:1 / span 4;height:auto;min-height:min(460px,70svh);margin-inline:0}.found .top .wrap{grid-template-columns:minmax(0,1fr)}}
 .place{justify-self:start;display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0;border:0;background:none;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.top h1{font-size:clamp(1.875rem,8.4vw,3.125rem);line-height:var(--tall);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.top h1{font-size:min(clamp(1.875rem,8.4vw,3.125rem),max(10.5vw,30px));line-height:var(--tall);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 :is(:lang(ar),:lang(hi),:lang(ml),:lang(gu),:lang(ur),:lang(bn),:lang(as),:lang(ta),:lang(mr),:lang(ne),:lang(te),:lang(kn),:lang(pa),:lang(or),:lang(am),:lang(my),:lang(km),:lang(si),:lang(lo),:lang(ka),:lang(fa),:lang(zh),:lang(ja),:lang(ko)) :is(h1,h2,.say){letter-spacing:0}
 .find{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:stretch}
 .find .field{position:relative;flex:99 1 180px;min-width:0;display:flex}
@@ -120,21 +120,21 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .tell{font-size:1.25rem;line-height:1.4;font-weight:700}
 
 /* Lists of problems: drawings straight on the page, with no tile behind them. */
-.set{scroll-margin-top:var(--bar-h)}.set h2{box-sizing:border-box;width:100%;margin:0 0 var(--s6);padding:var(--s3) max(var(--margin),(100% - var(--frame)) / 2 + var(--s4));background:var(--strip);color:var(--on-strip);font-size:clamp(1.625rem,6.6vw,2.375rem);line-height:var(--tall);font-weight:800;letter-spacing:-.015em;outline:0}
+.set{scroll-margin-top:var(--bar-h)}.set h2{box-sizing:border-box;width:100%;margin:0 0 var(--s6);padding:var(--s3) max(var(--margin),(100% - var(--frame)) / 2 + var(--s4));background:var(--strip);color:var(--on-strip);font-size:min(clamp(1.625rem,6.6vw,2.375rem),max(8.25vw,26px));line-height:var(--tall);font-weight:800;letter-spacing:-.015em;outline:0}
 .wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s5);padding-block-end:var(--s6)}
 .pic,.subject{color:inherit;text-decoration:none}
 .pic{display:flex;flex-direction:column;gap:var(--s3)}
 .pic .art{height:clamp(104px,29vw,140px)}
 .art svg{direction:ltr;display:block;height:100%;width:auto;max-width:100%;overflow:visible}.stage svg{direction:ltr}
-.name{font-size:clamp(1.1875rem,5vw,1.4375rem);line-height:var(--tall);font-weight:750;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+.name{font-size:min(clamp(1.1875rem,5vw,1.4375rem),max(6.25vw,19px));line-height:var(--tall);font-weight:750;text-wrap:balance;overflow-wrap:break-word;min-width:0}
 .name small{display:block;font-size:1rem;font-weight:500;color:var(--soft)}
-:is(:lang(ml),:lang(ta),:lang(my),:lang(km),:lang(si),:lang(lo),:lang(ka)) .name{font-size:clamp(0.9375rem,4.3vw,1.25rem)}/* the longest words */
-.tie{white-space:nowrap}@media (max-width:420px){:lang(ml) .set h2{font-size:1.4375rem}}:is(:lang(ml),:lang(ta)) :is(.set h2,.subject) .tie{white-space:normal}
+:is(:lang(ml),:lang(ta),:lang(my),:lang(km),:lang(si),:lang(lo),:lang(ka)) .name{font-size:min(clamp(0.9375rem,4.3vw,1.25rem),max(5.38vw,15px))}/* the longest words */
+.tie{white-space:nowrap}@media (max-width:420px){:lang(ml) .set h2{font-size:min(1.4375rem,max(8vw,23px))}}:is(:lang(ml),:lang(ta)) :is(.set h2,.subject) .tie{white-space:normal}
 @media (hover:hover){:is(.pic,.subject):hover .name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}}
 .subjects{display:grid;gap:var(--s4) var(--s6);padding-block-end:var(--s6)}
 .subject{display:flex;align-items:center;gap:var(--s5);min-height:76px}.subject .art{flex:none;width:76px;height:76px}
 /* What a search found: fewer, so larger, the words beside the picture. */
-.wall.few{grid-template-columns:minmax(0,1fr);gap:var(--s4)}.few .pic{flex-direction:row;align-items:center;gap:var(--s5)}.few .art{flex:none;width:clamp(112px,34%,170px);height:clamp(92px,15vh,140px)}.few .name{font-size:clamp(1.3125rem,5.8vw,1.875rem)}
+.wall.few{grid-template-columns:minmax(0,1fr);gap:var(--s4)}.few .pic{flex-direction:row;align-items:center;gap:var(--s5)}.few .art{flex:none;width:clamp(112px,34%,170px);height:clamp(92px,15vh,140px)}.few .name{font-size:min(clamp(1.3125rem,5.8vw,1.875rem),max(7.25vw,21px))}
 .few .pic:only-child .art{width:auto}.found .hero{display:none}
 .egg{--ground:#db0007;background:#db0007;color:#fff;--shell:#fff;--pen:#fff}.egg .tell{padding-block:var(--s5) 0}.egg .stage{height:46vh}
 .checked{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}.checked a{display:inline-flex;align-items:center;min-height:44px}
@@ -142,7 +142,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 
 /* A subject's own page: its name, then its answers. */
 .top.topic .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)}.top.topic .link{gap:var(--s2);font-size:1.125rem;min-height:48px}
-.sources summary{min-height:56px;display:flex;align-items:center;font-size:1.4375rem;font-weight:800;cursor:pointer}.sources summary::after{content:"+";margin-inline-start:auto;font-size:1.875rem;line-height:1}.sources[open] summary::after{content:"\2212"}
+.sources summary{min-height:56px;display:flex;align-items:center;font-size:min(1.4375rem,max(8vw,23px));font-weight:800;cursor:pointer}.sources summary::after{content:"+";margin-inline-start:auto;font-size:min(1.875rem,max(8vw,30px));line-height:1}.sources[open] summary::after{content:"\2212"}
 .sources .group{padding-block:var(--s3)}.sources h3{font-size:1.1875rem;font-weight:700}
 
 /* One step: the moving picture, then one sentence and one big button. */
@@ -161,29 +161,29 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 @media (max-width:380px){.kinds{column-gap:var(--s4)}}/* three phone names on one line, also in Swahili */
 .count{display:flex;flex-wrap:wrap;gap:0 var(--s4);font-size:1.0625rem;font-weight:600;color:var(--soft)}.count span{color:var(--words)}
 .line.mid{align-items:center}.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:start}
-.say{font-size:clamp(1.4375rem,6.1vw,2.125rem);line-height:var(--tall);font-weight:750;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
-:is(:lang(ml),:lang(ta)) .say{font-size:clamp(1.25rem,5.4vw,2rem);line-height:1.36;font-weight:700}
+.say{font-size:min(clamp(1.4375rem,6.1vw,2.125rem),max(7.62vw,23px));line-height:var(--tall);font-weight:750;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+:is(:lang(ml),:lang(ta)) .say{font-size:min(clamp(1.25rem,5.4vw,2rem),max(6.75vw,20px));line-height:1.36;font-weight:700}
 .say .en,.quiet .en{font-weight:400;overflow-wrap:anywhere}.say b{font-weight:800;white-space:nowrap}.say b.long{white-space:normal;overflow-wrap:anywhere}.whole:is(.say,.name){flex:none;width:min-content}.say.whole,.say.whole *{overflow-wrap:normal}.say b svg,.quiet b svg{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-inline-end:var(--s1)}
 .hear{width:56px;height:56px;border:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 3px var(--words);cursor:pointer;display:grid;place-items:center}
 .hear.on{background:var(--go);color:var(--on-go)}
 .moves{display:flex;gap:var(--s2);align-items:stretch}
-.big{flex:1;box-sizing:border-box;min-height:64px;padding:var(--s2) var(--s5);border:0;border-radius:8px;background:var(--go);color:var(--on-go);font-size:1.3125rem;line-height:1.25;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--s3);text-decoration:none;text-align:center}
+.big{flex:1;box-sizing:border-box;min-height:64px;padding:var(--s2) var(--s5);border:0;border-radius:8px;background:var(--go);color:var(--on-go);font-size:min(1.3125rem,max(8vw,21px));line-height:1.25;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:var(--s3);text-decoration:none;text-align:center}
 .big.plain{background:none;box-shadow:inset 0 0 0 3px var(--words);color:var(--words)}
 .big.small{flex:0 0 auto}
 .arrow{width:26px;height:26px;flex:none}[dir="rtl"] .arrow{transform:scaleX(-1)}
 .act{transition:transform .12s}.act:active,.big:active{transform:scale(.97)}
 
 /* Ask an AI app, and the other reading pages */
-.page{display:grid;background:var(--sheet)}
+.page{display:grid;grid-template-columns:minmax(0,1fr);background:var(--sheet)}
 .page .stage{min-height:clamp(210px,34svh,320px)}
-.read{padding:var(--s5) var(--margin) var(--s6);display:grid;gap:var(--s5);align-content:start}
-.read h1{font-size:clamp(1.8125rem,7.4vw,2.75rem);line-height:var(--tall);font-weight:800;letter-spacing:-.02em}
-.read h2{font-size:1.4375rem;line-height:var(--tall);font-weight:800}
-.read p{line-height:1.5}.group{display:grid;gap:var(--s3)}
-.bubble{padding:var(--s4) var(--s5);border-radius:8px;background:var(--ground);color:var(--words);box-shadow:inset 0 0 0 3px var(--words);font-size:1.3125rem;line-height:1.45;font-weight:600;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
-.apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s1) var(--s5)}
+.read{padding:var(--s5) var(--margin) var(--s6);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5);align-content:start}
+.read h1{font-size:min(clamp(1.8125rem,7.4vw,2.75rem),max(9.25vw,29px));line-height:var(--tall);font-weight:800;letter-spacing:-.02em}
+.read h2{font-size:min(1.4375rem,max(8vw,23px));line-height:var(--tall);font-weight:800}
+.read p{line-height:1.5}.group{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+.bubble{padding:var(--s4) var(--s5);border-radius:8px;background:var(--ground);color:var(--words);box-shadow:inset 0 0 0 3px var(--words);font-size:min(1.3125rem,max(8vw,21px));line-height:1.45;font-weight:600;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.apps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(max(min(100%,8.5rem),40%),1fr));gap:var(--s1) var(--s5)}
 .apps a{display:flex;flex-direction:column;justify-content:center;min-height:68px;text-decoration:none}
-.apps strong{font-size:1.5625rem;font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.apps strong{font-size:min(1.5625rem,max(8vw,25px));font-weight:800;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .apps span{font-size:1rem;color:var(--soft)}
 .warn .art{width:72px;height:72px}.warn{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s4);align-items:center;font-weight:700}
 .names{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:var(--s1) var(--s4)}
@@ -192,7 +192,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .names.wide button{font-family:var(--font)}
 .names button::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 3px currentColor}
 .names button[aria-pressed="true"]{color:var(--words)}.names button[aria-pressed="true"]::before{box-shadow:inset 0 0 0 6px var(--go)}
-.steps{margin:0;padding:0;list-style:none;display:grid;gap:var(--s4);font-size:1.3125rem;font-weight:650;line-height:1.45}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:var(--s4);font-size:min(1.3125rem,max(8vw,21px));font-weight:650;line-height:1.45}
 .alarm{background:#c4231c;color:#fff}.alarm .big{background:#fff;color:#7d100b}
 .plain{padding:var(--s5) var(--margin);max-width:40rem}
 
@@ -203,13 +203,13 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
   .fix{flex-direction:row;height:calc(100svh - var(--bar-h));min-height:min(330px,calc(100svh - var(--bar-h)))}
   .stage{flex:1.25 1 0;min-height:0}
   .side{flex:1 1 0;padding:var(--s6);align-content:center;gap:var(--s4);overflow:auto}
-  .say{font-size:clamp(1.5rem,3vw,2.75rem)}:is(:lang(ml),:lang(ta)) .say{font-size:clamp(1.25rem,2.4vw,2.125rem)}
+  .say{font-size:min(clamp(1.5rem,3vw,2.75rem),max(3.75vw,24px))}:is(:lang(ml),:lang(ta)) .say{font-size:min(clamp(1.25rem,2.4vw,2.125rem),max(3vw,20px))}
   .page{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
   .page .stage{min-height:calc(100svh - var(--bar-h));position:sticky;top:var(--bar-h);height:calc(100svh - var(--bar-h))}
   .read{padding:var(--s6)}
 }
-@media (max-height:600px) and (orientation:portrait){.fix:not(.page) .stage{min-height:168px}.side{gap:var(--s1);padding-block:var(--s1) var(--s2)}.say{font-size:1.375rem}.big,.go,.mic,.find input{min-height:58px}.top{padding-block:var(--s1) 0}.top .wrap{gap:var(--s1)}}
-@media (max-height:520px) and (orientation:landscape){.top h1{font-size:2rem}.say{font-size:1.375rem}.side{gap:var(--s2);padding-block:var(--s2)}.big{min-height:52px}}
+@media (max-height:600px) and (orientation:portrait){.fix:not(.page) .stage{min-height:168px}.side{gap:var(--s1);padding-block:var(--s1) var(--s2)}.say{font-size:min(1.375rem,max(8vw,22px))}.big,.go,.mic,.find input{min-height:58px}.top{padding-block:var(--s1) 0}.top .wrap{gap:var(--s1)}}
+@media (max-height:520px) and (orientation:landscape){.top h1{font-size:min(2rem,max(8vw,32px))}.say{font-size:min(1.375rem,max(8vw,22px))}.side{gap:var(--s2);padding-block:var(--s2)}.big{min-height:52px}}
 /* A long step on a short screen: smaller words before a hidden button. */
 @media (max-height:700px) and (orientation:portrait),(max-height:520px) and (orientation:landscape){.much .say,.much h2,:is(:lang(ml),:lang(ta)) .much .say{font-size:1.1875rem}.much .quiet{font-size:1rem;line-height:1.35}.much{gap:var(--s1)}.much .big{min-height:52px}.much .apps a{min-height:44px}}
 @media (max-height:520px) and (orientation:landscape){:is(:lang(ml),:lang(ta)) .much .say,.much h2{font-size:1.0625rem}:is(:lang(ml),:lang(ta)) .much .quiet{font-size:0.9375rem}}
@@ -229,14 +229,16 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 /* Language and country: the globe, then what was chosen on it. */
 .where{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5);padding-block:var(--s5) var(--s8);--sea:#2b7de9;--land:var(--paper);--here:#ffd21f;--line:var(--pen)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .where{--sea:#0f3a5c;--here:#e0a526}}:root[data-theme="dark"] .where{--sea:#0f3a5c;--here:#e0a526}
-.where h1{font-size:clamp(1.875rem,7.4vw,2.875rem);line-height:var(--tall);font-weight:800;letter-spacing:-.02em}
-.where h2{font-size:1.375rem;line-height:var(--tall);font-weight:800;margin-block-end:var(--s2)}
-.where .names{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
+.where h1{font-size:min(clamp(1.875rem,7.4vw,2.875rem),max(9.25vw,30px));line-height:var(--tall);font-weight:800;letter-spacing:-.02em}
+.where h2{font-size:min(1.375rem,max(8vw,22px));line-height:var(--tall);font-weight:800;margin-block-end:var(--s2)}
+.where .names{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.625rem),1fr))}
 #globe{width:min(100%,46svh,440px);aspect-ratio:1;justify-self:center;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}#globe:active{cursor:grabbing}
-.pick{width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) var(--s4);border:3px solid var(--words);border-radius:8px;background:var(--sheet);color:var(--words);font:inherit;font-size:1.375rem;font-weight:750;text-align:start;cursor:pointer}.pick svg{flex:none}
+.pick{width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) var(--s4);border:3px solid var(--words);border-radius:8px;background:var(--sheet);color:var(--words);font:inherit;font-size:min(1.375rem,max(8vw,22px));font-weight:750;text-align:start;cursor:pointer}.pick svg{flex:none}
 .pick+.quiet{margin-block-start:var(--s2)}
 .where .sos{max-width:none}.where .group{min-width:0}.where .help .moves{flex-direction:column;align-items:stretch;gap:var(--s1)}.where .help .link{align-self:flex-start}.where .help .link:first-child{margin-block-start:calc(var(--s3) * -1)}:is(:lang(ta),:lang(ml)) .where h2{font-size:1.25rem}.known{font-size:1.25rem;line-height:1.5;font-weight:700}.known bdi{white-space:nowrap}
-.sos b>bdi{quotes:none}.sos{list-style:none;margin:0;padding:0;max-width:440px}.sos a{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:60px;border-block-end:2px solid currentColor;color:inherit;text-decoration:none;font-size:1.25rem;font-weight:700}.sos b{font-size:1.625rem;font-weight:800}
+.sos b>bdi{quotes:none}.sos{list-style:none;margin:0;padding:0;max-width:440px}.sos a{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:60px;border-block-end:2px solid currentColor;color:inherit;text-decoration:none;font-size:1.25rem;font-weight:700}.sos b{font-size:min(1.625rem,max(8vw,26px));font-weight:800}
 @media (min-width:740px){.where{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s8);align-items:start}.where h1{grid-column:1/-1}#globe{position:sticky;top:calc(var(--bar-h) + var(--s5));grid-row:2/span 7;width:min(100%,64svh,520px)}}
 /* In the dark, a picture keeps its own field of colour, so that a hand comes in from an edge that can be seen. */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.fix,.page):not(.trick,.egg)>.stage{--ground:#0f3a5c}}:root[data-theme="dark"] :is(.fix,.page):not(.trick,.egg)>.stage{--ground:#0f3a5c}
+/* Letters are in rem, so they grow with the size a person chose in the browser. Headings grow until a word would no longer fit. */
+.group,.hello,.seek,.top .wrap>*,.warn span{min-width:0}.warn,.known{overflow-wrap:anywhere}.place{text-align:start}.place svg{flex:none}
