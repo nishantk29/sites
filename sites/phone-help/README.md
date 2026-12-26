@@ -7,7 +7,7 @@ Help with phones, WhatsApp, tricks and AI apps in moving pictures, for people wh
 - `public/js/more.js`: the other answers, in the short forms of `steps.js` (`tap`, `on`, `off`, `open`, `press`, `say`). A step's picture is named in words: `'btn|Settings'` is a button, `'no|cash'` a crossed-out note. `shows.js` lists and draws them, `icons.js` holds the small signs on the drawn phone's screen. `only: 'in'` keeps an answer for India.
 - `public/js/pen.js`, `drawings.js`: the pen drawings. Each is a short list of strokes, given as the points the pen passes through, and `brush()` works out the shape of the ink. `tiles.js` says which one or two stand beside each answer in a list.
 - `public/js/draw.js`, `player.js`: the drawn phone and its moving pictures, with the red ring round the thing to touch. `props.js` draws the other things (a plug, a key), `stories.js` moves them. Every drawing is our own SVG. `frame(t)` draws any moment, so reduced motion shows a still.
-- `public/js/search.js` with `public/data/`: the search. It runs on the page, sends nothing anywhere, and answers with one picture, two to four to choose from, or "no pictures yet".
+- `public/js/search.js` with `public/data/`: the search. It is fetched after the page is drawn. It runs on the page, sends nothing anywhere, and answers with one picture, two to four to choose from, or "no pictures yet".
 - `public/lang/<code>.json`: every word on the page. `{blank}` is filled in; `[[Word]]` is a word printed on the phone. It shows in the maker's own translation only when all of that fix's words are confirmed (`LABELS` in `fixes.js`), otherwise in English.
 - `public/fonts/`: Noto Sans, one file per script. Only the script on the page is loaded.
 
