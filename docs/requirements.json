@@ -1704,7 +1704,7 @@
     },
     {
       "id": "R-191",
-      "rule": "The New York government guide is named City Hall Explained (not Upstream; at cityhall.hatethespurs.com, with receipts and promises forwarding there) and drawn as a river: gates for everyone who has to agree, furthest first, on land coloured by place, on every plan and government page",
+      "rule": "The New York government guide is named City Hall Explained (not Upstream; at cityhall.hatethespurs.com, with receipts and promises forwarding there). The river is its art; nobody needs to understand it to find an answer (owner asks 2026-12-26: still confusing, hard to navigate)",
       "source": "owner choice 2026-12-24",
       "scope": "all",
       "check": "sites/promise-tracker/test/guide.test.js",
@@ -1713,7 +1713,7 @@
     },
     {
       "id": "R-192",
-      "rule": "The homepage shows City Hall Explained by its name, with its own river and gates and the size of its guide, and no promise scorecard",
+      "rule": "The homepage shows City Hall Explained by its name, with its own river picture and the size of its guide, and no promise scorecard",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "sites/sites-hub/test/build.test.js",
@@ -2289,7 +2289,7 @@
     },
     {
       "id": "R-256",
-      "rule": "City Hall Explained says in its first lines that the river is a plan and each gate someone who has to agree; the compass egg sits away from the gate drawing",
+      "rule": "City Hall Explained opens with plain questions, has the same menu on every page marked where you are, and keeps the compass egg below the content",
       "source": "owner ask 2026-12-25",
       "scope": "all",
       "check": "sites/promise-tracker/test/guide.test.js",
@@ -2379,7 +2379,7 @@
     },
     {
       "id": "R-266",
-      "rule": "City Hall Explained draws each featured plan as it stands today: a gate is open only with a yes on record that links to its source, unconfirmed says so, tries look different, and the date checked is shown (data in sites/promise-tracker/data/guide/status.json)",
+      "rule": "City Hall Explained lists for each featured plan who has said yes and who is still needed: yes only with a record that links to its source, unconfirmed says so, and the date checked is shown",
       "source": "owner ask 2026-12-25",
       "scope": "all",
       "check": "sites/promise-tracker/test/guide.test.js",
@@ -2559,6 +2559,42 @@
     },
     {
       "id": "R-286",
+      "rule": "Power: one menu row under the top bar on phones, and each page's sources in one list at its foot",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/tidy.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-287",
+      "rule": "Power: every drawing is in one style, built from the machine pages' own models",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/tidy.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-288",
+      "rule": "Over the Line has a page (/simulations/) that plays the season out in front of the reader with the published forecast's own program, ratings and seed: rate every club, play a match, finish the season, count 10,000; with its record on past seasons and what it does not know",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/sims.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-289",
+      "rule": "Over the Line shows the latest round (results, what each did to the title and relegation, the biggest surprise) and a prediction for every match left, each saved before it is played and never changed after",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/rounds.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-290",
       "rule": "Phone Help covers every country: a globe, a list and a search to pick one, then only the languages spoken there, with every other language one tap away",
       "source": "owner ask 2026-12-26",
       "scope": "all",
@@ -2567,7 +2603,7 @@
       "note": ""
     },
     {
-      "id": "R-287",
+      "id": "R-291",
       "rule": "Phone Help guesses the country from the phone's own time zone to save a step, asks no permission and sends or keeps nothing about where a person is",
       "source": "owner ask 2026-12-26",
       "scope": "all",
@@ -2576,7 +2612,7 @@
       "note": ""
     },
     {
-      "id": "R-288",
+      "id": "R-292",
       "rule": "Phone Help shows local information for each country: where to report a scam, the phone companies and the AI apps offered there; a gap says that nothing was found and is never filled by a guess",
       "source": "owner ask 2026-12-26",
       "scope": "all",
