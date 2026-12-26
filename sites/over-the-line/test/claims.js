@@ -17,6 +17,8 @@ export const SETTLED = [
   // players
   ['Shearer is the all time top scorer', 'yes', '260'], ['Kane has scored more goals than Rooney', 'yes', '213'], ['Salah has won the golden boot four times', 'yes', '4 times'], ['Kane never won the golden boot', 'no', '3 times'], ['Haaland scored 36 goals in a season', 'yes', '2022/23'], ['Gerrard has more goals than Lampard', 'no', '177'],
   ['Kane scored 25 goals in 2015/16', 'yes', '25'], ['Bukayo Saka scored 20 goals in 2025/26', 'no', '7'], ['Vardy is a one season wonder', 'no', ''], ['Salah stays on the right wing', 'yes', 'right third'], ['Man Utd got more penalties than Liverpool in 2019/20', 'yes', '10'], ['Fergie time was real', 'yes', '54'], ['Haaland has 100 Premier League goals', 'yes', ''],
+  // Christmas tables
+  ['Leicester were bottom at Christmas', 'yes', '2014/15'], ['Arsenal were top at Christmas', 'yes', ''],
 ];
 // True on the day they were checked, with results through 21 December 2026. After that the test only asks for a real answer.
 export const CHECKED_THROUGH = '2026-12-21';
