@@ -1,0 +1,8 @@
+{
+  "rule": "Each game's Credits page shows its version and how the last start went, kept on the device only",
+  "source": "owner report 2026-12-26",
+  "scope": "games",
+  "check": "packages/game-kit/trace.test.js",
+  "status": "enforced",
+  "note": ""
+}

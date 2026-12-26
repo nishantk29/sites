@@ -50,6 +50,7 @@ const PRECACHE = [
   '/js/prefetch.js',
   '/js/room.js',
   '/js/stage.js',
+  '/js/trace.js',
   '/js/tv.js',
   '/js/ui.js',
   '/lines.css',

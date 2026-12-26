@@ -1,0 +1,8 @@
+{
+  "rule": "If the next screen is not showing a few seconds after a tap on a home button, the page loads again once and presses it for the player; if that fails, a message with a button",
+  "source": "owner report 2026-12-26",
+  "scope": "games",
+  "check": "scripts/home-buttons.e2e.mjs",
+  "status": "enforced",
+  "note": "Covers games with the kit home screen; Council Night and Quest Night have their own start screens"
+}

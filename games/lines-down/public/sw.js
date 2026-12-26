@@ -67,6 +67,7 @@ const PRECACHE = [
   '/js/prefetch.js',
   '/js/progress.js',
   '/js/sound.js',
+  '/js/trace.js',
   '/manifest.webmanifest',
   '/signature.css',
   '/styles.css',

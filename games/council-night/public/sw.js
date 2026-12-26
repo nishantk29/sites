@@ -3,7 +3,7 @@
 //   go to the network with a 3 s cap. A new build takes over at the next launch and never reloads an open window.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = '0966bc6c09';
+const VERSION = '99120702ce';
 const PREFIX = 'council-';
 const CACHE = PREFIX + VERSION;
 
@@ -63,6 +63,7 @@ const PRECACHE = [
   '/js/steppers.js',
   '/js/table.js',
   '/js/table_ui.js',
+  '/js/trace.js',
   '/js/ui_icons.js',
   '/js/wake.js',
   '/manifest.webmanifest',
