@@ -106,7 +106,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .where{flex-direction:column-reverse;align-items:start;gap:0}
   .where ol{width:100%;gap:var(--s2)}
   .where li{flex:1}
-  .tick{height:2.75rem;margin-inline:calc((100% - 2.75rem) / 2);padding-inline:calc((2.75rem - 100%) / 2)}
+  .tick{height:2.75rem;--spill:calc((2.75rem - 100%) / 2);margin-inline:calc(-1 * var(--spill));padding-inline:var(--spill)}
   .tick::before,.tick[aria-current]::before{width:100%}
 }
 .go:focus-visible,.tick:focus-visible,.nk-top__brand:focus-visible,.nk-foot a:focus-visible,.pick__go:focus-visible{outline:var(--nk-ix-ring) var(--ink);outline-offset:var(--nk-ix-ring-offset)}
