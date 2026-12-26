@@ -84,6 +84,9 @@ function searchForm({ q = '', names = null, focus = false, compact = false } = {
 }
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+// Where you are, one tap back up each step. The last item is the page itself.
+const trail = (items) => `<nav class="crumbs" aria-label="You are here">${items.map(([label, href]) => (href ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`)).join('')}</nav>`;
+const kindRow = (href, label, n, note = '') => `<li><a class="row" href="${href}"><span class="row__name">${esc(label)}</span><span class="row__kind">${manuals(n)}${note}</span>${CHEVRON}</a></li>`;
 const manuals = (n) => `${n.toLocaleString('en-US')} ${n === 1 ? 'manual' : 'manuals'}`;
 
 // Other places to look, carrying the current search where the address allows it. The data layer can pass its own list.
@@ -100,8 +103,8 @@ function searchElsewhere(q = '', archives = archivesFor(q)) {
 }
 
 // Brands in a plain list: the name and how many models it has. The whole row is the link.
-export function brandList(brands) {
-  return `<ul class="brands">${brands.map((b) => `<li><a href="/b/${b.slug}"><span class="brands__name">${esc(b.name)}</span><span class="count">${b.count.toLocaleString('en-US')}</span></a></li>`).join('')}</ul>`;
+export function brandList(brands, kind = '') {
+  return `<ul class="brands">${brands.map((b) => `<li><a href="/b/${b.slug}${kind ? `?kind=${encodeURIComponent(kind)}` : ''}"><span class="brands__name">${esc(b.name)}</span><span class="count">${b.count.toLocaleString('en-US')}</span></a></li>`).join('')}</ul>`;
 }
 
 // The thumb index down the side of a reference book: every letter, the ones with brands are links.
@@ -119,7 +122,10 @@ const art = (slug) => ink(slug, 'art');
 
 // The device types, each with its object. `types` is directory.typeSummary: manuals per type, catalog and library together.
 function typePlate(types) {
-  return `<ul class="types">${GROUPS.filter((g) => types.get(g.slug)?.count).map((g) => `<li><a href="/t/${g.slug}">${art(g.drawing)}<span class="types__name">${g.name}</span><span class="count">${manuals(types.get(g.slug).count)}</span></a></li>`).join('')}</ul>`;
+  const tiles = GROUPS.filter((g) => g.slug !== 'other' && types.get(g.slug)?.count).map((g) => `<li><a href="/t/${g.slug}">${art(g.drawing)}<span class="types__name">${g.name}</span><span class="count">${manuals(types.get(g.slug).count)}</span></a></li>`).join('');
+  // What we could not sort yet comes last and small: a plain line, not a picture.
+  const rest = types.get('other')?.count;
+  return `<ul class="types">${tiles}</ul>${rest ? `<p class="sub"><a href="/t/other">Not sorted yet</a>: ${manuals(rest)} that do not fit a group above. Search finds them too.</p>` : ''}`;
 }
 
 // The doc that gets the page's one filled button: English user manual first, then any English doc, then the first doc.
@@ -202,15 +208,34 @@ ${searchElsewhere()}`;
   return { title: 'Manuals: the maker\'s PDF, named properly', description: 'Type a brand or model and download the maker\'s own manual as a PDF with a clear file name.', body, hero };
 }
 
-export function typePage({ group, entries, brands, count }) {
+export function typePage({ group, kinds = [], entries, brands, count }) {
+  const sorted = kinds.filter((k) => k.slug);
+  const unsorted = kinds.find((k) => !k.slug);
+  const lead = group.slug === 'other' ? 'Manuals we could not sort into a group yet. Search still finds them.' : count < 50 ? `A small group so far: ${manuals(count)}.` : '';
+  const kindRows = sorted.map((k) => kindRow(`/t/${group.slug}/${k.slug}`, k.label, k.count));
+  if (unsorted && sorted.length) kindRows.push(kindRow(`/t/${group.slug}/other`, `Other ${group.name.toLowerCase()}`, unsorted.count, ' (not sorted into a kind yet)'));
   const body = `<section class="top top--art">
-  <div><h1>${group.name}</h1>
-  <p class="sub">${manuals(count)} from ${plural(brands.length, 'brand')}</p></div>
+  <div>${trail([['Manuals', '/'], [group.name]])}<h1>${group.name}</h1>
+  <p class="sub">${manuals(count)} from ${plural(brands.length, 'brand')}${lead ? `. ${lead}` : ''}</p></div>
   ${art(group.drawing)}
 </section>
-<section class="block" aria-labelledby="t-brands"><h2 id="t-brands">Brands</h2>${brandList(brands)}</section>
-${entries.length ? `<section class="block" aria-labelledby="t-models"><h2 id="t-models">Models with the maker's own PDF</h2>${rows(entries.map(modelRow))}</section>` : ''}`;
+${kindRows.length ? `<section class="block" aria-labelledby="t-kinds"><h2 id="t-kinds">What kind?</h2><div class="narrow">${rows(kindRows)}</div></section>` : ''}
+<section class="block" aria-labelledby="t-brands"><h2 id="t-brands">${kindRows.length ? 'Or pick a brand' : 'Brands'}</h2>${brandList(brands)}</section>
+${!kindRows.length && entries.length ? `<section class="block" aria-labelledby="t-models"><h2 id="t-models">Models with the maker's own PDF</h2>${rows(entries.map(modelRow))}</section>` : ''}`;
   return { title: `${group.name} manuals | ${SITE}`, description: `${group.name} manuals: the maker's own PDFs and scans from the Internet Archive.`, body };
+}
+
+// One kind of device inside a group: its brands, the catalog models of that kind, and where to find the model number.
+export function kindPage({ group, kind, brands, entries, count, how = null }) {
+  const body = `<section class="top">
+  ${trail([['Manuals', '/'], [group.name, `/t/${group.slug}`], [kind.label]])}
+  <h1>${esc(kind.label)}</h1>
+  <p class="sub">${manuals(count)} from ${plural(brands.length, 'brand')}${count < 50 ? '. A small group so far.' : ''}</p>
+</section>
+${kind.tip ? `<section class="block" aria-labelledby="k-find"><h2 id="k-find">Where to find the model number</h2><p>${esc(kind.tip)}</p>${how ? `<p><a href="${esc(how.href)}">${esc(how.title)}</a></p>` : ''}</section>` : ''}
+<section class="block" aria-labelledby="k-brands"><h2 id="k-brands">Brands</h2>${brandList(brands, kind.slug)}</section>
+${entries.length ? `<section class="block" aria-labelledby="k-models"><h2 id="k-models">Models with the maker's own PDF</h2>${rows(entries.map(modelRow))}</section>` : ''}`;
+  return { title: `${kind.label} manuals | ${SITE}`, description: `${kind.label}: manuals by brand, with the maker's own PDFs and Internet Archive scans.`, body };
 }
 
 // Narrowing a long result: each choice is a link, the chosen one says how to undo it.
@@ -305,24 +330,35 @@ export const how = (entry, models) => howPage(entry, models, esc);
 export { howIndex };
 
 // One library manual as a row: the whole row opens its reading page.
-const libraryRow = (r) => `<li><a class="row" href="/read/${esc(r.url.split('/details/')[1])}">
+const readHref = (url) => `/read/${esc(url.split('/details/')[1])}`;
+const libraryRow = (r) => `<li><a class="row" href="${readHref(r.url)}">
   <span class="row__name">${esc(r.title)}</span>
   <span class="row__kind">${esc(TYPE_LABEL[r.kind] ?? r.kind)}</span>
   <span class="row__from">Internet Archive scan</span>${CHEVRON}
-</a></li>`;
+</a>${r.also?.length ? `<p class="also">Also for this model: ${r.also.map((d) => `<a href="${readHref(d.url)}">${esc(TYPE_LABEL[d.kind] ?? d.kind)}</a>`).join(' ')}</p>` : ''}</li>`;
 
 // library: { rows, next } is the library's share for this brand (null when it has none), `slug` for the next-page link.
-export function brandPage({ name, slug, models, library = null, docs = 0 }) {
+// kinds: [{ slug, label, count }] the brand makes; kind: the one chosen ({ slug, label }) or null.
+export function brandPage({ name, slug, models, library = null, docs = 0, kinds = [], kind = null, all = null, jumps = [] }) {
   const total = models.length + docs;
-  const more = library?.next ? `<p class="more"><a class="nk-btn nk-btn--secondary" href="/b/${esc(slug)}?after=${encodeURIComponent(library.next)}">Show more</a></p>` : '';
+  const whole = all ?? total;
+  const q = kind ? `kind=${encodeURIComponent(kind.slug)}&` : '';
+  const more = library?.next ? `<p class="more"><a class="nk-btn nk-btn--secondary" href="/b/${esc(slug)}?${q}after=${encodeURIComponent(library.next)}">Show more</a></p>` : '';
+  const chips = kinds.length > 1 ? `<section class="block" aria-labelledby="b-kinds"><h2 id="b-kinds">What kind?</h2><ul class="chips">${[
+    `<li><a href="/b/${esc(slug)}"${kind ? '' : ' aria-current="page"'}>All <span class="count">${whole.toLocaleString('en-US')}</span></a></li>`,
+    ...kinds.map((k) => `<li><a href="/b/${esc(slug)}?kind=${encodeURIComponent(k.slug || 'other')}"${kind && (kind.slug || 'other') === (k.slug || 'other') ? ' aria-current="page"' : ''}>${esc(k.label)} <span class="count">${k.count.toLocaleString('en-US')}</span></a></li>`),
+  ].join('')}</ul></section>` : '';
+  const jump = jumps.length > 1 ? `<section class="block" aria-labelledby="b-jump"><h2 id="b-jump">Jump to a model line</h2><ul class="chips">${jumps.map((j) => `<li><a href="/b/${esc(slug)}?${q}after=${encodeURIComponent(`${slug}/${j.prefix}`)}">${esc(j.prefix.toUpperCase())} <span class="count">${j.n.toLocaleString('en-US')}</span></a></li>`).join('')}</ul></section>` : '';
   const body = `<section class="top">
-  <p class="crumbs"><a href="/brands">All brands</a></p>
-  <h1>${esc(name)}</h1>
-  <p class="sub">${manuals(total)}${models.length && docs ? `: ${plural(models.length, 'model')} with the maker's own PDF, ${docs.toLocaleString('en-US')} Internet Archive scans` : ''}</p>
+  ${trail(kind ? [['Manuals', '/'], ['All brands', '/brands'], [name, `/b/${slug}`], [kind.label]] : [['Manuals', '/'], ['All brands', '/brands'], [name]])}
+  <h1>${esc(name)}${kind ? `: ${esc(kind.label)}` : ''}</h1>
+  <p class="sub">${kind ? 'Just this kind. ' : ''}${manuals(total)}${models.length && docs ? `: ${plural(models.length, 'model')} with the maker's own PDF, ${docs.toLocaleString('en-US')} Internet Archive scans` : ''}</p>
 </section>
+${chips}
+${jump}
 ${models.length ? `<section class="block"><h2>With the maker's own PDF</h2>${rows(models.map(modelRow))}</section>` : ''}
 ${library?.rows.length ? `<section class="block"><h2>From the Internet Archive</h2>${rows(library.rows.map(libraryRow))}${more}</section>` : ''}`;
-  return { title: `${name} manuals | ${SITE}`, description: `${name} manuals: the maker's own PDFs and scans from the Internet Archive.`, body, noindex: Boolean(library?.after) };
+  return { title: `${name}${kind ? ` ${kind.label.toLowerCase()}` : ''} manuals | ${SITE}`, description: `${name} manuals: the maker's own PDFs and scans from the Internet Archive.`, body, noindex: Boolean(library?.after) || Boolean(kind) };
 }
 
 export function brandsPage({ brands, letter = '' }) {

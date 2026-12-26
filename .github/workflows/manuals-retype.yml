@@ -5,7 +5,7 @@
 name: Manuals retype library
 on:
   push:
-    branches: [claude/manuals-sort-types-1798124136]
+    branches: [claude/manuals-sort-types-1798124136, claude/manuals-organize-1798130265]
     paths: [sites/manuals/import/retype-batch.txt]
 permissions:
   contents: read
@@ -28,18 +28,32 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
         working-directory: .
-      - name: Read the unsorted rows
-        run: npx wrangler d1 execute manuals-library --remote --json --command "SELECT id, brand, model FROM docs WHERE type = 'Everything else'" > rows.json
+      - name: Read the rows to sort
+        run: |
+          # "apply 90000" in retype-batch.txt sets how many rows this run may write; plain "apply" is 5,000.
+          n=$(awk '/^apply/ {print $2}' import/retype-batch.txt | tr -dc '0-9')
+          echo "RETYPE_PER_RUN=${n:-5000}" >> "$GITHUB_ENV"
+          if grep -q '^apply' import/retype-batch.txt; then
+            # Adds the kind column (nothing is rewritten); a second run says it exists, which is fine.
+            npx wrangler d1 execute manuals-library --remote --yes --command "ALTER TABLE docs ADD COLUMN device TEXT" || true
+            npx wrangler d1 execute manuals-library --remote --json --command "SELECT id, brand, model, type, device FROM docs WHERE type = 'Everything else' OR device IS NULL" > rows.json
+          else
+            npx wrangler d1 execute manuals-library --remote --json --command "SELECT id, brand, model, type, NULL AS device FROM docs" > rows.json
+          fi
       - name: Count what would be sorted
         run: node import/retype.mjs rows.json retype.sql
       - name: Apply
         run: |
           if grep -q '^apply' import/retype-batch.txt; then
-            npx wrangler d1 execute manuals-library --remote --yes --json --file retype.sql > retype.json
-            jq '[.[].meta.rows_written // 0] | add' retype.json || head -c 400 retype.json
+            npx wrangler d1 execute manuals-library --remote --yes --file db/schema.sql
+            split -l 20000 retype.sql part-
+            for f in part-*; do
+              npx wrangler d1 execute manuals-library --remote --yes --json --file "$f" > "out-$f.json"
+              jq '[.[].meta.rows_written // 0] | add' "out-$f.json" || head -c 400 "out-$f.json"
+            done
             npx wrangler d1 execute manuals-library --remote --yes --file db/stats.sql
           else echo "dry run: nothing written"; fi
-      - name: Keep the way back undo.sql puts exactly these rows back
+      - name: Keep the way back, undo.sql puts exactly these rows back
         if: always()
         uses: actions/upload-artifact@v4
         with:
