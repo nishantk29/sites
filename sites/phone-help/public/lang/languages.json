@@ -43,6 +43,7 @@
   { "code": "si", "name": "සිංහල", "english": "Sinhala", "dir": "ltr", "voice": "si-LK", "font": "sinhala", "own": true },
   { "code": "lo", "name": "ລາວ", "english": "Lao", "dir": "ltr", "voice": "lo-LA", "font": "lao", "own": true },
   { "code": "ka", "name": "ქართული", "english": "Georgian", "dir": "ltr", "voice": "ka-GE", "font": "georgian", "own": true },
+  { "code": "az", "name": "Azərbaycan dili", "english": "Azerbaijani", "dir": "ltr", "voice": "az-AZ", "font": "latin", "own": true },
   { "code": "el", "name": "Ελληνικά", "english": "Greek", "dir": "ltr", "voice": "el-GR", "font": "greek", "own": true },
   { "code": "he", "name": "עברית", "english": "Hebrew", "dir": "rtl", "voice": "he-IL", "font": "hebrew", "own": true },
   { "code": "ru", "name": "Русский", "english": "Russian", "dir": "ltr", "voice": "ru-RU", "font": "cyrillic", "own": true },
