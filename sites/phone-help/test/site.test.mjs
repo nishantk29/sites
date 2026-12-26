@@ -191,11 +191,13 @@ test('everyday talk about the family does not bring up the ambulance page, and r
     bg: ['мъжът ми не отговаря на съобщенията', 'не мога да стана сутрин без будилник'],
     sr: ['muž mi ne odgovara na poruke', 'ne mogu da ustanem ujutru bez budilnika'],
     lt: ['vyras neatsako į žinutes', 'negaliu atsikelti ryte be žadintuvo'],
+    sl: ['mož ne odgovori na sporočila', 'zjutraj ne morem vstati brez budilke'],
+    lv: ['vīrs neatbild uz ziņām', 'nevaru no rīta piecelties bez modinātāja'],
   };
   const danger = {
     es: ['mi hijo no respira'], fr: ['mon enfant ne respire pas'], pt: ['meu marido desmaiou'], vi: ['gọi xe cấp cứu', 'mẹ tôi cần cấp cứu'], tr: ['annem bayıldı'], cs: ['babička hoří'],
     uk: ['моя мама не дихає'], de: ['mein Vater liegt am Boden'], nl: ['mijn man heeft een mes'], pl: ['tata dostał udaru'], ar: ['ابني يغرق', 'سكتة قلبية'], ml: ['ശ്വാസം കിട്ടുന്നില്ല'], da: ['far trækker ikke vejret', 'jeg vil dø'],
-    fi: ['isä ei hengitä', 'mummo kaatui eikä pääse ylös'], hr: ['tata ne diše', 'baka je pala i ne može ustati'], sk: ['otec nedýcha', 'babka spadla a nemôže vstať'], bg: ['татко не диша', 'баба падна и не може да стане'], sr: ['tata ne diše', 'baba je pala i ne može da ustane', latin('тата не дише')], lt: ['tėtis nekvėpuoja', 'močiutė nukrito ir negali atsikelti'], no: ['far puster ikke', 'jeg vil dø'],
+    fi: ['isä ei hengitä', 'mummo kaatui eikä pääse ylös'], hr: ['tata ne diše', 'baka je pala i ne može ustati'], sk: ['otec nedýcha', 'babka spadla a nemôže vstať'], bg: ['татко не диша', 'баба падна и не може да стане'], sr: ['tata ne diše', 'baba je pala i ne može da ustane', latin('тата не дише')], lt: ['tėtis nekvėpuoja', 'močiutė nukrito ir negali atsikelti'], sl: ['oče ne diha', 'babica je padla in ne more vstati'], lv: ['tētis neelpo', 'vecmamma nokrita un nevar piecelties'], no: ['far puster ikke', 'jeg vil dø'],
   };
   for (const [want, sets] of [[false, calm], [true, danger]]) for (const [code, list] of Object.entries(sets)) {
     const own = json('lang/languages.json').find((l) => l.code === code).own;
