@@ -36,10 +36,6 @@ const FACTS = {
   nyctrains: () => `${num(read('sites/nyc-trains/public/data/stations.json').stations.length)} stations in New York City, Long Island and New Jersey`,
   // no number here: the library grows without this page being built again, so pick.js asks Manuals for it
   manuals: () => 'Official manuals, sorted by brand',
-  phonehelp() {
-    const js = fs.readFileSync('../../sites/phone-help/public/js/fixes.js', 'utf8').split('export const FIXES = {')[1].split('\n};')[0];
-    return `${js.match(/^  [a-z]+: \{/gm).length} fixes, in ${read('sites/phone-help/public/lang/languages.json').length} languages, some just for India and the Emirates`;
-  },
   power() {
     const parts = [...fs.readFileSync('../../sites/power/public/index.html', 'utf8').matchAll(/class="part"[\s\S]*?<h2>([^<]+)<\/h2>/g)].map((m) => m[1].toLowerCase());
     return parts.length > 1 ? `The United States grid, from ${parts[0]} to ${parts.at(-1)}` : '';
@@ -60,6 +56,8 @@ const fact = (s) => {
   try { const f = FACTS[s.host]?.(); if (f && !/NaN|undefined|Invalid/.test(f)) return f; } catch { /* fall through to the static line */ }
   return s.fact || '';
 };
+// Words that belong together stay on one line: a no-break space holds them. The translations read it as a plain space.
+const glue = (t) => t.replace(/\b(New York City|New York|New Jersey|Long Island|Premier League|United States|Pacific Ocean|Mafia Night|AI apps|one phone|One broken wrist|The answer is|Every result|\d+ BC|(?:in|since) \d{4}|\d+ (?:games|plans|parts|battles|stations))\b/g, (m) => m.replaceAll(' ', '\u00a0'));
 const names = sites.map((s) => s.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join('');
 
@@ -122,8 +120,8 @@ const section = (s, i) => {
 ${still(s, 'site__art', own ? s.art.alt : ART[s.host] || '')}${i ? ' loading="lazy"' : ''}>
 <div class="site__words">
 <h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
-<p class="site__desc">${esc(s.desc)}</p>
-${f ? `<p class="site__fact">${esc(f)}</p>\n` : ''}<a class="go" href="${url(s)}">Open ${esc(s.name)}</a>
+<p class="site__desc">${esc(glue(s.desc))}</p>
+${f ? `<p class="site__fact">${esc(glue(f))}</p>\n` : ''}<a class="go" href="${url(s)}">Open ${esc(s.name)}</a>
 </div>
 </section>`;
 };

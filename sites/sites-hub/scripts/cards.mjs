@@ -61,13 +61,14 @@ export function readCard(dir) {
     out[mode] = { tint, ink, soft, mark, deep: light(tint) < 0.18 };
   }
 
-  // The lettering of its name. A web font needs a small file of just those letters (tools/names.mjs).
+  // The lettering of its name. "size" evens out a face that looks much smaller or larger than the others at the same size.
+  // A web font needs a small file of just those letters (tools/names.mjs).
   if (card.font) {
     if (![400, 700, 900].includes(card.weight ?? 700)) fail('"weight" is 400, 700 or 900, like the rest of the page');
     const family = value(base, card.font), first = family.split(',')[0].trim().replace(/["']/g, '');
     const face = list.filter(([s]) => s === '@font-face').map(([, b]) => new Map(declared(b, /([\w-]+)\s*:\s*([^;]+)/g)))
       .find((f) => f.get('font-family').replace(/["']/g, '') === first && covers(f, card.weight ?? 700));
-    out.font = { family, weight: card.weight ?? 700, style: face?.get('font-style') ?? 'normal' };
+    out.font = { family, size: card.size ?? 1, weight: card.weight ?? 700, style: face?.get('font-style') ?? 'normal' };
     if (face) {
       out.font.file = find(path.join('public', /url\(["']?([^"')]+)/.exec(face.get('src'))[1]));
       out.font.stamp = crypto.createHash('sha256').update(fs.readFileSync(out.font.file)).update(card.name).digest('hex').slice(0, 16);
@@ -133,15 +134,16 @@ export function cardsCss(sites, placed = new Map()) {
   const auto = ':root:not([data-theme="light"])', chosen = ':root[data-theme="dark"]';
   // A one-colour ink drawing is black in its file, so on a deep ground it is turned over.
   const turned = (scope, mode) => sites.filter((s) => s.art?.ink && s.thing === 'booklet').map(({ host: h, [mode]: c }) => `${scope}.site--${h} .site__art,${scope}.jump--${h} .jump__art{filter:${c.deep ? 'invert(1)' : 'none'}}\n`).join('');
+  // "crop" in data/sites.json: a still with wide empty margins is drawn larger and centred in the first screen's list, to match the rest.
   // Art with a picture of its own for the dark.
   const swapped = (scope) => sites.filter((s) => placed.get(s.host)?.dark).map(({ host: h }) => `${scope} .site--${h} .site__art,${scope} .jump--${h} .jump__art{content:url("${placed.get(h).dark}")}\n`).join('');
   // The thin rule at the foot: one stretch for each site, in whichever of its colours is the liveliest there.
   return `/* Written by scripts/build.mjs from each site's card.json. Do not edit. */
-${sites.filter((s) => s.font?.file && lettered(s)).map((s) => `@font-face{font-family:"${s.host} name";font-style:${s.font.style};font-weight:${s.font.weight};font-display:swap;src:url("/fonts/names/${s.host}.woff2") format("woff2")}\n`).join('')}:root{${set('light')}}
+${sites.filter((s) => s.font?.file && lettered(s)).map((s) => `@font-face{font-family:"${s.host} name";font-style:${s.font.style};font-weight:${s.font.weight};${s.font.size === 1 ? '' : `size-adjust:${Math.round(s.font.size * 100)}%;`}font-display:swap;src:url("/fonts/names/${s.host}.woff2") format("woff2")}\n`).join('')}:root{${set('light')}}
 @media (prefers-color-scheme:dark){${auto}{${set('dark')}}}
 ${chosen}{${set('dark')}}
 ${sites.map(({ host: h }) => `.site--${h},.jump--${h},:root[data-showing="${h}"] .walk{--tint:var(--t-${h});--ink:var(--i-${h});--ink-2:var(--i2-${h});--ink-3:var(--i3-${h});--mark:var(--m-${h});--stage-dark:var(--d-${h})}\n.tick--${h}{--mark:var(--m-${h})}`).join('\n')}
-${turned('', 'light')}@media (prefers-color-scheme:dark){${turned(`${auto} `, 'dark')}${swapped(auto)}}
+${sites.filter((s) => s.crop).map(({ host: h, crop: [k, x, y] }) => `.jump--${h} .jump__art{transform:scale(${k}) translate(${x}%,${y}%)}\n`).join('')}${turned('', 'light')}@media (prefers-color-scheme:dark){${turned(`${auto} `, 'dark')}${swapped(auto)}}
 ${turned(`${chosen} `, 'dark')}${swapped(chosen)}${sites.filter((s) => s.font && (!s.font.file || lettered(s))).map((s) => `.site--${s.host} .site__name{font-family:${s.font.file ? `"${s.host} name",` : ''}${s.font.family};font-weight:${s.font.weight};font-style:${s.font.style}}\n`).join('')}.home .nk-foot__in::before{background-image:url("/art/cards/stripe.svg")}
 `;
 }

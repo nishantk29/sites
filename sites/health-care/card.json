@@ -9,6 +9,7 @@
     "mark": "--bar-2"
   },
   "font": "--font-display",
+  "size": 0.84,
   "art": {
     "still": "public/art/card.webp",
     "motion": "public/art/card.js",

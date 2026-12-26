@@ -93,14 +93,14 @@ export async function mount(canvas, sections, { still = false, only = null, show
     const it = items[i], c = it.box.getCenter(new THREE.Vector3()), gone = i === items.length - 1 ? foot : 0;
     // wide screens: the words are on the left, so the thing stands to the right; phones: the picture has its own band above the words, so it fills that
     // wide screens: the words keep a 24rem column on the left (site.css), so the thing is drawn in what is left to its right
-    const colEnd = Math.max(24, (W - 1180) / 2) + 24 * 16 + 56, free = Math.max(120, W - colEnd - 24);
-    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * (it.thing.flat ? 1 : 0.86) / W)) : it.thing.flat ? 0.98 : 0.9, tall = still ? 0.9 : wide ? (it.thing.flat ? 0.8 : 0.66) * (1 - gone) : it.thing.flat ? 0.96 : 0.8;
+    const side = Math.max(24, (W - 1184) / 2), colEnd = side + 24 * 16 + 64, free = Math.max(120, W - colEnd - side); // 1184: --maxw
+    const room = still ? 0.94 : wide ? Math.min(0.6, Math.max(0.3, free * (it.thing.flat ? 1 : 0.86) / W)) : it.thing.flat ? 0.94 : 0.9, tall = still ? 0.9 : wide ? (it.thing.flat ? 0.8 : 0.66) * (1 - gone) : it.thing.flat ? 0.9 : 0.8;
     const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
     const w = Math.hypot(it.size.x, it.size.z * 0.55);
     const dist = Math.max(w / (2 * Math.tan(fov) * camera.aspect * room), it.size.y / (2 * Math.tan(fov) * tall)) + it.size.z / 2;
     const half = Math.tan(fov) * dist;
     const shift = wide && !still ? -half * camera.aspect * ((colEnd + free / 2) - W / 2) / (W / 2) : 0;
-    const lift = still ? 0.04 : wide ? gone - 0.12 : -0.02;
+    const lift = still ? 0.04 : wide ? gone - 0.07 : -0.02;
     return { x: c.x * 0.3 + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
   };
   const look = new THREE.Vector3();

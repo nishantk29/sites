@@ -48,7 +48,7 @@ test('the 3D scene is fetched only where it can be shown and motion is welcome, 
 });
 
 test('every site carries one fact line, read from the site data where it can be, never NaN or undefined', () => {
-  const facts = [...html.matchAll(/<p class="site__fact">([^<]+)<\/p>/g)].map((m) => m[1]);
+  const facts = [...html.matchAll(/<p class="site__fact">([^<]+)<\/p>/g)].map((m) => m[1].replaceAll('\u00a0', ' '));
   assert.equal(facts.length, sites.filter((s) => s.fact).length, 'one fact line per site that has a fallback fact');
   for (const f of facts) assert.doesNotMatch(f, /NaN|undefined|Invalid/);
   assert.ok(facts.some((f) => /^\d[\d,]* stations/.test(f)), 'NYC Trains station count');
@@ -134,7 +134,7 @@ test('the homepage foot says COYG, drawn as letters with a name a screen reader 
 test('City Hall Explained says how many plans and parts of government its guide holds, and shows no promise scorecard', () => {
   const home = fs.readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   const count = (dir) => fs.readdirSync(new URL(`../../promise-tracker/data/guide/${dir}/`, import.meta.url)).filter((f) => f.endsWith('.json')).length;
-  assert.ok(home.includes(`New York City only: ${count('policies')} plans and ${count('parts')} parts of government`));
+  assert.ok(home.replaceAll('\u00a0', ' ').includes(`New York City only: ${count('policies')} plans and ${count('parts')} parts of government`));
   assert.doesNotMatch(home, /Policy Receipts|promises tracked|class="key"|data-print/);
 });
 

@@ -8,11 +8,12 @@ float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract
 vec3 look(sampler2D s,vec2 q){vec3 c=texture2D(s,vec2(q.x/wide,q.y/100.)).rgb;return c;}
 void main(){vec2 q=vec2(v.x*wide,(1.-v.y)*100.);
   // Rows wander a little, as they do when laid by hand.
-  vec2 bend=vec2(noise(q*.045)+.5*noise(q*.11+5.),noise(q*.045+31.)+.5*noise(q*.11+17.))*3.4;float key=step(84.6,q.y);bend*=1.-key;vec2 g=(q+bend)/cell;
+  vec2 bend=vec2(noise(q*.045)+.5*noise(q*.11+5.),noise(q*.045+31.)+.5*noise(q*.11+17.))*3.4;float key=step(84.6,q.y)*(1.-broken);bend*=1.-key;vec2 g=(q+bend)/cell;
   float row=floor(g.y);g.x+=.5*mod(row,2.)*0.+hash(vec2(row,3.))*.7*(1.-key);vec2 id=floor(g),f=fract(g)-.5;float w=(hash(id+vec2(0.,7.))-.5)*.16*(1.-key);
   vec2 mid=(vec2(id.x+.5-hash(vec2(row,3.))*.7*(1.-key),id.y+.5))*cell-bend;
   float h=hash(id),h2=hash(id+9.);float a=(h2-.5)*.22*(1.-.6*key);vec2 r=mat2(cos(a),-sin(a),sin(a),cos(a))*(f+vec2(w,0.));
-  vec3 c1=look(now,mid),c0=look(was,mid);float turning=step(.02,distance(c0,c1));float k=clamp(mixed*1.5-h*.5,0.,1.);vec3 c=k<.5?c0:c1;float tip=turning*sin(k*3.14159);
+  vec3 c1=look(now,mid),c0=look(was,mid);if(broken>.5&&mid.y>83.)c1=c0=vec3(.765,.53,.24); // plain sand where the key pattern would be
+  float turning=step(.02,distance(c0,c1));float k=clamp(mixed*1.5-h*.5,0.,1.);vec3 c=k<.5?c0:c1;float tip=turning*sin(k*3.14159);
   float in_=clamp((birth-length((mid-vec2(wide*.5,50.))*vec2(100./wide*1.6,1.))*.013-h*.25)*3.2,0.,1.);tip=max(tip,sin(in_*3.14159)*.8);
   vec2 half_=vec2(.445+.03*h,.445+.03*h2)*vec2(1.,1.-.8*tip);vec2 d=abs(r)-half_+.09;float edge=length(max(d,0.))+min(max(d.x,d.y),0.)-.09;float px=100./cell/1.0;float aa=.055;float stone=smoothstep(aa,-aa,edge)*step(.001,in_);
   // Stone: a colour of its own, a grain, a chipped edge, and a face set very slightly off level.
@@ -22,7 +23,7 @@ void main(){vec2 q=vec2(v.x*wide,(1.-v.y)*100.);
   vec3 grout=vec3(.17,.105,.062)*(.7+.5*noise(q*4.))*(.7+.5*pool);float shadow=smoothstep(.0,.13,edge);grout*=.55+.45*shadow;vec3 col=mix(grout,c,stone);
   float foot=smoothstep(0.,4.,100.-q.y);
   // A broken floor: past a ragged line the bed is gone, and only a few loose stones lie beyond it.
-  float bed=1.;if(broken>.5){vec2 o=abs((mid-vec2(wide*.5,46.))/vec2(wide*.5,46.));float far=pow(pow(o.x,2.6)+pow(o.y,2.6),1./2.6)+(noise(mid*.10+3.)-.5)*.26+(noise(mid*.33)-.5)*.12;bed=step(far,.86)*(1.-key);float loose=step(far,.86+.22*h*h2)*(1.-bed)*(1.-key);bed=max(bed,loose*stone);}
+  float bed=1.;if(broken>.5){vec2 o=abs((mid-vec2(wide*.5,48.))/vec2(wide*.5,48.));float far=pow(pow(o.x,2.6)+pow(o.y,2.6),1./2.6)+(noise(mid*.10+3.)-.5)*.26+(noise(mid*.33)-.5)*.12;bed=step(far,.86)*(1.-key);float loose=step(far,.86+.22*h*h2)*(1.-bed)*(1.-key);bed=max(bed,loose*stone);}
   gl_FragColor=vec4(pow(col*1.32,vec3(.92)),1.)*foot*bed;}`;
 
 /** Lays the floor into a canvas; `broken` leaves a piece of it with a ragged edge. Returns { frame(t), light(x, y), destroy } or null. */

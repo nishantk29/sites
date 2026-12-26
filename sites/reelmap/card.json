@@ -9,6 +9,7 @@
     "mark": "--accent"
   },
   "font": "--font-display",
+  "size": 1.4,
   "art": {
     "still": {
       "light": "public/art/card.webp",
