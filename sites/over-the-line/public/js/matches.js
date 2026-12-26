@@ -24,7 +24,7 @@ function page(R, P) {
   const s = ms[R.surprise];
   $('shock').replaceChildren(make('span', '', N(s.h)), make('b', '', score(s.g)), make('span', '', N(s.a)));
   $('shock-why').textContent = `Before the round the program gave ${result(s)} ${chance(s)} chances in 100, the lowest of any result this time.`;
-  const goals = (m, side) => { const by = new Map(); for (const [q, name, min, kind] of m.who) if (q === side) { const k = name + (kind === 2 ? ' (own goal)' : ''); by.set(k, [...(by.get(k) || []), `${min}${kind === 1 ? ' pen' : ''}`]); } return [...by].map(([k, v]) => `${k} ${v.join(', ')}`).join('; '); };
+  const goals = (m, side) => { const by = new Map(); for (const [q, name, min, kind] of m.who) if (q === side) { const k = (name || 'Goal') + (kind === 2 ? ' (own goal)' : ''); by.set(k, [...(by.get(k) || []), `${min}${kind === 1 ? ' pen' : ''}`]); } return [...by].map(([k, v]) => `${k} ${v.join(', ')}`).join('; '); };
   const effect = ([kind, t, a, b]) => `${N(t)} to ${kind === 'title' ? 'win the title' : 'go down'}: ${a || 'under 1'} to ${b || 'under 1'} in 100.`;
   const better = (m) => { if (!m.xg) return ''; const d = m.xg[0] - m.xg[1], w = m.g[0] - m.g[1]; return Math.abs(d) > 0.7 && Math.sign(d) !== Math.sign(w) ? `${N(d > 0 ? m.h : m.a)} had the better chances.` : ''; };
   $('results').append(...ms.map((m) => make('li', '', row(N, m, score(m.g), date(m.d, SHORT)),

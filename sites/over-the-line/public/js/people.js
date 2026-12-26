@@ -1,5 +1,7 @@
 // Players, goals, managers and referees. Every goal has a named scorer from 2010/11 on; career totals of scorers who began
 // before that are kept by hand (scripts/known.mjs) and marked `kept`.
+import { createRoles } from './roles.js';
+
 export const EVENTS_FROM = 2010;
 export const BANDS = ['1 to 15', '16 to 30', '31 to 45', '46 to 60', '61 to 75', '76 to 90'];
 export const band = (min) => Math.min(5, Math.max(0, Math.floor((min - 1) / 15)));
@@ -52,5 +54,6 @@ export function createPeople(raw, L) {
   };
   const events = (g) => byGame.get(`${g.s}|${g.i}`) || [];
   const clubOf = (p) => (players[p].s || []).at(-1)?.[1];
-  return { raw, players, managers, refs, refTeams: raw.refTeams, stats: raw.stats, boots, goals, all, scored, spells, sum, career, line, scorers, allTime, boot, events, matchesWith, clubOf, firstSeason, partial };
+  const roles = createRoles({ players, form: raw.form, line });
+  return { roles, raw, players, managers, refs, refTeams: raw.refTeams, stats: raw.stats, boots, goals, all, scored, spells, sum, career, line, scorers, allTime, boot, events, matchesWith, clubOf, firstSeason, partial };
 }

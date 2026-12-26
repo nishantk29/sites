@@ -22,7 +22,7 @@ export const DIR = 'docs/requirements';
 export const OLD_FILE = 'docs/requirements.json';
 export const MD_FILE = 'docs/requirements.md';
 export const STATUSES = ['enforced', 'gap', 'manual'];
-export const LAST_NUMBERED = 293;
+export const LAST_NUMBERED = 296;
 const NAME = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*\.json$/;
 const FIELDS = ['rule', 'source', 'scope', 'check', 'status', 'note'];
 
