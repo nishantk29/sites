@@ -5,7 +5,9 @@
 - The pen: one brush, wider on the way down than across, never quite steady. Every object is drawn with it. The small signs on the phone's screen are plain, because that is how a phone looks.
 - Red means three things: touch here (a pen ring drawn round the button), a cross, and a scam. Scam answers stand on red.
 - Words: say the thing. No praise and no slogans; comfort only where someone is being threatened. "If it still talks, tap once", not "Still talking? Tap once". Never call it easy.
-- Where the help stops: the front page and the scam, email and country pages say that numbers and government services cover India and the UAE only. Answers for one country carry its name.
+- Language and country (`place()` in app.js): one globe in the site's own pen line, the country's name under it, then only the languages spoken there, with every other one behind "All languages". The globe is an extra: the button under it opens all countries A to Z with a search, and that is the way for keyboards and screen readers. The country is guessed from the clock setting (`countries.js`), so nothing is asked, sent or kept; a choice made by hand wins.
+- Emergency numbers are shown only when independent lists agree. Where they do not, the page says so.
+- Where the help stops: the front page and the scam, email and country pages say that bank and government help covers India and the UAE only. Answers for one country carry its name.
 - The front page asks one question, shows the twelve most asked problems, then eleven subjects, each with its own page of pictures. Each problem has one big object, found without reading. The subjects are a plain list, so the two parts don't look alike.
 - The picture leads. The sentence under it says the same thing, and can be read aloud.
 - The moving picture plays twice, then rests on the frame that shows the tap. Reduced motion shows that frame only. Pause and replay sit on the picture.

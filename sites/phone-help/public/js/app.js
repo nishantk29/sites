@@ -4,6 +4,8 @@ import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
 import { loadIndex, scriptsIn, decide, blend, rank, urgent, setConcepts, clean, latin, normalise, RISKY } from './search.js';
 import { picker } from './picker.js';
+import { PLACES, countryOf } from './countries.js';
+import { globe } from './globe.js';
 import { flow, phrases, thai, burmese, closed, khmer, lao, particle } from './phrases.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
@@ -25,9 +27,10 @@ const line = (d, cls = '', s = 28) => `<svg class="${cls}" width="${s}" height="
 const NEXT = line('<path d="M4 12h15M13 5.500l6.5 6.5-6.5 6.5"/>', 'arrow'), PREV = line('<path d="M20 12H5M11 5.500L4.5 12l6.5 6.5"/>', 'arrow');
 const AGAIN = line('<path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.500M19.5 3v5h-5"/>'), PAUSE = line('<path d="M8.5 6v12M15.5 6v12"/>'), CROSS = line('<path d="M6 6l12 12M18 6L6 18"/>', '', 24);
 const GLOBE = line('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3 3.5 15 0 18M12 3c-3.5 3-3.5 15 0 18"/>', '', 24).replace('stroke-width="3"', 'stroke-width="2.2"');
+const FIND = line('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500L21 21"/>');
 const YES = line('<path d="M4.5 12.500l5 5L19.5 7"/>');
 
-let langs = [], said = () => {}, words = {}, english = {}, lang, country, kind, index = null, film = null, asked = null, tried = null, ready = null;
+let langs = [], said = () => {}, words = {}, english = {}, lang, country, kind, index = null, film = null, asked = null, tried = null, ready = null, world = null;
 const L = () => langs.find((l) => l.code === lang);
 const t = (key, vars = {}) => (words[key] ?? english[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
@@ -44,6 +47,7 @@ function glass(fix) {
 // No word alone on the last line, and no number split in two. The last two words are tied together, and mend() unties them where the column is too narrow for both.
 const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html.split(/(\[\[.+?\]\]|&\w+;)/).map((x, i) => (i % 2 ? x : phrases(x, lang) + (/[\p{L}\p{N}、。]$/u.test(x) ? '\u200b' : ''))).join('') : /[\u0e01-\u0e5b]/.test(html) ? thai(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : BURMESE.test(html) ? kept(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S)[ \u00a0]([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>')); // Chinese and Japanese have no spaces: phrases.js. Thai has them only between phrases, and the browser knows its words; Burmese the same, but there the browser needs help
 const head = (s) => tie(esc(s));
+const prose = (s) => (/[\u3040-\u9fff\u1000-\u109f\u0e01-\u0e5b]/.test(s) ? head(s) : esc(s)); // a line of running text: only languages without spaces need help to break between words
 function mend() {
   const ties = [...main.querySelectorAll('.tie, .untied')];
   ties.forEach((e) => { e.className = 'tie'; });
@@ -97,20 +101,23 @@ const walls = () => `<section class="set"><h2>${head(t('top.most'))}</h2>${wall(
 // Emergency numbers, bank rules and government papers differ by country. The rest of the site does not.
 const LOCAL = ['scams', 'mail'];
 function topic(g) {
-  main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${head(t(`group.${g}`))}</h1>${LOCAL.includes(g) ? `<p class="quiet">${esc(t('covers.here'))}</p>` : ''}</div></div>${wall(GROUPS[g])}${translated('wrap')}`;
+  main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${head(t(`group.${g}`))}</h1>${LOCAL.includes(g) ? `<p class="quiet">${prose(t('covers.here'))}</p>` : ''}</div></div>${wall(GROUPS[g])}${translated('wrap')}`;
 }
 
 // --- Pages -----------------------------------------------------------------------------------------------------------------------
 // Said on the page itself until someone who grew up with the language has read it.
 const translated = (cls = '') => (lang === 'en' ? '' : `<p class="quiet by ${cls}">${esc(t('help.translated'))}</p>`);
-const placeName = () => `${L().name}${country ? ` · ${t(`place.${country}`)}` : ''}`;
+// The browser knows every country's name in every language it speaks. A language it lacks gets the English name.
+let regions = {};
+const region = (c, l = lang) => { const own = c in COUNTRIES && (l === lang ? words[`place.${c}`] : english[`place.${c}`]); if (own) return own; try { return (regions[l] ||= new Intl.DisplayNames([l, 'en'], { type: 'region', style: 'short' })).of(c.toUpperCase()); } catch { return c.toUpperCase(); } };
+const placeName = () => `${L().name}${country ? ` · ${region(country)}` : ''}`;
 function home() {
   const can = window.SpeechRecognition || window.webkitSpeechRecognition;
   main.innerHTML = `<div class="top"><div class="wrap"><button class="place" type="button" data-go="place">${GLOBE}<span>${esc(placeName())}</span></button>
-    <div class="hello"><h1>${head(t('home.ask'))}</h1><p class="covers">${esc(t('home.covers'))}</p></div>
+    <div class="hello"><h1>${head(t('home.ask'))}</h1><p class="covers">${prose(t('home.covers'))}</p></div>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
       <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
-      <p class="quiet">${esc(t(FAR ? 'search.sent' : 'search.private'))}</p></div>
+      <p class="quiet">${prose(t(FAR ? 'search.sent' : 'search.private'))}</p></div>
     <div class="stage hero"></div></div></div><div id="found" aria-live="polite">${walls()}</div>${translated('wrap')}`;
   // The words on this phone are too small, and a finger makes them big: what the whole site is for, in one picture.
   film = play(main.querySelector('.hero'), { on: ['letters', { title: ' ' }], do: 'grow', tall: 650 }, FIXES.text, { ...glass('text'), big: 40 }, { still: still.matches });
@@ -180,7 +187,7 @@ async function answer(text, final) {
 // Someone typed the name of a football club. A red phone with white sides, and nothing else changes.
 function egg(box) {
   main.classList.add('found');
-  box.innerHTML = `<div class="egg"><p class="tell wrap">${esc(t('egg.title'))}<br>${esc(t('egg.line'))}</p><div class="stage"></div></div>`;
+  box.innerHTML = `<div class="egg"><p class="tell wrap">${prose(t('egg.title'))}<br>${esc(t('egg.line'))}</p><div class="stage"></div></div>`;
   const art = box.querySelector('.stage');
   film?.stop(); film = play(art, { on: ['call', { friend: true }], do: 'calling' }, { hand: 0 }, { ...glass('ring'), say: () => ' ' }, { still: still.matches });
   art.querySelector('[data-face]').innerHTML = '<circle cx="138" cy="122" r="50" fill="#fff"/><text x="138" y="140" font-size="50" font-weight="800" fill="#db0007" text-anchor="middle">49</text>';
@@ -212,7 +219,7 @@ function fix(id, n) {
   const full = spoken(say1 + note, g); // with the English names beside the ones nobody confirmed
   main.innerHTML = `<div class="fix${GROUPS.scams.includes(id) ? ' trick' : ''}"><div class="stage"></div><div class="side${say1.length + note.length > 110 || full.length * (/^(ja|zh)/.test(lang) ? 1.6 : 1) > 80 && full.includes(' (') || (end && ['ml', 'ta'].includes(lang)) ? ' much' : ''}">
     ${(f.all && !f.kinds) || end ? '' : kinds()}
-    ${end ? '' : `<div class="line mid"><p class="count">${esc(t('step.of', { n, total: all.length }))}${f.only ? `<span>${esc(t(`only.${f.only}`))}</span>` : ''}</p>${ear}</div><h1 class="say">${rich(say1, g)}</h1>`}
+    ${end ? '' : `<div class="line mid"><p class="count">${prose(t('step.of', { n, total: all.length }))}${f.only ? `<span>${esc(t(`only.${f.only}`))}</span>` : ''}</p>${ear}</div><h1 class="say">${rich(say1, g)}</h1>`}
     ${end ? `<div class="line"><h1 class="say">${rich(say1, g)}</h1>${ear}</div>` : ''}
     ${note ? `<p class="quiet">${rich(note, g)}</p>` : ''}
     ${end && last.more ? last.more(id) : ''}<div class="moves">${end ? last.moves(id)
@@ -230,14 +237,21 @@ function roll(stage, step, look, g, end = false) {
   b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); face(film.running ? 'playing' : 'rest');
 }
 const callBtn = (n, cls = '') => `<a class="big ${cls}" href="tel:${n}">${ico('phone', 30)}<bdi>${esc(t('scam.call', { number: n }))}</bdi></a>`;
-const here = () => (country ? [country] : Object.keys(COUNTRIES));
+const here = () => (COUNTRIES[country] ? [country] : country ? [] : Object.keys(COUNTRIES));
 function told() {
   main.innerHTML = `<div class="page trick"><div class="stage"></div><div class="read"><h1>${head(t('scam.told.bank'))}</h1>
-    ${here().map((c) => `<div class="group"><p class="steps">${esc(t(`scam.told.${c}`, { number: COUNTRIES[c].report }))}${country ? '' : ` (${esc(t(`place.${c}`))})`}</p><div class="moves">${callBtn(COUNTRIES[c].report)}</div></div>`).join('')}
-    <p class="steps">${esc(t('scam.told.trust'))}</p><a class="link" href="#">${esc(t('end.more'))}</a></div></div>`;
+    ${here().map((c) => `<div class="group"><p class="steps">${prose(t(`scam.told.${c}`, { number: COUNTRIES[c].report }))}${country ? '' : ` (${esc(region(c))})`}</p><div class="moves">${callBtn(COUNTRIES[c].report)}</div></div>`).join('') || `<div class="group"><p class="steps">${prose(t('report.none'))}</p></div>`}
+    <p class="steps">${prose(t('scam.told.trust'))}</p><a class="link" href="#">${esc(t('end.more'))}</a></div></div>`;
   roll(main.querySelector('.stage'), FIXES.scam.all[3], FIXES.scam, glass('scam'));
 }
-const alarm = () => `<h1>${head(t('danger.title'))}</h1><div class="group">${here().map((c) => `${callBtn(COUNTRIES[c].emergency)}${country ? '' : `<p>${esc(t(`place.${c}`))}</p>`}`).join('')}</div><a class="link" href="#">${esc(t('step.back'))}</a>`;
+// One number for everything, or police, ambulance and fire apart. A number nobody could confirm is not shown.
+function sos(c) {
+  const n = PLACES[c][2].split('/'), row = (label, num) => `<li><a href="tel:${num}"><span>${esc(label)}</span><b><bdi>${num}</bdi></b></a></li>`;
+  if (n.length === 1 && n[0]) return `<div class="moves">${callBtn(n[0])}</div>`;
+  if (!n[0]) return `<p>${prose(t('place.unsure'))}</p><div class="moves">${callBtn('112')}</div>`;
+  return `<ul class="sos">${['police', 'ambulance', 'fire'].map((k, i) => (n[i] ? row(t(`place.${k}`), n[i]) : '')).join('')}</ul>`;
+}
+const alarm = () => `<h1>${head(t('danger.title'))}</h1><div class="group">${(country ? [country] : Object.keys(COUNTRIES)).map((c) => `<p><strong>${esc(region(c))}</strong></p>${sos(c)}`).join('')}</div><a class="link" href="#">${esc(t('step.back'))}</a>`;
 function danger() { main.innerHTML = `<div class="read alarm" style="min-height:calc(100svh - var(--bar-h));align-content:center">${alarm()}</div>`; }
 function good() {
   main.innerHTML = `<div class="fix"><div class="stage"></div><div class="side"><div class="line"><h1 class="say">${head(t('end.good'))}</h1></div><div class="moves"><a class="big" href="#">${esc(t('end.more'))}${NEXT}</a></div></div></div>`;
@@ -250,32 +264,53 @@ function ask() {
   const shop = kind === 'iphone' ? 'App Store' : 'Google Play', cc = COUNTRIES[country]?.store.iphone;
   const list = kind === 'iphone' ? [APPS[1], APPS[0], APPS[2], APPS[3]] : APPS;
   main.innerHTML = `<div class="page"><div class="stage"></div><div class="read"><div class="group"><h1>${head(t('ask.title'))}</h1><p>${esc(ready ? t('ask.ready') : asked?.none && !tried ? t('ask.nomatch') : t('ask.what'))}</p></div>
-    <div class="group"><h2>${head(t('ask.yours'))}</h2><p class="bubble" dir="auto" id="yours">${esc(q)}</p>${asked?.removed && !tried && !ready ? `<p class="quiet">${esc(t('ask.removed'))}</p>` : ''}<div class="moves"><button class="big" type="button" id="copy">${esc(t('ask.copy'))}</button></div></div>
-    <div class="group"><h2>${head(t('ask.pick'))}</h2><ul class="apps">${list.map((a) => `<li><a rel="noopener" href="${kind === 'iphone' ? `https://apps.apple.com/${cc ? `${cc}/` : ''}app/id${a.ios}` : `https://play.google.com/store/apps/details?id=${a.play}`}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul><p>${esc(t('ask.how'))}</p><p class="quiet">${esc(t('ask.official', { store: shop }))}</p></div>
+    <div class="group"><h2>${head(t('ask.yours'))}</h2><p class="bubble" dir="auto" id="yours">${esc(q)}</p>${asked?.removed && !tried && !ready ? `<p class="quiet">${prose(t('ask.removed'))}</p>` : ''}<div class="moves"><button class="big" type="button" id="copy">${esc(t('ask.copy'))}</button></div></div>
+    <div class="group"><h2>${head(t('ask.pick'))}</h2><ul class="apps">${list.map((a) => `<li><a rel="noopener" href="${kind === 'iphone' ? `https://apps.apple.com/${cc ? `${cc}/` : ''}app/id${a.ios}` : `https://play.google.com/store/apps/details?id=${a.play}`}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul><p>${prose(t('ask.how'))}</p><p class="quiet">${prose(t('ask.official', { store: shop }))}</p></div>
     <p class="warn"><span class="art">${tile('password')}</span><span>${esc(t('ask.safe'))}</span></p>
     <p><a class="link" href="#danger">${esc(t('danger.title'))}</a></p></div></div>`;
   roll(main.querySelector('.stage'), { on: ['chat', {}], do: 'voice' }, ASK, glass('ask'));
   const b = main.querySelector('#copy');
   b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(q.replaceAll('\u2060', '')); b.innerHTML = `${YES}${esc(t('ask.copied'))}`; } catch { getSelection().selectAllChildren(main.querySelector('#yours')); b.textContent = t('ask.copyfail'); } });
 }
+// Where they are, then the languages spoken there. The globe is the quick way; the button under it opens the same countries as a list with a search.
 function place() {
-  const opt = (k, v, name, on, extra = '') => `<li><button type="button" data-${k}="${v}" aria-pressed="${on}" ${extra}>${esc(name)}</button></li>`;
-  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${head(t('place.title'))}</h1><div class="group"><h2>${head(t('place.language'))}</h2><ul class="names">${langs.map((l) => opt('lang', l.code, l.name, l.code === lang, `lang="${l.code}"`)).join('')}</ul></div>
-    <div class="group"><h2>${head(t('place.country'))}</h2><p>${esc(t('home.covers'))}</p><ul class="names wide">${Object.keys(COUNTRIES).map((c) => opt('country', c, t(`place.${c}`), c === country)).join('')}</ul></div><div class="moves"><button class="big" type="button" data-go="">${esc(t('place.done'))}</button></div></div>`;
+  const mine = country ? PLACES[country][3].split(' ').map((c) => langs.find((l) => l.code === c)) : [], shown = mine.includes(L()) ? mine : [L(), ...mine];
+  main.innerHTML = `<div class="where wrap"><h1>${head(t('place.title'))}</h1><canvas id="globe" aria-hidden="true"></canvas>
+    <div class="group"><h2 id="where">${head(t('place.country'))}</h2><button class="pick" type="button" popovertarget="lands" aria-describedby="where"><span>${esc(country ? region(country) : t('place.find'))}</span>${FIND}</button><p class="quiet">${prose(t('place.spin'))}</p></div>
+    <div class="group"><h2>${head(t('place.language'))}</h2><ul class="names">${shown.map((l) => `<li><button type="button" data-lang="${l.code}" lang="${l.code}" aria-pressed="${l.code === lang}">${esc(l.name)}</button></li>`).join('')}</ul><button class="link" type="button" popovertarget="lang-sheet">${esc(t('place.all'))}</button></div>
+    <div class="moves"><button class="big" type="button" data-go="">${esc(t('place.done'))}</button></div>
+    ${country ? `<div class="group help"><h2>${head(t('danger.title'))}</h2>${sos(country)}</div>` : ''}</div>`;
   main.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', async () => { await speak(b.dataset.lang); store.set('lang', lang); place(); main.querySelector(`[data-lang="${lang}"]`).focus(); }));
-  main.querySelectorAll('[data-country]').forEach((b) => b.addEventListener('click', () => { country = b.dataset.country; store.set('country', country); place(); main.querySelector(`[data-country="${country}"]`).focus(); }));
+  lands();
+  const canvas = main.querySelector('#globe'), from = world?.from;
+  globe(canvas, { chosen: from || country, still: still.matches, pick: settle }).then((g) => { if (!canvas.isConnected) { g.stop(); return; } world = { stop: g.stop, look: g.look, from: country }; if (country && from && from !== country) g.show(country); }).catch(() => canvas.remove());
+}
+function settle(c) { if (!PLACES[c]) return; const top = scrollY; world?.stop(); country = c; store.set('country', c); place(); scrollTo(0, top); main.querySelector('.pick').focus({ preventScroll: true }); }
+// Every country, A to Z in the page's language. Typing finds the English name too.
+const OTHER = { gb: 'uk england scotland wales britain', us: 'usa america', ae: 'uae dubai abu dhabi', nl: 'holland', cz: 'czech republic', ci: 'ivory coast', mm: 'burma', sz: 'swaziland', mk: 'macedonia', cv: 'cape verde', tr: 'turkey', kr: 'korea', cd: 'congo zaire', tl: 'east timor' };
+function lands() {
+  document.getElementById('lands')?.remove();
+  const all = Object.keys(PLACES).map((c) => [c, region(c), `${region(c)} ${region(c, 'en')} ${OTHER[c] || ''}`]).sort((a, b) => a[1].localeCompare(b[1], lang));
+  document.body.insertAdjacentHTML('beforeend', `<div class="lang-sheet" id="lands" popover aria-labelledby="lands-title"><div class="lang-head"><h2 id="lands-title">${esc(t('place.country'))}</h2><button type="button" class="lang-close" popovertarget="lands" popovertargetaction="hide" aria-label="${esc(t('place.close'))}">${CROSS}</button></div><input type="search" class="lang-find" aria-label="${esc(t('place.find'))}" placeholder="${esc(t('place.find'))}" autocomplete="off"><ul>${all.map(([c, n]) => `<li><a href="?country=${c}#place" data-country="${c}"${c === country ? ' aria-current="true"' : ''}><span>${esc(n)}</span></a></li>`).join('')}</ul></div>`);
+  const sheet = document.getElementById('lands'), find = sheet.querySelector('input'), rows = [...sheet.querySelectorAll('li')];
+  const plain = (s) => s.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), keys = all.map((a) => ` ${plain(a[2])}`);
+  const only = () => { let q = plain(find.value.trim()); while (q.length > 1 && !keys.some((k) => k.includes(q))) q = q.slice(0, -1); /* spelt another way: the start of the word still finds it */ rows.forEach((li, i) => { li.hidden = !!q && !keys[i].includes(q); }); };
+  find.addEventListener('input', only);
+  find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); rows.find((li) => !li.hidden)?.firstElementChild.click(); } });
+  sheet.addEventListener('toggle', (e) => { if (e.newState === 'closed') { find.value = ''; only(); } });
+  sheet.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); sheet.hidePopover(); settle(a.dataset.country); });
 }
 function about() {
   const who = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android', gemini: 'Gemini', yahoo: 'Yahoo', uk: 'NCSC (UK)', sg: 'CSA (Singapore)' };
   const one = (id) => `<div class="group"><h3>${esc(t(`${id}.name`))}</h3><ul class="checked">${Object.entries(FIXES[id].checked).map(([k, c]) => `<li>${k === 'official' ? '' : `<strong><bdi>${esc(who[k] || t(`place.${k}`))}</bdi></strong>`}${c.version ? ` <bdi>${esc(c.version)}</bdi>` : ''} ${c.urls.map((u) => `<a href="${esc(u)}" rel="noopener"><bdi>${esc(new URL(u).hostname.replace(/^www\./, ''))}</bdi></a>`).join(' &nbsp; ')}</li>`).join('')}</ul></div>`;
   const src = Object.entries(GROUPS).map(([g, ids]) => `<details class="sources"><summary>${esc(t(`group.${g}`))}</summary>${ids.filter((id) => FIXES[id]).map(one).join('')}</details>`);
-  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${head(t('help.title'))}</h1><p>${esc(t('help.free'))}</p><p>${esc(t('help.checked', { date: new Date('2026-12-25T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${translated()}${src.join('')}</div>`;
+  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${head(t('help.title'))}</h1><p>${prose(t('help.free'))}</p><p>${prose(t('help.checked', { date: new Date('2026-12-25T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${translated()}${src.join('')}</div>`;
 }
 
 // --- Getting about -----------------------------------------------------------------------------------------------------------------
 let first = true;
 function show() {
-  film?.stop(); film = null; synth?.cancel(); main.classList.remove('found');
+  film?.stop(); film = null; synth?.cancel(); main.classList.remove('found'); world?.stop(); world = null; document.getElementById('lands')?.remove();
   const h = decodeURIComponent(location.hash.slice(1)), [id, n] = h.split('-');
   const pages = { ask, told, danger, good, place, about };
   if (FIXES[id]) fix(id, Math.min(Math.max(1, +n || 1), stepsOf(id).length + 1)); else if (GROUPS[id]) topic(id); else if (pages[id]) pages[id](); else if (h !== 'main') home();
@@ -327,7 +362,7 @@ const start = async () => {
   }, device);
   await speak(has(q.get('lang')) || has(store.get('lang')) || device || 'en');
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  country = [q.get('country'), store.get('country')].find((c) => COUNTRIES[c]) || Object.keys(COUNTRIES).find((c) => COUNTRIES[c].zones.test(zone)) || null;
+  country = [q.get('country')?.toLowerCase(), store.get('country')].find((c) => PLACES[c]) || countryOf(zone); // their own choice first, else where the phone's clock is set: no question asked, nothing sent
   kind = [q.get('phone'), store.get('phone')].find((k) => ['iphone', 'samsung', 'google'].includes(k)) || await guessPhone();
   show();
 };
