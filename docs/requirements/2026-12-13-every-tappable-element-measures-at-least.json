@@ -1,0 +1,9 @@
+{
+  "id": "R-016",
+  "rule": "Every tappable element measures at least 44px in the browser",
+  "source": "design standard (Accessibility floor)",
+  "scope": "all",
+  "check": null,
+  "status": "gap",
+  "note": "scripts/smoke-browser.mjs fails on small taps only for apps in scripts/ci-strict.json (7 of 26 apps); the rest warn. Needs a browser run per app to list the failing ones, which was not possible here."
+}

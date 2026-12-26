@@ -1,0 +1,9 @@
+{
+  "id": "R-175",
+  "rule": "Battles on a phone held sideways: Back, Play and Next are on the first screen, in a bar pinned to the foot of the picture's column, on every battle page.",
+  "source": "owner ask 2026-12-23",
+  "scope": "all",
+  "check": "sites/battles/test/layout.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-056",
+  "rule": "Every app sends the baseline security headers",
+  "source": "design standard (Security headers)",
+  "scope": "all",
+  "check": "scripts/security-headers.test.mjs",
+  "status": "enforced",
+  "note": "Exceptions in security-headers-known.json with a reason."
+}

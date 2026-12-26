@@ -1,0 +1,9 @@
+{
+  "id": "R-123",
+  "rule": "First Panipat (battles site) is drawn as a Mughal miniature come to life; its page says the painting style is later than the battle and that Babur's memoir, the main source, is one side's account",
+  "source": "owner ask 2026-12-21",
+  "scope": "sites/battles",
+  "check": "sites/battles/test/panipat.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

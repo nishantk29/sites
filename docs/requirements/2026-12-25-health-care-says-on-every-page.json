@@ -1,0 +1,9 @@
+{
+  "id": "R-252",
+  "rule": "Health Care says on every page that it covers the United States only, in the heading of each section page and at the end",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "sites/health-care/test/pages.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

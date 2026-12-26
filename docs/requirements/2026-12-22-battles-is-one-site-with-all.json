@@ -1,0 +1,9 @@
+{
+  "id": "R-127",
+  "rule": "Battles is one site with all ten battles at battles.hatethespurs.com: every answer carries the security headers, and a page loads only the site's own files",
+  "source": "owner ask 2026-12-22",
+  "scope": "sites/battles",
+  "check": "sites/battles/test/worker.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

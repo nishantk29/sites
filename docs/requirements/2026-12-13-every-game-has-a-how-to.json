@@ -1,0 +1,9 @@
+{
+  "id": "R-041",
+  "rule": "Every game has a How to play page or button",
+  "source": "AGENTS.md (Design rules)",
+  "scope": "games",
+  "check": "scripts/check-checklist.mjs",
+  "status": "enforced",
+  "note": "how-to-play check."
+}

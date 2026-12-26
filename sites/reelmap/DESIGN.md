@@ -38,3 +38,6 @@ Stint Ultra Condensed for headings, the name and poster titles, tall and narrow 
 
 - Unpicked service cases are dark; picked ones are lit.
 - One watch button on a title page. Features and data: `README.md`.
+- The wall steps back behind Settings and How Reelmap works, where there is more to read.
+- Red frames and the search field end where the page's text does. On a phone the odd choice out takes a whole row.
+- Countries are named in full beside their flags, never by a two-letter code.

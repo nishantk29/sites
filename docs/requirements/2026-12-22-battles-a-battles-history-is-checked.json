@@ -1,0 +1,9 @@
+{
+  "id": "R-126",
+  "rule": "Battles: a battle's history is checked against its cited sources, and the page says where the sources or historians disagree",
+  "source": "owner ask 2026-12-21",
+  "scope": "sites/battles",
+  "check": "sites/battles/test/battle.test.mjs",
+  "status": "manual",
+  "note": "The test holds the numbers and turns of the battle; reading the sources is a person's job, recorded in sites/battles/NOTES.md"
+}

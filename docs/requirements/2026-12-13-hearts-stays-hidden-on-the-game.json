@@ -1,0 +1,9 @@
+{
+  "id": "R-077",
+  "rule": "Hearts stays hidden on the Game Night hub (visible:false) until the owner approves it",
+  "source": "owner ask 2026-12-13 (Hearts)",
+  "scope": "games/hearts",
+  "check": "games/hearts/test/shape.test.js",
+  "status": "enforced",
+  "note": ""
+}

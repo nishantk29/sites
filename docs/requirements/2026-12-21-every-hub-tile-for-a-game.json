@@ -1,0 +1,9 @@
+{
+  "id": "R-100",
+  "rule": "Every hub tile for a game that works offline says Works offline",
+  "source": "owner ask 2026-12-21",
+  "scope": "games/hub",
+  "check": "games/hub/test/filter.test.js",
+  "status": "enforced",
+  "note": ""
+}

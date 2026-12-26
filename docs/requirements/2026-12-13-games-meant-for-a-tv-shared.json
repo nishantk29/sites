@@ -1,0 +1,9 @@
+{
+  "id": "R-027",
+  "rule": "Games meant for a TV (shared screen) have a TV layout and were looked at on a TV-size screen",
+  "source": "owner ask 2026-12-13",
+  "scope": "games",
+  "check": null,
+  "status": "gap",
+  "note": "No TV viewport in any check and no list of which games are TV games. Needs the owner to name them first; then add a 1920x1080 case to smoke-browser."
+}

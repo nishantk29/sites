@@ -1,0 +1,9 @@
+{
+  "id": "R-031",
+  "rule": "Hidden games never reach the hub page; the prerender skips them",
+  "source": "owner ask 2026-12",
+  "scope": "games",
+  "check": "games/hub/test/design.test.js",
+  "status": "enforced",
+  "note": ""
+}
