@@ -61,3 +61,15 @@ test('docs/credits.md is generated from the current docs/credits.json', () => {
   const md = fs.readFileSync(path.join(root, 'docs', 'credits.md'), 'utf8');
   assert.equal(md, renderCredits(data), 'run node scripts/build-credits.mjs');
 });
+
+// Visitors read these on the homepage's credits page. Its browser test is not part of CI, so a file path got through; this one is.
+const shown = data.apps.flatMap((a) => [a.attribution, ...[...a.inspiredBy, ...a.reusedCode].flatMap((c) => [c.name, c.by, c.licence])].filter(Boolean).map((text) => ({ app: a.app, text })));
+
+test('credits a visitor reads are plain words: no repository paths, no file names', () => {
+  for (const { app, text } of shown) assert.doesNotMatch(text, /public\/|\.(?:md|css|mjs|json|html)\b/, `${app}: "${text}"`);
+});
+
+test('the homepage’s credits page is built from the current credits', () => {
+  const page = fs.readFileSync(path.join(root, 'sites/sites-hub/public/credits/index.html'), 'utf8').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+  for (const { app, text } of shown) if (app.startsWith('sites/')) assert.ok(page.includes(text), `${app}: "${text}" is missing; run npm run build in sites/sites-hub`);
+});
