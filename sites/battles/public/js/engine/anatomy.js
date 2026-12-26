@@ -62,8 +62,8 @@ export function anatomy(slots, mats) {
     const n = is.plain ? 8 : faces(18), ring = ([y, w, d, z, open]) => Array.from({ length: n + 1 }, (_, k) => { const a = -PI / 2 + open + (k / n) * (PI * 2 - open * 2); return [cos(a) * w, y, z + sin(a) * d]; }), R = rows.map(ring);
     for (let r = 0; r < R.length - 1; r++) for (let k = 0; k < n; k++) { const a = R[r][k], b = R[r][k + 1], c = R[r + 1][k + 1], d = R[r + 1][k], f = (p) => [p[0] * 6, (p[1] - 0.86) * 3, (p[2] - 0.01) * 6]; m.face(a, b, c, f(a), f(b), f(c), colour, H).face(a, c, d, f(a), f(c), f(d), colour, H); }
   }
-  // A horse, bare but for its bridle. `sock` is the dye of its legs below the knee.
-  function horse({ sock = 'horse' } = {}) {
+  // A horse, bare but for its bridle (or without one). `sock` is the dye of its legs below the knee.
+  function horse({ sock = 'horse', bridle = true } = {}) {
     const m = tool(), hide = (y, z) => [y * 100 - HY, -z * 100], HIDE = of('horse', 'hide'), SOCK = of(sock, 'hide'), MANE = of('mane', 'hair'), HOOF = of('black', 'leather'), N = B.neck, P = B.poll, n = is.plain ? 8 : faces(20);
     const at = (o) => (p) => { const [y, z] = hide(p[0], p[1]); return [0, y - o[1], z - o[2], p[2] * 100, (p[3] ?? p[2]) * 100]; }, inNeck = at(HORSE.neck), top = [0, HORSE.neck[1] + HORSE.poll[1], HORSE.neck[2] + HORSE.poll[2]], inHead = at(top);
     const hull = fewer([[0.83, 0.6, 0.03, 0.04], [0.82, 0.57, 0.1, 0.11], [0.815, 0.48, 0.155, 0.165], [0.805, 0.34, 0.178, 0.18], [0.785, 0.16, 0.168, 0.168], [0.765, -0.04, 0.17, 0.182], [0.765, -0.22, 0.165, 0.2], [0.79, -0.36, 0.148, 0.195], [0.82, -0.46, 0.11, 0.155], [0.84, -0.52, 0.05, 0.08]]);
@@ -73,6 +73,7 @@ export function anatomy(slots, mats) {
     small(() => { for (const s of [-1, 1]) {
       m.pipe([[1.29, -0.655, 0.018, 0.012], [1.335, -0.662, 0.02, 0.011], [1.39, -0.672, 0.002]].map(inHead).map(([, ...r], i) => [s * (3.4 + i * 1.1), ...r]), 6, HIDE, P);
       m.pipe([[s * 4.4, 0, 0, 1.4, 1.2], [s * 5.4, 0, 0, 0.9, 0.8]].map(([x, , , ...r]) => { const [, y, z] = inHead([1.235, -0.765, 0]); return [x, y, z, ...r]; }), 7, HOOF, P, { cap: true });
+      if (!bridle) continue;
       const h = (y, z, x, r = 0.65) => { const [, Y, Z] = inHead([y, z, 0]); return [s * x, Y, Z, r]; }; // bridle
       m.pipe([h(1.31, -0.645, 5), h(1.23, -0.72, 5.9), h(1.085, -0.88, 4.5)], 5, HOOF, P).pipe([h(1.15, -0.885, 0.1), h(1.125, -0.86, 4.5), h(1.07, -0.835, 0.1)], 5, HOOF, P).pipe([h(1.09, -0.89, 4.2, 1.2), h(1.09, -0.89, 5.6, 0.9)], 7, GOLD, P, { cap: true });
       for (let i = 0; i < 6; i++) { const u = i / 6, q = (i + 1) / 6; m.quad([s, -0.45, u], [s, 0.45, u], [s, 0.45, q], [s, -0.45, q], [s, 0.3, 0], HOOF, B.rein); }
