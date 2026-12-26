@@ -192,6 +192,8 @@ button:disabled{opacity:.5;cursor:default}
 .sheet::backdrop{background:rgba(15,14,12,.6)}
 .sheet-bar{display:flex;justify-content:flex-end;margin-bottom:var(--f-s3)}
 .sheet-bar .f-sheet__close{padding:0 var(--f-s3);font-size:var(--f-fs-small)}
+/* Safari keeps :hover on Close after its sheet shuts, so a closed sheet drops the hover shadow. */
+dialog:not([open]) #sheet-close{box-shadow:none}
 .sheet-bar--title{justify-content:space-between;align-items:center;gap:var(--f-s3)}
 .setting{padding:var(--f-s4) 0}
 .setting-label{font-size:var(--f-fs-body);font-weight:700;margin-bottom:var(--f-s2)}
