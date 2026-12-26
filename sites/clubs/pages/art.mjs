@@ -75,3 +75,38 @@ export const map = `<svg class="map" viewBox="0 0 640 520" role="img" aria-label
 <text x="626" y="468" text-anchor="end" class="m-name">Plumstead</text><text x="626" y="504" text-anchor="end" class="m-note">Arsenal to 1913</text>
 <text x="20" y="440" class="m-note">River Thames</text>
 </svg>`;
+
+
+// Stamford Bridge as it opened in 1905: the long stand with the gable Archibald Leitch liked, the earth bank heaped
+// up behind, and the running track that was there first.
+const crowd = (x, y, cols, rows, dx, dy) => many(rows, (r) => many(cols, (c) => `<circle cx="${x + c * dx + (r % 2) * (dx / 2)}" cy="${y + r * dy}" r="4.5" class="c-head${(c * 7 + r * 3) % 5 === 0 ? ' c-head--blue' : ''}"/>`));
+const blueFlag = (x, y) => `<path d="M${x} ${y}v-56" class="c-pole"/><path d="M${x + 2} ${y - 55}l40 10-40 12z" class="c-blue"/>`;
+const hurdle = (x) => `<path d="M${x} 522v-30h34v30" class="c-hurdle"/>`;
+
+export function bridge(label) {
+  return `<svg class="stand" viewBox="0 40 1200 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
+${rect(-2400, -1000, 6000, 1600, 'c-sky')}
+<path d="M-2400 440H20C150 300 250 250 420 262S700 330 760 440H3600v70H-2400z" class="c-bank"/>
+${crowd(130, 356, 26, 4, 22, 20)}
+${blueFlag(330, 268)}${blueFlag(120, 330)}
+${rect(560, 232, 580, 24, 'c-roof')}
+<path d="M560 232 590 190h520l30 42z" class="c-roof2"/>
+<path d="M770 192 850 116l80 76z" class="c-roof"/>
+<path d="M794 184 850 132l56 52z" class="c-wall"/>
+${blueFlag(850, 120)}
+${rect(560, 256, 580, 184, 'c-wall')}
+${crowd(578, 312, 24, 5, 23, 24)}
+${many(9, (i) => rect(566 + i * 70.5, 256, 8, 184, 'c-post'))}
+${rect(560, 256, 580, 8, 'c-post')}
+${rect(696, 266, 308, 34, 'c-sign')}
+<text x="850" y="291" text-anchor="middle" class="c-name" textLength="276" lengthAdjust="spacingAndGlyphs">STAMFORD BRIDGE</text>
+${rect(-2400, 440, 6000, 8, 'c-post')}
+${rect(-2400, 448, 6000, 82, 'c-track')}
+${rect(-2400, 476, 6000, 3, 'c-line')}${rect(-2400, 504, 6000, 3, 'c-line')}
+${hurdle(360)}${hurdle(760)}${hurdle(1010)}
+${rect(-2400, 530, 6000, 40, 'c-grass')}
+${many(30, (i) => rect(-2400 + i * 200, 530, 100, 40, 'c-grass2'))}
+${rect(-2400, 530, 6000, 4, 'c-line')}
+<circle cx="180" cy="526" r="16" class="c-ball"/><path d="M164 526h32M180 510v32" class="c-seam"/>
+</svg>`;
+}

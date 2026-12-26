@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import home from './pages/home.mjs';
 import arsenal from './pages/arsenal.mjs';
 import spurs from './pages/spurs.mjs';
+import chelsea from './pages/chelsea.mjs';
 import help from './pages/help.mjs';
 
 const theme = readFileSync(new URL('../battles/public/help/index.html', import.meta.url), 'utf8')
@@ -24,9 +25,9 @@ export const tidy = (html) => html.replace(/>([^<]+)</g, (_, words) => `>${words
   .replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”').replace(/'/g, '’')
   .replace(/\b\d+-\d+\b/g, '<span class="nb">$&</span>')}<`);
 
-export const PAGES = [home, arsenal, spurs, help, missing].map((page) => ({ ...page, main: tidy(page.main) }));
+export const PAGES = [home, arsenal, spurs, chelsea, help, missing].map((page) => ({ ...page, main: tidy(page.main) }));
 
-export function render({ file, path, title, description, main, script, textpage }) {
+export function render({ file, path, title, description, main, script, textpage, theme: club }) {
   const header = { name: 'Football History', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };
   if (path === '/' || path === '/help/') header.current = path;
   return `<!doctype html>
@@ -48,7 +49,7 @@ ${theme}
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/site.css">
 </head>
-<body>
+<body${club ? ` class="club-${club}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 <!-- nk-header ${JSON.stringify(header)} --><!-- /nk-header -->
 <main id="main"${textpage ? ' class="nk-textpage"' : ''}>

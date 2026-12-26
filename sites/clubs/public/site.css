@@ -1,6 +1,7 @@
 /* Football History. Highbury's colours: the red, a white stone front, bronze, the green of the pitch. Headings in Limelight,
    an Art Deco face; text in Figtree. */
 @font-face { font-family: "Limelight"; src: url("/fonts/limelight-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Abril Fatface"; src: url("/fonts/abril-fatface-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-700.woff2") format("woff2"); font-weight: 700 900; font-display: block; }
 
@@ -94,6 +95,7 @@ th, td { text-align: left; vertical-align: baseline; padding: var(--s2) var(--s3
 .cabinet th, .cabinet td { font-size: var(--nk-fs-small); padding-right: var(--s2); }
 .cabinet th { white-space: nowrap; }
 .cabinet th:last-child, .cabinet td:last-child { padding-right: 0; }
+.cabinet thead .key { display: block; margin: 0 0 var(--s1); }
 .versus td { font-family: var(--font-display); font-size: var(--nk-fs-h2); }
 
 .run { display: grid; gap: var(--s2); }
@@ -122,7 +124,7 @@ th, td { text-align: left; vertical-align: baseline; padding: var(--s2) var(--s3
 .score div { display: flex; flex-direction: column-reverse; border-top: 4px solid #fff; padding-top: var(--s2); }
 .score dt { font-weight: 700; font-size: var(--nk-fs-small); }
 .score dd { font-family: var(--font-display); font-size: var(--nk-fs-display); line-height: var(--nk-lh-display); }
-.band--score + .story .chapter:first-child { border-top: 0; }
+.band--score + .story .chapter:first-child, .scene + .story .chapter:first-child, .hero + .story .chapter:first-child { border-top: 0; }
 
 .sources { padding-top: var(--section-gap); }
 .sources ul { padding: 0; margin: var(--s3) 0 var(--s5); max-width: 40rem; }
@@ -135,3 +137,21 @@ caption { text-wrap: balance; }
 @media (max-width: 29.99rem) { .hero__do .nk-btn { flex: 1 1 auto; padding-inline: var(--s2); } }
 /* A small phone: the title stays on one line and the first button stays on the first screen. */
 @media (max-width: 29.99rem) and (max-height: 40rem) { .hero__say { padding-top: var(--s4); padding-bottom: var(--s3); } .hero__say h1 { font-size: var(--nk-fs-h1); } .section-name { font-size: var(--nk-fs-h3); } }
+
+/* Chelsea: Stamford Bridge in 1905. Royal blue, a brick stand, the cinder track, an Edwardian poster face. */
+.club-chelsea {
+  --font-display: "Abril Fatface", Georgia, serif;
+  --accent: #0b3d91; --accent-ink: #ffffff; --link: #0b3d91; --red: #0b3d91; --on-red: #ffffff;
+  --sky: #a9cbe6; --bank: #4d6b3c; --wall: #8c4a32; --roof: #24324f; --roof-2: #35476b; --post: #efe6d2; --track: #a8603c; --grass: #2e7d43; --grass-2: #276d3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .club-chelsea { --accent: #8fb4ff; --accent-ink: #0d1426; --link: #a6c3ff; --red: #0b3d91;
+    --sky: #0c1330; --bank: #27381f; --wall: #5c3122; --roof: #131b2e; --roof-2: #202b45; --post: #bdb4a0; --track: #6e3f27; --grass: #1f5a30; --grass-2: #1a4e29; }
+}
+:root[data-theme="dark"] .club-chelsea { --accent: #8fb4ff; --accent-ink: #0d1426; --link: #a6c3ff; --red: #0b3d91;
+  --sky: #0c1330; --bank: #27381f; --wall: #5c3122; --roof: #131b2e; --roof-2: #202b45; --post: #bdb4a0; --track: #6e3f27; --grass: #1f5a30; --grass-2: #1a4e29; }
+.c-sky { fill: var(--sky); } .c-bank { fill: var(--bank); } .c-wall { fill: var(--wall); } .c-roof { fill: var(--roof); } .c-roof2 { fill: var(--roof-2); }
+.c-post { fill: var(--post); } .c-track { fill: var(--track); } .c-grass { fill: var(--grass); } .c-grass2 { fill: var(--grass-2); } .c-line { fill: #fff; }
+.c-head { fill: #f0d9bd; } .c-head--blue { fill: #4f83e0; } .c-blue { fill: #1d5fd1; stroke: #fff; stroke-width: 2; } .c-pole { stroke: #efe6d2; stroke-width: 4; }
+.c-sign { fill: #0b3d91; stroke: #efe6d2; stroke-width: 3; } .c-name { fill: #fff; font: 400 var(--nk-fs-h2) var(--font-display); }
+.c-hurdle { fill: none; stroke: #fff; stroke-width: 5; } .c-ball { fill: #9a5427; stroke: #1d1416; stroke-width: 3; } .c-seam { stroke: #1d1416; stroke-width: 2; }
