@@ -178,7 +178,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   };
 
   // Only what can be seen is drawn: at rest one thing, on the way two. Its neighbour's shadow would otherwise reach in at the edge.
-  const cast = () => items.forEach((o, n) => { const on = Math.abs(n - at) < 0.98; if (o.turn.visible !== on) { o.turn.visible = on; relight(); } });
+  const cast = () => items.forEach((o, n) => { const on = Math.abs(n - at) < 0.98; if (o.turn.visible !== on) { o.turn.visible = on; if (!o.thing.flat) relight(); } });
 
   let playing = null; // the thing whose own picture is moving
   let at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
@@ -218,7 +218,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
       pace(gap, moving && !held, now);
       // at rest, the pictures on either side are built, so that arriving at one does not stop the page
       calm = target === at && Math.abs(at - i) < 0.01 && !drag ? calm + dt : 0;
-      if (calm > 0.5) { calm = 0; for (const n of [i + 1, i - 1, i + 2]) if (items[n]?.thing.ready?.()) break; }
+      if (calm > 0.5) { calm = 0; for (const n of [i + 1, i - 1]) if (items[n]?.thing.ready?.()) break; }
       if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.id; theme(); dirty = true; } }
     } else if (playing) { playing.thing.play?.(false); playing = null; }
     requestAnimationFrame(tick);
