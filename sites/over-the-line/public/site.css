@@ -254,3 +254,5 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
   .games__said{grid-column:2;grid-row:1/span 2}
 }
 #shock{display:grid;grid-template-columns:auto auto auto;justify-content:start}
+#shock b{white-space:nowrap}
+@media (max-width:399px){#shock{gap:var(--s3);font-size:var(--fs-body)}}
