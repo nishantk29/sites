@@ -11,8 +11,15 @@ const DATA = {
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
-// keep "42 St" on one line
-const whole = (name) => esc(name).replace(/ (St|Sq)$/, '&nbsp;$1');
+// keep "42 St", "Times Sq" and "Penn Station" on one line
+export const whole = (name) => esc(name).replace(/ (St|Sq)(?=$|-)/g, '&nbsp;$1').replace('Penn Station', 'Penn&nbsp;Station');
+
+const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
+/** Line breaks in a paragraph: a date or a sum stays whole, and the last line has at least two words. Takes text or HTML. */
+export const unbroken = (html) => html
+  .replace(new RegExp(`(${MONTHS}) (\\d{1,2})\\b`, 'g'), '$1&nbsp;$2')
+  .replace(/(\$[\d.,]+) (million|billion)/g, '$1&nbsp;$2')
+  .replace(/([^\s<>]+) ([^\s<>]+)$/, (m, a, b) => (a.length + b.length < 20 ? `${a}&nbsp;${b}` : m));
 
 // The sign takes the colour of the station's first line, darkened where white letters need it.
 const TILE = { 1: '#b3261e', 2: '#b3261e', 3: '#b3261e', 4: '#14532f', 5: '#14532f', 6: '#14532f', 7: '#7a2a80', A: '#0a3d91', C: '#0a3d91', E: '#0a3d91', B: '#9c4200', D: '#9c4200', F: '#9c4200', M: '#9c4200', G: '#3b6b1c', J: '#6b4423', Z: '#6b4423', L: '#4f5a64', N: '#705300', Q: '#705300', R: '#705300', W: '#705300', S: '#4f5a64', SIR: '#0a3d91', PATH: '#0a3d91', LIRR: '#14532f' };
@@ -83,7 +90,7 @@ const paint = (html) => html.replace(/data-bg="([0-9A-Fa-f]{6})" data-fg="([0-9A
 export function stationBody(s, { routes, checked }) {
   const bullets = s.system ? `<b>${s.system === 'PATH' ? 'PATH' : 'Long Island Rail Road'}</b>` : s.routes.map((r) => bulletLink('subway', r, routes[r], undefined, `${routes[r]?.short || r} train`)).join('');
   const story = s.story?.length
-    ? `<div class="story">${s.story.map(([h, p]) => `<section><h2>${esc(h)}</h2><p>${esc(p)}</p></section>`).join('\n')}</div>`
+    ? `<div class="story">${s.story.map(([h, p]) => `<section><h2>${esc(h)}</h2><p>${unbroken(esc(p))}</p></section>`).join('\n')}</div>`
     : '<p class="note no-story">This stop’s story isn’t written yet. One goes up only when good sources back it.</p>';
   return `<div class="sign" style="--tile:${tileOf(s)}"><h1>${whole(s.name)}</h1></div>
 <div class="stop-lines">${paint(bullets)}<span>${esc(s.borough)}</span></div>

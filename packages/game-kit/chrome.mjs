@@ -106,7 +106,9 @@ ${fill(`<!-- gk-header ${hj} --><!-- /gk-header -->`)}
   <h1>Credits</h1>
   ${inspired ? `<section class="f-textpage__section"><h2>Inspired by</h2><ul>${inspired}</ul></section>` : ''}
   <section class="f-textpage__section"><h2>Code and fonts used</h2><ul>${reused}</ul></section>
+  <section class="f-textpage__section" id="this-copy" hidden><h2>This copy of the game</h2></section>
 </main>
+<script type="module" src="/js/trace.js"></script>
 ${fill(`<!-- gk-footer ${table ? '{"sites":true}' : '{}'} --><!-- /gk-footer -->`)}
 </body>
 </html>

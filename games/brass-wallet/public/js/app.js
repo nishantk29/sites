@@ -18,7 +18,8 @@ const PREFS = ['fx', 'buzz', 'awake']; // no timers here, so no sound setting
 const $app = document.getElementById('app');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // Host's note under the wallet about seats on other phones: "Cal plays on their own phone." / "Cal, Dee and Eve play on their own phones."
-const remoteNote = (names) => `<p class="xs tint">${names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names[0]} ${names.length === 1 ? 'plays on their own phone. Tap their name' : 'play on their own phones. Tap their names'} to see or fix their wallet.</p>`;
+const names = (list) => list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list.at(-1) : list[0];
+const remoteNote = (list) => `<p class="xs tint">${names(list)} ${list.length === 1 ? 'plays on their own phone. Tap their name' : 'play on their own phones. Tap their names'} to see or fix their wallet.</p>`;
 const store = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
@@ -386,7 +387,7 @@ function coinsHtml(v, s) {
   const links = v.era === 'canal'
     ? c('cu', '£' + R.CANAL_COST, 'Canal link', 'spend', `data-amount="${R.CANAL_COST}" data-kind="canal"`)
     : c('cu', '£' + R.RAIL_COST, 'Rail link', 'spend', `data-amount="${R.RAIL_COST}" data-kind="rail"`) + c('cu', '£' + R.DOUBLE_RAIL_COST, 'Two rail links', 'spend', `data-amount="${R.DOUBLE_RAIL_COST}" data-kind="rail2"`);
-  return `<div class="coins">${links}${c('cu', '£…', 'Other cost', 'other')}${c('', '+' + R.LOAN_AMOUNT, 'Take a loan', 'loan')}${c('', '+' + R.MERCHANT_BONUS_MONEY, 'Warrington bonus', 'merchant')}</div>
+  return `<div class="coins">${links}${c('cu', '£?', 'Other cost', 'other')}${c('', '+' + R.LOAN_AMOUNT, 'Take a loan', 'loan')}${c('', '+' + R.MERCHANT_BONUS_MONEY, 'Warrington bonus', 'merchant')}</div>
 <div class="quick"><button class="quick__b" data-act="incomeSheet" data-seat="${s.id}">${icon('up', 'sm')}Change income</button><button class="quick__b" data-act="vpSheet" data-seat="${s.id}">${icon('star', 'sm')}Add VP</button><button class="quick__b quick__b--wide" data-act="oxford" data-seat="${s.id}">${icon('up', 'sm')}Oxford bonus: income +${R.MERCHANT_BONUS_SPACES} spaces</button></div>`;
 }
 function logRows(v, filterId, limit) {
@@ -419,9 +420,9 @@ function walletScreen(v) {
   if (ctl && v.phase === 'turns') {
     const waiting = v.seats.filter((x) => !x.done && x.id !== s.id);
     dockHtml = s.done
-      ? `<p class="why" id="why">${esc(s.name)} ended their turn. ${waiting.length ? 'Waiting for ' + waiting.map((x) => esc(x.name)).join(', ') + '.' : ''} ${m.host ? '<button class="link" data-act="endRound">End the round now</button>' : ''}</p><button class="f-btn f-btn--primary" disabled aria-describedby="why">Turn ended</button>`
+      ? `<p class="why" id="why">${esc(s.name)} ended their turn. ${waiting.length ? 'Waiting for ' + esc(names(waiting.map((x) => x.name))) + '.' : ''}</p>${m.host ? '<p class="why"><button class="link" data-act="endRound">End the round now</button></p>' : ''}<button class="f-btn f-btn--primary" disabled aria-describedby="why">Turn ended</button>`
       : `<button class="f-btn f-btn--primary" data-act="endTurn" data-seat="${s.id}">${own ? 'End my turn' : `End ${esc(s.name)}’s turn`}</button>`;
-  } else if (m.host && v.phase === 'turns') dockHtml = `<p class="why">${esc(s.name)} ends their turn on their own phone. <button class="link" data-act="endRound">End the round now</button></p>`;
+  } else if (m.host && v.phase === 'turns') dockHtml = `<p class="why">${esc(s.name)} ends their turn on their own phone.</p><p class="why"><button class="link" data-act="endRound">End the round now</button></p>`;
   return `${head}${chips}${panes(`<section class="purse" style="--c:${colourCss(s)}">${rowLabel}<p class="bal" data-bal="${s.id}" data-n="${s.money}" aria-label="Money ${money(s.money)}">${money(s.money)}</p>${stats}</section>${below}`, `${hostLinks}${ledger}${m.host && v.seats.some((x) => x.where === 'remote') ? remoteNote(v.seats.filter((x) => x.where === 'remote').map((x) => esc(x.name))) : ''}`)}${tableDock(dockHtml)}`;
 }
 

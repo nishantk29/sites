@@ -144,7 +144,7 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
 
 /* Rows: search results and a brand's models. The whole row is the link. */
 .rows,.docs,.links{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"name name name go" "kind docs from go";column-gap:var(--s3);row-gap:var(--s1);align-items:center;min-height:var(--control-h);padding:var(--s3) 0;color:var(--ink);text-decoration:none;transition:background-color var(--press) ease-out}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name name go" "kind kind go" "docs from go";column-gap:var(--s3);row-gap:var(--s1);align-items:center;min-height:var(--control-h);padding:var(--s3) 0;color:var(--ink);text-decoration:none;transition:background-color var(--press) ease-out}
 .row:hover{background:var(--bg-alt);text-decoration:none}
 .row__name{grid-area:name;font-weight:var(--w-strong);font-size:var(--fs-lead);overflow-wrap:anywhere}
 .row__kind,.row__docs,.row__from{color:var(--ink-3);font-size:var(--fs-sub)}

@@ -109,7 +109,7 @@ function citer(sources) {
 <p class="up-checked">Checked <time datetime="${esc(checked)}">${esc(formatDate(checked))}</time>. An AI wrote this page from these sources.</p>
 <ol class="up-sources">${order.map((id, i) => {
     const s = sources[id];
-    return `<li id="src-${i + 1}"><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a>${esc(s.publisher)}${s.date ? `, ${esc(formatDate(s.date))}` : ''}</li>`;
+    return `<li id="src-${i + 1}"><a href="${esc(s.url)}" rel="noopener"><span>${esc(s.title)}</span> <small>${esc(s.publisher)}${s.date ? `, ${esc(formatDate(s.date))}` : ''}</small></a></li>`;
   }).join('')}</ol></div></section>`;
   return { mark, list };
 }

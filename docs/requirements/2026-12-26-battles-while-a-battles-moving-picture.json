@@ -1,0 +1,8 @@
+{
+  "rule": "Battles: while a battle's moving picture loads, its own first frame stands in its place as a still, and the names wait for the picture. Never an empty box.",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/battles/test/loading.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

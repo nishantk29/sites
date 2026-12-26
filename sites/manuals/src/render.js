@@ -119,7 +119,7 @@ const art = (slug) => ink(slug, 'art');
 
 // The device types, each with its object. `types` is directory.typeSummary: manuals per type, catalog and library together.
 function typePlate(types) {
-  const tiles = GROUPS.filter((g) => g.slug !== 'other' && types.get(g.slug)?.count).map((g) => `<li><a href="/t/${g.slug}">${art(g.drawing)}<span class="types__name">${g.name}</span><span class="count">${manuals(types.get(g.slug).count)}</span></a></li>`).join('');
+  const tiles = GROUPS.filter((g) => g.slug !== 'other' && types.get(g.slug)?.count).map((g) => `<li><a href="/t/${g.slug}">${art(g.drawing)}<span class="types__name">${g.name.replace(' and ', ' and&nbsp;')}</span><span class="count">${manuals(types.get(g.slug).count)}</span></a></li>`).join('');
   // What we could not sort yet comes last and small: a plain line, not a picture.
   const rest = types.get('other')?.count;
   return `<ul class="types">${tiles}</ul>${rest ? `<p class="sub"><a href="/t/other">Not sorted yet</a>: ${manuals(rest)} that do not fit a group above. Search finds them too.</p>` : ''}`;
@@ -303,7 +303,7 @@ export function model(entry) {
   const first = primaryDoc(entry);
   const items = entry.docs.map((d) => docItem(entry, d, d === first)).join('');
   const support = entry.supportUrl
-    ? `<p class="support"><a href="${esc(entry.supportUrl)}" rel="noopener noreferrer"><span>${esc(entry.brand)} support page for ${esc(entry.model)}</span>${ARROW}</a></p>`
+    ? `<p class="support"><a href="${esc(entry.supportUrl)}" rel="noopener noreferrer"><span>${esc(entry.brand)} support page ${entry.model.length < 20 ? 'for&nbsp;' : 'for '}${esc(entry.model)}</span>${ARROW}</a></p>`
     : '';
   const group = groupOf(entry);
   const how = howFor(entry.category);

@@ -14,6 +14,7 @@ page({
 <div class="theatre">
 <div class="title"><h1>First Panipat</h1><p>April 1526, north of Delhi, India. The strategy: surround them.</p></div>
 <div class="stage" id="stage">
+  <picture><source media="(max-width: 599px)" srcset="/openings/panipat-small.webp"><img class="stage__still" src="/openings/panipat.webp" alt="" fetchpriority="high"></picture>
   <canvas id="field" tabindex="0" role="img" aria-label="A painted battlefield on a flat plain, seen from among the riders. Horsemen, foot soldiers and elephants in bright coats meet at a wall of carts. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
   <div id="labels" aria-hidden="true"></div>
   <p class="flat-note">This browser cannot draw the moving painting. The battle is still told here, step by step.</p>
