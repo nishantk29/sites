@@ -27,7 +27,7 @@ Yellow (`#ffd21f`) fills the second object in a pair, which is the trouble itsel
 
 - Near-black pen drawings filled white, straight on the blue. In dark, the pen is the blue.
 - One brush, wider on the way down than across, never quite steady. The small signs on the drawn phone's screen are plain, as a phone's are.
-- One big object per problem, found without reading. Hands have different skin tones across the fixes.
+- One big object per problem, found without reading. In a grid each starts at the edge of its name, stands on one line and is as tall as the next. An arrow at the end of the row says that it can be tapped. Hands have different skin tones across the fixes.
 
 ## What to avoid
 
@@ -45,7 +45,7 @@ Yellow (`#ffd21f`) fills the second object in a pair, which is the trouble itsel
 - What else a country page says (scam reports, phone companies, AI apps) comes from `local.js`. A gap is said out loud, never filled by a guess.
 - In the dark, a lesson's picture stands on its own blue (`#0f3a5c`), so a hand comes in from an edge that can be seen.
 - Letter sizes are in rem, so they grow with the size chosen in the browser; px only caps a heading.
-- The front page asks one question, shows the most asked problems, then the subjects as a plain list, so the two parts don't look alike.
+- The front page asks one question, shows the most asked problems, then the subjects as a plain list, so the two parts don't look alike. On a phone the picture at the top is short, with the whole hand in view, so that the questions come soon.
 - The picture leads. The sentence under it says the same thing, and can be read aloud.
 - The moving picture plays twice, then rests on the frame that shows the tap. Reduced motion shows that frame only. Pause and replay sit on the picture.
 - The film button, the read-aloud button and the Back and Next buttons keep their places on every step.
