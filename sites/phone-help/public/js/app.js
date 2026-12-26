@@ -47,7 +47,7 @@ function glass(fix) {
 }
 // No word alone on the last line, and no number split in two. The last two words are tied together, and mend() unties them where the column is too narrow for both.
 const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html.split(/(\[\[.+?\]\]|&\w+;)/).map((x, i) => (i % 2 ? x : phrases(x, lang) + (/[\p{L}\p{N}、。]$/u.test(x) ? '\u200b' : ''))).join('') : /[\u0e01-\u0e5b]/.test(html) ? thai(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : BURMESE.test(html) ? kept(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S)[ \u00a0]([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>')); // Chinese and Japanese have no spaces: phrases.js. Thai has them only between phrases, and the browser knows its words; Burmese the same, but there the browser needs help
-const head = (s) => tie(esc(s));
+const head = (s) => tie(esc(s)).replace(/Wi-Fi/g, 'Wi\u2060-\u2060Fi'); // never broken at its hyphen
 const prose = (s) => (/[\u3040-\u9fff\u1000-\u109f\u0e01-\u0e5b]/.test(s) ? head(s) : esc(s)); // a line of running text: only languages without spaces need help to break between words
 function mend() {
   const ties = [...main.querySelectorAll('.tie, .untied')];
@@ -94,10 +94,10 @@ function say(near, text) { let p = main.querySelector('.told'); if (!p) { p = do
 const LOOK = { ...FIXES, ask: ASK };
 // An answer for one country only is left out when the visitor has said they are in the other.
 const suits = (id) => !FIXES[id]?.only || !country || FIXES[id].only === country;
-const pic = (id) => `<a class="pic" href="#${id}"><span class="art">${tile(id)}</span><span class="name">${head(t(`${id}.name`))}${FIXES[id]?.only ? `<small>${esc(t(`only.${FIXES[id].only}`))}</small>` : ''}</span></a>`;
+const pic = (id) => `<a class="pic" href="#${id}"><span class="art">${tile(id)}${NEXT}</span><span class="name">${head(t(`${id}.name`))}${FIXES[id]?.only ? `<small>${esc(t(`only.${FIXES[id].only}`))}</small>` : ''}</span></a>`;
 const wall = (ids, few) => `<div class="wall wrap${few ? ' few' : ''}">${ids.filter(suits).map(pic).join('')}</div>`;
-const subject = (g) => `<a class="subject" href="#${g}"><span class="art">${tile(g, true)}</span><span class="name">${head(t(`group.${g}`))}<small>${esc(t('top.count', { n: GROUPS[g].filter(suits).length }))}</small></span></a>`;
-const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${head(t('top.topics'))}</h2><div class="subjects wrap">${Object.keys(GROUPS).map(subject).join('')}<a class="subject" href="#ask"><span class="art">${tile('ask', true)}</span><span class="name">${head(t('ask.name'))}</span></a></div></section>`;
+const subject = (g) => `<a class="subject" href="#${g}"><span class="art">${tile(g, true)}</span><span class="name">${head(t(`group.${g}`))}<small>${esc(t('top.count', { n: GROUPS[g].filter(suits).length }))}</small></span>${NEXT}</a>`;
+const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${head(t('top.topics'))}</h2><div class="subjects wrap">${Object.keys(GROUPS).map(subject).join('')}<a class="subject" href="#ask"><span class="art">${tile('ask', true)}</span><span class="name">${head(t('ask.name'))}</span>${NEXT}</a></div></section>`;
 const walls = () => `<section class="set"><h2>${head(t('top.most'))}</h2>${wall(TOP)}</section>${subjects()}`;
 // Emergency numbers, bank rules and government papers differ by country. The rest of the site does not.
 const LOCAL = ['scams', 'mail'];
@@ -121,7 +121,9 @@ function home() {
       <p class="quiet">${prose(t(FAR ? 'search.sent' : 'search.private'))}</p></div>
     <div class="stage hero"></div></div></div><div id="found" aria-live="polite">${walls()}</div>${translated('wrap')}`;
   // The words on this phone are too small, and a finger makes them big: what the whole site is for, in one picture.
-  film = play(main.querySelector('.hero'), { on: ['letters', { title: ' ' }], do: 'grow', tall: 650 }, FIXES.text, { ...glass('text'), big: 40 }, { still: still.matches });
+  // On a narrow screen the slider sits high, so that the whole hand is seen above the questions and more of them fit.
+  const low = innerWidth < 740;
+  film = play(main.querySelector('.hero'), { on: ['letters', { title: ' ', y: low ? 262 : 330 }], do: 'grow', ...(low ? { tall: 430, y: 181 } : { tall: 650 }) }, FIXES.text, { ...glass('text'), big: 40 }, { still: still.matches });
   const form = main.querySelector('form'), q = form.querySelector('#q'), clear = form.querySelector('.clear'), go = form.querySelector('.go'), mic = form.querySelector('.mic');
   let timer; const shape = () => { clear.hidden = !q.value; go.hidden = !q.value; mic.hidden = !!q.value; };
   mic.style.display = ''; const vis = () => { shape(); mic.style.display = q.value ? 'none' : ''; go.style.display = q.value ? '' : 'none'; }; vis();
@@ -354,6 +356,11 @@ async function speak(code) {
   if (lang === 'lo') words = JSON.parse(lao(JSON.stringify(words)));
   if (lang === 'ka') words = JSON.parse(JSON.stringify(words).replace(/-(?=[ა-ჰ])/g, '-\u2060')); // Google-ის stays in one piece
   root.lang = lang; root.dir = L().dir;
+  // The shared bar is written in English: its own words follow the page.
+  const bar = { '.nk-nav-btn__word': 'nav.menu', '.nk-nav__home span': 'nav.home', '.nk-nav a[href="#about"] span': 'help.title' };
+  for (const [where, key] of Object.entries(bar)) { const e = document.querySelector(where); if (e) { e.dataset.en ??= e.textContent; e.textContent = lang === 'en' ? e.dataset.en : t(key); } }
+  const menu = document.querySelector('.nk-nav-btn'), about = document.querySelector('.nk-nav a[href="#about"]');
+  if (menu) menu.ariaLabel = menu.title = t('nav.menu'); if (about) about.ariaLabel = about.title = t('help.title');
   said({ code: lang, name: L().name, language: t('place.language'), search: t('place.search'), close: t('place.close') });
 }
 // The phone in the hand, when the browser says; Android first otherwise.
