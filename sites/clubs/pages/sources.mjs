@@ -57,6 +57,20 @@ const S = {
   lfcKlopp: ['Liverpool: Jürgen Klopp', 'https://www.liverpoolfc.com/juergen-klopp-2015-2024'],
   lfcSlot: ['Liverpool: Arne Slot', 'https://www.liverpoolfc.com/history/past-managers/arne-slot-2024-2026'],
   lfcIraola: ['Liverpool: Andoni Iraola appointed', 'https://www.liverpoolfc.com/news/liverpool-fc-appoint-andoni-iraola-new-head-coach'],
+  mcfcHistory: ['Manchester City: honours and history', 'https://www.mancity.com/club/manchester-city-history'],
+  mcfcNames: ['Premier League: the history of each club’s name', 'https://www.premierleague.com/en/news/4592046/what-is-the-history-behind-every-premier-league-clubs-name2'],
+  mcfcMeredith: ['Manchester City: the 1904 FA Cup', 'https://www.mancity.com/news/first-team/first-team-news/2019/april/city-fa-cup-first-win-1904'],
+  mcfcRecord: ['Manchester City: the record crowd of 1934', 'https://www.mancity.com/features/1934'],
+  cityHistory: ['Wikipedia: history of Manchester City', 'https://en.wikipedia.org/wiki/History_of_Manchester_City_F.C.'],
+  nfmTrautmann: ['National Football Museum: Trautmann’s final', 'https://nationalfootballmuseum.com/stories/fa-cup-trautmann'],
+  mcfcHonours: ['Manchester City: team honours', 'https://www.mancity.com/club/honours/team'],
+  mcfcPlayoff: ['Manchester City: the 1999 play-off final', 'https://www.mancity.com/news/first-team/first-team-news/2016/february/city-at-wembley-7-famous-wins-1999-play-off-final'],
+  guardianDickov: ['The Guardian: Dickov and the 1999 play-off', 'https://www.theguardian.com/football/2019/may/29/paul-dickov-manchester-city-1999-play-off-final-gillingham'],
+  mcfcGuardiola: ['Manchester City: Guardiola’s records', 'https://www.mancity.com/news/mens/pep-guardiola-manchester-city-stats-records-63915079'],
+  mcfcLeagueCup: ['Manchester City: nine League Cups', 'https://www.mancity.com/news/mens/league-cup-victories-city-history-63909545'],
+  plDecision: ['Premier League: the commission’s full decision', 'https://www.premierleague.com/en/news/4787008/independent-commissions-full-decision-on-manchester-city-6-december-2026'],
+  bbcAppeal: ['BBC: City’s appeal hearing ends', 'https://www.bbc.co.uk/sport/football/articles/cwlyyn435g1xo'],
+  maresca: ['Manchester City Core: Enzo Maresca', 'https://www.mancitycore.com/who-is-man-city-manager-enzo-maresca'],
 };
 
 export function sources(keys) {

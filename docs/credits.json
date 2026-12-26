@@ -1366,6 +1366,15 @@
      ]
     },
     {
+     "name": "Yeseva One (typeface for Manchester City headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/yeseva-one",
+     "files": [
+      "public/fonts/yeseva-one-400.woff2",
+      "public/fonts/yeseva-one-OFL.txt"
+     ]
+    },
+    {
      "name": "Geist (typeface, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",

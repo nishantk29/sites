@@ -12,5 +12,5 @@ export default {
 <div class="scene">${facade('An Art Deco stadium front lettered Arsenal Stadium, with floodlights behind it')}<div class="scene__gun">${cannon}</div></div>
 <div class="hero__do"><a class="nk-btn nk-btn--primary" href="/arsenal/">The Arsenal story</a><a class="nk-btn nk-btn--secondary" href="/arsenal/spurs/">Why hate the Spurs?</a></div>
 </div>
-<section class="band band--clubs"><div class="wrap-in"><h2>Clubs: Chelsea</h2><p>The ground that went looking for a team.</p><a class="nk-btn nk-btn--secondary" href="/chelsea/">The Chelsea story</a><h2>Clubs: Liverpool</h2><p>The club made to fill an empty ground.</p><a class="nk-btn nk-btn--secondary" href="/liverpool/">The Liverpool story</a></div></section>`,
+<section class="band band--clubs"><div class="wrap-in"><h2>Clubs: Chelsea</h2><p>The ground that went looking for a team.</p><a class="nk-btn nk-btn--secondary" href="/chelsea/">The Chelsea story</a><h2>Clubs: Liverpool</h2><p>The club made to fill an empty ground.</p><a class="nk-btn nk-btn--secondary" href="/liverpool/">The Liverpool story</a><h2>Clubs: Manchester City</h2><p>A church team that took the city's name.</p><a class="nk-btn nk-btn--secondary" href="/manchester-city/">The City story</a></div></section>`,
 };

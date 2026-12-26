@@ -3,6 +3,7 @@
 @font-face { font-family: "Limelight"; src: url("/fonts/limelight-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Abril Fatface"; src: url("/fonts/abril-fatface-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Alfa Slab One"; src: url("/fonts/alfa-slab-one-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Yeseva One"; src: url("/fonts/yeseva-one-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-700.woff2") format("woff2"); font-weight: 700 900; font-display: block; }
 
@@ -174,3 +175,21 @@ caption { text-wrap: balance; }
 .k-mast { stroke: var(--spar); stroke-width: 10; fill: none; } .k-stay { stroke: var(--spar); stroke-width: 2; fill: none; } .k-grass { fill: var(--turf); } .k-grass2 { fill: var(--turf-2); } .k-line { fill: #fff; }
 /* The slab face is wide: its year column needs more room, or "2001 to 2006" drops its last year. */
 @media (min-width: 48rem) { .club-liverpool .chapter { grid-template-columns: 20rem minmax(0, 1fr); } }
+
+/* Manchester City: Maine Road in the rain. Sky blue with navy words, red brick, a curved roof, a 1920s face. */
+.club-city {
+  --font-display: "Yeseva One", Georgia, serif;
+  --accent: #0b4a75; --accent-ink: #ffffff; --link: #0b4a75; --red: #8cc6ee; --on-red: #0b1f33;
+  --drizzle: #b9cdd9; --lid: #3f5566; --brow: #2c3e4d; --deep: #1f2b36; --brickwork: #8f4a35; --trim: #efeae0; --sash: #6cb4e4; --lawn: #2e7d43; --lawn-2: #276d3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .club-city { --accent: #8fd0fa; --accent-ink: #08131f; --link: #9ad5fb; --red: #8cc6ee;
+    --drizzle: #17242f; --lid: #273845; --brow: #1c2933; --deep: #121a22; --brickwork: #5a2e21; --trim: #b8b3a8; --sash: #5a9bc8; --lawn: #1f5a30; --lawn-2: #1a4e29; }
+}
+:root[data-theme="dark"] .club-city { --accent: #8fd0fa; --accent-ink: #08131f; --link: #9ad5fb; --red: #8cc6ee;
+  --drizzle: #17242f; --lid: #273845; --brow: #1c2933; --deep: #121a22; --brickwork: #5a2e21; --trim: #b8b3a8; --sash: #5a9bc8; --lawn: #1f5a30; --lawn-2: #1a4e29; }
+.club-city .band--next .nk-btn--primary { background: #0b1f33; color: #fff; border-color: #0b1f33; }
+.mr-sky { fill: var(--drizzle); } .mr-roof { fill: var(--lid); } .mr-brow { fill: var(--brow); } .mr-shade { fill: var(--deep); } .mr-wall { fill: var(--brickwork); } .mr-trim { fill: var(--trim); }
+.mr-head { fill: #f0d9bd; } .mr-head--sky { fill: var(--sash); } .mr-rain { stroke: #fff; stroke-width: 2; opacity: .4; } .mr-grass { fill: var(--lawn); } .mr-grass2 { fill: var(--lawn-2); } .mr-line { fill: #fff; }
+/* "Manchester" is a long word: on a narrow phone the title steps down so large text never spills. */
+@media (max-width: 29.99rem) { .club-city .hero__say h1 { font-size: min(var(--nk-fs-h1), 9vw); } }
