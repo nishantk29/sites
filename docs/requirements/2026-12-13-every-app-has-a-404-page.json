@@ -1,0 +1,9 @@
+{
+  "id": "R-042",
+  "rule": "Every app has a 404 page with one way back",
+  "source": "design standard (Components)",
+  "scope": "all",
+  "check": "scripts/check-checklist.mjs",
+  "status": "enforced",
+  "note": "The shared 404 text is also pinned in scripts/foundation.test.mjs."
+}

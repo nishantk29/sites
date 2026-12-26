@@ -1,0 +1,9 @@
+{
+  "id": "R-090",
+  "rule": "Hearts and Spades have Easy, Medium and Hard computers chosen on the home screen (default Hard), searched offline, with win-rate bars tested",
+  "source": "owner ask 2026-12-15",
+  "scope": "all",
+  "check": "games/hearts/test/ai-strength.test.js",
+  "status": "enforced",
+  "note": ""
+}

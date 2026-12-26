@@ -1,0 +1,9 @@
+{
+  "id": "R-053",
+  "rule": "Skip link and full keyboard operation on every page",
+  "source": "design standard (Accessibility floor)",
+  "scope": "all",
+  "check": "scripts/skip-link.test.mjs",
+  "status": "enforced",
+  "note": "Skip link with a live target on every static page and every Worker page template. Full keyboard operation is covered by interaction-states and design-standard, not by this check."
+}

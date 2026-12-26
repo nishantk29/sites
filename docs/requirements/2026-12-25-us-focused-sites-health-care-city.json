@@ -1,0 +1,9 @@
+{
+  "id": "R-258",
+  "rule": "US-focused sites (Health Care, City Hall Explained, NYC Trains, Power) are English only with no language picker; old translated addresses go to the English page and the translated files stay in the repo",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "sites/power/test/i18n.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

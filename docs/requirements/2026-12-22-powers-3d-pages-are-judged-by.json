@@ -1,0 +1,9 @@
+{
+  "id": "R-137",
+  "rule": "Power's 3D pages are judged by eye for composition, lighting, materials, particles and atmosphere, on a phone and a laptop, in light and dark; the gas turbine is shown to the owner before the other six machines are built",
+  "source": "owner ask 2026-12-22",
+  "scope": "sites/power",
+  "check": null,
+  "status": "manual",
+  "note": "A person looks at fresh screenshots of the assembled, exploded and close-up views. No test can judge this."
+}

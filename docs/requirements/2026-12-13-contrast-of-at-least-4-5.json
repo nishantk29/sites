@@ -1,0 +1,9 @@
+{
+  "id": "R-051",
+  "rule": "Contrast of at least 4.5:1 in light and dark",
+  "source": "design standard (Accessibility floor)",
+  "scope": "all",
+  "check": "scripts/dark-mode.test.mjs",
+  "status": "enforced",
+  "note": "Dark and light; also the logo contrast in logo-tiles.test.mjs."
+}

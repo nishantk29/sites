@@ -1,0 +1,9 @@
+{
+  "id": "R-107",
+  "rule": "Setup is one screen that opens as last time (Start, Deal: two taps), seats as chips, optional fields tucked away, Enter starts, Deal visible at 390x700",
+  "source": "owner ask 2026-12-21",
+  "scope": "all",
+  "check": "packages/game-kit/play.test.js",
+  "status": "enforced",
+  "note": "The helpers are unit tested; Deal on screen at 390x700 was measured by hand for Gin Rummy, Hearts and Property Deal (the other games are not migrated yet)."
+}

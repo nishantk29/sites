@@ -1,0 +1,9 @@
+{
+  "id": "R-266",
+  "rule": "City Hall Explained lists for each featured plan who has said yes and who is still needed: yes only with a record that links to its source, unconfirmed says so, and the date checked is shown",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "sites/promise-tracker/test/guide.test.js",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-011",
+  "rule": "No \"All games\" links; the Game Night icon replaces them",
+  "source": "design standard (Template rules)",
+  "scope": "games",
+  "check": "scripts/design-standard.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-019",
+  "rule": "Dark mode: the data-theme toggle works and the system setting is followed",
+  "source": "design standard (Light and dark)",
+  "scope": "all",
+  "check": "scripts/theme-toggle.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

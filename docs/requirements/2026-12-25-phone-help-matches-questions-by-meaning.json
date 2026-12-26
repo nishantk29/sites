@@ -1,0 +1,9 @@
+{
+  "id": "R-236",
+  "rule": "Phone Help matches questions by meaning only inside Cloudflare's free allowance: a daily stop, counted in one database step, and nothing is sent when it can't be checked",
+  "source": "owner ask 2026-12-24",
+  "scope": "phone-help",
+  "check": "sites/phone-help/test/asked.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

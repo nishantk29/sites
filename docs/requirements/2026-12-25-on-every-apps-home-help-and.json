@@ -1,0 +1,9 @@
+{
+  "id": "R-070",
+  "rule": "On every app's home, help and credits page the header, the page content and the footer share one left edge and one right edge (the name, Credits and content left; help icon, Made by hatethespurs and content right), identical in every app and within 1px, and the logo is one 32px tile with the same ring, corners and gap to its title everywhere.",
+  "source": "owner ask 2026-12-13 (why is the logo misaligned and inconsistent)",
+  "scope": "all",
+  "check": "scripts/header-align.e2e.mjs",
+  "status": "enforced",
+  "note": "WebKit at 390, 768, 1280 and 1600; reading pages (help, credits) match the left edge only. Pure logic: scripts/header-align.test.mjs. Runs in CI browser-states and no-resting-shadow jobs."
+}

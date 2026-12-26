@@ -1,0 +1,9 @@
+{
+  "id": "R-243",
+  "rule": "Build a Dubai driving stretch first, after the five new games, drivable on phone and laptop",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "games/right-of-way/test/drive.test.js",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-113",
+  "rule": "Landing many PRs a day stays cheap: generated files regenerate and settle merge conflicts in one command (npm run regen, --resolve), CI reports each failure with app, page and a local command, and labelling a green PR merges it",
+  "source": "owner ask 2026-12-21",
+  "scope": "all",
+  "check": "scripts/regen.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-079",
+  "rule": "Hearts has original art: its own logo, card faces from the card-table kit, no assets copied from any existing Hearts game or Microsoft's",
+  "source": "owner ask 2026-12-13 (Hearts)",
+  "scope": "games/hearts",
+  "check": null,
+  "status": "manual",
+  "note": "Reviewed by eye on the home screen and logo tile"
+}

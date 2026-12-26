@@ -1,0 +1,9 @@
+{
+  "id": "R-044",
+  "rule": "No all-caps text, in the text or by CSS",
+  "source": "docs/voice.md",
+  "scope": "all",
+  "check": "scripts/check-checklist.mjs",
+  "status": "enforced",
+  "note": "all-caps check; a join-code input is the one exception."
+}

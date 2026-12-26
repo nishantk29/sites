@@ -1,0 +1,9 @@
+{
+  "id": "R-191",
+  "rule": "The New York government guide is named City Hall Explained (not Upstream; at cityhall.hatethespurs.com, with receipts and promises forwarding there). The river is its art; nobody needs to understand it to find an answer (owner asks 2026-12-26: still confusing, hard to navigate)",
+  "source": "owner choice 2026-12-24",
+  "scope": "all",
+  "check": "sites/promise-tracker/test/guide.test.js",
+  "status": "enforced",
+  "note": ""
+}

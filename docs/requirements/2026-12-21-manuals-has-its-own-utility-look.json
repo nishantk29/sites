@@ -1,0 +1,9 @@
+{
+  "id": "R-109",
+  "rule": "Manuals has its own utility look: device fonts with no web font loaded, one plain brand list (no letter grid or accordions), whole-row results, an ink primary button",
+  "source": "owner ask 2026-12-21",
+  "scope": "all",
+  "check": "sites/manuals/test/worker.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
