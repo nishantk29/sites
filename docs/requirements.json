@@ -2628,6 +2628,15 @@
       "check": "sites/phone-help/test/site.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-294",
+      "rule": "Phone Help on a phone: name, titles, drawings and labels share one left edge, drawings in a row share a height and a line, rows are evenly spaced, and an arrow shows that each question can be tapped",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }

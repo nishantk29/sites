@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '../public/js/fixes.js';
-import { TILES, tile } from '../public/js/tiles.js';
+import { TILES, tile, reach, TALL, WIDE, FLOOR } from '../public/js/tiles.js';
 import { PLACES, countryOf } from '../public/js/countries.js';
 import { SCAM, NETS, WITHOUT } from '../public/js/local.js';
 import { MORE } from '../public/js/more.js';
@@ -284,4 +284,16 @@ test('what is said about a country is about a real one, on a secure or official 
 test('letters grow with the size a person chose in the browser: sizes are in rem, and px only caps a heading', () => {
   const css = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8');
   for (const [size] of css.matchAll(/font(?:-size)?:[^;}]*\dpx[^;}]*/g)) assert.match(size, /rem.*max\([\d.]+vw,[\d.]+px\)/, size);
+});
+
+test('in the grid of problems every drawing starts at the edge of its name, stands on one line and is as tall as the next', () => {
+  for (const id of new Set(Object.values(GROUPS).flat().concat(TOP))) {
+    const name = (TILES[id] || MORE[id].tile).split(' ')[0], [left, top, right, bottom] = reach(name);
+    const [, x, y, k] = tile(id).match(/translate\((-?[\d.]+) (-?[\d.]+)\) scale\(([\d.]+)\)/).map(Number), near = (a, b, what) => assert.ok(Math.abs(a - b) < 0.7, `${id}: ${what} ${a.toFixed(1)}, not ${b}`);
+    near(x + left * k, 1, 'left edge'); near(y + bottom * k, FLOOR, 'foot');
+    if ((right - left) * k < WIDE - 0.5) near((bottom - top) * k, TALL, 'height'); // a very wide drawing is as wide as it may be, and lower
+  }
+  const css = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8'), app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
+  assert.match(app, /const pic = .*NEXT/, 'an arrow says that a problem can be tapped');
+  assert.match(css, /\.pic \.art\{height:[^}]*align-items:flex-end/);
 });
