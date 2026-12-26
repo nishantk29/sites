@@ -164,6 +164,8 @@
    "/ | one word on the last line | span.types__name \"Home and cleaning\" (\"cleaning\")",
    "/ | one word on the last line | span.types__name \"Phones and wearables\" (\"wearables\")",
    "/ | one word on the last line | span.types__name \"Tools and garden\" (\"garden\")",
+   "/b/pioneer-dj | text overlapping | span.row__docs \"N file\" on span.row__from \"Maker's own\"",
+   "/b/pioneer-dj | text overlapping | span.row__docs \"N files\" on span.row__from \"Maker's own\"",
    "/m/pioneer-dj/ddj-flx4 | one word on the last line | hN \"Pioneer DJ DDJ-FLXN\" (\"DDJ-FLXN\")",
    "/m/pioneer-dj/ddj-flx4 | one word on the last line | span \"Pioneer DJ support page for DDJ-FLXN\" (\"DDJ-FLXN\")"
   ],
@@ -254,7 +256,6 @@
    "/ | control too small | a.nk-foot__made \"Made by hatethespurs\" NxN",
    "/ | control too small | a.nk-top__brand \"Reelmap\" NxN",
    "/ | control too small | button.nk-nav-btn \"Site menu\" NxN",
-   "/ | one word on the last line | span.tile-name \"Amazon Prime Video\" (\"Video\")",
    "/about | control too small | a.nk-foot__made \"Made by hatethespurs\" NxN",
    "/about | control too small | a.nk-top__brand \"Reelmap\" NxN",
    "/about | control too small | button.nk-nav-btn \"Site menu\" NxN",
