@@ -137,7 +137,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .subject{display:flex;align-items:center;gap:var(--s4);min-height:76px}.subject .art{flex:none;width:76px;height:76px}
 /* What a search found: fewer, so larger, the words beside the picture. */
 .wall.few{grid-template-columns:minmax(0,1fr);gap:var(--s4) var(--s7)}.few .pic{flex-direction:row;align-items:center;gap:var(--s5)}.few .art{flex:none;width:clamp(112px,34%,170px);height:clamp(92px,15vh,140px)}.few .name{font-size:min(clamp(1.3125rem,5.8vw,1.875rem),max(7.25vw,21px))}
-.few .pic{position:relative;padding-inline-end:36px}.few .arrow{position:absolute;inset-inline-end:0;top:calc(50% - 12px)}.few .pic:only-child .art{width:auto}.found .hero{display:none}
+.few .pic{position:relative;padding-inline-end:var(--s6)}.few .arrow{position:absolute;inset-inline-end:0;inset-block:0;margin-block:auto}.few .pic:only-child .art{width:auto}.found .hero{display:none}
 .egg{--ground:#db0007;background:#db0007;color:#fff;--shell:#fff;--pen:#fff}.egg .tell{padding-block:var(--s5) 0}.egg .stage{height:46vh}
 .checked{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}.checked a{display:inline-flex;align-items:center;min-height:44px}
 .link{display:inline-flex;align-items:center;min-height:56px;padding:0;border:0;background:none;cursor:pointer;font-weight:800;font-size:1.25rem;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
