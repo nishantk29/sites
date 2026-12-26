@@ -1,0 +1,8 @@
+{
+  "rule": "Game Night's front page keeps the place of the controls its script turns on, so nothing jumps while it loads",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "games/hub/test/shelf.test.js",
+  "status": "enforced",
+  "note": ""
+}
