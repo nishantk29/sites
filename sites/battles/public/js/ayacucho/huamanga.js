@@ -2,14 +2,14 @@
 // carved soldiers that carry a little paint and gold, as the city's carvers made them in the 1820s. This file is the
 // only one that knows the style. It has its own small WebGL2 renderer: a carved ground, turned and cut figures drawn
 // many at a time, a shadow map, cloth flags and powder smoke. No library.
-import { rng, place, poseAt, smooth, fallTime } from '../engine/timeline.js';
+import { rng, place, smooth, fallTime } from '../engine/timeline.js';
 import { SLAB, height, northZ, southZ, gullyX, gullyReach, mountain, onPlain, noise as noise2 } from './ground.js';
 import { VOLLEYS, DURATION } from './battle.js';
 import { STONE, COAT, TRIM, BLACK, GOLD, WOOD, TILE, LEAF, FLASH, LIMB, HIP, KNEE, GUN_GRIP, FLOATS,
   footSoldier, mount, fieldGun, tent, tuft, maguey, rock, flagCloth, lowSoldier, lowMount } from './figures.js';
-import { house, tree, FARM, sideOf, roundFarm, trodden } from './country.js';
+import { house, tree, FARM, trodden } from './country.js';
 import { closeSoldier, closeMount } from './carving.js';
-import { pathTable, pathAt, CYCLE, gait, drill, fall, FIRE } from './drill.js';
+import { CYCLE, volleyAt, ready, spot, stance, going } from './drill.js';
 
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 const HEAD = '"Ibarra Real Nova"';
@@ -548,7 +548,7 @@ export function create(canvas, army) {
     });
   }
   for (const u of army) u.all = u.extras.length ? u.figures.concat(u.extras) : u.figures;
-  const paths = army.map((u) => pathTable(u.keys, DURATION));
+  for (const u of army) ready(u, DURATION);
 
   // The camp and the village: people and animals who belong to no army. They walk loops on the real clock, so they
   // keep moving while the battle is paused, and stand still when the visitor asks for less motion.
@@ -723,7 +723,6 @@ export function create(canvas, army) {
     d[o + 14] = a1[0]; d[o + 15] = a1[1]; d[o + 16] = a1[2]; d[o + 17] = a1[3]; d[o + 18] = a2[0]; d[o + 19] = a2[1]; d[o + 20] = a2[2]; d[o + 21] = a2[3];
   };
   const A1 = [0, 0, 0, 0], A2 = [0, 0, 0, 0], TINT = [0, 0, 0];
-  const volleyAt = (pose, t, guns) => VOLLEYS.some((v) => !v.gun === !guns && t >= v.t0 && t <= v.t1 && Math.abs(pose.x - v.x) < 12 && Math.abs(pose.z - v.z) < v.len / 2 + 7);
 
   // A man under LOW_PX tall on the canvas is a few dots: he gets the cheap mesh. One that is nowhere near the picture
   // (nor near enough to throw a shadow into it) is not sent at all.
@@ -762,112 +761,36 @@ export function create(canvas, army) {
     if (w) put(meshFor(b, w), x, y, z, spin, tilt, axis, size, coat, trim, paint, a1, a2);
   };
 
+  const M = {}, UNIT = {};
   function setFigures(t, clock) {
     for (const k in kinds) { kinds[k].count = 0; if (kinds[k].far) { kinds[k].far.count = kinds[k].close.count = 0; kinds[k].wanted.length = 0; } }
     flags.count = 0; dust.length = shots.length = 0;
-    army.forEach((unit, ui) => {
-      const kind = unit.kind, side = COLOURS[unit.side];
-      const pose = poseAt(unit.keys, t), before = poseAt(unit.keys, Math.max(0, t - 0.5));
-      const vx = pose.x - before.x, vz = pose.z - before.z, speed = Math.hypot(vx, vz), perSecond = speed * 2;
-      // A formation faces its front; one that is running faces the way it runs.
-      const r = (pose.a * Math.PI) / 180;
-      let fx = Math.sin(r), fz = -Math.cos(r);
-      const run = smooth(Math.min(1, Math.max(0, (speed - 0.3) / 0.25)));
-      if (run > 0) { fx += (vx / speed - fx) * run; fz += (vz / speed - fz) * run; }
-      const turn = Math.atan2(-fx, -fz);
+    for (const unit of army) {
+      const kind = unit.kind, side = COLOURS[unit.side], { pose, vx, vz, speed, legs, turn } = going(unit, t, UNIT);
       const coat = side.coat, trim = unit.side === 'patriot' ? side[unit.flag === 'peru' || unit.division === 'lamar' ? 'peru' : 'colombia'] : side.trim;
-      const foot = kind === 'foot', mounted = kind === 'lancer' || kind === 'horse' || kind === 'general';
-      const size = foot ? 0.96 : kind === 'general' ? 1.3 : kind === 'gun' ? 1.4 : 1.05;
-      // What the whole unit is doing: marching in order, charging, running away, firing, or standing.
-      const amp = gait(perSecond);
-      const fleeing = perSecond > 0.5 && pose.wild >= 0.5, charging = perSecond > 1.1 && !fleeing;
-      const firing = foot && perSecond < 0.7 && pose.wild < 0.85 && volleyAt(pose, t, false);
-      const serving = kind === 'gun' && volleyAt(pose, t, true);
-      const cycle = mounted ? CYCLE.horse : CYCLE.foot;
+      const foot = kind === 'foot', serving = kind === 'gun' && volleyAt(pose, t, true);
       let standing = 0, bearer = null;
       const list = unit.all;
-      const lagPose = [null, null, null, null], lagWalk = [0, 0, 0, 0];
       for (const f of list) {
-        const b = kinds[f.role || kind] || kinds.foot, role = f.role || 'line';
-        // Ragged lines: nobody sets off or stops at the same instant. Four delays a unit, each worked out once a frame.
-        const slot = Math.min(3, Math.floor((f.luck % 0.37) * 10.8)), lag = slot * 0.083;
-        if (!lagPose[slot]) { lagPose[slot] = { ...poseAt(unit.keys, Math.max(0, t - lag)) }; lagWalk[slot] = pathAt(paths[ui], Math.max(0, t - lag)); }
-        const fallen = t >= f.falls, since = t - f.falls;
-        // Where a man fell does not change, so it is looked up once.
-        const p = fallen ? (f.fell || (f.fell = { ...poseAt(unit.keys, f.falls) })) : lagPose[slot];
-        place(p, f.u, f.v, at);
-        const spread = kind === 'gun' ? 0 : 0.16 + p.wild * 1.9;
-        let x = at[0] + f.jx * spread, z = at[1] + f.jz * spread, y = 0;
-        if (Math.abs(x - FARM[0]) < 12 && Math.abs(z - FARM[1]) < 9) { roundFarm(x, z, f.end ?? (f.end = sideOf(unit, f)), at); x = at[0]; z = at[1]; }
-        let spin = turn + f.jx * p.wild * 1.5 + (f.luck - 0.5) * 0.12, tilt = 0, axis = spin + Math.PI, paint = 1, size_ = size * (0.95 + 0.1 * f.luck);
-        // Nothing below is worked out for a man the picture cannot show: only what the unit's count, colour and dust need.
-        if (!fallen) { x += Math.sin(clock * 2.3 + f.phase) * p.wild * 0.12; z += Math.cos(clock * 2 + f.phase * 2) * p.wild * 0.12; }
-        const ground = fallen ? (f.lies ?? (f.lies = height(x, z))) : height(x, z), w = seen(x, ground, z);
-        if (!fallen) {
-          if (foot && amp > 0.35 && dust.length < DUST && f.luck > 0.86) dust.push([x, z, perSecond, vx, vz]);
-          else if (mounted && amp > 0.35 && dust.length < DUST && f.luck > 0.55) dust.push([x, z, perSecond * 1.2, vx, vz]);
-        }
-        if (!w) { if (!fallen) { standing++; if (role === 'ensign') bearer = { x, z, spin, y: 0 }; } continue; }
-        const a1 = A1, a2 = A2, tint = TINT;
-        a1[0] = a1[1] = a1[2] = a1[3] = a2[0] = a2[1] = a2[2] = a2[3] = 0;
-        tint[0] = coat[0] * (0.86 + 0.28 * ((f.phase * 7) % 1)); tint[1] = coat[1] * (0.9 + 0.2 * f.luck); tint[2] = coat[2] * (0.9 + 0.2 * ((f.phase * 3) % 1));
-        // Ranks step off one after another, like thread laid row on row; the order comes apart as a line breaks.
-        const rankStep = foot && !fleeing ? f.v * 4.4 * (1 - Math.min(1, p.wild * 2.5)) : 0;
-        const st = PI2 * (lagWalk[slot] / cycle) + f.phase * (fleeing ? 1 : 0.3) + rankStep;
-        a1[0] = st;
-        if (fallen) {
-          const h = fall(since), pr = (p.a * Math.PI) / 180;
-          spin = Math.atan2(-Math.sin(pr), Math.cos(pr)) + f.jx * 1.2;
-          paint = 1 - 0.4 * smooth(Math.min(1, since / 1.6));    // a little worn: a fallen man is still a man in a coat
-          const down = mounted ? h.tilt : (f.luck > 0.35 ? -h.tilt : h.tilt);
-          tilt = down;
-          axis = mounted ? Math.atan2(-Math.cos(pr), Math.sin(pr)) : spin + Math.PI;
-          a2[2] = h.bend * (1 - 0.8 * h.drop) + h.drop * 0.3 * f.luck; a2[0] = h.arms * 2.4 + h.drop * f.luck * 1.1; a2[3] = h.arms * 2.6 + h.drop * (1 - f.luck) * 0.9; a1[3] = h.drop * 1.7;
-          y = -h.drop * 0.05;
-          if (!foot && !mounted && kind !== 'gun') a2[2] = 0;
-        } else {
+        const b = kinds[f.role || kind] || kinds.foot, carries = f.role === 'ensign', m = spot(unit, f, t, clock, M), w = seen(m.x, m.ground, m.z);
+        if (!m.down) {
           standing++;
-          tilt = amp * (mounted ? 0.05 : 0.05);
-          if (foot || role !== 'line') {
-            const swing = fleeing ? 1 : 0.4;
-            a1[1] = (fleeing ? 0.62 : charging ? 0.55 : 0.42) * amp; a1[2] = swing * amp;
-            y = Math.abs(Math.cos(st)) * 0.05 * amp * size_;
-            if (role === 'ensign') { a2[3] = 0.9; }
-            else if (role === 'drummer') {
-              const beat = (firing || amp > 0.3 || p.wild > 0.1) ? Math.sin(clock * 15 + f.phase) * 0.3 : 0;
-              a2[0] = 0.5 + beat; a2[3] = 0.5 - beat; a1[3] = beat * 1.2;
-            } else if (role === 'officer') {
-              a1[3] = charging ? -1.3 : firing ? -0.2 + 0.2 * Math.sin(clock * 3 + f.phase) : fleeing ? 0.4 : 0.35;
-              a2[3] = charging ? 1.0 : 0;
-            } else if (fleeing) {
-              a1[3] = 0.9; a2[3] = Math.sin(st + Math.PI) * 0.9; a2[0] = 0.15;      // the musket trails behind, the arms pump
-              tilt = 0.28;
-            } else if (firing) {
-              const c = (t + f.luck * FIRE.cycle) % FIRE.cycle, d = drill(c);
-              a1[3] = d.wp; a2[1] = d.flash * (0.9 + 0.3 * f.luck); a2[0] = Math.max(0, -d.wp / 1.5708) * 1.35; a1[1] = 0; a1[2] = 0;
-              tilt = -d.recoil * 0.1; y = 0;
-              const since_ = c - FIRE.shot;
-              if (since_ >= 0 && since_ < SHOT_SMOKE && w < NEAR_SHOT && shots.length < SHOTS) { a2[1] = 0; shots.push([x + (Math.cos(spin) * 0.26 - Math.sin(spin) * 1.55) * size_, ground + 1.63 * size_, z + (-Math.sin(spin) * 0.26 - Math.cos(spin) * 1.55) * size_, -Math.sin(spin), -Math.cos(spin), since_, f.luck, 1]); }
-            } else if (charging) {
-              a1[3] = -1.45; a2[0] = 1.2; tilt = 0.2;
-            } else {
-              a1[3] = 0.06 * Math.sin(f.phase) + 0.04 * Math.sin(st * 2) * amp;
-              if (amp < 0.05) { tilt = Math.sin(clock * 0.9 + f.phase) * 0.012; a1[1] = 0; a1[2] = 0; }
-            }
-          } else if (mounted) {
-            a1[0] = st; a1[1] = 0.75 * amp; tilt = 0.04 * amp * Math.sin(st * 2) + 0.05 * amp;
-            y = Math.abs(Math.sin(st)) * 0.07 * amp;
-            if (kind === 'lancer') a1[3] = charging ? -1.3 : fleeing ? 0.2 : 0.0;
-            else if (kind === 'horse') a1[3] = charging ? -0.7 : fleeing ? 0.6 : 0.3;
-            else a1[3] = amp > 0.2 ? -0.5 : 0.2;
-            if (fleeing) tilt += 0.06;
-          } else if (kind === 'gun' && serving) {
-            const c = (t + f.phase * 0.7) % 5.5, since_ = c - 1;
-            if (since_ >= 0 && since_ < 0.5) { shots.push([x - Math.sin(spin) * 2.2, ground + 1.0, z - Math.cos(spin) * 2.2, -Math.sin(spin), -Math.cos(spin), since_, f.luck, 2.6]); const back = Math.sin((since_ / 0.5) * Math.PI) * 0.45; x += Math.sin(turn) * back; z += Math.cos(turn) * back; }
-          }
+          if (foot && legs > 0.35 && dust.length < DUST && f.luck > 0.86) dust.push([m.x, m.z, speed, vx, vz]);
+          else if (unit.mounted && legs > 0.35 && dust.length < DUST && f.luck > 0.55) dust.push([m.x, m.z, speed * 1.2, vx, vz]);
         }
-        if (role === 'ensign' && !fallen) bearer = { x, z, spin, y };
-        put(meshFor(b, w), x, ground + y, z, spin, tilt, axis, size_, tint, trim, paint, a1, a2);
+        // Nothing below is worked out for a man the picture cannot show: only what the unit's count, colour and dust need.
+        if (!w) { if (carries && !m.down) bearer = { x: m.x, z: m.z, spin: turn }; continue; }
+        stance(unit, f, t, clock, m);
+        const a1 = A1, a2 = A2, tint = TINT;
+        tint[0] = coat[0] * (0.86 + 0.28 * ((f.phase * 7) % 1)); tint[1] = coat[1] * (0.9 + 0.2 * f.luck); tint[2] = coat[2] * (0.9 + 0.2 * ((f.phase * 3) % 1));
+        a1[0] = m.step; a1[1] = m.leg; a1[2] = m.swing; a1[3] = m.weapon; a2[0] = m.arm; a2[1] = m.flash; a2[2] = m.bend; a2[3] = m.right;
+        if (m.shot >= 0 && m.shot < SHOT_SMOKE && w < NEAR_SHOT && shots.length < SHOTS) { a2[1] = 0; shots.push([m.x + (Math.cos(m.spin) * 0.26 - Math.sin(m.spin) * 1.55) * m.size, m.ground + 1.63 * m.size, m.z + (-Math.sin(m.spin) * 0.26 - Math.cos(m.spin) * 1.55) * m.size, -Math.sin(m.spin), -Math.cos(m.spin), m.shot, f.luck, 1]); }
+        if (serving && !m.down) {
+          const since = ((t + f.phase * 0.7) % 5.5) - 1;
+          if (since >= 0 && since < 0.5) { shots.push([m.x - Math.sin(m.spin) * 2.2, m.ground + 1.0, m.z - Math.cos(m.spin) * 2.2, -Math.sin(m.spin), -Math.cos(m.spin), since, f.luck, 2.6]); const back = Math.sin((since / 0.5) * Math.PI) * 0.45; m.x += Math.sin(turn) * back; m.z += Math.cos(turn) * back; }
+        }
+        if (carries && !m.down) bearer = { x: m.x, z: m.z, spin: m.spin };
+        put(meshFor(b, w), m.x, m.ground + m.y, m.z, m.spin, m.tilt, m.axis, m.size, tint, trim, m.paint, a1, a2);
       }
       // The battalion's colour is carried at the front of the middle file while a fifth of its men still stand.
       if (unit.flag && standing / list.length > 0.2) {
@@ -878,7 +801,7 @@ export function create(canvas, army) {
         d[o + 3] = 0.6; d[o + 4] = smooth(Math.min(1, pose.wild)) * 0.45; d[o + 5] = unit.figures[0].phase;
         d[o + 6] = unit.flag === 'colombia' ? 0 : unit.flag === 'peru' ? 1 : 2; d[o + 7] = 0;
       }
-    });
+    }
     // The camp and the village, on the real clock.
     for (const c of crowd) {
       const b = kinds[c.kind], s = c.speed;
