@@ -2514,6 +2514,51 @@
     },
     {
       "id": "R-281",
+      "rule": "NYC Trains: when a visitor's live location is outside New York, or can't be used, Times Square stands in and the page says so",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/nyc-trains/test/unit/order.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-282",
+      "rule": "Power: dates, numbers and units never split over two lines, no short last word is left alone, and each part of the site has one colour",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/tidy.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-283",
+      "rule": "Power: money is written sign first with its unit in words ($53.05 per MWh), and industry terms are explained where they appear",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/tidy.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-284",
+      "rule": "Over the Line's front page shows how to read the ball, says what the answers are based on (match records for the past, the site's own 10,000 simulations for the future) and who runs the simulations, and heads each group of claims with what it holds",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/rows.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-285",
+      "rule": "Phone Help: no word split in two, no word alone on a heading's last line, little words and numbers stay with the word they belong to, names in one list are one size, and each drawing starts where its name starts",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-286",
       "rule": "Light and dark sit behind Settings in the menu on every site and game, never as a switch on the page; following the device is the default",
       "source": "owner ask 2026-12-26",
       "scope": "all",

@@ -9,7 +9,8 @@ import { redirectFor } from '../../../scripts/static-rules.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(here, '../public');
-const read = (p) => fs.readFileSync(path.join(PUBLIC, p), 'utf8');
+// the words as they read: the spaces that tie a date or a number together are still spaces
+const read = (p) => fs.readFileSync(path.join(PUBLIC, p), 'utf8').replaceAll('&nbsp;', ' ').replaceAll('&#8288;', '');
 const html = read('how/index.html');
 const css = read('site.css');
 const GROUPS = {
@@ -27,7 +28,7 @@ test('the landing page links exactly the seven technologies, each to /how/<slug>
 test('each technology sits under its group heading', () => {
   const sections = html.split('<section class="block"').slice(1);
   for (const [name, slugs] of Object.entries(GROUPS)) {
-    const s = sections.find((x) => new RegExp(`<h2 id="[^"]+">${name}</h2>`).test(x));
+    const s = sections.find((x) => new RegExp(`<h2 class="unseen" id="[^"]+">${name}</h2>`).test(x));
     assert.ok(s, `group ${name}`);
     assert.deepEqual([...s.matchAll(/data-slug="([^"]+)"/g)].map((m) => m[1]), slugs, name);
   }
@@ -41,7 +42,7 @@ test('every card has a title, a summary and a picture of the plant in light and 
     assert.ok(c.includes(`<source media="(prefers-color-scheme: dark)" srcset="/plates/${slug}-dark.webp">`), `${slug} dark`);
     assert.match(c, new RegExp(`<img class="card__pic" src="/plates/${slug}-light\\.webp" alt="" width="\\d+" height="\\d+"`), 'decorative, the name says what it is');
     for (const scheme of ['light', 'dark']) assert.ok(fs.existsSync(path.join(PUBLIC, `plates/${slug}-${scheme}.webp`)), `${slug}-${scheme}.webp`);
-    assert.match(c, /<h3 class="card__name">[^<]+<\/h3>/);
+    assert.match(c, /<h3 class="card__name">(?:<span class="whole">)?[^<]+(?:<\/span>[^<]+)?<\/h3>/);
     assert.match(c, /<span class="card__desc">[^<]{20,}<\/span>/);
   }
 });

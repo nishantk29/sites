@@ -15,7 +15,7 @@ for (const li of rows) {
   for (const mk of markets) {
     const row = li.querySelector(`[data-market="${mk}"]`);
     const parts = m.parts(plant, mk);
-    row.querySelector('.num').textContent = parts ? fmt(total(parts), 0) : 'no figure';
+    row.querySelector('.num').textContent = parts ? `$${fmt(total(parts), 0)}` : 'no figure';
     row.querySelector('.est').hidden = !(parts && m.estimated(plant, mk));
     row.querySelector('.quote__bar').innerHTML = track();
     sizeTrack(row, parts, scale);
