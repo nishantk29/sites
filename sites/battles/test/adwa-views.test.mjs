@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildArmy, poseAt } from '../public/js/engine/timeline.js';
 import { UNITS, DURATION, MOMENT, CHAPTERS } from '../public/js/adwa/battle.js';
-import { tables, unitMove, figureMove } from '../public/js/adwa/moves.js';
+import { tables, unitMoves, figureMove } from '../public/js/adwa/moves.js';
 import { heightAt } from '../public/js/adwa/land.js';
 import { eyeAt, VIEWS } from '../public/js/adwa/views.js';
 import { glider, eyeOf, camOf } from '../public/js/engine/glide.js';
@@ -29,9 +29,9 @@ test('where Next stops, the units it names are in front of the eye and nobody st
     const e = eyeAt(t), p = poseAt(unit(SUBJECT[t]).keys, t), off = Math.atan2(p.x - e.x, p.z - e.z) - e.look, turn = Math.atan2(Math.sin(off), Math.cos(off));
     assert.ok(Math.abs(turn) < half, `at ${t}s ${SUBJECT[t]} is ${(turn * 57.3).toFixed(0)} degrees off the middle`);
     army.forEach((u, i) => {
-      const move = unitMove(u, paced[i], t);
+      const moves = unitMoves(u, paced[i], t);
       for (const f of u.figures) {
-        const m = figureMove(u, f, move, t, {}), dx = m.x - e.x, dz = m.z - e.z, deep = dx * Math.sin(e.look) + dz * Math.cos(e.look), side = Math.abs(dz * Math.sin(e.look) - dx * Math.cos(e.look));
+        const m = figureMove(u, f, moves, t, {}), dx = m.x - e.x, dz = m.z - e.z, deep = dx * Math.sin(e.look) + dz * Math.cos(e.look), side = Math.abs(dz * Math.sin(e.look) - dx * Math.cos(e.look));
         // painting.js thins a man out between 9.2 and 8 in front of the eye; on a still picture he would be a ghost.
         assert.ok(m.state === 'dead' || deep < 8 || deep > 9.2 || side > deep * Math.tan(half), `at ${t}s a man of ${u.id} is half gone`);
       }

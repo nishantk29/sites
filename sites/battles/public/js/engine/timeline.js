@@ -42,12 +42,11 @@ function passThrough(keys) {
   });
 }
 
-export function poseAt(keys, t) {
+export function poseAt(keys, t, out = {}) {
   let i = 0;
   while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
   const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)], took = b.t - a.t;
   const along = took > 0 ? Math.min(1, Math.max(0, (t - a.t) / took)) : 0, u = smooth(along);
-  const out = {};
   for (const f of FIELDS) out[f] = a[f] + (b[f] - a[f]) * u;
   if (a.go) {
     const left = 1 - along, start = took * along * left * left, end = -took * along * along * left;
