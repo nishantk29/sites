@@ -17,7 +17,7 @@ const dots = BATTLES.map(({ slug, name, year, ready }) => {
 const pictured = (slug) => existsSync(new URL(`../public/stills/${slug}.webp`, import.meta.url));
 const row = ({ slug, name, year, place, art, ready }) => {
   const { era, region } = WHERE[slug], still = ready && pictured(slug);
-  return `  <li class="${[ready && 'is-open', still && 'has-still'].filter(Boolean).join(' ')}" data-slug="${slug}" data-era="${era}" data-region="${region}" data-plan="${PLAN[slug][0]}">${still ? `<img class="line__still" src="/stills/${slug}.webp" alt="" width="640" height="400" loading="lazy" decoding="async">` : ''}<span class="line__year">${year}</span> ${ready ? `<a href="/${slug}/">${name}</a>` : `<span class="line__name">${name}</span>`} <span class="line__place">${place}${art ? `. ${art}` : ''}${ready ? '' : '. Not ready yet'}</span></li>`;
+  return `  <li class="${[ready && 'is-open', still && 'has-still'].filter(Boolean).join(' ')}" data-slug="${slug}" data-era="${era}" data-region="${region}" data-plan="${PLAN[slug][0]}">${still ? `<img class="line__still" src="/stills/${slug}.webp" alt="" width="640" height="400" loading="lazy" decoding="async">` : ''}<span class="line__year">${year}</span> ${ready ? `<a href="/${slug}/">${name}</a>` : `<span class="line__name">${name}</span>`} <span class="line__place">${place}${art ? `. <span class="line__art">${art}</span>` : ''}${ready ? '' : '. Not ready yet'}</span></li>`;
 };
 const chips = (group, label, all, items) => `<div class="filter"><p class="filter__name" id="by-${group}">${label}</p>
   <div class="chips" role="group" aria-labelledby="by-${group}" data-filter="${group}">
