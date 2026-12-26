@@ -12,10 +12,11 @@ export function openSheet(title: string, build: (body: HTMLElement, sheet: Sheet
   const titleId = nextId('sheet-title');
   const body = h('div', { class: 'sheet-body' });
   const closeBtn = h('button', { class: 'close', type: 'button', 'aria-label': 'Close' }, icon('close'));
+  // The title takes the focus, so a sheet opened by touch does not start with a ring round Close.
   const el = h(
     'dialog',
     { class: ['sheet', opts.size && `sheet-${opts.size}`], 'aria-labelledby': titleId, 'data-testid': opts.testid ?? null },
-    h('div', { class: 'sheet-head' }, h('h2', { id: titleId, class: 'sheet-title' }, title), closeBtn),
+    h('div', { class: 'sheet-head' }, h('h2', { id: titleId, class: 'sheet-title', tabindex: -1, autofocus: true }, title), closeBtn),
     body,
   );
   const sheet: Sheet = {

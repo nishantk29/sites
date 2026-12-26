@@ -38,3 +38,5 @@ A river seen from straight above, in flat bands of colour (`public/river.js`), d
 - `public/tokens.css` and `styles.css` still serve the older promise tracker, which is kept but not shown. The guide's look is `upstream.css` and `guide.css`.
 - The front page opens with five plain questions, then who has said yes to each featured plan: a blue bar runs beside those who have and stops at a red mark.
 - Every page carries the same four-item menu, marked where you are.
+- The river is drawn twice life size on a phone or tablet, at the size it is shown, so each place's land starts beside the words about it. It draws only as many dots as flat colour needs, so a slow phone still scrolls smoothly.
+- On a phone a page's title is one step larger than the headings under it, and every block is the same distance from the next.

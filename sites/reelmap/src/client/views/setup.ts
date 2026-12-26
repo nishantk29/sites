@@ -32,7 +32,7 @@ export function renderSetup(main: HTMLElement, done: () => void): void {
         hero(
           front,
           h('h1', { id: 'setup-services-h', class: 'page-h', tabindex: -1 }, 'Which services do you pay for?'),
-          h('p', { class: 'setup-intro' }, 'Reelmap finds a country where a service you already pay for has the show, then tells you how to switch your VPN there.'),
+          h('p', { class: 'setup-intro' }, 'Reelmap then finds a country where one of them has your show.'),
         ),
         h('div', { class: 'wrap setup-services-q' }, picker.el),
       ),

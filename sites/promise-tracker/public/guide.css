@@ -10,6 +10,7 @@ body.up h1 { font-size: var(--fs-display); line-height: .96; letter-spacing: -.0
 body.up h2 { font-size: var(--fs-title1); line-height: 1.04; letter-spacing: -.005em; }
 body.up h3 { font-size: var(--fs-title2); line-height: 1.08; letter-spacing: 0; }
 body.up .nk-textpage h2 { font-size: var(--fs-title2); }
+body.up .nk-notfound__list { padding: 0; }
 body.up :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .up-wrap { width: min(var(--maxw), 100% - 2 * var(--margin)); margin-inline: auto; }
 .up-lead { font-size: var(--fs-lead); line-height: 1.45; }
@@ -37,6 +38,7 @@ body.up .up-back a { display: inline-flex; align-items: center; min-height: var(
 body.up .up-nav a { display: inline-flex; align-items: center; min-height: var(--control-h); color: inherit; font-weight: 600; text-decoration: none; border-bottom: var(--s1) solid transparent; }
 body.up .up-nav a[aria-current] { border-color: var(--gate); }
 body.up .up-nav a:hover { text-decoration: underline; }
+.up-nav + .nk-textpage { padding-top: var(--s6); }
 /* Front page: five questions, with the river and one gate running down beside them. */
 .up-hero { background: var(--land-city); padding: var(--s7) 0; }
 .up-hero__in, .up-promises__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s8); align-items: start; }
@@ -90,13 +92,13 @@ body.up .up-plans a:hover { text-decoration-thickness: 3px; }
 .up-bed { position: absolute; inset: 0; }
 .up-fix { position: sticky; top: var(--bar-h); height: calc(100svh - var(--bar-h)); max-height: 100%; overflow: clip; }
 .is-live:has(.up-river) .up-fix::before, .up-hero.is-live:has(.up-river)::before { display: none; }
+.up-river { display: block; width: 100%; height: 100%; }
 .up-land { position: relative; }
 /* A straight channel on the left for when there is no drawing. */
 .up-fix::before { content: ""; position: absolute; top: 0; bottom: 0; left: 2%; width: 8%; background: var(--water); }
 /* Every block starts on the same left edge, clear of the river; a wide screen gets a second column, never a swapped one. */
 .up-sec { width: min(var(--maxw), 100% - 2 * var(--margin)); margin-inline: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s7); padding-block: var(--s5); padding-left: 12%; }
 .up-sec > div { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-content: start; }
-.up-top { padding-top: var(--s6); }
 .up-agree { grid-template-columns: minmax(0, 40em); }
 .up-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
 .up-steps li { display: grid; gap: var(--s1); }
@@ -106,12 +108,18 @@ body.up .up-plans a:hover { text-decoration-thickness: 3px; }
 body.up main { overflow-wrap: anywhere; }
 body.up main time, body.up .nk-foot__made { white-space: normal; }
 .up-key { font-size: var(--fs-sub); }
-@media (max-width: 900px) { .up-sec { grid-template-columns: minmax(0, 1fr); padding-left: 16%; } }
+/* Stacked, blocks in one section are as far apart as two sections are. */
+@media (max-width: 900px) { .up-sec { grid-template-columns: minmax(0, 1fr); row-gap: var(--s7); padding-left: 16%; } }
+.up-top { padding-top: var(--s6); row-gap: var(--s5); }
+/* A heading alone on the left stays close to what it names once the two are stacked. */
+@media (max-width: 900px) { .up-sec:has(> .is-l > h2:only-child) { row-gap: var(--s4); } }
 /* Beside the river the column is narrow: smaller headings keep a long word on the screen. */
-@media (max-width: 600px) { body.up .up-sec :is(h1, h2) { font-size: var(--fs-title2); overflow-wrap: break-word; } body.up .up-sec h3 { font-size: var(--fs-title3); } }
+@media (max-width: 600px) { body.up .up-sec h1 { font-size: var(--fs-title1); } body.up .up-sec h2 { font-size: var(--fs-title2); } body.up .up-sec :is(h1, h2) { overflow-wrap: break-word; } body.up .up-sec h3 { font-size: var(--fs-title3); } }
 .up-sec p { margin: 0; line-height: 1.5; }
+.up-sec p.up-group__h { margin-bottom: var(--s3); }
 .up-big { display: block; margin-bottom: var(--s2); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-display); line-height: 1; letter-spacing: -.01em; font-variant-numeric: lining-nums; }
 .up-figure .up-big { font-size: var(--fs-title1); }
+@media (max-width: 600px) { .up-figure .up-big { font-size: var(--fs-title2); } }
 .up-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
 body.up .up-links a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-weight: 600; font-size: var(--fs-title3); line-height: 1.12; padding-block: var(--s2); color: inherit; }
 .up-level { padding: var(--s6) 0; }
@@ -144,7 +152,7 @@ body.up .up-end a { color: inherit; font-weight: 600; }
   .up-level .up-wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   body.up .up-questions a { font-size: var(--fs-title3); }
   .up-nav ul { justify-content: space-between; gap: 0 var(--s3); }
-  .up-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s4); align-items: start; }
+  .up-picks { display: grid; gap: var(--s1); }
   body.up .up-picks a { min-height: var(--tap); font-size: var(--fs-lead); }
   .up-reach { padding: var(--s6) 0; }
   .up-reach .up-wrap { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
