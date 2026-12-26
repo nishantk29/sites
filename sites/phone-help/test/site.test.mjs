@@ -238,3 +238,11 @@ test('everyday talk about the family does not bring up the ambulance page, and r
   }
   setConcepts(json('data/concepts.json'), {});
 });
+
+test('lines end at natural points: little words, numbers and short last words stay with their neighbour', async () => {
+  const { flow } = await import('../public/js/phrases.js'), shown = (s, lang) => flow(s, lang).replaceAll('\u00a0', '_');
+  assert.equal(shown('An AI app is a helper. Go on.', 'en'), 'An_AI app is a_helper. Go_on.');
+  assert.equal(shown('Нажмите на кнопку, 90 дней.', 'ru'), 'Нажмите на_кнопку, 90_дней.');
+  assert.equal(shown('Tap [[Display and touch]] on it now', 'en'), 'Tap [[Display and touch]] on_it now'); // names are looked up as they stand
+  assert.equal(shown('Bấm vào ô', 'vi'), 'Bấm vào ô');
+});
