@@ -21,11 +21,28 @@ const S = {
   record: ['Sean Elvidge: Arsenal v Tottenham league record', 'https://seanelvidge.com/football/arsenal-vs-tottenham'],
   derby200: ['Arsenal: report of the 200th north London derby', 'https://www.arsenal.com/news/report-tottenham-hotspur-1-1-arsenal-aYTyA5v2zsb0'],
   spurs: ['Tottenham: club honours', 'https://www.tottenhamhotspur.com/the-club/history/club-honours'],
+  cfcGround: ['Chelsea: stadium history', 'https://www.chelseafc.com/en/stadium-history'],
+  cfcFounders: ['Chelsea: founders\u2019 day', 'https://www.chelseafc.com/en/news/article/chelsea-founders--day--117-years-on--we-really-have-won-it-all-'],
+  cfcStory3: ['Chelsea: the story of the 1955 title', 'https://www.chelseafc.com/en/the-story-of-chelsea-chapter-3'],
+  cfcDrake: ['Chelsea: Ted Drake', 'https://www.chelseafc.com/en/ted-drake'],
+  bbcMoscow: ['BBC: Dynamo Moscow’s 1945 tour', 'https://www.bbc.co.uk/sport/football/54839305'],
+  cfcCabinet: ['Chelsea: trophy cabinet', 'https://www.chelseafc.com/en/mens-trophy-cabinet'],
+  cfcBates: ['Chelsea: Ken Bates, 1931 to 2026', 'https://www.chelseafc.com/en/news/article/ken-bates-1931-2026'],
+  cfcPitch: ['Chelsea: what Chelsea Pitch Owners is', 'https://www.chelseafc.com/en/chelsea-pitch-owners-what-and-why'],
+  mourinho: ['Premier League: the 2004-05 champions', 'https://www.premierleague.com/en/news/2737934'],
+  munich: ['UEFA: the 2012 final', 'https://www.uefa.com/uefachampionsleague/news/0250-0c50fb78a384-1434bbcadbcb-1000--shoot-out-win-ends-chelsea-s-long-wait-for-glory'],
+  spursGames: ['Premier League: ten moments from Chelsea v Spurs', 'https://www.premierleague.com/en/news/4275284/ten-memorable-moments-from-chelsea-v-spurs'],
+  sale: ['BBC: the 2022 sale', 'https://www.bbc.co.uk/sport/football/61629815'],
+  cwc: ['FIFA: the 2025 Club World Cup final', 'https://www.fifa.com/en/match-centre/match/10005/289175/289190/400019210'],
+  plFine: ['Premier League: statement on Chelsea, 2026', 'https://www.premierleague.com/en/news/4616198'],
+  faFine: ['The FA: Chelsea sanctioned, 2026', 'http://www.thefa.com/news/2026/jul/31/chelsea-sanctioned-31072026'],
+  clearlake: ['Chelsea: ownership change, 2026', 'https://www.chelseafc.com/en/news/article/chelsea-fc-announces-ownership-transition'],
+  managers: ['Premier League: managers for 2026-27', 'https://www.premierleague.com/en/news/4679012/manager-line-up-complete-for-202627-season'],
 };
 
 export function sources(keys) {
   const seen = new Set();
   const items = keys.filter((k) => { const url = S[k][1]; if (seen.has(url)) return false; seen.add(url); return true; })
     .map((k) => `<li><a href="${S[k][1]}" rel="noopener">${S[k][0]}</a></li>`).join('');
-  return `<section class="sources wrap-in"><h2>Sources</h2><ul>${items}</ul><p>Checked in December 2026. This is a supporter's site, not connected with Arsenal, Tottenham or the Premier League.</p></section>`;
+  return `<section class="sources wrap-in"><h2>Sources</h2><ul>${items}</ul><p>Checked in December 2026. This is a supporter's site, not connected with any club or league.</p></section>`;
 }

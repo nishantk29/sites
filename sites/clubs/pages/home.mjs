@@ -11,5 +11,6 @@ export default {
 <h2 class="section-name" id="clubs">Clubs: Arsenal</h2>
 <div class="scene">${facade('An Art Deco stadium front lettered Arsenal Stadium, with floodlights behind it')}<div class="scene__gun">${cannon}</div></div>
 <div class="hero__do"><a class="nk-btn nk-btn--primary" href="/arsenal/">The Arsenal story</a><a class="nk-btn nk-btn--secondary" href="/arsenal/spurs/">Why hate the Spurs?</a></div>
-</div>`,
+</div>
+<section class="band band--clubs"><div class="wrap-in"><h2>Clubs: Chelsea</h2><p>The ground that went looking for a team.</p><a class="nk-btn nk-btn--secondary" href="/chelsea/">The Chelsea story</a></div></section>`,
 };
