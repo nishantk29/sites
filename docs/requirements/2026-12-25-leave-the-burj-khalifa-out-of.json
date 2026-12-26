@@ -1,0 +1,9 @@
+{
+  "id": "R-245",
+  "rule": "Leave the Burj Khalifa out of the driving game until the owner decides",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "games/right-of-way/test/data.test.js",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-180",
+  "rule": "NYC Trains shows a route as a transfer or arrival at a station only when it is regular daytime service there; late-night, evening and track-work detours are left out (Q line shows only Q at 72, 86 and 96 St; DeKalb Av shows B, Q and R)",
+  "source": "coordinator report 2026-12-23, checked against the MTA",
+  "scope": "all",
+  "check": "sites/nyc-trains/test/unit/regular-service.test.js",
+  "status": "enforced",
+  "note": ""
+}

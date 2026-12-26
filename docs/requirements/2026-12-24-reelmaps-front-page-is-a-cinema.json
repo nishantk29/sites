@@ -1,0 +1,9 @@
+{
+  "id": "R-194",
+  "rule": "Reelmap's front page is a cinema marquee whose letters spell the answer, with a still when graphics are slow or movement is reduced",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/reelmap/test/letters.test.ts",
+  "status": "enforced",
+  "note": ""
+}

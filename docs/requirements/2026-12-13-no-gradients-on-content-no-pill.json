@@ -1,0 +1,9 @@
+{
+  "id": "R-049",
+  "rule": "No gradients on content, no pill badges",
+  "source": "AGENTS.md (Design rules)",
+  "scope": "all",
+  "check": "scripts/check-impeccable.mjs",
+  "status": "enforced",
+  "note": ""
+}

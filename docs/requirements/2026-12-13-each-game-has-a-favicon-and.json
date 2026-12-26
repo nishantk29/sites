@@ -1,0 +1,9 @@
+{
+  "id": "R-028",
+  "rule": "Each game has a favicon and manifest icons, and the app files exist",
+  "source": "AGENTS.md",
+  "scope": "all",
+  "check": "scripts/check-basics.mjs",
+  "status": "enforced",
+  "note": ""
+}

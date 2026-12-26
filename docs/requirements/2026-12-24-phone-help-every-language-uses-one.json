@@ -1,0 +1,9 @@
+{
+  "id": "R-220",
+  "rule": "Phone Help: every language uses one typeface family, and a page loads only the script it shows",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

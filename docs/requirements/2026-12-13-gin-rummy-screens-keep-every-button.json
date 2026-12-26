@@ -1,0 +1,9 @@
+{
+  "id": "R-083",
+  "rule": "Gin Rummy screens keep every button and pane inside the 16px phone inset and never scroll sideways at 390 (offer, draw, discard, knock and layoff, hand score, game over)",
+  "source": "owner ask 2026-12-13 (Gin Rummy)",
+  "scope": "all",
+  "check": null,
+  "status": "gap",
+  "note": ""
+}

@@ -6,3 +6,5 @@ node_modules/
 .DS_Store
 # Build output: service-worker stamps are written here at deploy/dev time (scripts/stamp-assets.mjs), never committed.
 games/*/dist/
+# Built from docs/requirements/ by npm run build-requirements (scripts/requirements.mjs).
+docs/requirements.md

@@ -1,0 +1,9 @@
+{
+  "id": "R-275",
+  "rule": "Battles, Red Cliffs: the reader stands among the men on the decks, the banks and a small boat, everything at true size; exactly ten fire ships, nothing burns before the crews are close, no rope joins the moored ships, nobody jumps or stands in the reader's face, and the page says where the reader stands",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/battles/test/red-cliffs-stages.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

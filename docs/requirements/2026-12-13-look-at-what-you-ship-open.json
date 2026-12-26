@@ -1,0 +1,9 @@
+{
+  "id": "R-064",
+  "rule": "Look at what you ship: open every screenshot you cite and say what you did not view",
+  "source": "AGENTS.md (Working rules)",
+  "scope": "all",
+  "check": null,
+  "status": "manual",
+  "note": "Evidence goes in the PR template."
+}

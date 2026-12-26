@@ -2,10 +2,10 @@
 // `checkout --theirs` + sync-kit + sync-sw + precheck --fix-stamps dance by hand (docs/deploying.md, "Generated files").
 //
 //   npm run regen                 rewrite every generated file (foundation, kit, design system, service workers, logos,
-//                                 registry lists, requirements view, committed stamps). Seconds, no browsers, no tests.
+//                                 registry lists, requirements check, committed stamps). Seconds, no browsers, no tests.
 //   npm run regen -- --check      change nothing; exit 1 and list what is stale
 //   npm run regen -- --resolve    after `git merge origin/main` stopped on conflicts: settle every conflict in a generated
-//                                 file (copies, sw.js, registry lists, requirements), regenerate, `git add` what it settled,
+//                                 file (copies, sw.js, registry lists, the old one-file ledger), regenerate, `git add` what it settled,
 //                                 and list the conflicts that are real source edits and need a person.
 //
 // Order matters: foundation writes into the kit and design-system packages, the kit and ds syncs copy those packages into
@@ -28,7 +28,7 @@ export const STEPS = [
   ['service workers (core + precache)', 'scripts/sync-sw.mjs', [], ['--check']],
   ['logo copies', 'scripts/logos.mjs', [], ['--check']],
   ['registry lists (app.json)', 'scripts/registry.mjs', [], ['--check']],
-  ['requirements view', 'scripts/requirements.mjs', [], ['--check']],
+  ['requirements ledger (and docs/requirements.md to read)', 'scripts/requirements.mjs', [], ['--check']],
 ];
 
 function runStep([title, script, writeArgs, checkArgs], check) {
@@ -67,7 +67,7 @@ export async function regen({ check = false } = {}) {
 // ---- --resolve -------------------------------------------------------------------------------------------------------
 
 const REGISTRY_OUTPUTS = ['games/hub/public/games.js', 'packages/hosts/hosts.js', 'docs/credits.json', 'docs/credits.md',
-  'scripts/games-template.json', 'docs/requirements.md'];
+  'scripts/games-template.json'];
 
 // Files that are pure output: whatever either side holds, regen rewrites them from the (merged) sources.
 export async function pureOutputs() {
@@ -100,73 +100,26 @@ function mergeSw(f) {
   return stamp ? r.stdout.replace(/^const VERSION = 'dev';$/m, stamp) : r.stdout;
 }
 
-// docs/requirements.json: both sides append entries, and sometimes edit an old one. Start from main's list, carry over this
-// branch's edits to the entries both sides had, and add the branch's new entries after it, renumbering any id main already
-// used. text is null when both sides changed the same field of one entry differently: `clashes` names it, a person decides.
-export function mergeRequirements(base, ours, theirs) {
-  const [b, o, t] = [base, ours, theirs].map((s) => JSON.parse(s || '{"entries":[]}'));
-  const same = (x, y) => JSON.stringify(x) === JSON.stringify(y);
-  const old = new Map(b.entries.map((e) => [e.id, e]));
-  const mine = new Map(o.entries.map((e) => [e.id, e]));
-  const clashes = [];
-  const merged = [];
-  for (const e of t.entries) {
-    const was = old.get(e.id);
-    if (!was) { merged.push(e); continue; }
-    const my = mine.get(e.id);
-    if (!my) { if (!same(e, was)) clashes.push(`${e.id} (removed here, edited on main)`); continue; }
-    const out = { ...e };
-    for (const k of new Set([...Object.keys(my), ...Object.keys(was)])) {
-      if (same(my[k], was[k]) || same(my[k], e[k])) continue; // not edited here, or main made the same edit
-      if (!same(e[k], was[k])) clashes.push(`${e.id} ${k}`);
-      else if (k in my) out[k] = my[k];
-      else delete out[k];
-    }
-    merged.push(out);
+// A branch from before one-file-per-rule meets main here: it edited docs/requirements.json or .md, main deleted them.
+// Its own changes are written into the entry files (scripts/requirements.mjs, carryOver) and the old files are removed.
+const OLD_LEDGER = ['docs/requirements.json', 'docs/requirements.md'];
+async function settleOldLedger(conflicted) {
+  const [json] = OLD_LEDGER;
+  if (conflicted.includes(json)) {
+    const { carryOver } = await import('./requirements.mjs');
+    const m = carryOver(stage(1, json), stage(2, json) ?? stage(3, json), root);
+    if (m.clashes.length) { console.log(`requirements: both sides changed ${m.clashes.join(', ')}; edit the files in docs/requirements/ by hand, then git rm ${json}`); return false; }
+    if (m.added.length) console.log(`requirements: this branch's new rules are now files (update any reference to the numbers): ${m.added.join(', ')}`);
+    if (m.files.length) git('add', '-A', '--', ...m.files);
   }
-  const theirIds = new Set(t.entries.map((e) => e.id));
-  for (const [id, was] of old) if (!theirIds.has(id) && mine.has(id) && !same(mine.get(id), was)) clashes.push(`${id} (edited here, removed on main)`);
-  // Numbers of entries main removed stay retired, so an id never changes meaning.
-  const ids = new Set([...old.keys(), ...theirIds]);
-  const theirsRules = new Set(t.entries.map((e) => e.rule));
-  const added = o.entries.filter((e) => !old.has(e.id) && !theirsRules.has(e.rule));
-  let next = Math.max(0, ...[...ids].map((id) => Number(id.slice(2)))) + 1;
-  const renumbered = [];
-  for (const e of added) {
-    let id = e.id;
-    if (ids.has(id)) {
-      while (ids.has(id = 'R-' + String(next).padStart(3, '0'))) next++;
-      renumbered.push(`${e.id} -> ${id}`);
-    }
-    ids.add(id);
-    merged.push({ ...e, id });
-  }
-  return { text: clashes.length ? null : JSON.stringify({ ...t, entries: merged }, null, 2) + '\n', renumbered, clashes };
-}
-
-// Git often merges docs/requirements.json without a conflict and still leaves two rules with one number (each side added its
-// rule at a different spot). Settle that from the merge's own three versions; returns false when a person has to.
-const LEDGER = 'docs/requirements.json';
-function settleQuietLedger() {
-  const ids = JSON.parse(readFileSync(join(root, LEDGER), 'utf8')).entries.map((e) => e.id);
-  if (new Set(ids).size === ids.length) return true;
-  const rev = (r) => { const x = spawnSync('git', ['rev-parse', '-q', '--verify', `${r}^{commit}`], { cwd: root, encoding: 'utf8' }); return x.status === 0 ? x.stdout.trim() : null; };
-  // The merge is still open (MERGE_HEAD), or git already committed it because nothing conflicted.
-  const [ours, theirs] = rev('MERGE_HEAD') ? [rev('HEAD'), rev('MERGE_HEAD')] : [rev('HEAD^1'), rev('HEAD^2')];
-  if (!ours || !theirs) return true; // not a merge: requirements.mjs names the repeated number
-  const at = (r) => git('show', `${r}:${LEDGER}`);
-  return applyLedger(mergeRequirements(at(git('merge-base', ours, theirs).trim()), at(ours), at(theirs)));
-}
-function applyLedger(m) {
-  if (m.clashes.length) { console.log(`requirements: both sides changed ${m.clashes.join(', ')}; settle ${LEDGER} by hand`); return false; }
-  if (m.renumbered.length) console.log(`requirements: renumbered this branch's entries ${m.renumbered.join(', ')} (update any reference to them)`);
-  writeFileSync(join(root, LEDGER), m.text);
+  for (const f of OLD_LEDGER) if (conflicted.includes(f)) git('rm', '-q', '-f', '--', f);
   return true;
 }
 
 async function resolveConflicts() {
-  const conflicted = git('diff', '--name-only', '--diff-filter=U').split('\n').filter(Boolean);
-  if (!conflicted.includes(LEDGER) && !settleQuietLedger()) return { settled: [], left: [LEDGER] };
+  let conflicted = git('diff', '--name-only', '--diff-filter=U').split('\n').filter(Boolean);
+  if (!await settleOldLedger(conflicted)) return { settled: [], left: [OLD_LEDGER[0]] };
+  conflicted = conflicted.filter((f) => !OLD_LEDGER.includes(f));
   if (!conflicted.length) { console.log('No conflicted files. Running a plain regen.'); return { settled: [], left: [] }; }
   const pure = await pureOutputs();
   const settled = [], left = [];
@@ -174,10 +127,6 @@ async function resolveConflicts() {
     let text = null;
     if (pure.has(f) || isDsCopy(f) || f === 'games/README.md') text = stage(3, f) ?? stage(2, f);
     else if (isSw(f)) text = mergeSw(f);
-    else if (f === LEDGER) {
-      (applyLedger(mergeRequirements(stage(1, f), stage(2, f), stage(3, f))) ? settled : left).push(f);
-      continue;
-    }
     if (text === null) { left.push(f); continue; }
     writeFileSync(join(root, f), text);
     settled.push(f);

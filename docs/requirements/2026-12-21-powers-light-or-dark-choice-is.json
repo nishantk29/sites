@@ -1,0 +1,9 @@
+{
+  "id": "R-132",
+  "rule": "Power's light or dark choice is on its Settings page, with no theme button in its header",
+  "source": "owner ask 2026-12-21",
+  "scope": "sites/power",
+  "check": "scripts/theme-toggle.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-293",
+  "rule": "Phone Help shows local information for each country: where to report a scam, the phone companies and the AI apps offered there; a gap says that nothing was found and is never filled by a guess",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
