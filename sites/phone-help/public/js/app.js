@@ -4,7 +4,7 @@ import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
 import { loadIndex, scriptsIn, decide, blend, rank, urgent, setConcepts, clean, latin, normalise, RISKY } from './search.js';
 import { picker } from './picker.js';
-import { phrases, thai, burmese, closed, khmer, lao, particle } from './phrases.js';
+import { flow, phrases, thai, burmese, closed, khmer, lao, particle } from './phrases.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
@@ -15,7 +15,9 @@ const short = (s) => s.replace(SHORT[lang], (all, before, word) => (word ? `${be
 // Zulu joins its little words to borrowed ones with a hyphen (i-app, I-Wi-Fi), and a line must not end on it.
 const whole = (s) => s.replace(/\[\[.+?\]\]|(^|[\s(])((?:\p{L}{1,7}-)+)(?=[\p{L}\p{Nd}])/gu, (all, before, little) => (little ? before + little.replaceAll('-', '-\u2060') : all));
 const ending = (s) => s.replace(/-(?=[\u0561-\u0587])/g, '-\u2060'); // Armenian joins its endings to foreign names with a hyphen: Wi-Fi-ը
-const esc = (s) => { const out = String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); return SHORT[lang] ? short(short(out)) : lang === 'zu' ? whole(out) : lang === 'hy' ? ending(out) : out; };
+// No line ends on the hyphen of a short pair: Wi-Fi, AI-app, WhatsApp-ൽ.
+const HYPHEN = /\[\[.+?\]\]|(?:^|[^\p{L}\p{M}])\p{L}{1,2}-(?=\p{L})|\p{L}\p{M}*-(?=\p{L}\p{M}*(?:\p{L}\p{M}*)?(?![\p{L}\p{M}]))/gu;
+const esc = (s) => { const out = flow(String(s).replace(HYPHEN, (m) => (m.startsWith('[[') ? m : `${m}\u2060`)), lang).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); return SHORT[lang] ? short(short(out)) : lang === 'zu' ? whole(out) : lang === 'hy' ? ending(out) : out; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window: the choice lasts for this visit */ } } };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const ico = (n, s = 28) => icon(n, 0, 0, s).replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
@@ -40,20 +42,31 @@ function glass(fix) {
   return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: kept(t('end.good')), doubt: (w) => ok && own[w] !== w && !!words._phone?.unsure?.[kind]?.includes(w), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
 }
 // No word alone on the last line, and no number split in two. The last two words are tied together, and mend() unties them where the column is too narrow for both.
-const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html.split(/(\[\[.+?\]\]|&\w+;)/).map((x, i) => (i % 2 ? x : phrases(x, lang) + (/[\p{L}\p{N}、。]$/u.test(x) ? '\u200b' : ''))).join('') : /[\u0e01-\u0e5b]/.test(html) ? thai(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : BURMESE.test(html) ? kept(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>')); // Chinese and Japanese have no spaces: phrases.js. Thai has them only between phrases, and the browser knows its words; Burmese the same, but there the browser needs help
+const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html.split(/(\[\[.+?\]\]|&\w+;)/).map((x, i) => (i % 2 ? x : phrases(x, lang) + (/[\p{L}\p{N}、。]$/u.test(x) ? '\u200b' : ''))).join('') : /[\u0e01-\u0e5b]/.test(html) ? thai(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : BURMESE.test(html) ? kept(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S)[ \u00a0]([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>')); // Chinese and Japanese have no spaces: phrases.js. Thai has them only between phrases, and the browser knows its words; Burmese the same, but there the browser needs help
 const head = (s) => tie(esc(s));
 function mend() {
   const ties = [...main.querySelectorAll('.tie, .untied')];
   ties.forEach((e) => { e.className = 'tie'; });
   ties.map((e) => e.offsetWidth > e.parentElement.clientWidth).forEach((over, i) => { if (over) ties[i].className = 'untied'; });
+  // Words that flow() held together come apart again where the column is too narrow for them.
+  const apart = [], span = document.createRange();
+  for (const e of main.querySelectorAll('.name, .subject, .say, h1, h2')) {
+    const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) for (const m of n.data.matchAll(/[^ ]+\u00a0[^ ]+/g)) {
+      span.setStart(n, m.index); span.setEnd(n, m.index + m[0].length);
+      if (new Set([...span.getClientRects()].map((r) => Math.round(r.top))).size > 1) apart.push([n, m.index, m[0]]);
+    }
+  }
+  apart.forEach(([n, i, s]) => { n.data = n.data.slice(0, i) + s.replace(/\u00a0/g, ' ') + n.data.slice(i + s.length); });
   // A word wider than the column gets smaller letters. Broken in two, it no longer looks like the button on the phone.
   if (/^(zh|ja|th)/.test(lang)) return; // no spaces between words
-  const says = [...main.querySelectorAll('.say')];
+  const says = [...main.querySelectorAll('.say, .name')];
   says.forEach((e) => { e.style.fontSize = ''; });
   const room = says.map((e) => [parseFloat(getComputedStyle(e).fontSize), e.clientWidth]);
   says.forEach((e) => { e.classList.add('whole'); }); // as narrow as its widest word
-  const widest = says.map((e) => e.getBoundingClientRect().width);
-  says.forEach((e, i) => { e.classList.remove('whole'); const [size, width] = room[i]; if (width && widest[i] > width) e.style.fontSize = `${Math.max((size * width) / widest[i] - 0.2, 16)}px`; });
+  const widest = says.map((e) => e.getBoundingClientRect().width), least = new Map();
+  says.forEach((e, i) => { e.classList.remove('whole'); const [size, width] = room[i], list = e.closest('.wall, .subjects') || e; if (width && widest[i] > width + 0.5) least.set(list, Math.min(least.get(list) || 99, Math.max((size * width) / widest[i] - 0.2, 15))); });
+  says.forEach((e, i) => { const size = least.get(e.closest('.wall, .subjects') || e); if (size < room[i][0]) e.style.fontSize = `${size}px`; }); // names in one list stay the same size
 }
 // [[Word]] becomes the word as printed on that phone, with its small picture. A name no maker's page confirmed (unsure) has the English one beside it.
 const NAME = /\[\[(.+?)\]\](을\(를\)|은\(는\)|이\(가\)|\(이\)라고|\(으\)로)?/g; // in Korean, with the particle after it
@@ -100,7 +113,7 @@ function home() {
       <p class="quiet">${esc(t(FAR ? 'search.sent' : 'search.private'))}</p></div>
     <div class="stage hero"></div></div></div><div id="found" aria-live="polite">${walls()}</div>${translated('wrap')}`;
   // The words on this phone are too small, and a finger makes them big: what the whole site is for, in one picture.
-  film = play(main.querySelector('.hero'), { on: ['letters', { title: ' ' }], do: 'grow', tall: 410, y: 174 }, FIXES.text, { ...glass('text'), big: 40 }, { still: still.matches });
+  film = play(main.querySelector('.hero'), { on: ['letters', { title: ' ' }], do: 'grow', tall: 480, y: 206 }, FIXES.text, { ...glass('text'), big: 40 }, { still: still.matches });
   const form = main.querySelector('form'), q = form.querySelector('#q'), clear = form.querySelector('.clear'), go = form.querySelector('.go'), mic = form.querySelector('.mic');
   let timer; const shape = () => { clear.hidden = !q.value; go.hidden = !q.value; mic.hidden = !!q.value; };
   mic.style.display = ''; const vis = () => { shape(); mic.style.display = q.value ? 'none' : ''; go.style.display = q.value ? '' : 'none'; }; vis();
@@ -195,11 +208,12 @@ const LAST = {
 function fix(id, n) {
   const f = FIXES[id], all = stepsOf(id), end = n > all.length, step = all[Math.min(n, all.length) - 1], g = glass(id);
   const last = LAST[f.end] || LAST.ask, say1 = end ? t(f.told || last.say) : told1(step), note = !end && step.note ? t(step.note) : '';
+  const ear = `<button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 30)}</button>`;
   const full = spoken(say1 + note, g); // with the English names beside the ones nobody confirmed
   main.innerHTML = `<div class="fix${GROUPS.scams.includes(id) ? ' trick' : ''}"><div class="stage"></div><div class="side${say1.length + note.length > 110 || full.length * (/^(ja|zh)/.test(lang) ? 1.6 : 1) > 80 && full.includes(' (') || (end && ['ml', 'ta'].includes(lang)) ? ' much' : ''}">
     ${(f.all && !f.kinds) || end ? '' : kinds()}
-    ${end ? '' : `<p class="count">${esc(t('step.of', { n, total: all.length }))}${f.only ? `<span>${esc(t(`only.${f.only}`))}</span>` : ''}</p>`}
-    <div class="line"><h1 class="say">${rich(say1, g)}</h1><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 30)}</button></div>
+    ${end ? '' : `<div class="line mid"><p class="count">${esc(t('step.of', { n, total: all.length }))}${f.only ? `<span>${esc(t(`only.${f.only}`))}</span>` : ''}</p>${ear}</div><h1 class="say">${rich(say1, g)}</h1>`}
+    ${end ? `<div class="line"><h1 class="say">${rich(say1, g)}</h1>${ear}</div>` : ''}
     ${note ? `<p class="quiet">${rich(note, g)}</p>` : ''}
     ${end && last.more ? last.more(id) : ''}<div class="moves">${end ? last.moves(id)
     : `<button class="big plain small" type="button" data-go="${n > 1 ? `${id}-${n - 1}` : ''}" aria-label="${esc(t('step.back'))}">${PREV}</button><button class="big" type="button" data-go="${id}-${n + 1}">${esc(t(n < all.length || f.end === 'told' ? 'step.next' : f.end ? 'end.last' : 'step.done'))}${NEXT}</button>`}</div></div></div>`;
@@ -224,7 +238,7 @@ function told() {
   roll(main.querySelector('.stage'), FIXES.scam.all[3], FIXES.scam, glass('scam'));
 }
 const alarm = () => `<h1>${head(t('danger.title'))}</h1><div class="group">${here().map((c) => `${callBtn(COUNTRIES[c].emergency)}${country ? '' : `<p>${esc(t(`place.${c}`))}</p>`}`).join('')}</div><a class="link" href="#">${esc(t('step.back'))}</a>`;
-function danger() { main.innerHTML = `<div class="read alarm" style="min-height:calc(100svh - var(--bar-h));align-content:center;padding-inline:max(var(--margin),12vw)">${alarm()}</div>`; }
+function danger() { main.innerHTML = `<div class="read alarm" style="min-height:calc(100svh - var(--bar-h));align-content:center">${alarm()}</div>`; }
 function good() {
   main.innerHTML = `<div class="fix"><div class="stage"></div><div class="side"><div class="line"><h1 class="say">${head(t('end.good'))}</h1></div><div class="moves"><a class="big" href="#">${esc(t('end.more'))}${NEXT}</a></div></div></div>`;
   const g = glass('ring'); film = play(main.querySelector('.stage'), { on: ['stuck', {}], do: 'release', button: 'power', then: 'restart' }, FIXES.ring, g, { still: true }); film.seek(film.dur);

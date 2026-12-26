@@ -13,8 +13,18 @@ export const TILES = {
 };
 // The second object, the trouble itself, is filled yellow. So are a few that stand alone.
 const YELLOW = ['bell', 'torch', 'lock', 'key', 'battery', 'full', 'crash'];
-const at = (name, x, y, size, yellow = YELLOW.includes(name)) => `<g transform="translate(${x - size / 2} ${y - size / 2}) scale(${size / 100})">${brush(DRAWINGS[name], yellow ? { paper: 'var(--pop)' } : {})}</g>`;
+// How far the ink of a drawing reaches, so that every picture starts at the edge its name starts at and stands on the same line.
+const reach = (name) => {
+  const box = [100, 0, 0]; // left, right, bottom
+  for (const s of DRAWINGS[name]) { const w = (parseFloat(s.slice(1)) || 0) / 2; for (const [, x, y] of s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)) { box[0] = Math.min(box[0], x - w); box[1] = Math.max(box[1], +x + w); box[2] = Math.max(box[2], +y + w); } }
+  return box;
+};
+const at = (name, x, floor, size, yellow = YELLOW.includes(name)) => { // x: where its ink starts. floor: where it stands.
+  const [left, right, bottom] = reach(name), k = size / 100;
+  return { end: x + (right - left) * k, svg: `<g transform="translate(${(x - left * k).toFixed(1)} ${(floor - bottom * k).toFixed(1)}) scale(${k})">${brush(DRAWINGS[name], yellow ? { paper: 'var(--pop)' } : {})}</g>` };
+};
 export function tile(id) {
   const [a, b] = (TILES[id] || MORE[id].tile).split(' ');
-  return b ? `<svg viewBox="0 0 200 166" aria-hidden="true" focusable="false">${at(a, 72, 76, 136, false)}${at(b, 161, 124, 74, true)}</svg>` : `<svg viewBox="0 0 166 166" aria-hidden="true" focusable="false">${at(a, 83, 83, 150)}</svg>`;
+  const one = at(a, 1, b ? 154 : 162, b ? 136 : 150, b ? false : undefined), two = b && at(b, one.end - 8, 164, 74, true);
+  return `<svg viewBox="0 0 ${Math.ceil((two || one).end) + 1} 166" aria-hidden="true" focusable="false">${one.svg}${two ? two.svg : ''}</svg>`;
 }

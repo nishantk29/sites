@@ -58,3 +58,20 @@ export const lao = (text) => text.replace(CUT, (w) => FIXED[w]).replace(/\u200b?
   .replace(/(ບໍ່|ຢ່າ)\u200b?(?=[\u0e81-\u0edd])/g, `$1${WJ}`).replace(/([\s"]|^)(ໃຫ້|ຖ້າ|ແລ້ວ)\u200b?(?=[\u0e81-\u0edd])/g, `$1$2${WJ}`)
   .replace(/\u200b(?=[\s"?.:,!)\]\u200b\u2060]|$)/g, '').replace(/([\s"[(\u2060]|^)\u200b/g, '$1')
   .replace(/([\u0e81-\u0ecd])\u200b?((?:ບໍ່|ຂ້ອຍ|ທ່ານ|ມັນ|ໄດ້|ແລ້ວ|ໃໝ່|ມາ|ໄປ|ໝົດ|ໃຫຍ່|ນ້ອຍ|ຫຼາຍ|ໂພດ|ດີ|ໄວ|ຢູ່|ນີ້|ນັ້ນ|ໄວ້|ຄືນ|ນຳ|ໃຜ|ແດ່|ໃດ|ອອກ|ຂຶ້ນ|ລົງ|ຄົນ|ກັນ|ແທ້)[?.!]*)(?=["\s]|$)/g, `$1${WJ}$2`); // nothing tiny left for the last line
+
+// Where a line may end, in languages that put spaces between words. A little word (a, to, de, в) stays with the word after it, the short
+// first word of a sentence does not stay behind on the line above, and a short last word does not start a line alone. Two or three
+// words at most are held together, so that a narrow column still fits them. A name in [[ ]] is looked up as it stands.
+const LITTLE = { en: /^(an?|the|my|your|to|of|or|on|in|and|for)$/i }, UNTIED = /^(vi|zh|ja|th|my|km|lo|ko)/;
+export function flow(s, lang) {
+  if (UNTIED.test(lang)) return s;
+  const w = s.split(' '); let out = w[0], held = w[0].length, name = 0;
+  for (let i = 1; i < w.length; i++) {
+    const a = w[i - 1], b = w[i];
+    name += (a.match(/\[\[/g) || []).length - (a.match(/\]\]/g) || []).length;
+    const tied = !name && !b.includes('[[') && !a.includes(']]') && held + b.length < 16
+      && (/^\p{Nd}+$/u.test(a) || (LITTLE[lang] || /^\p{Ll}{1,2}$/u).test(a) || (/[.!?]$/.test(w[i - 2] || '') && /^\p{L}{1,4}$/u.test(a)) || /^\p{L}{1,3}[.!?]$/u.test(b));
+    out += (tied ? '\u00a0' : ' ') + b; held = tied ? held + 1 + b.length : b.length;
+  }
+  return out;
+}
