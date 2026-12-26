@@ -6,10 +6,10 @@
 // Live data is off, so the same code gives the same answer twice.
 // Pages per app: scripts/impeccable-pages.json for sites, / and /help for games. SHARD=i/n takes every n-th app.
 import fs from 'node:fs';
-import net from 'node:net';
 import path from 'node:path';
-import { execFileSync, spawn } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { startApp } from './start-app.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
@@ -26,26 +26,10 @@ export function compare(found, known) {
   return { fresh: found.filter((k) => !known.includes(k)), gone: known.filter((k) => !found.includes(k)) };
 }
 
-const freePort = () => new Promise((r) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); });
-
-async function startApp(app) {
+async function findings(app, out) {
   const cwd = path.join(ROOT, app);
   if (readJson(`${app}/package.json`).scripts?.build) execFileSync('npm', ['run', 'build'], { cwd, stdio: 'ignore' });
-  const port = await freePort();
-  const child = spawn('npx', ['wrangler', 'dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(await freePort())], { cwd, stdio: 'ignore', detached: true });
-  const stop = () => { try { process.kill(-child.pid); } catch {} };
-  let exited = false;
-  child.on('exit', () => { exited = true; });
-  const base = `http://127.0.0.1:${port}`;
-  for (let i = 0; i < 160 && !exited; i++) {
-    try { await fetch(`${base}/`); return { base, stop }; } catch { await new Promise((r) => setTimeout(r, 500)); }
-  }
-  stop();
-  throw new Error(`${app}: wrangler dev did not start`);
-}
-
-async function findings(app, out) {
-  const { base, stop } = await startApp(app);
+  const { base, stop } = await startApp(cwd);
   const json = path.join(out, 'findings.json');
   try {
     // The iPhone is the deciding view, so it goes first.
