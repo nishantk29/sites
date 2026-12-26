@@ -4,6 +4,7 @@
 @font-face { font-family: "Abril Fatface"; src: url("/fonts/abril-fatface-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Alfa Slab One"; src: url("/fonts/alfa-slab-one-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Yeseva One"; src: url("/fonts/yeseva-one-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Arvo"; src: url("/fonts/arvo-700.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-700.woff2") format("woff2"); font-weight: 700 900; font-display: block; }
 
@@ -193,3 +194,26 @@ caption { text-wrap: balance; }
 .mr-head { fill: #f0d9bd; } .mr-head--sky { fill: var(--sash); } .mr-rain { stroke: #fff; stroke-width: 2; opacity: .4; } .mr-grass { fill: var(--lawn); } .mr-grass2 { fill: var(--lawn-2); } .mr-line { fill: #fff; }
 /* "Manchester" is a long word: on a narrow phone the title steps down so large text never spills. */
 @media (max-width: 29.99rem) { .club-city .hero__say h1 { font-size: min(var(--nk-fs-h1), 9vw); } }
+
+/* Manchester United: Old Trafford beside the railway, in Newton Heath's green and gold, with a slab face. */
+.club-united {
+  --font-display: "Arvo", Georgia, serif;
+  --accent: #14532d; --accent-ink: #ffffff; --link: #14532d; --red: #14532d; --on-red: #ffd766;
+  --haze: #e9dcb4; --tile: #7c2d22; --ridge: #a23b2b; --dark: #2a1d1a; --brick-ot: #9c4a32; --cream: #efe6d2; --engine: #1f2a24; --brass: #c59a45; --smoke: #fbf7ea; --turf-ot: #2e7d43; --turf-ot2: #276d3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .club-united { --accent: #ffd766; --accent-ink: #132016; --link: #ffdf85; --red: #14532d;
+    --haze: #2a2718; --tile: #4a1d17; --ridge: #63261d; --dark: #16100e; --brick-ot: #5d2d20; --cream: #b9b09b; --engine: #0c120f; --brass: #a8833a; --smoke: #6b6a63; --turf-ot: #1f5a30; --turf-ot2: #1a4e29; }
+}
+:root[data-theme="dark"] .club-united { --accent: #ffd766; --accent-ink: #132016; --link: #ffdf85; --red: #14532d;
+  --haze: #2a2718; --tile: #4a1d17; --ridge: #63261d; --dark: #16100e; --brick-ot: #5d2d20; --cream: #b9b09b; --engine: #0c120f; --brass: #a8833a; --smoke: #6b6a63; --turf-ot: #1f5a30; --turf-ot2: #1a4e29; }
+.club-united .band--next .nk-btn--primary { background: #ffd766; color: #14532d; border-color: #ffd766; }
+.u-sky { fill: var(--haze); } .u-roof { fill: var(--tile); } .u-ridge { fill: var(--ridge); } .u-shade { fill: var(--dark); } .u-wall { fill: var(--brick-ot); } .u-post { fill: var(--cream); }
+.u-head { fill: #f0d9bd; } .u-head--red { fill: #c8102e; } .u-engine { fill: var(--engine); } .u-brass { fill: var(--brass); } .u-smoke { fill: var(--smoke); }
+.u-grass { fill: var(--turf-ot); } .u-grass2 { fill: var(--turf-ot2); } .u-line { fill: #fff; }
+/* Two long words: on a narrow phone the title sizes to the screen so large text never spills. */
+@media (max-width: 29.99rem) { .club-united .hero__say h1 { font-size: min(var(--nk-fs-h1), 9vw); } }
+
+/* The front page's other clubs: each is a name, a line and its button, set apart from the next; two abreast when there is room. */
+.club { display: grid; gap: var(--s3); justify-items: start; align-content: start; margin-top: var(--s4); }
+@media (min-width: 48rem) { .band--clubs .wrap-in { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s6); } .band--clubs h2 { grid-column: 1 / -1; } }
