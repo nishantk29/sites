@@ -13,6 +13,7 @@
 * { box-sizing: border-box; }
 h1, h2, h3, .dir { font-family: var(--font-display); }
 h1, h2, h3 { text-wrap: balance; }
+p, li, dd, figcaption, summary { text-wrap: pretty; } /* no paragraph ends on one word */
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + env(safe-area-inset-top) + var(--s4)); }
 body {

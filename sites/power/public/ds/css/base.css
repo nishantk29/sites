@@ -13,6 +13,7 @@ img, svg { display: block; max-width: 100%; }
 h1, h2 { margin: 0; font-family: var(--font-display); font-weight: var(--w-heavy); font-style: normal; text-wrap: balance; }
 h3, h4 { margin: 0; font-family: var(--font-display); font-weight: var(--w-medium); font-style: normal; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
+:where(li, dd, figcaption, summary, blockquote) { text-wrap: pretty; } /* no paragraph ends on one word */
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 :focus-visible { outline: var(--nk-ix-ring) var(--ink); outline-offset: var(--nk-ix-ring-offset); }
