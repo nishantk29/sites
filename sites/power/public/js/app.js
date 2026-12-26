@@ -9,6 +9,13 @@ const { data, fig, val, defaults, markets: MARKETS } = m;
 const NF = '<span class="nf" title="No published figure found">&ndash;</span>';
 const DASH_NOTE = '<p class="foot">A dash means no published figure was found. est. marks an estimate from a stated assumption.</p>';
 const show = (f) => (f.unit === 'year' ? String(f.value) : fmt(f.value, f.dec ?? (f.value % 1 ? 2 : 0)));
+// Money reads the way people say it, sign first: "$40.74 per kW a year", not "40.74 $/kW-year".
+const PER = { 'kW-year': 'kW a year', 'MW-day': 'MW a day', 'MW-day UCAP': 'MW a day (UCAP)', 'MW-year ICAP': 'MW a year (ICAP)' };
+const said = (f) => {
+  if (f.unit.startsWith('$/')) { const per = f.unit.slice(2); return `$${show(f)} per ${PER[per] ?? per}`; }
+  return f.unit.startsWith('year') ? years(f.value) : `${show(f)} ${f.unit}`;
+};
+const years = (n) => (n > 1900 ? String(n) : `${n} ${n === 1 ? 'year' : 'years'}`);
 const $ = (id) => document.getElementById(id);
 
 const link = (f) => `<a class="src" href="${esc(f.url)}" rel="noopener">${esc(f.tag ?? f.source.split(',')[0])}</a>`;
@@ -20,7 +27,7 @@ const links = (ids) => {
 const details = (ids) => `<details class="det"><summary>Dates and notes</summary><ul>${ids.map(fig).filter(Boolean).map((f) => (
   f.value === null
     ? `<li>${esc(f.label)}: not found. ${esc(f.searched)}</li>`
-    : `<li>${esc(f.label)}: ${show(f)} ${esc(f.unit)}. ${link(f)}, ${esc(f.date)}, ${esc(f.kind)}${f.basis ? `. ${esc(f.basis)}` : ''}${f.note ? `. ${esc(f.note)}` : ''}</li>`
+    : `<li>${esc(f.label)}: ${esc(said(f))}. ${link(f)}, ${esc(f.date)}, ${esc(f.kind)}${f.basis ? `. ${esc(f.basis)}` : ''}${f.note ? `. ${esc(f.note)}` : ''}</li>`
 )).join('')}</ul></details>`;
 
 const state = { ...m.base(), market: 'pjm', plant: 'ccgt', table: 'pjm' };
@@ -58,20 +65,20 @@ function loadScenario() {
   scenario.capex = d.capex.mid; scenario.hr = d.hr; scenario.cf = d.cf === null ? null : d.cf * 100;
 }
 
-const field = (id, label, control, wide = false) => `<div class="nk-field${wide ? ' nk-field--wide' : ''}"><label for="${id}">${label}</label>${control}</div>`;
+const field = (id, label, control, about = '') => `<div class="nk-field"><label for="${id}">${label}</label>${about ? control.replace(/^<(\w+)/, `<$1 aria-describedby="${id}-about"`) : control}${about ? `<span class="inputs__about" id="${id}-about">${about}</span>` : ''}</div>`;
 const input = (id, v, step = 'any') => `<input id="${id}" type="number" inputmode="decimal" step="${step}" value="${v === null || v === undefined ? '' : v}">`;
 
 function buildInputs() {
   const mkOpts = Object.entries(MARKETS).map(([k, n]) => `<option value="${k}"${k === state.market ? ' selected' : ''}>${esc(n)}</option>`).join('');
-  const refs = ['fin.eia', 'fin.pjm', 'fin.ercot'].map((id) => `${link(fig(id))} ${fmt(val(id), 3).replace(/0+$/, '').replace(/\.$/, '')}`).join(', ');
+  const refs = ['fin.eia', 'fin.pjm', 'fin.ercot'].map((id) => `${link(fig(id))}\u00a0${fmt(val(id), 3).replace(/0+$/, '').replace(/\.$/, '')}`).join(', ');
   $('inputs').innerHTML = [
     field('in-market', 'Market', `<select id="in-market">${mkOpts}</select>`),
-    field('in-capex', 'Build cost, $/kW', input('in-capex', round(scenario.capex))),
-    field('in-cf', 'Capacity factor, %', input('in-cf', round(scenario.cf, 1))),
-    field('in-hr', 'Heat rate, MMBtu/MWh', input('in-hr', scenario.hr)),
-    field('in-gas', 'Gas price, $/MMBtu', input('in-gas', state.gas)),
-    field('in-rate', 'Cost of capital, %', input('in-rate', state.rate)),
-    field('in-life', 'Asset life, years', input('in-life', state.life, '1')),
+    field('in-capex', 'Build cost, $ per kW', input('in-capex', round(scenario.capex)), 'What it costs to build, for each kW it can make'),
+    field('in-cf', 'Capacity factor, %', input('in-cf', round(scenario.cf, 1)), 'How much it makes in a year, against running flat out'),
+    field('in-hr', 'Heat rate, MMBtu per MWh', input('in-hr', scenario.hr), 'Fuel burned for each MWh; lower is better'),
+    field('in-gas', 'Gas price, $ per MMBtu', input('in-gas', state.gas), 'MMBtu is a million British thermal units of heat'),
+    field('in-rate', 'Cost of capital, %', input('in-rate', state.rate), 'What lenders and owners want each year'),
+    field('in-life', 'Asset life, years', input('in-life', state.life, '1'), 'Years the plant has to pay itself back'),
   ].join('') + `<div class="inputs__note"><span>The ${fmt(m.base().rate)} percent cost of capital is this site's choice. Published reference points, in percent: ${refs}.</span><button type="button" class="nk-btn nk-btn--secondary" id="reset">Reset inputs</button></div>`;
   syncHeatRate();
 }
@@ -89,10 +96,11 @@ function readInputs() {
 
 // The answer: the breakeven price, its four parts on one bar, and the two yearly figures behind it.
 function buildAnswer() {
-  $('answer').innerHTML = `<div class="answer__main"><span class="answer__label" id="answer-label"></span><span class="answer__v"><span id="be"></span> <small>$ per MWh</small><span id="be-est"></span></span></div>
+  $('answer').innerHTML = `<div class="answer__main"><span class="answer__label" id="answer-label"></span><span class="answer__v"><span id="be-sign">$</span><span id="be"></span> <small>per MWh</small><span id="be-est"></span></span></div>
 ${track()}
 <dl class="parts">${PARTS.map((p) => `<div><dt><span class="key key--${p.key}"></span>${p.name}</dt><dd id="part-${p.key}"></dd></div>`).join('')}</dl>
-<dl class="also"><div><dt>Revenue needed, $ per kW a year</dt><dd id="rr"></dd></div><div><dt>Gross CONE, $ per MW-day, nameplate</dt><dd id="cone-day"></dd></div></dl>
+<dl class="also"><div><dt>Income it needs each year, per kW of size</dt><dd id="rr"></dd></div><div><dt>Gross CONE, per MW of nameplate a day</dt><dd id="cone-day"></dd></div></dl>
+<p class="answer__note">CONE is the cost of new entry: the same yearly income, per MW and per day, the way power markets quote it. Nameplate is the most the plant is built to make.</p>
 <p class="answer__note" id="answer-note"></p>`;
 }
 function renderAnswer() {
@@ -105,15 +113,16 @@ function renderAnswer() {
   const be = total(parts);
   $('answer-label').textContent = `${data.cases[state.plant].name} in ${MARKETS[state.market]} breaks even at`;
   if (be === null) { $('be').textContent = 'no figure'; delete $('be').dataset.v; } else tally($('be'), be, 2);
+  $('be-sign').hidden = be === null;
   const cfFig = fig(d.c.cf);
   $('be-est').innerHTML = cfFig.kind === 'estimate' && scenario.cf === round(d.cf * 100, 1) ? ` <span class="est" title="${esc(cfFig.basis)}">est.</span>` : '';
   // a slim copy of the price that stays under the top bar while the inputs scroll past (the full answer is read aloud, this is not)
-  $('live').innerHTML = `<span>${esc(data.cases[state.plant].name)}, ${esc(MARKETS[state.market])}</span><b>${be === null ? 'no figure' : fmt(be, 2)} <small>$ per MWh</small></b>`;
+  $('live').innerHTML = `<span>${esc(data.cases[state.plant].name)}, ${esc(MARKETS[state.market])}</span><b>${be === null ? 'no figure' : `$${fmt(be, 2)} <small>per MWh</small>`}</b>`;
   sizeTrack($('answer'), parts, be || 1);
-  for (const part of PARTS) $(`part-${part.key}`).textContent = parts ? fmt(parts[part.key], 2) : '';
-  $('rr').textContent = fmt(rr, 0) ?? '';
-  $('cone-day').textContent = fmt(grossConePerMwDay(rr), 0) ?? '';
-  $('answer-note').textContent = `Uses fixed O&M of ${fmt(d.fom.mid, 2)} $/kW-year and variable O&M of ${fmt(d.vom, 2)} $/MWh, the midpoint of the sources in the table below.${state.plant === 'bess' ? ' Battery breakeven is per MWh discharged and leaves out the cost of charging.' : ''}`;
+  for (const part of PARTS) $(`part-${part.key}`).textContent = parts ? `$${fmt(parts[part.key], 2)}` : '';
+  $('rr').textContent = rr === null ? '' : `$${fmt(rr, 0)}`;
+  $('cone-day').textContent = rr === null ? '' : `$${fmt(grossConePerMwDay(rr), 0)}`;
+  $('answer-note').textContent = `Counts $${fmt(d.fom.mid, 2)} per kW a year for fixed upkeep and staff (fixed O&M) and $${fmt(d.vom, 2)} per MWh for upkeep that rises with use (variable O&M), the midpoint of the sources in the table below.${state.plant === 'bess' ? ' Battery breakeven is per MWh discharged and leaves out the cost of charging.' : ''}`;
 }
 
 // The short answer: breakeven by plant type in every market, the unit once in the caption.
@@ -139,7 +148,7 @@ function marketTable(mk) {
     // A local cost of connecting to the grid, where one is published. It is shown, not added to the breakeven.
     const adder = fig(data.adders?.[mk]?.[plant]);
     const all = [...c.capex, ...c.fom, c.vom, c.hr, c.cf, c.lead, adder?.id].filter(Boolean);
-    return `<tr><th scope="row">${esc(pc.name)}${lead && lead.value !== null ? `<span class="sub">${lead.value} years to build</span>` : ''}${adder && adder.value !== null ? `<span class="sub">Grid connection, not in breakeven: ${fmt(adder.value, 0)} $/kW ${link(adder)}</span>` : ''}</th>
+    return `<tr><th scope="row">${esc(pc.name)}${lead && lead.value !== null ? `<span class="sub">${years(lead.value)} to build</span>` : ''}${adder && adder.value !== null ? `<span class="sub">Grid connection, not in breakeven: $${fmt(adder.value, 0)} per kW ${link(adder)}</span>` : ''}</th>
 <td class="n" data-label="Build cost">${range(d.capex, 0)}${mid(d.capex, 0)}<span class="sub">${links(c.capex)}</span></td>
 <td class="n" data-label="Fixed O&amp;M">${range(d.fom, 2)}${mid(d.fom, 2)}<span class="sub">${links(c.fom)}</span></td>
 <td class="n" data-label="Variable O&amp;M"><span class="v">${fmt(d.vom, 2)}</span><span class="sub">${links([c.vom])}</span></td>
@@ -148,7 +157,7 @@ function marketTable(mk) {
 <td class="n be" data-label="Breakeven">${be === null ? NF : `<span class="v">${fmt(be, 2)}${cfFig.kind === 'estimate' ? ' <span class="est">est.</span>' : ''}</span>`}</td></tr>
 <tr class="det-row"><td colspan="7">${details(all)}</td></tr>`;
   }).join('');
-  return `<div class="tw"><table class="dt dt--wide"><thead><tr><th scope="col">Plant type</th><th scope="col" class="n">Build cost, $/kW</th><th scope="col" class="n">Fixed O&amp;M, $/kW-year</th><th scope="col" class="n">Variable O&amp;M, $/MWh</th><th scope="col" class="n">Heat rate, MMBtu/MWh</th><th scope="col" class="n">Capacity factor, %</th><th scope="col" class="n">Breakeven, $/MWh</th></tr></thead><tbody>${rows}</tbody></table></div>${DASH_NOTE}
+  return `<div class="tw"><table class="dt dt--wide"><thead><tr><th scope="col">Plant type</th><th scope="col" class="n">Build cost, $ per kW</th><th scope="col" class="n">Fixed O&amp;M, $ per kW a year</th><th scope="col" class="n">Variable O&amp;M, $ per MWh</th><th scope="col" class="n">Heat rate, MMBtu per MWh</th><th scope="col" class="n">Capacity factor, %</th><th scope="col" class="n">Breakeven, $ per MWh</th></tr></thead><tbody>${rows}</tbody></table></div>${DASH_NOTE}
 <p class="foot">Build cost is the regional figure for ${esc(MARKETS[mk])} from each source; where sources differ the range and its midpoint are shown, and they can mix dollar years and plant designs. Running costs, heat rates and capacity factors are US national figures.</p>`;
 }
 function renderMarket() {
@@ -159,7 +168,7 @@ function renderMarket() {
 function figureTable(ids, extraRows = '') {
   const rows = ids.map((id) => {
     const f = fig(id);
-    return `<tr><th scope="row">${esc(f.label)}</th><td class="n">${f.value === null ? NF : `<span class="v">${show(f)} ${esc(f.unit)}</span>${est(f)}`}</td><td>${f.value === null ? '' : `${link(f)}<span class="sub">${esc(f.date)}</span>`}</td></tr>`;
+    return `<tr><th scope="row">${esc(f.label)}</th><td class="n">${f.value === null ? NF : `<span class="v">${esc(said(f))}</span>${est(f)}`}</td><td>${f.value === null ? '' : `${link(f)}<span class="sub">${esc(f.date)}</span>`}</td></tr>`;
   }).join('');
   return `<div class="tw"><table class="dt"><thead><tr><th scope="col">Item</th><th scope="col" class="n">Value</th><th scope="col">Source</th></tr></thead><tbody>${rows}${extraRows}</tbody></table></div>`;
 }
@@ -174,9 +183,9 @@ function coneSection() {
     rows.push(`<tr><th scope="row">${esc(pc.name)}</th><td>${esc(MARKETS[mk])}</td><td class="n">${g === null ? NF : fmt(g, 0)}</td>
 <td class="n">${!net || net.value === null || plant !== 'ct' || mk !== 'pjm' ? NF : `<span class="v">${fmt(net.value, 2)}</span><span class="sub">accredited ${link(net)}</span>`}</td></tr>`);
   }
-  const table = `<div class="tw"><table class="dt"><caption>$ per MW-day. Gross CONE is this site's calculation on nameplate capacity; net CONE is the published figure.</caption><thead><tr><th scope="col">Plant type</th><th scope="col">Market</th><th scope="col" class="n">Gross CONE</th><th scope="col" class="n">Net CONE</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
-  const mine = `<tr><th scope="row">PJM gross CONE per day (this site's calculation: $/MW-year / 365)</th><td class="n"><span class="v">${fmt(val('cone.pjm.gross') / 365, 0)} $/MW-day nameplate</span></td><td>${link(fig('cone.pjm.gross'))}</td></tr>
-<tr><th scope="row">ERCOT gross CONE level-real, per day (this site's calculation: $/kW-year x 1,000 / 365)</th><td class="n"><span class="v">${fmt(val('cone.ercot.real') * 1000 / 365, 0)} $/MW-day nameplate</span></td><td>${link(fig('cone.ercot.real'))}</td></tr>`;
+  const table = `<div class="tw"><table class="dt"><caption>$ per MW a day. Gross CONE is this site's calculation on nameplate capacity; net CONE is the published figure.</caption><thead><tr><th scope="col">Plant type</th><th scope="col">Market</th><th scope="col" class="n">Gross CONE</th><th scope="col" class="n">Net CONE</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  const mine = `<tr><th scope="row">PJM gross CONE per day (this site's calculation: yearly figure / 365)</th><td class="n"><span class="v">$${fmt(val('cone.pjm.gross') / 365, 0)} per MW a day, nameplate</span></td><td>${link(fig('cone.pjm.gross'))}</td></tr>
+<tr><th scope="row">ERCOT gross CONE level-real, per day (this site's calculation: per kW a year x 1,000 / 365)</th><td class="n"><span class="v">$${fmt(val('cone.ercot.real') * 1000 / 365, 0)} per MW a day, nameplate</span></td><td>${link(fig('cone.ercot.real'))}</td></tr>`;
   return `<p class="note">CONE is the cost of new entry: the yearly revenue a new plant needs, per day and per megawatt. Gross CONE here uses the midpoints above with your cost of capital and life, before tax and revenue offsets. Net CONE takes off expected energy revenue and is published only for PJM's simple cycle reference plant. ERCOT has no capacity market.</p>${table}${DASH_NOTE}<h3 class="sub-h">Published CONE and the PJM capacity price</h3>${figureTable(['cone.pjm.gross', 'cone.pjm.eas', 'cone.pjm.net_icap', 'cone.pjm.net_ucap', 'cone.pjm.price', 'cone.ercot.real', 'cone.ercot.nominal', 'cone.ercot.puct', 'netcone.ercot'], mine)}`;
 }
 

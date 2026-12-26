@@ -54,7 +54,7 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <nav class="pw-sections" aria-label="Power sections"><ul><li><a href="/">Start</a></li><li><a href="/how/">Making<span class="pw-more"> power</span></a></li><li><a href="/grid/">Moving<span class="pw-more"> power</span></a></li><li><a href="/keep/">Keeping<span class="pw-more"> it on</span></a></li><li><a href="/cost/compare/" aria-current="true">Paying<span class="pw-more"> for it</span></a></li><li><a href="/run/">Running<span class="pw-more"> it</span></a></li></ul></nav>
 <nav class="pw-steps" aria-label="Pages in this section"><ol><li><a href="/cost/compare/">Prices</a></li><li><a href="/cost/" aria-current="page">Calculator</a></li><li><a href="/cost/invest/">Who invests</a></li></ol></nav>
 <div class="dash__head"><h1 class="dash__title">Breakeven calculator</h1>
-<p class="dash__lede">Pick a plant, then change any number. The price updates as you type.</p></div>
+<p class="dash__lede">Pick a plant, then change any number. The price updates as you&nbsp;type.</p></div>
 <noscript><p class="note">This page needs JavaScript to calculate. Every figure, with its source and date, is in <a href="/data/inputs.json">the data file</a>.</p></noscript>
 <section class="calc" data-tint="ccgt" aria-labelledby="inputs-title">
   <h2 class="visually-hidden" id="inputs-title">Inputs and result</h2>
@@ -67,7 +67,7 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <section class="block" aria-labelledby="sum-title"><h2 id="sum-title">Every plant type in every market</h2><div id="summary"></div></section>
 <section class="block" aria-labelledby="mk-title"><h2 id="mk-title">Inputs and sources</h2>
 <div class="tabs" id="tabs" role="group" aria-label="Market"></div>
-<p class="note units-note">Build cost is in $ per kW, fixed O&amp;M in $ per kW a year, variable O&amp;M and breakeven in $ per MWh, heat rate in MMBtu per MWh and capacity factor in percent.</p>
+<p class="note units-note">Build cost is in $ per kW, fixed O&amp;M in $ per kW a year, variable O&amp;M and breakeven in $ per MWh, heat rate in MMBtu per MWh and capacity factor in&nbsp;percent.</p>
 <div id="market-table"></div></section>
 <section class="block" aria-labelledby="more-title"><h2 id="more-title">More detail</h2>
 <div class="folds">
@@ -75,15 +75,15 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <details class="fold" id="fold-reality"><summary><h3>Reported deals and projects</h3></summary><div id="reality"></div></details>
 <details class="fold method" id="fold-method"><summary><h3>Method</h3></summary>
 <ul>
-<li>Capital recovery factor = r(1+r)^n / ((1+r)^n - 1), where r is the cost of capital and n the asset life.</li>
-<li>Revenue needed, $/kW-year = capital recovery factor x build cost + fixed O&amp;M.</li>
-<li>Breakeven, $/MWh = revenue needed / (8.76 x capacity factor) + variable O&amp;M + heat rate x gas price.</li>
-<li>Gross CONE, $/MW-day = revenue needed x 1,000 / 365, on nameplate capacity.</li>
-<li>Where sources give different build costs, the page uses the midpoint of the lowest and highest. Dollar years differ between sources (2023, 2025, 2026 and nominal 2028 dollars) and are not adjusted.</li>
-<li>The combined cycle build cost is the EIA multi-shaft plant and the simple cycle figure is the EIA industrial frame turbine. Gas and solar capacity factors are US fleet averages for 2025. Wind and nuclear use the representative plant in the NLR Annual Technology Baseline. The battery figure is an estimate of one cycle a day.</li>
+<li>Capital recovery factor = r(1+r)^n / ((1+r)^n - 1), where r is the cost of capital and n the asset&nbsp;life.</li>
+<li>Income needed, $ per kW a year = capital recovery factor x build cost + fixed&nbsp;O&amp;M.</li>
+<li>Breakeven, $ per MWh = income needed / (8.76 x capacity factor) + variable O&amp;M + heat rate x gas&nbsp;price.</li>
+<li>Gross CONE, $ per MW a day = income needed x 1,000 / 365, on nameplate capacity.</li>
+<li>Where sources give different build costs, the page uses the midpoint of the lowest and highest. Dollar years differ between sources (2023, 2025, 2026 and nominal 2028 dollars) and are not&nbsp;adjusted.</li>
+<li>The combined cycle build cost is the EIA multi-shaft plant and the simple cycle figure is the EIA industrial frame turbine. Gas and solar capacity factors are US fleet averages for 2025. Wind and nuclear use the representative plant in the NLR Annual Technology Baseline. The battery figure is an estimate of one cycle a&nbsp;day.</li>
 <li>Left out: taxes and tax credits, financing during construction, the cost of charging a battery, nuclear fuel and grid connection costs.</li>
-<li>Federal tax credits, as of 13 December 2026: a wind or solar project gets the clean electricity credit only if construction began by 4 July 2026 or it is placed in service by 31 December 2027 (<a href="https://uscode.house.gov/us/usc/119-120/t26/s45Y" rel="noopener">26 U.S.C. 45Y</a>; <a href="https://www.irs.gov/instructions/i7211" rel="noopener">IRS Form 7211 instructions</a>). Storage is not subject to that cutoff.</li>
-<li>The 8 percent cost of capital is this site's choice. The 20-year life is the one PJM uses. A figure marked est. is an estimate from a stated assumption and is never shown as published.</li>
+<li>Federal tax credits, as of 13 December&nbsp;2026: a wind or solar project gets the clean electricity credit only if construction began by 4 July&nbsp;2026 or it is placed in service by 31 December&nbsp;2027 (<a href="https://uscode.house.gov/us/usc/119-120/t26/s45Y" rel="noopener">26 U.S.C. 45Y</a>; <a href="https://www.irs.gov/instructions/i7211" rel="noopener">IRS Form 7211 instructions</a>). Storage is not subject to that&nbsp;cutoff.</li>
+<li>The 8&nbsp;percent cost of capital is this site's choice. The 20-year life is the one PJM uses. A figure marked est. is an estimate from a stated assumption and is never shown as&nbsp;published.</li>
 </ul>
 </details>
 </div></section>
@@ -92,7 +92,7 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <div id="sources"></div>
 <p class="note">Every figure is also in <a href="/data/inputs.json">the data file</a>.</p>
 </section>
-<a class="next" href="/cost/invest/" data-tint="wind"><span class="next__k">Next</span><span class="next__t">Who builds plants, and how they are paid</span></a>
+<a class="next" href="/cost/invest/" data-part="pay"><span class="next__k">Next</span><span class="next__t">Who builds plants, and how they are paid</span></a>
 </main>
 </div>
 <!-- nk-footer {"credits":"power","note":"<a href=\"/settings/\">Settings</a>"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#power">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><p class="nk-foot__note"><a href="/settings/">Settings</a></p></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->
