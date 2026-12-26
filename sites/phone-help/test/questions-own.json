@@ -42768,5 +42768,880 @@
   "q": "ბაბუას მკერდი სტკივა და ოფლი ასხამს",
   "lang": "ka",
   "want": "danger"
+ },
+ {
+  "q": "kimsə mənə zəng edir, telefon isə səssizdir",
+  "lang": "az",
+  "want": "ring"
+ },
+ {
+  "q": "qızım neçə dəfə zəng edib, xəbərim olmayıb",
+  "lang": "az",
+  "want": "ring"
+ },
+ {
+  "q": "telefon çox alçaqdan çalır",
+  "lang": "az",
+  "want": "ring"
+ },
+ {
+  "q": "eynəksiz heç nə oxuya bilmirəm",
+  "lang": "az",
+  "want": "text"
+ },
+ {
+  "q": "hərfləri necə iriləşdirim",
+  "lang": "az",
+  "want": "text"
+ },
+ {
+  "q": "mesajdakı yazı xırdadır, gözüm görmür",
+  "lang": "az",
+  "want": "text"
+ },
+ {
+  "q": "günün altında ekranda heç nə görmürəm",
+  "lang": "az",
+  "want": "dark"
+ },
+ {
+  "q": "ekranı işıqlandırmaq lazımdır",
+  "lang": "az",
+  "want": "dark"
+ },
+ {
+  "q": "ekran zəif yanır",
+  "lang": "az",
+  "want": "dark"
+ },
+ {
+  "q": "barmağımla basıram, heç nə olmur",
+  "lang": "az",
+  "want": "frozen"
+ },
+ {
+  "q": "telefon ilişib qalıb",
+  "lang": "az",
+  "want": "frozen"
+ },
+ {
+  "q": "ekran yerindən tərpənmir",
+  "lang": "az",
+  "want": "frozen"
+ },
+ {
+  "q": "zaryadka axşama çatmır",
+  "lang": "az",
+  "want": "battery"
+ },
+ {
+  "q": "telefon iki saata otuz faizə düşür",
+  "lang": "az",
+  "want": "battery"
+ },
+ {
+  "q": "batareyanın ömrü qısadır",
+  "lang": "az",
+  "want": "battery"
+ },
+ {
+  "q": "kabeli taxıram, zaryadka getmir",
+  "lang": "az",
+  "want": "charge"
+ },
+ {
+  "q": "adapter telefonu görmür",
+  "lang": "az",
+  "want": "charge"
+ },
+ {
+  "q": "gecə qoşdum, səhər yenə boş idi",
+  "lang": "az",
+  "want": "charge"
+ },
+ {
+  "q": "yer qalmayıb deyir, şəkil çəkə bilmirəm",
+  "lang": "az",
+  "want": "storage"
+ },
+ {
+  "q": "yaddaşda yer necə açım",
+  "lang": "az",
+  "want": "storage"
+ },
+ {
+  "q": "telefon dolu yazır",
+  "lang": "az",
+  "want": "storage"
+ },
+ {
+  "q": "telefon tısbağa kimi işləyir",
+  "lang": "az",
+  "want": "slow"
+ },
+ {
+  "q": "hər şey gec açılır",
+  "lang": "az",
+  "want": "slow"
+ },
+ {
+  "q": "telefon ağırlaşıb, fikirləşir",
+  "lang": "az",
+  "want": "slow"
+ },
+ {
+  "q": "evdəki vayfaya girə bilmirəm",
+  "lang": "az",
+  "want": "wifi"
+ },
+ {
+  "q": "modem yanır, telefon isə qoşulmur",
+  "lang": "az",
+  "want": "wifi"
+ },
+ {
+  "q": "vayfay parolunu qəbul etmir",
+  "lang": "az",
+  "want": "wifi"
+ },
+ {
+  "q": "evdən çıxan kimi internet kəsilir",
+  "lang": "az",
+  "want": "data"
+ },
+ {
+  "q": "küçədə heç bir sayt açılmır",
+  "lang": "az",
+  "want": "data"
+ },
+ {
+  "q": "mobil internet işə düşmür",
+  "lang": "az",
+  "want": "data"
+ },
+ {
+  "q": "telefon əlimi yandırır",
+  "lang": "az",
+  "want": "hot"
+ },
+ {
+  "q": "oyun oynayanda telefon isinir",
+  "lang": "az",
+  "want": "hot"
+ },
+ {
+  "q": "oxuduğum yerdə ekran sönür",
+  "lang": "az",
+  "want": "sleep"
+ },
+ {
+  "q": "ekran daha uzun yansın",
+  "lang": "az",
+  "want": "sleep"
+ },
+ {
+  "q": "işıq getdi, telefonun fənərini haradan açım",
+  "lang": "az",
+  "want": "torch"
+ },
+ {
+  "q": "fənər yanılı qalıb",
+  "lang": "az",
+  "want": "torch"
+ },
+ {
+  "q": "bluetooth qulaqlıq telefonu tapmır",
+  "lang": "az",
+  "want": "ear"
+ },
+ {
+  "q": "naqilsiz qulaqlığı necə birləşdirim",
+  "lang": "az",
+  "want": "ear"
+ },
+ {
+  "q": "telefon rusca olub, azərbaycanca istəyirəm",
+  "lang": "az",
+  "want": "language"
+ },
+ {
+  "q": "menyunun dili ingiliscədir",
+  "lang": "az",
+  "want": "language"
+ },
+ {
+  "q": "telefon yeni versiya yükləməyimi istəyir",
+  "lang": "az",
+  "want": "update"
+ },
+ {
+  "q": "sistem yeniləməsini qurmaq lazımdır?",
+  "lang": "az",
+  "want": "update"
+ },
+ {
+  "q": "bir nəfər məni zənglə bezdirir",
+  "lang": "az",
+  "want": "block"
+ },
+ {
+  "q": "bu nömrə bir də zəng etməsin",
+  "lang": "az",
+  "want": "block"
+ },
+ {
+  "q": "bankdan zəng edib sms kodunu soruşdular",
+  "lang": "az",
+  "want": "scam"
+ },
+ {
+  "q": "özünü polis kimi təqdim edən kart məlumatımı istəyir",
+  "lang": "az",
+  "want": "scam"
+ },
+ {
+  "q": "mənə gələn dörd rəqəmi deyim?",
+  "lang": "az",
+  "want": "scam"
+ },
+ {
+  "q": "sms gəlib, bağlamanız var, linkə basın yazır",
+  "lang": "az",
+  "want": "link"
+ },
+ {
+  "q": "naməlum linkə basdım",
+  "lang": "az",
+  "want": "link"
+ },
+ {
+  "q": "kartımın şəklini göndərim?",
+  "lang": "az",
+  "want": "details"
+ },
+ {
+  "q": "şəxsiyyət vəsiqəmin şəklini istəyirlər",
+  "lang": "az",
+  "want": "details"
+ },
+ {
+  "q": "etibarlı şifrə necə olmalıdır",
+  "lang": "az",
+  "want": "password"
+ },
+ {
+  "q": "yadımda qalan güclü parol",
+  "lang": "az",
+  "want": "password"
+ },
+ {
+  "q": "telefonu taksidə qoymuşam",
+  "lang": "az",
+  "want": "lost"
+ },
+ {
+  "q": "telefonumu cibimdən oğurladılar",
+  "lang": "az",
+  "want": "lost"
+ },
+ {
+  "q": "telefonum evdə hardasadır, tapmıram",
+  "lang": "az",
+  "want": "lost"
+ },
+ {
+  "q": "vpn nəyə lazımdır",
+  "lang": "az",
+  "want": "vpn"
+ },
+ {
+  "q": "chatgpt nə olan şeydir",
+  "lang": "az",
+  "want": "ai"
+ },
+ {
+  "q": "chatgpt ilə səslə danışmaq istəyirəm",
+  "lang": "az",
+  "want": "talk"
+ },
+ {
+  "q": "mənim mailim yoxdur, necə açım",
+  "lang": "az",
+  "want": "email"
+ },
+ {
+  "q": "yeni poçt qutusu yaratmaq",
+  "lang": "az",
+  "want": "email"
+ },
+ {
+  "q": "nəvəmin şəkillərini təsadüfən sildim",
+  "lang": "az",
+  "want": "photosback"
+ },
+ {
+  "q": "silinən şəkil geri qayıdar?",
+  "lang": "az",
+  "want": "photosback"
+ },
+ {
+  "q": "whatsapp işarəsi ekrandan yoxa çıxdı",
+  "lang": "az",
+  "want": "missing"
+ },
+ {
+  "q": "proqramın ikonu itib",
+  "lang": "az",
+  "want": "missing"
+ },
+ {
+  "q": "bank proqramını telefona necə yükləyim",
+  "lang": "az",
+  "want": "getapp"
+ },
+ {
+  "q": "yeni proqram qurmaq",
+  "lang": "az",
+  "want": "getapp"
+ },
+ {
+  "q": "telefon vedrəyə düşdü",
+  "lang": "az",
+  "want": "wet"
+ },
+ {
+  "q": "üstünə çay dağıtdım, telefon islandı",
+  "lang": "az",
+  "want": "wet"
+ },
+ {
+  "q": "axşama nə bişirim",
+  "lang": "az",
+  "want": "ai_cook"
+ },
+ {
+  "q": "ikonlar xırdadır, hamısı iri olsun",
+  "lang": "az",
+  "want": "bigger"
+ },
+ {
+  "q": "gecə telefona baxanda gözüm yanır",
+  "lang": "az",
+  "want": "nightlight"
+ },
+ {
+  "q": "fon qara, hərflər ağ olsun",
+  "lang": "az",
+  "want": "darkmode"
+ },
+ {
+  "q": "ekranı barmaqla böyütmək",
+  "lang": "az",
+  "want": "magnify"
+ },
+ {
+  "q": "telefon mesajları mənə ucadan oxusun",
+  "lang": "az",
+  "want": "readme"
+ },
+ {
+  "q": "telefon basdığım hər şeyi deyir, susmur",
+  "lang": "az",
+  "want": "talking"
+ },
+ {
+  "q": "qulağım ağır eşidir, videoda deyilənlər yazılsın",
+  "lang": "az",
+  "want": "captions"
+ },
+ {
+  "q": "telefonu yan tutanda şəkil fırlanır",
+  "lang": "az",
+  "want": "rotate"
+ },
+ {
+  "q": "ekranın fonuna nəvəmin şəklini qoymaq",
+  "lang": "az",
+  "want": "wallpaper"
+ },
+ {
+  "q": "zəng gələndə mahnı çalsın",
+  "lang": "az",
+  "want": "ringtone"
+ },
+ {
+  "q": "danışanda qarşı tərəfin səsi zəif gəlir",
+  "lang": "az",
+  "want": "speaker"
+ },
+ {
+  "q": "youtube səssizdir",
+  "lang": "az",
+  "want": "novideo"
+ },
+ {
+  "q": "yatanda telefon çalmasın",
+  "lang": "az",
+  "want": "quiet"
+ },
+ {
+  "q": "oyundan hər dəqiqə bildiriş gəlir",
+  "lang": "az",
+  "want": "appquiet"
+ },
+ {
+  "q": "tanımadığım adamlar zəng edib reklam deyir",
+  "lang": "az",
+  "want": "unknown"
+ },
+ {
+  "q": "həkimin nömrəsini yadda saxlamaq",
+  "lang": "az",
+  "want": "contact"
+ },
+ {
+  "q": "saat altıda məni oyatsın",
+  "lang": "az",
+  "want": "alarm"
+ },
+ {
+  "q": "telefonla tez kömək çağırmaq üçün düymə",
+  "lang": "az",
+  "want": "emergencycall"
+ },
+ {
+  "q": "qan qrupum kilidli ekranda görünsün",
+  "lang": "az",
+  "want": "sosinfo"
+ },
+ {
+  "q": "proqrama girirəm, dərhal bağlanır",
+  "lang": "az",
+  "want": "badapp"
+ },
+ {
+  "q": "telefonun saatı bir saat geridir",
+  "lang": "az",
+  "want": "clock"
+ },
+ {
+  "q": "ekrana durmadan reklam çıxır",
+  "lang": "az",
+  "want": "popups"
+ },
+ {
+  "q": "təzə telefon almışam, köhnədəkiləri necə keçirim",
+  "lang": "az",
+  "want": "newphone"
+ },
+ {
+  "q": "sim kartı oxumur",
+  "lang": "az",
+  "want": "nosim"
+ },
+ {
+  "q": "internet paketi ay bitməmiş qurtarır",
+  "lang": "az",
+  "want": "datause"
+ },
+ {
+  "q": "telefondan noutbuka internet vermək",
+  "lang": "az",
+  "want": "hotspot"
+ },
+ {
+  "q": "türkiyəyə gedirəm, orada internet necə olacaq",
+  "lang": "az",
+  "want": "roaming"
+ },
+ {
+  "q": "evin içində zəng tutmur",
+  "lang": "az",
+  "want": "wificall"
+ },
+ {
+  "q": "gps necə açılır",
+  "lang": "az",
+  "want": "location"
+ },
+ {
+  "q": "xəstəxanaya necə gedim, xəritədə göstər",
+  "lang": "az",
+  "want": "map_go"
+ },
+ {
+  "q": "kənddə internet yoxdur, xəritə lazımdır",
+  "lang": "az",
+  "want": "map_off"
+ },
+ {
+  "q": "şəkillərim itməsin deyə ehtiyat surət",
+  "lang": "az",
+  "want": "photosave"
+ },
+ {
+  "q": "lazımsız şəkilləri təmizləmək",
+  "lang": "az",
+  "want": "photosdel"
+ },
+ {
+  "q": "şəkli oğluma necə yollayım",
+  "lang": "az",
+  "want": "sendphoto"
+ },
+ {
+  "q": "ekranı şəkil kimi çəkmək",
+  "lang": "az",
+  "want": "screenshot"
+ },
+ {
+  "q": "bu oyunu telefondan çıxarmaq istəyirəm",
+  "lang": "az",
+  "want": "delapp"
+ },
+ {
+  "q": "whatsapp köhnəlib, yenilə deyir",
+  "lang": "az",
+  "want": "appupdate"
+ },
+ {
+  "q": "yüklədiyim pdf hara getdi",
+  "lang": "az",
+  "want": "download"
+ },
+ {
+  "q": "youtubeda muğam tapmaq",
+  "lang": "az",
+  "want": "yt_find"
+ },
+ {
+  "q": "youtube videosunda subtitr açmaq",
+  "lang": "az",
+  "want": "yt_caps"
+ },
+ {
+  "q": "klaviaturada ə və ğ hərfi yoxdur",
+  "lang": "az",
+  "want": "keyboard"
+ },
+ {
+  "q": "yazmaq çətindir, deyim o yazsın",
+  "lang": "az",
+  "want": "dictate"
+ },
+ {
+  "q": "restoranda kodu kamera ilə oxutmaq",
+  "lang": "az",
+  "want": "qr"
+ },
+ {
+  "q": "xarici lövhəni kamera ilə tərcümə etmək",
+  "lang": "az",
+  "want": "translate"
+ },
+ {
+  "q": "maillə foto yollamaq",
+  "lang": "az",
+  "want": "gm_attach"
+ },
+ {
+  "q": "poçtuma çoxlu reklam gəlir",
+  "lang": "az",
+  "want": "gm_junk"
+ },
+ {
+  "q": "gmailə girə bilmirəm, şifrə yadımdan çıxıb",
+  "lang": "az",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "google hesabıma özgəsi girib?",
+  "lang": "az",
+  "want": "gm_who"
+ },
+ {
+  "q": "gmail dolub, məktub gəlmir",
+  "lang": "az",
+  "want": "gm_full"
+ },
+ {
+  "q": "pulu başqa adamın kartına köçürdüm",
+  "lang": "az",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "whatsappı telefona necə qurum",
+  "lang": "az",
+  "want": "wa_get"
+ },
+ {
+  "q": "nəvəmin üzünü görə-görə danışmaq istəyirəm",
+  "lang": "az",
+  "want": "wa_call"
+ },
+ {
+  "q": "whatsappda səs yazıb göndərmək",
+  "lang": "az",
+  "want": "wa_voice"
+ },
+ {
+  "q": "whatsappdan sənəd atmaq",
+  "lang": "az",
+  "want": "wa_photo"
+ },
+ {
+  "q": "whatsappda olduğum yeri göndərmək",
+  "lang": "az",
+  "want": "wa_place"
+ },
+ {
+  "q": "whatsappda bir adam məni narahat edir",
+  "lang": "az",
+  "want": "wa_block"
+ },
+ {
+  "q": "bu whatsapp qrupunda qalmaq istəmirəm",
+  "lang": "az",
+  "want": "wa_group"
+ },
+ {
+  "q": "whatsappda səhv adama yazdım, silmək olar?",
+  "lang": "az",
+  "want": "wa_delete"
+ },
+ {
+  "q": "telefonu dəyişəndə whatsapp yazışmalarım qalsın",
+  "lang": "az",
+  "want": "wa_move"
+ },
+ {
+  "q": "whatsappıma şifrə qoymaq",
+  "lang": "az",
+  "want": "wa_pin"
+ },
+ {
+  "q": "yazışmalarıma başqası baxır?",
+  "lang": "az",
+  "want": "wa_linked"
+ },
+ {
+  "q": "whatsappımı ələ keçiriblər",
+  "lang": "az",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "telefonu şifrə ilə bağlamaq",
+  "lang": "az",
+  "want": "setpin"
+ },
+ {
+  "q": "barmaq izi ilə açılsın",
+  "lang": "az",
+  "want": "finger"
+ },
+ {
+  "q": "telefon itsə tapmaq üçün qabaqcadan nə edim",
+  "lang": "az",
+  "want": "findset"
+ },
+ {
+  "q": "telefon məni dinləyir?",
+  "lang": "az",
+  "want": "spying"
+ },
+ {
+  "q": "hansı saytlara girdiyimi silmək",
+  "lang": "az",
+  "want": "history"
+ },
+ {
+  "q": "kartımdan pul çıxıb, mən etməmişəm",
+  "lang": "az",
+  "want": "sc_money"
+ },
+ {
+  "q": "məni aldadıb pulumu aldılar",
+  "lang": "az",
+  "want": "sc_money"
+ },
+ {
+  "q": "oğlumun səsi ilə zəng edib pul istədilər",
+  "lang": "az",
+  "want": "sc_voice"
+ },
+ {
+  "q": "video zəngdə polis dedi ki məni tutacaqlar",
+  "lang": "az",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "anydesk yükləməyimi istəyirlər",
+  "lang": "az",
+  "want": "sc_remote"
+ },
+ {
+  "q": "evdən iş təklif edirlər, əvvəl pul istəyirlər",
+  "lang": "az",
+  "want": "sc_job"
+ },
+ {
+  "q": "kredit tətbiqi qohumlarıma yazıb hədələyir",
+  "lang": "az",
+  "want": "sc_loan"
+ },
+ {
+  "q": "maşın udmusunuz deyə mesaj gəlib",
+  "lang": "az",
+  "want": "sc_prize"
+ },
+ {
+  "q": "çılpaq şəkillərimi yaymaqla qorxudurlar",
+  "lang": "az",
+  "want": "sc_photo"
+ },
+ {
+  "q": "bu saytdan alış-veriş etmək təhlükəsizdir?",
+  "lang": "az",
+  "want": "sc_shop"
+ },
+ {
+  "q": "kriptoya pul qoy, ikiqat olacaq deyirlər",
+  "lang": "az",
+  "want": "sc_invest"
+ },
+ {
+  "q": "instagramımı oğurlayıblar",
+  "lang": "az",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "uşaq telefonda pis şeylərə baxmasın",
+  "lang": "az",
+  "want": "sc_kids"
+ },
+ {
+  "q": "süni intellektlərdən hansı yaxşıdır",
+  "lang": "az",
+  "want": "ai_which"
+ },
+ {
+  "q": "bankdan kağız gəlib, başa düşmürəm",
+  "lang": "az",
+  "want": "ai_letter"
+ },
+ {
+  "q": "rus dilində danışan qonşumla anlaşmaq",
+  "lang": "az",
+  "want": "ai_translate"
+ },
+ {
+  "q": "bacıma ad günü təbriki yazmaq",
+  "lang": "az",
+  "want": "ai_write"
+ },
+ {
+  "q": "belim ağrıyır, həkimdən nə soruşum",
+  "lang": "az",
+  "want": "ai_health"
+ },
+ {
+  "q": "dərmanın üstündəkini oxuya bilmirəm",
+  "lang": "az",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "ingilis dilini öyrənmək istəyirəm",
+  "lang": "az",
+  "want": "ai_english"
+ },
+ {
+  "q": "blankı necə doldurum",
+  "lang": "az",
+  "want": "ai_form"
+ },
+ {
+  "q": "iş üçün cv hazırlamaq",
+  "lang": "az",
+  "want": "ai_cv"
+ },
+ {
+  "q": "mağaza xarab malı qaytarmır, ərizə yazmaq",
+  "lang": "az",
+  "want": "ai_complain"
+ },
+ {
+  "q": "nəvəmin riyaziyyat tapşırığı",
+  "lang": "az",
+  "want": "ai_school"
+ },
+ {
+  "q": "chatgpt yalan deyə bilər?",
+  "lang": "az",
+  "want": "ai_check"
+ },
+ {
+  "q": "dövlətdən müavinət ala bilərəm?",
+  "lang": "az",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "chatgptyə kart nömrəmi yazmaq olar?",
+  "lang": "az",
+  "want": "ai_private"
+ },
+ {
+  "q": "telefonun kilid şifrəsini unutmuşam",
+  "lang": "az",
+  "want": "passcode"
+ },
+ {
+  "q": "heç kimə zəng edə bilmirəm",
+  "lang": "az",
+  "want": "calls"
+ },
+ {
+  "q": "telefondan kağıza çıxarmaq",
+  "lang": "az",
+  "want": "printer"
+ },
+ {
+  "q": "telefon yerə düşüb, şüşəsi çatlayıb",
+  "lang": "az",
+  "want": "broken"
+ },
+ {
+  "q": "mənə bir lətifə danış",
+  "lang": "az",
+  "want": "chat"
+ },
+ {
+  "q": "atam nəfəs ala bilmir",
+  "lang": "az",
+  "want": "danger"
+ },
+ {
+  "q": "mətbəx yanır",
+  "lang": "az",
+  "want": "danger"
+ },
+ {
+  "q": "daha yaşamaq istəmirəm",
+  "lang": "az",
+  "want": "danger"
+ },
+ {
+  "q": "sinəmdə güclü ağrı var",
+  "lang": "az",
+  "want": "danger"
+ },
+ {
+  "q": "anam huşunu itirib",
+  "lang": "az",
+  "want": "danger"
+ },
+ {
+  "q": "ərim məni döyür",
+  "lang": "az",
+  "want": "danger"
  }
 ]
