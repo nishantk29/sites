@@ -49,10 +49,12 @@ async function swipe(page, hasTouch, by, ms) {
   await page.waitForTimeout(600); // as a person would: the last scroll has finished before the next starts
   const cdp = await page.context().newCDPSession(page);
   const x = width / 2, y = by > 0 ? height * 0.8 : height * 0.2;
-  const touch = (type, at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at === undefined ? [] : [{ x, y: at }] });
-  await touch('touchStart', y);
-  for (let i = 1; i <= 8; i++) { await touch('touchMove', y - (by * i) / 8); await page.waitForTimeout(ms); }
-  await touch('touchEnd');
+  // each point carries the time a real finger would have been there, so a slow machine does not turn a flick into a drag
+  const start = Date.now() / 1000;
+  const touch = (type, i, at) => cdp.send('Input.dispatchTouchEvent', { type, timestamp: start + (i * ms) / 1000, touchPoints: at === undefined ? [] : [{ x, y: at }] });
+  await touch('touchStart', 0, y);
+  for (let i = 1; i <= 8; i++) { await touch('touchMove', i, y - (by * i) / 8); await page.waitForTimeout(ms); }
+  await touch('touchEnd', 8);
   await cdp.detach();
 }
 

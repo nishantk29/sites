@@ -83,6 +83,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   const nearest = (to) => items.map((_, n) => n).sort((a, b) => Math.abs(a - to) - Math.abs(b - to));
   const hang = async (list = nearest(where())) => { const dark = after; for (const n of list) { if (dark !== after) return; await items[n].thing.hang?.(dark); dirty = true; } };
 
+  let lit = null; // where the light last stood
   let W = 0, H = 0, edge = 16, wide = false, foot = 0, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
   const resize = () => {
     W = canvas.clientWidth; H = canvas.clientHeight; wide = matchMedia('(min-width:60rem),(orientation:landscape)').matches; // the same test as site.css: words beside the picture, or under it
@@ -97,6 +98,10 @@ export async function mount(canvas, sections, { still = false, only = null, show
     camera.aspect = W / H; edge = margin();
     // on a phone a flat picture takes the text's own width and as much of its band's height as it can draw to
     items.forEach((it, i) => { if (it.thing.shape) it.size.x = it.thing.shape(wide || still ? 9 : (W - 2 * edge) / (H * BAND * (i === items.length - 1 ? 1 - foot : 1))); });
+    // on a phone they stand one screen apart, so one leaves as the next comes in and there is never an empty stretch between
+    const half = (i) => Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * frame(i).dist * camera.aspect;
+    items.forEach((it, i) => { it.turn.position.x = wide || still ? i * GAP : i && items[i - 1].turn.position.x + half(i - 1) + half(i); });
+    lit = null;
     // a flat picture is drawn in exactly the pixels it will fill
     items.forEach((it, i) => it.thing.fit?.(it.size.x / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * (frame(i).dist - it.size.z / 2)) * H * sharp, sharp));
   };
@@ -120,21 +125,21 @@ export async function mount(canvas, sections, { still = false, only = null, show
     const spare = Math.max(0, 1 - gone - it.size.y / (2 * half));
     const lift = still ? 0.04 : wide ? gone - 0.07 : gone + spare * 0.36;
     // x: on a phone it is centred on the text, a real thing together with the shadow to its right
-    return { tilt: it.thing.flat ? 0 : 0.2, x: (wide || still ? c.x * 0.3 : c.x + (it.thing.flat ? 0 : half * camera.aspect * 0.07)) + i * GAP + shift, y: c.y + half * lift, z: c.z, dist };
+    return { tilt: it.thing.flat ? 0 : 0.2, x: (wide || still ? c.x * 0.3 : c.x + (it.thing.flat ? 0 : half * camera.aspect * 0.07)) + it.turn.position.x + shift, y: c.y + half * lift, z: c.z, dist };
   };
   const look = new THREE.Vector3();
-  let stale = true, fresh = false, lit = null; // stale: the shadows are out of date; fresh: the last frame redrew them
+  let stale = true, fresh = false; // stale: the shadows are out of date; fresh: the last frame redrew them
   const relight = () => { stale = true; fresh = false; };
   const aim = (at) => {
     const i = Math.floor(clamp(at, 0, items.length - 1)), j = Math.min(items.length - 1, i + 1), k = wide ? smooth((at - i - 0.12) / 0.76) : at - i; // under a finger the pictures move exactly as far as it does
     const a = frame(i), b = frame(j), m = (p) => a[p] + (b[p] - a[p]) * k;
-    const d = m('dist') + Math.sin(Math.PI * k) * (wide ? 3.4 : 0.8);
+    const d = m('dist') + Math.sin(Math.PI * k) * (wide ? 3.4 : 0);
     look.set(m('x'), m('y'), m('z'));
     camera.position.set(look.x, look.y + d * m('tilt'), look.z + d * Math.sqrt(1 - m('tilt') ** 2));
     camera.lookAt(look);
     camera.updateProjectionMatrix();
     // the light stands over whichever thing is nearer, so its shadows stay put while the camera walks
-    const near = (k < 0.5 ? i : j) * GAP;
+    const near = items[k < 0.5 ? i : j].turn.position.x;
     if (near !== lit) { lit = near; stale = true; }
     sun.target.position.set(near, 0, 0); sun.position.set(near - 3.5, 7, 4.5); rim.position.set(4, 3, -5);
   };
@@ -164,16 +169,16 @@ export async function mount(canvas, sections, { still = false, only = null, show
     return c.length - 1;
   };
 
-  // On the way from one site to the next the ground turns from one's colour into the other's, as far as the page has moved.
-  const grounds = [canvas.parentElement, canvas.closest('.walk'), document.querySelector('.where')].filter(Boolean);
-  const rgb = (n) => (getComputedStyle(items[n].el).getPropertyValue('--tint').match(/[\da-f]{2}/gi) || []).map((v) => parseInt(v, 16));
-  let laid = '';
+  // On a phone each picture brings its own ground with it: the band is one site's colour up to the line between them, the next's after.
+  const tint = (n) => getComputedStyle(items[n].el).getPropertyValue('--tint').trim();
+  const band = canvas.parentElement;
   const ground = (at) => {
-    const i = Math.floor(at), k = smooth((at - i - 0.25) / 0.5);
-    let colour = '';
-    if (k > 0 && k < 1) { const a = rgb(i), b = rgb(i + 1); if (a.length === 3 && b.length === 3) colour = `rgb(${a.map((v, n) => Math.round(v + (b[n] - v) * k))})`; }
-    if (colour !== laid) { laid = colour; for (const e of grounds) e.style.backgroundColor = colour; }
+    const i = Math.floor(at), over = `${(1 - at + i) * 100}%`;
+    band.style.background = wide || i === at ? '' : `linear-gradient(90deg,${tint(i)} ${over},${tint(i + 1)} ${over})`;
   };
+
+  // Only what can be seen is drawn: at rest one thing, on the way two. Its neighbour's shadow would otherwise reach in at the edge.
+  const cast = () => items.forEach((o, n) => { const on = Math.abs(n - at) < 0.98; if (o.turn.visible !== on) { o.turn.visible = on; relight(); } });
 
   let playing = null; // the thing whose own picture is moving
   let at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
@@ -205,7 +210,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
       items.forEach((o, n) => { if (Math.abs(n - at) > 0.9) { if (o.turn.rotation.y) stale = true; o.turn.rotation.y = 0; o.age = 0; } });
       if (stale) moving = true;
       if (mood !== wanted) { mood = Math.abs(wanted - mood) < 0.02 ? wanted : mood + (wanted - mood) * Math.min(1, dt * 6); shine(); moving = true; }
-      ground(at);
+      ground(at); cast();
       const front = Math.abs(at - i) < 0.3 ? it : null;
       if (front !== playing) { playing?.thing.play?.(false); playing = front; playing?.thing.play?.(true); moving = true; }
       const held = !moving; // only the picture itself moves, which costs the same at any size
@@ -250,7 +255,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   const warm = (k) => {
     items.forEach((o, n) => { o.turn.visible = n === k; });
     renderer.setViewport(0, 0, 1, 1); relight(); draw(k);
-    items.forEach((o) => { o.turn.visible = true; });
+    cast();
     renderer.setViewport(0, 0, W, H); relight(); draw(at);
   };
   const near = nearest(at).filter((n) => n !== Math.round(at));
