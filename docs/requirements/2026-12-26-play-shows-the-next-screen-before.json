@@ -1,0 +1,8 @@
+{
+  "rule": "Play shows the next screen before a game builds its picture, so a slow phone never leaves the old screen up",
+  "source": "owner report 2026-12-26",
+  "scope": "games",
+  "check": "scripts/home-buttons.e2e.mjs",
+  "status": "enforced",
+  "note": "The check sees the front page's first button; Early Round's Race button is the second tap and is not covered"
+}

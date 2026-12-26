@@ -2,7 +2,7 @@
 // in-memory storage and history stand in for the browser's.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { savedGame, resumeAction, backStack, guardLeave, menuItems, menuView, menuButton, mountMenu, lastSetup, enterStarts } from './play.js';
+import { savedGame, resumeAction, backStack, guardLeave, menuItems, menuView, menuButton, mountMenu, lastSetup, enterStarts, painted } from './play.js';
 
 const memory = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }; };
 
@@ -304,4 +304,22 @@ test('enterStarts: Enter in a setup field starts the game, other keys do not', (
   fire('a'); assert.equal(started, 0);
   fire('Enter', { isComposing: true }); assert.equal(started, 0, 'not while an IME is composing');
   fire('Enter'); assert.equal(started, 1);
+});
+
+test('painted: waits for a frame, and gives up on a browser that never sends one', async () => {
+  const log = [];
+  const timers = [];
+  let frame;
+  const win = { requestAnimationFrame: (f) => { frame = f; }, setTimeout: (f, ms) => timers.push([f, ms]) };
+  const wait = painted(win).then(() => log.push('drawn'));
+  await tick();
+  assert.deepEqual(log, [], 'not before the frame');
+  frame();
+  timers.find(([, ms]) => ms === 0)[0]();
+  await wait;
+  assert.deepEqual(log, ['drawn']);
+  timers.length = 0;
+  const silent = painted(win);
+  timers[0][0]();
+  await silent;
 });
