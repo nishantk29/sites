@@ -201,7 +201,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .said th,.said td{text-align:left;padding:var(--s2) var(--s7) var(--s2) 0}
 
 /* the parts under a page's title wait for the numbers, so nothing on the screen moves when they arrive */
-@media (scripting:enabled){.sims:not([data-ready])>section~section{visibility:hidden}}
+@media (scripting:enabled){.sims:not([data-ready])>section~section{visibility:hidden}.sims:not([data-ready]){min-height:100svh}}
 #when:empty{min-height:3lh}
 /* a shared answer opens on the answer: the front page stays away while it is worked out (js/asked.js) */
 .asked #home{display:none}
