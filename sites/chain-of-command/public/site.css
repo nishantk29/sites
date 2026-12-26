@@ -1,8 +1,8 @@
-@font-face { font-family: 'Zilla Slab'; font-weight: 600; font-display: swap; src: url('fonts/zilla-slab-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Zilla Slab'; font-weight: 700; font-display: swap; src: url('fonts/zilla-slab-latin-700-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Public Sans'; font-weight: 400; font-display: swap; src: url('fonts/public-sans-latin-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Public Sans'; font-weight: 600; font-display: swap; src: url('fonts/public-sans-latin-600-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Public Sans'; font-weight: 700; font-display: swap; src: url('fonts/public-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Zilla Slab'; font-weight: 600; font-display: block; src: url('fonts/zilla-slab-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Zilla Slab'; font-weight: 700; font-display: block; src: url('fonts/zilla-slab-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Public Sans'; font-weight: 400; font-display: block; src: url('fonts/public-sans-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Public Sans'; font-weight: 600; font-display: block; src: url('fonts/public-sans-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Public Sans'; font-weight: 700; font-display: block; src: url('fonts/public-sans-latin-700-normal.woff2') format('woff2'); }
 
 :root {
   --font: 'Public Sans', system-ui, sans-serif; --font-display: 'Zilla Slab', Georgia, serif;
