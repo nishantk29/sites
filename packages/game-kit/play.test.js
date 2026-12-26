@@ -68,6 +68,26 @@ test('backStack: Back goes to the previous in-game screen, not out of the game',
   assert.equal(win.at, 1, 'still inside the game');
 });
 
+test('backStack: a browser that refuses history, or never answers a step back, never holds up the game', async () => {
+  const refuse = () => { throw new Error('refused'); };
+  const shut = backStack({ win: { history: { state: null, pushState: refuse, replaceState: refuse, go: refuse }, addEventListener() {} } });
+  shut.push('play');
+  assert.equal(shut.depth, 0, 'an entry that was refused is not counted');
+  await shut.layer(() => {})();
+  await shut.reset();
+
+  const win = fakeWindow(), seen = [];
+  const stack = backStack({ win, patience: 5, onBack: (d) => seen.push(d) });
+  const go = win.history.go;
+  win.history.go = () => {}; // silent: no popstate ever
+  stack.push('play');
+  await stack.reset(); // resolves all the same
+  win.history.go = go;
+  stack.push('levels');
+  win.history.go(-1); await tick();
+  assert.equal(seen.length, 1, 'the next real Back still works');
+});
+
 test('backStack: Back closes an open sheet first; closing it by its button removes its entry', async () => {
   const win = fakeWindow();
   const seen = [];
