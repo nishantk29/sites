@@ -1,18 +1,20 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { northToSouth, nearestFirst, orderStations, orderStops, orderNote, orderLines, orderLinesNote, subwayRank, isAway, insteadNote, FALLBACK_ID } from '../../public/order.js';
+import { nearestFirst, orderStations, orderStops, orderNote, orderLines, orderLinesNote, subwayRank, isAway, insteadNote, FALLBACK_ID } from '../../public/order.js';
 
 const stations = JSON.parse(fs.readFileSync(new URL('../../public/data/stations.json', import.meta.url))).stations;
 const BROOKLYN = { lat: 40.6906, lon: -73.9818 };
 
 describe('station order', () => {
-  it('north to south without a location', () => {
-    const o = northToSouth(stations);
+  it('starts from Times Square without a location, with no distances to mistake for your own', () => {
+    const o = orderStations(stations, null);
     expect(o).toHaveLength(stations.length);
-    for (let i = 1; i < o.length; i++) expect(o[i - 1].lat).toBeGreaterThanOrEqual(o[i].lat);
+    expect(o[0].s.id).toBe(FALLBACK_ID);
+    expect(o.at(-1).s.name).toBe('Montauk');
   });
   it('is the same every time (ties broken by name)', () => {
-    expect(northToSouth(stations).map((s) => s.id)).toEqual(northToSouth([...stations].reverse()).map((s) => s.id));
+    const ids = (list) => orderStations(list, null).map((r) => r.s.id);
+    expect(ids(stations)).toEqual(ids([...stations].reverse()));
   });
   it('nearest first from a location, with distances', () => {
     const o = nearestFirst(stations, BROOKLYN);
@@ -29,8 +31,6 @@ describe('station order', () => {
     const plain = orderStations(stations, BROOKLYN);
     const o = orderStations(stations, BROOKLYN);
     expect(o.map((r) => r.s.id)).toEqual(plain.map((r) => r.s.id));
-    const n = orderStations(stations, null).map((r) => r.s.id);
-    expect(n).toEqual(northToSouth(stations).map((s) => s.id));
     expect(o[0].d).toBeLessThanOrEqual(o[1].d);
   });
   it('saved stops keep the order added without a location, nearest first with one', () => {
@@ -43,7 +43,7 @@ describe('station order', () => {
   });
   it('says which order is active, and why when it is the fallback', () => {
     expect(orderNote(BROOKLYN)).toMatch(/Nearest first/);
-    expect(orderNote(null)).toMatch(/north to south/);
+    expect(orderNote(null)).toBe('Stations start from Times Square.');
     expect(orderNote(null, 'away')).toBe('You’re outside New York, so stations start from Times Square.');
     expect(orderNote(null, 'denied')).toMatch(/^Location is off.*Times Square.*allow location/);
   });

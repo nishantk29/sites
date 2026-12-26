@@ -43,7 +43,7 @@
 .nk-foot__note { flex: 1 0 100%; margin: 0; font-size: var(--nk-fs-small); line-height: var(--nk-lh-body); color: var(--ink-3); text-wrap: pretty; }
 .nk-foot .nk-foot__note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 .nk-foot__made { display: inline-flex; align-items: center; min-height: 44px;
-  font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: var(--nk-fs-h3); line-height: 1; letter-spacing: 0; white-space: nowrap; }
+  font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: var(--nk-fs-h3); line-height: 1; letter-spacing: 0; } /* wraps rather than leaves the screen when text is set large */
 .nk-foot .nk-foot__made:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 @media print {
   .nk-top { position: static; }

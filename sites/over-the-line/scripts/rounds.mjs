@@ -24,6 +24,11 @@ export function due(fixtures, known, today) {
   return { go: true, why: `${fresh.length} new results`, late };
 }
 
+/** With no new results, the weekly player numbers can still be newer than the site's. They wait for a round to end too. */
+export function fresher(answer, theirs, ours) {
+  return answer.go || /still being played/.test(answer.why) || !(theirs > (ours || '')) ? answer : { ...answer, go: true, why: `player numbers up to ${theirs}` };
+}
+
 /** The score to expect: the likeliest one among those that give the likeliest outcome. */
 export function likely(hm, am) {
   const p = (m) => { const out = [Math.exp(-m)]; for (let k = 1; k < 9; k++) out.push((out[k - 1] * m) / k); return out; }, H = p(hm), A = p(am), o = odds(hm, am);

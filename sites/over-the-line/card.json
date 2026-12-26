@@ -15,6 +15,7 @@
       "light": "public/art/card.webp",
       "dark": "public/art/card-dark.webp"
     },
+    "list": { "light": "public/art/list.webp", "dark": "public/art/list-dark.webp" },
     "motion": "public/art/card.js",
     "alt": "An orange ball on the goal line"
   }

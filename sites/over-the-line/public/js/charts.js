@@ -204,6 +204,17 @@ const D = {
     const g = [], rh = 54, max = 3; c.rows.forEach((r, i) => { const y = i * rh, len = (r.n / max) * (w - 50); g.push(text(0, y + 16, cut(`${r.label}, ${x.N(r.t)} ${r.from} to ${r.to}`, w), i ? '' : 'b'), rect(0, y + 24, w - 50, 18, 'band'), rect(0, y + 24, len, 18, i ? 'mark' : 'hi'), text(w, y + 39, fmt(r.n), 'b', 'end')); });
     return { svg: board(w, rh * c.rows.length, g), note: 'A full bar would be three points from every match. Counts matches from 2010.', say: c.rows.map((r) => `${r.label} at ${x.N(r.t)}: ${fmt(r.n)} points a match`).join('. ') };
   },
+  // where one player stands on each measure: everyone in a row, the best at the right, the one asked about as the ball
+  places(c, x, w) {
+    const g = [], rh = 58, k = (w - 20) / Math.max(1, c.of - 1), px = (n) => 10 + (c.of - n) * k, r = Math.min(5, Math.max(1.2, k * 0.32));
+    c.rows.forEach((row, i) => {
+      const y = i * rh;
+      g.push(text(0, y + 16, row.label, 'b'), text(w, y + 16, `${nth(row.n)} of ${c.of}`, row.n === 1 ? 'b' : '', 'end'));
+      for (let n = 1; n <= c.of; n++) if (n !== row.n) g.push(dot(px(n), y + 35, r, 'mark'));
+      g.push(dot(px(row.n), y + 35, 9, 'hi rim'));
+    });
+    return { svg: board(w, rh * c.rows.length - 8, g), key: [['hi', c.who], ['mark', 'Everyone else']], note: 'The best is furthest to the right.', say: c.rows.map((r) => `${r.label}: ${nth(r.n)} of ${c.of}`).join(', ') };
+  },
   profile(c, x, w) {
     const g = [], rh = 46; c.rows.forEach((r, i) => { const y = i * rh; g.push(text(0, y + 14, r.label, r.hi ? 'b' : ''), rect(0, y + 21, w - 44, 14, 'band'), rect(0, y + 21, ((w - 44) * r.n) / 100, 14, r.hi ? 'hi' : 'mark'), text(w, y + 34, fmt(r.n), 'b', 'end')); });
     g.push(line((w - 44) / 2, 0, (w - 44) / 2, rh * c.rows.length - 8, 'dash'));

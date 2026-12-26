@@ -2,11 +2,11 @@
    everything drawn or written on it, and one orange winter ball for the thing that matters. Charts sit straight on the grass.
    Russo One (heavy and broad, like a shirt number) for headings and verdicts, Sofia Sans for reading. */
 /* Russo One has one weight, so every weight asks for it. */
-@font-face{font-family:"Russo One";font-style:normal;font-weight:100 900;size-adjust:98%;font-display:swap;src:url("/fonts/russo-one-400.woff2") format("woff2")}
-@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:400;size-adjust:104%;font-display:swap;src:url("/fonts/sofia-sans-400.woff2") format("woff2")}
-@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:500;size-adjust:104%;font-display:swap;src:url("/fonts/sofia-sans-500.woff2") format("woff2")}
-@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:600;size-adjust:104%;font-display:swap;src:url("/fonts/sofia-sans-600.woff2") format("woff2")}
-@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:700;size-adjust:104%;font-display:swap;src:url("/fonts/sofia-sans-700.woff2") format("woff2")}
+@font-face{font-family:"Russo One";font-style:normal;font-weight:100 900;size-adjust:98%;font-display:block;src:url("/fonts/russo-one-400.woff2") format("woff2")}
+@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:400;size-adjust:104%;font-display:block;src:url("/fonts/sofia-sans-400.woff2") format("woff2")}
+@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:500;size-adjust:104%;font-display:block;src:url("/fonts/sofia-sans-500.woff2") format("woff2")}
+@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:600;size-adjust:104%;font-display:block;src:url("/fonts/sofia-sans-600.woff2") format("woff2")}
+@font-face{font-family:"Sofia Sans";font-style:normal;font-weight:700;size-adjust:104%;font-display:block;src:url("/fonts/sofia-sans-700.woff2") format("woff2")}
 :root{
   --font:"Sofia Sans",system-ui,sans-serif;--font-display:"Russo One",system-ui,sans-serif;
   --grass:#186a3b;--mown:#135c32;--far:#0d4427;--ball:#ff9a3c;--on-ball:#08301a;--soft:#7fb594;--grid:#3d8259;--chalk:#fff;--chalk-2:#eaf5ee;--chalk-3:#d3e8da;--day:#eef5ef;--pen:#0c2c1a;--pen-2:#274636;--pen-3:#42604f;
@@ -39,13 +39,15 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .in{width:min(var(--maxw),100% - 2*var(--margin));margin-inline:auto}
 
 /* the goal line runs down the page. --at is the middle of it, --paint how wide it is; the camera draws its line to meet it */
-#home,#answer{container-type:inline-size}
-.line{--paint:44px;--at:72cqw;--side:var(--margin);position:relative;background:var(--turf) 0 0/400px var(--grass)}
+/* one lawn runs under every section, so the grass never starts again part way down */
+#home,#answer{container-type:inline-size;background:var(--turf) 0 0/400px var(--grass)}
+.line{--paint:44px;--at:72cqw;--side:var(--margin);position:relative}
 .paint{position:absolute;z-index:1;inset-block:0;left:calc(var(--at) - var(--paint)/2);width:var(--paint);background:var(--stripe) 0 0/100% auto}
 @media (min-width:640px){.line{--paint:64px}}
 @media (min-width:900px){.line{--paint:80px;--at:70cqw;--side:max(var(--margin),calc((100cqw - var(--maxw))/2))}}
 .top{display:grid;grid-template-rows:auto calc(var(--paint)*4.17)}
-.top .paint{z-index:auto;top:auto;height:var(--paint)}
+.top .paint{z-index:auto;top:auto;height:var(--paint);translate:0 1px;background-position:0 100%;clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)} /* narrows with the camera's line, and tucks under the next strip */
+.answer .top .paint{mask-image:linear-gradient(#000 40%,transparent)}
 .cam{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline-offset:-3px}
 .top__say{position:relative;display:grid;gap:var(--s4);align-content:start;padding:var(--s6) var(--side) var(--s7);pointer-events:none}
 .top__say>*{pointer-events:auto;justify-self:start;max-width:100%}
@@ -103,7 +105,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .ask{display:grid;gap:var(--s3)}
 .ask label{font-size:var(--fs-body);color:var(--ink-2)}
 .ask__row{display:grid;gap:var(--s3)}
-.ask input{width:100%;min-width:0;height:var(--control-h);padding:0 var(--s4);border:0;border-radius:var(--r-control);background:var(--field);color:var(--on-field);font-size:var(--fs-body);appearance:none}
+.ask input{width:100%;min-width:0;height:var(--control-h);padding:0 var(--s4);border:0;border-radius:var(--r-button);background:var(--field);color:var(--on-field);font-size:var(--fs-body);appearance:none}
 .answer .ask__row{grid-template-columns:minmax(0,1fr) auto}
 .ask input::placeholder{color:var(--hint);opacity:1}
 @media (min-width:360px){.ask__row{grid-template-columns:minmax(0,1fr) auto}}
@@ -118,7 +120,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .under+.band__in{margin-top:var(--s5)}
 
 /* grass, mown one way and then the other */
-.band{background:var(--turf) 0 0/400px var(--grass);padding:var(--section-gap) var(--edge)}
+.band{padding:var(--section-gap) var(--edge)}
 #body .band+.band{padding-top:0}
 .beyond.beyond{background:var(--far)}
 .band__in{display:grid;gap:var(--s7);align-items:start}
@@ -127,7 +129,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 @media (min-width:900px){.band__in--two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s8)}.band__in--lead{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s8)}.band h2,.line h2{font-size:var(--fs-title1)}}
 
 /* how you want it told */
-.tune{background:var(--turf) 0 0/400px var(--grass);padding:var(--s5) var(--margin) var(--s3)}
+.tune{padding:var(--s5) var(--margin) var(--s3)}
 .tune .in{width:min(var(--maxw),100%);display:flex;flex-wrap:wrap;gap:var(--s3) var(--s7)}
 .tune fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4);min-width:0}
 /* no answer, so nothing to tune */
@@ -199,8 +201,8 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 /* the simulations: one stripe of grass for each club, and a ball that leaves a chalk line */
 .sims h1{font-size:var(--fs-display)}
 .sims .stack>p,.sims .stack>ul{max-width:var(--measure)}
-.sims{container-type:inline-size}
-.race{--edge:max(var(--margin),(100cqw - var(--maxw))/2);padding-inline:var(--edge);--ink:var(--chalk);--ink-2:var(--chalk-2);color:var(--ink);background:var(--turf) 0 0/400px var(--grass)}
+.sims{container-type:inline-size;background:var(--turf) 0 0/400px var(--grass)}
+.race{--edge:max(var(--margin),(100cqw - var(--maxw))/2);padding-inline:var(--edge);--ink:var(--chalk);--ink-2:var(--chalk-2);color:var(--ink)}
 .race h2{font-size:var(--fs-title3);padding:var(--s6) 0 var(--s4)}
 .race__foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s4);padding:var(--s5) 0 var(--s7)}
 .count{min-height:1.5em;font-variant-numeric:tabular-nums}
@@ -217,7 +219,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .score{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s2) var(--s4);font-family:var(--font-display);font-size:var(--fs-title3)}
 .score b{font-size:var(--fs-title1);font-variant-numeric:tabular-nums}
 .pick{display:grid;gap:var(--s2);justify-items:start}
-.pick select{min-height:var(--control-h);padding:0 var(--s4);border:0;border-radius:var(--r-control);background:var(--field);color:var(--on-field);font:inherit}
+.pick select{min-height:var(--control-h);padding:0 var(--s4);border:0;border-radius:var(--r-button);background:var(--field);color:var(--on-field);font:inherit}
 .sims .fig+h3{margin-top:var(--s5)}
 .sims h3{font-size:var(--fs-title3)}
 .misses,.plainlist{display:grid;gap:var(--s2);margin:0;padding:0;list-style:none}
@@ -225,7 +227,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .plainlist{list-style:disc;padding-left:var(--s5)}
 
 /* matches: a stripe of grass each, the score between the two names */
-.fix{--ink:var(--chalk);--ink-2:var(--chalk-2);--ink-3:var(--chalk-3);--edge:max(var(--margin),(100cqw - var(--maxw))/2);color:var(--ink);background:var(--turf) 0 0/400px var(--grass);padding:var(--s6) var(--edge)}
+.fix{--ink:var(--chalk);--ink-2:var(--chalk-2);--ink-3:var(--chalk-3);--edge:max(var(--margin),(100cqw - var(--maxw))/2);color:var(--ink);padding:var(--s6) var(--edge)}
 .fix>h2{font-size:var(--fs-title2);padding-bottom:var(--s5)}
 .games{list-style:none;margin:0 calc(-1*var(--edge));padding:0}
 .games>li{position:relative;display:grid;gap:var(--s2);padding:var(--s4) var(--edge)}
