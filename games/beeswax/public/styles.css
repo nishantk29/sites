@@ -116,7 +116,7 @@ html:has(.bx-play){overflow:hidden;overscroll-behavior:none}
 .bx-choose label{position:relative;cursor:pointer}
 .bx-choose input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .bx-choose span{box-sizing:border-box;display:grid;place-items:center;min-width:var(--f-btn-h);min-height:var(--f-btn-h);padding:0 var(--f-s4);border:2px solid currentColor;border-radius:var(--f-r-field)}
-.bx-choose input:checked + span{background:var(--f-ink);border-color:var(--f-ink);color:var(--f-bg)}
+.bx-choose input:checked + span{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .bx-choose input:focus-visible + span,.bx-select:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 
 /* paused and finished */

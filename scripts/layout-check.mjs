@@ -134,6 +134,8 @@ function measure({ phone }) {
     if (!seen(el) || getComputedStyle(el).display === 'inline') continue;
     const words = (el.textContent || '').trim().split(/[ \t\n\r]+/); // a no-break space keeps two words one
     if (words.length < 2) continue;
+    // Words set inside a decorative drawing are part of the picture, and which frame is on screen changes from run to run.
+    if (el.closest('svg[aria-hidden="true"]')) continue;
     const heading = /^H[1-6]$/.test(el.tagName);
     const prose = /^(P|LI|DD|FIGCAPTION|BLOCKQUOTE)$/.test(el.tagName);
     const short = !prose && !heading && words.length <= 9 && !el.querySelector('br, svg, img');
@@ -255,6 +257,7 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
     if (res && res.status() >= 400 && !/404/.test(url)) add(url, 'did not load', `answered ${res.status()}`, where);
     await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
     await page.waitForTimeout(800);
+    if (/\/ar(\/|$)|[?&]lang=ar\b/.test(url) && await page.evaluate(() => document.documentElement.dir) !== 'rtl') add(url, 'not right to left', 'an Arabic page without dir="rtl"', where);
     const first = `${id}.jpg`;
     await page.screenshot({ path: path.join(out, first), type: 'jpeg', quality: 70 });
     if (mainSel) {

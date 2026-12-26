@@ -32,7 +32,7 @@ html[data-shell="host"] .night-progress{width:100%;border-radius:0;background:va
 .stage .now-line{color:var(--f-muted);text-wrap:balance}
 .stage .now-picks{margin-inline:auto}
 .stage .now-picks .f-btn{color:var(--sky-ink)}
-.f-std .stage .now-picks .f-btn[aria-pressed="true"]{background:var(--sky-ink);color:var(--sky)}
+.f-std .stage .now-picks .f-btn[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--sky-ink)}
 .stage .now-tally{justify-items:start;text-align:left}
 .stage > .hand{width:100%;position:static}
 .stage .block{background:none;padding-inline:0}

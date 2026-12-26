@@ -1,0 +1,8 @@
+{
+  "rule": "Money and units are written one way on every page: no space after a currency sign, thousands separators, a space before a unit, the unit's proper capitals",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/check-checklist.mjs",
+  "status": "enforced",
+  "note": ""
+}

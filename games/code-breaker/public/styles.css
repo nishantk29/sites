@@ -102,7 +102,6 @@ button.ro-car{cursor:pointer;touch-action:manipulation}
 .ro-levels .f-btn{display:grid;gap:0;justify-items:center;min-height:56px;padding:var(--f-s2)}
 .ro-levels b{font-size:15px}
 .ro-levels span{font-weight:400;font-size:15px}
-.f-std .ro-levels .f-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg);text-decoration:none}
 
 /* sent trains: newest first, cars in the same order as the train above so they can be compared by eye */
 .ro-log{min-width:0;font-size:17px}

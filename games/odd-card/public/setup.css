@@ -114,7 +114,6 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .chiprow{display:flex;flex-wrap:wrap;gap:var(--f-s2)}
 .chiprow .f-btn{padding:0 var(--f-s4)}
 /* the kit's chosen look for a choice button: ink fill (aria-checked, as the radio groups set it) */
-.su .f-btn[aria-checked="true"]{background:var(--f-ink);border-color:var(--f-ink);color:var(--f-bg)}
 .note2{margin:0;font-size:var(--f-fs-small);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.su-sheet{animation:none}}
 /* the small playing-card mark in presets (letters on an ivory card) */

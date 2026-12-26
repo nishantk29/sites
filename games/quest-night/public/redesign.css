@@ -528,7 +528,7 @@ body:has(.field) .f-playbar{margin:0;border:0;--f-ink:#FFFFFF;color:#FFFFFF;back
 .pane-sec > .seg button,.side-seg button{padding:0 var(--f-s1)}
 .pane-sec[aria-label="Game log"] > .seg button:first-child{font-size:var(--f-fs-sm)}
 .msg{background:none;padding-inline:0}
-.f-std :is(.col-side,.col-log,.tools-sheet) .f-btn--secondary{background:color-mix(in srgb,var(--f-ink) 10%,transparent);text-decoration:none}
+.f-std :is(.col-side,.col-log,.tools-sheet) .f-btn--secondary:not([aria-pressed="true"]){background:color-mix(in srgb,var(--f-ink) 10%,transparent);text-decoration:none}
 .tool-box{background:none;padding:0}
 .tools-sheet .tool-grid,.col-side .tool-grid{gap:var(--f-s4)}
 .f-std :is(.col-side,.tools-sheet) .f-btn.tool{min-height:0;height:auto}

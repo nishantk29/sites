@@ -117,7 +117,7 @@ body[data-game]:not([data-game="lobby"]) > footer{display:none}
 .fr-set legend{padding:0;margin-bottom:var(--f-s2);font-weight:700}
 .fr-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:var(--f-s2)}
 .fr-options--3{grid-template-columns:repeat(3,minmax(0,1fr))}
-body.f-std main.fr-phone.fr-phone .f-btn.f-btn--secondary[aria-pressed="true"],body.f-std main.fr-phone.fr-phone .f-btn.f-btn--secondary[aria-pressed="true"]:disabled{background:var(--f-ink);color:var(--f-bg);text-decoration:none;opacity:1}
+body.f-std main.fr-phone.fr-phone .f-btn.f-btn--secondary[aria-pressed="true"],body.f-std main.fr-phone.fr-phone .f-btn.f-btn--secondary[aria-pressed="true"]:disabled{background:var(--f-accent);color:var(--f-on-accent);text-decoration:none;opacity:1;border-color:var(--f-ink)}
 
 @media (prefers-reduced-motion:reduce){
   .fr-canvas > .fr-scene,.fr-phone.fr-scene,.fr-chip,.fr-tvtools{transition:none}

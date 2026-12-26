@@ -115,7 +115,7 @@ function paintLevels(box) {
   box.replaceChildren(
     h('p', { class: 'f-text ew-level__label', id: 'level-label' }, 'Computer level'),
     h('div', { class: 'ew-level__row', role: 'group', 'aria-labelledby': 'level-label' },
-      ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel('eights-wild', l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
+      ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel('eights-wild', l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
 }
 
 const levelBox = () => { const box = h('div', { class: 'ew-level' }); paintLevels(box); return box; };
@@ -160,8 +160,8 @@ const screens = {
     const paintModes = () => {
       levels.hidden = mode === 'pass'; // people passing one phone have no computer to set
       modeRow.replaceChildren(
-        btn('Pass the phone', () => { mode = 'pass'; paintModes(); drawNames(); }, mode === 'pass' ? 'primary' : 'secondary', { 'aria-pressed': mode === 'pass' }),
-        btn('Play the computer', () => { mode = 'bot'; paintModes(); drawNames(); }, mode === 'bot' ? 'primary' : 'secondary', { 'aria-pressed': mode === 'bot' }),
+        btn('Pass the phone', () => { mode = 'pass'; paintModes(); drawNames(); }, 'secondary', { 'aria-pressed': String(mode === 'pass') }),
+        btn('Play the computer', () => { mode = 'bot'; paintModes(); drawNames(); }, 'secondary', { 'aria-pressed': String(mode === 'bot') }),
       );
     };
     const count = h('select', { class: 'ew-select', 'aria-label': 'Number of players', onchange: (e) => { seats = Number(e.target.value); drawNames(); } },

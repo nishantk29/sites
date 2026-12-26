@@ -29,7 +29,6 @@
 .gr-btn{min-height:52px;min-width:44px;border:2px solid transparent;border-radius:var(--f-r-card);font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none;background:color-mix(in srgb,var(--f-ink) 14%,transparent);color:var(--f-ink)}
 .gr-btn.f-btn--primary{background:var(--f-ink);color:var(--f-bg);border-color:var(--f-ink)}
 .gr-btn:hover,.gr-btn:active{border-color:var(--f-ink)}
-.gr-btn[aria-pressed="true"],.gr-btn[aria-pressed="true"]:hover{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-accent)}
 .gr-btn.f-btn:disabled,.gr-btn.f-btn--primary:disabled,.gr-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:2px dashed color-mix(in srgb,var(--f-ink) 55%,transparent);opacity:1;cursor:not-allowed;box-shadow:none}
 .gr-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
 .gr-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
@@ -155,7 +154,6 @@
 
 /* At the table every action looks like something to press, so second actions keep a quiet fill, not the underlined words of a game's front page. */
 .f-std .gr-btn.f-btn--secondary:not([aria-pressed="true"]){background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
-.f-std .gr-btn[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);text-decoration:none}
 .f-std .gr-btn.f-btn:disabled{background:transparent}
 
 /* the cloth of the table and the mark woven into it (felt.css) */

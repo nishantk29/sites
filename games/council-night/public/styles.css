@@ -329,7 +329,7 @@ html[data-screen="1"] .round{width:min(100%,620px)}
 
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:var(--f-r-inset);background:var(--f-bg);border:1px solid var(--f-ink)}
 .seg button{min-height:40px;padding:0 14px;border:0;border-radius:var(--f-r-inset);background:none;color:var(--f-muted);font-weight:700;font-size:var(--f-fs-sm)}
-.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-ink);color:var(--f-bg)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .seg.mini{padding:2px}.seg.mini button{min-height:36px;padding:0 10px}
 .side-seg{display:flex;width:100%}.side-seg button{flex:1}
 
@@ -489,7 +489,7 @@ html{color-scheme:light}
 .tips .ico{width:20px;height:20px;flex:none;color:var(--f-ink)}
 .table-scroll{overflow-x:auto}
 .toggle input{accent-color:var(--f-ink)}
-.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-ink);color:var(--f-bg)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .round-felt{inset:21%;padding:9%}
 .knight{z-index:2}
 .knight-name{background:var(--f-bg);padding:0 4px;border-radius:var(--f-r-inset)}

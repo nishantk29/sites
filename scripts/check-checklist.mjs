@@ -8,6 +8,7 @@
 //   all-caps     no text-transform:uppercase on labels (a join-code input is the one exception)
 //   rooms        room files only in games that have a Durable Object to hold the room
 //   text         no NaN, undefined, [object Object] or em dash in a page's visible text
+//   units        money and units are written one way: $5,000 not $ 5000, 5 MWh not 5MWh or 5 Mwh
 // Known gaps live in scripts/checklist-known.json with a reason. The list may only shrink: a known gap that is
 // fixed must be taken off it, so the run also fails on a stale entry.
 import fs from 'node:fs';
@@ -24,6 +25,20 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 // Visible text of an HTML file: no comments, scripts, styles or tags.
 export function visibleText(html) {
   return html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' ');
+}
+
+const MONEY_AND_UNITS = [
+  ['a space after the currency sign', /[$£€₹]\s+\d/],
+  ['a large number with no thousands separator', /[$£€₹]\d{5,}|\b\d{5,}(?=\s?(?:[kMGT]W|[kMGT]Wh|km|kg|miles)\b)/],
+  ['a number run into its unit', /\b\d(?:[\d,.]*\d)?(?:[kMGT]W|[kMGT]Wh|km|kg|GB|TB|MB)\b/],
+  ['a unit in the wrong capitals', /\b\d[\d,.]*\s?(?:Mw|mw|Mwh|mwh|MWH|Kw|KW|Kwh|KWh|KWH|kwh|Gwh|GWH|KM|Kg|KG)\b/],
+  ['the currency written twice', /[$£€]\d[\d,.]*\s?(?:dollars|pounds|euros)\b/],
+];
+
+/** Money and units written wrongly in a page, one line per kind. Inline tags join, so $<b>5</b> reads as $5. */
+export function unitFaults(html) {
+  const text = visibleText(html.replace(/<\/?(?:span|b|strong|em|i|a|abbr|sup|sub|data)\b[^>]*>/gi, ''));
+  return MONEY_AND_UNITS.flatMap(([why, re]) => { const m = text.match(re); return m ? [`${why} ("${m[0]}")`] : []; });
 }
 
 // Rules (selector + body) of a stylesheet, with comments removed. Media queries are flattened, which is fine here.
@@ -76,6 +91,7 @@ export function checkApp(app) {
     const t = visibleText(read(f));
     for (const bad of ['NaN', 'undefined', '[object Object]']) if (new RegExp(`(^|\\W)${bad.replace(/[[\]]/g, '\\$&')}(\\W|$)`).test(t)) gap('text', `${path.relative(app, f)} shows "${bad}"`);
     if (t.includes('—')) gap('text', `${path.relative(app, f)} has an em dash in its text`);
+    for (const why of unitFaults(read(f))) gap('units', `${path.relative(app, f)} has ${why}`);
   }
   return gaps;
 }

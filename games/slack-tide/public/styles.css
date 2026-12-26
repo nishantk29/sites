@@ -120,8 +120,7 @@ button.sl-take::after{content:"";position:absolute;inset:-4px}
 .sl-setup input{display:block;width:100%;box-sizing:border-box;min-height:52px;margin-top:var(--f-s2);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-card);background:transparent;color:var(--f-ink);font:inherit;font-size:17px;padding:0 var(--f-s3)}
 .sl-options{display:flex;gap:var(--f-s2);align-items:center}
 .sl-options > .f-btn{flex:1 1 0;width:auto}
-.f-std main .sl-options .f-btn{min-width:52px;min-height:52px;text-decoration:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent);color:var(--f-ink)}
-.f-std main .sl-options .f-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
+.f-std main .sl-options .f-btn{min-width:52px;min-height:52px;text-decoration:none}
 .sl-end{padding-top:0}
 .sl-end > .sl-water--end{width:100vw;justify-self:center;box-sizing:border-box;padding:var(--f-s5) 0 0;justify-items:center;border-bottom:var(--f-s4) solid #E3BE84}
 .sl-water--end .sl-pool{width:min(86vw,calc(30svh * 1.22));padding-block:0;background:none;border:0}
