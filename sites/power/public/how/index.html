@@ -54,23 +54,23 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
 <nav class="pw-sections" aria-label="Power sections"><ul><li><a href="/">Start</a></li><li><a href="/how/" aria-current="page">Making<span class="pw-more"> power</span></a></li><li><a href="/grid/">Moving<span class="pw-more"> power</span></a></li><li><a href="/keep/">Keeping<span class="pw-more"> it on</span></a></li><li><a href="/cost/compare/">Paying<span class="pw-more"> for it</span></a></li><li><a href="/run/">Running<span class="pw-more"> it</span></a></li></ul></nav>
 <nav class="pw-steps" aria-label="Pages in this section"><ol><li><a href="/how/" aria-current="page">The machines</a></li><li><a href="/tech/">The mix, and what is next</a></li></ol></nav>
 <div class="dash__head"><h1 class="dash__title">Making power</h1>
-<p class="dash__lede">How each kind of US power plant makes electricity, step by step.</p></div>
+<p class="dash__lede">How each kind of US power plant makes electricity, step by&nbsp;step.</p></div>
 <section class="block" aria-labelledby="how-gas">
-  <h2 id="how-gas">Gas</h2>
+  <h2 class="unseen" id="how-gas">Gas</h2>
   <ul class="cards cards--how">
     <li><a class="card card--how" href="/how/gas-simple-cycle/" data-slug="gas-simple-cycle" data-tint="ct"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-simple-cycle-dark.webp"><img class="card__pic" src="/plates/gas-simple-cycle-light.webp" alt="" width="1120" height="544" loading="lazy"></picture><h3 class="card__name">Simple-cycle gas turbine</h3><span class="card__desc">Burns gas to spin a turbine directly. Quick to start, so it runs mostly at the busiest hours.</span></a></li>
-    <li><a class="card card--how" href="/how/gas-combined-cycle/" data-slug="gas-combined-cycle" data-tint="ccgt"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-combined-cycle-dark.webp"><img class="card__pic" src="/plates/gas-combined-cycle-light.webp" alt="" width="941" height="513" loading="lazy"></picture><h3 class="card__name">Combined-cycle gas plant</h3><span class="card__desc">Uses the hot exhaust of a gas turbine to raise steam for a second turbine, so the same fuel makes more power.</span></a></li>
+    <li><a class="card card--how" href="/how/gas-combined-cycle/" data-slug="gas-combined-cycle" data-tint="ccgt"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/gas-combined-cycle-dark.webp"><img class="card__pic" src="/plates/gas-combined-cycle-light.webp" alt="" width="941" height="513" loading="lazy"></picture><h3 class="card__name"><span class="whole">Combined-cycle</span> gas plant</h3><span class="card__desc">Uses the hot exhaust of a gas turbine to raise steam for a second turbine, so the same fuel makes more power.</span></a></li>
   </ul>
 </section>
 <section class="block" aria-labelledby="how-ren">
-  <h2 id="how-ren">Renewables</h2>
+  <h2 class="unseen" id="how-ren">Renewables</h2>
   <ul class="cards cards--how">
     <li><a class="card card--how" href="/how/solar/" data-slug="solar" data-tint="solar"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/solar-dark.webp"><img class="card__pic" src="/plates/solar-light.webp" alt="" width="1115" height="667" loading="lazy"></picture><h3 class="card__name">Solar</h3><span class="card__desc">Sunlight frees electrons in silicon cells; an inverter turns their direct current into grid power.</span></a></li>
     <li><a class="card card--how" href="/how/wind/" data-slug="wind" data-tint="wind"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/wind-dark.webp"><img class="card__pic" src="/plates/wind-light.webp" alt="" width="779" height="537" loading="lazy"></picture><h3 class="card__name">Wind</h3><span class="card__desc">Moving air turns the blades, and the rotor spins a generator at the top of the tower.</span></a></li>
   </ul>
 </section>
 <section class="block" aria-labelledby="how-firm">
-  <h2 id="how-firm">Storage and firm power</h2>
+  <h2 class="unseen" id="how-firm">Storage and firm power</h2>
   <ul class="cards cards--how">
     <li><a class="card card--how" href="/how/battery/" data-slug="battery" data-tint="bess"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/battery-dark.webp"><img class="card__pic" src="/plates/battery-light.webp" alt="" width="1120" height="399" loading="lazy"></picture><h3 class="card__name">Battery storage</h3><span class="card__desc">Charges from the grid when power is plentiful and sends it back when it is needed, over a few hours.</span></a></li>
     <li><a class="card card--how" href="/how/nuclear/" data-slug="nuclear" data-tint="nuclear"><picture><source media="(prefers-color-scheme: dark)" srcset="/plates/nuclear-dark.webp"><img class="card__pic" src="/plates/nuclear-light.webp" alt="" width="735" height="381" loading="lazy"></picture><h3 class="card__name">Nuclear</h3><span class="card__desc">Splitting uranium atoms heats water into steam that spins a turbine, day and night.</span></a></li>
@@ -85,9 +85,9 @@ var n=cur()==='dark'?'light':'dark';if(n===dev())forget();else{d.setAttribute('d
     <li><a class="src" href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_6_07_a">EIA, Electric Power Monthly, capacity factors by technology</a></li>
     <li><a class="src" href="https://atb.nlr.gov/">NLR (formerly NREL), Annual Technology Baseline</a></li>
   </ul>
-  <p class="note">A number with no published source is left out rather than guessed.</p>
+  <p class="note">A number with no published source is left out rather than&nbsp;guessed.</p>
 </section>
-<a class="next" href="/tech/" data-tint="solar"><span class="next__k">Next</span><span class="next__t">The mix, and what is next</span></a>
+<a class="next" href="/tech/" data-part="make"><span class="next__k">Next</span><span class="next__t">The mix, and what is next</span></a>
 </main>
 </div>
 <!-- nk-footer {"credits":"power","note":"<a href=\"/settings/\">Settings</a>"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#power">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><p class="nk-foot__note"><a href="/settings/">Settings</a></p></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->
