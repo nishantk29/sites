@@ -58,9 +58,9 @@ export const STAGES = [
       [0, 1, 2, 3, 4, 5].forEach((i) => { const a = t - 34.2 - i * 0.5, x = mix(-420, -96, clamp(a / 4.6 + 0.35)) - i * 26, q = mix(-330, -120, clamp(a / 4.6 + 0.35)) - i * 22, gone = [Infinity, 35.6, 36.8, 37.6, 38.4, 36.2][i], h = t > gone ? max(-6, 26 - (t - gone) ** 2 * 26) : 26 + bob(k, i); if (h > -5) k.plane('avenger', x, h, q, 2.1, { roll: t > gone ? 0.7 : sway(k, i) }); if (t > gone) { k.splash(x + 6, q + 4, (t - gone - 0.9) / 3.4, 24); for (let j = 0; j < 5; j++) k.puff(x - j * 7, max(2, h + j * 5), q - j * 6, t - gone - 0.1 * j, 4, 4 + j, DARK, i + j); } });
       for (const [i, q] of [[0, [-150, 60, -240]], [1, [-96, 52, -190]], [2, [-230, 74, -300]]]) { const w = k.clock * 0.7 + i * 2; k.plane('zero', q[0] + 34 * sin(w), q[1] + 5 * sin(w * 1.3), q[2] + 22 * cos(w), w + PI / 2 + 0.6, { roll: 0.8, tint: i ? RED : BLUE }); }
       k.flak(33, 39.4, 5, [-240, -70, 28, 74, -260, -80], 4);
-      crewJ(k, -1, 34, t > 33 && t < 39.6, 5); crewJ(k, -1, -40, t > 33 && t < 39.6, 9); crewJ(k, -1, 56, t > 33 && t < 39.6, 12);
-      const low = t > 35.4 && t < 38.4; k.man('mechanic', 2, { x: -8.4, z: 37.4, yaw: facing(-1, -0.6), job: low ? 'crouch' : 'watch', seed: 0.2 }, Y); k.man('officerJ', 1, { x: -10.8, z: 33.0, yaw: facing(-1, -1), job: low ? 'crouch' : 'point', seed: 0.52 }, Y); k.man('mechanic', 1, { x: -7.2, z: 30.6, yaw: facing(-0.4, -1), job: low ? 'crouch' : 'watch', seed: 0.77 }, Y); k.man('flyerJ', 0, { path: [[33, -6, 4], [38, -4.6, 26], [60, -4.6, 26.2]], x: 0, z: 0, yaw: -1, job: 'watch', seed: 0.61 }, Y);
-      k.line('mechanic', 5, [-12, 12], [-13, -26], -PI / 2, low ? 'crouch' : 'watch', Y, 6); k.line('officerJ', 4, [-14.6, -8.6], [-16.4, -8.6], -0.3, 'glass', Y + 8.3, 5);
+      crewJ(k, -1, 34, [33, 39.6], 5); crewJ(k, -1, -40, [33, 39.6], 9); crewJ(k, -1, 56, [33, 39.6], 12);
+      const low = (i, own) => ({ next: [[35.3 + 0.13 * i, 'crouch'], [38.3 + 0.2 * i, own]] }); k.man('mechanic', 2, { x: -8.4, z: 37.4, yaw: facing(-1, -0.6), job: 'watch', ...low(1, 'watch'), seed: 0.2 }, Y); k.man('officerJ', 1, { x: -10.8, z: 33.0, yaw: facing(-1, -1), job: 'point', ...low(0, 'point'), seed: 0.52 }, Y); k.man('mechanic', 1, { x: -7.2, z: 30.6, yaw: facing(-0.4, -1), job: 'watch', ...low(2, 'watch'), seed: 0.77 }, Y); k.man('flyerJ', 0, { path: [[33, -6, 4], [38, -4.6, 26], [60, -4.6, 26.2]], x: 0, z: 0, yaw: -1, job: 'watch', seed: 0.61 }, Y);
+      k.line('mechanic', 5, [-12, 12], [-13, -26], -PI / 2, 'watch', Y, 6, low(1.5, 'watch')); k.line('officerJ', 4, [-14.6, -8.6], [-16.4, -8.6], -0.3, 'glass', Y + 8.3, 5);
       for (const [x, q, i] of [[-6.4, -44, 0], [6.4, -52, 1], [-4, 92, 2], [5.6, 84, 3]]) k.plane('zero', x, Y, q, 0, { down: true, spin: i < 2 ? 0.9 : 0, tint: RED });
     } },
   { id: 'nearmiss', where: () => 'On Hiryū’s flight deck', by: () => 'hiryu', from: 40, turn: 60 * DEG, way: [0, -14], ...deckOf('hiryu'), clear: 420,
@@ -70,7 +70,7 @@ export const STAGES = [
       const Y = 18.4, { t } = k; k.ship('hiryu', 0, 0, 0, { own: true, speed: 1 }); k.ship('destroyerJ', -520, 60, 0.6);
       [[40.2, -44, 26], [41.3, -32, -20], [42.2, -56, 64], [42.8, -30, 40], [43.6, -46, -2], [39.4, -70, 10]].forEach(([at, x, z]) => k.splash(x, z, (t - at) / 4.6, 52));
       [0, 1, 2].forEach((i) => { const s = t - 41 - i * 1.3; k.plane('dauntless', mix(70, -150, (s + 3) / 9), 62 - 20 * sin(clamp((s + 2) / 6) * PI) + i * 6, mix(34, -30, (s + 3) / 9) + i * 9, -1.9, { roll: -0.35, up: s > 0 ? 0.12 : -0.35 }); });
-      k.flak(39, 45, 5, [-190, 40, 54, 110, -60, 170], 5); crewJ(k, -1, -34, true, 3); crewJ(k, -1, 30, true, 8); crewJ(k, -1, 48, true, 15);
+      k.flak(39, 45, 5, [-190, 40, 54, 110, -60, 170], 5); crewJ(k, -1, -34, ALWAYS, 3); crewJ(k, -1, 30, ALWAYS, 8); crewJ(k, -1, 48, ALWAYS, 15);
       k.man('gunnerJ', 1, { x: -10.4, z: -35, yaw: facing(-1, 0.4), job: 'point', seed: 0.34 }, Y); k.man('mechanic', 0, { x: -7.6, z: -30.4, yaw: facing(-1, 0.6), job: 'crouch', seed: 0.8 }, Y); k.man('gunnerJ', 0, { path: [[39, 4, -14], [43, -10.6, -30], [60, -11, -30.4]], x: 0, z: 0, yaw: -1.4, job: 'carry', seed: 0.5 }, Y); k.line('mechanic', 4, [-10.6, -20], [-11.4, -6], -1.8, 'crouch', Y, 11);
       k.man('flyerJ', 0, { x: 5.4, z: -40.6, yaw: facing(-1, 0.9), job: 'crouch', seed: 0.27 }, Y); k.man('mechanic', 2, { x: 3.4, z: -39.4, yaw: facing(-1, 0.5), job: 'crouch', seed: 0.63 }, Y);
       k.line('officerJ', 4, [-12.6, -1], [-15, -1], -0.5, 'glass', Y + 8.3, 5);
@@ -129,9 +129,9 @@ export const STAGES = [
     draw(k) {
       const Y = 18.4, { t } = k; k.ship('hiryu', 0, 0, 0, { own: true, speed: 1.1 }); k.ship('cruiserJ', -520, -420, 0); k.ship('destroyerJ', -300, -140, 0);
       const spots = Array.from({ length: 15 }, (_, i) => [[-5.2, 5.2][i % 2], 44 + floor(i / 2) * 9]); launch(k, 'kate', [[0, 24], ...spots.slice(0, 9)], { y: Y, from: 117.4, gap: 2.1, z0: 24, tint: BLUE, x: () => -0.8 }); spots.slice(9).forEach(([x, z]) => k.plane('zero', x, Y, z, 0, { down: true, spin: 0.8, tint: BLUE }));
-      const gone = t > 116.6; k.man('flyerJ', 0, { path: [[113, 7.6, 31], [116.2, 2.0, 25.4], [116.3, 2.0, 25.4]], x: 0, z: 0, yaw: facing(-1, 0), job: 'salute', seed: 0.4 }, Y, { shown: gone ? 0 : 1 });
-      k.man('officerJ', 0, { x: 6.4, z: 27.6, yaw: facing(-1, -0.3), job: 'salute', seed: 0.3 }, Y); k.man('officerJ', 1, { x: 7.6, z: 24.4, yaw: facing(-1, -0.1), job: 'salute', seed: 0.62 }, Y); k.man('mechanic', 0, { x: 8.6, z: 20.4, yaw: facing(-1, 0.1), job: gone ? 'wave' : 'salute', seed: 0.5 }, Y); k.man('mechanic', 3, { x: 6.0, z: 17.0, yaw: facing(-1, 0.4), job: 'crouch', seed: 0.8 }, Y);
-      k.line('mechanic', 9, [-10.8, 32], [-11.2, -30], PI / 2, gone ? 'wave' : 'salute', Y, 5); k.line('mechanic', 5, [10.4, 10], [10.8, -26], -PI / 2, gone ? 'wave' : 'stand', Y, 2); k.line('officerJ', 3, [-13, -2], [-13.4, 4], PI / 2, 'glass', Y + 8.3, 3);
+      const off = { next: [[116.6, 'wave']] }; k.man('flyerJ', 0, { path: [[113, 7.6, 31], [116.2, 2.0, 25.4], [116.3, 2.0, 25.4]], x: 0, z: 0, yaw: facing(-1, 0), job: 'salute', seed: 0.4 }, Y, { shown: 1 - ramp(t, 116.4, 116.9) });
+      k.man('officerJ', 0, { x: 6.4, z: 27.6, yaw: facing(-1, -0.3), job: 'salute', seed: 0.3 }, Y); k.man('officerJ', 1, { x: 7.6, z: 24.4, yaw: facing(-1, -0.1), job: 'salute', seed: 0.62 }, Y); k.man('mechanic', 0, { x: 8.6, z: 20.4, yaw: facing(-1, 0.1), job: 'salute', ...off, seed: 0.5 }, Y); k.man('mechanic', 3, { x: 6.0, z: 17.0, yaw: facing(-1, 0.4), job: 'crouch', seed: 0.8 }, Y);
+      k.line('mechanic', 9, [-10.8, 32], [-11.2, -30], PI / 2, 'salute', Y, 5, off); k.line('mechanic', 5, [10.4, 10], [10.8, -26], -PI / 2, 'stand', Y, 2, off); k.line('officerJ', 3, [-13, -2], [-13.4, 4], PI / 2, 'glass', Y + 8.3, 3);
     } },
   { id: 'torpedoed', where: () => 'On Yorktown’s flight deck', by: () => 'yorktown', from: 121, turn: 100 * DEG, way: [0, -10], ...deckOf('yorktown'), clear: 420,
     eye: [[121, -4.4, 19.4, 66, -24, 18.6, 38], [126.6, -5.0, 19.4, 64, -24, 18.0, 36]],
@@ -174,10 +174,12 @@ export const STAGES = [
 
 // ---- The pictures that take more than a few lines ----
 /** Three or four men at a twin gun in its tub below the deck's edge: `s` is the side, 1 to starboard. */
-const crewJ = (k, s, z, firing, seed) => gunCrew(k, s, z, firing, seed, 'gunnerJ'), crewU = (k, s, z, firing, seed) => gunCrew(k, s, z, firing, seed, 'gunnerU');
-function gunCrew(k, s, z, firing, seed, kind) {
+/** The men at one gun, which fires from one second to another. */
+const ALWAYS = [0, Infinity], crewJ = (k, s, z, fires, seed) => gunCrew(k, s, z, fires, seed, 'gunnerJ'), crewU = (k, s, z, fires, seed) => gunCrew(k, s, z, fires, seed, 'gunnerU');
+function gunCrew(k, s, z, [from, to], seed, kind) {
+  const firing = k.t >= from && k.t < to, work = (job, idle, late) => ({ job: idle, next: [[from && from + late, job], [to + late, idle]] });
   const q = DECKS[k.on], x = s * (halfDeck(q, z) + 2.7), y = q.deck[0] - 1.5, out = s * PI / 2;
-  k.man(kind, seed, { x: x - s * 0.55, z: z + 0.9, yaw: out, job: firing ? 'gun' : 'stand', seed: noise(seed) }, y); k.man(kind, seed + 1, { x: x - s * 1.2, z: z - 0.8, yaw: out + 0.7 * s, job: firing ? 'load' : 'watch', seed: noise(seed + 1) }, y); k.man(kind, seed + 2, { x: x - s * 1.5, z: z + 1.5, yaw: out - 0.7 * s, job: firing ? 'load' : 'stand', seed: noise(seed + 2) }, y); k.man(kind, seed, { x: x + s * 0.4, z: z - 1.9, yaw: out - 0.2, job: 'point', seed: noise(seed + 3) }, y);
+  k.man(kind, seed, { x: x - s * 0.55, z: z + 0.9, yaw: out, ...work('gun', 'stand', 0), seed: noise(seed) }, y); k.man(kind, seed + 1, { x: x - s * 1.2, z: z - 0.8, yaw: out + 0.7 * s, ...work('load', 'watch', 0.25), seed: noise(seed + 1) }, y); k.man(kind, seed + 2, { x: x - s * 1.5, z: z + 1.5, yaw: out - 0.7 * s, ...work('load', 'stand', 0.4), seed: noise(seed + 2) }, y); k.man(kind, seed, { x: x + s * 0.4, z: z - 1.9, yaw: out - 0.2, job: 'point', seed: noise(seed + 3) }, y);
   if (firing && sin(k.clock * 21 + seed * 9) > 0) { for (const d of [-0.17, 0.17]) k.put('flash', x + s * 2.1, y + 2.75, z + d, { size: 0.9, turn: out, lean: 0.6, room: 1 }); } if (firing) k.streaks(x + s * 2, y + 2.7, z, out - 0.12 * s, 0.6, 150, seed * 0.3);
 }
 function sailorsAtRail(k, kind, y, seed, job = 'rail') {
@@ -238,7 +240,7 @@ function torpedoPlanes(k) {
 function yorktownHit(k) {
   const Y = 17.6, { t } = k, hurt = t > 109.6; k.ship('yorktown', 0, 0, 0, { own: true, speed: t > 111 ? 0.4 : 1.3 }); k.ship('cruiserU', -430, -330, 0.2); k.ship('destroyerU', -240, 120, 0.1); k.ship('destroyerU', 260, -420, 0.1);
   k.flak(103, 111.6, 8, [-120, 50, 60, 140, -260, 0], 5);
-  for (const z of [52, -58, 74]) crewU(k, -1, z, t < 111.4, z);
+  for (const z of [52, -58, 74]) crewU(k, -1, z, [0, 111.4], z);
   // Seven of the eighteen got through. They come down one behind another.
   k.put('cloud', -108, 180, -452, { size: 64, turn: 2, tall: 0.6, room: 2, fine: 14 }); k.put('cloud', -40, 232, -640, { size: 80, turn: 5, tall: 0.5, room: 2, fine: 14 });
   for (let i = 0; i < 7; i++) { const s = t - 104.6 - i * 0.8, u = s / 4.2; if (u < -0.5 || u > 1.7) continue; const low = max(0, u - 1); k.plane('val', mix(-70, 0, u) - i * 4 + low * 60, max(34, mix(160, 40, u)) + low * low * 60, mix(-330, -20, u) + low * 110, 2.85, { up: u < 1 ? -0.95 : 0.1, roll: 0.1 * sin(i), tint: BLUE }); }
@@ -254,10 +256,10 @@ function hoses(k, Y, men, [x, z], kind) { men.forEach(([a, b, s], i) => k.man(ki
 /** A bomb going off on a deck. */
 function blast(k, x, y, z, a, size) { if (a < 0 || a > 6) return; if (a < 1.1) { for (let i = 0; i < 9; i++) k.puff(x + (noise(i + 2) - 0.5) * size * min(1, a * 3), y + noise(i * 7) * size * 1.2 * min(1, a * 3), z + (noise(i * 9) - 0.5) * size * min(1, a * 3), a, 1.1 + 0.3 * noise(i), size * 0.42, i % 3 ? FLAME : GLOW, i + 40); k.lamp(x, y + 3, z, 2.4 * (1.1 - a)); } if (a > 0.25) k.fire(x, y, z, size * 0.30, 7, size * 0.34); for (let i = 0; i < 12; i++) k.puff(x + (noise(i + z) - 0.5) * size * 1.3 * min(1, a * 2), y + noise(i * 3 + x) * size * 1.9 * min(1, a * 2.2), z + (noise(i * 5) - 0.5) * size * 1.2 * min(1, a * 2), a - i * 0.02, 5, size * 0.5, i % 2 ? DARK : BROWN, i); }
 function torpedoRun(k) {
-  const Y = 17.6, { t } = k; k.ship('yorktown', 0, 0, 0, { own: true, speed: 0.8 }); k.ship('cruiserU', -520, -260, 0.2); k.ship('destroyerU', -260, 190, 0.1); for (const z of [52, 74, -58]) crewU(k, -1, z, t < 126.4, z); k.flak(121, 126.4, 8, [-190, -40, 18, 60, -120, 60], 4);
+  const Y = 17.6, { t } = k; k.ship('yorktown', 0, 0, 0, { own: true, speed: 0.8 }); k.ship('cruiserU', -520, -260, 0.2); k.ship('destroyerU', -260, 190, 0.1); for (const z of [52, 74, -58]) crewU(k, -1, z, [0, 126.4], z); k.flak(121, 126.4, 8, [-190, -40, 18, 60, -120, 60], 4);
   for (let i = 0; i < 10; i++) { const at = 124.2 + (i % 5) * 0.35 + (i > 4 ? 0.7 : 0), u = (t - at) / 4 + 0.62, gone = [2, 5, 7, 8, 9].includes(i) ? 122.2 + i * 0.36 : Infinity, a = [-330 + 330 * u, -110 + i * 15 + (i > 4 ? 14 : 0)], s = t - gone, h = 14 + bob(k, i, 0.4) + max(0, u - 0.9) * 90; if (u < -0.2 || u > 1.3) continue; const q = s > 0 ? gone : t, X = -330 + 330 * ((q - at) / 4 + 0.62), H = s > 0 ? 14 - s * s * 11 : h; if (H > -3) k.plane('kate', s > 0 ? X + s * 40 : a[0], H, a[1], PI / 2 + 0.06, { roll: s > 0 ? s : sway(k, i) + max(0, u - 0.85) * 1.6, up: max(0, u - 0.86) * 1.2, tint: BLUE }); if (s > 0) { k.splash(X + 44, a[1], (s - 1.1) / 3.2, 24); for (let j = 0; j < 5; j++) k.puff(X + j * 6, max(2, 14 - (j * 0.2) ** 2 * 11) + 2, a[1], s - j * 0.12, 3.4, 3 + j * 0.5, DARK, i + j); } else if (u > 0.66) k.put('wake', mix(-120, -13, clamp((u - 0.66) / 0.42)) - 8, 0.35, a[1] - 3, { size: 40, turn: PI / 2, room: 1 }); }
   if (t > 126.1) { k.splash(-17, 22, (t - 126.1) / 3, 58); k.splash(-17, -8, (t - 126.4) / 3, 58); }
-  k.man('gunnerU', 0, { x: -8.6, z: 57.4, yaw: facing(-1, -0.6), job: 'point', seed: 0.4 }, Y); k.man('sailor', 1, { path: [[120, 3, 44], [124.4, -9.4, 53.4], [140, -9.8, 53.8]], x: 0, z: 0, yaw: -1.2, job: 'carry', seed: 0.55 }, Y); k.man('deckU', 3, { x: -7.4, z: 49.6, yaw: facing(-1, -0.4), job: t > 125.2 ? 'crouch' : 'watch', seed: 0.75 }, Y); k.put('patchwork', 1.4, Y, 1.2, { room: 2 });
+  k.man('gunnerU', 0, { x: -8.6, z: 57.4, yaw: facing(-1, -0.6), job: 'point', seed: 0.4 }, Y); k.man('sailor', 1, { path: [[120, 3, 44], [124.4, -9.4, 53.4], [140, -9.8, 53.8]], x: 0, z: 0, yaw: -1.2, job: 'carry', seed: 0.55 }, Y); k.man('deckU', 3, { x: -7.4, z: 49.6, yaw: facing(-1, -0.4), job: 'watch', next: [[125.2, 'crouch']], seed: 0.75 }, Y); k.put('patchwork', 1.4, Y, 1.2, { room: 2 });
 }
 function abandon(k) {
   const { t, clock } = k, roll = 0.40, c = cos(roll), s = sin(roll), on = (x, y, z) => [x * c - y * s, x * s + y * c, z]; k.ship('yorktown', 0, 0, 0, { roll, speed: 0.05, foam: true }); k.ship('destroyerU', 240, -330, 1.2, { speed: 0.1 }); k.ship('destroyerU', -190, -420, 1.0, { speed: 0.1 }); k.smoke(...on(12, 32, -7), { from: 3, to: 15, rise: 60, drift: [-40, 10], n: 14, rate: 0.05, colour: GREY, seed: 4 });
