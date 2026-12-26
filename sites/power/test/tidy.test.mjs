@@ -37,3 +37,12 @@ test('money is written the way it is said, sign first, with the unit in words', 
   }
   assert.match(fs.readFileSync(path.join(PUBLIC, 'js/app.js'), 'utf8'), /CONE is the cost of new entry/);
 });
+
+test('a phone gets one menu row under the top bar, and sources wait at the foot of the page', () => {
+  for (const f of ['cost/index.html', 'grid/index.html', 'keep/index.html', 'run/index.html', 'tech/index.html']) {
+    const page = fs.readFileSync(path.join(PUBLIC, f), 'utf8');
+    assert.match(page, /<nav class="pw-steps"[^>]*><details class="pw-parts">/, `${f} folds the parts into the page row`);
+    const at = page.search(/<details class="fold" id="(fold-)?sources"/);
+    assert.ok(at > 0 && page.indexOf('<section class=', at) === -1, `${f} keeps its sources after every section`);
+  }
+});

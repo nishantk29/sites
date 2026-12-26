@@ -37,7 +37,7 @@ if (Object.hasOwn(data.cases, asked.get('plant') ?? '')) state.plant = asked.get
 if (Object.hasOwn(MARKETS, asked.get('market') ?? '')) { state.market = asked.get('market'); state.table = state.market; }
 const scenario = {};
 const PLATES = { ccgt: ['gas-combined-cycle', 'Combined cycle'], ct: ['gas-simple-cycle', 'Gas peaker'], solar: ['solar', 'Solar'], bess: ['battery', 'Battery'],
-  wind_on: ['wind', 'Onshore wind'], wind_off: ['wind', 'Offshore wind'], nuclear: ['nuclear', 'Nuclear'] };
+  wind_on: ['wind', 'Onshore wind'], wind_off: ['wind-sea', 'Offshore wind'], nuclear: ['nuclear', 'Nuclear'] };
 const plate = (name) => `<picture><source media="(prefers-color-scheme: dark)" srcset="/plates/${name}-dark.webp"><img src="/plates/${name}-light.webp" alt="" decoding="async"></picture>`;
 // a picture added after the page loaded has to follow a light or dark choice made on the settings page
 function followChoice(root) {
@@ -75,7 +75,7 @@ function buildInputs() {
     field('in-market', 'Market', `<select id="in-market">${mkOpts}</select>`),
     field('in-capex', 'Build cost, $ per kW', input('in-capex', round(scenario.capex)), 'What it costs to build, for each kW it can make'),
     field('in-cf', 'Capacity factor, %', input('in-cf', round(scenario.cf, 1)), 'How much it makes in a year, against running flat out'),
-    field('in-hr', 'Heat rate, MMBtu per MWh', input('in-hr', scenario.hr), 'Fuel burned for each MWh; lower is better'),
+    field('in-hr', 'Heat rate', input('in-hr', scenario.hr), 'MMBtu of fuel burned for each MWh; lower is better'),
     field('in-gas', 'Gas price, $ per MMBtu', input('in-gas', state.gas), 'MMBtu is a million British thermal units of heat'),
     field('in-rate', 'Cost of capital, %', input('in-rate', state.rate), 'What lenders and owners want each year'),
     field('in-life', 'Asset life, years', input('in-life', state.life, '1'), 'Years the plant has to pay itself back'),
@@ -122,7 +122,7 @@ function renderAnswer() {
   for (const part of PARTS) $(`part-${part.key}`).textContent = parts ? `$${fmt(parts[part.key], 2)}` : '';
   $('rr').textContent = rr === null ? '' : `$${fmt(rr, 0)}`;
   $('cone-day').textContent = rr === null ? '' : `$${fmt(grossConePerMwDay(rr), 0)}`;
-  $('answer-note').textContent = `Counts $${fmt(d.fom.mid, 2)} per kW a year for fixed upkeep and staff (fixed O&M) and $${fmt(d.vom, 2)} per MWh for upkeep that rises with use (variable O&M), the midpoint of the sources in the table below.${state.plant === 'bess' ? ' Battery breakeven is per MWh discharged and leaves out the cost of charging.' : ''}`;
+  $('answer-note').textContent = `Counts $${fmt(d.fom.mid, 2)} per kW a year for fixed upkeep and staff (fixed O&M) and $${fmt(d.vom, 2)} per MWh for upkeep that rises with use (variable O&M), the midpoint of the published figures.${state.plant === 'bess' ? ' Battery breakeven is per MWh discharged and leaves out the cost of charging.' : ''}`;
 }
 
 // The short answer: breakeven by plant type in every market, the unit once in the caption.
@@ -132,7 +132,7 @@ function summaryTable() {
     return v === null ? NF : `${fmt(v, 2)}${m.estimated(plant, mk) ? ' <span class="est">est.</span>' : ''}`;
   };
   const rows = Object.entries(data.cases).map(([plant, pc]) => `<tr><th scope="row">${esc(pc.name)}</th>${Object.keys(MARKETS).map((mk) => `<td class="n be">${cell(plant, mk)}</td>`).join('')}</tr>`).join('');
-  return `<div class="tw"><table class="dt dt--sum"><caption>Breakeven price in $ per MWh, at the midpoint of the sources with your cost of capital, life and gas price.</caption><thead><tr><th scope="col">Plant type</th>${Object.values(MARKETS).map((n) => `<th scope="col" class="n">${esc(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="note scroll-hint">Scroll sideways to see all eight markets.</p>${DASH_NOTE}`;
+  return `<div class="tw"><table class="dt dt--sum"><caption>Breakeven price in $ per MWh, at the midpoint of the sources with your cost of capital, life and gas&nbsp;price.</caption><thead><tr><th scope="col">Plant type</th>${Object.values(MARKETS).map((n) => `<th scope="col" class="n">${esc(n)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="note scroll-hint">Scroll sideways to see all eight markets.</p>${DASH_NOTE}`;
 }
 
 // One sources table, switched between the markets. Units sit in the column headings only.
