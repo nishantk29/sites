@@ -32,6 +32,8 @@ The site is English only (owner, 2026-12-25: US-focused sites are). `i18n/site.j
 
 Power has its own look (owner direction, 2026-12-21): Archivo (wide, bold) for headings, IBM Plex Sans for text, tables, labels and inputs, thin rules instead of boxes, tabular numerals, four fixed colours for the four parts of a price. All of it is in `public/site.css`. Sizes stay on the shared type scale and spacing on the shared tokens, so the repo's foundation checks still apply. The two typefaces are self-hosted in `public/fonts/` with their licence texts. The shared header and footer blocks are filled by `npm run sync-ds` at the repo root.
 
+`public/js/volts.js` (the path, `/grid/`) and `public/js/keep.js` (the balance, `/keep/`) tell their story one step at a time with Next and Back. The path's six pictures are drawn by `tools/web/front/render.mjs` (`stop-make` to `stop-use`) like the front page's.
+
 ## The 3D machine pages
 
 `/how/gas-simple-cycle/`, `/how/gas-combined-cycle/`, `/how/nuclear/`, `/how/hydro/`, `/how/wind/`, `/how/solar/` and `/how/battery/` each show a plant, drawn live with three.js (MIT, built into `public/3d/`, licence beside it). The picture stays on screen while the story scrolls: the camera moves to each part, covers lift, and the machine comes apart. A word with a dotted underline lights its part. Dragging turns the machine, pointing at a part names it, and pressing a part goes to its step.
@@ -49,6 +51,7 @@ Power has its own look (owner direction, 2026-12-21): Archivo (wide, bold) for h
 | `tools/web/src/battery.js`, `bt-scene.js`, `bt-shots.js` | the battery site through one day: cells light as it charges, the sun moves, the town's windows come on (its price curve is `public/how/battery/price.js`) |
 | `tools/web/src/flow.js`, `air.js` | the streaks of gas and water, dust, the plume, the sky |
 | `tools/web/src/parts.js` | sorts the gas turbine's triangles into the pieces that move on their own |
+| `tools/web/src/arrows.js`, `*-arrows.js` | the moving arrows, one short list per step for each machine. One to three a step, coloured by what flows; labels keep off them |
 | `tools/web/build.mjs` | builds one small `public/how/<page>/scene.js` per page, with what they share in `public/3d/` |
 | `tools/web/poster.mjs` | makes a page's four still pictures (`poster-*.jpg`) |
 | `tools/web/plates.mjs`, `plates.py` | draw each machine alone on a clear background (`public/plates/`), for the home page, plant types, the calculator and the "Next" links |
@@ -57,6 +60,7 @@ Build after any change: `(cd tools/film && npm ci)`, then `node tools/web/build.
 
 How it behaves:
 
+- Each step opens with a "Watch:" line that says in plain words what moves. Back and Next go one step at a time; Pause stops the picture. A test checks that every step has its line and no more than three arrows.
 - A wide screen (or a phone on its side) puts the story over the left of a full-window picture; the picture fades into the stage colour under the words. A phone held upright keeps the picture at the top and the story below it.
 - Light and dark each have their own stage, lamps and reflections. The glow round hot parts is drawn in dark only.
 - Reduce Motion: nothing moves by itself. The camera jumps to each step instead of gliding, and Play is there for anyone who wants to run it.

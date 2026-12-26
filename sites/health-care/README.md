@@ -8,8 +8,7 @@ How the US medical system works: who pays, where care happens, how a drug arrive
 - `pages/money.mjs` holds the 2024 spending split behind the picture on `/cost/`. `pages/visit.mjs` holds the worked example: the patient and the prices are invented, and the page says so. The front page reads its sums from there.
 - `public/js/app.js`: the pickers, sliders and word search. Every page reads without it.
 - `public/art/`: the X-ray on the front page (a still shows under reduced motion or without WebGL), and the things seen through beside the text. `tools/objects.py` models and draws those (Python with numpy and Pillow): `python3 tools/objects.py wallet`.
-- `public/glass.js`, `public/glass.css`: the header and footer in laboratory glass (`docs/design-standard.md`, "Glass"). `python3 tools/glassware.py` draws the shelf's picture and prints the `SHELF` list that `glass.js` needs, so change both together. No red stain: red is only ever money here.
-- `public/_headers`: security headers. `public/_redirects`: old addresses.
+- `src/worker.js`: security headers.
 - Figures carry their year and link their source. Prices, limits and enrollment dates change every January 1, so recheck Who pays ("What changes"), Cost, Drugs and Training then, and update the date on `/help/`.
 - `npm test` checks the sums, the links, the X-ray, the headers and the redirects. A merge to `main` that changes this folder deploys it.
 

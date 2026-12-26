@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const at = (p) => fileURLToPath(new URL(p, import.meta.url)), [out, frames = 48, scale = 1, which = ''] = process.argv.slice(2);
 const js = (await build({ entryPoints: [at('./draw.js')], bundle: true, write: false, format: 'iife', nodePaths: [at('../../film/node_modules')] })).outputFiles[0].text;
-const jobs = [['tall', { kind: 'tall', W: 1170 }], ['tall-lit', { kind: 'tall', W: 1170, lit: true }], ['wide', { kind: 'wide', W: 2200 }], ['wide-lit', { kind: 'wide', W: 2200, lit: true }], ...['make', 'move', 'keep', 'pay', 'run'].map((kind) => [kind, { kind, W: 1100, lit: true }]), ['rotor', { kind: 'tall', W: 240, only: 'rotor' }]].filter(([n]) => !which || which.split(',').includes(n));
+const jobs = [['tall', { kind: 'tall', W: 1170 }], ['tall-lit', { kind: 'tall', W: 1170, lit: true }], ['wide', { kind: 'wide', W: 2200 }], ['wide-lit', { kind: 'wide', W: 2200, lit: true }], ...['make', 'move', 'keep', 'pay', 'run'].map((kind) => [kind, { kind, W: 1100, lit: true }]), ...['make', 'up', 'carry', 'down', 'deliver', 'use'].map((k) => [`stop-${k}`, { kind: `stop-${k}`, W: 640, lit: true }]), ['rotor', { kind: 'tall', W: 240, only: 'rotor' }]].filter(([n]) => !which || which.split(',').includes(n));
 fs.mkdirSync(out, { recursive: true });
 await Promise.all([0, 1].map(async (k) => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

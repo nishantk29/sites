@@ -17,7 +17,7 @@
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/*", "!/apple-touch-icon.png", "!/art/*", "!/ds/*", "!/favicon-dark.svg", "!/favicon.svg", "!/fonts/*", "!/glass.css", "!/i18n/*", "!/ink/*", "!/library.css", "!/robots.txt", "!/site.css"]
+    "run_worker_first": ["/*", "!/apple-touch-icon.png", "!/art/*", "!/ds/*", "!/favicon-dark.svg", "!/favicon.svg", "!/fonts/*", "!/i18n/*", "!/ink/*", "!/library.css", "!/robots.txt", "!/site.css"]
   },
   // The imported library's index (db/schema.sql): links only. Filled by .github/workflows/sync-manuals-library.yml.
   "d1_databases": [{ "binding": "DB", "database_name": "manuals-library", "database_id": "d347cd0c-fe1f-49e9-a3d8-a89d1bb64930" }],

@@ -6,6 +6,7 @@ import { makeFlow } from './flow.js';
 import { LOOK, COATED } from './gas.js';
 import { HY, PZ, RUN, GATE, PIPE, DRAFT, buildHydro } from './hy-scene.js';
 import { SHOTS } from './hy-shots.js';
+import { ARROWS } from './hy-arrows.js';
 
 const NAMES = { lake: 'Upper lake', dam: 'Dam', gate: 'Intake gate', penstock: 'Penstock', turb: 'Turbine', gen: 'Generator', draft: 'Draft tube', river: 'River', house: 'Powerhouse', grid: 'Transformer and power lines' };
 const STEP_OF = { lake: 'store', dam: 'store', gate: 'drop', penstock: 'drop', turb: 'spin', gen: 'spin', house: 'spin', grid: 'spin', draft: 'river', river: 'river' };
@@ -58,7 +59,7 @@ run({
   clear: { [HY.LAKE]: 0.34 },
   coated: new Set([...COATED, HY.CASE]),
   heat: {},
-  names: NAMES, stepOf: STEP_OF, shots: SHOTS, pieces,
+  names: NAMES, stepOf: STEP_OF, shots: SHOTS, arrows: ARROWS, pieces,
   move: (p) => APART[p.part] || [0, 0, 0],
   lift: 8, floor: FLOOR - 2.4, floorDrop: -2,
   opens: (part) => ['penstock', 'turb', 'gen', 'draft', 'house'].includes(part),
@@ -66,7 +67,7 @@ run({
   heatOf: () => 0,
   flames: [],
   lamps: [{ at: [8, 4.5, 3], hex: 0xffc58a, reach: 12, power: 7, always: true }, { at: [13.5, 1, 3], hex: 0x8fd4ff, reach: 9, power: 5, always: true }],
-  flows: (small) => [makeFlow(small ? 1800 : 4800, water)],
+  flows: (small) => [makeFlow(small ? 540 : 1440, water)],
   light: { at: [6, 46, 44], to: [4, 0, -2], angle: 0.72, far: 150 },
   span: [-44, 48],
 });

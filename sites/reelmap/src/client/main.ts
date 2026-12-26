@@ -1,5 +1,4 @@
 import './styles.css';
-import './glass.css';
 import { getMode, init, onModeChange } from './api';
 import { clear, h } from './dom';
 import { icon } from './icons';
@@ -93,6 +92,3 @@ void init().then(() => {
   renderBanner();
   start(render);
 });
-
-// The glass at the top and the end of the page is an extra: it comes after the page itself.
-void import('./glass');

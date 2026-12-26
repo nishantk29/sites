@@ -86,7 +86,7 @@
     }
 
     var playing = false, raf = 0, last = 0, hour = +range.value, played = false;
-    var HOURS_PER_SEC = 2.4;
+    var HOURS_PER_SEC = 1.6;
     function tick(now) {
       if (!playing) return;
       hour += Math.min(0.05, (now - last) / 1000) * HOURS_PER_SEC; last = now;

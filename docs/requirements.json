@@ -2433,10 +2433,10 @@
     },
     {
       "id": "R-272",
-      "rule": "Glass header and footer on every site, a different kind of glass for each",
-      "source": "owner ask 2026-12-25",
+      "rule": "No glass: every site has a solid header in its own colour and lettering, and a plain solid footer that matches",
+      "source": "owner ask 2026-12-26 (I like the solid headers better than glass / No glass)",
       "scope": "all",
-      "check": "scripts/glass.test.mjs",
+      "check": "scripts/solid-chrome.test.mjs",
       "status": "enforced",
       "note": ""
     },
@@ -2491,6 +2491,24 @@
       "source": "owner ask 2026-12-26",
       "scope": "all",
       "check": "sites/power/test/town.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-279",
+      "rule": "Power: a newcomer can follow every machine animation. Each step says what to watch, shows the flow with one to three moving arrows, and moves on with Next and Back",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/how-gas-simple-cycle.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-280",
+      "rule": "Power: the path to your socket and the balance dial go one step at a time, with the words, the picture and the button on one phone screen",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/grid.test.mjs",
       "status": "enforced",
       "note": ""
     }
