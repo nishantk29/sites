@@ -69,10 +69,11 @@ test.describe('next three, then Show all', () => {
 });
 
 test.describe('all stations, by station', () => {
-  test('lists every station once, north to south; a saved station keeps its place and shows a marker', async ({ page }) => {
+  test('lists every station once, starting from Times Square; a saved station keeps its place and shows a marker', async ({ page }) => {
     await page.goto('/#stations');
     await expect(page.getByText('600 stations')).toBeVisible();
-    await expect(page.locator('#order-note')).toContainText('north to south');
+    await expect(page.locator('#order-note')).toHaveText('Stations start from Times Square.');
+    await expect(page.locator('[data-testid=station-row] .pick-name').first()).toHaveText('Times Sq-42 St');
     await loaded(page);
     await loaded(page);
     const names = await rowNames(page);
@@ -88,6 +89,20 @@ test.describe('all stations, by station', () => {
     await page.getByLabel('Search all stations').fill('hoboken');
     await expect(page.locator('[data-testid=station-row] .pick-sys').first()).toHaveText(/^PATH/);
     await page.getByLabel('Search all stations').fill('');
+  });
+
+  test('on a laptop the map stays beside the list, and a picked station opens under it on the screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/#stations');
+    await expect(page.locator('[data-testid=station-row]')).toHaveCount(40);
+    await loaded(page);
+    await page.evaluate(() => scrollTo(0, 2500));
+    await expect(page.locator('#map-stage')).toBeInViewport({ ratio: 0.95 });
+    await page.evaluate(() => scrollTo(0, 0));
+    await page.locator('#map-search').fill('grand central');
+    await page.locator('#map-found button').first().click();
+    await expect(page.locator('#map-detail')).toBeInViewport({ ratio: 0.95 });
+    await expect(page.locator('#map-stage')).toBeInViewport({ ratio: 0.95 });
   });
 
   test('shows 40 at a time and Show more adds the next 40', async ({ page }) => {

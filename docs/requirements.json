@@ -2235,7 +2235,7 @@
     },
     {
       "id": "R-250",
-      "rule": "Phone Help says near the top, and on its scam, email and country pages, that phone numbers and government services cover India and the UAE only",
+      "rule": "Phone Help says on its scam and country pages that bank and government services cover India and the UAE only; emergency numbers cover every country, and one that two lists do not confirm says so",
       "source": "owner ask 2026-12-25",
       "scope": "all",
       "check": "sites/phone-help/test/site.test.mjs",
@@ -2514,7 +2514,7 @@
     },
     {
       "id": "R-281",
-      "rule": "NYC Trains: when a visitor's live location is outside New York, or can't be used, Times Square stands in and the page says so",
+      "rule": "NYC Trains: when a visitor's live location is outside New York, or can't be used, Times Square stands in and the page says so; the station list starts there until someone sorts it by nearest",
       "source": "owner ask 2026-12-26",
       "scope": "all",
       "check": "sites/nyc-trains/test/unit/order.test.js",
@@ -2604,6 +2604,33 @@
     },
     {
       "id": "R-291",
+      "rule": "Phone Help covers every country: a globe, a list and a search to pick one, then only the languages spoken there, with every other language one tap away",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-292",
+      "rule": "Phone Help guesses the country from the phone's own time zone to save a step, asks no permission and sends or keeps nothing about where a person is",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-293",
+      "rule": "Phone Help shows local information for each country: where to report a scam, the phone companies and the AI apps offered there; a gap says that nothing was found and is never filled by a guess",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-294",
       "rule": "Site headers are slim and follow the screen (48px on a phone, 60px on a laptop) with the menu icon on the page's right edge",
       "source": "owner ask 2026-12-26",
       "scope": "all",
@@ -2612,7 +2639,7 @@
       "note": ""
     },
     {
-      "id": "R-292",
+      "id": "R-295",
       "rule": "Menus are the three-line icon alone, named for screen readers, except Phone Help and Which Tool, which show the word Menu beside it",
       "source": "owner ask 2026-12-26",
       "scope": "all",
