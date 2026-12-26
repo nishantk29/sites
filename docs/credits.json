@@ -1749,6 +1749,16 @@
      ]
     },
     {
+     "name": "Noto Sans Ethiopic (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://github.com/notofonts/ethiopic",
+     "files": [
+      "public/fonts/noto-ethiopic.woff2",
+      "public/fonts/names-am.woff2",
+      "public/fonts/noto-OFL.txt"
+     ]
+    },
+    {
      "name": "Noto Sans Kannada (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/notofonts/kannada",
