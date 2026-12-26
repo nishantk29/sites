@@ -166,7 +166,7 @@ div.tile{cursor:default}
 .tr-stage select{flex:none;background:var(--tr-wall);border-color:var(--tr-rail)}
 .tr-stage input{background:#fff;color:var(--tr-dark);border-color:#fff}
 .tr-stage input::placeholder{color:#394656;opacity:1}
-#main .tr-stage .f-btn--secondary{background:color-mix(in srgb,var(--f-ink) 16%,var(--tr-wall));color:var(--f-ink)}
+#main .tr-stage .f-btn--secondary:not([aria-pressed="true"]){background:color-mix(in srgb,var(--f-ink) 16%,var(--tr-wall));color:var(--f-ink)}
 #main .tr-stage .tr-ladder .f-btn{min-height:44px;background:none}
 .ranks li{justify-content:space-between;gap:var(--f-s3);padding-inline:var(--f-s4);font-size:var(--f-fs-lg);animation:tr-rise .28s var(--f-ease) 1 backwards}
 /* the winner steps up last */

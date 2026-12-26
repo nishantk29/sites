@@ -156,7 +156,7 @@ function paintLevels(box) {
   box.replaceChildren(
     h('p', { class: 'f-text pd-level__label', id: 'level-label' }, 'Computer level'),
     h('div', { class: 'pd-level__row', role: 'group', 'aria-labelledby': 'level-label' },
-      ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel('property-deal', l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
+      ...LEVELS.map((l) => btn(LEVEL_WORD[l], () => { saveLevel('property-deal', l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
 }
 
 const levelBox = () => { const box = h('div', { class: 'pd-level' }); paintLevels(box); return box; };
@@ -206,7 +206,7 @@ const screens = {
     let seats = last && [2, 3, 4, 5].includes(last.seats) ? last.seats : 3;
     const names = h('div', { class: 'pd-names' });
     const count = h('div', { class: 'pd-modes pd-seats', role: 'group', 'aria-labelledby': 'pd-seats-label' });
-    const paintSeats = () => count.replaceChildren(...[2, 3, 4, 5].map((n) => btn(String(n), () => { seats = n; paintSeats(); drawNames(); }, n === seats ? 'primary' : 'secondary', { 'aria-pressed': String(n === seats), 'aria-label': `${n} players` })));
+    const paintSeats = () => count.replaceChildren(...[2, 3, 4, 5].map((n) => btn(String(n), () => { seats = n; paintSeats(); drawNames(); }, 'secondary', { 'aria-pressed': String(n === seats), 'aria-label': `${n} players` })));
     const inputs = [];
     const drawNames = () => {
       names.replaceChildren();
@@ -228,8 +228,8 @@ const screens = {
     const modeButtons = h('div', { class: 'pd-modes', role: 'group', 'aria-label': 'How to play' });
     const paintModes = () => {
       modeButtons.replaceChildren(
-        btn('Pass the phone', () => { mode = 'pass'; paintModes(); drawNames(); }, mode === 'pass' ? 'primary' : 'secondary', { 'aria-pressed': mode === 'pass' }),
-        btn('Play the computer', () => { mode = 'bot'; paintModes(); drawNames(); }, mode === 'bot' ? 'primary' : 'secondary', { 'aria-pressed': mode === 'bot' }),
+        btn('Pass the phone', () => { mode = 'pass'; paintModes(); drawNames(); }, 'secondary', { 'aria-pressed': String(mode === 'pass') }),
+        btn('Play the computer', () => { mode = 'bot'; paintModes(); drawNames(); }, 'secondary', { 'aria-pressed': String(mode === 'bot') }),
       );
     };
     paintModes();

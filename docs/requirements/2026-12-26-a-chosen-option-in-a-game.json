@@ -1,0 +1,8 @@
+{
+  "rule": "A chosen option in a game wears the game's accent with an ink ring, never the main button's solid ink, and says so to screen readers.",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/chosen-option.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
