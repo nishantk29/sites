@@ -169,7 +169,10 @@
 .pd-town--small .pd-lot > .pd-slots{padding:0;color:#fff}
 .pd-town--small .pd-lot .pd-slot{width:9px;height:14px}
 .pd-town--small .pd-art{width:22px;height:18px}
-.pd-dock{display:grid;gap:var(--f-s1);padding:var(--f-s2) 0 calc(var(--f-s2) + env(safe-area-inset-bottom));background:var(--f-bg);border-top:2px solid color-mix(in srgb,var(--f-ink) 25%,transparent);position:sticky;bottom:0;z-index:2}
+/* Safari on an iPhone uses a first tap at the very foot of the screen to bring its toolbar back, not to press what is there.
+   While the toolbar is away (dvh is then taller than svh) the bar's buttons stand clear of that strip. */
+.pd-dock{--pd-foot:0px;display:grid;gap:var(--f-s1);padding:var(--f-s2) 0 calc(var(--f-s2) + var(--pd-foot) + env(safe-area-inset-bottom));background:var(--f-bg);border-top:2px solid color-mix(in srgb,var(--f-ink) 25%,transparent);position:sticky;bottom:0;z-index:2}
+@supports (height:100dvh){.pd-dock{--pd-foot:clamp(0px,100dvh - 100svh,40px)}}
 .pd-dock__row{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3)}
 .pd-dock__row .pd-btn{flex:0 0 auto}
 .pd-dock__state{min-width:0;display:grid}
@@ -187,7 +190,7 @@
 @media (max-width:899px){.pd-ticker li:nth-last-child(n+3){display:none}}
 /* On a phone the panel for a chosen card lies over the foot of the screen, so its buttons are always in reach. */
 @media (max-width:899px),(max-height:699px){
-  .pd-dock.pd-dock--card{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:70svh;overflow:auto;padding:var(--f-s3) var(--f-s4) calc(var(--f-s3) + env(safe-area-inset-bottom));border-top:3px solid var(--f-ink)}
+  .pd-dock.pd-dock--card{position:fixed;left:0;right:0;bottom:0;z-index:5;max-height:70svh;overflow:auto;padding:var(--f-s3) var(--f-s4) calc(var(--f-s3) + var(--pd-foot) + env(safe-area-inset-bottom));border-top:3px solid var(--f-ink)}
 }
 .pd-panel{display:grid;gap:var(--f-s2)}
 .pd-panel p{margin:0}
