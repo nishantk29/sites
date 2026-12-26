@@ -561,22 +561,22 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .town__names .is-now{color:#ffd27a}
 .town a:focus-visible,.town button:focus-visible{outline:3px solid var(--on-brand);outline-offset:-3px}
 .town__ground{background:none;border:0;padding:0;cursor:pointer}
-.town__names [data-part="make"]{left:0.3%;top:9.8%;width:48.5%;height:30.1%}.town__names [data-part="move"]{left:52.8%;top:17.1%;width:42.4%;height:33.1%}.town__names [data-part="keep"]{left:0.3%;top:39.1%;width:46.4%;height:26.9%}.town__names [data-part="pay"]{left:62.0%;top:65.8%;width:37.7%;height:30.9%}.town__names [data-part="run"]{left:0.3%;top:65.4%;width:43.4%;height:33.9%}.town__ground{left:73.8%;top:49.1%;width:22.5%;height:13.5%}
+.town__names [data-part="make"]{left:6%;top:12%;width:48%;height:27.6%}.town__names [data-part="move"]{left:57%;top:8%;width:35%;height:41.6%}.town__names [data-part="keep"]{left:5%;top:41%;width:42%;height:22.4%}.town__names [data-part="pay"]{left:57%;top:66%;width:40%;height:33.6%}.town__names [data-part="run"]{left:2%;top:63%;width:46%;height:36.6%}.town__ground{left:71.5%;top:49.5%;width:26%;height:16%}.town__names [data-part="keep"]{justify-content:flex-end}
 @media (min-width:640px){
   .dash>.town{gap:var(--s2);padding-bottom:var(--s7)}
   .town .dash__title{font-size:var(--fs-title1);line-height:var(--lh-title1)}
   .town .dash__lede{font-size:var(--fs-lead)}
   .town__bar{grid-template-columns:auto 6.5rem;justify-content:start;gap:var(--s5);min-height:0}
   .town__pic{aspect-ratio:2200/946;width:clamp(min(44rem,100%),(100svh - 15.5rem) * 2.325,100%)}
-  .town__names [data-part="run"]{justify-content:flex-start}
-  .town__names [data-part="make"]{left:0.3%;top:17.1%;width:33.5%;height:60.7%}.town__names [data-part="move"]{left:32.1%;top:28.2%;width:29.3%;height:42.9%}.town__names [data-part="keep"]{left:52.2%;top:40.0%;width:26.8%;height:42.6%}.town__names [data-part="pay"]{left:76.9%;top:43.5%;width:22.8%;height:42.8%}.town__names [data-part="run"]{left:58.6%;top:13.7%;width:29.9%;height:24.4%}.town__ground{left:28.0%;top:66.8%;width:13.6%;height:22.7%}
+  .town__names [data-part="run"]{align-items:flex-start;justify-content:flex-start}.town__names [data-part="keep"]{justify-content:center}
+  .town__names [data-part="make"]{left:0.5%;top:30%;width:22%;height:42.5%}.town__names [data-part="move"]{left:32%;top:26%;width:24%;height:44%}.town__names [data-part="keep"]{left:54.5%;top:51%;width:22%;height:34%}.town__names [data-part="pay"]{left:77%;top:48%;width:19.5%;height:42.5%}.town__names [data-part="run"]{left:59%;top:15%;width:29%;height:34%}.town__ground{left:28.5%;top:71%;width:14%;height:26%}
 }
 .dash>.band{display:grid;gap:var(--s4);padding-top:var(--s6);padding-bottom:var(--s7);scroll-margin-top:var(--bar-h);background:var(--tint);--accent:var(--brand);--accent-ink:#fff}
 /* one colour for each part of the site, on its band here and on every page inside it */
 [data-part="make"]{--tint:#f8cd74}[data-part="move"]{--tint:#b3d6ea}[data-part="keep"]{--tint:#ace0cb}[data-part="pay"]{--tint:#f5bfa9}[data-part="run"]{--tint:#d9ccf0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .town{--ground:#0b3028}:root:not([data-theme="light"]) .band{--accent:#f8cd74;--accent-ink:#1d120a}:root:not([data-theme="light"]) [data-part="make"]{--tint:#4a3208}:root:not([data-theme="light"]) [data-part="move"]{--tint:#14344a}:root:not([data-theme="light"]) [data-part="keep"]{--tint:#0f4038}:root:not([data-theme="light"]) [data-part="pay"]{--tint:#52281c}:root:not([data-theme="light"]) [data-part="run"]{--tint:#332a4d}}
 :root[data-theme="dark"] .town{--ground:#0b3028}:root[data-theme="dark"] .band{--accent:#f8cd74;--accent-ink:#1d120a}:root[data-theme="dark"] [data-part="make"]{--tint:#4a3208}:root[data-theme="dark"] [data-part="move"]{--tint:#14344a}:root[data-theme="dark"] [data-part="keep"]{--tint:#0f4038}:root[data-theme="dark"] [data-part="pay"]{--tint:#52281c}:root[data-theme="dark"] [data-part="run"]{--tint:#332a4d}
-.band__pic{display:block;width:100%;height:auto;aspect-ratio:1100/760;object-fit:cover;object-position:50% 62%;max-width:34rem;justify-self:center}
+.band__pic{display:block;width:100%;height:auto;aspect-ratio:1100/760;object-fit:cover;object-position:50% 35%;max-width:34rem;justify-self:center}
 .band__words{display:grid;gap:var(--s3)}
 .band__words>*{margin:0;max-width:32rem}
 .band h2{font-size:var(--fs-title1);line-height:var(--lh-title1);text-wrap:balance}

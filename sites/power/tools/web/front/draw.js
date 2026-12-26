@@ -1,7 +1,9 @@
 // Draws the picture with soft light: the average of many frames, each with the sun and the sky's light from a slightly
 // different place and the camera nudged by part of a pixel. Run in a browser by render.mjs.
-import { AmbientLight, Color, DirectionalLight, FloatType, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, NoToneMapping, PerspectiveCamera, PCFSoftShadowMap, PlaneGeometry, PointLight, RGBAFormat, Scene, Vector3, WebGLRenderTarget, WebGLRenderer } from 'three';
+import { AmbientLight, Color, DirectionalLight, FloatType, Group, Mesh, MeshBasicMaterial, MeshLambertMaterial, NoToneMapping, PerspectiveCamera, PCFSoftShadowMap, PMREMGenerator, PlaneGeometry, PointLight, RGBAFormat, Scene, Vector3, WebGLRenderTarget, WebGLRenderer } from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { LAYOUT, build, glow, rotor } from './scene.js';
+import { lights } from './machines.js';
 
 const half = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 const tone = (x) => { x *= 0.98; const y = (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14); const c = Math.min(1, Math.max(0, x < 0.5 ? x * 0.4 + y * 0.6 : y)); return c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055; };
@@ -12,7 +14,8 @@ export function draw({ kind, W, lit = false, only = null, frames = 48 }) {
   const L = LAYOUT[kind], H = Math.round(W * (only ? 1 : L.size[1] / L.size[0]));
   const canvas = document.createElement('canvas'), r = new WebGLRenderer({ canvas, alpha: true });
   r.toneMapping = NoToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = PCFSoftShadowMap; r.setClearColor(0, 0);
-  const scene = new Scene(), made = only ? null : build(kind);
+  const scene = new Scene(); scene.environment = new PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.35; // something for the metal to reflect
+  const made = only ? null : build(kind);
   if (only) { const g = rotor(2); scene.add(g); } else scene.add(made.root);
   const e = L.eye, span = only ? 4.2 : e.span, away = span / 2 / Math.tan(FOV / 2), cam = new PerspectiveCamera(2 * Math.atan(Math.tan(FOV / 2) * H / W) * 180 / Math.PI, W / H, Math.max(1, away - 40), away + 60), t = only ? new Vector3() : new Vector3(...e.target), el = only ? 0 : e.el;
   cam.position.set(Math.sin(e.az) * Math.cos(el), Math.sin(el), Math.cos(e.az) * Math.cos(el)).multiplyScalar(away).add(t); cam.lookAt(t); cam.updateMatrixWorld();
@@ -21,7 +24,7 @@ export function draw({ kind, W, lit = false, only = null, frames = 48 }) {
   const sun = lamp(2.5, 0xffd9ac), sky = lamp(1.9, 0xcfe4ff);
   scene.add(new AmbientLight(0xbfd8ff, 0.3));
   let warm = { visible: true }; // the light spilling from the house; it falls on the lawn but not on the page around it
-  if (lit) { glow.emissive = new Color(glow.userData.lit); glow.emissiveIntensity = 1.5; if (made) { const p = new PointLight(0xffa63d, 7, 7, 1.6); if (!made.home) p.intensity = 0; else p.position.copy(made.home).add(new Vector3(-0.2, 0.2, 1.1)); scene.add(p); warm = p; } } else { glow.emissiveIntensity = 0; }
+  if (lit) { for (const m of lights()) { m.emissive = new Color(m.userData.lit); m.emissiveIntensity = m.userData.power; } glow.emissive = new Color(glow.userData.lit); glow.emissiveIntensity = 1.5; if (made) { const p = new PointLight(0xffa63d, 7, 7, 1.6); if (!made.home) p.intensity = 0; else p.position.copy(made.home).add(new Vector3(-0.2, 0.2, 1.1)); scene.add(p); warm = p; } } else { glow.emissiveIntensity = 0; }
   const target = new WebGLRenderTarget(W, H, { type: FloatType, format: RGBAFormat, samples: 0 }), buf = new Float32Array(W * H * 4), sums = [0, 1, 2].map(() => new Float32Array(W * H * 4));
   const black = new MeshBasicMaterial({ color: 0 }), white = new MeshBasicMaterial({ color: 0xffffff }), floorMat = floor.material;
   const swap = (m) => scene.traverse((o) => { if (o.isMesh && o !== floor) { if (m) { o.userData.m ??= o.material; o.material = m; } else if (o.userData.m) o.material = o.userData.m; } });
