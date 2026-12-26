@@ -38,7 +38,7 @@ async function tap(page, label, within = 'body') {
 const title = (page) => page.evaluate(() => document.querySelector('#app h1')?.innerText ?? '');
 const savedAt = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('gk:property-deal:save') || 'null')?.state.game ?? null);
 const dealt = (page) => page.evaluate(() => !!document.querySelector('.pd-table, .pd-curtain'));
-const start = async (page) => { await tap(page, 'Start a game'); await tap(page, 'Play the computer'); await tap(page, 'Deal the cards'); assert.ok(await dealt(page), 'the cards are dealt'); };
+const start = async (page) => { await tap(page, 'Play the computer'); assert.ok(await dealt(page), 'one tap deals the cards'); };
 const menuNew = async (page) => { await tap(page, 'Site menu'); await tap(page, 'New game', '.f-nav'); };
 
 const CASES = {
@@ -63,7 +63,8 @@ const CASES = {
     assert.notDeepEqual(await savedAt(page), before, 'a new game is on the table');
   },
   'from the curtain': async (page) => {
-    await tap(page, 'Start a game');
+    await tap(page, 'Pass the phone, or change level');
+    await tap(page, 'Pass the phone');
     await tap(page, 'Deal the cards');
     await menuNew(page);
     await tap(page, 'New game', 'dialog');
@@ -83,8 +84,8 @@ const CASES = {
   'while the computer is thinking': async (page) => {
     await start(page);
     await tap(page, 'End my turn');
-    await page.waitForTimeout(800); // into the computer's search
-    await page.evaluate(() => history.back());
+    await menuNew(page); // into the computer's search
+    await tap(page, 'New game', 'dialog');
     await page.waitForTimeout(3000);
     assert.equal(await title(page), 'Set up the game', 'its move does not draw over the setup screen');
     await tap(page, 'Deal the cards');
@@ -102,7 +103,7 @@ const CASES = {
     assert.equal(await title(page), 'Set up the game');
     await page.reload();
     await page.waitForTimeout(400);
-    await tap(page, 'Start a game'); // a finished game is not offered to resume
+    await tap(page, 'Play the computer'); // a finished game is not offered to resume
   },
   'where the browser refuses storage': async (page) => {
     await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('The operation is insecure.', 'SecurityError'); } }));
@@ -113,6 +114,34 @@ const CASES = {
     await tap(page, 'New game', 'dialog');
     assert.equal(await title(page), 'Set up the game');
   },
+  'in an older iPhone browser': async (page) => {
+    await page.addInitScript(() => { delete Array.prototype.findLast; delete Array.prototype.toSorted; delete AbortSignal.timeout; delete globalThis.structuredClone; delete HTMLElement.prototype.showPopover; });
+    await page.reload();
+    await page.waitForTimeout(400);
+    await start(page);
+    await tap(page, 'End my turn');
+  },
+  'with a damaged saved game': async (page) => {
+    await start(page);
+    await page.evaluate(() => { const k = 'gk:property-deal:save'; const r = JSON.parse(localStorage.getItem(k)); delete r.state.game.stock; localStorage.setItem(k, JSON.stringify(r)); });
+    await page.reload();
+    await page.waitForTimeout(400);
+    await tap(page, 'Resume game');
+    assert.match(await title(page), /didn.t open/, 'it says so, never a dead button');
+    await tap(page, 'Deal a new game');
+    assert.ok(await dealt(page));
+  },
+  'when a file is lost on the way': async (page) => {
+    let lost = true;
+    await page.route('**/js/engine.js', (route) => (lost ? route.abort() : route.continue()));
+    await page.reload();
+    await page.waitForTimeout(1500);
+    assert.match(await title(page), /didn.t load/, 'it says so, never an empty page');
+    lost = false;
+    await tap(page, 'Try again');
+    await page.waitForTimeout(800);
+    await start(page);
+  },
 };
 
 let failed = 0;
@@ -122,7 +151,8 @@ for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
     const context = await browser.newContext({ viewport: { width: 375, height: 548 }, hasTouch: true, serviceWorkers: 'block' });
     const page = await context.newPage();
     const errors = [];
-    page.on('pageerror', (e) => errors.push(e.message));
+    // Chromium reports the page-change animation it drops when one load follows another; no code of ours fails there
+    page.on('pageerror', (e) => { if (!/^Transition was aborted/.test(e.message)) errors.push(e.message); });
     try {
       await page.goto(URL_);
       await page.waitForTimeout(400);
