@@ -160,7 +160,8 @@ export function scene(stage, step, look, ctx) {
   function fit() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     const k = Math.min(w / 336, h / (step.tall || 330), 1.45), vw = w / k, vh = h / k;
-    const top = flat ? act.y - vh / 2 : Math.max(-34, act.y - vh / 2), y = vh > H + 40 && !act.low ? (H - vh) / 2 : flat ? top : Math.min(top, H + (act.low || 60) - vh);
+    const top = flat ? act.y - vh / 2 : Math.max(-34, act.y - vh / 2), low = flat ? top : Math.min(top, H + (act.low || 60) - vh);
+    const y = vh > H + 40 && !act.low ? (H - vh) / 2 : flat || low > 40 ? low : low > 6 ? 40 : -34; // the top of the phone is shown whole or not at all, never cut through its camera
     svg.setAttribute('viewBox', `${(138 + (act.x || 0) * (vw < 460 ? 1 : 0.4) - vw / 2).toFixed(1)} ${y.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
   }
   fit();

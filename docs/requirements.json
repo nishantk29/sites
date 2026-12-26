@@ -2550,10 +2550,10 @@
     },
     {
       "id": "R-285",
-      "rule": "Over the Line's front page shows how to read the ball, says what the answers are based on (match records for the past, the site's own 10,000 simulations for the future) and who runs the simulations, and heads each group of claims with what it holds",
+      "rule": "Phone Help: no word split in two, no word alone on a heading's last line, little words and numbers stay with the word they belong to, names in one list are one size, and each drawing starts where its name starts",
       "source": "owner ask 2026-12-26",
       "scope": "all",
-      "check": "sites/over-the-line/test/rows.test.js",
+      "check": "sites/phone-help/test/site.test.mjs",
       "status": "enforced",
       "note": ""
     }
