@@ -1,0 +1,9 @@
+{
+  "id": "R-268",
+  "rule": "No top bar carries a logo: the name in the app's own lettering is the home link (44px tap target, on the page's left edge); the logo shows only in the tab, on the phone's home screen and in the homepage list",
+  "source": "owner ask 2026-12-25 (Do we even need the logo in the headers / Yes, take them out)",
+  "scope": "all",
+  "check": "scripts/logo-tiles.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-237",
+  "rule": "Phone Help keeps every question asked, cleaned of private details, for 90 days, without who asked, and the page says so",
+  "source": "owner ask 2026-12-24",
+  "scope": "phone-help",
+  "check": "sites/phone-help/test/asked.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

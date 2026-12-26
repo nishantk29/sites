@@ -1,0 +1,9 @@
+{
+  "id": "R-284",
+  "rule": "No paragraph, list line or summary ends on one word, and an amount, date or unit is never split from its number",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/layout-check.mjs",
+  "status": "enforced",
+  "note": ""
+}

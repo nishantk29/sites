@@ -1,0 +1,8 @@
+{
+  "rule": "Rooftops: both names on a two-colour card can be read in full",
+  "source": "recorded play-through 2026-12-26",
+  "scope": "games/property-deal",
+  "check": "games/property-deal/test/e2e/new-game.e2e.mjs",
+  "status": "enforced",
+  "note": ""
+}

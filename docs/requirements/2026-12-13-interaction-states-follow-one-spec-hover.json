@@ -1,0 +1,9 @@
+{
+  "id": "R-018",
+  "rule": "Interaction states follow one spec: hover, press, focus ring, disabled",
+  "source": "design standard (Interaction states)",
+  "scope": "all",
+  "check": "scripts/interaction-states.test.mjs",
+  "status": "enforced",
+  "note": "Chromium and WebKit, light and dark, reduced motion."
+}

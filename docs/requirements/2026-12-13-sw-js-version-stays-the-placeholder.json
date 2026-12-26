@@ -1,0 +1,9 @@
+{
+  "id": "R-037",
+  "rule": "sw.js VERSION stays the placeholder 'dev'; the real stamp is written at deploy",
+  "source": "AGENTS.md (Coding rules)",
+  "scope": "games",
+  "check": "scripts/stamp-assets.test.mjs",
+  "status": "enforced",
+  "note": "Migrated apps only; precheck also restamps and compares."
+}

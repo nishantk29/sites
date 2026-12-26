@@ -1,0 +1,9 @@
+{
+  "id": "R-265",
+  "rule": "Every homepage panel is drawn from the art its own site uses now: Phone Help's pen drawings, Game Night's own pieces",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "scripts/card-art.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

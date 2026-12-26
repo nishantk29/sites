@@ -1,0 +1,9 @@
+{
+  "id": "R-017",
+  "rule": "No resting box-shadow on any box; offset shadow only on hover and press",
+  "source": "owner ask 2026-12-10",
+  "scope": "all",
+  "check": "scripts/no-resting-shadow.test.mjs",
+  "status": "enforced",
+  "note": "Source scan; scripts/no-resting-shadow.e2e.mjs checks the rendered pages."
+}

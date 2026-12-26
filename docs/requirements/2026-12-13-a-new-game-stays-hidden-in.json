@@ -1,0 +1,9 @@
+{
+  "id": "R-032",
+  "rule": "A new game stays hidden in the hub (visible: false) until the owner approves that game",
+  "source": "owner ask 2026-12",
+  "scope": "games",
+  "check": "games/hub/test/design.test.js",
+  "status": "manual",
+  "note": "The mechanism is tested; the approval itself is the owner's call. Never flip visible without it."
+}

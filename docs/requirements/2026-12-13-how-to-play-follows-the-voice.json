@@ -1,0 +1,9 @@
+{
+  "id": "R-040",
+  "rule": "How to play follows the voice guide: goal, who does what, numbered steps, example, how it ends",
+  "source": "docs/voice.md",
+  "scope": "games",
+  "check": "scripts/check-checklist.mjs",
+  "status": "manual",
+  "note": "Read it out loud and check every button name against the screen."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-253",
+  "rule": "Health Care explains in plain words first: only two charts on the site, each with a sentence on how to read it",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "sites/health-care/test/pages.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

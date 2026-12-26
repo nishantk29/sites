@@ -1,0 +1,9 @@
+{
+  "id": "R-022",
+  "rule": "No horizontal overflow at 390px wide",
+  "source": "owner ask 2026-12-13",
+  "scope": "all",
+  "check": "scripts/smoke-browser.mjs",
+  "status": "enforced",
+  "note": "Fails the run if the page scrolls sideways."
+}

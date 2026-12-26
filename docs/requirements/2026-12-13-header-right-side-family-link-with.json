@@ -1,0 +1,9 @@
+{
+  "id": "R-002",
+  "rule": "Header right side: family link with a visible text label (\"All sites\" on sites, \"Game Night\" on games and the sites hub), 17px bold",
+  "source": "owner ask 2026-12-10",
+  "scope": "all",
+  "check": "scripts/foundation.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

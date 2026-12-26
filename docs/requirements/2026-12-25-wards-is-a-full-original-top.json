@@ -1,0 +1,9 @@
+{
+  "id": "R-241",
+  "rule": "Wards is a full original top-down adventure: every lock's warden and labelled keys can be reached, a test player beats all twelve, and progress is kept after a reload",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "games/wards/test/locks-one.test.js",
+  "status": "enforced",
+  "note": ""
+}

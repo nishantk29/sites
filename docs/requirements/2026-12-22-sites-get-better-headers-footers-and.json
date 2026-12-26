@@ -1,0 +1,9 @@
+{
+  "id": "R-143",
+  "rule": "Sites get better headers, footers and pages of their own, with fewer boxes; a site listed in scripts/site-identity.json draws its own top bar and footer",
+  "source": "owner ask 2026-12-22",
+  "scope": "all",
+  "check": "scripts/foundation-check.mjs",
+  "status": "enforced",
+  "note": ""
+}

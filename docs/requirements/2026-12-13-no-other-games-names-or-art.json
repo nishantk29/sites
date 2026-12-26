@@ -1,0 +1,9 @@
+{
+  "id": "R-036",
+  "rule": "No Wordle, Connections, Murdoku, Cluedo, Catan, Hasbro or Monopoly names or art anywhere",
+  "source": "owner ask 2026-12",
+  "scope": "all",
+  "check": "scripts/banned-names.test.mjs",
+  "status": "enforced",
+  "note": "Scans every tracked text file and file name; documented exceptions in scripts/banned-names-known.json (shrink-only)."
+}

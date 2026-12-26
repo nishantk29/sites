@@ -1,0 +1,9 @@
+{
+  "id": "R-240",
+  "rule": "On the Hour is a full original running game: an ordinary player can finish every level, every door can be reached, and progress is kept after a reload",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "games/on-the-hour/test/levels.test.js",
+  "status": "enforced",
+  "note": ""
+}

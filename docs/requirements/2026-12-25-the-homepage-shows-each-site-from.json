@@ -1,0 +1,9 @@
+{
+  "id": "R-231",
+  "rule": "The homepage shows each site from that site's own card (card.json): words, colours, type and art; a card that no longer matches its site fails the checks",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "scripts/site-cards.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

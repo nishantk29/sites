@@ -1,0 +1,9 @@
+{
+  "id": "R-003",
+  "rule": "Header has the sun/moon theme icon between the family link and help",
+  "source": "owner ask 2026-12-10",
+  "scope": "all",
+  "check": "scripts/theme-toggle.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

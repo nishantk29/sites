@@ -1,0 +1,9 @@
+{
+  "id": "R-097",
+  "rule": "Quest Night, The Gilded Chamber, Two Truths and Table Questions are hidden from the Game Night hub (visible:false; code and sites kept)",
+  "source": "owner ask 2026-12-21",
+  "scope": "games/hub",
+  "check": "games/hub/test/filter.test.js",
+  "status": "enforced",
+  "note": ""
+}

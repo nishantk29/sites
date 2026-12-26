@@ -1,0 +1,9 @@
+{
+  "id": "R-006",
+  "rule": "Footer: \"Made by hatethespurs\" on the right in Instrument Serif, the only second face",
+  "source": "owner ask 2026-12-10",
+  "scope": "all",
+  "check": "scripts/foundation.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

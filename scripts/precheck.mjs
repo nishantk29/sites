@@ -46,7 +46,7 @@ const DRIFT = [
   ['registry lists (app.json)', ['scripts/registry.mjs', '--check'], 'npm run build-registry'],
   ['meta hostnames (canonical, og:url, og:image)', ['scripts/check-meta-hosts.mjs'], 'point the page\'s canonical, og:url, og:image and twitter:image at the host in its app.json'],
   ['deploy names (unique Worker name and route per app)', ['scripts/check-deploy-names.mjs'], 'give each app its own Worker name and route in wrangler.jsonc; never copy another app\'s'],
-  ['requirements ledger (docs/requirements.json)', ['scripts/requirements.mjs', '--check'], 'npm run build-requirements (and fix any problem it lists)'],
+  ['requirements ledger (docs/requirements/)', ['scripts/requirements.mjs', '--check'], 'fix the entry file it names'],
   ['kit copies', ['scripts/sync-kit.mjs', '--check'], 'npm run regen   (runs sync-kit and the rest in order)'],
   ['design-system copies', ['scripts/sync-ds.mjs', '--check'], 'npm run regen   (runs sync-ds and the rest in order)'],
   ['foundation copies', ['scripts/sync-foundation.mjs', '--check'], 'npm run regen   (foundation, then kit and ds copies)'],

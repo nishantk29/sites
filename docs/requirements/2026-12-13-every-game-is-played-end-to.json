@@ -1,0 +1,9 @@
+{
+  "id": "R-063",
+  "rule": "Every game is played end to end on the live site before it is called ready",
+  "source": "owner ask 2026-12-13",
+  "scope": "games",
+  "check": "scripts/room-smoke.mjs",
+  "status": "manual",
+  "note": "Start, play a full round and finish on a phone, plus a second phone for room games. Say in the PR what you played."
+}
