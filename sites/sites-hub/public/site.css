@@ -66,11 +66,11 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .pick__out{margin:0;max-width:52ch;color:var(--ink-2)}
 .pick__out:empty{display:none}
 
-/* A swipe, wheel turn or page key settles on a screen. A mouse wheel goes one at a time; a finger's fling runs on and lands on one. */
+/* One swipe, wheel turn or page key settles on the next screen; none can be skipped. */
 :root{--top-h:56px;--where-h:calc(var(--control-h) + env(safe-area-inset-bottom,0px));--foot-h:10.25rem}
 html:has(body.home){scroll-snap-type:y mandatory}
 .home .nk-top,.site{scroll-snap-align:start}
-@media (pointer:fine){.site{scroll-snap-stop:always}}
+.site{scroll-snap-stop:always}
 .home .nk-foot{scroll-snap-align:end}
 .home .nk-foot{box-sizing:border-box;min-height:var(--foot-h)}
 

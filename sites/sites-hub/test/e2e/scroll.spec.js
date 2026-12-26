@@ -1,4 +1,4 @@
-// The front page settles on a screen: the list, each site in turn, the foot. This scrolls all the way down and back up with
+// The front page settles one screen at a time: the list, each site in turn, the foot. This scrolls all the way down and back up with
 // a wheel (laptop) or a finger (phone), gently and hard, and checks every stop. Run `npm run build`, then `npm run e2e`.
 import { loadSites } from '../../scripts/cards.mjs';
 import { test, expect } from '@playwright/test';
@@ -80,28 +80,14 @@ async function walk(page, move) {
   for (let i = at.length - 2; i >= 0; i--) { await move(-1); await check(i); }
 }
 
-// A finger on a phone: a small flick reaches the next screen, and a hard fling runs on as a phone does and comes to rest on a screen,
-// never between two and never back where it began.
-test('a short flick moves exactly one screen, down to the foot and back up', async ({ page, hasTouch }) => {
-  test.skip(!hasTouch, 'touch screens only');
-  test.setTimeout(90_000);
-  await walk(page, (way) => swipe(page, true, way * 0.25 * page.viewportSize().height, 16));
-});
-test('a hard fling runs on and rests on a screen, down to the foot and back up', async ({ page, hasTouch }) => {
-  test.skip(!hasTouch, 'touch screens only');
-  test.setTimeout(90_000);
-  const at = await stops(page);
-  for (const way of [1, -1]) {
-    for (let now = way > 0 ? 0 : at.length - 1, n = 0; now !== (way > 0 ? at.length - 1 : 0); n++) {
-      expect(n, 'flings to cross the page').toBeLessThan(at.length);
-      await swipe(page, true, way * 0.6 * page.viewportSize().height, 8);
-      const y = await rest(page), next = at.findIndex((stop) => Math.abs(stop - y) <= 2);
-      expect(next, `rest at ${y}, the screens are at ${at}`).toBeGreaterThanOrEqual(0);
-      expect((next - now) * way, `from screen ${now} to ${next}`).toBeGreaterThan(0);
-      now = next;
-    }
-  }
-});
+// A finger on a phone: a small flick must still reach the next screen, and a hard fling must not skip one.
+for (const [how, share, ms] of [['a short flick', 0.25, 16], ['a hard fling', 0.6, 8]]) {
+  test(`${how} moves exactly one screen, down to the foot and back up`, async ({ page, hasTouch }) => {
+    test.skip(!hasTouch, 'touch screens only');
+    test.setTimeout(90_000);
+    await walk(page, (way) => swipe(page, true, way * share * page.viewportSize().height, ms));
+  });
+}
 
 test('a wheel turn moves one screen, down to the foot and back up', async ({ page, hasTouch }) => {
   test.skip(hasTouch, 'mouse only');
