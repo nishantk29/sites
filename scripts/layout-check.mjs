@@ -12,6 +12,7 @@
 //   --engines webkit,chromium   --schemes light,dark   --sizes se,max,ipad,laptop (also: phone, the size CI uses)
 //   --json FILE      also write the findings as JSON (scripts/layout-ci.mjs compares them with the known list)
 //   --no-sheets      skip the contact sheets
+//   --no-live        refuse /api/ and other hosts, so a run does not change with the trains or the news
 //
 // URL may be live or local. WebKit is not preinstalled in cloud threads: see scripts/layout-check-webkit.sh.
 import fs from 'node:fs';
@@ -38,6 +39,7 @@ const stepsFile = opt('steps', '');
 const jsonFile = opt('json', '');
 const flag = (name) => { const i = args.indexOf(`--${name}`); if (i >= 0) args.splice(i, 1); return i >= 0; };
 const noSheets = flag('no-sheets');
+const noLive = flag('no-live');
 const steps = stepsFile ? JSON.parse(fs.readFileSync(stepsFile, 'utf8')) : [];
 const engines = opt('engines', 'webkit,chromium').split(',');
 const schemes = opt('schemes', 'light,dark').split(',');
@@ -231,6 +233,7 @@ for (const engine of engines) {
 for (const url of urls) for (const engine of engines) for (const scheme of schemes) for (const size of sizes) {
   const z = SIZES[size], where = `${engine} ${size} ${scheme}`, id = `${slug(url)}--${engine}-${scheme}-${size}`;
   const ctx = await browsers[engine].newContext({ viewport: { width: z.width, height: z.height }, colorScheme: scheme, hasTouch: z.phone, deviceScaleFactor: z.scale || 1, serviceWorkers: 'block', ...(z.phone && engine === 'webkit' ? { isMobile: true } : {}) });
+  if (noLive) await ctx.route((u) => u.pathname.startsWith('/api/') || !/^(localhost|127\.0\.0\.1)$/.test(u.hostname), (r) => r.abort());
   const page = await ctx.newPage();
   page.on('pageerror', (e) => add(url, 'script error', e.message.slice(0, 120), where));
   try {

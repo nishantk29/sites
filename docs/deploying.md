@@ -121,7 +121,7 @@ In CI the `quick` job runs first and every browser job waits for it, so a PR wit
 
 ## Layout check (every change)
 
-The CI `layout` job starts each changed app and opens its pages on an iPhone (393x659, what Safari leaves) and then a laptop, in WebKit and Chromium (`scripts/layout-ci.mjs`, which runs `scripts/layout-check.mjs`). A new finding stops the merge. Faults that were already there are in `scripts/layout-known.json`; that list only shrinks, and the run fails when a listed fault is gone but still listed. A run that fails prints a `LAYOUT-FOUND` line per app with its current keys.
+The CI `layout` job starts each changed app and opens its pages on an iPhone (393x659, what Safari leaves) and then a laptop, in WebKit and Chromium (`scripts/layout-ci.mjs`, which runs `scripts/layout-check.mjs`). Live data is switched off, so a run does not change with the trains. A new finding stops the merge. Faults that were already there are in `scripts/layout-known.json`; that list only shrinks, and the run fails when a listed fault is gone but still listed. A run that fails prints a `LAYOUT-FOUND` line per app with its current keys.
 
 The full-size iPhone pictures are in the run's `layout-*` artifacts. Passing is not enough: open the picture of every screen you changed. It is a simulated phone: it has no notch and no real Safari bars.
 

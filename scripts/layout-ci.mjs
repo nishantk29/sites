@@ -3,6 +3,7 @@
 // Chromium. A finding that is not in scripts/layout-known.json fails the run. So does a listed finding that is gone:
 // the list only shrinks.
 //   PW_DIR=<dir with playwright> node scripts/layout-ci.mjs [--out DIR] games/<name> sites/<name> [...]
+// Live data is off, so the same code gives the same answer twice.
 // Pages per app: scripts/impeccable-pages.json for sites, / and /help for games. SHARD=i/n takes every n-th app.
 import fs from 'node:fs';
 import net from 'node:net';
@@ -45,7 +46,7 @@ async function findings(app, out) {
   const json = path.join(out, 'findings.json');
   try {
     // The iPhone is the deciding view, so it goes first.
-    execFileSync(process.execPath, [path.join(ROOT, 'scripts/layout-check.mjs'), '--out', out, '--json', json, '--no-sheets',
+    execFileSync(process.execPath, [path.join(ROOT, 'scripts/layout-check.mjs'), '--out', out, '--json', json, '--no-sheets', '--no-live',
       '--engines', 'webkit,chromium', '--schemes', 'light', '--sizes', 'phone,laptop', ...pagesFor(app).map((p) => base + p)], { stdio: 'inherit' });
   } finally { stop(); }
   const rows = JSON.parse(fs.readFileSync(json, 'utf8'));
