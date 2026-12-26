@@ -1,0 +1,9 @@
+{
+  "id": "R-207",
+  "rule": "Power explains which plants run each hour and why, with a working picture of the queue, prices by place and the market rules, every figure sourced",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/power/test/dispatch.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

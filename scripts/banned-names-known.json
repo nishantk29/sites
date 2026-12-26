@@ -1,7 +1,6 @@
 {
   "known": [
-    { "file": "docs/requirements.json", "reason": "The ledger entry for this rule lists the banned names." },
-    { "file": "docs/requirements.md", "reason": "Generated from the ledger, which lists the banned names." },
+    { "file": "docs/requirements/2026-12-13-no-other-games-names-or-art.json", "reason": "The ledger entry for this rule lists the banned names." },
     { "file": "scripts/banned-names.test.mjs", "reason": "The check itself holds the list." },
     { "file": "games/property-deal/test/names.test.js", "reason": "Property Deal's own test bans these names; it has to spell them." },
     { "file": "games/table-tools/public/js/games.js", "reason": "The score sheet for that game is named after it (owner approved, 2026-12-24)." },

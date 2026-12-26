@@ -1,0 +1,9 @@
+{
+  "id": "R-163",
+  "rule": "Policy Receipts marks a promise Stuck or Not started only when a record says so; finding no record is Unknown, which the score leaves out; every status names its source and the date it was read",
+  "source": "owner ask 2026-12-21",
+  "scope": "sites/promise-tracker",
+  "check": "sites/promise-tracker/test/pages.test.js",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-161",
+  "rule": "Policy Receipts prints a Last checked date taken only from data/checks.json (written by scripts/check-records.mjs with no AI), never a hard-coded schedule or the clock; a source that cannot be read moves no date; a hand-set item says Set by AI on with its own date and never Last checked",
+  "source": "owner decision 2026-12-21",
+  "scope": "sites/promise-tracker",
+  "check": "sites/promise-tracker/test/pages.test.js",
+  "status": "enforced",
+  "note": "Run by hand with npm run check:records. The script's own behaviour is in check-records.test.js."
+}

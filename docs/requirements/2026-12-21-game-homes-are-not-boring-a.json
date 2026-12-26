@@ -1,0 +1,9 @@
+{
+  "id": "R-106",
+  "rule": "Game homes are not boring: a drawn emblem, fact chips, a three-step How a round goes strip and a Continue card with the saved game's state, through the kit's homeHtml()",
+  "source": "owner ask 2026-12-21",
+  "scope": "all",
+  "check": "scripts/kit.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

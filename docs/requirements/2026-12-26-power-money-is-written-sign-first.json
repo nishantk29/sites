@@ -1,0 +1,9 @@
+{
+  "id": "R-283",
+  "rule": "Power: money is written sign first with its unit in words ($53.05 per MWh), and industry terms are explained where they appear",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/power/test/tidy.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

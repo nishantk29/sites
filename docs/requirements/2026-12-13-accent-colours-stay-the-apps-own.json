@@ -1,0 +1,9 @@
+{
+  "id": "R-021",
+  "rule": "Accent colours stay the app's own in dark; only ground, ink and surface swap",
+  "source": "design standard (Light and dark)",
+  "scope": "all",
+  "check": "scripts/theme-toggle.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

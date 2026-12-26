@@ -1,0 +1,9 @@
+{
+  "id": "R-217",
+  "rule": "Over the Line lets the reader set how well they know football and how much detail they want, and shows time in a match in 15 minute parts",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": null,
+  "status": "gap",
+  "note": ""
+}
