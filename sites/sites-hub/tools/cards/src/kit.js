@@ -9,11 +9,11 @@ export function dress(canvas, wide, high) {
 }
 
 /**
- * The card's side of the bargain with the homepage. `make(w, h)` builds the picture, the first time its screen is in front,
- * and returns { draw(seconds), destroy }, or null to keep the still. A picture with a clock of its own adds wake() and rest(). Seconds count only while it plays.
+ * The card's side of the bargain with the homepage. `make(w, h, dense)` builds the picture, the first time its screen is in front,
+ * w by h real pixels with `dense` of them to one on the page, and returns { draw(seconds), destroy }, or null to keep the still. A picture with a clock of its own adds wake() and rest(). Seconds count only while it plays.
  */
 export function card(make) {
-  let size = [1024, 683], made = null, raf = 0, last = 0, clock = 0, gone = false;
+  let size = [1024, 683, 1], made = null, raf = 0, last = 0, clock = 0, gone = false;
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
     clock += Math.min(0.06, (now - (last || now)) / 1000); last = now;
@@ -23,7 +23,7 @@ export function card(make) {
   frame.drawn = 0;
   let want = false;
   return {
-    size(w, h) { size = [w, h]; },
+    size(w, h, dense = 1) { size = [Math.round(w * dense), Math.round(h * dense), dense]; },
     /** Resolves true once there is something to look at, and false when the still should stay. */
     async start() {
       want = true;
