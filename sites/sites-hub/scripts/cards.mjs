@@ -76,9 +76,9 @@ export function readCard(dir) {
   }
 
   if (card.art) {
-    const { still, motion } = card.art, both = typeof still === 'string' ? { light: still } : still;
+    const { still, list, motion } = card.art, pair = (v) => (typeof v === 'string' ? { light: v } : v), both = pair(still);
     if (!card.art.alt || card.art.alt.length < 20) fail('"art" needs an "alt" that says what the picture shows');
-    out.art = { ink: !!card.art.ink, alt: card.art.alt, light: find(both.light), dark: both.dark && find(both.dark), motion: motion && find(motion) };
+    out.art = { ink: !!card.art.ink, alt: card.art.alt, light: find(both.light), dark: both.dark && find(both.dark), list: list && Object.fromEntries(Object.entries(pair(list)).map(([k, f]) => [k, find(f)])), motion: motion && find(motion) };
     if (out.art.motion) out.art.motion = parts(out.art.motion, (why) => fail(`${motion}: ${why}`));
   }
   return out;
@@ -116,7 +116,7 @@ export function placeArt(sites, dir = path.join(HUB, 'public/art/cards')) {
   const put = (from, name) => { const file = `${name}${path.extname(from)}`; fs.copyFileSync(from, path.join(dir, file)); return `/art/cards/${file}`; };
   const move = (files, host) => { fs.mkdirSync(path.join(dir, host)); files.forEach((f, i) => fs.copyFileSync(f, path.join(dir, host, i ? path.basename(f) : 'card.js'))); return `/art/cards/${host}/card.js`; };
   return new Map(sites.filter((s) => s.art).map((s) => [s.host, {
-    light: put(s.art.light, s.host), dark: s.art.dark && put(s.art.dark, `${s.host}-dark`), motion: s.art.motion && move(s.art.motion, s.host),
+    light: put(s.art.light, s.host), dark: s.art.dark && put(s.art.dark, `${s.host}-dark`), list: s.art.list && { light: put(s.art.list.light, `${s.host}-list`), dark: s.art.list.dark && put(s.art.list.dark, `${s.host}-list-dark`) }, motion: s.art.motion && move(s.art.motion, s.host),
   }]));
 }
 
@@ -134,9 +134,12 @@ export function cardsCss(sites, placed = new Map()) {
   const auto = ':root:not([data-theme="light"])', chosen = ':root[data-theme="dark"]';
   // A one-colour ink drawing is black in its file, so on a deep ground it is turned over.
   const turned = (scope, mode) => sites.filter((s) => s.art?.ink && s.thing === 'booklet').map(({ host: h, [mode]: c }) => `${scope}.site--${h} .site__art,${scope}.jump--${h} .jump__art{filter:${c.deep ? 'invert(1)' : 'none'}}\n`).join('');
-  // "crop" in data/sites.json: a still with wide empty margins is drawn larger and centred in the first screen's list, to match the rest.
+  // "crop" in data/sites.json: [scale, right, down], for a still with empty margins: it is drawn larger and centred in the first screen's list, to match the rest.
   // Art with a picture of its own for the dark.
-  const swapped = (scope) => sites.filter((s) => placed.get(s.host)?.dark).map(({ host: h }) => `${scope} .site--${h} .site__art,${scope} .jump--${h} .jump__art{content:url("${placed.get(h).dark}")}\n`).join('');
+  const swapped = (scope) => sites.flatMap(({ host: h }) => {
+    const own = placed.get(h), small = own?.list ?? own, into = (at, file) => (file ? [`${scope} ${at}{content:url("${file}")}\n`] : []);
+    return [...into(`.site--${h} .site__art`, own?.dark), ...into(`.jump--${h} .jump__art`, small?.dark)];
+  }).join('');
   // The thin rule at the foot: one stretch for each site, in whichever of its colours is the liveliest there.
   return `/* Written by scripts/build.mjs from each site's card.json. Do not edit. */
 ${sites.filter((s) => s.font?.file && lettered(s)).map((s) => `@font-face{font-family:"${s.host} name";font-style:${s.font.style};font-weight:${s.font.weight};${s.font.size === 1 ? '' : `size-adjust:${Math.round(s.font.size * 100)}%;`}font-display:swap;src:url("/fonts/names/${s.host}.woff2") format("woff2")}\n`).join('')}:root{${set('light')}}

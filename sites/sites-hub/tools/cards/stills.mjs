@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 const { chromium } = createRequire(process.env.PW_DIR ? `${process.env.PW_DIR}/` : import.meta.url)('playwright');
 // the second to photograph, and whether the art has a dark look of its own, and the quality (thousands of tiles need less)
-const SHOTS = { 'nyc-trains': [5.4, true, 0.5], reelmap: [1, true], battles: [9, false, 0.5], power: [1, false, 0.6], 'over-the-line': [8.5, true], 'phone-help': [1.62, true], 'health-care': [8.6, false, 0.86] };
+const SHOTS = { 'nyc-trains': [5.4, true, 0.5], reelmap: [1, true], battles: [9, false, 0.5], power: [1, false, 0.4], 'over-the-line': [8.5, true], 'phone-help': [1.62, true], 'health-care': [8.6, false, 0.86] };
 const wanted = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(SHOTS);
 
 const server = http.createServer((ask, answer) => {
@@ -28,19 +28,36 @@ await tab.addInitScript(() => {
   window.turnTo = (end) => { while (now < end) { now = Math.min(end, now + 34); const run = queue; queue = new Map(); run.forEach((f) => f(now)); } };
 });
 await tab.goto(`http://localhost:${server.address().port}/`);
-for (const site of wanted) for (const dark of SHOTS[site][1] ? [false, true] : [true]) {
-  const url = await tab.evaluate(async ([name, night, seconds, quality]) => {
-    document.documentElement.dataset.theme = night ? 'dark' : 'light';
-    const canvas = document.createElement('canvas'), show = (await import(`/${name}/card.js`)).mount(canvas, { dark: night }), out = document.createElement('canvas');
-    show.size(1024, 683, 1);
-    if ((await show.start()) === false) throw new Error(`${name} did not draw`);
-    turnTo(performance.now() + seconds * 1000);
-    out.width = 720; out.height = 480; out.getContext('2d').drawImage(canvas, 0, 0, 720, 480); // the clear parts make a file heavy, so no larger than it is shown
-    show.destroy();
-    return out.toDataURL('image/webp', quality);
-  }, [site, dark, SHOTS[site][0], SHOTS[site][2] ?? 0.84]);
-  const file = at(`../../../${site}/public/art/card${dark && SHOTS[site][1] ? '-dark' : ''}.webp`);
-  fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64'));
-  console.log(site, dark ? 'dark' : 'light', Math.round(fs.statSync(file).size / 1024), 'KB');
+// The small picture for the homepage's list is a close look at one thing, so that it is clear at the size of a thumb: the size it is
+// drawn at, then the middle, the width and the height of the part to keep, all in those pixels, and how it ends (a ring, a fade, or as it is).
+const LIST = { 'nyc-trains': { size: [200, 128, 3], keep: [100, 64, 200, 128], sign: true, second: 1 }, battles: { size: [300, 200, 4], keep: [150, 98, 166, 166], end: 'ring' }, power: { size: [330, 220, 4], keep: [165, 110, 206, 206], end: 'fade' }, 'over-the-line': { size: [420, 280, 3], keep: [222, 176, 176, 176], end: 'fade' } };
+
+const shoot = (site, dark, seconds, quality, [w, h, dense], { keep = [w / 2, h / 2, w, h], end = '', sign = false } = {}) => tab.evaluate(async (o) => {
+  document.documentElement.dataset.theme = o.dark ? 'dark' : 'light';
+  const canvas = document.createElement('canvas'), show = (await import(`/${o.site}/card.js`)).mount(canvas, { dark: o.dark, sign: o.sign }), out = document.createElement('canvas');
+  show.size(o.w, o.h, o.dense);
+  if ((await show.start()) === false) throw new Error(`${o.site} did not draw`);
+  turnTo(performance.now() + o.seconds * 1000);
+  const [x, y, wide, high] = o.keep, k = canvas.width / o.w, c = out.getContext('2d'), across = Math.min(1200, Math.round(wide * k));
+  out.width = o.end || o.sign ? 360 : across; out.height = Math.round((out.width * high) / wide);
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(canvas, (x - wide / 2) * k, (y - high / 2) * k, wide * k, high * k, 0, 0, out.width, out.height);
+  if (o.end) {
+    const r = out.width / 2, soft = c.createRadialGradient(r, r, 0, r, r, r);
+    soft.addColorStop(o.end === 'ring' ? 0.985 : 0.72, '#000'); soft.addColorStop(1, 'transparent');
+    c.globalCompositeOperation = 'destination-in'; c.fillStyle = soft; c.fillRect(0, 0, out.width, out.height);
+  }
+  show.destroy();
+  return out.toDataURL('image/webp', o.quality);
+}, { site, dark, seconds, quality, w, h, dense, keep, end, sign });
+const save = (site, name, url) => { const file = at(`../../../${site}/public/art/${name}.webp`); fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64')); console.log(site, name, Math.round(fs.statSync(file).size / 1024), 'KB'); };
+
+for (const site of wanted) {
+  const [second, both, quality = 0.84] = SHOTS[site], list = LIST[site];
+  for (const dark of both ? [false, true] : [true]) {
+    const tail = both && dark ? '-dark' : '';
+    save(site, `card${tail}`, await shoot(site, dark, second, quality, [600, 400, 2]));
+    if (list) save(site, `list${tail}`, await shoot(site, dark, list.second ?? second, 0.8, list.size, list));
+  }
 }
 await browser.close(); server.close();

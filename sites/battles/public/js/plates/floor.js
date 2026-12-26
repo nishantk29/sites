@@ -37,7 +37,7 @@ export function floor(canvas, { width, height, dpr = 1, broken = false }) {
   const texture = (unit_) => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit_); gl.bindTexture(gl.TEXTURE_2D, x); for (const [k, value] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, value); return x; };
   texture(0); texture(1); let step = NaN;
   const show = (unit_, t) => { paint(ctx, W, t); gl.activeTexture(gl.TEXTURE0 + unit_); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, sheet); };
-  gl.uniform1f(U('wide'), W); gl.uniform1f(U('broken'), broken ? 1 : 0); gl.uniform1f(U('cell'), Math.max(0.98, (dpr > 1.4 ? 3.3 : 4.9) / (height / HEIGHT)));
+  gl.uniform1f(U('wide'), W); gl.uniform1f(U('broken'), broken ? 1 : 0); gl.uniform1f(U('cell'), Math.max(0.98, (broken ? 2.7 : dpr > 1.4 ? 3.3 : 4.9) / (height / HEIGHT)));
   return {
     frame(t) {
       const n = Math.floor(t * RATE); if (n !== step) { show(1, (n - 1) / RATE); show(0, n / RATE); step = n; }

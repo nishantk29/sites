@@ -14,16 +14,18 @@
   },
   {
     "host": "reelmap",
+    "crop": [1.1, 0, 0],
     "fact": "Checks every country where a service works"
   },
   {
     "host": "phonehelp",
+    "crop": [1.1, 0, 0],
     "dir": "sites/phone-help",
     "fact": "Step-by-step fixes, wherever you live"
   },
   {
     "host": "manuals",
-    "crop": [1.18, -1.6, 4.8],
+    "crop": [1.08, -1.6, 4.8],
     "thing": "booklet",
     "fact": "Manuals from the makers themselves"
   },
@@ -33,6 +35,7 @@
   },
   {
     "host": "health",
+    "crop": [1.1, 0, 0],
     "dir": "sites/health-care",
     "fact": "United States only. One broken wrist, from first visit to final bill"
   },

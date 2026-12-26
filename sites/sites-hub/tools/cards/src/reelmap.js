@@ -10,6 +10,7 @@ const HOLD = 4.6, WIDE = 620;
 export function mount(canvas, { dark }) {
   return card(async (w, h) => {
     await face('Big Shoulders', letters, '800');
+    globalThis.cardDense = w / WIDE; // build.mjs gives this to the sign as its pixel ratio
     const sign = marquee(dress(canvas, WIDE, Math.round((WIDE * h) / w)), { night: dark, alone: true, lines: SIGNS[0], services: 4 });
     if (!sign) return null;
     let up = 0;

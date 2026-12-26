@@ -16,9 +16,9 @@ fs.writeFileSync('public/cards.css', cardsCss(sites, placed));
 const shows = (s) => (s.art && ['booklet', undefined].includes(s.thing) ? placed.get(s.host) : null);
 // The list's small pictures have no words of their own and get their size from site.css.
 const still = (s, kind, alt) => {
-  const own = shows(s);
+  const own = alt ? shows(s) : shows(s)?.list ?? shows(s);
   const print = own?.light.endsWith('.webp');
-  return `<img class="${kind}" src="${own?.light ?? `/art/${s.host}.webp`}"${alt && (print ? ' width="720" height="480"' : ' width="1200" height="900"')} alt="${esc(alt)}"`;
+  return `<img class="${kind}" src="${own?.light ?? `/art/${s.host}.webp`}"${alt && (print ? ' width="1200" height="800"' : ' width="1200" height="900"')} alt="${esc(alt)}"`;
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // `host` names a site's art and anchor here; `address` is its subdomain when that differs.
