@@ -14,13 +14,14 @@ Each club is told from its own past and old ground. Arsenal: cannons and Highbur
 | Highbury red | `#b3111f` | `#a50f1c`, `#ff6a62` for accents |
 | Evening sky behind the stand | `#2b1a3a` | `#100a1c` |
 | White stone | `#f2ebdd` | `#d9d0be` |
+| Europe marks in the trophy table | `#2e7d43` | `#5fb878` |
 | Pitch green | `#2e7d43` | `#1f5a30` |
 
-Bronze (`#c59a45`) is the metal.
+The top bar and the footer are Highbury red on every page. Bronze (`#c59a45`) is the metal.
 
 ## Fonts
 
-Limelight, an Art Deco face, for headings. Figtree for text.
+Limelight, an Art Deco face, for headings, the years and the name in the top bar. Figtree for text.
 
 ## Art
 
