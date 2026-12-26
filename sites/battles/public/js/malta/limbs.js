@@ -11,17 +11,17 @@ export const HIP = 0.47, KNEE = 0.245, SHOULDER = 0.77, ELBOW = 0.6, HAND = 0.44
 
 export const MAN_V = `${HEAD}${NOISE}
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec3 aC; layout(location=3) in vec3 aM;
-layout(location=4) in vec4 iAt; layout(location=5) in vec4 iHow; layout(location=6) in vec4 iA; layout(location=7) in vec4 iB;
+layout(location=4) in vec4 iAt; layout(location=5) in vec4 iHow; layout(location=6) in vec4 iA; layout(location=7) in vec4 iB; layout(location=8) in vec4 iWas;
 uniform mat4 uView; uniform float uClock, uFlat;
 out vec3 vP; out vec3 vN; out vec3 vC; out vec2 vInk; out vec3 vRaw; flat out vec3 vWho; // vRaw: the place on the still figure. vWho: what it is made of (near.js), whose luck, which limb
 vec3 bend(vec3 p, float y, float a) { float c = cos(a), s = sin(a), h = p.y - y; return vec3(p.x, y + c * h - s * p.z, s * h + c * p.z); }
 vec3 side(vec3 p, vec2 at, float a) { float c = cos(a), s = sin(a); vec2 d = p.xy - at; return vec3(at.x + c * d.x - s * d.y, at.y + s * d.x + c * d.y, p.z); }
-void main() {
-  // iAt: place, turn. iHow: size, what he does, beat, gait. iA.a: how far fallen. iB.a: his own number, 0 to 1.
-  int what = int(iHow.y + 0.5), m = int(aM.y + 0.5);
-  float b = iHow.z, g = iHow.w, own = iB.a, s = sin(b), c = cos(b), idle = sin(uClock * 1.1 + own * 40.0);
+// How he holds himself for a job: the bend of every joint, at beat b of it, with g of a stride in his legs.
+struct Pose { vec4 legs, arms, rest; float nod; };
+Pose holds(int what, float b, float g, float own, float idle) {
+  float s = sin(b), c = cos(b);
   float hipL = 0.0, hipR = 0.0, kneeL = 0.0, kneeR = 0.0, shL = 0.12, shR = 0.25, elL = 0.35, elR = 1.0, tool = 0.06, lean = 0.0, up = 0.0, wide = 0.10, nod = 0.0;
-  if (what == 0) { hipL = 0.06; hipR = -0.05; shL += idle * 0.05; lean = idle * 0.02; nod = idle * 0.05; tool = 0.04 + (own - 0.5) * 0.16; }
+  if (what == 0) { hipL = 0.06; hipR = -0.05; shL += idle * 0.05; nod = idle * 0.05; tool = 0.04 + (own - 0.5) * 0.16; }
   // Legs that carry him: the swing is the ground he has covered.
   float swing = what == 2 ? 0.95 : 0.62;
   if (g > 0.01 && what != 6 && what != 8 && what != 12) {
@@ -46,6 +46,16 @@ void main() {
   if (what == 12) { hipL = 1.45; hipR = 1.4; kneeL = -1.5 + 0.2 * own; kneeR = -1.45; up = -0.24; lean = 0.15 + 0.38 * s * g; shL = 1.1 - 0.35 * s * g; shR = shL; elL = 0.45 + 0.5 * s * g; elR = elL; tool = 1.3; nod = idle * 0.06; }
   if (what == 13) { float k = 0.5 + 0.5 * s; shR = 2.7 + 0.35 * k; elR = 0.25; shL = own > 0.5 ? 2.6 + 0.3 * c : 0.2; elL = 0.3; up = max(0.0, s) * 0.07; tool = -0.1 + 0.3 * k; wide = 0.25; nod = -0.15; }
   if (what == 14) { float k = 0.5 + 0.5 * s; hipL = 0.4; hipR = -0.25; kneeL = -0.45; up = -0.03; lean = 0.25 + 0.55 * k; shR = 2.2 - 1.5 * k; shL = shR; elR = 0.5; elL = 0.4; tool = 0.2 + 1.7 * k; wide = -0.05; }
+  return Pose(vec4(hipL, hipR, kneeL, kneeR), vec4(shL, shR, elL, elR), vec4(tool, lean, up, wide), nod);
+}
+void main() {
+  // iAt: place, turn. iHow: size, what he does, beat, gait. iA.a: how far fallen. iB.a: his own number, 0 to 1.
+  // iWas: what he did before, its beat, and how much of that is still in him (steady.js).
+  int what = int(iHow.y + 0.5), m = int(aM.y + 0.5);
+  float b = iHow.z, g = iHow.w, own = iB.a, s = sin(b), c = cos(b), idle = sin(uClock * 1.1 + own * 40.0);
+  Pose at = holds(what, b, g, own, idle);
+  if (iWas.z > 0.0) { Pose old = holds(int(iWas.x + 0.5), iWas.y, g, own, idle); float k = smoothstep(0.0, 1.0, iWas.z); at.legs = mix(at.legs, old.legs, k); at.arms = mix(at.arms, old.arms, k); at.rest = mix(at.rest, old.rest, k); at.nod = mix(at.nod, old.nod, k); }
+  float hipL = at.legs.x, hipR = at.legs.y, kneeL = at.legs.z, kneeR = at.legs.w, shL = at.arms.x, shR = at.arms.y, elL = at.arms.z, elR = at.arms.w, tool = at.rest.x, lean = at.rest.y, up = at.rest.z, wide = at.rest.w, nod = at.nod;
 
   vec3 p = aP, n = aN; float aux = aM.z;
   if (m == 2 || m == 4) { float k = m == 2 ? kneeL : kneeR; p = bend(p, ${KNEE}, k); n = bend(n, 0.0, k); }
@@ -65,7 +75,7 @@ void main() {
   if (m == 12) { float a = aux * 5.0 - uClock * 3.0 + own * 20.0; p.z += sin(a) * 0.12 * aux; p.y -= aux * aux * 0.06; n.x += cos(a) * 0.5; }
   if (m == 14 || m == 15) { float a = (m == 14 ? s : -s) * 0.6 * g, h = p.y; p = bend(p, aux, a); p.y += max(0.0, m == 14 ? c : -c) * 0.10 * g * (1.0 - h / aux); }
   if (m == 16) { float a = sin(b * 0.5 + own * 30.0) * 0.05 + idle * 0.05 * (1.0 - g); p = bend(p, aux, a); }
-  if ((m == 0 || (m >= 5 && m <= 10) || m == 12 || m == 13 || m >= 17) && what != 0) { p = bend(p, ${HIP}, -lean); n = bend(n, 0.0, -lean); }
+  if ((m == 0 || (m >= 5 && m <= 10) || m == 12 || m == 13 || m >= 17) && lean != 0.0) { p = bend(p, ${HIP}, -lean); n = bend(n, 0.0, -lean); }
   p.y += up;
   // A man who is hit goes over, forwards or back, and lies where he fell.
   if (iA.a != 0.0) { p = bend(p, 0.0, iA.a); n = bend(n, 0.0, iA.a); p.y = max(p.y, 0.0) + 0.05 * abs(sin(iA.a)); }
