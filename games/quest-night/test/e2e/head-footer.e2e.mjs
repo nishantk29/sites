@@ -20,12 +20,9 @@ try {
   await P.locator('.site-foot').waitFor({ state: 'visible', timeout: 15000 });
   await P.waitForTimeout(3500); // Chrome warns about an unused preload a few seconds after load
 
-  // 1. modulepreload
-  const pre = await P.$$eval('link[rel="modulepreload"]', (x) => x.map((e) => new URL(e.href).pathname));
-  L.check('1 the head preloads the app modules', pre.length > 20 && pre.includes('/js/app.js'), pre.length);
+  // 1. modules
   const twice = js.filter((u, i) => js.indexOf(u) !== i);
   L.check('1 no module is fetched twice', twice.length === 0, twice);
-  L.check('1 every preloaded module was requested', pre.every((u) => js.includes(u)), pre.filter((u) => !js.includes(u)));
   L.check('1 no unused-preload warnings', warns.length === 0, warns);
 
   // 2. footer links

@@ -1,0 +1,8 @@
+{
+  "rule": "A phone holding an old copy of a game gets the new version by itself, whole, never old and new files on one page",
+  "source": "owner report 2026-12-26",
+  "scope": "games",
+  "check": "scripts/cache-stale.e2e.mjs",
+  "status": "enforced",
+  "note": "CI runs it for the changed games, or six games when a shared file changed"
+}

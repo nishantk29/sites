@@ -1,5 +1,4 @@
-// First load: index.html preloads the whole static import graph of /js/app.js, so a cold phone fetches the modules
-// in parallel instead of discovering them one level at a time. Head metadata: link previews and the status-bar style.
+// The static import graph of /js/app.js is in the offline copy. Head metadata: link previews and the status-bar style.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,17 +17,14 @@ export function importGraph(entry = 'js/app.js') {
   return [...seen].map((f) => '/' + f);
 }
 
-test('index.html has a modulepreload for every module in the app.js import graph, and nothing else', () => {
-  const idx = read('index.html');
-  const pre = [...idx.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map((m) => m[1]);
-  const graph = importGraph();
-  assert.ok(graph.length > 20, `graph walk found only ${graph.length} modules`);
-  assert.deepEqual([...pre].sort(), [...graph].sort(), 'modulepreload links do not match the import graph of /js/app.js');
-  for (const u of pre) assert.ok(fs.existsSync(new URL('.' + u, pub)), `${u} does not exist`);
-  assert.ok(idx.indexOf('rel="modulepreload"') < idx.indexOf('</head>'), 'modulepreload links belong in <head>');
+// Safari answers <link rel=modulepreload> from its memory, past the service worker, so the visit after a release ran old scripts
+// with new styles (scripts/cache-stale.e2e.mjs, 2026-12-26).
+test('index.html has no modulepreload', () => {
+  assert.doesNotMatch(read('index.html'), /<link rel="modulepreload"/);
+  assert.ok(importGraph().length > 20, 'the graph walk still finds the modules');
 });
 
-test('every preloaded module is in the service worker PRECACHE', () => {
+test('every module is in the service worker PRECACHE', () => {
   const sw = read('sw.js');
   for (const u of importGraph()) assert.ok(sw.includes(`'${u}'`), `${u} missing from sw.js PRECACHE`);
 });
