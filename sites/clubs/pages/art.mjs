@@ -134,3 +134,27 @@ ${many(30, (i) => rect(-2400 + i * 200, 520, 100, 50, 'k-grass2'))}
 ${rect(-2400, 524, 6000, 4, 'k-line')}
 </svg>`;
 }
+
+// Maine Road between the wars: a long curved roof, open banking on both sides, and Manchester rain over all of it.
+const skyHeads = (x, y, cols, rows) => many(rows, (r) => many(cols, (c) => `<circle cx="${x + c * 21 + (r % 2) * 10}" cy="${y + r * 21}" r="5" class="mr-head${(c * 5 + r * 7) % 4 === 0 ? ' mr-head--sky' : ''}"/>`));
+
+export function maineRoad(label) {
+  return `<svg class="stand" viewBox="0 40 1200 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
+${rect(-2400, -1000, 6000, 1700, 'mr-sky')}
+<path d="M-2400 300H40L330 390v90H-2400zM3600 300H1160L870 390v90H3600z" class="mr-brow"/>
+${skyHeads(26, 402, 13, 4)}
+${skyHeads(900, 402, 13, 4)}
+<path d="M300 262Q600 80 900 262z" class="mr-roof"/>
+<path d="M300 262Q600 116 900 262" fill="none" stroke-width="8" class="mr-roof"/>
+${rect(286, 258, 628, 22, 'mr-trim')}
+${rect(300, 280, 600, 150, 'mr-shade')}
+${skyHeads(316, 302, 28, 6)}
+${many(6, (i) => rect(300 + i * 118, 280, 10, 150, 'mr-trim'))}
+${rect(300, 430, 600, 50, 'mr-wall')}${many(12, (i) => rect(322 + i * 49, 442, 18, 38, 'mr-shade', 9))}
+${rect(-2400, 480, 6000, 8, 'mr-trim')}
+${rect(-2400, 488, 6000, 82, 'mr-grass')}
+${many(30, (i) => rect(-2400 + i * 200, 488, 100, 82, 'mr-grass2'))}
+${rect(-2400, 494, 6000, 4, 'mr-line')}
+${many(70, (i) => `<path d="M${(i * 137) % 1200} ${50 + ((i * 89) % 400)}l-9 26" class="mr-rain"/>`)}
+</svg>`;
+}
