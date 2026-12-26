@@ -21,7 +21,7 @@ test('every public/js module is imported somewhere (or is the html entry)', () =
   const entries = [...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(m => resolve(pub, '.' + m[1]));
   const imported = new Set(entries);
   for (const f of mods) {
-    for (const m of readFileSync(join(jsDir, f), 'utf8').matchAll(/from\s+'(\.[^']+)'/g)) imported.add(resolve(jsDir, m[1]));
+    for (const m of readFileSync(join(jsDir, f), 'utf8').matchAll(/(?:from\s+|import\()'(\.[^']+)'/g)) imported.add(resolve(jsDir, m[1]));
   }
   // play.js is the shared kit copy, wired in when the Host menu lands; prefetch.js and egg.js are the kit copies play.js imports, so they wait with it.
 for (const f of mods) assert.ok(f === 'play.js' || f === 'prefetch.js' || f === 'egg.js' || imported.has(join(jsDir, f)), `${f} is not imported anywhere`);

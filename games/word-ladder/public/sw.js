@@ -32,6 +32,7 @@ const PRECACHE = [
   '/js/motion.js',
   '/js/play.js',
   '/js/prefetch.js',
+  '/js/trace.js',
   '/js/words.js',
   '/manifest.webmanifest',
   '/signature.css',
