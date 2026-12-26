@@ -37,7 +37,11 @@ opens on that, and `near` in `painting.js` fades from one to the other as the ey
   roads, and marks left wherever a unit has gone (`extras.js`: `trails`). Camps, huts, churches, trees that sway, mule
   trains behind the batteries, vultures after the brigades break. None of it is in `UNITS`.
 - The hour (`ground.js`: `hour`). Moonlight until about 4.5 on the clock with the camp fires glowing round the town,
-  dawn over the first fight, a red evening after 86. A moon and a sun with faces sit in the corners of the picture.
+  dawn over the first fight, a red evening after 86. A moon and a sun with faces sit in the corners of the picture, behind the
+  peaks and churches.
+- Nothing turns see-through before the reader's eyes. A living man the eye comes right up to steps aside, out of the picture
+  (`STEP` in `painting.js`), dust is thin close to, and no tree or house is planted where the eye would have to pass it: a test in
+  `test/adwa-views.test.mjs` names the one in the way, so move it (`OPEN` and the hamlets in `extras.js`).
 - Reduced motion: the page's clock stands still, and everything that sways or flickers reads that clock.
 - Cost: every figure is one instance of up to fourteen pieces. Units and men out of sight are skipped, the joints of far men are
   worked out one picture in three or five, and a man who is down is only put where he lies. About 7 to 8 ms of script a frame on

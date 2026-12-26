@@ -7,6 +7,7 @@ import { UNITS, DURATION, MOMENT, CHAPTERS } from '../public/js/adwa/battle.js';
 import { tables, unitMoves, figureMove } from '../public/js/adwa/moves.js';
 import { heightAt } from '../public/js/adwa/land.js';
 import { eyeAt, VIEWS } from '../public/js/adwa/views.js';
+import { scenery } from '../public/js/adwa/extras.js';
 import { glider, eyeOf, camOf } from '../public/js/engine/glide.js';
 
 const army = buildArmy(UNITS, 1896), paced = tables(army, DURATION), unit = (id) => army.find((u) => u.id === id);
@@ -65,4 +66,15 @@ test('on the path the picture keeps to it; at a break the eye goes over the head
   assert.ok(Math.hypot(last.x - eyeAt(99).x, last.z - eyeAt(99).z) < 1e-6, 'and lands where the path says');
   const still = glider(eyeAt, heightAt);
   assert.ok(Math.abs(eyeOf(still(99, start, 0, true)).x - eyeAt(99).x) < 1e-9);
+});
+
+test('no tree or house has to fade away before the reader as the eye comes up to it', () => {
+  // painting.js takes away whatever stands nearer than 14 in front of the eye. At a break it is simply not there; along the way it would be a ghost.
+  const planted = scenery(), basket = (t) => t > 56 && t < 68; let looked = 0;
+  for (let i = 1; i < VIEWS.length; i++) {
+    const [from] = VIEWS[i - 1], [to] = VIEWS[i]; if (to === from || basket((from + to) / 2)) continue;
+    const near = (t, [, x, z, high]) => { const e = eyeAt(t), dx = x - e.x, dz = z - e.z, deep = dx * Math.sin(e.look) + dz * Math.cos(e.look), off = Math.abs(dx * Math.cos(e.look) - dz * Math.sin(e.look)); return deep > 6 && deep < 14 && off < deep * 0.44 + high * 0.4; };
+    for (const thing of planted) { let was = near(from + 0.01, thing); for (let t = from + 0.1; t < to - 0.02; t += 0.1, looked++) { const is = near(t, thing); assert.ok(is <= was, `${thing[0]} at ${thing[1].toFixed(1)}, ${thing[2].toFixed(1)}, ${t.toFixed(1)}s`); was = is; } }
+  }
+  assert.ok(looked > 10000);
 });

@@ -109,3 +109,5 @@ What it shows and what is arranged is in `notes/moments.md`. Files, all in `publ
   afternoon view stands behind the middle of the Eleventh Corps. The First Corps and Sickles's men come a little earlier, so both are seen
   coming. The hours on 2 July follow: 1 pm at clock 68, 4 pm at 78.
 - The fallen fall from the stance they had. `test/gettysburg-motion.test.mjs` walks the whole path thirty times a second.
+- The two far ranges are painted in the sky (`SKY_FS` in `strokes.js`): rough crests, crayon on their sides, paler at the foot, and the country before them
+  goes pale green with distance. As one flat blue band they read as a lake.

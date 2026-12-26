@@ -6,7 +6,7 @@ import { legs } from '../engine/glide.js';
 
 export const VIEWS = [
   // Seven o'clock: beside the road as the first Russian column comes down off the heights with the sunrise behind it.
-  [0, -19, 1.05, 35.9, -4, 32, 0.08], [11, -23.4, 0.38, 37.4, -9, 36.6, 0.075],
+  [0, -15, 0.6, 37.2, -2, 33.2, 0.05], [11, -23.4, 0.38, 37.4, -9, 36.6, 0.075],
   // In front of Saint-Hilaire's men, who stand hidden in the mist below the heights.
   [11, -12.8, 2.24, -3.6, -22, -9.6, 0.12], [20, -14, 1.91, -4.4, -22, -9.6, 0.11],
   // Telnitz, from behind the few French who hold it, as Dokhturov's column comes at the houses.

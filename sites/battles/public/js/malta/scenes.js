@@ -147,8 +147,17 @@ export function makeScenes(cast) {
     if (t > TOWER.from && t < 143) {
       const u = ease((t - TOWER.from) / (TOWER.hit - TOWER.from - 1)), x = TOWER.start[0] + (TOWER.end[0] - TOWER.start[0]) * u, z = TOWER.start[1] + (TOWER.end[1] - TOWER.start[1]) * u, fall = ease((t - TOWER.hit) / 1.4), y = heightAt(x, z), turn = -0.62 + 0.3 * u, k = ease((t - TOWER.from) / 1) * (1 - ease((t - 141) / 2)), fx = Math.sin(turn), fz = -Math.cos(turn);
       prop('tower', x, y, z, turn, 1.75 * k, { tilt: fall * 1.25 + Math.sin(clock * 2) * 0.008 * (1 - u), tall: 1 - fall * 0.35 });
-      if (t < TOWER.hit) { for (let i = 0; i < 8; i++) { const s = ((i % 4) - 1.5) * 0.62, d = -1.5 - (i >> 2) * 0.8, px = x + fx * d - fz * s, pz = z + fz * d + fx * s; man('hand', px, heightAt(px, pz), pz, turn, TALL, DO.haul, u * 26 + i, u < 1 ? 1 : 0, { a: LINEN[i % 4], b: LINEN[0], own: chance(i, 3) }); } for (let i = 0; i < 3; i++) man('janissary', x - fz * (i - 1) * 0.5 * 1.1 + fx * 0.3, y + 1.93 * 1.75, z + fx * (i - 1) * 0.55 + fz * 0.3, turn, TALL * k, i === 1 ? DO.cheer : DO.aim, clock * 3 + i, 0, { a: CLOTH[1], b: CLOTH[3], own: i * 0.3 }); }
-      else for (let p = 0; p < 9; p++) puff(x + (chance(p, 2) - 0.5) * 3.4, y + 1 + (t - TOWER.hit) * 0.9 + p * 0.3, z, 1.6, (t - TOWER.hit) / 3, p * 2.3, p % 3 ? 'dust' : 'dark');
+      const since = Math.max(0, t - TOWER.hit), down = fall * 1.25, high = 1.93 * 1.75 * (1 - fall * 0.35);
+      // Those who push it let go and run; the three on top go over with it and lie where they fall.
+      if (since < 2.2) for (let i = 0; i < 8; i++) {
+        const away = Math.max(0, since - 0.1 - (i % 5) * 0.07), s = (((i % 4) - 1.5) * 0.62) * (1 + away * 0.5), d = -1.5 - (i >> 2) * 0.8 - 2.6 * away ** 1.4, px = x + fx * d - fz * s, pz = z + fz * d + fx * s;
+        man('hand', px, heightAt(px, pz), pz, turn + ease(away / 0.4) * (i % 2 ? 2.8 : -2.8), TALL * (1 - ease((since - 1.8) / 0.4)), away ? DO.charge : DO.haul, away ? away * 9 + i : u * 26 + i, away || u < 1 ? 1 : 0, { a: LINEN[i % 4], b: LINEN[0], own: chance(i, 3), id: 90301 + i });
+      }
+      for (let i = 0; i < 3; i++) {
+        const s = (i - 1) * 0.55, d = 0.3 * Math.cos(down) - high * Math.sin(down) - fall * (0.9 + i * 0.25), px = x + fx * d - fz * s, pz = z + fz * d + fx * s, floor = heightAt(px, pz);
+        man('janissary', px, floor + Math.max(0, y - floor + high * Math.cos(down)) * (1 - fall * fall), pz, turn, TALL * k, i === 1 ? DO.cheer : DO.aim, clock * 3 + i, 0, { a: CLOTH[1], b: CLOTH[3], own: i * 0.3, fall: Math.min(1.45, down * 1.2), id: 90311 + i });
+      }
+      if (since) for (let p = 0; p < 10; p++) { const a = (t - TOWER.hit - 0.5 - chance(p, 4) * 0.3) / 1.5, o = 0.8 + a * 1.4; puff(x - fx * 1.4 + (chance(p, 2) - 0.5) * 3.6 * o, y + 0.35 + a * (0.3 + chance(p, 6) * 0.5), z - fz * 1.4 + (chance(p, 8) - 0.5) * 3 * o, 0.75 + Math.max(0, a) * 0.5, a, p * 2.3, 'dust'); } // dust goes up where it lands, low, and leaves the men at the breach in view
       blaze(x - fx, y + 0.4, z - fz, 1.4, clock, 2, fall * (1 - ease((t - 138) / 3)));
     }
     // St Elmo burns in its last days.

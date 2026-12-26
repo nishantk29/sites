@@ -110,6 +110,7 @@ const HANDS = { woman: 'water', captive: 'captive' };
 const frac = (v) => v - Math.floor(v);
 
 const CLOSE = 9.2; // nearer than this a man thins out, and at 8 he is gone
+const STEP = 2.2; // over the last steps before that he moves aside, out of the picture
 const SOLID = 45; // men nearer than this hide what is behind them
 const STRIDE = 33; // numbers for one cut-out: 17 for where and how, 16 for its joints
 export function create(canvas, soldiers) {
@@ -243,13 +244,14 @@ export function create(canvas, soldiers) {
   const chosen = (f) => { let best = nobody, most = 0; for (const foe of foes) { const v = foe.pull * (0.35 + frac(f.luck * 61.7 * (foe.i + 3))); if (v > most) { most = v; best = foe; } } return best.turn; };
   // A drifting cloud that depends on the battle's clock alone, so a paused picture holds still.
   const cloud = (uv, pose, count, rate, seedBase, t, lift, big, strength, depth, hard = 0) => {
+    const thin = uv === UV.dust ? 1 : 0; // dust right before the reader's eyes would only be a brown film over the men
     for (let i = 0; i < count; i++) {
       const run = t * rate + i * 0.381 + seedBase, life = run % 1, seed = Math.floor(run) * 7 + i * 13 + seedBase * 180;
       const a = Math.abs(Math.sin(seed * 12.9898) * 43758.5453) % 1, b = Math.abs(Math.sin(seed * 78.233) * 12543.123) % 1;
       place(pose, a, b, at);
       const y = heightAt(at[0], at[1]) + lift * (0.4 + life), swell = hard > 0.5 ? Math.min(1, life * 5 + 0.1, (1 - life) * 2.6) * Math.min(1, 0.45 + strength) : 1, size = big * (0.6 + life) * swell;
       // From above, smoke is a wash; from among the men it is solid painted puffs that swell and are gone.
-      const whole = strength * (1 - life) * Math.min(1, life * 6), solid = depth(at[0], y, at[1]) > 12 ? Math.min(1, (1 - life) * 9) : 0;
+      const veil = thin ? Math.min(1, Math.max(0, (depth(at[0], y, at[1]) - 14) / 10)) : 1, whole = veil * strength * (1 - life) * Math.min(1, life * 6), solid = depth(at[0], y, at[1]) > 12 ? Math.min(1, (1 - life) * 9) : 0;
       put(uv, at[0], y, at[1], size, size * 1.5, i & 1, 0, 0, 0, whole + (solid - whole) * hard, depth(at[0], y, at[1]) - 0.5);
     }
   };
@@ -317,10 +319,12 @@ export function create(canvas, soldiers) {
         }
         figureMove(unit, f, moves, t, man);
         let x = man.x, z = man.z; const lift = man.down * 0.18;
-        if (toward > 0 && man.since < 0) {
+        if (man.since < 0 && !gun) {
+          // Anyone else the reader comes right up to steps out of his way too, so that nobody turns see-through before his eyes.
           const dx = x - eye[0], dz = z - eye[2], off = dx * rx + dz * rz, deep = dx * gx + dz * gz;
-          if (deep < 17 && deep > 2) {
-            look.pass ||= off > 0 ? 1 : -1; const room = aside * smooth(Math.min(1, (17 - deep) / 7)) * toward, more = room - off * look.pass;
+          const part = deep > 2 ? Math.max(toward * smooth(Math.min(1, Math.max(0, (17 - deep) / 7))), smooth(Math.min(1, Math.max(0, (CLOSE + STEP - deep) / STEP)))) : 0;
+          if (part > 0) {
+            look.pass ||= off > 0 ? 1 : -1; const room = aside * part, more = room - off * look.pass;
             if (more > 0) { x += rx * more * look.pass; z += rz * more * look.pass; }
           } else look.pass = 0;
         }
@@ -377,10 +381,10 @@ export function create(canvas, soldiers) {
       const x = cx + 6 + Math.cos(a) * r, z = cz + Math.sin(a) * r * 0.8, y = 13 + (k % 3) * 2.5;
       put(UV.bird, x, y, z, 3.4, 3.4 * 1.5, Math.sin(a) > 0 ? 1 : 0, 0, 0, 0, smooth(Math.min(1, (t - 88 - k * 0.8) / 3)) * 0.85, depth(x, y, z), Math.sin(a * 2) * 0.2);
     }
-    // The moon and the sun look down from the corners of the picture, as they do in the old paintings.
-    const tallNdc = 0.34, wideNdc = tallNdc * ASPECT * 1.5 * canvas.height / canvas.width, sun = Math.max(dawn * (1 - night), Math.min(1, dusk * 2.6));
-    if (night > 0.01) put(UV.moon, -0.74, 0.92 - tallNdc * 0.62, 0, wideNdc, tallNdc * 1.5, 0, 2, 0, 0, night, -1e6, 0, 1);
-    if (sun > 0.01) put(UV.sun, 0.74, 0.92 - tallNdc * 0.62 - (dusk > 0 ? dusk * 0.12 : (1 - dawn) * 0.2), 0, wideNdc, tallNdc * 1.5, 0, 2, 0, 0, sun, -1e6, 0, 1);
+    // The moon and the sun look down from the corners of the picture, as they do in the old paintings, and hang behind whatever stands there.
+    const hung = near > 0.5 ? 9e5 : -1e6, tallNdc = 0.34, wideNdc = tallNdc * ASPECT * 1.5 * canvas.height / canvas.width, sun = Math.max(dawn * (1 - night), Math.min(1, dusk * 2.6));
+    if (night > 0.01) put(UV.moon, -0.74, 0.92 - tallNdc * 0.62, 0, wideNdc, tallNdc * 1.5, 0, 2, 0, 0, night, hung, 0, 1);
+    if (sun > 0.01) put(UV.sun, 0.74, 0.92 - tallNdc * 0.62 - (dusk > 0 ? dusk * 0.12 : (1 - dawn) * 0.2), 0, wideNdc, tallNdc * 1.5, 0, 2, 0, 0, sun, hung, 0, 1);
 
     // Farthest first, so nearer figures are painted over farther ones.
     for (let i = 0; i < n; i++) order[i] = i;

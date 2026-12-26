@@ -213,7 +213,7 @@ ${AIR.replace('vec4 mist', NOISE + 'vec4 mist')}
 out vec3 N; out vec3 B; out vec3 C; out vec4 fog; out float sh; out vec3 pos; out vec3 own; flat out vec3 side; flat out vec4 made;
 void main(){
   float c=cos(at.w), s=sin(at.w); vec3 q=p; if(p.y>1.01) q.z*=size.w; // a ridge, or a point for a steeple
-  q.y=p.y>1.01?1.+(p.y-1.)*(size.w<.5?3.2:1.):p.y; q*=size.xyz; if(p.y<.01) q.y=-.5; own=q; // walls go into the ground, so none hangs over a slope
+  q.y=p.y>1.01?1.+(p.y-1.)*(size.w<.5?3.2:1.):p.y; q*=size.xyz; if(p.y<.01) q.y=-1.5; own=q; // walls go into the ground, so none hangs over a slope
   side=n; made=size; mat3 r=mat3(c,0.,-s,0.,1.,0.,s,0.,c);
   pos=r*q+at.xyz; N=normalize(r*(n/size.xyz)); B=b; C=(p.y>1.01||n.y>.2)?roof:vec3(.93,.90,.82); sh=texture(shade,at.xz/200.+.5).r; fog=mist(pos); gl_Position=vp*vec4(pos,1.);
 }`;
