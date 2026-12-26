@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- nk-theme {} --><script>(function(){var d=document.documentElement,K='theme',ls=null;try{ls=localStorage}catch(e){}
+function ok(t){return t==='light'||t==='dark'?t:null}
+function okz(t){return t==='large'||t==='largest'?t:null}
+function get(n){var m=new RegExp('(?:^|; )'+n+'=([a-z]+)(?:;|$)').exec(document.cookie),t=m&&m[1];if(!t&&ls)try{t=ls.getItem(n)}catch(e){}return t}
+function size(t){if(t)d.setAttribute('data-text',t);else d.removeAttribute('data-text')}
+function keep(k,t){put(k,t||'',t?'Max-Age=31536000':'Max-Age=0');if(ls)try{t?ls.setItem(k,t):ls.removeItem(k)}catch(e){}}
+function put(k,v,age){var h=location.hostname;document.cookie=k+'='+v+(/(^|\.)hatethespurs\.com$/.test(h)?'; Domain=.hatethespurs.com':'')+'; Path=/; '+age+'; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'')}
+function save(t){keep(K,t)}
+function forget(){keep(K);d.removeAttribute('data-theme')}
+function apply(t){if(t)d.setAttribute('data-theme',t)}
+function bar(){var e=document.querySelector('.nk-top,.f-header'),s=document.querySelectorAll('meta[name=theme-color]'),c,i,x;
+for(;e;e=e.parentElement){c=getComputedStyle(e).backgroundColor;if(!/^transparent|, 0\)$|\/ 0\)$/.test(c))break}
+if(!e){if(!d.getAttribute('data-theme'))return;c=getComputedStyle(d).backgroundColor}
+if(c[0]!=='r'){x=document.createElement('canvas').getContext('2d');x.fillStyle=c;x.fillRect(0,0,1,1);c='rgb('+x.getImageData(0,0,1,1).data.slice(0,3)+')'}
+if(!s.length){x=document.head.appendChild(document.createElement('meta'));x.name='theme-color';s=[x]}
+for(i=0;i<s.length;i++){s[i].setAttribute('content',c);s[i].removeAttribute('media')}}
+function sync(){var o=d.getAttribute('data-theme'),i,n,s=document.querySelectorAll('[data-theme-choice]');
+for(i=0;i<s.length;i++)s[i].setAttribute('aria-pressed',s[i].getAttribute('data-theme-choice')===(o||'auto')?'true':'false')
+n=d.getAttribute('data-text')||'standard';s=document.querySelectorAll('[data-text-choice]');
+for(i=0;i<s.length;i++){o=s[i].getAttribute('data-text-choice')===n;if(s[i].type==='radio')s[i].checked=o;else s[i].setAttribute('aria-pressed',o)}
+o=d.getAttribute('data-theme')
+s=document.querySelectorAll('link[rel~=icon][media],picture source[media]');
+for(i=0;i<s.length;i++){n=s[i].getAttribute('data-scheme');if(!n){n=/prefers-color-scheme:\s*(dark|light)/.exec(s[i].getAttribute('media'));n=n&&n[1];if(n)s[i].setAttribute('data-scheme',n)}if(n)s[i].setAttribute('media',o?(n===o?'all':'not all'):'(prefers-color-scheme: '+n+')')}
+bar()}
+function later(){sync();setTimeout(bar,400)}
+var t=ok(get(K));apply(t);size(okz(get('text')));if(t&&ls)try{if(!/(?:^|; )theme=/.test(document.cookie))save(t)}catch(e){}
+document.addEventListener('DOMContentLoaded',later);
+addEventListener('pageshow',function(e){if(e.persisted){d.removeAttribute('data-theme');apply(ok(get(K)));size(okz(get('text')));later()}});
+try{new MutationObserver(later).observe(d,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',later)}catch(e){}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-theme-choice],[data-text-choice]');if(!b)return;
+if(b.hasAttribute('data-text-choice')){var z=okz(b.getAttribute('data-text-choice'));size(z);keep('text',z);sync();return}
+var n=ok(b.getAttribute('data-theme-choice'));if(n){d.setAttribute('data-theme',n);save(n)}else forget();sync()});
+})();</script><!-- /nk-theme -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why hate the Spurs? Arsenal and Tottenham</title>
+<meta name="description" content="Why Arsenal and Tottenham cannot stand each other: the 1913 move, the 1919 vote, titles won on the other side's pitch, and the record so far.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f4ef">
+<meta name="theme-color" content="#161112" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="/ds/css/tokens.css">
+<link rel="stylesheet" href="/ds/css/base.css">
+<link rel="stylesheet" href="/ds/css/components.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- nk-header {"name":"The Big Six","home":"/","help":{"href":"/help/","label":"Help and FAQ"},"menu":true} --><header class="nk-top"><div class="nk-top__in"><a class="nk-top__brand" href="/"><span class="nk-top__name">The Big Six</span></a><button type="button" class="nk-nav-btn" popovertarget="nk-nav" aria-label="Site menu" title="Menu"><svg class="nk-nav-btn__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="nk-nav" id="nk-nav" popover aria-label="Site menu"><a class="nk-nav__home" href="/"><svg class="nk-nav__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.8 9.4v10.8h12.4V9.4"/><path d="M10 20.2v-5.4h4v5.4"/></svg><span>Home</span></a><a class="nk-top__family-link nk-family-link" href="https://sites.hatethespurs.com/" title="All the Hate the Spurs sites"><svg class="nk-family-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg><span class="nk-family-link__label">All sites</span></a><details class="nk-settings" data-theme-settings><summary><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"/><circle cx="15" cy="7.5" r="2.5"/><circle cx="9" cy="16.5" r="2.5"/></svg><span>Settings</span></summary><div role="group" aria-label="Light or dark"><span class="nk-settings__label" aria-hidden="true">Light or dark</span><button type="button" class="nk-settings__choice" data-theme-choice="auto" aria-pressed="true"><span>Automatic</span></button><button type="button" class="nk-settings__choice" data-theme-choice="light" aria-pressed="false"><span>Light</span></button><button type="button" class="nk-settings__choice" data-theme-choice="dark" aria-pressed="false"><span>Dark</span></button></div><div role="group" aria-label="Text size"><span class="nk-settings__label" aria-hidden="true">Text size</span><button type="button" class="nk-settings__choice" data-text-choice="standard" aria-pressed="true"><span>Standard</span></button><button type="button" class="nk-settings__choice" data-text-choice="large" aria-pressed="false"><span>Large</span></button><button type="button" class="nk-settings__choice" data-text-choice="largest" aria-pressed="false"><span>Largest</span></button></div></details><a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"><svg class="nk-help-link__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1v.4"/><path d="M12 17.4h.01" stroke-width="3"/></svg><span>Help</span></a></nav></div></header><!-- /nk-header -->
+<main id="main">
+<div class="hero hero--map">
+<div class="hero__say"><h1>Why hate the Spurs?</h1><p class="lead">Because in 1913 Arsenal moved in up the road. Tottenham objected then, and neither side has let it go.</p></div>
+<div class="hero__map"><svg class="map" viewBox="0 0 640 520" role="img" aria-labelledby="map-t map-d">
+<title id="map-t">Arsenal's move across London in 1913</title>
+<desc id="map-d">Arsenal left Plumstead, south of the Thames near Woolwich, for Highbury, about four miles from Tottenham's ground at White Hart Lane.</desc>
+<path d="M0 340C70 358 130 400 196 380s44-52 100-48 50 66 108 62 40-62 96-58 80 40 140 30" class="m-river"/>
+<path d="M548 404C500 280 400 200 218 192" class="m-move"/>
+<path d="m242 176-28 15 26 18" class="m-head"/>
+<path d="M194 176 230 92" class="m-near"/>
+<circle cx="188" cy="190" r="17" class="m-ars"/><circle cx="236" cy="78" r="17" class="m-tot"/>
+<circle cx="560" cy="422" r="12" class="m-old"/>
+<text x="264" y="66" class="m-name">White Hart Lane</text><text x="264" y="100" class="m-note">Tottenham</text>
+<text x="234" y="148" class="m-note">about 4 miles</text>
+<text x="150" y="240" text-anchor="middle" class="m-name">Highbury</text><text x="150" y="274" text-anchor="middle" class="m-note">Arsenal from 1913</text>
+<text x="626" y="468" text-anchor="end" class="m-name">Plumstead</text><text x="626" y="504" text-anchor="end" class="m-note">Arsenal to 1913</text>
+<text x="20" y="440" class="m-note">River Thames</text>
+</svg></div>
+</div>
+<section class="band band--score"><div class="wrap-in"><h2>The score so far</h2>
+<dl class="score"><div><dt>Arsenal wins</dt><dd>75</dd></div><div><dt>Draws</dt><dd>49</dd></div><div><dt>Spurs wins</dt><dd>55</dd></div></dl>
+<p>League matches from December 1909 to 6 December 2026, when the 200th derby in all competitions finished 1-1. Spurs have not beaten Arsenal in the league since May 2022.</p></div></section>
+<div class="story">
+<section class="chapter"><p class="when">1887</p><div><h2>The first meeting</h2><p>Royal Arsenal played Tottenham Hotspur, a club started by schoolboys in 1882, on Tottenham Marshes in November 1887. It was a friendly, and it was abandoned for bad light with Spurs 2-1 up.</p>
+<p>The first league meeting came in December 1909. Arsenal won 1-0.</p></div></section>
+<section class="chapter"><p class="when">1913</p><div><h2>The move</h2><p>Until then the two were on opposite sides of London. Highbury is about four miles from White Hart Lane, and Spurs, with Clapton Orient and local residents, tried to stop it. The Football League refused to step in.</p></div></section>
+<section class="chapter" id="vote"><p class="when">1919</p><div><h2>The vote</h2>
+<p>When football restarted after the First World War, the First Division grew from 20 clubs to 22. Chelsea, who had finished in the bottom two, were let stay. Tottenham had finished bottom and hoped for the same. Instead the other clubs voted on the last place: Arsenal 18, Tottenham 8, Barnsley 5, Wolves 4, others 6. Arsenal had finished sixth in the Second Division.</p>
+<div class="sides"><div><h3>The case against</h3><p>Barnsley finished third and Spurs were already in the top division. Norris lobbied hard, and was banned from football in 1927 over money matters. A local Tottenham paper called the result a gross injustice.</p></div>
+<div><h3>The case for</h3><p>Arsenal argued long service: they had been in the League since 1893, years before Spurs. No bribe has ever been shown, and no newspaper of the day reported one. The famous speech for Arsenal by the League's president appears in accounts written decades later, not in the reports from 1919.</p></div></div>
+<p>Spurs won the Second Division the next season and came straight back up. They have not forgiven it.</p></div></section>
+<section class="chapter"><p class="when">1971</p><div><h2>Champions at their place</h2><p>Ray Kennedy's late header won the game 1-0 at White Hart Lane, and with it Arsenal's first league title in 18 years.</p></div></section>
+<section class="chapter"><p class="when">1987 to 1993</p><div><h2>Three semi-finals</h2><p>1987, League Cup: level after two legs, so a third game was played. Spurs scored first in that one too, at White Hart Lane, and David Rocastle still won it for Arsenal.</p>
+<p>1991, FA Cup, the first semi-final played at Wembley: Spurs won 3-1, starting with a Paul Gascoigne free kick from a very long way out. That one is theirs.</p>
+<p>1993, FA Cup, Wembley again: Tony Adams headed the only goal.</p></div></section>
+<section class="chapter"><p class="when">2001</p><div><h2>Sol Campbell</h2><p>Tottenham's captain let his contract run out and joined Arsenal for nothing. In his first season Arsenal did the Double. Some Spurs supporters still will not say his name.</p></div></section>
+<section class="chapter"><p class="when">2004 and 2006</p><div><h2>Champions there again, then fourth</h2><p>A 2-2 draw at White Hart Lane in April 2004 made the Invincibles champions, again on Tottenham's grass.</p>
+<p>In 2006, on the last day at Highbury, Spurs needed to stay ahead for a Champions League place. They lost at West Ham, Arsenal beat Wigan, and fourth place changed hands.</p></div></section>
+<section class="chapter"><p class="when">2008</p><div><h2>To be fair to them</h2><p>Spurs beat Arsenal 5-1 in the second leg of a League Cup semi-final, then won the cup. In May 2022 a 3-0 win helped them take the last Champions League place from Arsenal.</p></div></section>
+</div>
+<section class="band"><div class="wrap-in"><h2>The cabinets</h2>
+<table class="versus"><caption class="visually-hidden">Major trophies, Arsenal and Tottenham</caption><thead><tr><th scope="col">Trophy</th><th scope="col">Arsenal</th><th scope="col">Spurs</th></tr></thead><tbody>
+<tr><th scope="row">League titles</th><td>14</td><td>2</td></tr><tr><th scope="row">FA Cups</th><td>14</td><td>8</td></tr><tr><th scope="row">League Cups</th><td>2</td><td>4</td></tr><tr><th scope="row">European trophies</th><td>2</td><td>4</td></tr>
+</tbody></table>
+<p>Spurs won the first Double of the 20th century, in 1961, and were the first British club to win a European trophy, in 1963. Their last league title was also 1961.</p>
+<p>Arsenal supporters mark St Totteringham's Day: the date each season when Spurs can no longer finish above them.</p></div></section>
+<section class="band band--next"><div class="wrap-in"><p><a class="nk-btn nk-btn--primary" href="/arsenal/">The Arsenal story</a></p></div></section>
+<section class="sources wrap-in"><h2>Sources</h2><ul><li><a href="https://www.tottenhamhotspur.com/news/983583/the-knowledge-when-was-the-first-north-london-derby" rel="noopener">Tottenham: when was the first north London derby?</a></li><li><a href="https://www.arsenal.com/feature/why-are-arsenal-and-tottenham-rivals-aKIdk4u1VyOC" rel="noopener">Arsenal: why are Arsenal and Tottenham rivals?</a></li><li><a href="https://www.arsenal.com/history/laying-the-foundations/club-moves-from-woolwich-to-highbury" rel="noopener">Arsenal: the club moves from Woolwich to Highbury</a></li><li><a href="https://www.arsenal.com/news/true-story-our-controversial-1919-promotion" rel="noopener">Arsenal: the true story of the 1919 promotion</a></li><li><a href="https://www.nytimes.com/athletic/1161175/2019/08/29/how-an-edwardian-abramovich-saved-arsenal-and-laid-foundation-for-100-years-of-animosity-with-tottenham" rel="noopener">The Athletic: how Arsenal took Tottenham’s place</a></li><li><a href="https://thearsenalcollection.org.uk/?p=14964" rel="noopener">The Arsenal Collection: did the League president favour Arsenal?</a></li><li><a href="https://www.theguardian.com/football/blog/2014/jan/03/arsenal-tottenham-north-london-derby-fa-cup" rel="noopener">The Guardian: north London derbies in the FA Cup</a></li><li><a href="http://news.bbc.co.uk/sport2/hi/football/teams/a/arsenal/1420259.stm" rel="noopener">BBC: Arsenal clinch Campbell signing</a></li><li><a href="https://www.arsenal.com/history/the-wenger-years/farewell-to-highbury" rel="noopener">Arsenal: farewell to Highbury</a></li><li><a href="https://seanelvidge.com/football/arsenal-vs-tottenham" rel="noopener">Sean Elvidge: Arsenal v Tottenham league record</a></li><li><a href="https://www.arsenal.com/news/report-tottenham-hotspur-1-1-arsenal-aYTyA5v2zsb0" rel="noopener">Arsenal: report of the 200th north London derby</a></li><li><a href="https://www.arsenal.com/men/honours" rel="noopener">Arsenal: honours</a></li><li><a href="https://www.tottenhamhotspur.com/the-club/history/club-honours" rel="noopener">Tottenham: club honours</a></li></ul><p>Checked in December 2026. This is a supporter's site, not connected with Arsenal, Tottenham or the Premier League.</p></section>
+</main>
+<!-- nk-footer {"credits":"clubs"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#clubs">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><script type="module" src="/ds/js/egg.js"></script><!-- /nk-footer -->
+</body>
+</html>
