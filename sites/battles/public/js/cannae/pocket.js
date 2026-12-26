@@ -5,7 +5,7 @@
 import { UNITS } from './battle.js';
 import { buildArmy, poseAt, place, fallTime, rng } from '../engine/timeline.js';
 
-export const FLOATS = 11, RING = { r: 31, z: 0, from: 41, to: 71 };
+export const FLOATS = 11, RING = { r: 31, z: 0, from: 55, to: 71 };
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), set = (...list) => list.map(rgb);
 const PLAIN = set('#8f5a2a', '#844f22', '#9a6430', '#7a4a22', '#a06c38', '#8a5726'), SCRUB = set('#5f5a2c', '#6f5a28', '#6c3f1b');
 const C = Object.fromEntries(Object.entries({ dark: '#1d1512', red: '#a32a17', brick: '#c9512b', cream: '#eadbb8', gold: '#e2a52e', teal: '#12686b', aqua: '#3f9c97', brown: '#5a3218', skin: '#cf8a58', steel: '#a4adae', deep: '#0f4a50', wine: '#6d2146', ochre: '#c2862e', bay: '#7d3f22', sand: '#dcc08a' }).map(([k, v]) => [k, rgb(v)]));

@@ -22,13 +22,13 @@ The rules below this section describe the older pages, which the other nine batt
 
 - The art belongs to the battle's place and period, and the page says so plainly when the style is later than the battle (Cannae's "About the art").
 - Nothing is a photograph or a borrowed image. The art file lays every stone, stroke or figure itself, so the picture can be played, turned and zoomed.
-- Cannae is a floor mosaic. The field is laid from bevelled stone tiles with grout between them, lit by a low sun that casts shadows and warms towards dusk as the battle ends. Figures are a handful of stones each. Finer work, as on a real floor, is laid in half-size stones: the Latin names (ROMA, HANNIBAL, AVFIDVS, CANNAE) and the olive trees. The border is a Greek key in black, white and red. Rome is brick red, Carthage deep teal.
-- The fallen stay on the field as scattered stones. No blood and no gore.
+- Cannae is a floor mosaic come to life. The reader stands among men at true size, and everything (sky, field, faces) is laid in small cut stones: level rows for sky and ground, rows that follow the body on a man, two rows of ground along each outline, a dark contour and mortar between. Light comes in five steps, as a mosaic maker had to choose it, from morning to a red evening. Red is Rome, purple Hannibal's centre, teal his Africans and horsemen.
+- The fallen stay where they fell. No blood and no gore.
 
 ## Type
 
 - One reading face for every page: Alegreya (400, 400 italic, 600). Body is 17px at 1.55, lines under 68 characters.
-- One headline face per battle, chosen to match its art, set through `--battle-font` in that battle's stylesheet. Cannae uses Cinzel, drawn from Roman inscriptions; it is also the lettering laid into the mosaic. The site's own title face is Grenze, on the home, help and missing-page screens.
+- One headline face per battle, chosen to match its art, set through `--battle-font` in that battle's stylesheet. Cannae uses Cinzel, drawn from Roman inscriptions. The site's own title face is Grenze, on the home, help and missing-page screens.
 - Buttons and the footer's small print use the reading face; the name in the top bar uses the page's headline face.
 - Sizes come from the shared scale (15, 17, 20, 22, 28, 40, 64). Sentence case everywhere; Cinzel's capitals are the face's own small capitals, not typed capitals.
 - Font files ship with the site, with their licences, and are credited in `app.json`.
