@@ -9,6 +9,9 @@ Menus, home, help and the top bar use the Game Night family kit (`packages/game-
 | `--f-accent` | `#F0A23B` (the one primary action colour, and your car) |
 | `--f-on-accent` | `#1B1A17` |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css` |
+| `--f-band` | `#4A3312`, deep sand: the top bar, the front picture's ground and the foot |
+
+The front page wears the look every game has (`public/table.css`): the picture stands straight on its colour, with no box round it. The picture, `public/art/table.webp`, is the game's own drawing of the road into the towers, cropped to the shape every front picture has. No real building is copied.
 
 ## The drive
 

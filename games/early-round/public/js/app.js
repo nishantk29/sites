@@ -1,7 +1,7 @@
 // Early Round: the home page, the list of tracks, choosing a cart, playing with friends, and the way into and out of a
 // race (js/playing.js).
 import { homeHtml, startMascot } from './home.js';
-import { backStack, guardLeave, mountMenu, confirmSheet } from './play.js';
+import { backStack, guardLeave, mountMenu, confirmSheet, painted } from './play.js';
 import { makeRace } from './playing.js';
 import { h, icon, ICONS, nth, time } from './words.js';
 import { PACES } from './core/bot.js';
@@ -43,7 +43,9 @@ function race(i, { push = true } = {}) {
     mount: now.bar, stack, config: { items: ['home', 'newRound', 'help'], labels: { newRound: 'Start again' }, hints: { newRound: 'Back to the line' }, extra: [{ id: 'tracks', label: 'Choose a track' }] },
     ctx: () => ({ inProgress: !!now?.busy(), roundOver: true }), on: { newRound: again, tracks: toTracks },
   });
-  if (now.start()) globalThis.earlyRound = bench ? now.hand : undefined;
+  sound.open(); // here, inside the tap, or an iPhone keeps it silent
+  const shown = now; globalThis.earlyRound = undefined;
+  painted().then(() => { if (now === shown && now.start()) globalThis.earlyRound = bench ? now.hand : undefined; });
 }
 async function toTracks() { await stack.reset(); show('tracks'); stack.push('tracks'); }
 async function toCarts(i) { await stack.reset(); track = i; show('tracks'); stack.push('tracks'); go('carts'); }
@@ -136,7 +138,7 @@ const screens = {
   carts() {
     const t = TRACKS[track], q = progress.of(t.id), all = progress.all, words = h('p', {}), tell = () => { words.textContent = alone ? (q.own ? `Just you and your best run, ${time(q.own)}.` : 'Just you and the road. Your best run is kept to race against.') : t.line; paceRow.hidden = alone; };
     const paceRow = paces(all.pace, (k) => { all.pace = k; progress.write(); }), who = choose('Against', 'er-against', [['race', 'Five drivers'], ['alone', 'My own best run']], alone ? 'alone' : 'race', (k) => { alone = k === 'alone'; tell(); }); tell();
-    return h('main', { class: 'er-page er-setup', id: 'main', tabindex: '-1' }, h('div', { class: 'er-setup__head' }, h('h1', {}, t.name), words), stable(cartOf(all.cart), (i) => { all.cart = CARTS[i].id; progress.write(); }), h('div', { class: 'er-setup__go' }, who, paceRow, button('Race', 'primary', () => race(track))));
+    return h('main', { class: 'er-page er-setup', id: 'main', tabindex: '-1' }, h('div', { class: 'er-setup__head' }, h('h1', {}, t.name), words), stable(cartOf(all.cart), (i) => { all.cart = CARTS[i].id; progress.write(); }), h('div', { class: 'er-setup__go' }, who, paceRow, h('div', { class: 'er-setup__race' }, button('Race', 'primary', () => race(track)))));
   },
   friends() {
     const room = (mode) => { partyMode = mode; linkCode = null; go('room'); };

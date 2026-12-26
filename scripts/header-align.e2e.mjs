@@ -52,7 +52,7 @@ export function measure() {
   const first = row.map(rect).sort((a, b) => a.l - b.l)[0];
   const made = q('.f-footer-made, .nk-foot__made');
   return {
-    hin: rect(q('.f-header__in, .nk-top__in')), home: rect(home), help: rect(icons[icons.length - 1]), fin: rect(q('.f-footer__in, .nk-foot__in')), cred: cr, footFirst: first, made: rect(made),
+    hin: rect(q('.f-header__in, .nk-top__in')), home: rect(home), help: rect(icons[icons.length - 1]?.matches('.nk-nav-btn') ? icons[icons.length - 1].querySelector('path') : icons[icons.length - 1]), // a site's menu: its drawn lines end on the margin, its 44px box may reach past fin: rect(q('.f-footer__in, .nk-foot__in')), cred: cr, footFirst: first, made: rect(made),
     content: main ? { l: minL, r: maxR } : null, textPage: !!q('.f-textpage, .nk-textpage, .f-page--left'), vw,
     titleSize: ts && `${ts.fontSize} ${ts.fontWeight}`,
     titleFace: ts && ts.fontFamily.split(',')[0].replace(/["']/g, '').trim(),

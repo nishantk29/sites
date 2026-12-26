@@ -57,7 +57,7 @@ body.f-std{--f-band:#23284F}
 .er-setup__go [hidden]{display:none}
 .er-setup__go .f-btn{width:100%;margin:0}
 /* on a phone Race stays in reach while the carts scroll by */
-@media (max-width:51.99rem){.er-setup__go{display:contents}.er-setup__go > .f-btn{position:sticky;bottom:calc(var(--f-s3) + env(safe-area-inset-bottom));z-index:2}.er-setup{padding-bottom:var(--f-s5)}}
+@media (max-width:51.99rem){.er-setup__go{display:contents}.er-setup__race{justify-self:stretch;position:sticky;bottom:0;z-index:2;margin:0 calc(-1 * var(--f-s4));padding:var(--f-s3) var(--f-s4) calc(var(--f-s3) + env(safe-area-inset-bottom));background:var(--f-bg)}.er-setup{padding-bottom:0}}
 @media (orientation:landscape) and (min-width:36rem){.er-carts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:52rem){
   .er-setup{grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:var(--f-s7);align-items:start}

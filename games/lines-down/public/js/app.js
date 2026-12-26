@@ -1,6 +1,6 @@
 // Lines Down: the home page, the list of levels, and the way into and out of a level (js/playing.js).
 import { homeHtml, startMascot } from './home.js';
-import { backStack, guardLeave, mountMenu, confirmSheet } from './play.js';
+import { backStack, guardLeave, mountMenu, confirmSheet, painted } from './play.js';
 import { makePlay, insulator, clock, h } from './playing.js';
 import { makeProgress } from './progress.js';
 import { makeSound } from './sound.js';
@@ -54,7 +54,9 @@ function play(i, { run = false, push = true } = {}) {
     ctx: () => ({ inProgress: !!now?.busy(), roundOver: true }),
     on: { newRound: () => { progress.drop(); play(i, { push: false }); }, levels: toLevels },
   });
-  if (now.start()) globalThis.linesDown = bench ? now.hand : undefined;
+  sound.open(); // here, inside the tap, or an iPhone keeps it silent
+  const shown = now; globalThis.linesDown = undefined;
+  painted().then(() => { if (now === shown && now.start()) globalThis.linesDown = bench ? now.hand : undefined; });
 }
 async function toLevels() { await stack.reset(); show('levels'); stack.push('levels'); }
 

@@ -1,0 +1,8 @@
+{
+  "rule": "Menus are the three-line icon alone, named for screen readers, except Phone Help and Which Tool, which show the word Menu beside it",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/header-consistency.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

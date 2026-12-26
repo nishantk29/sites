@@ -50,3 +50,5 @@ Yellow (`#ffd21f`) fills the second object in a pair, which is the trouble itsel
 - The moving picture plays twice, then rests on the frame that shows the tap. Reduced motion shows that frame only. Pause and replay sit on the picture.
 - The film button, the read-aloud button and the Back and Next buttons keep their places on every step.
 - On Arabic pages the drawn phone turns too, but only when we have the maker's Arabic words for that fix.
+- The page draws first and fetches the search after. While someone types, the question moves to the top, so that the first answer shows above the phone's keyboard.
+- Buttons and the search box have the family's one corner (`--r-button`).

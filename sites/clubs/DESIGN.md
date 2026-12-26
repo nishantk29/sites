@@ -1,0 +1,33 @@
+# The Big Six design
+
+Read this before changing how the site looks. If a change alters anything here, update this page in the same pull request.
+
+## The idea
+
+Each club is told from its own past and old ground. Arsenal: cannons and Highbury.
+
+## Colours
+
+| Use | Light | Dark |
+|---|---|---|
+| Page | `#f7f4ef`, ink `#1d1416` | `#161112`, ink `#f6efe8` |
+| Highbury red | `#b3111f` | `#a50f1c`, `#ff6a62` for accents |
+| Evening sky behind the stand | `#2b1a3a` | `#100a1c` |
+| White stone | `#f2ebdd` | `#d9d0be` |
+| Pitch green | `#2e7d43` | `#1f5a30` |
+
+Bronze (`#c59a45`) is the metal.
+
+## Fonts
+
+Limelight, an Art Deco face, for headings. Figtree for text.
+
+## Art
+
+Drawn in `pages/art.mjs`: the Art Deco stand, a field gun you can fire, a map of the 1913 move.
+
+## What to avoid
+
+- Club crests and badges, and copied photos.
+- Card grids, glass and paper texture.
+- Words over the picture.

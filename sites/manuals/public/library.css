@@ -1,2 +1,6 @@
-.first-page{display:block;width:100%;max-width:48rem;height:auto;border:1px solid var(--rule)}
-.reader{width:100%;height:80vh;border:1px solid var(--rule)}
+.first-page{box-sizing:border-box;display:block;width:100%;max-width:48rem;height:auto;border:1px solid var(--rule)}
+.first-page[hidden]{display:none}
+/* Room for page one before it arrives, so the pages under it stay put. */
+.first-page:not([hidden]){aspect-ratio:3/4;object-fit:contain;object-position:0 0}
+.first-page__missing{margin:0}
+.reader{box-sizing:border-box;width:100%;height:80vh;border:1px solid var(--rule)}

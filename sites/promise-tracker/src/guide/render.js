@@ -78,6 +78,8 @@ const here = (path) => {
   return MENU.some(([href]) => href === path) ? path : '/#government';
 };
 const menu = (path) => `<nav class="up-nav" aria-label="Sections"><ul>${MENU.map(([href, label]) => `<li><a href="${href}"${here(path) === href ? ` aria-current="${href === path ? 'page' : 'true'}"` : ''}>${label}</a></li>`).join('')}</ul></nav>`;
+// Settings and the not-found page are built by ../render.js, which adds this menu above them.
+GUIDE_SITE.nav = menu('');
 
 // The front page's five starting points, each in the words someone would ask it.
 const QUESTIONS = [
