@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5c21b">
 <title>Which Tool</title>
 <meta name="claude:search" content="A preview of a small site that helps anyone find a free tool that needs no sign-up. You pick a job from a workshop wall of tools, then get one pick for your kind of phone or computer, with three short steps in large type.">
 <style>
@@ -26,24 +27,27 @@ body{font:400 1.15rem/1.5 Familjen,system-ui,sans-serif;background:var(--ground)
 [hidden]{display:none!important}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-header{background:var(--bar);color:var(--on-bar);padding:.5rem 1.25rem}
-header a{font:1.9rem/1.3 Stencil,sans-serif;color:inherit;text-decoration:none;display:inline-block;min-height:48px}
+header{background:var(--bar);color:var(--on-bar);padding:.25rem max(1.25rem,calc(50% - 26rem))}
+.keep{white-space:nowrap}
+p,li{text-wrap:pretty}
+header a{font:1.6rem/1.7 Stencil,sans-serif;color:inherit;text-decoration:none;display:inline-block;min-height:48px}
 main{flex:1;display:flex;flex-direction:column}
-.wall{flex:1;background:var(--wall) radial-gradient(circle,var(--hole) 0 3.5px,transparent 4px) 0 0/32px 32px;color:var(--on-wall);padding:1.25rem 1rem 1.75rem}
+.wall{flex:1;background:var(--wall) radial-gradient(circle,var(--hole) 0 3.5px,transparent 4px) 0 0/32px 32px;color:var(--on-wall);padding:1rem 1.25rem 1.5rem}
 .inner{max-width:52rem;margin:0 auto}
-h1{font:clamp(1.75rem,7vw,2.6rem)/1.1 Stencil,sans-serif;text-wrap:balance}
+h1{font:clamp(1.45rem,6vw,2.6rem)/1.1 Stencil,sans-serif;text-wrap:balance}
 .wall p{margin-top:.4rem}
-.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem 1rem;margin-top:1.25rem;list-style:none;padding:0}
-.job{width:100%;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.25rem 0;line-height:1.2;text-wrap:balance;color:inherit;text-decoration:none;font-weight:700}
-.job svg{width:5rem;height:auto;overflow:visible}
+.jobs{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem 1rem;margin-top:1rem;list-style:none;padding:0}
+.job{width:100%;display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:.25rem 0;line-height:1.2;text-align:center;text-wrap:balance;color:inherit;text-decoration:none;font-weight:700}
+.job svg{width:4rem;height:auto;overflow:visible}
 .job .shadow{fill:var(--paint);stroke:var(--paint);stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
 .job .tool{transition:transform .2s ease}
 .job:active .tool{transform:translate(6px,-7px) rotate(-6deg)}
 .big{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:.6rem 1rem;border:3px solid currentColor;text-align:center;font-weight:700;text-decoration:none;color:inherit;line-height:1.25;text-wrap:balance}
-.wall .big{margin-top:1.5rem}
-.step{width:100%;max-width:36rem;margin:0 auto;padding:1rem 1.25rem 3rem}
+.wall .big{margin-top:1rem;min-height:56px}
+.step{width:100%;max-width:54.5rem;margin:0 auto;padding:.5rem 1.25rem 3rem}
+.step>*{max-width:36rem}
 .back{min-height:56px;padding:.25rem 0;font-weight:700;color:var(--link);text-decoration:underline}
-h2{font:2rem/1.15 Stencil,sans-serif;margin-top:.5rem}
+h2{font:clamp(1.5rem,7vw,2rem)/1.15 Stencil,sans-serif;margin-top:.5rem}
 h3{font-size:1.6rem;line-height:1.2;margin-top:1.25rem}
 .stack{display:grid;gap:.9rem;margin-top:1.25rem}
 .device{margin-top:1rem;color:var(--soft)}
@@ -58,8 +62,10 @@ li+li{margin-top:.6rem}
 .paid{margin-top:2.5rem;border-top:3px solid var(--ink)}
 .paid p{margin-top:.75rem}
 .paid .big{margin-top:1.25rem}
-footer{background:var(--paint);color:#fff;padding:1.25rem;font-size:1rem}
-@media (min-width:44rem){.jobs{grid-template-columns:repeat(3,1fr);gap:2rem 1.5rem}.job svg{width:6rem}.wall .big{max-width:24rem;margin-inline:auto}}
+footer{background:var(--paint);color:#fff;padding:1.25rem max(1.25rem,calc(50% - 26rem));font-size:1rem}
+@media (min-width:44rem){.jobs{grid-template-columns:repeat(3,1fr);gap:2rem 1.5rem}.job svg{width:6rem}.wall .big{max-width:24rem;margin-inline:auto}.jobs{gap:2rem 1.5rem}}
+/* A tall tablet: keep the wall of tools in the middle, not stuck to the top. */
+@media (min-width:44rem) and (min-height:56rem){.wall{display:flex;flex-direction:column;justify-content:center}.inner{width:100%}.job svg{width:8rem}.jobs{gap:3.5rem 1.5rem;margin-top:2.5rem}.wall .big{margin-top:2.5rem}}
 /* A phone on its side: more tools across. */
 @media (max-height:30rem) and (orientation:landscape){.jobs{grid-template-columns:repeat(6,1fr)}.job svg{width:4rem}}
 @media (max-height:40rem) and (max-width:30rem){header a{font-size:1.5rem}.wall{padding:.6rem 1rem 1rem}h1{font-size:1.4rem}.wall p{display:none}.jobs{gap:.25rem .75rem;margin-top:.5rem}.job{gap:.15rem;font-size:1.05rem}.job svg{width:2.9rem}.wall .big{margin-top:.6rem;min-height:52px}}
@@ -72,7 +78,8 @@ footer{background:var(--paint);color:#fff;padding:1.25rem;font-size:1rem}
   <section class="wall" id="home" aria-labelledby="ask">
     <div class="inner">
       <h1 id="ask">What do you need to do?</h1>
-      <p>Each first pick is free and needs no sign-up. Nobody pays to be listed.</p>
+      <p>Free tools with no <span class="keep">sign-up</span>. Nobody pays to be listed.</p>
+      <noscript><style>#more{display:none}</style><p><b>This page needs JavaScript to show the tools.</b> Turn it on in your browser settings, then reload.</p></noscript>
       <ul class="jobs" id="jobs"></ul>
       <button class="big" id="more" type="button" aria-expanded="false">Show more jobs</button>
     </div>
@@ -196,7 +203,9 @@ const info = {
 };
 
 const art = j => `<svg viewBox="0 0 90 94" aria-hidden="true"><use href="#${j.art}" class="shadow"/><g class="tool" fill="${j.fill}"><use href="#${j.art}"/>${j.detail}</g></svg>`;
-const item = j => `<li${first.includes(j.id) ? '' : ' class="extra" hidden'}><a class="job" href="#${j.id}">${art(j)}<span>${j.name}</span></a></li>`;
+// Keeps the last two words together so none sits alone on a line.
+const together = t => t.replace(/ (\S+)$/, '\u00a0$1');
+const item = j => `<li${first.includes(j.id) ? '' : ' class="extra" hidden'}><a class="job" href="#${j.id}">${art(j)}<span>${together(j.name)}</span></a></li>`;
 const list = document.getElementById('jobs');
 const more = document.getElementById('more');
 const home = document.getElementById('home');
@@ -224,20 +233,20 @@ const deviceButtons = () => `<h3>What are you using?</h3><div class="stack">${al
 
 function answer(picks, extra) {
   if (choosing || !device) return deviceButtons();
-  const who = `<p class="device">For your ${devices[device]}. <button type="button" data-change>Not yours? Change</button></p>`;
+  const who = `<p class="device">For your ${devices[device]}. <button type="button" data-change>Change</button></p>`;
   const p = picks[device];
-  if (!p) return `${who}<h3>No tool passes here</h3><p class="safe">We found no free, safe tool for this on your ${devices[device]}. Use a Windows, Mac or Linux computer.</p>`;
+  if (!p) return `${who}<h3>No free tool for this</h3><p class="safe">We found no free, safe tool that does this on a phone or tablet. A Windows, Mac or Linux computer can do it.</p>`;
   return `${who}<h3>Use ${p.name}</h3><p class="by">${p.by}</p>
     <ol>${p.steps.map(s => `<li>${s}</li>`).join('')}</ol>
     <p class="safe">${p.safe}</p>
     <a class="big go" href="${p.url}" rel="noopener">${p.go}</a>
-    ${extra ? paidOption(extra(device), p.name) : ''}
-    <p class="checked">Nobody pays to be listed, and we get no money from these links. Last checked 26 December 2026.</p>`;
+    ${extra ? paidOption(extra(device)) : ''}
+    <p class="checked">Nobody pays to be listed, and we get no money from these links. Last checked <span class="keep">26 December 2026</span>.</p>`;
 }
 
-const paidOption = (o, free) => `<section class="paid" aria-label="Paid option">
-    <h3>If you want to pay: ${o.name}</h3>
-    <p>You do not need it. ${free} is free.</p>
+const paidOption = o => `<section class="paid" aria-label="Paid option">
+    <h3>Paid option: ${o.name}</h3>
+    <p>You do not need to pay. The free tool above does the job.</p>
     <p><b>What paying adds:</b> ${o.adds}</p>
     <p><b>Price:</b> ${o.price}</p>
     <p><b>Also:</b> ${o.catch}</p>
@@ -256,7 +265,7 @@ function render() {
   const body = x.options && !option
     ? `<h3>${x.ask}</h3><div class="stack">${Object.entries(x.options).map(([k, o]) => `<a class="big" href="#${id}-${k}">${o.label}</a>`).join('')}</div>`
     : answer(option ? option.picks : x.picks, paid[id]);
-  step.innerHTML = `<a class="back" href="${back}">&larr; Back</a><h2 tabindex="-1">${option ? option.label : job.name}</h2>${body}`;
+  step.innerHTML = `<a class="back" href="${back}">&larr; Back</a><h2 tabindex="-1">${together(option ? option.label : job.name)}</h2>${body}`;
 }
 
 step.addEventListener('click', e => {
