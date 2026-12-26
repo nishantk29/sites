@@ -1,1 +1,1 @@
-dry (recheck after Dyson and Epson fix, Dec 25)
+apply 95000 (full sort and kind fill, Dec 25 night)
