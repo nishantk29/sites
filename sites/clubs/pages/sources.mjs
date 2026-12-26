@@ -71,6 +71,22 @@ const S = {
   plDecision: ['Premier League: the commission’s full decision', 'https://www.premierleague.com/en/news/4787008/independent-commissions-full-decision-on-manchester-city-6-december-2026'],
   bbcAppeal: ['BBC: City’s appeal hearing ends', 'https://www.bbc.co.uk/sport/football/articles/cwlyyn435g1xo'],
   maresca: ['Manchester City Core: Enzo Maresca', 'https://www.mancitycore.com/who-is-man-city-manager-enzo-maresca'],
+  mufcEarly: ['Manchester United: 1878 to 1909', 'https://www.manutd.com/en/club/history/history-by-decade/1878-1909'],
+  bbcTrafford: ['BBC: how United got to Old Trafford', 'http://news.bbc.co.uk/local/manchester/hi/people_and_places/history/newsid_8524000/8524243.stm'],
+  mufcClub: ['Manchester United: company history', 'https://ir.manutd.com/company-information/history.aspx'],
+  mufc1940s: ['Manchester United: the 1940s', 'https://www.manutd.com/en/club/history/history-by-decade/1940-1949'],
+  mufcBabes: ['Manchester United: the Busby Babes', 'https://www.manutd.com/en/history/munich-remembered/the-busby-babes'],
+  britMunich: ['Britannica: the Munich air disaster', 'https://www.britannica.com/event/Munich-air-disaster'],
+  reutersMunich: ['Reuters: facts about the 1958 crash', 'https://www.reuters.com/article/world/us/factbox-facts-about-the-1958-manchester-united-air-crash-idUSL06192959'],
+  uefa1968: ['UEFA: the 1968 final', 'https://www.uefa.com/uefachampionsleague/news/0253-0d7b1dd79a73-74a6f12936f7-1000--1967-68-charlton-leads-united-charge'],
+  espn1968: ['ESPN: Busby’s finest hour', 'https://www.espn.co.uk/football/story/_/id/37497194/manchester-united-win-european-cup-1968-busby-finest-hour-remembered'],
+  mufcTitles: ['Manchester United: league titles', 'https://www.manutd.com/en/club/history/trophy-room/league-titles'],
+  mufcHonours: ['Manchester United: trophy room', 'https://www.manutd.com/en/club/history/trophy-room'],
+  bbcTreble: ['BBC: the 1999 treble', 'https://www.bbc.co.uk/sport/football/65839378'],
+  sec: ['Manchester United: results filed November 2026', 'https://www.sec.gov/Archives/edgar/data/1549107/000110465926129933/tm2630154d1_ex99-1.htm'],
+  mufcPoch: ['Business Wire: Pochettino appointed', 'https://www.businesswire.com/news/home/20261113128601/en/Manchester-United-plc---Pochettino-Agrees-to-Become-Manchester-United-Head-Coach'],
+  eplUnited: ['eplmatches: Manchester United', 'https://www.eplmatches.com/clubs/england/manchester-united-fc'],
+  derby: ['Manchester City: the history of the derby', 'https://www.mancity.com/features/siblingrivarry'],
 };
 
 export function sources(keys) {
