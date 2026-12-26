@@ -50,7 +50,7 @@ var n=ok(b.getAttribute('data-theme-choice'));if(n){d.setAttribute('data-theme',
 <div class="page">
 <main id="main" class="dash">
 <nav class="pw-sections" aria-label="Power sections"><ul><li><a href="/">Start</a></li><li><a href="/how/">Making<span class="pw-more"> power</span></a></li><li><a href="/grid/">Moving<span class="pw-more"> power</span></a></li><li><a href="/keep/">Keeping<span class="pw-more"> it on</span></a></li><li><a href="/cost/compare/" aria-current="true">Paying<span class="pw-more"> for it</span></a></li><li><a href="/run/">Running<span class="pw-more"> it</span></a></li></ul></nav>
-<nav class="pw-steps" aria-label="Pages in this section"><ol><li><a href="/cost/compare/">Prices</a></li><li><a href="/cost/" aria-current="page">Calculator</a></li><li><a href="/cost/invest/">Who invests</a></li></ol></nav>
+<nav class="pw-steps" aria-label="Pages in this section"><details class="pw-parts"><summary><span class="visually-hidden">Part: </span>Paying</summary><ul><li><a href="/">Start</a></li><li><a href="/how/">Making power</a></li><li><a href="/grid/">Moving power</a></li><li><a href="/keep/">Keeping it on</a></li><li><a href="/cost/compare/" aria-current="true">Paying for it</a></li><li><a href="/run/">Running it</a></li></ul></details><ol><li><a href="/cost/compare/">Prices</a></li><li><a href="/cost/" aria-current="page">Calculator</a></li><li><a href="/cost/invest/">Who invests</a></li></ol></nav>
 <div class="dash__head"><h1 class="dash__title">Breakeven calculator</h1>
 <p class="dash__lede">Pick a plant, then change any number. The price updates as you&nbsp;type.</p></div>
 <noscript><p class="note">This page needs JavaScript to calculate. Every figure, with its source and date, is in <a href="/data/inputs.json">the data file</a>.</p></noscript>
@@ -63,12 +63,12 @@ var n=ok(b.getAttribute('data-theme-choice'));if(n){d.setAttribute('data-theme',
   <div class="inputs" id="inputs"></div>
 </section>
 <section class="block" aria-labelledby="sum-title"><h2 id="sum-title">Every plant type in every market</h2><div id="summary"></div></section>
-<section class="block" aria-labelledby="mk-title"><h2 id="mk-title">Inputs and sources</h2>
-<div class="tabs" id="tabs" role="group" aria-label="Market"></div>
-<p class="note units-note">Build cost is in $ per kW, fixed O&amp;M in $ per kW a year, variable O&amp;M and breakeven in $ per MWh, heat rate in MMBtu per MWh and capacity factor in&nbsp;percent.</p>
-<div id="market-table"></div></section>
 <section class="block" aria-labelledby="more-title"><h2 id="more-title">More detail</h2>
 <div class="folds">
+<details class="fold" id="fold-market"><summary><h3>Every input, plant by plant</h3></summary>
+<div class="tabs" id="tabs" role="group" aria-label="Market"></div>
+<p class="note units-note">Build cost is in $ per kW, fixed O&amp;M in $ per kW a year, variable O&amp;M and breakeven in $ per MWh, heat rate in MMBtu per MWh and capacity factor in&nbsp;percent.</p>
+<div id="market-table"></div></details>
 <details class="fold" id="fold-cone"><summary><h3>Net CONE and the capacity price</h3></summary><div id="cone"></div></details>
 <details class="fold" id="fold-reality"><summary><h3>Reported deals and projects</h3></summary><div id="reality"></div></details>
 <details class="fold method" id="fold-method"><summary><h3>Method</h3></summary>
@@ -84,12 +84,11 @@ var n=ok(b.getAttribute('data-theme-choice'));if(n){d.setAttribute('data-theme',
 <li>The 8&nbsp;percent cost of capital is this site's choice. The 20-year life is the one PJM uses. A figure marked est. is an estimate from a stated assumption and is never shown as&nbsp;published.</li>
 </ul>
 </details>
-</div></section>
-<section class="block" aria-labelledby="sources-title">
-<h2 id="sources-title">Sources</h2>
+<details class="fold" id="fold-sources"><summary><h3>Sources</h3></summary>
 <div id="sources"></div>
 <p class="note">Every figure is also in <a href="/data/inputs.json">the data file</a>.</p>
-</section>
+</details>
+</div></section>
 <a class="next" href="/cost/invest/" data-part="pay"><span class="next__k">Next</span><span class="next__t">Who builds plants, and how they are paid</span></a>
 </main>
 </div>

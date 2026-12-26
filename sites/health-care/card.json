@@ -9,8 +9,10 @@
     "mark": "--bar-2"
   },
   "font": "--font-display",
+  "size": 0.84,
   "art": {
     "still": "public/art/card.webp",
+    "list": "public/art/list.webp",
     "motion": "public/art/card.js",
     "alt": "An X-ray of a hand with a broken wrist, its arteries lit in red."
   }

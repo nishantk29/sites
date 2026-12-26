@@ -34,7 +34,7 @@ test('the home page lists every battle, links only the ready ones, and a ready b
     assert.equal(home.includes(`<a href="/${slug}/">${name}</a>`), Boolean(ready), `${name} is linked only when ready`);
     if (ready) assert.ok(existsSync(new URL(`../public/${slug}/index.html`, import.meta.url)), `${name} has a page`);
   }
-  for (const { name } of PIECES) assert.ok(home.includes(name), name);
+  for (const { name, ready } of PIECES) assert.equal(home.includes(name), Boolean(ready), `${name} shows only when it can be read`);
 });
 
 test('a still on the home page is a file that exists, belongs to a ready battle, and loads only when it is reached', () => {

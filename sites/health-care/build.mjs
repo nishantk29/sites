@@ -27,10 +27,11 @@ const ending = (path) => { const n = NEXT[path]; return n ? `<div class="hc-end"
 <p class="hc-note">This site covers the United States only. It is not medical, legal or insurance advice. In an emergency, call 911.</p></div></div>
 </main>` : '</main>'; };
 
-// An amount, a date or a named part never breaks across two lines.
+// An amount, a date, a country or a named part never breaks across two lines.
 const MONTH = 'January|February|March|April|May|June|July|August|September|October|November|December';
 const whole = (html) => html.replace(/(\d) (billion|trillion|million|years?|months?|days?|hours|people)\b/g, '$1&nbsp;$2')
-  .replace(new RegExp(`\\b(${MONTH}) (\\d)`, 'g'), '$1&nbsp;$2').replace(/\b(Part|Phase|Level|Step) ([A-D\d])\b/g, '$1&nbsp;$2');
+  .replace(new RegExp(`\\b(${MONTH}) (\\d)`, 'g'), '$1&nbsp;$2').replace(/\b(Part|Phase|Level|Step) ([A-D\d])\b/g, '$1&nbsp;$2')
+  .replace(/<(h1|h2|p class="hc-lede")[^>]*>[\s\S]*?<\/(h1|h2|p)>/g, (m) => m.replace(/United States(?!<)/g, '<span class="hc-keep">United States</span>'));
 
 function page({ file, path, title, description, main, script }) {
   const header = { name: 'US Health Care', home: '/', help: { href: '/help/', label: 'Help and FAQ' }, menu: true };

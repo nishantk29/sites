@@ -59,6 +59,8 @@
         if (ok) { shown++; if (S.isGame(g) && sec.dataset.shelf !== 'recent') seen.add(g.id); }
       }
       sec.hidden = shown === 0;
+      const n = sec.querySelector('.shelf-count');
+      if (n) n.textContent = S.count(sec.dataset.shelf, shown);
     }
     games = seen.size;
     const who = state.players === 'any' ? '' : ` for ${state.players} ${state.players === '1' ? 'player' : 'players'}`;

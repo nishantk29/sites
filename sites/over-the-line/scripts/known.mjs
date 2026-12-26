@@ -20,3 +20,7 @@ export const BOOTS = [
   [2004, 25, ['Thierry Henry']], [2005, 27, ['Thierry Henry']], [2006, 20, ['Didier Drogba']], [2007, 31, ['Cristiano Ronaldo']], [2008, 19, ['Nicolas Anelka']],
   [2009, 29, ['Didier Drogba']],
 ];
+
+// one name for each club, whichever source it came from
+const RENAME = { 'AFC Bournemouth': 'Bournemouth', 'Brighton & Hove Albion': 'Brighton', 'Brighton and Hove Albion': 'Brighton' };
+export const club = (n) => RENAME[n] || n;
