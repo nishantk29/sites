@@ -185,7 +185,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
    A keyboard reaching into a bar that is away brings it back. */
 @media (prefers-reduced-motion: no-preference) {
   .nk-top { transition: transform .25s var(--nk-ix-ease); }
-  .nk-top.nk-top--away:not(:focus-within) { transform: translateY(-100%); }
+  .nk-top.nk-top--away:not(:has(:focus-visible)) { transform: translateY(-100%); }
   .nk-top .nk-nav[popover] { opacity: 0; transform: translateY(calc(-1 * var(--s2))); transition: opacity .18s var(--nk-ix-ease), transform .18s var(--nk-ix-ease), display .18s allow-discrete, overlay .18s allow-discrete; }
   .nk-top .nk-nav[popover]:popover-open { opacity: 1; transform: none; }
   @starting-style { .nk-top .nk-nav[popover]:popover-open { opacity: 0; transform: translateY(calc(-1 * var(--s2))); } }
