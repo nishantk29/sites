@@ -22,6 +22,12 @@
     },
     "sites/sites-hub": {
       "chrome": "own"
+    },
+    "sites/chain-of-command": {
+      "fonts": [
+        "Zilla Slab",
+        "Public Sans"
+      ]
     }
   }
 }

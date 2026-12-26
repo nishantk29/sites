@@ -1,5 +1,4 @@
 (() => {
-  const root = document.documentElement;
   const svg = document.getElementById('muster');
   const views = JSON.parse(document.getElementById('muster-views').textContent);
   const dots = [...svg.querySelectorAll('.d')];
@@ -37,32 +36,6 @@
   const buttons = [...bar.querySelectorAll('button')];
   bar.hidden = false;
   for (const b of buttons) b.addEventListener('click', () => show(b.dataset.view));
-
-  const menu = document.querySelector('.menu');
-  menu.addEventListener('click', (e) => {
-    if (e.target.closest('a')) menu.open = false;
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && menu.open) {
-      menu.open = false;
-      menu.querySelector('summary').focus();
-    }
-  });
-  document.addEventListener('click', (e) => {
-    if (menu.open && !menu.contains(e.target)) menu.open = false;
-  });
-
-  const chosen = root.dataset.theme || 'auto';
-  for (const r of menu.querySelectorAll('input[name="theme"]')) {
-    r.checked = r.value === chosen;
-    r.addEventListener('change', () => {
-      if (r.value === 'auto') delete root.dataset.theme;
-      else root.dataset.theme = r.value;
-      try {
-        localStorage.setItem('theme', r.value);
-      } catch {}
-    });
-  }
 
   const word = document.querySelector('.egg__word');
   word.addEventListener('click', () => {

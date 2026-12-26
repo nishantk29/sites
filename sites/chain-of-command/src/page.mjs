@@ -1,3 +1,4 @@
+import { footer, header, THEME_HEAD } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { CHECKED, GROUPS, MINISTRIES, PER_DOT, SOURCES } from './france.mjs';
 import { arrange, dotsFor, WIDTH } from './muster.mjs';
 
@@ -67,24 +68,14 @@ const SECTIONS = [
 
 const LATER = ['India', 'United States', 'Iran', 'Colombia', 'Northern Ireland'];
 
-const header = `<header class="top">
-  <a class="name" href="./">Chain of Command</a>
-  <details class="menu">
-    <summary>Menu</summary>
-    <nav aria-label="Menu">
-      <p class="menu__head">France</p>
-      <ul>${SECTIONS.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul>
-      <p class="menu__head">Not written yet</p>
-      <p class="menu__later">${LATER.join(', ')}</p>
-      <fieldset>
-        <legend>Appearance</legend>
-        <label><input type="radio" name="theme" value="auto" checked> Same as device</label>
-        <label><input type="radio" name="theme" value="light"> Light</label>
-        <label><input type="radio" name="theme" value="dark"> Dark</label>
-      </fieldset>
-    </nav>
-  </details>
-</header>`;
+// The one top bar and footer every site uses, in this site's own colour and lettering (site.css).
+const top = header({ name: 'Chain of Command', help: { href: '/help/', label: 'How to read this site' } });
+const foot = footer({ credits: 'chain-of-command', note: 'Not linked to any government or force.' });
+
+const contents = `<nav class="contents" aria-label="On this page">
+  <ul>${SECTIONS.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ul>
+  <p>Not written yet: ${LATER.join(', ')}.</p>
+</nav>`;
 
 const link = (rank, who, what, sources) =>
   `<li class="${rank}"><strong>${who}</strong><span>${what}${cite(...sources)}</span></li>`;
@@ -102,6 +93,8 @@ const body = `
     </div>
     ${figure()}
   </section>
+
+  ${contents}
 
   <section id="orders">
     <h2>Who gives the orders</h2>
@@ -211,11 +204,7 @@ const body = `
     <ol>{{sources}}</ol>
   </section>
 </main>
-<footer class="foot">
-  <p>Chain of Command explains how armed forces are organised. It is not linked to any government or force.</p>
-  <p>Type: Zilla Slab and Public Sans, SIL Open Font License.</p>
-  <p><a href="https://sites.hatethespurs.com">Made by hatethespurs</a></p>
-</footer>`;
+${foot}`;
 
 export function page() {
   return numbered(`<!DOCTYPE html>
@@ -226,14 +215,55 @@ export function page() {
 <title>France’s armed forces, explained | Chain of Command</title>
 <meta name="description" content="How France’s army, navy, air force and gendarmerie are organised, who commands them, and what paramilitary means there.">
 <meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script>
+${THEME_HEAD}
+<link rel="stylesheet" href="/ds/css/tokens.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/site.css">
+<script src="/site.js" defer></script>
 </head>
 <body>
-${header}
+${top}
 ${body}
 </body>
 </html>
 `);
 }
+
+// The short pages beside the country pages: how to read the site, and a missing page.
+function plain(title, words) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title} | Chain of Command</title>
+<meta name="color-scheme" content="light dark">
+${THEME_HEAD}
+<link rel="stylesheet" href="/ds/css/tokens.css">
+<link rel="stylesheet" href="/ds/css/chrome.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+${top}
+<main>
+  <section>
+    <h1>${title}</h1>
+${words}
+  </section>
+</main>
+${foot}
+</body>
+</html>
+`;
+}
+
+export const help = () =>
+  plain(
+    'How to read this site',
+    `    <p>Each country has one page. It starts with everyone on active duty, one dot for about ${PER_DOT} people. Press a button under the title to arrange the dots by service, by minister, to pick out the firefighters, or all together.</p>
+    <p>The small numbers after a sentence lead to its source. Each source has a date.</p>
+    <p>Forces of the state come first. Armed groups outside the state are on their own dark red band.</p>
+    <p><a href="/">Go to France</a></p>`,
+  );
+
+export const missing = () => plain('Page not found', '    <p>There is nothing at this address.</p>\n    <p><a href="/">Go to France</a></p>');

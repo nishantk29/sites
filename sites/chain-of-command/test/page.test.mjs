@@ -1,14 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { page } from '../src/page.mjs';
+import { help, missing, page } from '../src/page.mjs';
 import { GROUPS, MINISTRIES, PER_DOT, SOURCES } from '../src/france.mjs';
 import { arrange, dotsFor, WIDTH } from '../src/muster.mjs';
 
 const html = page();
 
 test('the committed page matches its source', () => {
-  assert.equal(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'), html);
+  for (const [file, want] of [['index.html', html], ['help/index.html', help()], ['404.html', missing()]]) {
+    assert.equal(readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8'), want, file);
+  }
 });
 
 test('every source is cited and every citation has a source', () => {

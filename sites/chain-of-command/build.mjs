@@ -1,4 +1,8 @@
-import { writeFileSync } from 'node:fs';
-import { page } from './src/page.mjs';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { help, missing, page } from './src/page.mjs';
 
-writeFileSync(new URL('./public/index.html', import.meta.url), page());
+const out = new URL('./public/', import.meta.url);
+mkdirSync(new URL('help/', out), { recursive: true });
+writeFileSync(new URL('index.html', out), page());
+writeFileSync(new URL('help/index.html', out), help());
+writeFileSync(new URL('404.html', out), missing());
