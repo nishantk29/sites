@@ -1,11 +1,12 @@
 /* Health Care: the American system, X-rayed. Film black and bone white; coral is only ever money.
    The top of each page is dark film with one thing seen through. The reading below sits on one plain ground, and follows the device.
-   Bricolage Grotesque for headings, Source Sans 3 for text. Nothing boxed. */
-@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url("/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2")}
-@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url("/fonts/source-sans-3-latin-wght-normal.woff2") format("woff2")}
+   B612 Mono for headings and B612 for text, both drawn for cockpit screens. Nothing boxed. */
+@font-face{font-family:"B612 Mono";font-style:normal;font-weight:400 900;size-adjust:86%;font-display:swap;src:url("/fonts/b612-mono-700.woff2") format("woff2")}
+@font-face{font-family:"B612";font-style:normal;font-weight:400 500;size-adjust:92%;font-display:swap;src:url("/fonts/b612-400.woff2") format("woff2")}
+@font-face{font-family:"B612";font-style:normal;font-weight:600 900;size-adjust:92%;font-display:swap;src:url("/fonts/b612-700.woff2") format("woff2")}
 
 :root{
-  --font:"Source Sans 3",system-ui,sans-serif;--font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font:"B612",system-ui,sans-serif;--font-display:"B612 Mono",system-ui,sans-serif;
   --bg:#eef2fb;--surface:#eef2fb;--bg-alt:#e2e8f6;--ink:#10122e;--ink-2:#2c2f54;--ink-3:#45496e;--rule:#c5cde4;--fill:#d9e0f2;
   --nk-ground:#eef2fb;--nk-ground-ink:#10122e;--accent:#2f3a8f;--accent-ink:#fff;--link:#10122e;
   --film:#1c1a5a;--bone:#f1f3ff;--bone-2:#d5d4f4;
@@ -30,6 +31,7 @@ header.nk-top{border-bottom:0}
 .nk-top__name,.nk-foot__made{font-family:var(--font-display)}
 body{padding-bottom:0;margin:0}
 h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance}
+.hc dt{text-wrap:balance}
 
 .hc-sections{background:var(--film)}
 .hc-sections ul{display:flex;gap:var(--s5);list-style:none;margin:0 auto;padding:0 var(--margin);box-sizing:border-box;width:min(var(--maxw) + 2 * var(--margin),100%);overflow-x:auto;scrollbar-width:none;position:relative}

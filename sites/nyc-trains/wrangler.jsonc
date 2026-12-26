@@ -3,10 +3,14 @@
   "name": "nyc-trains",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-18",
+  // dist/ is public/ plus a page for every station (not committed).
+  "build": { "command": "node scripts/build-dist.mjs" },
+  // Only live data and two kinds of old link run the Worker (and count toward the daily request limit, docs/deploying.md).
+  // Everything else is a file, with its headers in public/_headers.
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": true,
+    "run_worker_first": ["/api/*", "/learn/stations/path:*", "/learn/stations/lirr:*"],
     "not_found_handling": "404-page"
   },
   "routes": [

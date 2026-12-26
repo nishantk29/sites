@@ -1,6 +1,7 @@
 // The two pages the bigger library adds: results when the catalog has no model, and the reading page.
 import { page, esc } from './render.js';
-import { findInLibrary, titleFor } from './lib/library.js';
+import { findInLibrary, findNear, titleFor } from './lib/library.js';
+import { KINDS } from './lib/kinds.js';
 import { findInArchive } from './lib/live.js';
 import { elsewhere, bestPlace } from './lib/elsewhere.js';
 import { reading } from './lib/reader.js';
@@ -17,20 +18,23 @@ const block = (heading, items, note = '') => (items.length ? `<section class="bl
 
 export async function libraryResults(q, { db, theme, fetchFn = fetch }) {
   const rows = db ? await findInLibrary(db, q).catch(() => []) : [];
+  const near = !rows.length && db ? await findNear(db, q).catch(() => ({ rows: [], tried: '' })) : { rows: [], tried: '' };
   const best = bestPlace(q);
   // Nothing indexed: ask the archive now, and show only what it really returns. Without the year if that finds nothing.
   let live = [];
-  if (!rows.length) {
+  if (!rows.length && !near.rows.length) {
     live = await findInArchive(q, { fetchFn });
     const noYear = q.replace(/\b(19|20)\d\d\b/g, '').trim();
     if (!live.length && noYear !== q) live = await findInArchive(noYear, { fetchFn });
   }
-  const found = rows.length || live.length;
+  const found = rows.length || live.length || near.rows.length;
   const body = `<section class="top">
   <h1>${found ? `Results for ${esc(q)}` : `No manual for "${esc(q)}" found`}</h1>
 </section>
 ${block('In the library', rows.map((r) => (r.url.startsWith('https://archive.org/details/') ? read(r.url, r.title) : out(r.url, r.title))))}
+${block('Close to what you typed', near.rows.map((r) => (r.url.startsWith('https://archive.org/details/') ? read(r.url, r.title) : out(r.url, r.title))), `<p class="sub">Nothing for exactly that. These model numbers start with ${esc(near.tried)}. Check yours against the sticker.</p>`)}
 ${block('Found just now at the Internet Archive', live.map((r) => read(r.url, r.title)), '<p class="sub">Not checked by us.</p>')}
+${found ? '' : `<section class="block"><h2>Where is the model number?</h2><p class="sub">It is on a sticker or plate on the device. Pick what you have to see where:</p><ul class="chips">${KINDS.map(([slug, label, group]) => `<li><a href="/t/${group}/${slug}">${esc(label)}</a></li>`).join('')}</ul></section>`}
 ${block('Best place to look', best ? [out(best.url, best.name)] : [])}
 ${block('Search elsewhere', elsewhere(q).map((s) => out(s.url, s.name)))}`;
   return respond({ title: `${q} | Manuals`, description: `Manuals matching ${q}.`, body, noindex: true }, theme);

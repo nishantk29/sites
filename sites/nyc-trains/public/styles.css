@@ -1,18 +1,18 @@
 /* NYC Trains. Design-system tokens (ds/css/tokens.css), flat opaque surfaces, 3px ink outlines, no glass.
    The shared warm paper, page frame and spacing rhythm (--page-top, --card-gap, --card-pad) come from the design system. */
-/* Type: Chau Philomene One for headings, its flared strokes made for the tiled wall; Barlow for everything else. Both are SIL OFL 1.1,
-   Latin subsets served from /fonts/. Headings need little negative tracking. The footer
-   sign-off stays in the design system's Instrument Serif. */
-@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/barlow-400.woff2") format("woff2"); }
-@font-face { font-family: "Barlow"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/barlow-700.woff2") format("woff2"); }
-@font-face { font-family: "Chau Philomene One"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/chau-philomene-one-400.woff2") format("woff2"); unicode-range: U+0020-0025, U+0027-00FF, U+2013-2014, U+2018-201D; } /* its ampersand is an old form that reads as a slip, so Barlow draws that one */
+/* Type: Righteous for headings, round built shapes that sit in station tile; Overpass, drawn from highway signs, for reading.
+   Both are SIL OFL 1.1, Latin subsets served from /fonts/. The footer sign-off stays in the design system's Instrument Serif. */
+@font-face { font-family: "Overpass"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/overpass-400.woff2") format("woff2"); }
+@font-face { font-family: "Overpass"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/overpass-700.woff2") format("woff2"); }
+@font-face { font-family: "Righteous"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/righteous-400.woff2") format("woff2"); size-adjust: 96%; }
 :root {
-  --font: "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Chau Philomene One", "Barlow", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font: "Overpass", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Righteous", "Overpass", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --tr-display: 0; --tr-title1: 0; --tr-title2: 0; --tr-title3: 0; --tr-lead: 0; --tr-body: 0;
 }
 * { box-sizing: border-box; }
 h1, h2, h3, .dir { font-family: var(--font-display); }
+h1, h2, h3 { text-wrap: balance; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + env(safe-area-inset-top) + var(--s4)); }
 body {
@@ -541,13 +541,10 @@ main .nk-filters button, main .nk-filters button:hover { border-color: transpare
 main .nk-filters button:not([aria-pressed="true"]):not([aria-selected="true"]) { background: var(--fill); }
 
 /* Header and footer in the same look (docs/redesign-direction.md): the header is the colour of the field under it, the footer closes on a train. */
-:root { --sky-deep: #00266b; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sky-deep: #061a45; } }
-:root[data-theme="dark"] { --sky-deep: #061a45; }
 .nk-top { border-bottom-color: transparent; background: var(--bg); }
 body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: var(--sky); color: var(--sky-ink); }
 .nk-top .nk-theme-toggle:focus-visible, .nk-top a:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
-.nk-foot { border: 0; background: var(--sky-deep); color: var(--sky-ink); }
+.nk-foot { border: 0; }
 .nk-foot::before { content: ""; display: block; height: clamp(48px, 12vw, 88px); background: url("/art/train.svg") left bottom / auto 100% repeat-x; }
 /* Credits stays on the page's left edge and the sign-off on its right edge (scripts/header-align.e2e.mjs). */
 .nk-foot__in { flex-direction: column; align-items: flex-start; gap: var(--s2); padding: var(--s6) 0; }
@@ -557,7 +554,8 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: 
 .nk-foot a:focus-visible { outline: 3px solid var(--sky-ink); outline-offset: 2px; }
 
 /* New York character: black platform signs with a white stripe, a mosaic band in the line's colour, the elevated line up top. */
-.nk-top, body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: #101010; color: #fff; }
+.nk-top, body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { box-shadow: none; background: #101010; color: #fff; }
+.nk-foot { background: #101010; color: #fff; }
 /* Same title size and round menu button as the family bar (Gin Rummy is the reference: 17px, 15px under 440px), in this site's own face and colours. */
 .nk-top__name { font: 700 var(--fs-body)/1.15 var(--font-display); }
 @media (max-width: 27.49rem) { .nk-top__name { font-size: var(--fs-sub); } }

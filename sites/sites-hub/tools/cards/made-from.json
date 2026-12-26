@@ -3,11 +3,11 @@
     "files": [
       "sites/nyc-trains/public/wall/lay.js",
       "sites/nyc-trains/public/wall/wall.js",
-      "sites/sites-hub/tools/cards/fonts/chau-letters.woff2",
+      "sites/sites-hub/tools/cards/fonts/righteous-letters.woff2",
       "sites/sites-hub/tools/cards/src/kit.js",
       "sites/sites-hub/tools/cards/src/nyc-trains.js"
     ],
-    "mark": "7b37c0797ba9ab81"
+    "mark": "fcfccb6c5374d94b"
   },
   "reelmap": {
     "files": [
@@ -55,6 +55,6 @@
       "sites/sites-hub/tools/cards/src/kit.js",
       "sites/sites-hub/tools/cards/src/phone-help.js"
     ],
-    "mark": "e78788d06382609b"
+    "mark": "826150bdffbd3aa4"
   }
 }

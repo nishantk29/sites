@@ -16,9 +16,9 @@ const SHOTS = [
   { id: 'latch', t: 20 }, { id: 'levers', t: 8 }, { id: 'warded', t: 20 }, { id: 'pins', t: 8 }, { id: 'wheel', t: 20 }, { id: 'padlock', t: 36 },
   { id: 'timelock', t: 20 }, { id: 'box', t: 20 }, { id: 'letters', t: 8 }, { id: 'magnet', t: 8 }, { id: 'skeleton', t: 20 }, { id: 'master', t: 52 },
 ].map((q) => ({ file: q.id, w: 960, h: 720, ...q }));
-const PAGE = `<!doctype html><style>@font-face{font-family:Geist;src:url(/fonts/geist-var.woff2);font-weight:100 900}</style><canvas id="c"></canvas><script type="module">
+const PAGE = `<!doctype html><style>@font-face{font-family:Rubik;src:url(/fonts/rubik-var.woff2);font-weight:100 900}</style><canvas id="c"></canvas><script type="module">
 import { LOCKS } from '/js/locks/index.js'; import { read } from '/js/core/logic.js'; import { begin, step } from '/js/core/step.js'; import { makeStage } from '/js/draw/stage.js';
-await document.fonts.load("700 100px Geist");
+await document.fonts.load("700 100px Rubik");
 window.shoot = ({ id, w, h, taken, hole }) => {
   const c = document.getElementById('c'), stage = makeStage(c, {}), p = read(LOCKS.find((l) => l.id === id)); stage.size(w, h, 1); stage.load(p); stage.shadows(2048, true);
   const s = begin(p, { pins: 5 }); let was; const all = taken.length;

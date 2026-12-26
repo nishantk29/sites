@@ -1,22 +1,21 @@
 {
   "name": "games-home",
-  "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
   // workers.dev route and preview URLs, as live (GET .../workers/scripts/games-home/subdomain, Oct 30 2026: enabled, previews on).
   // scripts/build-deploy.mjs posts exactly these two values; test/deploy-workersdev.test.js pins them to live.
   "workers_dev": true,
   "preview_urls": true,
   // Both addresses were attached in the Cloudflare dashboard only; listed here (Dec 2026) so the repo is the record.
-  // src/worker.js sends page loads on games.hatethespurs.com to gamenight.hatethespurs.com.
+  // A page opened on games.hatethespurs.com goes on to gamenight.hatethespurs.com (the line in each page's head).
   "routes": [
     { "pattern": "gamenight.hatethespurs.com", "custom_domain": true },
     { "pattern": "games.hatethespurs.com", "custom_domain": true }
   ],
   // The service-worker version is stamped at build time into dist/public (scripts/stamp-assets.mjs), never committed.
   "build": { "command": "node ../../scripts/stamp-assets.mjs", "watch_dir": ["./public"] },
+  // Files only, no Worker: visits don't count toward the daily request limit (docs/deploying.md). Headers: public/_headers.
   "assets": {
     "directory": "./dist/public",
-    "binding": "ASSETS",
-    "run_worker_first": true
+    "not_found_handling": "404-page"
   }
 }

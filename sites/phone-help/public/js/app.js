@@ -2,12 +2,20 @@ import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } fr
 import { play } from './player.js';
 import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
-import { loadIndex, scriptsIn, decide, blend, rank, urgent, setConcepts, clean, normalise, RISKY } from './search.js';
+import { loadIndex, scriptsIn, decide, blend, rank, urgent, setConcepts, clean, latin, normalise, RISKY } from './search.js';
+import { picker } from './picker.js';
+import { phrases, thai, burmese, closed, khmer, lao, particle } from './phrases.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
 const json = (p) => fetch(new URL(p, base)).then((r) => { if (!r.ok) throw new Error(p); return r.json(); });
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// Polish and Ukrainian never leave a one-letter word (z, w, i) at the end of a line, so it is tied to the next one. A name in [[ ]] is looked up as it stands.
+const SHORT = { pl: /\[\[.+?\]\]|(^|[\s(„]|&nbsp;)([aiouwz]) (?=\S)/giu, uk: /\[\[.+?\]\]|(^|[\s(«]|&nbsp;)([азувіїйоя]) (?=\S)/giu };
+const short = (s) => s.replace(SHORT[lang], (all, before, word) => (word ? `${before}${word}&nbsp;` : all)).replace(/PIN-(?=код)/g, 'PIN-\u2060');
+// Zulu joins its little words to borrowed ones with a hyphen (i-app, I-Wi-Fi), and a line must not end on it.
+const whole = (s) => s.replace(/\[\[.+?\]\]|(^|[\s(])((?:\p{L}{1,7}-)+)(?=[\p{L}\p{Nd}])/gu, (all, before, little) => (little ? before + little.replaceAll('-', '-\u2060') : all));
+const ending = (s) => s.replace(/-(?=[\u0561-\u0587])/g, '-\u2060'); // Armenian joins its endings to foreign names with a hyphen: Wi-Fi-ը
+const esc = (s) => { const out = String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); return SHORT[lang] ? short(short(out)) : lang === 'zu' ? whole(out) : lang === 'hy' ? ending(out) : out; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window: the choice lasts for this visit */ } } };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const ico = (n, s = 28) => icon(n, 0, 0, s).replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
@@ -17,7 +25,7 @@ const AGAIN = line('<path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.500M19.5 3v5h-5"/>'), 
 const GLOBE = line('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3 3.5 15 0 18M12 3c-3.5 3-3.5 15 0 18"/>', '', 24).replace('stroke-width="3"', 'stroke-width="2.2"');
 const YES = line('<path d="M4.5 12.500l5 5L19.5 7"/>');
 
-let langs = [], words = {}, english = {}, lang, country, kind, index = null, film = null, asked = null, tried = null, ready = null;
+let langs = [], said = () => {}, words = {}, english = {}, lang, country, kind, index = null, film = null, asked = null, tried = null, ready = null;
 const L = () => langs.find((l) => l.code === lang);
 const t = (key, vars = {}) => (words[key] ?? english[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 
@@ -26,21 +34,31 @@ const t = (key, vars = {}) => (words[key] ?? english[key] ?? key).replace(/\{(\w
 // A step's own words. Many steps share a sentence ("Tap …") and bring the word (w) with them.
 const told1 = (s) => t(s.say, { w: s.w?.[kind] || s.w });
 const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] || []).flatMap((s) => [...told1(s).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
+const BURMESE = /[\u1000-\u109f]/, kept = (s) => (BURMESE.test(s) ? burmese(s) : s);
 function glass(fix) {
-  const own = LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
-  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: t('end.good'), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
+  const own = words._phone ? { ...words._phone.all, ...words._phone[kind] } : LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
+  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: kept(t('end.good')), doubt: (w) => ok && own[w] !== w && !!words._phone?.unsure?.[kind]?.includes(w), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
 }
 // No word alone on the last line, and no number split in two. The last two words are tied together, and mend() unties them where the column is too narrow for both.
-const tie = (html) => html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>');
+const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html.split(/(\[\[.+?\]\]|&\w+;)/).map((x, i) => (i % 2 ? x : phrases(x, lang) + (/[\p{L}\p{N}、。]$/u.test(x) ? '\u200b' : ''))).join('') : /[\u0e01-\u0e5b]/.test(html) ? thai(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : BURMESE.test(html) ? kept(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : html.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/^(.*\S) ([^\s[\]<>]+ [^\s[\]<>]+)$/, '$1 <span class="tie">$2</span>')); // Chinese and Japanese have no spaces: phrases.js. Thai has them only between phrases, and the browser knows its words; Burmese the same, but there the browser needs help
 const head = (s) => tie(esc(s));
 function mend() {
   const ties = [...main.querySelectorAll('.tie, .untied')];
   ties.forEach((e) => { e.className = 'tie'; });
   ties.map((e) => e.offsetWidth > e.parentElement.clientWidth).forEach((over, i) => { if (over) ties[i].className = 'untied'; });
+  // A word wider than the column gets smaller letters. Broken in two, it no longer looks like the button on the phone.
+  if (/^(zh|ja|th)/.test(lang)) return; // no spaces between words
+  const says = [...main.querySelectorAll('.say')];
+  says.forEach((e) => { e.style.fontSize = ''; });
+  const room = says.map((e) => [parseFloat(getComputedStyle(e).fontSize), e.clientWidth]);
+  says.forEach((e) => { e.classList.add('whole'); }); // as narrow as its widest word
+  const widest = says.map((e) => e.getBoundingClientRect().width);
+  says.forEach((e, i) => { e.classList.remove('whole'); const [size, width] = room[i]; if (width && widest[i] > width) e.style.fontSize = `${Math.max((size * width) / widest[i] - 0.2, 16)}px`; });
 }
-// [[Word]] becomes the word as printed on that phone, with its small picture.
-const rich = (s, g) => head(s).replace(/\[\[(.+?)\]\]/g, (_, w) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length > 16 ? 'long' : ''}"><bdi>${WORD_ICONS[raw] ? ico(WORD_ICONS[raw]) : ''}${esc(v)}</bdi></b>`; });
-const spoken = (s, g) => s.replace(/\[\[(.+?)\]\]/g, (_, w) => g.say(w));
+// [[Word]] becomes the word as printed on that phone, with its small picture. A name no maker's page confirmed (unsure) has the English one beside it.
+const NAME = /\[\[(.+?)\]\](을\(를\)|은\(는\)|이\(가\)|\(이\)라고|\(으\)로)?/g; // in Korean, with the particle after it
+const rich = (s, g) => head(s).replace(NAME, (_, w, both) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length * (/[가-힣]/.test(v) ? 1.6 : 1) + (WORD_ICONS[raw] ? 2 : 0) > 16 ? 'long' : ''}"><bdi>${WORD_ICONS[raw] ? ico(WORD_ICONS[raw]) : ''}${/[\u3040-\u9fff]/.test(v) ? phrases(esc(v), lang) : kept(esc(v))}</bdi></b>${g.doubt(raw) ? ` <span class="en" lang="en"><bdi>(${w})</bdi></span>` : ''}${particle(v, both)}`; });
+const spoken = (s, g) => s.replaceAll('\u2060', '').replace(NAME, (_, w, both) => g.say(w) + (g.doubt(w) ? ` (${w})` : '') + particle(g.say(w), both));
 
 // --- Reading aloud ------------------------------------------------------------------------------------------------------------
 const synth = window.speechSynthesis;
@@ -98,13 +116,15 @@ function home() {
   });
   loadSearch().catch(() => { /* offline: tried again when they ask */ });
 }
-// Latin letters first, then the writing of the visitor's language or of the question, each fetched once.
+// Latin letters first, then the writing of the visitor's language or of the question, each fetched once. A language marked "own" in
+// languages.json has one file with English and itself, so that adding a language leaves what the others learned as it was.
 const have = {};
 const part = (s) => (have[s] ||= json(`data/${s}.json`).catch((e) => { delete have[s]; throw e; }));
 async function loadSearch(text = L().name) {
-  const need = scriptsIn(text), [c, ...parts] = await Promise.all(['concepts', ...need.map((s) => `search-${s}`)].map(part));
-  if (!index) setConcepts(c);
-  parts.forEach((p, i) => { if (!index?.has?.[need[i]]) index = { ...loadIndex(p, index || undefined), has: { ...index?.has, [need[i]]: true } }; });
+  const own = L().own && lang, need = own ? [own, ...scriptsIn(text).filter((s) => !scriptsIn(L().name).includes(s))] : scriptsIn(text);
+  const [c, ...parts] = await Promise.all(['concepts', ...need.map((s) => `search-${s}`)].map(part));
+  if (index?.for !== (own || 'all')) { setConcepts(c, own ? parts[0].ideas : {}); index = { for: own || 'all' }; }
+  parts.forEach((p, i) => { if (!index.has?.[need[i]]) index = { ...loadIndex(p, index.map ? index : undefined), for: index.for, has: { ...index.has, [need[i]]: true } }; });
 }
 const COYG = /arsenal|coyg|gunner|highbury|invincible|ارسنال|ارسنل|आर्सेनल|ആഴ്സണൽ|આર્સેનલ|আর্সেনাল|ஆர்சனல்/;
 // The live site also asks a model at Cloudflare what a finished question means. The page never waits long for it, and answers by
@@ -126,6 +146,7 @@ function tell(text, got, none = false) {
 }
 let turn = 0, shown = [], heard = '';
 async function answer(text, final) {
+  if (lang === 'sr' || lang === 'uz') text = latin(text, lang);
   const mine = ++turn;
   const box = document.getElementById('found'); if (!box) return;
   if (normalise(text).length < 3) { box.innerHTML = walls(); main.classList.remove('found'); return; }
@@ -140,6 +161,7 @@ async function answer(text, final) {
   if (r.kind === 'none') { if (final) location.hash = 'ask'; else { main.classList.add('found'); box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`;} return; }
   const ids = shown; main.classList.add('found');
   box.innerHTML = `${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask" data-none>${esc(t('search.none'))}</a></p>${ids.some((i) => RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
+  mend(); // the answers found come after the page was laid out
   if (final) box.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' });
 }
 // Someone typed the name of a football club. A red phone with white sides, and nothing else changes.
@@ -173,7 +195,8 @@ const LAST = {
 function fix(id, n) {
   const f = FIXES[id], all = stepsOf(id), end = n > all.length, step = all[Math.min(n, all.length) - 1], g = glass(id);
   const last = LAST[f.end] || LAST.ask, say1 = end ? t(f.told || last.say) : told1(step), note = !end && step.note ? t(step.note) : '';
-  main.innerHTML = `<div class="fix${GROUPS.scams.includes(id) ? ' trick' : ''}"><div class="stage"></div><div class="side${say1.length + note.length > 110 || (end && ['ml', 'ta'].includes(lang)) ? ' much' : ''}">
+  const full = spoken(say1 + note, g); // with the English names beside the ones nobody confirmed
+  main.innerHTML = `<div class="fix${GROUPS.scams.includes(id) ? ' trick' : ''}"><div class="stage"></div><div class="side${say1.length + note.length > 110 || full.length * (/^(ja|zh)/.test(lang) ? 1.6 : 1) > 80 && full.includes(' (') || (end && ['ml', 'ta'].includes(lang)) ? ' much' : ''}">
     ${(f.all && !f.kinds) || end ? '' : kinds()}
     ${end ? '' : `<p class="count">${esc(t('step.of', { n, total: all.length }))}${f.only ? `<span>${esc(t(`only.${f.only}`))}</span>` : ''}</p>`}
     <div class="line"><h1 class="say">${rich(say1, g)}</h1><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 30)}</button></div>
@@ -219,7 +242,7 @@ function ask() {
     <p><a class="link" href="#danger">${esc(t('danger.title'))}</a></p></div></div>`;
   roll(main.querySelector('.stage'), { on: ['chat', {}], do: 'voice' }, ASK, glass('ask'));
   const b = main.querySelector('#copy');
-  b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(q); b.innerHTML = `${YES}${esc(t('ask.copied'))}`; } catch { getSelection().selectAllChildren(main.querySelector('#yours')); b.textContent = t('ask.copyfail'); } });
+  b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(q.replaceAll('\u2060', '')); b.innerHTML = `${YES}${esc(t('ask.copied'))}`; } catch { getSelection().selectAllChildren(main.querySelector('#yours')); b.textContent = t('ask.copyfail'); } });
 }
 function place() {
   const opt = (k, v, name, on, extra = '') => `<li><button type="button" data-${k}="${v}" aria-pressed="${on}" ${extra}>${esc(name)}</button></li>`;
@@ -265,7 +288,12 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) film?
 async function speak(code) {
   lang = langs.some((l) => l.code === code) ? code : 'en';
   words = lang === 'en' ? english : await json(`lang/${lang}.json`).catch(() => ({}));
+  if (lang === 'my') words = JSON.parse(closed(JSON.stringify(words)));
+  if (lang === 'km') words = JSON.parse(khmer(JSON.stringify(words)));
+  if (lang === 'lo') words = JSON.parse(lao(JSON.stringify(words)));
+  if (lang === 'ka') words = JSON.parse(JSON.stringify(words).replace(/-(?=[ა-ჰ])/g, '-\u2060')); // Google-ის stays in one piece
   root.lang = lang; root.dir = L().dir;
+  said({ code: lang, name: L().name, language: t('place.language'), search: t('place.search'), close: t('place.close') });
 }
 // The phone in the hand, when the browser says; Android first otherwise.
 async function guessPhone() {
@@ -275,8 +303,15 @@ async function guessPhone() {
 }
 const start = async () => {
   [langs, english] = await Promise.all([json('lang/languages.json'), json('lang/en.json')]);
-  const q = new URLSearchParams(location.search), has = (c) => { const s = String(c || '').toLowerCase(), b = s.split('-')[0]; return langs.find((l) => l.code === s)?.code || (b === 'tl' ? 'fil' : langs.find((l) => l.code === b)?.code); };
-  await speak(has(q.get('lang')) || has(store.get('lang')) || (navigator.languages || []).map(has).find(Boolean) || 'en');
+  const q = new URLSearchParams(location.search), has = (c) => { const s = String(c || '').toLowerCase(), b = /^zh-(hant|tw|hk|mo)/.test(s) ? 'zh-Hant' : s.split('-')[0]; return langs.find((l) => l.code.toLowerCase() === s || l.code === ({ tl: 'fil', zh: 'zh-Hans' }[b] || b))?.code; };
+  const device = (navigator.languages || []).map(has).find(Boolean);
+  // A language chosen in the menu or footer changes the page where it stands, and wins over one in the address.
+  said = picker(async (code) => {
+    await speak(code); store.set('lang', lang);
+    const u = new URL(location); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u); }
+    first = true; show();
+  }, device);
+  await speak(has(q.get('lang')) || has(store.get('lang')) || device || 'en');
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   country = [q.get('country'), store.get('country')].find((c) => COUNTRIES[c]) || Object.keys(COUNTRIES).find((c) => COUNTRIES[c].zones.test(zone)) || null;
   kind = [q.get('phone'), store.get('phone')].find((k) => ['iphone', 'samsung', 'google'].includes(k)) || await guessPhone();

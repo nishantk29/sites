@@ -76,6 +76,7 @@ For `wrangler dev`, put it in `.dev.vars` (git-ignored) as `TMDB_READ_ACCESS_TOK
 
 - `wrangler.jsonc` deploys the Worker `reelmap` with the `dist/public` assets directory on the custom domain `reelmap.hatethespurs.com`, with the old `watch.hatethespurs.com` kept (page loads there are sent on to reelmap).
 - It deploys on merge to `main`, like every other app (`.github/workflows/deploy-on-merge.yml`): tests, `wrangler deploy` (which runs `npm run build` first), then a live check. The TMDB secret lives on the Worker, so deploys keep it.
+- Only `/api` runs the Worker. The app's page and files are served as files, with `public/_headers` and `public/_redirects`, so visits don't count toward the daily request limit (`docs/deploying.md`).
 - `npm run build:embedded` writes `dist-embedded/worker.js`: one ES module with every static file inlined as base64 plus a content-type map. Upload it through the Cloudflare API as a single module, no assets upload step.
 
 ## Tests
@@ -116,7 +117,7 @@ This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 Streaming availability data is provided by [JustWatch](https://www.justwatch.com).
 
-The typefaces are Instrument Sans and Big Shoulders, under the SIL Open Font License (see the `-OFL.txt` files in `public/fonts`).
+The typefaces are Josefin Sans, Stint Ultra Condensed and, for the sign, Big Shoulders, under the SIL Open Font License (see the `-OFL.txt` files in `public/fonts`).
 
 ## License
 

@@ -6,6 +6,7 @@ import { makeFlow } from './flow.js';
 import { LOOK, COATED } from './gas.js';
 import { WD, AXIS, BLADE, SPIN, CABLE, buildWind } from './wd-scene.js';
 import { SHOTS } from './wd-shots.js';
+import { ARROWS } from './wd-arrows.js';
 
 const NAMES = { blades: 'Blades and hub', nacelle: 'Nacelle', shaft: 'Main shaft', gear: 'Gearbox', gen: 'Generator', tower: 'Tower', cable: 'Cable', grid: 'Transformer and power lines', farm: 'Wind farm' };
 const STEP_OF = { blades: 'push', nacelle: 'turn', shaft: 'turn', gear: 'gear', gen: 'make', tower: 'raise', cable: 'raise', grid: 'grid', farm: 'grid' };
@@ -69,7 +70,7 @@ run({
   },
   coated: new Set([...COATED, WD.BLADE, WD.SHELL, WD.TOWER]),
   heat: {},
-  names: NAMES, stepOf: STEP_OF, shots: SHOTS, pieces,
+  names: NAMES, stepOf: STEP_OF, shots: SHOTS, arrows: ARROWS, pieces,
   move: (p) => APART[p.part] || [0, 0, 0],
   lift: 5, floor: FLOOR, floorDrop: 0,
   opens: (part) => ['shaft', 'gear', 'gen', 'cable'].includes(part),
@@ -78,7 +79,7 @@ run({
   solid: true,
   flames: [],
   lamps: [{ at: [1, 20, 5], hex: 0xffd9ad, reach: 14, power: 8, always: true }, { at: [6, 2, 2], hex: 0xffb545, reach: 14, power: 7, always: true }],
-  flows: (small) => [makeFlow(small ? 260 : 600, wind), makeFlow(small ? 500 : 1100, tips, 5), makeFlow(small ? 90 : 160, power, 11)],
+  flows: (small) => [makeFlow(small ? 78 : 180, wind), makeFlow(small ? 150 : 330, tips, 5), makeFlow(small ? 27 : 48, power, 11)],
   light: { at: [-34, 62, 52], to: [2, 8, -4], angle: 0.75, far: 190 },
   span: [-34, 40],
 });

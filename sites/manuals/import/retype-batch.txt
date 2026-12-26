@@ -1,1 +1,1 @@
-dry
+apply 95000 (full sort and kind fill, Dec 25 night)

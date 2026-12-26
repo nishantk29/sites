@@ -133,7 +133,7 @@ const SETTINGS_LINK_APPS = new Set(['sites/reelmap']);
 export function isSharedChrome(el, app = '') {
   try {
     if (el.startsWith('<header class="f-header f-header--game">')) {
-      const args = { name: attr(el, /<span class="f-header-title">([^<]*)<\/span>/), logo: attr(el, /<img class="f-header-logo" src="([^"]*)"/), family: el.includes('f-family-link') ? (attr(el, /class="f-header-gn f-family-link" href="([^"]*)"/) === sites.SITES_URL ? 'sites' : true) : false };
+      const args = { name: attr(el, /<span class="f-header-title">([^<]*)<\/span>/), family: el.includes('f-family-link') ? (attr(el, /class="f-header-gn f-family-link" href="([^"]*)"/) === sites.SITES_URL ? 'sites' : true) : false };
       return games.header({ ...args, menu: el.includes('popovertarget="f-nav"') }) === el;
     }
     if (el.startsWith('<footer class="f-footer f-footer--game">')) {
@@ -148,7 +148,7 @@ export function isSharedChrome(el, app = '') {
       // a site listed with "themeOn" in site-identity.json renders the bar with no button at all (theme: false)
       const sHref = !SETTINGS_LINK_APPS.has(app) ? undefined : attr(el, /<a class="nk-top__icon-link nk-top__settings" href="([^"]*)"/);
       const settings = sHref ? { href: sHref, label: attr(el, /<a class="nk-top__icon-link nk-top__settings" href="[^"]*" aria-label="([^"]*)"/) } : null;
-      const args = { name: attr(el, /<span class="nk-top__name">([^<]*)<\/span>/), icon: attr(el, /<img class="nk-top__icon" src="([^"]*)"/), home, help, current, settings,
+      const args = { name: attr(el, /<span class="nk-top__name">([^<]*)<\/span>/), home, help, current, settings,
         family: fam === sites.SITES_URL ? 'sites' : fam === sites.GAMES_URL ? 'games' : 'none', theme: el.includes('data-theme-toggle'), menu: el.includes('popovertarget="nk-nav"') };
       return sites.header(args) === el;
     }

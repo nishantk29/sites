@@ -1,13 +1,13 @@
 # Early Round design
 
 Uses the Game Night family kit (`packages/game-kit`) and the games' table look (`public/table.css`). Do not edit
-`public/family.css` or the Geist font here; run `npm run sync-kit`.
+`public/family.css` or the Rubik font here; run `npm run sync-kit`.
 
 | Variable | Value |
 | --- | --- |
 | `--f-accent` | `#E2643C` |
 | `--f-on-accent` | `#17121F` |
-| `--f-display-font` | Geist |
+| `--f-display-font` | Rubik |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css` |
 | `--f-band` | `#23284F`, the sky at four in the morning |
 
@@ -36,3 +36,7 @@ sharp and stays there.
 ## Motion
 The race is the game, so it moves for as long as it is being raced. With reduced motion there is no shaking and there are
 fewer sparks and petals. No petals cover the screen.
+
+## Title face (2026-12-25)
+
+Titles use Paytone One, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

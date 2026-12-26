@@ -11,8 +11,8 @@ function draw() {
   input.setAttribute('aria-valuetext', `${kv} kV`);
   $('i-out').textContent = pct(current);
   $('h-out').textContent = pct(heat);
-  $('bar-i').setAttribute('width', 600 * current);
-  $('bar-h').setAttribute('width', 600 * heat);
+  $('bar-i').style.width = `${current * 100}%`;
+  $('bar-h').style.width = `${heat * 100}%`;
 }
 input.addEventListener('input', draw);
 draw();

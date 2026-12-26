@@ -39,17 +39,34 @@ export function drops(view, t, out) {
   }
   for (let i = 0; i < 2; i++) settle(out); press(out); return out;
 }
-const WIDE = 4.2, box = (v) => Math.floor(v / WIDE), cells = (list) => { const grid = new Map(); list.forEach((d) => { const k = box(d[0]) * 512 + box(d[1]); grid.has(k) ? grid.get(k).push(d) : grid.set(k, [d]); }); return (d, each) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const e of grid.get((box(d[0]) + i) * 512 + box(d[1]) + j) ?? []) if (e !== d) each(e); }; };
+// Who stands near whom. The field is cut into squares a little wider than any two drops can reach; each square is a chain
+// of the drops in it (`first`, then `after`), kept in the same arrays from one picture to the next.
+const WIDE = 4.2, ACROSS = 64, DEEP = 32, first = new Int16Array(ACROSS * DEEP), after = new Int16Array(MOST), square = new Int16Array(MOST), push = new Float64Array(MOST * 2);
+const box = (v, most) => clamp(Math.floor(v / WIDE) + most / 2, 1, most - 2);
+function sortInto(list) {
+  first.fill(-1);
+  for (let i = list.length - 1; i >= 0; i--) { const k = square[i] = box(list[i][1], DEEP) * ACROSS + box(list[i][0], ACROSS); after[i] = first[k]; first[k] = i; }
+}
+/** Calls `each` with every other drop in the nine squares around drop number i. */
+function near(list, i, each) { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (let e = first[square[i] + b * ACROSS + a]; e >= 0; e = after[e]) if (e !== i) each(list[i], list[e]); }
+let sumX = 0, sumZ = 0, claimed = 0;
+const apart = (d, e) => {
+  if (e[4] === KIND.cart) return;
+  const least = (d[3] + e[3]) * (d[4] === KIND.elephant || e[4] === KIND.elephant ? 0.7 : d[4] === KIND.horse && e[4] === KIND.horse ? 0.62 : 0.58), dx = d[0] - e[0], dz = d[1] - e[1], square = dx * dx + dz * dz; if (square >= least * least) return;
+  const far = Math.sqrt(square) || 0.01, k = (least - far) / Math.max(far, 0.9) * 0.6 * (e[3] / (d[3] + e[3])); sumX += dx * k; sumZ += dz * k;
+};
+const claim = (d, e) => { const reach = d[3] + e[3], dx = d[0] - e[0], dz = d[1] - e[1], square = dx * dx + dz * dz; if (square < reach * reach) claimed += (reach - Math.sqrt(square)) / reach; };
 /** Glass can be squeezed but not stacked: drops nearly on top of one another ease apart, so each keeps a cell of its own.
  * The push fades out as two centres meet, or they would change places in one frame. */
 function settle(list) {
-  const near = cells(list), moves = list.map((d) => { let x = 0, z = 0; if (d[4] === KIND.cart || d[4] === KIND.gun) return [0, 0]; near(d, (e) => { if (e[4] === KIND.cart) return; const least = (d[3] + e[3]) * (d[4] === KIND.elephant || e[4] === KIND.elephant ? 0.7 : d[4] === KIND.horse && e[4] === KIND.horse ? 0.62 : 0.58), dx = d[0] - e[0], dz = d[1] - e[1], far = Math.hypot(dx, dz) || 0.01; if (far < least) { const k = (least - far) / Math.max(far, 0.9) * 0.6 * (e[3] / (d[3] + e[3])); x += dx * k; z += dz * k; } }); return [clamp(x, -0.5, 0.5), clamp(z, -0.5, 0.5)]; });
-  list.forEach((d, i) => { d[0] += moves[i][0]; d[1] += moves[i][1]; });
+  sortInto(list);
+  for (let i = 0; i < list.length; i++) { sumX = sumZ = 0; const kind = list[i][4]; if (kind !== KIND.cart && kind !== KIND.gun) near(list, i, apart); push[i * 2] = clamp(sumX, -0.5, 0.5); push[i * 2 + 1] = clamp(sumZ, -0.5, 0.5); }
+  for (let i = 0; i < list.length; i++) { list[i][0] += push[i * 2]; list[i][1] += push[i * 2 + 1]; }
 }
 /** How hard each drop is pressed: how much of its circle its neighbours also claim. */
 function press(list) {
-  const near = cells(list);
-  for (const d of list) { if (d[4] === KIND.cart) continue; let sum = 0; near(d, (e) => { sum += Math.max(0, d[3] + e[3] - Math.hypot(d[0] - e[0], d[1] - e[1])) / (d[3] + e[3]); }); d[5] = clamp((sum - 0.7) / 2.4); }
+  sortInto(list);
+  for (let i = 0; i < list.length; i++) { if (list[i][4] === KIND.cart) continue; claimed = 0; near(list, i, claim); list[i][5] = clamp((claimed - 0.7) / 2.4); }
 }
 /** Arrows in the air: [x, z, facing]. They come from the riders on both flanks and behind, and from the vanguard. */
 export function arrows(view, t, list, out) {

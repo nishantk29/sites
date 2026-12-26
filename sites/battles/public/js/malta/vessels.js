@@ -59,6 +59,38 @@ export function galley(fine) {
   return m;
 }
 
+/** A boat near enough to look into: planked sides, ribs, benches, oars. Its people are drawn as men (crowd.js, `afloat`). */
+export function hull() {
+  const m = new Mesh(), S = 12, ease = (k) => k * k * (3 - 2 * k), TAR = hex('#5d4532');
+  const half = (k) => 0.172 * Math.min(1, ease(Math.min(1, k * 2.6 + 0.02))) * (1 - 0.34 * Math.max(0, (k - 0.7) / 0.3) ** 2), top = (k) => 0.165 + 0.13 * (1 - k) ** 4 + 0.05 * k ** 6, keel = (k) => -0.04 + 0.1 * (1 - k) ** 6;
+  const PLANKS = [[0, 0.3, TAR], [0.3, 0.62, WOOD], [0.62, 0.86, hex('#9a7049')], [0.86, 1, null]];
+  const skin = (k, v, s, inset = 0) => [s * (half(k) - inset) * (0.42 + 0.58 * Math.sin(v * Math.PI * 0.5) ** 0.8), keel(k) + (top(k) - keel(k)) * v, -0.62 + k * 1.2];
+  const both = (s, p, q, r, t) => (s > 0 ? m.quad(p, q, r, t) : m.quad(t, r, q, p));
+  for (let i = 0; i < S; i++) for (const s of [-1, 1]) {
+    const a = i / S, b = (i + 1) / S;
+    for (const [lo, hi, colour] of PLANKS) {
+      if (colour) m.style(colour); else m.style(RED, 2);
+      both(s, skin(b, hi, s), skin(a, hi, s), skin(a, lo, s), skin(b, lo, s)); m.style(hi < 0.7 ? TAR : PLANK2); both(-s, skin(b, hi, s, 0.012), skin(a, hi, s, 0.012), skin(a, lo, s, 0.012), skin(b, lo, s, 0.012));
+    }
+    m.style(PLANK); const e = (k) => { const p = skin(k, 1, s); return [p[0], p[1] + 0.006, p[2]]; }; m.bar(e(a), e(b), 0.03, 0.022);
+    if (i > 1 && i < S - 1) m.style(PLANK2).bar(skin(a, 0.15, s, 0.016), skin(a, 0.98, s, 0.016), 0.018, 0.02);
+  }
+  const back = [-1, 1].map((s) => [skin(1, 1, s), skin(1, 0, s)]); m.style(WOOD).quad(back[0][1], back[1][1], back[1][0], back[0][0]).quad(back[0][0], back[1][0], back[1][1], back[0][1]);
+  m.style(PLANK).bar([0, keel(0) - 0.02, -0.6], [0, top(0) + 0.09, -0.655], 0.035, 0.03);
+  for (let i = 1; i < S; i++) { const a = i / S, b = Math.min(1, (i + 0.94) / S), w = half(a) * 0.72, u = half(b) * 0.72; m.style(i % 2 ? PLANK2 : TAR).quad([-w, 0.035, -0.62 + a * 1.2], [-u, 0.035, -0.62 + b * 1.2], [u, 0.035, -0.62 + b * 1.2], [w, 0.035, -0.62 + a * 1.2]); }
+  for (const k of ROWS) {
+    m.style(PLANK).bar([-0.155, 0.118, k + 0.07], [0.155, 0.118, k + 0.07], 0.06, 0.018);
+    for (const s of [-1, 1]) {
+      const at = (x, y, z) => [s * x, y, z]; m.style(DARK).bar(at(0.166, 0.17, k), at(0.168, 0.21, k), 0.012);
+      const oar = (x0, y0, x1, y1, w0, w1, a0, a1, colour) => { m.style(colour, 0, 1); for (const o of [-1, 1]) { const p = [at(x0, y0 + o * 0.004, k - w0), at(x1, y1 + o * 0.004, k - w1), at(x1, y1 + o * 0.004, k + w1), at(x0, y0 + o * 0.004, k + w0)]; if (o * s > 0) m.quad(p[3], p[2], p[1], p[0], [a0, a1, a1, a0]); else m.quad(p[0], p[1], p[2], p[3], [a0, a1, a1, a0]); } };
+      oar(0.04, 0.235, 0.5, 0.045, 0.008, 0.008, 0.1, 0.85, LINEN); oar(0.5, 0.045, 0.66, -0.02, 0.012, 0.03, 0.85, 1, PLANK);
+    }
+  }
+  return m;
+}
+/** Where the rowers' benches are along a boat, in boat lengths from its middle. */
+export const ROWS = [-0.2, 0.05, 0.3];
+
 /** crew: 0 empty, 1 rowers only, 2 packed with soldiers. */
 export function boat(crew) {
   const m = new Mesh(), half = [0.015, 0.13, 0.17, 0.165, 0.1], z = [-0.62, -0.32, -0.02, 0.28, 0.56];

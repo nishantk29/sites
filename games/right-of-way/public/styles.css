@@ -3,7 +3,7 @@
 :root{
   --f-accent:#F0A23B;
   --f-on-accent:#1B1A17;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"El Messiri","Rubik",system-ui,sans-serif;
   --f-bg:#F4EFE6;
   --f-ink:#1B1A17;
   color-scheme:light;
@@ -67,3 +67,6 @@ html:has(.row-play){overflow:hidden;overscroll-behavior:none}
 .row-actions{display:grid;gap:var(--f-s3)}
 @media (min-width:56rem){ .row-card{left:auto;right:var(--f-s6);top:50%;bottom:auto;translate:0 -50%} }
 @media (max-height:30rem){ .row-note{top:5rem} .row-pedal{width:80px;height:80px} .row-pedals{flex-direction:row-reverse} }
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"El Messiri";src:url("/fonts/el-messiri.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

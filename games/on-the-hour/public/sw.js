@@ -26,7 +26,7 @@ const PRECACHE = [
   '/art/works.webp',
   '/credits.html',
   '/family.css',
-  '/fonts/geist-var.woff2',
+  '/fonts/exo-2.woff2',
   '/fonts/instrument-serif-400.woff2',
   '/fonts/rubik-var.woff2',
   '/help.html',

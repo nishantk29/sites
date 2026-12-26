@@ -3,7 +3,7 @@
 :root{
   --f-accent:#E4603A;
   --f-on-accent:#17120F;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Exo 2","Rubik",system-ui,sans-serif;
   --f-bg:#E9EEF3;
   --f-ink:#1A2436;
   color-scheme:light;
@@ -106,3 +106,6 @@ html:has(.oh-play){overflow:hidden;overscroll-behavior:none}
 /* on a wide screen the card stands beside Bas and the clock he has reached, not over them */
 @media (min-width:64rem){.oh-card{left:76%}}
 @media (prefers-reduced-motion:reduce){.oh-title,.oh-sign,.oh-gain,.oh-stop img,.oh-switch i,.oh-switch i::after{transition:none}.oh-stop:not(:disabled):hover img{transform:none}}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Exo 2";src:url("/fonts/exo-2.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

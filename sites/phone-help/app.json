@@ -28,16 +28,34 @@
         ]
       },
       {
-        "name": "Noto Sans (typeface for all text, cut down to the letters the site needs)",
+        "name": "Atkinson Hyperlegible Next (typeface for text in the Latin alphabet, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/googlefonts/atkinson-hyperlegible-next",
+        "files": [
+          "public/fonts/atkinson-latin.woff2",
+          "public/fonts/atkinson-latin-more.woff2",
+          "public/fonts/atkinson-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/notofonts/latin-greek-cyrillic",
         "files": [
           "public/fonts/noto-latin.woff2",
+          "public/fonts/noto-latin-more.woff2",
+          "public/fonts/noto-cyrillic.woff2",
+          "public/fonts/noto-cyrillic-kk.woff2",
+          "public/fonts/noto-greek.woff2",
+          "public/fonts/noto-vietnamese.woff2",
+          "public/fonts/noto-schwa.woff2",
+          "public/fonts/names-ru.woff2",
+          "public/fonts/names-el.woff2",
           "public/fonts/noto-OFL.txt"
         ]
       },
       {
-        "name": "Noto Sans Arabic (typeface for all text in Arabic and Urdu, cut down to the letters the site needs)",
+        "name": "Noto Sans Arabic (typeface for all text in Arabic, Urdu and Persian, cut down to the letters the site needs)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/notofonts/arabic",
         "files": [
@@ -50,7 +68,17 @@
         ]
       },
       {
-        "name": "Noto Sans Devanagari (typeface for all text, cut down to the letters the site needs)",
+        "name": "Noto Sans Hebrew (typeface for all text in Hebrew, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/hebrew",
+        "files": [
+          "public/fonts/noto-hebrew.woff2",
+          "public/fonts/names-he.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Devanagari (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/notofonts/devanagari",
         "files": [
@@ -60,7 +88,7 @@
         ]
       },
       {
-        "name": "Noto Sans Malayalam (typeface for all text, cut down to the letters the site needs)",
+        "name": "Noto Sans Malayalam (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/notofonts/malayalam",
         "files": [
@@ -70,7 +98,7 @@
         ]
       },
       {
-        "name": "Noto Sans Gujarati (typeface for all text, cut down to the letters the site needs)",
+        "name": "Noto Sans Gujarati (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/notofonts/gujarati",
         "files": [
@@ -80,7 +108,7 @@
         ]
       },
       {
-        "name": "Noto Sans Bengali (typeface for all text, cut down to the letters the site needs)",
+        "name": "Noto Sans Bengali (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/notofonts/bengali",
         "files": [
@@ -90,7 +118,127 @@
         ]
       },
       {
-        "name": "Noto Sans Tamil (typeface for all text, cut down to the letters the site needs)",
+        "name": "Noto Sans Telugu (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/telugu",
+        "files": [
+          "public/fonts/noto-telugu.woff2",
+          "public/fonts/names-te.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Thai (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/thai",
+        "files": [
+          "public/fonts/noto-thai.woff2",
+          "public/fonts/names-th.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Ethiopic (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/ethiopic",
+        "files": [
+          "public/fonts/noto-ethiopic.woff2",
+          "public/fonts/names-am.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Myanmar (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/myanmar",
+        "files": [
+          "public/fonts/noto-myanmar.woff2",
+          "public/fonts/names-my.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Khmer (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/khmer",
+        "files": [
+          "public/fonts/noto-khmer.woff2",
+          "public/fonts/names-km.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Sinhala (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/sinhala",
+        "files": [
+          "public/fonts/noto-sinhala.woff2",
+          "public/fonts/names-si.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Lao (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/lao",
+        "files": [
+          "public/fonts/noto-lao.woff2",
+          "public/fonts/names-lo.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Georgian (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/georgian",
+        "files": [
+          "public/fonts/noto-georgian.woff2",
+          "public/fonts/names-ka.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Armenian (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/armenian",
+        "files": [
+          "public/fonts/noto-armenian.woff2",
+          "public/fonts/names-hy.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Kannada (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/kannada",
+        "files": [
+          "public/fonts/noto-kannada.woff2",
+          "public/fonts/names-kn.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Gurmukhi (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/gurmukhi",
+        "files": [
+          "public/fonts/noto-gurmukhi.woff2",
+          "public/fonts/names-pa.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Oriya (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/notofonts/oriya",
+        "files": [
+          "public/fonts/noto-oriya.woff2",
+          "public/fonts/names-or.woff2",
+          "public/fonts/noto-OFL.txt"
+        ]
+      },
+      {
+        "name": "Noto Sans Tamil (typeface for the other scripts, Vietnamese and Hausa, cut down to the letters the site needs)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/notofonts/tamil",
         "files": [

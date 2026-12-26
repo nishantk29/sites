@@ -1,6 +1,6 @@
 # Top Rung design
 
-Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Geist font here; run `npm run sync-kit` from the repo root. The look is the hub's **flat paper**: warm paper ground, ink type, 2px ink outlines, hard offset ink shadows with no blur, and one accent. `games/hub/DESIGN.md` is the reference; the clue tiles are the hub's boxes.
+Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family.css` or the Rubik font here; run `npm run sync-kit` from the repo root. The look is the hub's **flat paper**: warm paper ground, ink type, 2px ink outlines, hard offset ink shadows with no blur, and one accent. `games/hub/DESIGN.md` is the reference; the clue tiles are the hub's boxes.
 
 ## What this game sets
 
@@ -8,7 +8,7 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 | --- | --- |
 | `--f-accent` | `#4F6D8F` (violet; a fill only: tiles, the clue card, the player in control) |
 | `--f-on-accent` | `#FFFFFF` (7.4:1 on the accent) |
-| `--f-display-font` | `"Geist"` |
+| `--f-display-font` | `"Rubik"` |
 | `--f-bg` / `--f-ink` | light `#F4EFE6` / `#1B1A17`; dark `#171613` / `#F1EBDF`. Follows the phone, no toggle |
 
 Also set, as the hub does: `--f-line` (ink, for the outlined buttons), `--f-danger` (`#A4161A` light, `#FF8F88` dark, both 4.5:1 or better on paper), `--paper-2` (a raised panel) and `--muted` (7.7:1 light, 8.6:1 dark).
@@ -40,7 +40,7 @@ Tiles lift 2px on hover (hover-capable pointers) and press to .97 in 120ms. A ne
 
 ## Accessibility
 
-Text is 4.5:1 or better in light and dark (`test/design.test.js`). Taps are at least 44px. Focus rings are 3px ink. Status text is `role="status"`; errors are `role="alert"`. Every non-ASCII character is checked against Geist's glyphs. Names and clues are inserted as text, never HTML.
+Text is 4.5:1 or better in light and dark (`test/design.test.js`). Taps are at least 44px. Focus rings are 3px ink. Status text is `role="status"`; errors are `role="alert"`. Every non-ASCII character is checked against Rubik's glyphs. Names and clues are inserted as text, never HTML.
 
 ## Secrecy of the starter clues
 
@@ -55,3 +55,6 @@ Text is 4.5:1 or better in light and dark (`test/design.test.js`). Taps are at l
 
 Top Rung wears the games' table look (`public/table.css`, the kit's copy) in its own colour, a slate blue: a deep top and foot, a clear pale page by day and a dark one by night. The front picture (`public/art/table.webp`) is drawn by `games/hub/tools/art/table.mjs`. Panels have no outlines and buttons are filled.
 
+## Title face (2026-12-25)
+
+Titles use Titan One, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

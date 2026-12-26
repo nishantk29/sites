@@ -1,17 +1,18 @@
-# Midway: working notes (finished build, 2026-12-22)
+# Midway: working notes (first build 2026-12-22, second version 2026-12-25)
 
 ## State
 - Built and playable from start to finish; open on the home page (`ready` in `battles.mjs`).
-- `test/midway.test.mjs` checks the history; `test/e2e/play-midway.mjs` plays it in Chromium with every control.
-- `public/midway/still.jpg` is a screenshot of the scene at 3 s, shown where WebGL is missing. Take it again if the art changes.
-- Shots come closer than the visitor's usual limits, so `main.js` passes `closest` and `lowest` to the player.
+- How the pictures are built: `notes/midway.md`.
+- `test/midway.test.mjs` checks the history, `test/midway-stages.test.mjs` the pictures; `test/e2e/play-midway.mjs` plays it in Chromium with every control.
+- `public/midway/still.jpg` is the scene at 42 s, shown where WebGL is missing. Take it again if the art changes.
 - The admirals' names leave the tags of Akagi (10:46) and Yorktown (about 1:15 pm) when they changed ship.
 - Not checked: frame rate on a real phone, Safari.
 
 ## Decisions
 - Art: a shin-hanga colour woodblock print (Japanese landscape prints of the 1920s to 1940s), whose colours follow the
   real hour from before sunrise to night. The style belongs to the time, but this is not a print from the time.
-- One aircraft drawn is one aircraft. Minutes near 10:20 are stretched. Ships are enlarged and spread out.
+- One aircraft drawn is one aircraft, and ships, aircraft and people are at true size. Minutes near 10:20 are stretched. Only the glass
+  chart and the small chart enlarge the ships.
 - Japanese decks: only the dawn strike is ranged on deck. At 10:20 the strike planes are in the hangars.
 - Left out of the picture: Hornet's second strike, the later B-17 raids, Yorktown's scouts, Enterprise's fighters.
 

@@ -39,13 +39,31 @@ export const icon = (name, x, y, size, color = 'currentColor') => `<svg x="${x}"
 
 // --- Words on the glass ------------------------------------------------------------------------------------------------
 // ctx: { rtl, say(label) } — say() gives the phone maker's own word in the phone's language.
-// Arabic goes in as ordinary page text: Safari's engine sets SVG text letter by letter and jumbles it.
-const text = (s, x, y, size, { weight = 600, fill = 'var(--si)', anchor = 'start', rtl = false, max = 0 } = {}) => {
-  const est = [...s].length * size * 0.56;
+// Arabic, Hebrew, Burmese, Khmer and the Indian scripts go in as ordinary page text: Safari's engine sets SVG text letter by letter and jumbles
+// them (Kannada worst of all).
+export const joined = (s) => /[\u0590-\u06ff\u0900-\u0dff\u0e80-\u0eff\u1000-\u109f\u1780-\u17ff]/.test(s);
+export const wide = (s) => [...s].reduce((n, c) => n + (c > '\u2e7f' ? 1 : (c >= '\u10d0' && c <= '\u10ff') || (c >= '\u0531' && c <= '\u0587') ? 0.66 : 0.56), 0); // about how many letters' height a word takes across
+const lines = (s, max) => { // cut into two or three lines, as even as the words allow
+  const n = Math.min(3, Math.ceil((wide(s) * 13) / max));
+  for (let room = wide(s) / n; ; room += 0.5) {
+    const out = [];
+    for (const w of s.replace(/\/(?=\S{6})/g, '/ ').split(' ')) { // a long word may also break after a slash
+      const longer = `${out[out.length - 1]} ${w}`;
+      if (out.length && wide(longer) <= room) out[out.length - 1] = longer; else out.push(w);
+    }
+    if (out.length <= n) return out;
+  }
+};
+export const text = (s, x, y, size, { weight = 600, fill = 'var(--si)', anchor = 'start', rtl = false, max = 0, halo = false } = {}) => {
+  const est = wide(s) * size;
   const z = max && est > max ? Math.max(12, (size * max) / est) : size;
-  if (rtl || /[\u0600-\u06ff]/.test(s)) {
+  if (max && wide(s) * 12 > max && s.includes(' ') && !rtl && !joined(s)) { // too long even at the smallest size: more lines
+    const l = lines(s, max), z2 = Math.max(11, Math.min(15, size, max / Math.max(...l.map(wide)))), top = y - size * 0.1 - ((l.length - 1) / 2) * z2 * 1.24;
+    return `<text font-size="${z2.toFixed(1)}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${l.map((t, i) => `<tspan x="${x}" y="${(top + i * z2 * 1.24).toFixed(1)}">${esc(t)}</tspan>`).join(' ')}</text>`;
+  }
+  if (rtl || joined(s)) {
     const w = max || 220, left = anchor === 'middle' ? x - w / 2 : rtl ? x - w : x;
-    return `<foreignObject x="${left}" y="${y - z * 1.25}" width="${w}" height="${z * 1.9}"><div xmlns="http://www.w3.org/1999/xhtml" dir="rtl" style="font-size:${z.toFixed(1)}px;line-height:1.8;font-weight:${weight};color:${fill};${fill === '#fff' ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}white-space:nowrap;text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;
+    return `<foreignObject x="${left}" y="${y - z * 1.25}" width="${w}" height="${z * 1.9}"><div xmlns="http://www.w3.org/1999/xhtml" dir="${rtl || /[\u0590-\u06ff]/.test(s) ? 'rtl' : 'ltr'}" style="font-size:${z.toFixed(1)}px;line-height:1.8;font-weight:${weight};color:${fill};${halo ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}white-space:nowrap;text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;
   }
   return `<text x="${x}" y="${y}" font-size="${z.toFixed(1)}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
 };
@@ -72,7 +90,7 @@ export const screens = {
     if (app) { apps[4] = app; mark = app[0]; if (mark !== 'settings') apps.forEach((a, i) => { if (i !== 4 && a[0] === mark) apps[i] = ['settings', '#6d7480']; }); }
     const [gx, gy] = cell(Math.max(0, apps.findIndex(([n]) => n === mark)));
     return { svg: wallpaper(id) + status(ctx, true) + apps.map(([n, c], i) => { const [x, y] = cell(i); return `<g>${tile(ctx, n, x, y, 60, c)}${n === mark ? '' : `<rect x="${x + 12}" y="${y + 69}" width="36" height="7" rx="3.5" fill="#fff" opacity=".6"/>`}</g>`; }).join('')
-      + (mark ? text(ctx.say(app?.[2] || { phone: 'Phone' }[mark] || 'Settings'), gx + 30, gy + 80, 16, { anchor: 'middle', fill: '#fff', weight: 700, rtl: ctx.rtl, max: 92 }).replace('<text ', '<text stroke="#1c2440" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ') : ''), at: { settings: { x: gx + 46, y: gy + 38, ring: [gx + 30, gy + 40, 54, 62] }, app: { x: gx + 46, y: gy + 38, ring: [gx + 30, gy + 40, 54, 62] } } };
+      + (mark ? text(ctx.say(app?.[2] || { phone: 'Phone' }[mark] || 'Settings'), gx + 30, gy + 80, 16, { anchor: 'middle', fill: '#fff', weight: 700, rtl: ctx.rtl, max: 92, halo: true }).replace('<text ', '<text stroke="#1c2440" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ') : ''), at: { settings: { x: gx + 46, y: gy + 38, ring: [gx + 30, gy + 40, 54, 62] }, app: { x: gx + 46, y: gy + 38, ring: [gx + 30, gy + 40, 54, 62] } } };
   },
   // rows: ['Label', icon, colour] or null for a row that doesn't matter here (drawn as a quiet bar).
   list(ctx, { title, rows }) {

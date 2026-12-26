@@ -17,7 +17,7 @@ export function listFiles(pub = 'public') {
   return out.sort();
 }
 
-// Security headers on every page and file (src/worker.js sends the same set). frame-ancestors 'none': nothing frames the hub.
+// Security headers on every page and file (public/_headers sends the same set). frame-ancestors 'none': nothing frames the hub.
 export const SECURITY_HEADERS = {
   'strict-transport-security': 'max-age=31536000',
   'x-content-type-options': 'nosniff',
@@ -25,7 +25,7 @@ export const SECURITY_HEADERS = {
   'content-security-policy': "frame-ancestors 'none'",
 };
 
-// Same behaviour as src/worker.js: games.hatethespurs.com 301s to the hub; an unknown path answers /404.html with status 404; a throw answers /error.html with status 500.
+// games.hatethespurs.com 301s to the hub; an unknown path answers /404.html with status 404; a throw answers /error.html with status 500.
 // Found files carry a content-hash ETag; a matching If-None-Match answers 304 with no body. CSS and JS revalidate on every load (a deploy's markup, CSS and JS must arrive together). Fonts and icons keep the
 // 5 minute cache (their names are not content-versioned, so they are never "immutable"); the ETag makes the recheck cheap.
 export function workerCode(pub = 'public') {

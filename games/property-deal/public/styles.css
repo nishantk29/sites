@@ -3,7 +3,7 @@
 :root{
   --f-accent:#FF6B4A;
   --f-on-accent:#1B1A17;
-  --f-display-font:var(--f-ui-font);
+  --f-display-font:"Bowlby One","Rubik",system-ui,sans-serif;
   --f-bg:#FCEAE6;
   --f-ink:#3C1107;
   color-scheme:light;
@@ -307,3 +307,8 @@ body.f-std{--f-band:#561E10}
 /* Lines break where a person would pause: headings share their words out evenly, and no text ends on one word alone. */
 main :is(h1, h2, h3) { text-wrap: balance; }
 main :is(p, li) { text-wrap: pretty; }
+/* a small phone: the town on the curtain stays short, so the button under the last moves is on screen */
+@media (max-height:44rem) and (max-width:699px){.pd-curtain .pd-street--lead{max-height:18svh;overflow:hidden}.screen.pd-curtain{gap:var(--f-s2)}}
+
+/* The game's own title face; everything else is the kit's Rubik. */
+@font-face{font-family:"Bowlby One";src:url("/fonts/bowlby-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}

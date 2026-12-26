@@ -13,7 +13,7 @@ A reference book you search, built for a library far larger than today's (owner,
 - One filled button per page. Every download shows the exact file name it will save as, in mono, before the click.
 - The footer is the shared short one (Credits, Made by hatethespurs) in the same band.
 - Dark is a deep shade of the same yellow.
-- Type is the device's own: `system-ui` for text, `ui-monospace` for file names. No web font is loaded. Sizes come from the shared type scale.
+- Headings and the name are Jost 700, like an old instruction book. Everything else is Atkinson Hyperlegible Mono, which keeps 0 and O apart in model numbers. Both ship with the site in `public/fonts/`. Vietnamese and Hausa use the device's own fonts. Sizes come from the shared type scale.
 - Light and dark follow the device. The choice (Automatic, Light, Dark) is on `/settings`. No inline script: the Worker reads the family `theme` cookie and writes `data-theme` on `<html>`.
 - Motion: a button press, a row's hover tint, and the drawings. One drawing moves at a time: the front picture first, each device once as it comes into view, then any one that is pointed at or focused. Nothing loops. All of it stops under reduced motion.
 - One small script, `public/ink/play.js`, moves the drawings; every page is whole without it. Search is a GET form, the suggestions are a `<datalist>`, Settings is a POST form.

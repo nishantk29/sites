@@ -1,0 +1,1489 @@
+{
+ "phrases": {
+  "ring": [
+   "my foon lui nie",
+   "ek hoor nie as iemand bel nie",
+   "geen luitoon",
+   "die foon maak nie geluid nie",
+   "die foon is op stil",
+   "ek mis oproepe",
+   "die luitoon is te sag",
+   "hoe maak ek die foon harder",
+   "die foon vibreer net",
+   "foon se klank is weg",
+   "ek hoor nie my foon nie",
+   "die foon is te stil as hulle bel",
+   "ek hoor niks as my kinders bel nie"
+  ],
+  "text": [
+   "die letters is te klein",
+   "die skrif is te klein",
+   "maak die skrif groter",
+   "groter letters",
+   "ek kan nie die woorde lees nie",
+   "ek sien nie sonder bril nie",
+   "die lettertipe is klein",
+   "boodskappe se skrif is te klein",
+   "ek sukkel om te lees",
+   "sms se letters is te klein",
+   "ek kan nie die sms lees nie"
+  ],
+  "dark": [
+   "die skerm is donker",
+   "die skerm is te dof",
+   "maak die skerm helderder",
+   "ek sien niks in die son nie",
+   "helderheid",
+   "die skerm is amper swart",
+   "meer lig op die skerm",
+   "die skerm gee min lig",
+   "kan nie die skerm buite sien nie"
+  ],
+  "frozen": [
+   "die foon het gevries",
+   "die foon het vasgehaak",
+   "die foon reageer nie",
+   "die skerm werk nie",
+   "die foon wil nie aangaan nie",
+   "hoe herbegin ek my foon",
+   "niks gebeur as ek druk nie",
+   "die raakskerm werk nie",
+   "die foon sit vas",
+   "foon is dood",
+   "die foon hang en doen niks"
+  ],
+  "battery": [
+   "die battery loop pap",
+   "die battery is gou pap",
+   "my foon se battery hou nie",
+   "die krag is gou op",
+   "ek laai die foon die hele dag",
+   "battery spaar",
+   "die battery is swak",
+   "my foon gaan gou dood",
+   "batterylewe",
+   "die battery sak vinnig",
+   "die battery val na twintig persent",
+   "krag hou net 'n paar uur"
+  ],
+  "charge": [
+   "die foon laai nie",
+   "die laaier werk nie",
+   "die kabel werk nie",
+   "ek prop dit in maar dit laai nie",
+   "dit laai baie stadig",
+   "die laaigaatjie is stukkend",
+   "die foon vat nie krag nie",
+   "heelnag gelaai en nog pap",
+   "laaier word nie herken nie"
+  ],
+  "storage": [
+   "die foon is vol",
+   "geen plek op die foon nie",
+   "berging vol",
+   "maak plek",
+   "geheue vol",
+   "ek kan niks aflaai nie want daar is nie plek nie",
+   "te min spasie",
+   "maak spasie oop",
+   "ek kan nie foto's neem nie dit is vol"
+  ],
+  "slow": [
+   "my foon is stadig",
+   "die foon het stadig geword",
+   "alles maak stadig oop",
+   "maak my foon vinniger",
+   "die foon sukkel",
+   "die foon sloer",
+   "die foon vat ewig",
+   "apps vat lank",
+   "my foon hang heeltyd",
+   "alles vat te lank",
+   "dit neem lank om iets oop te maak"
+  ],
+  "wifi": [
+   "die wifi werk nie",
+   "ek kan nie aan die wifi koppel nie",
+   "wifi wagwoord",
+   "geen wifi by die huis nie",
+   "die wifi val af",
+   "die router werk nie",
+   "die foon sien nie die wifi nie",
+   "wifi sê wagwoord verkeerd",
+   "hoe koppel ek aan wifi"
+  ],
+  "data": [
+   "geen internet buite nie",
+   "mobiele data werk nie",
+   "die internet werk nie",
+   "geen internet",
+   "hoe sit ek data aan",
+   "ek het nie internet in die dorp nie",
+   "webblaaie maak nie oop nie",
+   "die internet is weg",
+   "data aanskakel",
+   "my data is aan maar niks werk nie",
+   "geen webblad laai buite die huis nie"
+  ],
+  "hot": [
+   "die foon word warm",
+   "die foon is baie warm",
+   "die foon word warm as hy laai",
+   "die battery word warm",
+   "die foon brand my hand amper",
+   "hoe koel ek die foon af",
+   "foon oorverhit",
+   "foon is vuurwarm",
+   "warm terwyl ek speletjies speel",
+   "warm as ek video's kyk"
+  ],
+  "sleep": [
+   "die skerm gaan te gou af",
+   "die skerm gaan vanself af",
+   "die skerm word swart terwyl ek lees",
+   "hou die skerm aan",
+   "skerm bly nie aan nie",
+   "die skerm slaap te gou",
+   "langer skermtyd voor hy afgaan",
+   "die skerm gaan heeltyd dood",
+   "die skerm moet langer aanbly"
+  ],
+  "torch": [
+   "sit die flits aan",
+   "sit die flits af",
+   "waar is die flits",
+   "die foon se lig",
+   "flitslig",
+   "die liggie wil nie afgaan nie",
+   "ek het lig nodig in die donker",
+   "toorts",
+   "hoe gebruik ek die flitslig",
+   "die flits bly aan",
+   "die lig bly aan agter op die foon"
+  ],
+  "ear": [
+   "my oorfone koppel nie",
+   "bluetooth werk nie",
+   "koppel bluetooth oorfone",
+   "geen klank in my oorfone nie",
+   "airpods koppel",
+   "draadlose oorfone",
+   "bluetooth luidspreker koppel",
+   "die foon kry nie my oorfone nie",
+   "oorfone verbind"
+  ],
+  "language": [
+   "verander die taal",
+   "die foon is in engels",
+   "ek wil dit in afrikaans hê",
+   "die foon is in die verkeerde taal",
+   "die taal het verander",
+   "foon in chinees",
+   "sit die foon op afrikaans",
+   "kieslys in ander taal"
+  ],
+  "update": [
+   "die foon vra om op te dateer",
+   "opdatering",
+   "sagteware opdatering",
+   "moet ek opdateer",
+   "android opdatering",
+   "nuwe weergawe van die stelsel",
+   "ios opdatering",
+   "die opdatering sit vas",
+   "foon opdateer"
+  ],
+  "block": [
+   "blokkeer 'n nommer",
+   "iemand bel my heeltyd",
+   "hoe keer ek dat hierdie nommer bel",
+   "iemand pla my",
+   "stop oproepe van een mens",
+   "sit nommer op swartlys",
+   "ek wil nie hê hy moet my bel nie",
+   "blok nommer",
+   "hou hierdie nommer weg",
+   "hierdie nommer moenie my bel nie"
+  ],
+  "scam": [
+   "iemand vra my kode",
+   "die bank vra my pin",
+   "hulle wil die otp hê",
+   "iemand sê hy is van die bank",
+   "moet ek die kode gee",
+   "polisie bel en vra geld",
+   "hulle vra my kaartnommer",
+   "bedrieër bel my",
+   "kode per sms gekry en iemand vra dit",
+   "iemand sê hy is van die polisie en vra my kaart",
+   "vra my bankkaart se besonderhede oor die foon"
+  ],
+  "link": [
+   "'n sms met 'n skakel",
+   "moet ek op die skakel klik",
+   "pakkie sms",
+   "vreemde skakel",
+   "ek het op die skakel geklik",
+   "boodskap oor 'n boete",
+   "poskantoor sms",
+   "link in 'n boodskap",
+   "is hierdie skakel veilig"
+  ],
+  "details": [
+   "hou my bankbesonderhede veilig",
+   "moet ek my kaartnommer gee",
+   "foto van my kaart stuur",
+   "foto van my id stuur",
+   "die drie syfers agterop",
+   "is dit veilig om my rekeningnommer te gee",
+   "beskerm my bankrekening"
+  ],
+  "password": [
+   "'n goeie wagwoord",
+   "sterk wagwoord",
+   "hoe maak ek 'n wagwoord",
+   "dieselfde wagwoord oral",
+   "wagwoord wat ek kan onthou",
+   "nuwe wagwoord kies",
+   "verander my wagwoord",
+   "veilige wagwoord"
+  ],
+  "lost": [
+   "ek het my foon verloor",
+   "my foon is weg",
+   "my foon is gesteel",
+   "waar is my foon",
+   "vind my foon",
+   "ek kan nie my foon kry nie",
+   "ek het my foon vergeet in die winkel",
+   "verlore foon opspoor",
+   "iemand het my foon gevat",
+   "foon agtergelaat in 'n bus",
+   "foon het in die huis weggeraak",
+   "ek soek my foon oral in die huis"
+  ],
+  "vpn": [
+   "wat is 'n vpn",
+   "gratis vpn",
+   "is 'n vpn veilig",
+   "het ek 'n vpn nodig",
+   "moet ek 'n vpn aflaai",
+   "is vpn wettig",
+   "vpn gebruik"
+  ],
+  "ai": [
+   "wat is ki",
+   "wat is kunsmatige intelligensie",
+   "wat is gemini",
+   "wat doen chatgpt",
+   "ki app",
+   "wat kan ki doen",
+   "wat is ai",
+   "verduidelik kunsmatige intelligensie"
+  ],
+  "talk": [
+   "praat met ki",
+   "praat met chatgpt",
+   "gesels met gemini",
+   "ki met my stem vra",
+   "stemmodus",
+   "praat in plaas van tik met ki",
+   "chatgpt mikrofoon"
+  ],
+  "email": [
+   "kry 'n e-posadres",
+   "maak gmail oop",
+   "ek het nie e-pos nie",
+   "nuwe e-pos maak",
+   "e-pos rekening",
+   "gmail rekening skep",
+   "gratis e-pos",
+   "yahoo adres",
+   "nuwe e-posbus",
+   "my eie posbus kry"
+  ],
+  "photosback": [
+   "kry uitgevee foto's terug",
+   "ek het foto's per ongeluk uitgevee",
+   "my foto's is weg",
+   "herstel foto's",
+   "verlore foto's",
+   "foto's het verdwyn",
+   "galery is leeg",
+   "bring uitgevee foto terug",
+   "uitgevee prent herstel"
+  ],
+  "missing": [
+   "'n app is weg",
+   "ek kan nie die app kry nie",
+   "whatsapp is van my skerm af",
+   "die ikoon is weg",
+   "waar is my app",
+   "app het verdwyn",
+   "program weg van tuisskerm",
+   "whatsapp se ikoon is weg",
+   "die prentjie van die app is weg"
+  ],
+  "getapp": [
+   "laai 'n app af",
+   "installeer 'n app",
+   "nuwe app kry",
+   "app van play store",
+   "hoe kry ek 'n app",
+   "speletjie aflaai",
+   "bank app aflaai",
+   "program installeer",
+   "sit 'n app op my foon",
+   "die bank se app kry"
+  ],
+  "wet": [
+   "my foon het in water geval",
+   "my foon is nat",
+   "water in die foon",
+   "foon in die toilet geval",
+   "foon het nat gereën",
+   "foon in die swembad",
+   "koffie op my foon gemors",
+   "foon droogmaak"
+  ],
+  "ai_cook": [
+   "wat moet ek kook",
+   "resep",
+   "maklike kos",
+   "aandete idees",
+   "kook met wat ek het",
+   "wat eet ons vanaand",
+   "kos maak met ki"
+  ],
+  "bigger": [
+   "maak alles groter",
+   "die ikone is klein",
+   "groter ikone",
+   "maklike modus",
+   "alles op die skerm is te klein",
+   "foon vir ou mense",
+   "knoppies te klein"
+  ],
+  "nightlight": [
+   "die skerm maak my oë seer",
+   "my oë is moeg in die nag",
+   "blou lig",
+   "naglig",
+   "te helder in die nag",
+   "oogbeskerming",
+   "skerm geel maak in die nag"
+  ],
+  "darkmode": [
+   "wit skrif op swart",
+   "donker modus",
+   "donker tema",
+   "swart skerm",
+   "swart agtergrond",
+   "donkermodus afsit",
+   "dark mode",
+   "donker agtergrond en ligte letters"
+  ],
+  "magnify": [
+   "zoem in",
+   "vergroot die skerm met vingers",
+   "die skerm is ingezoem",
+   "vergrootglas",
+   "skerm te groot en wil nie kleiner nie",
+   "maak een deel groter",
+   "inzoem",
+   "maak prent groter met twee vingers",
+   "met my vingers vergroot"
+  ],
+  "readme": [
+   "lees vir my",
+   "die foon moet hardop lees",
+   "lees my boodskappe voor",
+   "ek wil luister nie lees nie",
+   "skermleser",
+   "laat die foon voorlees",
+   "lees teks hardop",
+   "foon lees my boodskappe hardop vir my",
+   "laat hy my sms voorlees"
+  ],
+  "talking": [
+   "die foon praat heeltyd",
+   "die foon lees alles hardop",
+   "skakel talkback af",
+   "skakel voiceover af",
+   "'n stem lees alles",
+   "hoe kry ek die stem stil",
+   "foon praat vanself"
+  ],
+  "captions": [
+   "wys woorde as mense praat",
+   "onderskrifte vir alles",
+   "ek is doof",
+   "ek hoor swak wys woorde",
+   "outomatiese onderskrifte",
+   "gehoorgestremd",
+   "skryf wat hulle sê in video"
+  ],
+  "rotate": [
+   "die skerm draai",
+   "die skerm bly skuins",
+   "stop die skerm draai",
+   "skerm sit dwars",
+   "die skerm draai nie",
+   "sluit skermrotasie",
+   "prent draai om"
+  ],
+  "wallpaper": [
+   "verander agtergrond",
+   "foto op my skerm sit",
+   "muurpapier",
+   "familiefoto as agtergrond",
+   "agtergrondprent",
+   "ander prent agter apps",
+   "foto agter die ikone sit"
+  ],
+  "ringtone": [
+   "verander luitoon",
+   "ander luitoon",
+   "liedjie as luitoon",
+   "ek hou nie van my luitoon nie",
+   "eie luitoon",
+   "nuwe luiklank"
+  ],
+  "speaker": [
+   "ek hoor nie die beller nie",
+   "mense klink sag op die foon",
+   "luidspreker aan",
+   "oproep is te sag",
+   "ek hoor niks as ek bel nie",
+   "harder in oproep",
+   "speaker phone"
+  ],
+  "novideo": [
+   "video het geen klank nie",
+   "geen klank op youtube",
+   "video is stil",
+   "video speel maar ek hoor niks",
+   "klank van video weg",
+   "films sonder klank"
+  ],
+  "quiet": [
+   "stil in die nag",
+   "moenie steur nie",
+   "foon moet snags stil wees",
+   "foon maak my wakker",
+   "geen oproepe in die nag",
+   "stilmodus vir slaap",
+   "foon stil as ek slaap"
+  ],
+  "appquiet": [
+   "te veel kennisgewings",
+   "sit kennisgewings af",
+   "app stuur heeltyd kennisgewings",
+   "kennisgewings pla my",
+   "stop kennisgewings",
+   "speletjie kennisgewings"
+  ],
+  "unknown": [
+   "onbekende nommers bel",
+   "vreemdes bel my",
+   "verkoopsoproepe",
+   "strooioproepe",
+   "spam oproepe",
+   "ek ken nie die nommer nie",
+   "versteekte nommer",
+   "telefoonbemarkers"
+  ],
+  "contact": [
+   "stoor 'n nommer",
+   "nuwe kontak",
+   "voeg kontak by",
+   "my dogter se nommer stoor",
+   "telefoonboek",
+   "skryf nommer in foon",
+   "kontakte byvoeg"
+  ],
+  "alarm": [
+   "stel wekker",
+   "maak my wakker",
+   "wekker vir môreoggend",
+   "herinner my aan pille",
+   "wekker lui nie",
+   "oggend opstaan",
+   "alarm stel"
+  ],
+  "emergencycall": [
+   "sos knoppie",
+   "bel vinnig hulp",
+   "noodoproep",
+   "bel polisie vinnig",
+   "noodnommer van geslote foon",
+   "nood sos",
+   "paniekknoppie"
+  ],
+  "sosinfo": [
+   "my mediese inligting",
+   "bloedgroep op foon",
+   "noodkontak",
+   "allergieë op my foon",
+   "siektes op die sluitskerm",
+   "familie se nommer op geslote foon",
+   "bloedgroep op die sluitskerm"
+  ],
+  "badapp": [
+   "app maak nie oop nie",
+   "app maak vanself toe",
+   "app werk nie",
+   "app vries",
+   "app gee fout",
+   "speletjie wil nie oopmaak nie",
+   "youtube werk nie"
+  ],
+  "clock": [
+   "die tyd is verkeerd",
+   "horlosie verkeerd",
+   "datum verkeerd",
+   "stel die tyd reg",
+   "tydsone",
+   "foon wys verkeerde uur",
+   "horlosie loop agter"
+  ],
+  "popups": [
+   "advertensies spring op",
+   "te veel advertensies",
+   "stop advertensies",
+   "advertensies op my skerm",
+   "blokkeer advertensies",
+   "reklame op die foon",
+   "virus advertensie"
+  ],
+  "newphone": [
+   "skuif na nuwe foon",
+   "alles na nuwe foon oordra",
+   "kontakte na nuwe foon",
+   "ek het 'n nuwe foon",
+   "van ou na nuwe foon",
+   "android na iphone",
+   "data oordra",
+   "ek het 'n ander foon gekoop",
+   "my goed na die nuwe foon bring"
+  ],
+  "nosim": [
+   "geen sim",
+   "sim kaart nie gevind nie",
+   "foon sien nie die sim nie",
+   "ongeldige sim",
+   "sim werk nie",
+   "simkaart fout"
+  ],
+  "datause": [
+   "my data raak gou op",
+   "data klaar",
+   "data spaar",
+   "wat gebruik my data",
+   "te veel data",
+   "databundel is op",
+   "minder data gebruik"
+  ],
+  "hotspot": [
+   "deel my internet",
+   "hotspot aansit",
+   "internet na laptop",
+   "internet vir ander foon gee",
+   "warmkol",
+   "foon as modem"
+  ],
+  "roaming": [
+   "internet in die buiteland",
+   "swerwing",
+   "oorsee internet",
+   "foon in ander land",
+   "roaming aansit",
+   "data op vakansie oorsee",
+   "ek reis na 'n ander land, werk my foon",
+   "data in 'n ander land"
+  ],
+  "wificall": [
+   "swak sein by die huis",
+   "geen sein in die huis",
+   "wifi oproepe",
+   "oproepe val af by die huis",
+   "sein is swak binne",
+   "geen ontvangs in my kamer"
+  ],
+  "location": [
+   "sit ligging aan",
+   "sit gps aan",
+   "sit ligging af",
+   "kaart weet nie waar ek is nie",
+   "taxi kry my nie",
+   "ligging werk nie",
+   "wie sien waar ek is"
+  ],
+  "map_go": [
+   "wys my die pad",
+   "hoe kom ek daar",
+   "aanwysings na 'n plek",
+   "ek het verdwaal",
+   "google maps gebruik",
+   "pad huis toe",
+   "watter bus na die dorp",
+   "navigasie"
+  ],
+  "map_off": [
+   "kaart sonder internet",
+   "laai kaart af",
+   "vanlyn kaart",
+   "kaart op die plaas sonder sein",
+   "kaart werk nie sonder data",
+   "kaart stoor"
+  ],
+  "photosave": [
+   "rugsteun my foto's",
+   "hou my foto's veilig",
+   "foto's in die wolk",
+   "google photos rugsteun",
+   "bang om foto's te verloor",
+   "icloud foto's",
+   "stoor foto's veilig"
+  ],
+  "photosdel": [
+   "vee foto's uit",
+   "baie foto's uitvee",
+   "ou foto's verwyder",
+   "te veel foto's",
+   "video's uitvee",
+   "maak galery skoon"
+  ],
+  "sendphoto": [
+   "stuur 'n foto",
+   "foto vir my dogter stuur",
+   "deel 'n foto",
+   "hoe stuur ek 'n foto",
+   "prent stuur",
+   "video stuur"
+  ],
+  "screenshot": [
+   "skermskoot",
+   "foto van my skerm",
+   "prent van die skerm stoor",
+   "screenshot neem",
+   "skerm afneem",
+   "hoe neem ek 'n skermskoot"
+  ],
+  "delapp": [
+   "verwyder 'n app",
+   "vee app uit",
+   "deïnstalleer",
+   "speletjie verwyder",
+   "ou app verwyder",
+   "app wil nie weggaan nie",
+   "app wat ek nie gebruik nie",
+   "haal app van foon af",
+   "speletjie van die foon af haal"
+  ],
+  "appupdate": [
+   "dateer apps op",
+   "app is te oud",
+   "opdateer whatsapp",
+   "app vra opdatering",
+   "alle apps opdateer",
+   "bank app wil opdateer"
+  ],
+  "download": [
+   "waar is my lêer",
+   "afgelaaide lêer",
+   "ek kan nie die pdf kry nie",
+   "waar is my aflaaie",
+   "dokument wat ek gestoor het",
+   "lêer soek"
+  ],
+  "yt_find": [
+   "soek video op youtube",
+   "praat om video te soek",
+   "youtube soek met stem",
+   "kerkmusiek op youtube",
+   "liedjie op youtube kry",
+   "video soek"
+  ],
+  "yt_caps": [
+   "youtube onderskrifte",
+   "woorde onder video",
+   "sit onderskrifte aan",
+   "onderskrifte af",
+   "video met teks",
+   "lees wat hulle sê op youtube"
+  ],
+  "keyboard": [
+   "afrikaanse sleutelbord",
+   "verander sleutelbord taal",
+   "voeg sleutelbord by",
+   "tik in afrikaans",
+   "sleutelbord is in engels",
+   "kappie en deelteken tik",
+   "waar is die ë"
+  ],
+  "dictate": [
+   "praat en foon skryf",
+   "dikteer",
+   "stem na teks",
+   "ek wil praat nie tik nie",
+   "tik met my stem",
+   "mikrofoon op sleutelbord",
+   "boodskap inpraat",
+   "tik is moeilik vir my",
+   "ek praat en hy skryf"
+  ],
+  "qr": [
+   "qr kode",
+   "skandeer kode",
+   "vierkantige kode",
+   "lees qr kode",
+   "kode met kamera",
+   "qr werk nie",
+   "spyskaart kode"
+  ],
+  "translate": [
+   "vertaal met kamera",
+   "vertaal 'n bord",
+   "vertaal spyskaart",
+   "vreemde taal lees",
+   "vertaal etiket",
+   "wat staan hier in ander taal"
+  ],
+  "gm_attach": [
+   "foto per e-pos stuur",
+   "heg foto aan",
+   "heg lêer aan",
+   "dokument per e-pos",
+   "pdf e-pos",
+   "aanhangsel"
+  ],
+  "gm_junk": [
+   "te veel e-posse",
+   "gemorspos",
+   "strooipos",
+   "reklame e-pos",
+   "teken uit van e-posse",
+   "e-pos vol reklame",
+   "spam e-pos"
+  ],
+  "gm_forgot": [
+   "google wagwoord vergeet",
+   "gmail wagwoord vergeet",
+   "kan nie by gmail inkom",
+   "herstel gmail wagwoord",
+   "google rekening gesluit",
+   "onthou nie google wagwoord"
+  ],
+  "gm_who": [
+   "wie is in my google rekening",
+   "iemand anders in my gmail",
+   "google toestelle",
+   "teken uit op ander toestel google",
+   "iemand lees my e-pos",
+   "vreemde toestel in google rekening"
+  ],
+  "gm_full": [
+   "google berging vol",
+   "gmail vol",
+   "google drive vol",
+   "ek kry nie e-pos nie want dit is vol",
+   "15 gb vol",
+   "posbus vol"
+  ],
+  "upi_pay": [
+   "betaal met upi",
+   "wat is upi",
+   "google pay indië",
+   "phonepe",
+   "upi in winkel",
+   "paytm"
+  ],
+  "upi_wrong": [
+   "geld na verkeerde mens gestuur",
+   "geld in verkeerde rekening",
+   "verkeerde betaling",
+   "geld terugkry verkeerde betaling",
+   "per ongeluk geld oorbetaal",
+   "verkeerde rekeningnommer ingetik"
+  ],
+  "digilocker": [
+   "digilocker",
+   "hoe werk digilocker",
+   "indiese dokumente op foon",
+   "aadhaar op foon",
+   "rybewys in digilocker"
+  ],
+  "uaepass": [
+   "uae pass",
+   "uae pass rekening",
+   "uae pass oopmaak",
+   "uae pass registreer",
+   "emirates id uae pass"
+  ],
+  "wa_get": [
+   "kry whatsapp",
+   "laai whatsapp af",
+   "begin met whatsapp",
+   "whatsapp installeer",
+   "whatsapp rekening maak",
+   "ek wil whatsapp hê"
+  ],
+  "wa_call": [
+   "video oproep",
+   "whatsapp video oproep",
+   "my kleinkinders sien op video",
+   "bel met whatsapp",
+   "sien mekaar terwyl ons praat",
+   "videobel"
+  ],
+  "wa_voice": [
+   "stemboodskap",
+   "stuur my stem",
+   "voice note",
+   "stemnota",
+   "whatsapp stem opneem",
+   "hoe stuur ek 'n stemnota"
+  ],
+  "wa_photo": [
+   "foto op whatsapp stuur",
+   "dokument op whatsapp",
+   "pdf op whatsapp",
+   "lêer met whatsapp stuur",
+   "prent whatsapp"
+  ],
+  "wa_place": [
+   "stuur my ligging",
+   "deel ligging whatsapp",
+   "wys waar ek is",
+   "lewendige ligging",
+   "my familie moet sien waar ek is",
+   "location stuur"
+  ],
+  "wa_block": [
+   "blokkeer op whatsapp",
+   "iemand op whatsapp blok",
+   "vreemde mens skryf op whatsapp",
+   "stop whatsapp boodskappe van iemand",
+   "whatsapp kontak blokkeer"
+  ],
+  "wa_group": [
+   "verlaat whatsapp groep",
+   "uit groep gaan",
+   "hulle voeg my by groepe",
+   "wie kan my by groepe sit",
+   "te veel whatsapp groepe",
+   "groep los"
+  ],
+  "wa_delete": [
+   "vee boodskap uit wat ek gestuur het",
+   "verkeerde boodskap gestuur",
+   "vat boodskap terug",
+   "whatsapp vir almal uitvee",
+   "boodskap na verkeerde mens",
+   "ongedaan maak boodskap"
+  ],
+  "wa_move": [
+   "whatsapp na nuwe foon",
+   "kletse skuif",
+   "whatsapp boodskappe op nuwe foon",
+   "whatsapp geskiedenis oordra",
+   "moenie whatsapp kletse verloor nie nuwe foon",
+   "ek kry 'n nuwe foon wat van whatsapp",
+   "hou my whatsapp op die nuwe foon"
+  ],
+  "wa_pin": [
+   "beskerm whatsapp",
+   "sluit whatsapp",
+   "whatsapp wagwoord",
+   "whatsapp tweestap",
+   "whatsapp veiliger maak",
+   "keer dat whatsapp gesteel word"
+  ],
+  "wa_linked": [
+   "iemand lees my whatsapp",
+   "whatsapp web nog oop",
+   "wie gebruik my whatsapp",
+   "gekoppelde toestelle whatsapp",
+   "my man lees my whatsapp",
+   "whatsapp op ander rekenaar",
+   "lees iemand anders my whatsapp",
+   "kyk iemand saam op my whatsapp"
+  ],
+  "wa_stolen": [
+   "my whatsapp is gesteel",
+   "whatsapp gekaap",
+   "whatsapp gehack",
+   "iemand gebruik my whatsapp",
+   "iemand vra geld in my naam op whatsapp",
+   "ek is uit whatsapp gegooi"
+  ],
+  "setpin": [
+   "sit slot op foon",
+   "skermslot",
+   "pin op my foon",
+   "wagwoord op foon sit",
+   "niemand moet my foon oopmaak nie",
+   "sluit my foon",
+   "foon moet pin vra as iemand hom oopmaak"
+  ],
+  "finger": [
+   "vingerafdruk",
+   "oopmaak met gesig",
+   "face id",
+   "vingerafdruk werk nie",
+   "gesigherkenning",
+   "oopsluit met vinger",
+   "foon ken nie my gesig nie"
+  ],
+  "findset": [
+   "stel vind my foon op",
+   "voorberei as foon gesteel word",
+   "find hub aansit",
+   "vind my iphone aansit",
+   "vooraf stel as ek foon verloor",
+   "foon opspoorbaar maak",
+   "vooraf regmaak sodat ek 'n gesteelde foon kan vind"
+  ],
+  "spying": [
+   "wie gebruik my kamera",
+   "apps hou my dop",
+   "luister iemand",
+   "app toestemmings",
+   "mikrofoon toestemming",
+   "spioen op my foon",
+   "iemand dophou deur foon"
+  ],
+  "history": [
+   "vee geskiedenis uit",
+   "webblaaie wat ek gekyk het uitvee",
+   "chrome geskiedenis",
+   "safari geskiedenis",
+   "soektogte uitvee",
+   "niemand moet sien wat ek gekyk het nie",
+   "vee uit wat ek op die internet gesoek het",
+   "webwerwe wat ek besoek het verwyder"
+  ],
+  "sc_money": [
+   "my geld is gesteel",
+   "geld is uit my rekening",
+   "ek is bedrieg en geld is weg",
+   "bankrekening leeggemaak",
+   "geld van my kaart af",
+   "ek het geld vir 'n bedrieër gestuur",
+   "onbekende aftrekking"
+  ],
+  "sc_voice": [
+   "my kind bel van ander nommer en vra geld",
+   "my seun was in ongeluk en hulle vra geld",
+   "nagemaakte stem",
+   "kleinkind in tronk stuur geld",
+   "familie bel dringend geld nodig"
+  ],
+  "sc_arrest": [
+   "polisie video oproep",
+   "hulle sê ek word gearresteer",
+   "digitale arrestasie",
+   "aanklaer bel my",
+   "hulle sê daar is 'n saak teen my",
+   "polisie wil geld hê op video"
+  ],
+  "sc_remote": [
+   "hulle vra ek moet app installeer",
+   "anydesk",
+   "teamviewer",
+   "hulle wil my skerm sien",
+   "beller wil in my foon inkom",
+   "tegnikus vra afstandbeheer"
+  ],
+  "sc_care": [
+   "vals hulplyn",
+   "vals kliëntediens",
+   "nommer op google was vals",
+   "is hierdie banknommer eg",
+   "hulplyn vra my kode",
+   "regte nommer van die bank"
+  ],
+  "sc_job": [
+   "werk van die huis af",
+   "maklike geld verdien",
+   "betaal eers vir werk",
+   "werksaanbod op telegram",
+   "geld vir likes",
+   "is hierdie werk eg",
+   "vals werk"
+  ],
+  "sc_loan": [
+   "lening app dreig",
+   "skuld dreigemente",
+   "hulle dreig oor lening",
+   "leningshaai",
+   "hulle skryf vir my kontakte oor skuld",
+   "geldlener pla my"
+  ],
+  "sc_prize": [
+   "ek het 'n prys gewen",
+   "lotery gewen boodskap",
+   "jy het geld gewen",
+   "geskenk gewen",
+   "betaal om prys te kry",
+   "kompetisie gewen"
+  ],
+  "sc_file": [
+   "troukaartjie lêer",
+   "apk lêer",
+   "snaakse lêer van vriend",
+   "moet ek die lêer oopmaak",
+   "uitnodiging wil installeer",
+   "rekening as lêer"
+  ],
+  "sc_sim": [
+   "skielik geen sein",
+   "my nommer werk nie meer nie",
+   "iemand het my sim oorgeneem",
+   "sim ruil bedrog",
+   "sim swap",
+   "my sim is skielik dood"
+  ],
+  "sc_photo": [
+   "dreig met my foto's",
+   "afpersing",
+   "hy gaan my naakfoto's deel",
+   "iemand chanteer my",
+   "dreig om video te deel",
+   "privaat foto's op internet"
+  ],
+  "sc_shop": [
+   "is hierdie winkel eg",
+   "aanlyn winkel vals",
+   "ek het betaal en niks gekry nie",
+   "veilig om aanlyn te koop",
+   "winkel het my bedrieg",
+   "webwerf vals"
+  ],
+  "sc_invest": [
+   "verdubbel my geld",
+   "crypto belegging",
+   "belegging app laat my nie geld uithaal nie",
+   "gewaarborgde wins",
+   "bitcoin belegging",
+   "vinnig ryk word"
+  ],
+  "sc_dial": [
+   "skakel 401",
+   "hulle vra ek moet 'n kode skakel",
+   "oproepe word aangestuur",
+   "oproepaanstuur",
+   "ster en hekkie nommer skakel",
+   "my oproepe gaan na iemand anders"
+  ],
+  "sc_hacked": [
+   "facebook gehack",
+   "instagram gesteel",
+   "kan nie by facebook inkom",
+   "iemand skryf in my naam op facebook",
+   "my facebook is gekaap",
+   "tiktok rekening gesteel"
+  ],
+  "sc_kids": [
+   "foon vir my kind",
+   "ouerkontrole",
+   "kind te veel op foon",
+   "slegte webwerwe vir kinders keer",
+   "skermtyd vir kind",
+   "kind se foon beskerm",
+   "kind moenie lelike goed op internet sien nie"
+  ],
+  "ai_which": [
+   "watter ki app",
+   "chatgpt of gemini",
+   "beste ki",
+   "maklikste ki",
+   "gratis ki",
+   "watter een moet ek kies chatgpt"
+  ],
+  "ai_real": [
+   "regte chatgpt",
+   "vals chatgpt",
+   "waar laai ek chatgpt af",
+   "is hierdie chatgpt eg",
+   "amptelike ki app",
+   "chatgpt aflaai"
+  ],
+  "ai_signin": [
+   "meld aan by chatgpt",
+   "chatgpt rekening",
+   "gemini aanmeld",
+   "registreer by ki",
+   "kan nie by chatgpt inkom",
+   "ki vra rekening"
+  ],
+  "ai_ask": [
+   "hoe vra ek ki",
+   "chatgpt verstaan my nie",
+   "wat skryf ek vir chatgpt",
+   "goeie vraag vra",
+   "beter antwoorde van ki"
+  ],
+  "ai_letter": [
+   "verduidelik brief",
+   "ek verstaan nie die brief nie",
+   "brief van die munisipaliteit",
+   "amptelike brief",
+   "brief van die hof",
+   "wat staan in hierdie brief"
+  ],
+  "ai_translate": [
+   "praat met iemand in ander taal",
+   "vertaal gesprek",
+   "tolk",
+   "hy praat nie afrikaans nie",
+   "vertaal terwyl ons praat",
+   "toeris verstaan my nie",
+   "die buurvrou praat 'n ander taal"
+  ],
+  "ai_write": [
+   "help my boodskap skryf",
+   "verjaarsdagboodskap",
+   "dankie boodskap",
+   "skryf brief vir my",
+   "simpatie boodskap",
+   "mooi woorde skryf"
+  ],
+  "ai_health": [
+   "vrae vir dokter",
+   "dokter besoek voorberei",
+   "my knie is seer",
+   "wat beteken my bloedtoets",
+   "ki oor gesondheid vra",
+   "kopseer wat doen ek"
+  ],
+  "ai_medicine": [
+   "lees medisyne etiket",
+   "waarvoor is hierdie pil",
+   "medisyne verval",
+   "klein skrif op pilhouer",
+   "hoe drink ek hierdie medisyne",
+   "voubiljet lees",
+   "die letters op die pille se bottel is te klein"
+  ],
+  "ai_english": [
+   "leer engels",
+   "oefen engels",
+   "engels praat",
+   "leer my engels",
+   "engelse les",
+   "beter engels"
+  ],
+  "ai_form": [
+   "vul vorm in",
+   "ek verstaan nie die vorm nie",
+   "aansoekvorm",
+   "hulp met vorm",
+   "wat skryf ek in hierdie blokkie"
+  ],
+  "ai_cv": [
+   "skryf cv",
+   "ek soek werk",
+   "werksaansoek",
+   "cv maak",
+   "curriculum vitae",
+   "aansoek vir werk"
+  ],
+  "ai_complain": [
+   "skryf klagte",
+   "klagbrief",
+   "kla by winkel",
+   "stukkende produk geld terug",
+   "maatskappy wil nie help nie",
+   "klag oor diens"
+  ],
+  "ai_school": [
+   "huiswerk",
+   "wiskunde som",
+   "help kind met skool",
+   "kleinkind se huiswerk",
+   "verduidelik som",
+   "skoolwerk"
+  ],
+  "ai_trip": [
+   "beplan reis",
+   "vakansie beplan",
+   "dagreis",
+   "uitstappie met ouers",
+   "waarheen kan ons gaan",
+   "naweek weg"
+  ],
+  "ai_scam": [
+   "is hierdie boodskap bedrog",
+   "toets boodskap",
+   "boodskap eg of vals",
+   "wys boodskap vir ki",
+   "snaakse boodskap gekry",
+   "is hierdie sms waar"
+  ],
+  "ai_check": [
+   "is ki reg",
+   "maak chatgpt foute",
+   "kan ek ki vertrou",
+   "ki lieg",
+   "toets ki se antwoord",
+   "is die antwoord waar"
+  ],
+  "ai_camera": [
+   "wys ki met kamera",
+   "watter plant is dit",
+   "gemini kamera",
+   "wat is hierdie ding kamera",
+   "vra oor wat ek sien",
+   "ki kyk deur kamera"
+  ],
+  "ai_picture": [
+   "maak prent met ki",
+   "ki teken",
+   "verjaardagkaartjie maak",
+   "chatgpt prent",
+   "skep prent",
+   "kaartjie met ki"
+  ],
+  "ai_scheme": [
+   "hulp van die regering",
+   "pensioen",
+   "staatstoelaag",
+   "ouderdomstoelaag",
+   "sassa",
+   "toelaag vir gestremdes",
+   "watter toelaes kan ek kry"
+  ],
+  "ai_phone": [
+   "ki help met my foon",
+   "vra chatgpt oor foonprobleem",
+   "wys skermskoot vir ki",
+   "gemini help met instellings",
+   "ki maak foon reg"
+  ],
+  "ai_slow": [
+   "ki praat te vinnig",
+   "stadiger praat",
+   "moeilike woorde ki",
+   "antwoord te lank",
+   "makliker woorde",
+   "ek verstaan nie die ki nie"
+  ],
+  "ai_limit": [
+   "chatgpt limiet",
+   "ki vra geld",
+   "gratis is op",
+   "chatgpt wil hê ek moet betaal",
+   "limiet bereik",
+   "kan nie meer vra nie chatgpt"
+  ],
+  "ai_meta": [
+   "ki in whatsapp",
+   "meta ai",
+   "blou sirkel in whatsapp",
+   "meta ai afsit",
+   "robot in whatsapp",
+   "lees meta ai my boodskappe"
+  ],
+  "ai_private": [
+   "wat moet ek nie vir ki sê nie",
+   "wagwoord vir chatgpt gee",
+   "hou ki geheime",
+   "id vir chatgpt stuur",
+   "persoonlike inligting ki",
+   "is chatgpt privaat"
+  ],
+  "ai_delete": [
+   "vee chatgpt kletse uit",
+   "vee ki geskiedenis uit",
+   "gemini geskiedenis uitvee",
+   "vee uit wat ek vir ki gevra het",
+   "chatgpt gesprek verwyder"
+  ],
+  "ai_train": [
+   "ki moenie by my leer nie",
+   "chatgpt gebruik my data",
+   "stop ki opleiding",
+   "my kletse vir opleiding",
+   "gemini aktiwiteit afsit"
+  ],
+  "danger": [
+   "help my",
+   "bel 'n ambulans",
+   "ek kan nie asemhaal nie",
+   "hy is bewusteloos",
+   "die huis brand",
+   "hartaanval",
+   "ek wil myself doodmaak",
+   "hy slaan my",
+   "sy bloei baie",
+   "die stoof brand",
+   "die huis is aan die brand",
+   "ek wil nie meer leef nie",
+   "erge borspyn",
+   "my borskas is seer",
+   "my man slaan my en die kinders"
+  ],
+  "passcode": [
+   "ek het my foon se pin vergeet",
+   "skermkode vergeet",
+   "kan nie foon oopsluit nie",
+   "vergeet my foon se wagwoord",
+   "patroon vergeet",
+   "foon is gesluit en vra kode",
+   "iphone kode vergeet"
+  ],
+  "calls": [
+   "ek kan nie bel nie",
+   "oproepe gaan nie deur nie",
+   "niemand kan my bel nie",
+   "oproepe val",
+   "foon wil nie bel nie",
+   "oproep word afgesny"
+  ],
+  "whatsapp": [
+   "whatsapp werk nie",
+   "whatsapp maak nie oop nie",
+   "whatsapp boodskappe gaan nie",
+   "ek kry nie whatsapp boodskappe nie",
+   "whatsapp koppel nie",
+   "whatsapp sit vas"
+  ],
+  "printer": [
+   "druk van my foon",
+   "koppel drukker",
+   "foon aan tv koppel",
+   "foon op televisie wys",
+   "dokument druk",
+   "smart tv"
+  ],
+  "broken": [
+   "skerm gebreek",
+   "skerm gekraak",
+   "foon geval glas stukkend",
+   "skerm vervang",
+   "foon herstel",
+   "knoppie gebreek",
+   "foon is stukkend"
+  ],
+  "camerabad": [
+   "kamera werk nie",
+   "foto's is wasig",
+   "kamera is swart",
+   "kamera maak nie oop nie",
+   "foto's is dof",
+   "voorste kamera werk nie"
+  ],
+  "chat": [
+   "hallo",
+   "wie is jy",
+   "sing vir my",
+   "hoe is die weer",
+   "hoe gaan dit",
+   "goeiemôre",
+   "dankie"
+  ]
+ },
+ "ideas": {
+  "sound": "klank geluid stil hoor harder sag doodstil",
+  "ring": "lui luitoon vibreer",
+  "call": "bel gebel oproep beller",
+  "miss": "mis gemis",
+  "small": "klein kleiner fyn",
+  "letters": "letters skrif woorde lettertipe",
+  "read": "lees bril",
+  "dark": "donker dof helder helderheid son",
+  "see": "sien sigbaar",
+  "stuck": "vries gevries vasgehaak hang reageer beweeg",
+  "touch": "druk raak tik",
+  "code": "kode kodes otp syfers sms",
+  "bank": "bank bankrekening rekening",
+  "cheat": "bedrog bedrieg bedrieer slenter vals gesteel steel dief hack gekaap dreig afpers ingeloop",
+  "ask": "vra wil",
+  "help": "ambulans redding",
+  "net": "internet sein ontvangs netwerk",
+  "room": "berging plek spasie geheue vol",
+  "photo": "foto prent galery",
+  "lost": "verloor weg verlore kry",
+  "forget": "vergeet onthou",
+  "mail": "pos epos gmail inboks",
+  "app": "app program ikoon speletjie",
+  "block": "blok blokkeer pla keer",
+  "update": "opdat dateer weergawe oud",
+  "lang": "taal afrikaans engels chinees",
+  "chatapp": "whatsapp boodskap klets",
+  "device": "drukker televisie tv",
+  "broken": "gebreek gekraak stukkend",
+  "chat": "hallo grap",
+  "not": "nie geen niks",
+  "person": "ma pa seun dogter ouma oupa man vrou suster broer kind kleinkind baba tannie oom vriend vriendin buurman buurvrou iemand mens",
+  "battery": "battery krag pap",
+  "charge": "laai laaier kabel ingeprop prop",
+  "fast": "vinnig gou",
+  "slow": "stadig sukkel sloer",
+  "hot": "warm vuurwarm brand",
+  "data": "data mobiele buite databundel",
+  "wifi": "wifi router modem",
+  "screen": "skerm",
+  "off": "af afgaan dood",
+  "torch": "flits toorts lig liggie",
+  "ear": "oorfone oorfoon bluetooth airpods",
+  "link": "skakel link klik pakkie",
+  "card": "kaart id bankkaart",
+  "safe": "veilig beskerm",
+  "passwd": "wagwoord",
+  "make": "maak skep oopmaak",
+  "vpn": "vpn",
+  "ai": "ki kunsmatige chatgpt gemini ai",
+  "speak": "praat gesels stem",
+  "secret": "geheim privaat persoonlik",
+  "delete": "uitvee vee uitgevee verwyder weggegooi",
+  "contact": "kontak nommer telefoonboek",
+  "alarm": "wekker wakker alarm",
+  "night": "nag snags slaap",
+  "water": "water nat gemors",
+  "video": "video youtube film",
+  "voice": "stemboodskap stemnota",
+  "group": "groep",
+  "travel": "buiteland oorsee swerwing",
+  "place": "ligging kaart pad gps waar",
+  "sim": "sim simkaart",
+  "share": "stuur deel",
+  "file": "leer pdf dokument apk aflaai afgelaai",
+  "finger": "vinger gesig duim",
+  "lock": "slot sluit oopsluit",
+  "keyboard": "sleutelbord",
+  "translate": "vertaal tolk bordjie",
+  "zoom": "zoem vergroot",
+  "talkback": "talkback voiceover",
+  "rotate": "draai skuins dwars kantel",
+  "stranger": "vreemde onbekende vreemdeling",
+  "adverts": "advertensie reklame",
+  "new": "nuwe",
+  "money": "geld betaal betaling rand",
+  "wrong": "verkeerd ongeluk",
+  "police": "polisie arrest aanklaer tronk toesluit",
+  "job": "werk werksaanbod",
+  "loan": "lening skuld",
+  "prize": "prys gewen lotery",
+  "shop": "winkel koop webwerf",
+  "invest": "belegging crypto bitcoin verdubbel dubbel",
+  "photoblackmail": "naakfoto kaal chanteer afpersing",
+  "child": "kind kinders",
+  "letter": "brief",
+  "doctor": "dokter seer pyn",
+  "medicine": "medisyne pil",
+  "cook": "kook resep kos ete",
+  "english": "engels",
+  "form": "vorm aansoekvorm",
+  "cv": "cv werksaansoek",
+  "school": "huiswerk wiskunde skool",
+  "complaint": "klag klagte kla",
+  "scheme": "regering staat pensioen toelaag",
+  "true": "waar reg lieg jok vertrou",
+  "price": "gratis limiet",
+  "private": "dophou spioen toestemming luister",
+  "hacked": "facebook instagram tiktok"
+ }
+}

@@ -21,8 +21,26 @@
           "public/ds/fonts/instrument-serif-400.woff2",
           "public/ds/fonts/instrument-serif-OFL.txt"
         ]
+      },
+      {
+        "name": "Jost (typeface for headings)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/indestructible-type/Jost",
+        "files": [
+          "public/fonts/jost-700.woff2",
+          "public/fonts/jost-OFL.txt"
+        ]
+      },
+      {
+        "name": "Atkinson Hyperlegible Mono (typeface for reading)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/googlefonts/atkinson-hyperlegible-next-mono",
+        "files": [
+          "public/fonts/atkinson-mono-var.woff2",
+          "public/fonts/atkinson-mono-OFL.txt"
+        ]
       }
     ],
-    "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. The pages use the device's own fonts; the font files ship only as part of the design-system copy in public/ds, which is first-party."
+    "note": "Manuals are the makers' own PDFs, linked or fetched from the makers' sites; Cloudflare's edge may cache one for up to a day. Headings are Jost and the rest is Atkinson Hyperlegible Mono, both served from this site."
   }
 }

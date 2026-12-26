@@ -115,3 +115,9 @@ test('the line under every title and the first line of every opening say which c
     assert.ok(opening.includes(slug === 'midway' ? 'Midway' : WHERE[slug]), `${slug}: ${opening}`);
   }
 });
+
+test('a phone reader who takes the camera can always hand it back', () => {
+  const css = readFileSync(new URL('../public/css/theatre.css', import.meta.url), 'utf8');
+  const hidden = [...css.matchAll(/#follow([^\s{,]*)[^{]*\{[^}]*display:\s*none/g)].map((m) => m[1]);
+  assert.deepEqual(hidden, ['[aria-pressed="true"]'], 'Follow the action is hidden only while the camera already follows');
+});

@@ -301,6 +301,7 @@ export const ASK = { hand: 1 };
 
 // The words printed on the phone, only where the maker's own help page shows them in that language. A fix is drawn in a
 // language only when every word on its screens is known; otherwise the phone in the picture is in English.
+// Languages added later keep these words in their own language file, under `_phone`.
 export const LABELS = {
   google: {
     ar: { Settings: 'الإعدادات', Ring: 'الرنين', Vibrate: 'اهتزاز', Mute: 'كتم الصوت', 'Ring volume': 'مستوى صوت الرنين' },

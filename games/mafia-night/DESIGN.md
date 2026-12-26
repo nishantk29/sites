@@ -57,3 +57,7 @@ The older noir spec (Limelight wordmark, blood drips, Rubik, 2x motion) is retir
 
 ## The day vote on phones (2026-12-23)
 By day each player's phone leads with what to do now. At the vote step, living players on their own phones tap who they want out; picks stay hidden until everyone is in, or the Host shows them. The Host still taps who is out, and pointing works as before. The ballot lives beside the room (`src/ballot.js`), so it is not an Undo step, does not change saved rooms and never reaches the TV.
+
+## Title face (2026-12-25)
+
+Titles use Federo, shipped in `public/fonts/`; everything else is the kit's Rubik. This replaces any earlier line here that says the game uses one face.

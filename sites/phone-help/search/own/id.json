@@ -1,0 +1,1306 @@
+{
+ "phrases": {
+  "ring": [
+   "hp saya tidak bunyi waktu ada telepon",
+   "hp jadi senyap",
+   "saya tidak dengar telepon masuk",
+   "telepon masuk tidak kedengaran",
+   "cuma getar tidak ada suara",
+   "nada dering tidak jalan",
+   "orang telepon hp diam saja",
+   "tidak berdering"
+  ],
+  "text": [
+   "tulisannya kecil sekali",
+   "tidak bisa baca pesan karena hurufnya kecil",
+   "besarkan huruf",
+   "perbesar tulisan",
+   "harus pakai kacamata untuk baca hp",
+   "font terlalu kecil"
+  ],
+  "dark": [
+   "layarnya gelap sekali",
+   "terangkan layar",
+   "layar redup",
+   "di bawah matahari layar tidak kelihatan",
+   "kecerahan layar turun",
+   "hampir tidak bisa lihat layar"
+  ],
+  "frozen": [
+   "hp macet",
+   "layar tidak merespons",
+   "hp hang",
+   "macet dan tidak bisa dimatikan",
+   "disentuh tidak ada reaksi",
+   "hp nge-freeze berhenti di satu layar"
+  ],
+  "battery": [
+   "baterai cepat habis",
+   "baterai boros",
+   "baterai tidak tahan lama",
+   "hp cepat lowbat",
+   "sebentar-sebentar habis baterai",
+   "batre bocor"
+  ],
+  "charge": [
+   "hp tidak bisa dicas",
+   "charger tidak berfungsi",
+   "dicolok tidak mengisi",
+   "kabel casan longgar",
+   "ngecas lama sekali",
+   "hp mati dan tidak mau dicas"
+  ],
+  "storage": [
+   "hp penuh",
+   "memori penuh",
+   "tidak bisa simpan apa-apa lagi",
+   "ruang penyimpanan habis",
+   "kosongkan ruang",
+   "penyimpanan tidak cukup"
+  ],
+  "slow": [
+   "hp lemot",
+   "hp lambat sekali",
+   "lama sekali buka aplikasi",
+   "hp berat dan lelet",
+   "bikin hp lebih cepat",
+   "semuanya loading lama"
+  ],
+  "wifi": [
+   "wifi tidak jalan",
+   "tidak bisa konek wifi",
+   "internet di rumah mati",
+   "tersambung tapi tidak ada internet",
+   "sandi wifi salah terus",
+   "wifi putus-putus"
+  ],
+  "data": [
+   "data seluler tidak jalan",
+   "tidak ada internet di jalan",
+   "paket data ada tapi tidak bisa internet",
+   "di luar rumah tidak bisa online",
+   "nyalakan data seluler",
+   "sinyal 4g tidak ada"
+  ],
+  "hot": [
+   "hp cepat panas",
+   "hp panas sekali",
+   "panas waktu dicas",
+   "bagian belakang hp panas",
+   "hp kepanasan",
+   "tangan saya panas pegang hp"
+  ],
+  "sleep": [
+   "layar cepat mati sendiri",
+   "layar jadi hitam waktu saya baca",
+   "supaya layar menyala lebih lama",
+   "layar terkunci dalam beberapa detik",
+   "jangan mati dulu layarnya",
+   "waktu layar menyala"
+  ],
+  "torch": [
+   "nyalakan senter",
+   "senter tidak bisa mati",
+   "matikan senter",
+   "di mana senternya",
+   "lampu hp menyala terus",
+   "senter hp"
+  ],
+  "ear": [
+   "sambungkan earphone",
+   "headset tidak nyambung",
+   "headset bluetooth",
+   "pasang earbuds",
+   "suara tidak keluar di earphone",
+   "tws tidak konek"
+  ],
+  "language": [
+   "ganti bahasa",
+   "hp saya jadi bahasa inggris",
+   "ubah ke bahasa indonesia",
+   "muncul bahasa lain",
+   "tidak mengerti bahasa di hp",
+   "kembalikan ke bahasa indonesia"
+  ],
+  "update": [
+   "hp minta update",
+   "perbarui sistem",
+   "muncul pemberitahuan pembaruan",
+   "kalau diupdate apa yang terjadi",
+   "update tidak selesai-selesai",
+   "pasang android versi baru"
+  ],
+  "block": [
+   "blokir nomor",
+   "supaya orang ini tidak bisa telepon lagi",
+   "ada yang ganggu lewat telepon",
+   "mau blokir penelepon",
+   "stop telepon dari satu nomor",
+   "blokir kontak"
+  ],
+  "scam": [
+   "ada yang minta kode otp",
+   "katanya dari bank",
+   "minta kata sandi saya",
+   "ada yang minta nomor kartu saya",
+   "kode yang masuk lewat sms diminta orang",
+   "telepon mencurigakan minta data"
+  ],
+  "link": [
+   "dapat pesan ada linknya",
+   "aman tidak buka link ini",
+   "pesan paket dengan tautan",
+   "disuruh bayar tilang lewat link",
+   "saya klik link aneh",
+   "sms berisi halaman bayar"
+  ],
+  "details": [
+   "melindungi data bank saya",
+   "boleh kasih nomor rekening",
+   "cara menjaga kartu atm",
+   "bahaya tidak kirim foto ktp",
+   "data bank disimpan di mana",
+   "kasih nik ke orang"
+  ],
+  "password": [
+   "bikin kata sandi yang aman",
+   "password apa yang bagus",
+   "password saya sama semua",
+   "sandi kuat tapi gampang diingat",
+   "bikin password baru",
+   "simpan password di mana"
+  ],
+  "lost": [
+   "hp saya hilang",
+   "hp saya dicuri",
+   "tidak ketemu hp saya",
+   "hp saya di mana",
+   "lacak hp hilang",
+   "hp ketinggalan di taksi"
+  ],
+  "vpn": [
+   "apa itu vpn",
+   "vpn gratis aman tidak",
+   "perlu vpn tidak",
+   "disuruh pakai vpn",
+   "pasang vpn",
+   "bahaya vpn gratis"
+  ],
+  "ai": [
+   "apa itu aplikasi ai",
+   "chatgpt itu apa",
+   "gemini gunanya apa",
+   "apa itu kecerdasan buatan",
+   "ai bisa bantu apa",
+   "semua orang bicara ai saya tidak tahu"
+  ],
+  "talk": [
+   "bicara dengan chatgpt pakai suara",
+   "pakai suara di gemini",
+   "ngomong ke ai tanpa mengetik",
+   "mode suara",
+   "ngobrol dengan ai",
+   "ai bisa jawab pakai suara"
+  ],
+  "email": [
+   "bikin email",
+   "buat akun gmail",
+   "saya butuh email",
+   "email gratis",
+   "diminta email tapi saya tidak punya",
+   "cara daftar gmail"
+  ],
+  "photosback": [
+   "kembalikan foto yang terhapus",
+   "foto terhapus tidak sengaja",
+   "foto saya hilang",
+   "foto saya tidak ada lagi",
+   "ambil foto dari sampah",
+   "mau foto yang sudah dihapus"
+  ],
+  "missing": [
+   "aplikasi saya hilang",
+   "aplikasi bank tidak ada di layar",
+   "ikonnya hilang",
+   "whatsapp di layar saya ke mana",
+   "aplikasinya tidak ada lagi",
+   "cari aplikasi yang hilang"
+  ],
+  "getapp": [
+   "download aplikasi",
+   "pasang aplikasi",
+   "unduh dari play store",
+   "tidak bisa download aplikasi",
+   "cara instal aplikasi baru",
+   "app store tidak bisa unduh"
+  ],
+  "wet": [
+   "jatuh ke air",
+   "hp basah",
+   "ketumpahan kopi",
+   "kecemplung di toilet",
+   "kemasukan air",
+   "hp kehujanan"
+  ],
+  "ai_cook": [
+   "masak apa hari ini",
+   "resep gampang",
+   "resep dari bahan yang ada",
+   "mau masak apa ya",
+   "ide makan malam",
+   "resep ayam dan nasi",
+   "punya telur dan tahu bisa jadi apa"
+  ],
+  "bigger": [
+   "semuanya diperbesar",
+   "ikon terlalu kecil",
+   "besarkan semua di layar",
+   "ikon jadi besar",
+   "tombol besar untuk orang tua",
+   "tampilan lebih besar supaya jelas"
+  ],
+  "nightlight": [
+   "layar silau di malam hari",
+   "mata sakit malam hari lihat hp",
+   "kurangi cahaya biru",
+   "mode malam mata",
+   "terlalu terang waktu gelap",
+   "layar jadi kuning untuk tidur"
+  ],
+  "darkmode": [
+   "tulisan putih latar hitam",
+   "mode gelap",
+   "layar jadi hitam",
+   "latar hitam",
+   "matikan mode gelap",
+   "tema gelap"
+  ],
+  "magnify": [
+   "perbesar layar pakai jari",
+   "zoom layar",
+   "layar ke-zoom tidak bisa balik",
+   "perbesar sebagian",
+   "kaca pembesar di layar",
+   "layar jadi membesar sendiri"
+  ],
+  "readme": [
+   "bacakan untuk saya",
+   "bacakan tulisan dengan suara",
+   "susah membaca mau dengar saja",
+   "bacakan pesan saya",
+   "bacakan halaman ini",
+   "dengar saja tidak usah baca"
+  ],
+  "talking": [
+   "hp bicara sendiri",
+   "hp menyebut semua yang saya sentuh",
+   "matikan suara yang bicara",
+   "matikan talkback",
+   "voiceover tidak mau mati",
+   "ada suara perempuan di hp saya"
+  ],
+  "captions": [
+   "tampilkan tulisan waktu orang bicara",
+   "teks untuk semua video",
+   "pendengaran kurang mau baca",
+   "teks otomatis",
+   "saya tuli mau lihat tulisan",
+   "tuliskan yang diucapkan orang"
+  ],
+  "rotate": [
+   "layar berputar",
+   "layar muter-muter",
+   "layar jadi miring",
+   "kunci putaran layar",
+   "jangan berputar",
+   "layar ke samping"
+  ],
+  "wallpaper": [
+   "ganti wallpaper",
+   "pasang foto jadi latar",
+   "foto keluarga di layar",
+   "ganti gambar latar belakang",
+   "latar hp",
+   "gambar di belakang aplikasi"
+  ],
+  "ringtone": [
+   "ganti nada dering",
+   "pakai lagu untuk nada dering",
+   "bunyi telepon yang lain",
+   "tidak suka nada dering saya",
+   "pilih nada dering",
+   "suara panggilan beda"
+  ],
+  "speaker": [
+   "suara penelepon tidak kedengaran",
+   "suara telepon kecil",
+   "nyalakan speaker telepon",
+   "besarkan suara waktu menelepon",
+   "pakai pengeras suara",
+   "lawan bicara tidak kedengaran"
+  ],
+  "novideo": [
+   "video tidak ada suara",
+   "youtube tidak bersuara",
+   "gambar ada suara tidak ada",
+   "video bisu",
+   "suara video tidak keluar",
+   "nonton video tapi hening"
+  ],
+  "quiet": [
+   "jangan bunyi malam hari",
+   "jangan ganggu",
+   "senyapkan malam hari",
+   "hp membangunkan saya",
+   "tenang waktu tidur",
+   "pesan jangan bunyi waktu saya tidur"
+  ],
+  "appquiet": [
+   "terlalu banyak notifikasi",
+   "dapat banyak pemberitahuan",
+   "satu aplikasi kirim notifikasi terus",
+   "matikan notifikasi",
+   "diamkan satu aplikasi",
+   "notifikasi toko sepanjang hari"
+  ],
+  "unknown": [
+   "telepon dari nomor tidak dikenal",
+   "nomor asing menelepon saya",
+   "telepon promosi",
+   "bisukan penelepon tidak dikenal",
+   "telemarketing telepon terus",
+   "tidak mau ditelepon sales"
+  ],
+  "contact": [
+   "simpan nomor",
+   "tambah kontak",
+   "simpan nomor telepon anak saya",
+   "kasih nama ke nomor",
+   "catat nomor di hp",
+   "kontak baru"
+  ],
+  "alarm": [
+   "pasang alarm",
+   "bangunkan saya pagi",
+   "alarm",
+   "alarm minum obat",
+   "hapus alarm",
+   "bangun jam enam"
+  ],
+  "emergencycall": [
+   "cepat panggil bantuan darurat",
+   "tombol sos",
+   "telepon polisi tanpa buka kunci",
+   "minta tolong cepat pakai tombol",
+   "atur panggilan darurat",
+   "sos di hp"
+  ],
+  "sosinfo": [
+   "data medis saya di hp",
+   "tulis golongan darah saya",
+   "kontak darurat",
+   "info medis",
+   "supaya alergi saya terlihat kalau terjadi sesuatu",
+   "data kesehatan di layar kunci"
+  ],
+  "badapp": [
+   "aplikasi tidak bisa dibuka",
+   "aplikasi menutup sendiri",
+   "aplikasi error",
+   "muncul kesalahan waktu buka aplikasi",
+   "aplikasi bank tidak jalan",
+   "dibuka langsung keluar"
+  ],
+  "clock": [
+   "jamnya salah",
+   "ubah jam",
+   "jam hp terlambat",
+   "tanggal salah",
+   "jam negara lain",
+   "waktunya tidak cocok"
+  ],
+  "popups": [
+   "muncul iklan",
+   "iklan tiba-tiba di layar",
+   "iklan penuh layar",
+   "hilangkan iklan",
+   "jendela terbuka sendiri",
+   "muncul peringatan virus"
+  ],
+  "newphone": [
+   "pindah semua ke hp baru",
+   "ganti hp",
+   "pindahkan foto dan kontak ke yang baru",
+   "hp baru",
+   "transfer data",
+   "salin semua dari hp lama ke baru"
+  ],
+  "nosim": [
+   "tidak ada sim",
+   "kartu sim tidak terbaca",
+   "masukkan kartu sim",
+   "hp tidak baca kartu",
+   "sim tidak terdeteksi",
+   "ganti kartu sim malah tidak jalan"
+  ],
+  "datause": [
+   "kuota cepat habis",
+   "paket data boros",
+   "aplikasi apa yang makan kuota",
+   "kuota saya habis",
+   "hemat kuota",
+   "internet boros sekali"
+  ],
+  "hotspot": [
+   "bagi internet",
+   "kasih internet ke hp lain",
+   "internet hp ke komputer",
+   "nyalakan hotspot",
+   "tethering",
+   "jadikan hp wifi"
+  ],
+  "roaming": [
+   "internet di luar negeri",
+   "mau pergi dan butuh internet",
+   "roaming",
+   "berapa biaya internet di luar negeri",
+   "hp saya di negara lain",
+   "nyalakan data di luar negeri"
+  ],
+  "wificall": [
+   "sinyal jelek di rumah",
+   "tidak ada sinyal di kamar",
+   "telepon putus-putus di rumah",
+   "telepon lewat wifi",
+   "sinyal tidak masuk ke dalam rumah",
+   "panggilan wifi"
+  ],
+  "location": [
+   "nyalakan lokasi",
+   "peta tidak tahu saya di mana",
+   "gps",
+   "nyalakan gps",
+   "matikan lokasi",
+   "aplikasi minta lokasi saya"
+  ],
+  "map_go": [
+   "cara ke sana",
+   "cari alamat",
+   "pakai google maps",
+   "lewat jalan mana",
+   "naik bus apa",
+   "pergi ke tempat yang belum tahu"
+  ],
+  "map_off": [
+   "peta tanpa internet",
+   "unduh peta",
+   "peta offline",
+   "pakai peta tanpa kuota",
+   "simpan peta untuk perjalanan",
+   "maps offline"
+  ],
+  "photosave": [
+   "simpan foto dengan aman",
+   "cadangkan foto",
+   "tidak mau foto hilang",
+   "backup foto",
+   "foto di awan",
+   "kalau hp rusak foto hilang"
+  ],
+  "photosdel": [
+   "hapus foto",
+   "hapus banyak foto",
+   "buang foto dari galeri",
+   "foto kebanyakan",
+   "bersihkan galeri",
+   "hapus beberapa foto sekaligus"
+  ],
+  "sendphoto": [
+   "kirim foto",
+   "kirim foto ke anak saya",
+   "bagikan gambar",
+   "kirim foto ke hp lain",
+   "cara kirim foto",
+   "cara membagikan foto"
+  ],
+  "screenshot": [
+   "tangkapan layar",
+   "screenshot",
+   "simpan gambar layar",
+   "foto layar",
+   "cara screenshot",
+   "ambil gambar dari layar"
+  ],
+  "delapp": [
+   "hapus aplikasi",
+   "uninstall",
+   "copot aplikasi",
+   "hapus game",
+   "tidak mau aplikasi ini lagi",
+   "buang aplikasi yang tidak dipakai"
+  ],
+  "appupdate": [
+   "update aplikasi",
+   "aplikasinya bilang versi lama",
+   "update whatsapp",
+   "perlu versi baru",
+   "perbarui semua aplikasi",
+   "aplikasi minta diperbarui"
+  ],
+  "download": [
+   "file yang saya download di mana",
+   "tidak ketemu pdf",
+   "unduhan",
+   "file tersimpan",
+   "sudah unduh dokumen tapi tidak kelihatan",
+   "folder download"
+  ],
+  "yt_find": [
+   "cari video pakai suara",
+   "cari di youtube dengan bicara",
+   "tidak bisa mengetik judul lagu",
+   "sebutkan yang mau ditonton",
+   "mikrofon youtube",
+   "putar video tanpa mengetik"
+  ],
+  "yt_caps": [
+   "subtitle youtube",
+   "tampilkan teks di video",
+   "cc di youtube",
+   "lihat tulisan video",
+   "video dengan teks indonesia",
+   "hilangkan subtitle"
+  ],
+  "keyboard": [
+   "mengetik dalam bahasa saya",
+   "ganti keyboard",
+   "keyboard bahasa indonesia",
+   "huruf arab di keyboard",
+   "keyboard jadi bahasa lain",
+   "tambah keyboard"
+  ],
+  "dictate": [
+   "menulis dengan bicara",
+   "dikte pesan",
+   "bicara saja tidak usah mengetik",
+   "saya mengetik lambat",
+   "mikrofon di keyboard",
+   "tuliskan yang saya ucapkan"
+  ],
+  "qr": [
+   "scan qr code",
+   "pindai kode kotak",
+   "kode qr",
+   "kotak dengan titik hitam",
+   "cara scan barcode",
+   "lihat menu lewat kode"
+  ],
+  "translate": [
+   "terjemahkan papan tulisan",
+   "terjemahkan pakai kamera",
+   "tidak mengerti tulisan di papan",
+   "ini tulisan bahasa apa artinya",
+   "google terjemahan pakai foto",
+   "terjemahkan yang saya lihat"
+  ],
+  "gm_attach": [
+   "kirim foto lewat email",
+   "lampirkan foto",
+   "masukkan foto ke email",
+   "kirim gambar lewat gmail",
+   "lampirkan file",
+   "email dengan foto"
+  ],
+  "gm_junk": [
+   "banyak email iklan",
+   "email sampah",
+   "berhenti terima email",
+   "spam di gmail",
+   "berhenti berlangganan",
+   "email toko terlalu banyak"
+  ],
+  "gm_forgot": [
+   "lupa kata sandi google",
+   "tidak ingat password email",
+   "tidak bisa masuk gmail",
+   "pulihkan akun google",
+   "password gmail hilang",
+   "masuk google tanpa sandi"
+  ],
+  "gm_who": [
+   "siapa yang masuk akun google saya",
+   "ada yang pakai gmail saya",
+   "keluar dari akun di hp lain",
+   "akun saya terbuka di mana",
+   "perangkat yang masuk ke google",
+   "email saya dibaca orang"
+  ],
+  "gm_full": [
+   "email penuh",
+   "15 gb sudah penuh",
+   "tidak bisa terima email",
+   "penyimpanan google penuh",
+   "gmail kehabisan ruang",
+   "kosongkan ruang google"
+  ],
+  "upi_pay": [
+   "bayar pakai upi",
+   "bayar di toko pakai google pay",
+   "pakai phonepe",
+   "bayar pakai kode di india",
+   "pin upi",
+   "bayar pedagang di india lewat hp"
+  ],
+  "upi_wrong": [
+   "salah kirim uang",
+   "salah transfer",
+   "transfer ke rekening yang salah",
+   "salah nomor waktu bayar",
+   "ambil lagi uang yang salah transfer",
+   "uang terkirim ke orang lain"
+  ],
+  "digilocker": [
+   "digilocker",
+   "sim india di hp",
+   "aadhaar di hp",
+   "dokumen pemerintah india",
+   "simpan dokumen di digilocker",
+   "dokumen digital india"
+  ],
+  "uaepass": [
+   "uae pass",
+   "buat akun uae pass",
+   "daftar uae pass",
+   "emirates id di hp",
+   "identitas digital uea",
+   "uae pass tidak bisa dibuka"
+  ],
+  "wa_get": [
+   "pasang whatsapp",
+   "mulai pakai whatsapp",
+   "buat akun whatsapp",
+   "download wa",
+   "belum punya whatsapp",
+   "mau pakai wa di hp saya"
+  ],
+  "wa_call": [
+   "video call",
+   "telepon pakai video",
+   "lihat cucu sambil bicara",
+   "video call whatsapp",
+   "telepon whatsapp tidak bisa di dubai",
+   "telepon sambil lihat wajah"
+  ],
+  "wa_voice": [
+   "kirim pesan suara",
+   "voice note",
+   "rekam suara saya",
+   "pesan suara whatsapp",
+   "kirim suara tidak usah mengetik",
+   "cara merekam suara di wa"
+  ],
+  "wa_photo": [
+   "kirim dokumen di whatsapp",
+   "kirim pdf lewat whatsapp",
+   "kirim foto di wa",
+   "lampirkan file di whatsapp",
+   "kirim surat lewat whatsapp",
+   "foto lewat whatsapp"
+  ],
+  "wa_place": [
+   "bagikan lokasi saya",
+   "kasih tahu saya di mana lewat whatsapp",
+   "share lokasi",
+   "sharelok ke anak saya",
+   "kirim lokasi di wa",
+   "berhenti berbagi lokasi"
+  ],
+  "wa_block": [
+   "blokir di whatsapp",
+   "ada yang ganggu di whatsapp",
+   "tidak mau pesan dari orang ini",
+   "blokir mantan di wa",
+   "supaya dia tidak chat lagi",
+   "blokir chat"
+  ],
+  "wa_group": [
+   "keluar dari grup",
+   "dimasukkan ke grup terus",
+   "keluar grup whatsapp",
+   "tidak mau di grup itu",
+   "jangan masukkan saya ke grup",
+   "keluar dari grup keluarga"
+  ],
+  "wa_delete": [
+   "hapus pesan yang terkirim",
+   "hapus untuk semua orang",
+   "salah kirim pesan",
+   "tarik pesan whatsapp",
+   "batalkan pesan",
+   "hapus sebelum dibaca"
+  ],
+  "wa_move": [
+   "pindah whatsapp ke hp baru",
+   "supaya chat tidak hilang",
+   "whatsapp di hp baru",
+   "pindahkan chat",
+   "kembalikan chat di hp lain",
+   "salin chat whatsapp"
+  ],
+  "wa_pin": [
+   "amankan whatsapp",
+   "verifikasi dua langkah",
+   "kasih sandi di whatsapp",
+   "supaya wa tidak dibajak",
+   "pin whatsapp",
+   "keamanan whatsapp"
+  ],
+  "wa_linked": [
+   "ada yang baca chat saya",
+   "perangkat tertaut whatsapp",
+   "whatsapp web terbuka",
+   "whatsapp saya disadap",
+   "siapa yang pakai wa saya di komputer",
+   "tutup whatsapp web"
+  ],
+  "wa_stolen": [
+   "whatsapp saya dicuri",
+   "akun whatsapp hilang",
+   "sudah kasih kode dan tidak bisa masuk wa",
+   "orang pakai wa saya minta uang",
+   "whatsapp dibajak",
+   "kembalikan whatsapp yang dicuri"
+  ],
+  "setpin": [
+   "kasih kunci di hp",
+   "kunci layar",
+   "pasang sandi di layar",
+   "supaya orang tidak bisa buka hp saya",
+   "ganti pin layar",
+   "pasang pola"
+  ],
+  "finger": [
+   "pakai sidik jari",
+   "buka hp dengan wajah",
+   "daftarkan sidik jari",
+   "face id",
+   "pengenalan wajah",
+   "sidik jari tidak jalan",
+   "sensor tidak baca jari saya"
+  ],
+  "findset": [
+   "supaya bisa menemukan hp kalau hilang",
+   "nyalakan lacak iphone saya",
+   "nyalakan temukan perangkat",
+   "siap-siap kalau hp dicuri",
+   "atur pencarian hp",
+   "pasang pelacak hp sebelum hilang"
+  ],
+  "spying": [
+   "aplikasi apa yang pakai kamera saya",
+   "hp saya disadap",
+   "titik hijau di layar",
+   "cabut izin mikrofon",
+   "aplikasi memata-matai saya",
+   "izin aplikasi"
+  ],
+  "history": [
+   "hapus riwayat",
+   "hapus yang saya cari",
+   "hapus halaman yang dibuka",
+   "bersihkan riwayat chrome",
+   "supaya orang tidak lihat yang saya buka",
+   "hapus history safari"
+  ],
+  "sc_money": [
+   "saya kena tipu",
+   "uang di rekening saya hilang",
+   "kena penipuan",
+   "uang bank saya dicuri",
+   "ada pembayaran yang bukan saya",
+   "sudah transfer ke penipu"
+  ],
+  "sc_voice": [
+   "telepon dengan suara anak saya",
+   "katanya anak saya kecelakaan dan minta uang",
+   "suara tiruan",
+   "cucu telepon minta uang cepat",
+   "saudara kena masalah minta uang",
+   "katanya anak saya diculik"
+  ],
+  "sc_arrest": [
+   "polisi lewat video call",
+   "penangkapan digital",
+   "katanya ada surat penangkapan saya",
+   "mau ditangkap lewat video",
+   "petugas minta uang supaya tidak dipenjara",
+   "polisi palsu di whatsapp"
+  ],
+  "sc_remote": [
+   "disuruh pasang aplikasi untuk membantu",
+   "anydesk",
+   "teamviewer",
+   "mau mengendalikan hp saya",
+   "petugas teknis mau lihat layar saya",
+   "saya disuruh unduh aplikasi dan hp saya dilihat"
+  ],
+  "sc_care": [
+   "nomor layanan pelanggan palsu",
+   "telepon nomor dari google ternyata penipu",
+   "cs palsu",
+   "nomor bank yang asli berapa",
+   "cs minta sandi saya",
+   "call center palsu"
+  ],
+  "sc_job": [
+   "kerja gampang dari rumah",
+   "kerja lewat telegram",
+   "disuruh bayar supaya dapat kerja",
+   "dapat uang dari like",
+   "lowongan mencurigakan",
+   "rekening saya dipakai terima uang orang"
+  ],
+  "sc_loan": [
+   "diancam karena pinjaman",
+   "pinjaman online menagih kasar",
+   "pinjol menghubungi kontak saya",
+   "debt collector mengancam",
+   "dimaki karena utang",
+   "rentenir mengancam saya"
+  ],
+  "sc_prize": [
+   "saya menang hadiah",
+   "katanya menang undian",
+   "disuruh bayar untuk ambil hadiah",
+   "undian yang tidak saya ikuti",
+   "pemenang iphone",
+   "warisan dari orang asing"
+  ],
+  "sc_file": [
+   "undangan nikah disuruh instal",
+   "file apk",
+   "tagihan berupa aplikasi",
+   "buka file aneh di whatsapp",
+   "undangan berupa file",
+   "disuruh pasang sesuatu untuk lihat tagihan"
+  ],
+  "sc_sim": [
+   "tiba-tiba tidak ada sinyal",
+   "kartu sim saya digandakan",
+   "nomor saya diambil orang",
+   "nomor saya mati sendiri",
+   "tidak ada layanan dan kode tidak masuk",
+   "nomor saya dicuri"
+  ],
+  "sc_photo": [
+   "diancam foto saya disebar",
+   "diperas pakai video",
+   "foto pribadi",
+   "pemerasan foto bugil",
+   "video saya mau dikirim ke keluarga",
+   "diperas karena vcs"
+  ],
+  "sc_shop": [
+   "toko ini bisa dipercaya",
+   "situs belanja palsu",
+   "sudah bayar barang tidak datang",
+   "toko online mencurigakan",
+   "harga terlalu murah",
+   "cara tahu situs asli"
+  ],
+  "sc_invest": [
+   "gandakan uang",
+   "investasi pasti untung",
+   "ditawari investasi kripto",
+   "grup investasi di whatsapp",
+   "uang investasi tidak bisa ditarik",
+   "untung dijamin"
+  ],
+  "sc_dial": [
+   "disuruh tekan kode bintang",
+   "tekan *401#",
+   "pengalihan panggilan",
+   "kurir suruh saya tekan nomor aneh",
+   "saya sudah tekan kode pagar",
+   "telepon saya masuk ke orang lain"
+  ],
+  "sc_hacked": [
+   "facebook saya diretas",
+   "instagram saya hilang",
+   "ada yang masuk ke facebook saya",
+   "tidak bisa masuk facebook lagi",
+   "kembalikan instagram saya",
+   "ada yang posting di facebook saya"
+  ],
+  "sc_kids": [
+   "kontrol orang tua",
+   "jaga anak saya di internet",
+   "batasi waktu anak main hp",
+   "hp untuk anak",
+   "blokir video jelek untuk anak",
+   "anak saya main hp seharian"
+  ],
+  "ai_which": [
+   "aplikasi ai mana yang bagus",
+   "chatgpt atau gemini",
+   "ai apa untuk pemula",
+   "ai yang paling gampang",
+   "ai yang gratis",
+   "beda claude dan chatgpt"
+  ],
+  "ai_real": [
+   "chatgpt yang asli yang mana",
+   "aplikasi chatgpt palsu",
+   "banyak aplikasi ai yang mirip",
+   "gemini asli",
+   "cara tahu yang resmi",
+   "unduh ai yang benar"
+  ],
+  "ai_signin": [
+   "masuk ke chatgpt",
+   "buat akun gemini",
+   "apa itu lanjutkan dengan google",
+   "daftar aplikasi ai",
+   "login claude",
+   "perlu akun untuk pakai ai"
+  ],
+  "ai_ask": [
+   "cara bertanya ke ai",
+   "tulis apa di chatgpt",
+   "ai tidak mengerti saya",
+   "cara tanya yang bagus",
+   "boleh minta apa ke ai",
+   "jawaban ai lebih bagus"
+  ],
+  "ai_letter": [
+   "tidak mengerti surat ini",
+   "jelaskan dokumen",
+   "dapat surat pemberitahuan",
+   "kertas ini isinya apa",
+   "surat dari bank tidak paham",
+   "baca surat pakai ai"
+  ],
+  "ai_translate": [
+   "bicara dengan orang bahasa lain",
+   "penerjemah di hp",
+   "terjemahkan percakapan",
+   "tidak bisa bahasa inggris mau bicara dengan orang",
+   "terjemahkan suara",
+   "majikan saya bicara bahasa arab"
+  ],
+  "ai_write": [
+   "tulis pesan untuk bos",
+   "bantu saya menulis",
+   "tulis surat",
+   "bingung mau bilang apa di pesan",
+   "tulis ucapan selamat",
+   "perbaiki tulisan saya"
+  ],
+  "ai_health": [
+   "pertanyaan untuk dokter",
+   "lutut saya sakit",
+   "saya sakit apa",
+   "siap-siap ke dokter",
+   "mengerti gejala saya",
+   "jelaskan hasil tes darah"
+  ],
+  "ai_medicine": [
+   "baca kotak obat",
+   "obat ini untuk apa",
+   "tanggal kedaluwarsa tidak kelihatan",
+   "label obat bilang apa",
+   "tulisan obat terlalu kecil",
+   "berapa pil yang diminum"
+  ],
+  "ai_english": [
+   "latihan bahasa inggris",
+   "belajar bahasa inggris",
+   "bicara inggris lebih lancar",
+   "ngobrol pakai bahasa inggris",
+   "les inggris gratis",
+   "perbaiki pengucapan"
+  ],
+  "ai_form": [
+   "isi formulir",
+   "tidak mengerti formulir ini",
+   "kolom ini diisi apa",
+   "bantu isi visa",
+   "mengisi berkas",
+   "isi data di formulir"
+  ],
+  "ai_cv": [
+   "cari kerja",
+   "bikin cv",
+   "daftar riwayat hidup",
+   "saya butuh pekerjaan",
+   "siap-siap wawancara",
+   "cv sopir"
+  ],
+  "ai_complain": [
+   "tulis keluhan",
+   "komplain ke toko",
+   "uang saya tidak dikembalikan",
+   "surat pengaduan",
+   "pelayanan perusahaan buruk",
+   "mau protes"
+  ],
+  "ai_school": [
+   "bantu pr anak",
+   "pr anak saya",
+   "jelaskan matematika ke anak",
+   "ujian sekolah",
+   "anak saya tidak mengerti pelajaran",
+   "tugas sekolah"
+  ],
+  "ai_trip": [
+   "rencana perjalanan",
+   "jalan-jalan sehari ke mana",
+   "liburan dengan orang tua",
+   "jadwal wisata",
+   "atur jalan-jalan",
+   "ide liburan murah"
+  ],
+  "ai_scam": [
+   "pesan ini palsu tidak",
+   "cek ini penipuan atau bukan",
+   "dapat pesan aneh",
+   "ai bisa tahu ini penipuan",
+   "pesan ini benar tidak",
+   "cara tahu ini penipuan"
+  ],
+  "ai_check": [
+   "bisa percaya chatgpt",
+   "ai salah jawab",
+   "benar tidak kata ai",
+   "ai bohong",
+   "periksa jawaban ai",
+   "ai dapat jawaban dari mana"
+  ],
+  "ai_camera": [
+   "tunjukkan barang ke ai pakai kamera",
+   "ini tanaman apa",
+   "gemini live dengan kamera",
+   "supaya ai lihat yang saya lihat",
+   "tunjukkan mesin ke ai",
+   "kenali benda dengan kamera"
+  ],
+  "ai_picture": [
+   "bikin gambar pakai ai",
+   "bikin kartu ulang tahun",
+   "gambarkan sesuatu",
+   "buat gambar",
+   "bikin lukisan",
+   "undangan bergambar"
+  ],
+  "ai_scheme": [
+   "bantuan pemerintah",
+   "pensiun untuk lansia",
+   "bantuan sosial",
+   "program pemerintah",
+   "bantuan untuk janda",
+   "bantuan apa yang bisa saya dapat"
+  ],
+  "ai_phone": [
+   "ai bantu saya pakai hp",
+   "tanya chatgpt cara pakai hp",
+   "tidak ada yang ajari saya pakai hp",
+   "ai bisa betulkan hp saya",
+   "saya tidak bisa pakai hp ini",
+   "bantuan hp langkah demi langkah"
+  ],
+  "ai_slow": [
+   "ai bicara terlalu cepat",
+   "tidak mengerti kata ai",
+   "jawabannya terlalu panjang",
+   "bicara lebih pelan",
+   "kata yang lebih mudah",
+   "ulangi pelan-pelan"
+  ],
+  "ai_limit": [
+   "chatgpt sudah batas",
+   "disuruh bayar untuk lanjut",
+   "pesan gratis habis",
+   "chatgpt plus",
+   "disuruh tunggu beberapa jam",
+   "batas tercapai"
+  ],
+  "ai_meta": [
+   "lingkaran biru di whatsapp",
+   "apa itu meta ai",
+   "hilangkan ai dari whatsapp",
+   "ada robot di whatsapp saya",
+   "meta ai baca chat saya",
+   "ai di whatsapp"
+  ],
+  "ai_private": [
+   "apa yang jangan diceritakan ke ai",
+   "saya kasih nomor kartu ke chatgpt",
+   "aman tidak kasih data ke ai",
+   "boleh kirim ktp ke ai",
+   "ai menyimpan rahasia saya",
+   "privasi dengan ai"
+  ],
+  "ai_delete": [
+   "hapus chat chatgpt",
+   "hapus percakapan ai",
+   "hapus riwayat gemini",
+   "supaya pertanyaan saya tidak tersimpan",
+   "bersihkan chat ai",
+   "hapus chat meta ai"
+  ],
+  "ai_train": [
+   "supaya ai tidak pakai data saya",
+   "chatgpt belajar dari chat saya",
+   "jangan latih ai dengan data saya",
+   "matikan tingkatkan model",
+   "chat saya dipakai untuk melatih",
+   "matikan pelatihan ai"
+  ],
+  "danger": [
+   "panggil ambulans",
+   "rumah saya kebakaran",
+   "ibu saya pingsan",
+   "saya mau mati",
+   "ada orang mau membunuh saya",
+   "dia tersedak",
+   "dia tidak bernapas",
+   "dada saya nyeri"
+  ],
+  "passcode": [
+   "lupa sandi hp",
+   "tidak bisa buka kunci hp",
+   "lupa pin layar",
+   "pola tidak bisa",
+   "hp saya terkunci",
+   "lupa pola"
+  ],
+  "calls": [
+   "tidak bisa menelepon",
+   "telepon tidak keluar",
+   "orang tidak dengar suara saya",
+   "telepon terputus",
+   "lawan bicara tidak dengar saya",
+   "tidak bisa terima telepon"
+  ],
+  "whatsapp": [
+   "pesan whatsapp tidak terkirim",
+   "whatsapp tidak bisa dibuka",
+   "cuma centang satu",
+   "pesan wa tidak masuk",
+   "wa error",
+   "foto di wa tidak bisa diunduh"
+  ],
+  "printer": [
+   "cetak dari hp",
+   "sambungkan printer",
+   "tampilkan hp di tv",
+   "printer tidak muncul",
+   "putar video hp ke televisi",
+   "sambung hp ke tv"
+  ],
+  "broken": [
+   "layar pecah",
+   "kacanya pecah",
+   "jatuh dan pecah",
+   "ada garis di layar",
+   "layar retak",
+   "bagian belakang pecah"
+  ],
+  "camerabad": [
+   "kamera tidak bisa dibuka",
+   "foto buram",
+   "kamera hitam",
+   "kamera tidak fokus",
+   "kamera rusak",
+   "foto tidak jelas"
+  ],
+  "chat": [
+   "besok cuacanya bagaimana",
+   "ceritakan lelucon",
+   "siapa yang menang pertandingan",
+   "putar lagu",
+   "dua puluh kali lima berapa",
+   "berapa umur presiden"
+  ]
+ },
+ "ideas": {
+  "sound": "suara bunyi volume senyap hening dengar kedengaran bersuara bisu",
+  "ring": "dering berdering",
+  "call": "telepon panggilan menelepon nelpon penelepon",
+  "miss": "terlewat tak terjawab",
+  "small": "kecil kekecilan",
+  "letters": "huruf tulisan teks font kata",
+  "read": "baca membaca bacakan bacain kacamata",
+  "dark": "gelap redup kecerahan terang",
+  "see": "lihat kelihatan melihat nonton",
+  "stuck": "macet hang nyangkut beku berhenti",
+  "touch": "sentuh pencet tekan tombol dipencet",
+  "code": "kode otp angka",
+  "bank": "rekening saldo atm uang",
+  "cheat": "tipu penipu penipuan ditipu palsu bohong maling",
+  "ask": "minta diminta meminta mau",
+  "help": "ambulans kebakaran darah pingsan tersedak napas bernapas tolong",
+  "net": "internet sinyal koneksi online",
+  "room": "ruang memori penuh penyimpanan",
+  "photo": "foto gambar galeri kamera",
+  "lost": "hilang kehilangan cari ketemu lacak ketinggalan",
+  "forget": "lupa ingat",
+  "mail": "email surel",
+  "app": "aplikasi pasang instal unduh download",
+  "block": "blokir ganggu mengganggu",
+  "update": "perbarui pembaruan versi",
+  "lang": "bahasa inggris indonesia",
+  "chatapp": "whatsapp wa pesan chat",
+  "device": "printer cetak televisi tv",
+  "broken": "pecah retak rusak kaca",
+  "chat": "lelucon lucu lagu resep cuaca",
+  "person": "ibu ayah anak cucu nenek kakek suami istri saudara bayi",
+  "battery": "baterai batre lowbat",
+  "charge": "cas dicas ngecas charger colok dicolok casan",
+  "fast": "cepat boros",
+  "slow": "lambat lemot lelet lama pelan",
+  "hot": "panas kepanasan",
+  "data": "kuota paket data",
+  "screen": "layar",
+  "off": "mati padam matikan",
+  "torch": "senter lampu",
+  "ear": "earphone headset earbuds tws",
+  "link": "tautan link paket tilang tagihan",
+  "card": "kartu ktp nik",
+  "safe": "aman melindungi jaga",
+  "passwd": "sandi password",
+  "make": "buat bikin baru",
+  "ai": "ai kecerdasan buatan",
+  "speak": "bicara ngomong ngobrol ucapkan",
+  "secret": "rahasia pribadi",
+  "delete": "hapus buang terhapus kehapus hilangkan",
+  "contact": "kontak",
+  "alarm": "alarm bangun bangunkan",
+  "night": "malam tidur",
+  "water": "air basah kecemplung hujan kehujanan",
+  "video": "video film",
+  "voice": "suara rekam merekam",
+  "group": "grup",
+  "place": "peta lokasi alamat jalan",
+  "travel": "perjalanan negeri liburan bepergian",
+  "sim": "sim operator",
+  "share": "kirim bagikan mengirim bagi",
+  "file": "file dokumen berkas",
+  "finger": "jari sidik wajah",
+  "lock": "kunci terkunci pola pin",
+  "keyboard": "keyboard mengetik ngetik",
+  "translate": "terjemahkan penerjemah terjemahan",
+  "rotate": "berputar miring muter",
+  "stranger": "asing dikenal",
+  "adverts": "iklan promosi",
+  "money": "uang duit bayar transfer",
+  "wrong": "salah keliru",
+  "police": "polisi ditangkap penjara",
+  "job": "kerja pekerjaan lowongan",
+  "loan": "pinjaman pinjol utang rentenir",
+  "prize": "hadiah menang undian",
+  "shop": "toko belanja beli",
+  "invest": "investasi untung kripto",
+  "_skip": "daerah kapan berat"
+ }
+}

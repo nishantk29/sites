@@ -2,7 +2,7 @@
 
 https://overtheline.hatethespurs.com. Type a Premier League claim and see if it is true: yes, no or it depends, with the numbers drawn on a pitch. A ball on a goal line gives the verdict, by the laws of the game: all of it has to be over.
 
-Everything runs in the reader's browser. There is no server code beyond security headers, no model and no account.
+Everything runs in the reader's browser. There is no server code (`public/_headers` holds the security headers), no model and no account.
 
 ## Parts
 

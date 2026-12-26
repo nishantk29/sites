@@ -1,5 +1,5 @@
 /* The 3D machine pages: the machine stays in view while the story scrolls past it. Shared by every machine page. */
-.gtp{--stage:var(--tint);--stage-line:transparent;--top:57px;background:var(--tint)}
+.gtp{--stage:var(--tint);--stage-line:transparent;--top:56px;background:var(--tint)}
 .gtp .note,.gtp .how__note,.gtp .gt-step p{color:var(--ink-2)}
 .gt{display:grid;min-width:0}
 .gt-stage{margin:0;min-width:0;position:sticky;top:var(--top);z-index:2;display:grid;grid-template-rows:minmax(0,1fr) auto;height:56svh;background:var(--stage);border-bottom:1px solid var(--stage-line)}
@@ -12,6 +12,15 @@
 .gt-lines path{fill:none;stroke:var(--ink-3);stroke-width:1;opacity:0}
 .gt-lines circle{fill:var(--ink);opacity:0}
 .gt-lines .is-on{opacity:1}
+/* arrows: what moves, and which way (tools/web/src/arrows.js) */
+.gt-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.gt-arrow{--go:var(--ink)}
+.gt-arrow path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gt-arrow .gt-arrow__edge{stroke:var(--stage);stroke-width:12}
+.gt-arrow .gt-arrow__line{stroke:var(--go);stroke-width:7}
+.gt-arrow .gt-arrow__tip{fill:var(--go);stroke:var(--go);stroke-width:2}
+.gt-arrow .gt-arrow__dots{stroke:#fff;stroke-width:4;stroke-dasharray:.1 19.9}
+.gt-arrow--air{--go:#1f66d0}.gt-arrow--gas{--go:#d4430c}.gt-arrow--fuel{--go:#8a6100}.gt-arrow--cool{--go:#6b7280}.gt-arrow--water{--go:#0a78a8}.gt-arrow--steam{--go:#566b8c}.gt-arrow--power{--go:#0a7a4b}.gt-arrow--sun{--go:#b4530a}.gt-arrow--turn{--go:#0f141b}
 .gt-labels{position:absolute;inset:0;pointer-events:none}
 .gt-label{position:absolute;left:0;top:0;white-space:nowrap;font-size:var(--fs-sub);font-weight:600;color:var(--ink);background:var(--stage);padding:0 var(--s2);border-bottom:1px solid var(--ink-3);opacity:0}
 .gt-label.is-on{opacity:1}
@@ -24,9 +33,11 @@
 .gt:not(.is-live) .gt-bar{display:none}
 .gt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s3);padding:var(--s2) var(--s3);border-top:1px solid var(--stage-line)}
 .gt-bar .nk-btn{padding:0 var(--s4)}
-.gt-speed input:focus-visible,.gt-term:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.gt-speed{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--control-h);font-size:var(--fs-sub);color:var(--ink-2)}
-.gt-speed input{width:5rem;height:var(--control-h);min-height:var(--control-h);accent-color:var(--accent)}
+/* solid, so the words stay readable when a machine is behind them */
+.gt-bar .nk-btn--secondary{background:color-mix(in srgb,var(--ink) 12%,var(--stage))}
+.gt-bar #gt-next{min-width:7.5rem}
+.gt-bar #gt-play{margin-left:auto;min-width:5.5rem}
+.gt-term:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .gt-note{display:none;font-size:var(--fs-sub);color:var(--ink-2);background:var(--stage);padding:0 var(--s2)}
 
 .gt-story{display:grid;min-width:0;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
@@ -38,6 +49,7 @@
 .gt-step h2{font-size:var(--fs-title2);line-height:var(--lh-title1)}
 .gt-step p:not(.gt-step__n){font-family:var(--font);font-size:var(--fs-lead);line-height:1.6;color:var(--ink);max-width:34rem;text-wrap:pretty}
 .gt-step p.gt-hint{font-family:var(--font);font-size:var(--fs-sub);color:var(--ink-2)}
+.gt-step p.gt-watch{font-weight:500}
 .gt-term{display:inline;font:inherit;color:var(--ink);background:none;border:0;border-bottom:1px dotted var(--ink-2);border-radius:0;padding:0;cursor:pointer}
 .gt-nb{white-space:nowrap}
 .gt-term:hover,.gt-term:focus-visible{border-bottom:2px solid var(--c-variable)}

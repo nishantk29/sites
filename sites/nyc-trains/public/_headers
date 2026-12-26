@@ -1,0 +1,8 @@
+# The security headers on every page and file, the same set src/worker.js puts on /api answers (test/unit/headers.test.js).
+# Geolocation stays allowed: the map's "near me" uses it.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), payment=()
+  Content-Security-Policy: frame-ancestors 'none'; worker-src 'self'; child-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://geosearch.planninglabs.nyc; img-src 'self' data: https://tiles.openfreemap.org

@@ -54,10 +54,23 @@ function wall(m, name, points, tall, thick, group, within, closed) {
 }
 function block(m, x, z, w, h, d, turn, group, colour = STONE, base = heightAt(x, z)) {
   const g = group ? 10 + RUINS.indexOf(group) : 0, c = Math.cos(turn), s = Math.sin(turn);
+  if (group && group !== 'town') return keep(m, x, z, w, h, d, c, s, g, colour, base);
   m.style(colour, 3, g, base).box(x, base - 0.3, z, w, h + 0.3, d, turn);
   m.style(ROOF, 0, g, base).box(x, base + h, z, w * 1.05, 0.07, d * 1.05, turn);
   m.style(STONE_DARK, 0, g, base).box(x, base + h + 0.02, z, w * 0.86, 0.06, d * 0.84, turn);
   return { q: (i, j) => [x + i * c - (d / 2 + 0.02) * s, base + j, z + i * s + (d / 2 + 0.02) * c], g, base };
+}
+// A gun tower of a fort, built in small squares so that it breaks unevenly, with a string course and a parapet with gaps for guns.
+function keep(m, x, z, w, h, d, c, s, g, colour, base) {
+  const nx = Math.round(w / 0.45), nz = Math.round(d / 0.45), at = (i, j, y, out = 1) => { const u = (i / nx - 0.5) * w * out, v = (j / nz - 0.5) * d * out; return [x + u * c - v * s, y, z + u * s + v * c]; }, foot = base - 0.3, top = base + h, rows = [foot, base + h * 0.5, top];
+  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) m.style((i + j) % 2 ? ROOF : STONE_LIT, 0, g, base).quad(at(i, j + 1, top), at(i + 1, j + 1, top), at(i + 1, j, top), at(i, j, top));
+  const face = (p, q, k) => {
+    for (let r = 0; r < 2; r++) m.style((k + r) % 2 ? STONE : colour, 3, g, base).quad(p(rows[r], 1.05 - r * 0.02), q(rows[r], 1.05 - r * 0.02), q(rows[r + 1], 1.03 - r * 0.03), p(rows[r + 1], 1.03 - r * 0.03));
+    m.style(STONE_LIT, 0, g, base).quad(p(top - 0.1, 1.05), q(top - 0.1, 1.05), q(top, 1.05), p(top, 1.05)).quad(p(top, 1.05), q(top, 1.05), q(top, 0.98), p(top, 0.98));
+    if (k % 3) { const y = top + 0.34; m.style(STONE_LIT, 3, g, base).quad(p(top, 1), q(top, 1), q(y, 1), p(y, 1)).quad(q(top, 0.86), p(top, 0.86), p(y, 0.86), q(y, 0.86)).quad(p(y, 1), q(y, 1), q(y, 0.86), p(y, 0.86)).quad(p(top, 0.86), p(top, 1), p(y, 1), p(y, 0.86)).quad(q(top, 1), q(top, 0.86), q(y, 0.86), q(y, 1)); }
+  };
+  for (let i = 0; i < nx; i++) { face((y, o) => at(i, nz, y, o), (y, o) => at(i + 1, nz, y, o), i + 1); face((y, o) => at(i + 1, 0, y, o), (y, o) => at(i, 0, y, o), i + 1); }
+  for (let j = 0; j < nz; j++) { face((y, o) => at(nx, j + 1, y, o), (y, o) => at(nx, j, y, o), j + 1); face((y, o) => at(0, j, y, o), (y, o) => at(0, j + 1, y, o), j + 1); }
 }
 function house(m, x, z, w, h, d, turn, colour, luck) {
   const { q, g, base } = block(m, x, z, w, h, d, turn, 'town', colour), hole = (i, j, a, b, c = DARK) => m.style(c, 0, g, base).quad(q(i - a, j), q(i + a, j), q(i + a, j + b), q(i - a, j + b));

@@ -4,23 +4,20 @@ import { mountLessons, quietNames } from '../engine/lessons.js';
 import * as battle from './battle.js';
 import * as art from './huamanga.js';
 import { mountGully } from './gully.js';
+import { buildArmy } from '../engine/timeline.js';
+import { pathShot } from '../engine/glide.js';
+import { eyeAt, viewAt } from './views.js';
+import { height } from './ground.js';
 
-// The camera stands in the west, behind Sucre's line, and looks east to the mountain (a turn of about -1.57).
-// One shot per chapter.
-const shots = [
-  { x: 21, z: 0, dist: 122, yaw: -1.57, pitch: 0.55 },
-  { x: 10, z: -13, dist: 74, yaw: -1.9, pitch: 0.5 },
-  { x: 10, z: 16, dist: 68, yaw: -1.25, pitch: 0.52 },
-  // The turn of the battle: the camera closes and drops over Córdova's advance, then rises and pulls back as the royal centre breaks.
-  { x: 18, z: 10, dist: 66, yaw: -1.2, pitch: 0.5, to: { x: 24, z: 6, dist: 46, yaw: -1.38, pitch: 0.33 } },
-  { x: 26, z: 5, dist: 46, yaw: -1.5, pitch: 0.3, to: { x: 33, z: 2, dist: 78, yaw: -1.62, pitch: 0.58 } },
-  { x: 8, z: -14, dist: 72, yaw: -1.95, pitch: 0.54 },
-  { x: 16, z: 0, dist: 170, yaw: -1.57, pitch: 0.62 },
-];
-const whole = { x: 10, z: 0, dist: 270, yaw: -1.57, pitch: 0.62 };
+// The camera's path is in views.js: at the height of a rider, near the men, on one thing at a time. `WIDE` is as far
+// back as the reader can pull: the whole slab from above, with its lettered border.
+const WIDE = { x: 10, z: 0, dist: 270, yaw: -1.57, pitch: 0.62 };
+const army = buildArmy(battle.UNITS, 1824), whole = { now: 0, ...viewAt(0, army) };
+let player = null;
+const shot = pathShot({ eyeAt: (t, out) => eyeAt(t, army, out), heightAt: height, whole, player: () => player }), shots = battle.CHAPTERS.map(() => shot);
 
 quietNames();
-const player = mountPlayer({ battle, art, shots, whole, seed: 1824 });
+player = mountPlayer({ battle, art, shots, whole, seed: 1824, lowest: 0.05, closest: 6, wide: WIDE, keen: 60 });
 window.battle = player;
 mountGully(player);
 mountLessons({ player, battle, sides: ['patriots', 'royalists'], again: 30 });

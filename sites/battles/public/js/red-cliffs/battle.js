@@ -1,7 +1,9 @@
 // Red Cliffs, winter of 208 to 209. The view looks north-west across the Yangzi: -z (up the screen) is Cao Cao's bank
 // at Wulin, +z is the allied bank under the Red Cliffs, +x is downstream. The south-east wind therefore blows up the
 // screen. The field is a schematic: the histories give the order of events, not measured positions, and the site
-// itself is disputed. Sources are on the page. One figure stands for roughly 1,000 men, except the ten fire ships.
+// itself is disputed. Sources are on the page. One figure stands for roughly 1,000 men, except the ten fire ships. The small
+// chart draws these figures as dots (chart.js), the close-up takes its fire from them (qiangjin.js), and the pictures from on
+// deck (stages.js) follow the same order of events at true size.
 
 export const MEN_PER_FIGURE = 1000;
 export const DURATION = 100;
@@ -19,8 +21,8 @@ export const CHAPTERS = [
   { t: 87, title: 'The road to Huarong', focus: ['caoArmy', 'liuBei', 'zhouFleet'], text: 'Cao Cao’s men walk west through marshland towards Jiangling. The weakest are made to carry bundles of grass to fill the mud so the horsemen can pass, and many are trampled. Liu Bei and Zhou Yu follow by land and water. Sun Quan’s biography says more than half of Cao Cao’s soldiers died of hunger and sickness.' },
 ];
 
-// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
-// for in that picture, and the sentence shown beside it.
+// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure of the
+// battle's record stands for there (its fire is taken from those figures), and the sentence shown beside it.
 export const MOMENT = {
   from: 60, to: 74, scale: '16,000 to 22,000',
   says: 'This picture is carved lacquer, so every ship is a red line. The long row is Cao Cao’s fleet. Gold is what the fire has reached. It runs from ship to ship because they are moored bow to stern.',

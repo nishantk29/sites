@@ -71,7 +71,7 @@
     var v = +range.value / 100, playing = false, raf = 0, last = 0, played = false;
     function tick(now) {
       if (!playing) return;
-      v += Math.min(0.05, (now - last) / 1000) * 0.12; last = now;
+      v += Math.min(0.05, (now - last) / 1000) * 0.08; last = now;
       if (v >= 1) { v = 1; render(v); stop(); return; }
       render(v);
       raf = requestAnimationFrame(tick);
