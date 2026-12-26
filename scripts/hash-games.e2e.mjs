@@ -71,15 +71,15 @@ async function run(game, base, [w, h]) {
   }
   if (game === 'council-night') {
     await page.goto(base, { waitUntil: 'networkidle' });
-    const btn = page.locator('[data-theme-toggle]');
-    assert.equal(await btn.count(), 1, 'sun/moon button');
+    assert.equal(await page.locator('[data-theme-settings]').count(), 1, 'one Settings row');
     assert.equal(await page.locator('.page-bar, .dim-switch').count(), 0, 'no separate bar or Low light word button');
-    const box = await btn.boundingBox(); assert.ok(box.width >= 44 && box.height >= 44, `tap size ${box.width}x${box.height}`);
-    const label = () => btn.getAttribute('aria-label'); const first = await label();
-    await btn.click(); const second = await label();
-    assert.notEqual(first, second, 'icon/label swap'); assert.equal(await btn.getAttribute('aria-pressed'), second === 'Switch to light mode' ? 'true' : 'false');
+    await page.locator('[popovertarget]').first().click();
+    await page.locator('[data-theme-settings] > summary').click();
+    const dark = page.locator('[data-theme-choice="dark"]');
+    const box = await dark.boundingBox(); assert.ok(box.width >= 44 && box.height >= 44, `tap size ${box.width}x${box.height}`);
+    await dark.click(); assert.equal(await dark.getAttribute('aria-pressed'), 'true');
     await page.reload({ waitUntil: 'networkidle' });
-    assert.equal(await page.locator('[data-theme-toggle]').getAttribute('aria-label'), second, 'remembered after reload');
+    assert.equal(await dark.getAttribute('aria-pressed'), 'true', 'remembered after reload');
     await shot('theme');
   }
   assert.deepEqual(errs, [], `${game} ${w}: page errors`);

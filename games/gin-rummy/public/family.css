@@ -484,33 +484,16 @@
 .f-family-link__icon,.f-help-link__icon{flex:none;width:24px;height:24px;display:block}
 @media (max-width:359.98px){.f-family-link__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
-/* the light/dark button (packages/foundation/theme.mjs): icon only, 52px target, same 24px outlined icon as help, ink
-   colour. A moon while the page is light, a sun while it is dark; the shown icon follows data-theme, or the system
-   setting when nothing is chosen (CSS only, so there is no flash). */
-.f-theme-toggle{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:var(--f-btn-h);height:var(--f-btn-h);margin:0 calc(-1 * var(--f-s1));padding:0;
-  border:0;border-radius:var(--f-r-inset);background:none;color:inherit;cursor:pointer;font:inherit;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
-.f-theme-toggle:hover{background:var(--f-wash)}
-.f-theme-toggle:active{background:color-mix(in srgb,var(--f-ink) 16%,var(--f-bg))}
-.f-theme-toggle:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
-.f-theme-toggle svg{grid-area:1/1;width:24px;height:24px}
-.f-theme-toggle__moon{display:block}
-.f-theme-toggle__sun{display:none}
-:root[data-theme="dark"] .f-theme-toggle__moon,:root[data-theme-auto="dark"]:not([data-theme="light"]) .f-theme-toggle__moon{display:none}
-:root[data-theme="dark"] .f-theme-toggle__sun,:root[data-theme-auto="dark"]:not([data-theme="light"]) .f-theme-toggle__sun{display:block}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) .f-theme-toggle__moon{display:none}
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .f-theme-toggle__sun{display:block}}
-@media print{.f-theme-toggle{display:none}}
-
 /* the one menu (owner, 2026-12-22): one button at the end of the top bar; the rows are full-width controls */
 .f-nav-btn{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:var(--f-btn-h);height:var(--f-btn-h);margin:0 0 0 auto;padding:0;
   border:0;border-radius:var(--f-r-inset);background:none;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
 .f-nav-btn:hover{background:var(--f-wash)}
 .f-nav-btn:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 .f-nav-btn svg{width:24px;height:24px}
-.f-nav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + var(--f-btn-h) + var(--f-s4)) max(var(--f-margin),calc((100% - var(--f-maxw)) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * var(--f-margin));margin:0;padding:var(--f-s2);
+.f-nav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + var(--f-btn-h) + var(--f-s4)) max(var(--f-margin),calc((100% - var(--f-maxw)) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * var(--f-margin));max-height:calc(100dvh - var(--f-btn-h) - var(--f-s4) - var(--f-s4));overflow-y:auto;margin:0;padding:var(--f-s2);
   border:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg));border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
 .f-nav:popover-open{display:grid;gap:var(--f-s1)}
-.f-nav[popover] > a,.f-nav[popover] > .f-theme-toggle{display:flex;align-items:center;justify-content:flex-start;gap:var(--f-s3);box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:var(--f-btn-h);margin:0;padding:0 var(--f-s3);
+.f-nav[popover] > a,.f-settings > summary,.f-settings button{display:flex;align-items:center;justify-content:flex-start;gap:var(--f-s3);box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:var(--f-btn-h);margin:0;padding:0 var(--f-s3);
   border-radius:var(--f-r-inset);color:inherit;font:inherit;font-size:var(--f-fs-body);font-weight:var(--f-w-bold);line-height:1.2;text-align:left;text-decoration:none}
 .f-nav .f-nav__game{display:grid;gap:var(--f-s1);margin-bottom:var(--f-s1);padding-bottom:var(--f-s2);border-bottom:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg))}
 .f-nav .f-nav__item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;width:100%;min-height:var(--f-btn-h);margin:0;padding:var(--f-s2) var(--f-s3);border:0;border-radius:var(--f-r-inset);background:none;color:inherit;
@@ -523,8 +506,15 @@
 .f-nav > a:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
 .f-nav svg{flex:none;width:24px;height:24px}
 .f-nav .f-family-link__label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-.f-nav > .f-theme-toggle::after{content:"Dark mode"}
-.f-nav > .f-theme-toggle[aria-pressed="true"]::after{content:"Light mode"}
+/* Settings (packages/foundation/theme.mjs): Automatic, Light and Dark under one row, the chosen one dotted. */
+.f-settings > summary{list-style:none;cursor:pointer}
+.f-settings > summary::-webkit-details-marker{display:none}
+.f-settings button{border:0;background:none;cursor:pointer;font-weight:var(--f-w-regular);-webkit-appearance:none;appearance:none}
+.f-settings button::before{content:"";flex:none;width:var(--f-s5);text-align:center}
+.f-settings button[aria-pressed="true"]{font-weight:var(--f-w-bold)}
+.f-settings button[aria-pressed="true"]::before{content:"\2713"}
+.f-settings > summary:hover,.f-settings button:hover{background:var(--f-wash)}
+.f-settings > summary:focus-visible,.f-settings button:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
 @supports not selector(:popover-open){.f-nav-btn{display:none}.f-nav{display:flex;margin-left:auto}}
 @media print{.f-nav-btn{display:none}}
 

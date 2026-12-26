@@ -113,33 +113,16 @@ const TEMPLATE = `
 .$pfamily-link__icon,.$phelp-link__icon{flex:none;width:24px;height:24px;display:block}
 @media (max-width:359.98px){.$pfamily-link__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
-/* the light/dark button (packages/foundation/theme.mjs): icon only, 52px target, same 24px outlined icon as help, ink
-   colour. A moon while the page is light, a sun while it is dark; the shown icon follows data-theme, or the system
-   setting when nothing is chosen (CSS only, so there is no flash). */
-.$ptheme-toggle{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:$control-h;height:$control-h;margin:0 calc(-1 * $s1);padding:0;
-  border:0;border-radius:$radius;background:none;color:inherit;cursor:pointer;font:inherit;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
-.$ptheme-toggle:hover{background:$wash}
-.$ptheme-toggle:active{background:color-mix(in srgb,$ink 16%,$bg)}
-.$ptheme-toggle:focus-visible{outline:3px solid $ink;outline-offset:2px}
-.$ptheme-toggle svg{grid-area:1/1;width:24px;height:24px}
-.$ptheme-toggle__moon{display:block}
-.$ptheme-toggle__sun{display:none}
-:root[data-theme="dark"] .$ptheme-toggle__moon,:root[data-theme-auto="dark"]:not([data-theme="light"]) .$ptheme-toggle__moon{display:none}
-:root[data-theme="dark"] .$ptheme-toggle__sun,:root[data-theme-auto="dark"]:not([data-theme="light"]) .$ptheme-toggle__sun{display:block}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) .$ptheme-toggle__moon{display:none}
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .$ptheme-toggle__sun{display:block}}
-@media print{.$ptheme-toggle{display:none}}
-
 /* the one menu (owner, 2026-12-22): one button at the end of the top bar; the rows are full-width controls */
 .$pnav-btn{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:$control-h;height:$control-h;margin:0 0 0 auto;padding:0;
   border:0;border-radius:$radius;background:none;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
 .$pnav-btn:hover{background:$wash}
 .$pnav-btn:focus-visible{outline:3px solid $ink;outline-offset:2px}
 .$pnav-btn svg{width:24px;height:24px}
-.$pnav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + $control-h + $s4) max($margin,calc((100% - $maxw) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * $margin);margin:0;padding:$s2;
+.$pnav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + $control-h + $s4) max($margin,calc((100% - $maxw) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * $margin);max-height:calc(100dvh - $control-h - $s4 - $s4);overflow-y:auto;margin:0;padding:$s2;
   border:$border-w solid color-mix(in srgb,$ink 20%,$bg);border-radius:$radius;background:$bg;color:$ink}
 .$pnav:popover-open{display:grid;gap:$s1}
-.$pnav[popover] > a,.$pnav[popover] > .$ptheme-toggle{display:flex;align-items:center;justify-content:flex-start;gap:$s3;box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:$control-h;margin:0;padding:0 $s3;
+.$pnav[popover] > a,.$psettings > summary,.$psettings button{display:flex;align-items:center;justify-content:flex-start;gap:$s3;box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:$control-h;margin:0;padding:0 $s3;
   border-radius:$radius;color:inherit;font:inherit;font-size:$fs-body;font-weight:$w-bold;line-height:1.2;text-align:left;text-decoration:none}
 .$pnav .$pnav__game{display:grid;gap:$s1;margin-bottom:$s1;padding-bottom:$s2;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg)}
 .$pnav .$pnav__item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;width:100%;min-height:$control-h;margin:0;padding:$s2 $s3;border:0;border-radius:$radius;background:none;color:inherit;
@@ -152,8 +135,15 @@ const TEMPLATE = `
 .$pnav > a:focus-visible{outline:3px solid $ink;outline-offset:-3px}
 .$pnav svg{flex:none;width:24px;height:24px}
 .$pnav .$pfamily-link__label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-.$pnav > .$ptheme-toggle::after{content:"Dark mode"}
-.$pnav > .$ptheme-toggle[aria-pressed="true"]::after{content:"Light mode"}
+/* Settings (packages/foundation/theme.mjs): Automatic, Light and Dark under one row, the chosen one dotted. */
+.$psettings > summary{list-style:none;cursor:pointer}
+.$psettings > summary::-webkit-details-marker{display:none}
+.$psettings button{border:0;background:none;cursor:pointer;font-weight:$w-regular;-webkit-appearance:none;appearance:none}
+.$psettings button::before{content:"";flex:none;width:$s5;text-align:center}
+.$psettings button[aria-pressed="true"]{font-weight:$w-bold}
+.$psettings button[aria-pressed="true"]::before{content:"\\2713"}
+.$psettings > summary:hover,.$psettings button:hover{background:$wash}
+.$psettings > summary:focus-visible,.$psettings button:focus-visible{outline:3px solid $ink;outline-offset:-3px}
 @supports not selector(:popover-open){.$pnav-btn{display:none}.$pnav{display:flex;margin-left:auto}}
 @media print{.$pnav-btn{display:none}}
 

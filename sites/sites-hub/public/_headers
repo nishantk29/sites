@@ -1,7 +1,7 @@
 # The security headers on every page and file. Everything is self-hosted; Cloudflare Web Analytics is added at the edge, so its
 # script and beacon are allowed, and the count of manuals comes from the Manuals site.
 /*
-  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self' 'sha256-d1MPocpW1PMnDwX9h24HDS9G21OBIfItLdjxZWh/iHg=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://manuals.hatethespurs.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self' 'sha256-mFFrXRhJ0dL2jWvHu4I+RFL0164V6KChrClEcAEvABY=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com https://manuals.hatethespurs.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

@@ -543,7 +543,7 @@ main .nk-filters button:not([aria-pressed="true"]):not([aria-selected="true"]) {
 /* Header and footer in the same look (docs/redesign-direction.md): the header is the colour of the field under it, the footer closes on a train. */
 .nk-top { border-bottom-color: transparent; background: var(--bg); }
 body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: var(--sky); color: var(--sky-ink); }
-.nk-top .nk-theme-toggle:focus-visible, .nk-top a:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
+.nk-top .nk-settings > summary:focus-visible, .nk-top .nk-settings button:focus-visible, .nk-top a:focus-visible { outline: 3px solid currentColor; outline-offset: -3px; }
 .nk-foot { border: 0; }
 .nk-foot::before { content: ""; display: block; height: clamp(48px, 12vw, 88px); background: url("/art/train.svg") left bottom / auto 100% repeat-x; }
 /* Credits stays on the page's left edge and the sign-off on its right edge (scripts/header-align.e2e.mjs). */

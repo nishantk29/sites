@@ -66,33 +66,16 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-family-link__icon,.nk-help-link__icon{flex:none;width:24px;height:24px;display:block}
 @media (max-width:359.98px){.nk-family-link__label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 
-/* the light/dark button (packages/foundation/theme.mjs): icon only, 52px target, same 24px outlined icon as help, ink
-   colour. A moon while the page is light, a sun while it is dark; the shown icon follows data-theme, or the system
-   setting when nothing is chosen (CSS only, so there is no flash). */
-.nk-theme-toggle{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:var(--control-h);height:var(--control-h);margin:0 calc(-1 * var(--s1));padding:0;
-  border:0;border-radius:var(--r-control);background:none;color:inherit;cursor:pointer;font:inherit;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
-.nk-theme-toggle:hover{background:color-mix(in srgb, var(--ink) 7%, var(--bg))}
-.nk-theme-toggle:active{background:color-mix(in srgb,var(--ink) 16%,var(--bg))}
-.nk-theme-toggle:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.nk-theme-toggle svg{grid-area:1/1;width:24px;height:24px}
-.nk-theme-toggle__moon{display:block}
-.nk-theme-toggle__sun{display:none}
-:root[data-theme="dark"] .nk-theme-toggle__moon,:root[data-theme-auto="dark"]:not([data-theme="light"]) .nk-theme-toggle__moon{display:none}
-:root[data-theme="dark"] .nk-theme-toggle__sun,:root[data-theme-auto="dark"]:not([data-theme="light"]) .nk-theme-toggle__sun{display:block}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) .nk-theme-toggle__moon{display:none}
-  :root:not([data-theme="light"]):not([data-theme="dark"]) .nk-theme-toggle__sun{display:block}}
-@media print{.nk-theme-toggle{display:none}}
-
 /* the one menu (owner, 2026-12-22): one button at the end of the top bar; the rows are full-width controls */
 .nk-nav-btn{flex:none;display:inline-grid;place-items:center;box-sizing:border-box;width:var(--control-h);height:var(--control-h);margin:0 0 0 auto;padding:0;
   border:0;border-radius:var(--r-control);background:none;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
 .nk-nav-btn:hover{background:color-mix(in srgb, var(--ink) 7%, var(--bg))}
 .nk-nav-btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .nk-nav-btn svg{width:24px;height:24px}
-.nk-nav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + var(--control-h) + var(--s4)) max(var(--margin),calc((100% - var(--maxw)) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * var(--margin));margin:0;padding:var(--s2);
+.nk-nav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + var(--control-h) + var(--s4)) max(var(--margin),calc((100% - var(--maxw)) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * var(--margin));max-height:calc(100dvh - var(--control-h) - var(--s4) - var(--s4));overflow-y:auto;margin:0;padding:var(--s2);
   border:var(--line) solid color-mix(in srgb,var(--ink) 20%,var(--bg));border-radius:var(--r-control);background:var(--bg);color:var(--ink)}
 .nk-nav:popover-open{display:grid;gap:var(--s1)}
-.nk-nav[popover] > a,.nk-nav[popover] > .nk-theme-toggle{display:flex;align-items:center;justify-content:flex-start;gap:var(--s3);box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:var(--control-h);margin:0;padding:0 var(--s3);
+.nk-nav[popover] > a,.nk-settings > summary,.nk-settings button{display:flex;align-items:center;justify-content:flex-start;gap:var(--s3);box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:var(--control-h);margin:0;padding:0 var(--s3);
   border-radius:var(--r-control);color:inherit;font:inherit;font-size:var(--nk-fs-body);font-weight:var(--nk-w-bold);line-height:1.2;text-align:left;text-decoration:none}
 .nk-nav .nk-nav__game{display:grid;gap:var(--s1);margin-bottom:var(--s1);padding-bottom:var(--s2);border-bottom:var(--line) solid color-mix(in srgb,var(--ink) 20%,var(--bg))}
 .nk-nav .nk-nav__item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;width:100%;min-height:var(--control-h);margin:0;padding:var(--s2) var(--s3);border:0;border-radius:var(--r-control);background:none;color:inherit;
@@ -105,8 +88,15 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-nav > a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .nk-nav svg{flex:none;width:24px;height:24px}
 .nk-nav .nk-family-link__label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-.nk-nav > .nk-theme-toggle::after{content:"Dark mode"}
-.nk-nav > .nk-theme-toggle[aria-pressed="true"]::after{content:"Light mode"}
+/* Settings (packages/foundation/theme.mjs): Automatic, Light and Dark under one row, the chosen one dotted. */
+.nk-settings > summary{list-style:none;cursor:pointer}
+.nk-settings > summary::-webkit-details-marker{display:none}
+.nk-settings button{border:0;background:none;cursor:pointer;font-weight:var(--nk-w-regular);-webkit-appearance:none;appearance:none}
+.nk-settings button::before{content:"";flex:none;width:var(--s5);text-align:center}
+.nk-settings button[aria-pressed="true"]{font-weight:var(--nk-w-bold)}
+.nk-settings button[aria-pressed="true"]::before{content:"\2713"}
+.nk-settings > summary:hover,.nk-settings button:hover{background:color-mix(in srgb, var(--ink) 7%, var(--bg))}
+.nk-settings > summary:focus-visible,.nk-settings button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 @supports not selector(:popover-open){.nk-nav-btn{display:none}.nk-nav{display:flex;margin-left:auto}}
 @media print{.nk-nav-btn{display:none}}
 

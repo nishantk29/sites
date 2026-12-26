@@ -5,7 +5,7 @@
 // "How to play" help link. Styles live in css/chrome.css and use only tokens.css values.
 
 import { SITES_URL, GAMES_URL, FAMILY as LINKS, esc, homeIcon, allIcon, menu as navMenu, helpIcon, searchField, notFoundMain } from '../../foundation/components.mjs';
-import { themeButton, THEME_HEAD } from '../../foundation/theme.mjs';
+import { themeSettings, THEME_HEAD } from '../../foundation/theme.mjs';
 
 export { THEME_HEAD };
 
@@ -40,7 +40,7 @@ export function header({ name, home = '/', help, family = 'sites', current = '',
   const famLink = fam ? `<a class="nk-top__family-link nk-family-link" href="${fam.href}" title="${fam.title}">${(menu ? allIcon : homeIcon)('nk-family-link__icon')}<span class="nk-family-link__label">${fam.label}</span></a>` : '';
   const choice = settings?.href
     ? `<a class="nk-top__icon-link nk-top__settings" href="${esc(settings.href)}" aria-label="${esc(settings.label || 'Settings')}" title="${esc(settings.label || 'Settings')}"${current === settings.href ? ' aria-current="page"' : ''}>${gearIcon('nk-settings-link__icon')}${menu ? `<span>${esc(settings.label || 'Settings')}</span>` : ''}</a>`
-    : theme ? themeButton('nk-') : '';
+    : theme ? themeSettings('nk-') : '';
   const helpLink = `<a class="nk-top__icon-link" href="${esc(help.href)}" aria-label="${esc(label)}" title="${esc(label)}"${current === help.href ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}${menu ? '<span>Help</span>' : ''}</a>`;
   const rest = menu
     ? navMenu({ p: 'nk-', items: [`<a class="nk-nav__home" href="${esc(home)}">${homeIcon('nk-nav__icon')}<span>Home</span></a>`, famLink, choice, helpLink] })

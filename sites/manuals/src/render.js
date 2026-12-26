@@ -33,7 +33,7 @@ function head(theme) {
 // The family's one-row top bar: the name and one menu. Light or dark is a page here, not a button, so no script is needed.
 // Away from the front page a search row sits under it, in the same band.
 function top({ current, q = '', front = false }) {
-  const bar = header({ name: SITE, help: { href: '/help' }, current, theme: false, settings: { href: '/settings', label: 'Light or dark' }, menu: true });
+  const bar = header({ name: SITE, help: { href: '/help' }, current, theme: false, settings: { href: '/settings', label: 'Settings' }, menu: true });
   return front ? bar : `${bar}\n<div class="finder">${searchForm({ q, compact: true })}</div>`;
 }
 

@@ -2511,6 +2511,15 @@
       "check": "sites/power/test/grid.test.mjs",
       "status": "enforced",
       "note": ""
+    },
+    {
+      "id": "R-281",
+      "rule": "Light and dark sit behind Settings in the menu on every site and game, never as a switch on the page; following the device is the default",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "scripts/theme-toggle.test.mjs",
+      "status": "enforced",
+      "note": ""
     }
   ]
 }
