@@ -3,7 +3,7 @@
     {
       "order": 310,
       "id": "onthehour",
-      "visible": true,
+      "visible": false,
       "kind": "game",
       "name": "On the Hour",
       "href": "https://onthehour.hatethespurs.com",

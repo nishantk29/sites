@@ -4,13 +4,13 @@
    Dark mode follows the system (prefers-color-scheme) unless the page sets data-theme="light"; data-theme="dark" forces it.
    Every pair stays at 4.5:1 or better. */
 :root{--f-accent:#17123A;--f-on-accent:#EFECFF;--f-display-font:"Unbounded","Rubik",system-ui,sans-serif;--f-bg:#D6CEFF;--f-ink:#17123A;--f-line:#17123A;
-  --band:#2A1F6E;--band-ink:#F6F4FF;--sec-pick:#FFE3A3;--sec-party:#FFC9D2;--sec-cards:#BFE8D2;--sec-daily:#C4E0FF;--sec-action:#FFD6B0;--muted:#433D6B;--line-soft:rgba(23,18,58,.24);--wash:rgba(23,18,58,.08);--f-ui-font:"Rubik",system-ui,sans-serif;color-scheme:light}
+  --band:#2A1F6E;--band-ink:#F6F4FF;--sec-pick:#FFE3A3;--sec-party:#FFC9D2;--sec-cards:#BFE8D2;--sec-daily:#C4E0FF;--muted:#433D6B;--line-soft:rgba(23,18,58,.24);--wash:rgba(23,18,58,.08);--f-ui-font:"Rubik",system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){--f-accent:#EFECFF;--f-on-accent:#100C2B;--f-bg:#100C2B;--f-ink:#EFECFF;--f-line:#EFECFF;
-    --band:#1F1757;--sec-pick:#3B2C0C;--sec-party:#43162B;--sec-cards:#0D3326;--sec-daily:#102B50;--sec-action:#4A2410;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
+    --band:#1F1757;--sec-pick:#3B2C0C;--sec-party:#43162B;--sec-cards:#0D3326;--sec-daily:#102B50;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
 }
 :root[data-theme="dark"]{--f-accent:#EFECFF;--f-on-accent:#100C2B;--f-bg:#100C2B;--f-ink:#EFECFF;--f-line:#EFECFF;
-  --band:#1F1757;--sec-pick:#3B2C0C;--sec-party:#43162B;--sec-cards:#0D3326;--sec-daily:#102B50;--sec-action:#4A2410;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
+  --band:#1F1757;--sec-pick:#3B2C0C;--sec-party:#43162B;--sec-cards:#0D3326;--sec-daily:#102B50;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 button,input,select,textarea,summary{font-family:inherit}
@@ -149,7 +149,6 @@ button:disabled{opacity:.5;cursor:default}
 [data-shelf="party"]{--sec:var(--sec-party)}
 [data-shelf="cards"]{--sec:var(--sec-cards)}
 [data-shelf="daily"]{--sec:var(--sec-daily)}
-[data-shelf="action"]{--sec:var(--sec-action)}
 .shelf-count{font-size:var(--f-fs-small);font-weight:700;color:var(--muted)}
 
 /* a game: its object, its name and two quiet lines. No border and no box; the lift and shadow are the hover and press only. */

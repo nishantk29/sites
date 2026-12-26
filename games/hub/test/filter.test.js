@@ -22,18 +22,17 @@ test('players: a game fits a bucket when its player range overlaps it; max null 
   assert.equal(S.fits(byId('brass'), 'nonsense'), true, 'an unknown bucket filters nothing');
 });
 test('players: the visible games each bucket shows', () => {
-  assert.deepEqual(fitting('1'), ['beeswax', 'breaker', 'cribbage', 'earlyround', 'eightswild', 'fourgroups', 'gin-rummy', 'hearts', 'linesdown', 'numberpath', 'onthehour', 'propertydeal', 'rightofway', 'spades', 'wards', 'whodunit', 'wordladder']);
-  assert.deepEqual(fitting('2'), ['beeswax', 'bluff', 'clue', 'cribbage', 'earlyround', 'eightswild', 'gin-rummy', 'hearts', 'lastletter', 'propertydeal', 'spades']);
-  assert.deepEqual(fitting('3-4'), ['beeswax', 'bluff', 'clue', 'earlyround', 'eightswild', 'hearts', 'imposter', 'lastletter', 'odd', 'propertydeal', 'spades']);
+  assert.deepEqual(fitting('1'), ['breaker', 'cribbage', 'eightswild', 'fourgroups', 'gin-rummy', 'hearts', 'numberpath', 'propertydeal', 'spades', 'whodunit', 'wordladder']);
+  assert.deepEqual(fitting('2'), ['bluff', 'clue', 'cribbage', 'eightswild', 'gin-rummy', 'hearts', 'lastletter', 'propertydeal', 'spades']);
+  assert.deepEqual(fitting('3-4'), ['bluff', 'clue', 'eightswild', 'hearts', 'imposter', 'lastletter', 'odd', 'propertydeal', 'spades']);
   assert.deepEqual(fitting('5+'), ['bluff', 'clue', 'eightswild', 'imposter', 'lastletter', 'mafia', 'odd', 'propertydeal']);
 });
-test('collections (owner, 2026-12-21): Party games, Card table, Daily puzzles, Action games, then Helpers', () => {
+test('collections (owner, 2026-12-21): Party games, Card table, Daily puzzles, then Helpers', () => {
   const shelves = S.shelves(visibleGames());
   assert.deepEqual(plain(shelves.map((s) => [s.title, s.games.map((g) => g.id)])), [
     ['Party games', ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter']],
     ['Card table', ['gin-rummy', 'hearts', 'spades', 'cribbage', 'eightswild', 'propertydeal']],
     ['Daily puzzles', ['fourgroups', 'whodunit', 'numberpath', 'wordladder', 'breaker']],
-    ['Action games', ['linesdown', 'onthehour', 'beeswax', 'wards', 'earlyround', 'rightofway']],
   ]);
   assert.deepEqual(plain(S.helpersOf(visibleGames()).map((g) => g.id)), ['brass']);
 });

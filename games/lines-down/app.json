@@ -3,7 +3,7 @@
     {
       "order": 290,
       "id": "linesdown",
-      "visible": true,
+      "visible": false,
       "kind": "game",
       "name": "Lines Down",
       "href": "https://linesdown.hatethespurs.com",

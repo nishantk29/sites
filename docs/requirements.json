@@ -2163,7 +2163,7 @@
     },
     {
       "id": "R-242",
-      "rule": "Early Round: an original cart racer with twelve tracks, 1 to 4 players on their own phones (listed on Game Night on the owner's yes, 2026-12-26)",
+      "rule": "Early Round: an original cart racer with twelve tracks, 1 to 4 players on their own phones, hidden from Game Night until approved",
       "source": "owner ask 2026-12-24",
       "scope": "all",
       "check": "games/early-round/test/tracks.test.js",

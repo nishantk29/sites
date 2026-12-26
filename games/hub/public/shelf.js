@@ -17,7 +17,6 @@
     { id: 'party', title: 'Party games', blurb: '', ids: ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter'] },
     { id: 'cards', title: 'Card table', blurb: '', ids: ['gin-rummy', 'hearts', 'spades', 'cribbage', 'eightswild', 'propertydeal'] },
     { id: 'daily', title: 'Daily puzzles', blurb: '', ids: ['fourgroups', 'whodunit', 'numberpath', 'wordladder', 'breaker'] },
-    { id: 'action', title: 'Action games', blurb: '', ids: ['linesdown', 'onthehour', 'beeswax', 'wards', 'earlyround', 'rightofway'] },
   ];
   // Puzzles with a puzzle of the day; the rest of the daily set (Code Breaker) deals a new code each game.
   const DAILY = ['fourgroups', 'whodunit', 'numberpath', 'wordladder'];
@@ -68,7 +67,7 @@
   // ---- at a glance: players, about how long, which devices and offline, each an icon with a word or number (owner, 2026-12-24).
   // Times are estimates from each game's rules, not timed at a table. A helper has no length of its own.
   const MINUTES = { mafia: 40, imposter: 20, odd: 20, clue: 40, bluff: 20, lastletter: 10, 'gin-rummy': 25, hearts: 30, spades: 45,
-    cribbage: 20, eightswild: 15, propertydeal: 20, fourgroups: 5, whodunit: 10, numberpath: 5, wordladder: 5, breaker: 5, linesdown: 15, beeswax: 15, onthehour: 15, wards: 20, earlyround: 15, rightofway: 5 };
+    cribbage: 20, eightswild: 15, propertydeal: 20, fourgroups: 5, whodunit: 10, numberpath: 5, wordladder: 5, breaker: 5, linesdown: 15, beeswax: 15, onthehour: 15, wards: 20, earlyround: 15 };
   // Games with a big-screen view. It needs a room, so a connection.
   const TV = ['mafia', 'clue'];
   // Top Rung leaves its answers out of the offline copy (scripts/sync-sw.mjs), so the Host has to open a game once online first.
@@ -142,7 +141,7 @@
   }
 
   // Games with a picture of their own (tools/art). A game without one yet shows its flat mark in its colour.
-  const ART = ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter', 'gin-rummy', 'hearts', 'spades', 'cribbage', 'eightswild', 'propertydeal', 'fourgroups', 'whodunit', 'numberpath', 'wordladder', 'breaker', 'brass', 'linesdown', 'onthehour', 'beeswax', 'wards', 'earlyround', 'rightofway'];
+  const ART = ['mafia', 'imposter', 'odd', 'clue', 'bluff', 'lastletter', 'gin-rummy', 'hearts', 'spades', 'cribbage', 'eightswild', 'propertydeal', 'fourgroups', 'whodunit', 'numberpath', 'wordladder', 'breaker', 'brass'];
   const picture = (g) => (ART.includes(g.id)
     ? `<img class="art" src="/art/${esc(g.id)}.webp" alt="" width="400" height="320" decoding="async">`
     : `<svg class="mark" viewBox="0 0 48 48" focusable="false">${g.mark}</svg>`);
@@ -176,7 +175,7 @@
   // only when nothing else fits (one player). `day` is a whole-day number; `turn` steps on with "Another pick".
   function tonight(visible, bucket, day, turn = 0) {
     const fit = gamesOf(visible).filter((g) => fits(g, bucket));
-    const social = fit.filter((g) => !COLLECTIONS.find((c) => c.id === 'daily').ids.includes(g.id));
+    const social = fit.filter((g) => !COLLECTIONS[2].ids.includes(g.id));
     const list = social.length ? social : fit;
     if (!list.length) return null;
     const i = (((day + turn) % list.length) + list.length) % list.length;

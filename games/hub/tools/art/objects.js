@@ -266,48 +266,6 @@ export const OBJECTS = {
     shield.moveTo(-1.15, 1.1); shield.lineTo(1.15, 1.1); shield.bezierCurveTo(1.15, -0.2, 0.75, -0.9, 0, -1.4); shield.bezierCurveTo(-0.75, -0.9, -1.15, -0.2, -1.15, 1.1);
     return { g: group(at(solid(shield, 0.28, c, 0.2), 0, 0), at(ball(0.34, WHITE), 0, 0.15, 0.3)), view: [0.3, 0.25, 1.7] };
   },
-  // Lines Down: a wire pole with one bulb lit again.
-  linesdown(c) {
-    const wire = (pts) => mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 64, 0.045, 12), INK);
-    const bulb = mat(GOLD, { emissive: '#ffb02e', emissiveIntensity: 0.55 });
-    return { g: group(at(box(0.3, 3.1, 0.3, c, 0.14), -1.2, 0), at(box(1.3, 0.24, 0.3, c, 0.11), -1.2, 1.2), wire([[-0.7, 1.3, 0], [0.2, 0.75, 0], [1.9, 1.05, 0]]),
-      at(cyl(0.22, 0.34, INK, 0.05), 0.55, 0.62), at(ball(0.56, bulb), 0.55, -0.02)), view: [0.2, 0.25, 1.7] };
-  },
-  // Beeswax: three cells of the floor, and the polish tin standing on them.
-  beeswax(c) {
-    const cell = (x, z, p) => at(mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.34, 6), p), x, -0.6, z);
-    return { g: group(cell(-0.83, -0.45, c), cell(0.83, -0.45, c), cell(0, 0.98, GOLD), at(cyl(0.62, 0.7, WHITE, 0.14), -0.1, 0.06, 0.05), at(cyl(0.66, 0.24, GOLD, 0.08), -0.1, 0.5, 0.05)), view: [0.3, 0.75, 1.4] };
-  },
-  // On the Hour: the one right watch, at one o'clock.
-  onthehour(c) {
-    const g = group(at(cyl(1.35, 0.42, c, 0.14), 0, 0, 0, HALF), at(cyl(1.1, 0.1, WHITE, 0.03), 0, 0, 0.21, HALF), at(cyl(0.2, 0.34, GOLD, 0.06), 0, 1.5), at(mesh(new THREE.TorusGeometry(0.28, 0.07, 16, 64), GOLD), 0, 1.86),
-      at(box(0.11, 0.8, 0.08, INK, 0.04), 0.18, 0.33, 0.3, 0, 0, -0.52), at(box(0.13, 0.55, 0.08, INK, 0.04), 0, 0.24, 0.32), at(ball(0.11, INK), 0, 0, 0.32));
-    for (let i = 0; i < 12; i++) g.add(at(ball(0.055, INK), Math.sin(i * Math.PI / 6) * 0.92, Math.cos(i * Math.PI / 6) * 0.92, 0.27));
-    return { g: group(at(g, 0, 0, 0, -0.08, -0.25, -0.1)), view: [0.1, 0.2, 1.7] };
-  },
-  // Wards: one great lock and its key.
-  wards(c) {
-    const lock = group(at(box(2.1, 1.75, 0.75, c, 0.28), 0, 0), at(mesh(new THREE.TorusGeometry(0.66, 0.17, 24, 64, Math.PI), STEEL), 0, 1.12), at(cyl(0.17, 0.3, STEEL, 0.03), -0.66, 0.98), at(cyl(0.17, 0.3, STEEL, 0.03), 0.66, 0.98),
-      at(cyl(0.24, 0.08, INK, 0.02), 0, 0.12, 0.38, HALF), at(box(0.17, 0.5, 0.08, INK, 0.04), 0, -0.2, 0.38));
-    const key = group(at(mesh(new THREE.TorusGeometry(0.34, 0.11, 16, 64), GOLD), 0, 0.85), at(cyl(0.1, 1.2, GOLD, 0.03), 0, 0), at(box(0.34, 0.14, 0.14, GOLD, 0.05), 0.2, -0.45), at(box(0.26, 0.14, 0.14, GOLD, 0.05), 0.16, -0.18));
-    return { g: group(at(lock, -0.35, 0, 0, 0, 0.25), at(key, 1.35, -0.25, 0.65, 0, -0.2, 0.55)), view: [0.2, 0.3, 1.7] };
-  },
-  // Early Round: the milk float.
-  earlyround(c) {
-    const g = group(at(box(2.5, 0.4, 1.3, c, 0.14), 0.15, 0), at(box(0.85, 0.85, 1.2, c, 0.24), -1.05, 0.5), at(box(1.75, 0.16, 1.3, WHITE, 0.07), 0.55, 1.45));
-    for (const x of [-0.28, 1.38]) for (const z of [-0.55, 0.55]) g.add(at(cyl(0.05, 1.25, INK, 0.01), x, 0.8, z));
-    for (const x of [0.05, 0.55, 1.05]) for (const z of [-0.28, 0.28]) g.add(at(cyl(0.17, 0.55, WHITE, 0.07), x, 0.47, z), at(cyl(0.09, 0.16, RED, 0.03), x, 0.8, z));
-    for (const x of [-0.9, 0.95]) for (const z of [-0.68, 0.68]) g.add(at(cyl(0.38, 0.26, INK, 0.1), x, -0.25, z, HALF), at(cyl(0.15, 0.3, STEEL, 0.03), x, -0.25, z, HALF));
-    return { g: group(at(g, 0, 0, 0, 0, 0.55)), view: [0.1, 0.45, 1.7] };
-  },
-  // Right of Way: a car on its lane.
-  rightofway(c) {
-    const g = group(at(box(2.3, 0.16, 4.2, INK, 0.06), 0, -0.5), at(box(1.25, 0.5, 2.3, c, 0.22), 0, 0.02), at(box(1.05, 0.48, 1.15, c, 0.22), 0, 0.42, 0.1), at(box(1.09, 0.28, 0.85, '#2b3550', 0.1), 0, 0.46, 0.1));
-    for (const z of [-1.75, 1.75]) g.add(at(box(0.12, 0.03, 0.5, WHITE, 0.01), -0.85, -0.41, z), at(box(0.12, 0.03, 0.5, WHITE, 0.01), 0.85, -0.41, z));
-    for (const x of [-0.62, 0.62]) for (const z of [-0.72, 0.72]) g.add(at(cyl(0.3, 0.22, '#111018', 0.08), x, -0.14, z, 0, 0, HALF));
-    for (const x of [-0.4, 0.4]) g.add(at(box(0.26, 0.14, 0.05, RED, 0.02), x, 0.08, 1.16));
-    return { g: group(at(g, 0, 0, 0, 0, -0.45)), view: [0.15, 0.7, 1.55] };
-  },
   // Hidden games: their front pictures only.
   truths(c) { return { g: group(at(block('1', WHITE, INK, 1.1), -1.3, 0, 0, 0, 0.35), at(block('2', WHITE, INK, 1.1), 0, 0, 0.35, 0, -0.1), at(block('?', c, WHITE, 1.1), 1.3, 0, 0, 0, -0.35)), view: [0.25, 0.45, 1.7] }; },
   table(c) { return { g: group(at(block('?', c, WHITE, 1.5), -0.85, 0, 0.1, 0, 0.35), at(block('!', WHITE, INK, 1.2), 0.85, -0.15, 0.2, 0, -0.3), at(block('?', INK, WHITE, 0.8), 0.2, 1.05, -0.3, 0, 0.2, 0.2)), view: [0.25, 0.4, 1.7] }; },
