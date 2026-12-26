@@ -12,6 +12,7 @@ import { readableOn } from './contrast.js';
 import { consistOf, carSvg } from './cars.js';
 import { STYLES, RANKS, stationFeatures, shapeFeatures, openBounds, cityBounds, matchStations, nearestPx, isDark } from './mapgeo.js';
 import { applyScene } from './scene.js';
+import { FALLBACK_ID, insteadNote } from './order.js';
 
 const VENDOR = '/vendor/maplibre-gl/';
 const PAD = { top: 36, left: 36, bottom: 36, right: 100 }; // wider on the right, where the zoom buttons sit
@@ -398,11 +399,11 @@ export function initMapView(ctx) {
   });
   renderLines();
 
-  function choose(id) {
+  function choose(id, scroll = true) {
     if (id && S.train) pickTrain(null);
     if (id && S.dock) pickDock(null);
     ctx.select(id);
-    reveal();
+    if (scroll) reveal();
   }
   // On a phone the details sit under the map, so bring them into view; from 768px they are beside it.
   function reveal() { if (innerWidth < 768) $('map-detail').scrollIntoView({ block: 'nearest', behavior: reduce.matches ? 'auto' : 'smooth' }); }
@@ -413,14 +414,14 @@ export function initMapView(ctx) {
   $('zoom-fit').addEventListener('click', fit);
 
   // ---------- find a station, and near me ----------
-  function focusOn(id) {
+  function focusOn(id, scroll) {
     const s = stationsNow().find((x) => x.id === id);
     if (!s) return;
     S.mode = null;
     // Picked before the map has started: open the station now and move the camera once the map is ready.
     if (S.map) S.map.easeTo({ center: [s.lon, s.lat], zoom: Math.max(S.map.getZoom(), 14), duration: reduce.matches ? 0 : 400 });
     else S.pending = [s.lon, s.lat];
-    choose(id);
+    choose(id, scroll);
   }
   function renderFound() {
     if (!find.value.trim()) { found.hidden = true; found.innerHTML = ''; return; }
@@ -457,7 +458,12 @@ export function initMapView(ctx) {
     b.disabled = true; b.setAttribute('aria-busy', 'true'); say('Finding your location…');
     const r = await ctx.locate();
     b.disabled = false; b.removeAttribute('aria-busy');
-    if (r.error) { say(r.error); return; }
+    if (r.instead) {
+      paintData(); // the "you" dot from an earlier try, if any, goes
+      focusOn(FALLBACK_ID, false); // stay on the map, where the line below says why this is Times Square
+      say(insteadNote(r.instead, 'this is Times Square'));
+      return;
+    }
     const dock = S.bikes?.on() ? S.bikes.nearest(r.here, 1, true)[0] : null;
     if (dock) pickDock(dock.id); // before say(): opening a dock clears the status line
     say(dock ? `Your location is on the map. Nearest bikes: ${S.bikes.dock(dock.id).name}, ${Math.round(dock.m / 10) * 10} m.` : 'Your location is on the map.');

@@ -6,7 +6,7 @@ export const SHOTS = {
   whole: { target: [15, 5.5, -2], az: -0.34, el: 0.3, box: [34, 13], cover: 0, apart: 0, flow: 1, plume: 1, focus: null,
     tall: { target: [12, 6, -2], az: -1.1, el: 0.34, box: [24, 19] },
     label: [['Containment building', 'contain', [-2, 14.4, 0]], ['Steam turbine', 'st', [22.8, 3.4, 0.6]], ['Power lines', 'grid', [17.2, 9.4, -15.2]], ['Cooling tower', 'tower', [38, 15, -5]]] },
-  apart: { target: [-2, 8.6, 0], az: -0.3, el: 0.22, box: [21, 22], cover: 0, apart: 1, flow: 0, focus: null,
+  apart: { target: [-2, 8.6, 0], az: -0.3, el: 0.22, box: [21, 22], cover: 0, apart: 1, flow: 0, focus: ['contain', 'rods', 'core', 'sg', 'rpv', 'pzr', 'pump1', 'loop', 'base'],
     tall: { target: [-2.2, 8.8, 0], az: -0.3, el: 0.22, box: [14.5, 23] },
     label: [['Dome', 'contain', [-3.5, 25.9, -3]], ['Control rods', 'rods', [-2.6, 5.8, 0.4]], ['Fuel', 'core', [-2.6, 1.4, 1.4]], ['Steam generator', 'sg', [2.2, 8, -0.2]], ['Reactor vessel', 'rpv', [-4.2, 2.2, 0.6]], ['Pressuriser', 'pzr', [-6.6, 4.6, -1.1]], ['Coolant pump', 'pump1', [4.0, 1.9, 2.0]]] },
   fission: { target: [-2.6, 2.3, 0.4], az: -0.18, el: 0.2, box: [8, 7.4], cover: 1, apart: 0, flow: 1, focus: ['rpv', 'core', 'rods'],

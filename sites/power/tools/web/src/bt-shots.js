@@ -1,9 +1,9 @@
 // The battery page's camera and clock, one entry per section of the story, in page order. Same form as shots.js, with
 // the hour of the day, how full the battery is, whether power is flowing in or out, and the town's lights.
 export const SHOTS = {
-  intro: { target: [1, 0, -4], az: -0.42, el: 0.2, box: [20, 14], cover: 0, apart: 0, flow: 1, day: 16.6, fill: 0.85, city: 0.5, send: 1, focus: null, label: [],
+  intro: { target: [2.4, 0, -4], az: -0.42, el: 0.2, box: [20, 14], cover: 0, apart: 0, flow: 1, day: 16.6, fill: 0.85, city: 0.5, send: 1, focus: null, label: [],
     tall: { target: [2, 0, -3], az: -0.6, el: 0.3, box: [15, 20] } },
-  night: { target: [0, -0.4, -2], az: -0.3, el: 0.26, box: [17, 11], cover: 1, apart: 0, flow: 0, day: 3, fill: 0, city: 0.25, focus: null,
+  night: { target: [2, -0.4, -2], az: -0.3, el: 0.26, box: [17, 11], cover: 1, apart: 0, flow: 0, day: 3, fill: 0, city: 0.25, focus: null,
     tall: { target: [1, -0.4, -1], az: -0.5, el: 0.34, box: [13, 17] },
     label: [['Empty, waiting', 'cells', [-3, 0.6, 2.8]], ['Containers', 'racks', [-6, 2, -9]], ['Inverter', 'inverter', [13.4, 1, 0]]] },
   charge: { target: [-4, 0, -2], az: -0.16, el: 0.3, box: [23, 14], cover: 1, apart: 0, flow: 1, day: 12, fill: 1, charge: 1, focus: ['solar', 'cable', 'cells', 'inverter', 'racks', 'cooling'],

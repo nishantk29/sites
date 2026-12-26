@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { northToSouth, nearestFirst, orderStations, orderStops, orderNote, orderLines, orderLinesNote, subwayRank } from '../../public/order.js';
+import { northToSouth, nearestFirst, orderStations, orderStops, orderNote, orderLines, orderLinesNote, subwayRank, isAway, insteadNote, FALLBACK_ID } from '../../public/order.js';
 
 const stations = JSON.parse(fs.readFileSync(new URL('../../public/data/stations.json', import.meta.url))).stations;
 const BROOKLYN = { lat: 40.6906, lon: -73.9818 };
@@ -44,7 +44,8 @@ describe('station order', () => {
   it('says which order is active, and why when it is the fallback', () => {
     expect(orderNote(BROOKLYN)).toMatch(/Nearest first/);
     expect(orderNote(null)).toMatch(/north to south/);
-    expect(orderNote(null, 'Location is off.')).toMatch(/^Location is off\./);
+    expect(orderNote(null, 'away')).toBe('You’re outside New York, so stations start from Times Square.');
+    expect(orderNote(null, 'denied')).toMatch(/^Location is off.*Times Square.*allow location/);
   });
   it('orders lines by the nearest station on each line, nearest first', () => {
     const items = [
@@ -70,6 +71,15 @@ describe('station order', () => {
   it('says which line order is active', () => {
     expect(orderLinesNote(BROOKLYN)).toMatch(/Lines nearest first/);
     expect(orderLinesNote(null)).toMatch(/grouped by trunk/);
-    expect(orderLinesNote(null, 'Location is off.')).toMatch(/^Location is off\./);
+    expect(orderLinesNote(null, 'away')).toBe('You’re outside New York, so lines start from Times Square.');
+  });
+  it('uses Times Square only when you are nowhere near a station', () => {
+    expect(stations.find((s) => s.id === FALLBACK_ID).name).toBe('Times Sq-42 St');
+    const at = (lat, lon) => isAway(stations, { lat, lon });
+    // The five boroughs, even their far corners, and the LIRR and PATH towns keep their own nearest station.
+    for (const [name, lat, lon] of [['Howland Hook', 40.64, -74.186], ['Tottenville', 40.505, -74.25], ['Breezy Point', 40.556, -73.93], ['Glen Oaks', 40.747, -73.712], ['Yonkers, just over the line', 40.931, -73.899], ['Hoboken', 40.744, -74.03], ['Hicksville', 40.767, -73.528]]) expect(at(lat, lon), name).toBe(false);
+    for (const [name, lat, lon] of [['Dubai', 25.2, 55.27], ['Philadelphia', 39.95, -75.17], ['White Plains', 41.03, -73.76], ['Paramus', 40.944, -74.07]]) expect(at(lat, lon), name).toBe(true);
+    expect(isAway([], { lat: 25.2, lon: 55.27 })).toBe(false); // stations still loading
+    expect(insteadNote('unavailable', 'this is Times Square')).toBe('We couldn’t find your location, so this is Times Square.');
   });
 });

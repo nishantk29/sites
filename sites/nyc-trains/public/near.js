@@ -1,12 +1,11 @@
 // Nearby stations on a map, on the Add stop sheet. Location is asked for only when the button is pressed, is used only
 // here to sort and draw stations that are already on this device, and is never stored or sent anywhere.
 import { esc, loadJson, SYS_WORD, paint } from './shared.js';
+import { FALLBACK_ID, insteadNote, isAway } from './order.js';
 import { nearbyStations, distanceText, mapSvg, loadShapes } from './map.js';
 
 export const MSG = {
   locating: 'Finding your location…',
-  denied: 'Location is off for this site in your browser, so we can’t show nearby stations. Search by name instead, or allow location for this site in your browser settings.',
-  unavailable: 'We couldn’t find your location. Check that location services are on and try again, or search by name.',
   none: 'No stations within about 3 miles of you. Search by name instead.',
   loading: 'The station list is still loading. Try again in a moment.',
 };
@@ -58,15 +57,26 @@ export function initNearby(ctx) {
     draw();
   }
 
+  // We can't use where you are: show the stations around Times Square, and say so. No distances, as they'd not be yours.
+  function instead(why) {
+    const sq = ctx.stations().find((s) => s.id === FALLBACK_ID);
+    say(insteadNote(why, 'these are the stations around Times Square'));
+    if (!sq) return;
+    el.label.textContent = 'Use my location';
+    show('near', nearbyStations(ctx.stations(), sq.lat, sq.lon).map(({ s }) => ({ s, d: null })), null);
+    ctx.refresh();
+  }
+
   function locate() {
     if (!ctx.stations().length) { say(MSG.loading); return; }
-    if (!navigator.geolocation) { say(MSG.unavailable); return; }
+    if (!navigator.geolocation) { instead('unavailable'); return; }
     el.locate.disabled = true; el.locate.setAttribute('aria-busy', 'true');
     say(MSG.locating);
     navigator.geolocation.getCurrentPosition((pos) => {
       el.locate.disabled = false; el.locate.removeAttribute('aria-busy');
       // The coordinates are used right here and dropped: not stored, not in a URL, not sent.
       const user = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      if (isAway(ctx.stations(), user)) { instead('away'); return; }
       const items = nearbyStations(ctx.stations(), user.lat, user.lon);
       if (!items.length) { Object.assign(st, { mode: null, items: [] }); el.out.hidden = true; say(MSG.none); ctx.refresh(); return; }
       say('');
@@ -75,7 +85,7 @@ export function initNearby(ctx) {
       ctx.refresh();
     }, (err) => {
       el.locate.disabled = false; el.locate.removeAttribute('aria-busy');
-      say(err && err.code === 1 ? MSG.denied : MSG.unavailable);
+      instead(err && err.code === 1 ? 'denied' : 'unavailable');
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
   }
 
