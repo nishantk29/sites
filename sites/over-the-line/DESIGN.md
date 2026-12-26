@@ -9,6 +9,8 @@ The whole page is the pitch, and the goal line decides. The line starts at the f
 - **Charts** are chalk drawn straight on the grass, with no boxes. The help, method and missing pages sit off the pitch, on a pale green ground by day and a near black one at night.
 - **One standout moment**: the goal-line camera. Ball short of the line is no, on it is it depends, over it is yes. The ball's place comes from the answer, and always agrees with the word.
 - **One idea in each chart**, with the finding as its title and the labels on the drawing. Normal shows two charts, Everything shows them all.
+- **The matches page**: one mown stripe for each match, the score between the two names. Predictions are a bar in three parts, home, draw, away, with the likeliest in orange. A chance that moved is an empty ring where it was and an orange ball where it is now.
+- **The simulations page**: one stripe of grass for each club; each season a club wins rolls its ball further, leaving a chalk line. It starts slowly enough to follow, then speeds up. Under reduced motion it goes straight to the result.
 - **Colour**: green, white, and one orange winter ball. Orange marks the thing the claim is about and nothing else.
 - **Type**: Russo One, heavy and broad like a shirt number, for headings and verdicts. Sofia Sans for reading.
 - **Readers choose**: how well they know football and how much they want. New to it adds how to read each chart and drawn football words.

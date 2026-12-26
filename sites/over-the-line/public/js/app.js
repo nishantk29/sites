@@ -76,7 +76,7 @@ function body() {
 function based(a) {
   const to = day(engine.L.through), model = a.terms.includes('forecast'), next = a.charts[0]?.type === 'split';
   return make('p', 'based-on', !model ? `Counted from the match records up to ${to}. ` : next ? `Worked out from both clubs’ results up to ${to}. ` : `From 10,000 simulations of the matches left, run by this site’s own program on results up to ${to}. `,
-    Object.assign(make('a', 'plain', model ? 'How that works' : 'See the sources'), { href: model ? '/method/#simulations' : '/method/' }));
+    Object.assign(make('a', 'plain', model ? 'How that works' : 'See the sources'), { href: model ? '/simulations/' : '/method/' }));
 }
 
 async function share(b) {
