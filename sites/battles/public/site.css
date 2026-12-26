@@ -126,6 +126,7 @@ h1, h2, h3 { text-wrap: balance; }
 .sources a:only-child { display: block; padding: var(--s3) 0; margin: calc(-1 * var(--s3)) 0; }
 .k--red { background: #9e2b1e; } .k--purple { background: #6d2c55; } .k--teal { background: #1d6a68; }
 .table-wrap { overflow-x: auto; }
+.compare .whole { white-space: nowrap; }
 table { border-collapse: collapse; width: 100%; max-width: 560px; }
 td { white-space: nowrap; }
 .prose__side td:first-child { white-space: normal; }
