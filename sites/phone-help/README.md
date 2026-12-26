@@ -1,6 +1,6 @@
 # Phone Help
 
-Help with phones, WhatsApp, tricks and AI apps in moving pictures, for people who find phones hard: 144 answers in sixty languages. Live at phonehelp.hatethespurs.com; merging to main deploys it.
+Help with phones, WhatsApp, tricks and AI apps in moving pictures, for people who find phones hard: 144 answers in sixty-one languages. Live at phonehelp.hatethespurs.com; merging to main deploys it.
 
 - `public/js/fixes.js`: the first answers, step by step, per kind of phone, with the maker's help page and the date each was checked.
   Steps that only open menus are written by `menu()`. A lesson has one list for every phone (`all`) and says how it ends (`end`). `GROUPS` is the subjects and `TOP` the front page's most asked.
