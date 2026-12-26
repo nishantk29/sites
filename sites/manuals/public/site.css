@@ -152,6 +152,9 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
   .row{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr) 4rem 8rem auto;grid-template-areas:"name kind docs from go";column-gap:var(--s5)}
   .row__from{justify-self:start;text-align:left}
 }
+@media (min-width:64rem){
+  .row{grid-template-columns:minmax(0,1fr) 14rem 5rem 12rem auto;column-gap:var(--s5)}
+}
 
 /* A manual: what it is, the name it saves as, and the buttons. */
 .doc{display:grid;gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
@@ -194,6 +197,17 @@ body{--page-bottom:0px}
 main p a{text-decoration-line:underline}
 .links--cols{grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));column-gap:var(--s4)}
 
+/* Where you are: one step per link, the last one is the page itself. */
+.crumbs>*+*::before{content:"\203A";margin-inline-end:var(--s4);color:var(--ink-2);text-decoration:none;display:inline-block}
+.crumbs [aria-current]{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:600;color:var(--ink)}
+/* A brand's kinds: each a link, the chosen one marked. */
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s4)}
+.chips a{display:inline-flex;align-items:center;gap:var(--s4);min-height:var(--tap);padding-inline:var(--s5);color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
+.chips a[aria-current]{font-weight:700;background:var(--go);color:var(--go-ink);text-decoration:none}
+.sub a{color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
+.narrow{max-width:40rem}.narrow .row{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name kind go"}
+.also{margin:0 0 var(--s3);color:var(--ink-3);font-size:var(--fs-sub)}
+.also a{display:inline-block;min-height:44px;line-height:44px;margin-left:var(--s3);color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
 /* How it works: the whole drawing first, then each part close up beside its own words. Phones take one column, tablets
    two, and a wide screen sets the drawing beside the title and each close look beside its text. */
 .how__top,.how__steps,.how__fixes,.how__dates{display:grid;gap:var(--s6);align-items:start}

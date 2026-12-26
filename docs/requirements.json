@@ -1371,7 +1371,7 @@
     },
     {
       "id": "R-154",
-      "rule": "Battles, on a phone: Back, Play and Next are a bar pinned to the foot of the screen and the picture is pinned at the top, so the picture, the words of a step and Play are in view at once on a 844px-tall screen (owner: easy to follow on a phone). Red Cliffs opens lit enough to see with both fleets in the picture; the clock goes to its own line, left aligned, when it does not fit beside the name.",
+      "rule": "Battles, on a phone: Back, Play and Next are a bar pinned to the foot of the screen and the picture is pinned at the top, so the picture, the words of a step and Play are in view at once on a 844px-tall screen (owner: easy to follow on a phone). Red Cliffs opens lit enough to see, with people close by, and shows each fleet from its own deck within the first step; the clock goes to its own line, left aligned, when it does not fit beside the name.",
       "source": "owner ask 2026-12-23",
       "scope": "all",
       "check": "sites/battles/test/panel.test.mjs",
@@ -2455,6 +2455,15 @@
       "source": "owner ask 2026-12-24 7:15 pm ET",
       "scope": "all",
       "check": "sites/battles/test/midway-stages.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-275",
+      "rule": "Battles, Red Cliffs: the reader stands among the men on the decks, the banks and a small boat, everything at true size; exactly ten fire ships, nothing burns before the crews are close, no rope joins the moored ships, nobody jumps or stands in the reader's face, and the page says where the reader stands",
+      "source": "owner ask 2026-12-24",
+      "scope": "all",
+      "check": "sites/battles/test/red-cliffs-stages.test.mjs",
       "status": "enforced",
       "note": ""
     }
