@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '../public/js/fixes.js';
 import { TILES, tile } from '../public/js/tiles.js';
+import { PLACES, countryOf } from '../public/js/countries.js';
+import { SCAM, NETS, WITHOUT } from '../public/js/local.js';
 import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
 import { ICONS, joined, text, wide } from '../public/js/draw.js';
@@ -74,8 +76,8 @@ test('an English word stands for each phone word the makers have not confirmed',
 });
 
 test('both countries have their emergency and fraud numbers, and every app has both store ids', () => {
-  assert.deepEqual([COUNTRIES.in.emergency, COUNTRIES.in.report], ['112', '1930']);
-  assert.equal(COUNTRIES.ae.emergency, '999');
+  assert.deepEqual([PLACES.in[2], COUNTRIES.in.report], ['112', '1930']);
+  assert.equal(PLACES.ae[2], '999/998/997');
   for (const a of MAIL) assert.match(a.url, /^https:\/\/(accounts\.google|login\.yahoo)\.com\//);
   for (const a of APPS) { assert.match(a.play, /^com\./); assert.match(String(a.ios), /^\d+$/); }
 });
@@ -245,4 +247,41 @@ test('lines end at natural points: little words, numbers and short last words st
   assert.equal(shown('Нажмите на кнопку, 90 дней.', 'ru'), 'Нажмите на_кнопку, 90_дней.');
   assert.equal(shown('Tap [[Display and touch]] on it now', 'en'), 'Tap [[Display and touch]] on_it now'); // names are looked up as they stand
   assert.equal(shown('Bấm vào ô', 'vi'), 'Bấm vào ô');
+});
+
+test('every country has a place on the globe, languages this site speaks, and an emergency number or an honest gap', () => {
+  const codes = json('lang/languages.json').map((l) => l.code), all = Object.entries(PLACES), { land } = json('js/world.json');
+  assert.ok(all.length > 235);
+  for (const [c, [lat, lon, number, spoken]] of all) {
+    assert.match(c, /^[a-z]{2}$/); assert.ok(Math.abs(lat) <= 90 && Math.abs(lon) <= 180, c);
+    assert.match(number, /^(\d{2,5}(\/\d{0,4}\/\d{0,4})?)?$/, c);
+    assert.ok(spoken && spoken.split(' ').every((l) => codes.includes(l)), `${c}: ${spoken}`);
+  }
+  assert.ok(all.filter(([, p]) => !p[2]).length <= 8);
+  for (const c of Object.keys(land)) assert.ok(!c || PLACES[c], `${c} is drawn but can't be picked`);
+  const heard = new Set(all.flatMap(([, p]) => p[3].split(' ')));
+  assert.deepEqual(codes.filter((c) => !heard.has(c)), []); // every language is at home somewhere
+});
+
+test('the country is guessed from the clock setting alone, old names of a zone included', () => {
+  for (const [zone, c] of [['Asia/Kolkata', 'in'], ['Asia/Calcutta', 'in'], ['Asia/Dubai', 'ae'], ['Asia/Muscat', 'om'], ['America/Argentina/Buenos_Aires', 'ar'], ['Europe/Kiev', 'ua'], ['Asia/Saigon', 'vn'], ['UTC', null], ['', null]]) assert.equal(countryOf(zone), c, zone);
+  assert.doesNotMatch(readFileSync(new URL('js/app.js', pub), 'utf8'), /geolocation\.|ipapi|cf-ipcountry/i);
+});
+
+test('what is said about a country is about a real one, on a secure or official page, and a gap is said out loud', () => {
+  for (const c of [...Object.keys(SCAM), ...Object.keys(NETS), ...Object.values(WITHOUT).flatMap((l) => l.split(' '))]) assert.ok(PLACES[c], c);
+  for (const [c, [number, url]] of Object.entries(SCAM)) {
+    assert.ok(number || url, c);
+    if (number) assert.match(number, /^#?[\d -]{3,16}$/, c);
+    if (url) assert.match(new URL(url).protocol, /^https?:$/, c);
+  }
+  for (const [c, names] of Object.entries(NETS)) { const all = names.split(', '); assert.ok(all.length <= 6 && new Set(all).size === all.length && all.every(Boolean), c); }
+  assert.deepEqual(Object.keys(WITHOUT).sort(), APPS.map((a) => a.name.toLowerCase()).sort());
+  assert.ok(!SCAM.in && !SCAM.ae, 'India and the UAE keep their own number in fixes.js');
+  assert.match(json('lang/en.json')['local.none'], /not found/);
+});
+
+test('letters grow with the size a person chose in the browser: sizes are in rem, and px only caps a heading', () => {
+  const css = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8');
+  for (const [size] of css.matchAll(/font(?:-size)?:[^;}]*\dpx[^;}]*/g)) assert.match(size, /rem.*max\([\d.]+vw,[\d.]+px\)/, size);
 });
