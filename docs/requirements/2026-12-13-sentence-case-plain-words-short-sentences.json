@@ -1,0 +1,9 @@
+{
+  "id": "R-046",
+  "rule": "Sentence case, plain words, short sentences, verb-first button labels",
+  "source": "docs/voice.md",
+  "scope": "all",
+  "check": null,
+  "status": "manual",
+  "note": "Only the all-caps part is machine-checked; read each screen."
+}

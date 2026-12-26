@@ -75,7 +75,7 @@ function sources(s, checked) {
   const told = [...new Set((s.story || []).flatMap((x) => x[2]))].map((k) => s.sources[k]);
   const dates = [...new Set(s.platforms.map((p) => p.source))].map((url) => [url.includes('wikipedia.org') ? 'Wikipedia, opening date' : 'Opening date', url]);
   const all = [...told, ...dates.filter(([, url]) => !told.some((t) => t[1] === url)), ...(s.system ? [] : [DATA.stations]), ...(s.riders ? [DATA.riders] : []), ...(s.art ? [DATA.art] : [])];
-  return `<section class="sources"><h2>Sources</h2><p>Checked ${checked}.${s.riders ? ` Riders are entries from ${RIDERS_WEEK}, counting any stations joined to this one.` : ''}</p><ul>${all.map(([label, url]) => `<li><a href="${esc(url)}" rel="noopener">${esc(label)}</a></li>`).join('')}</ul></section>`;
+  return `<details class="sources"><summary>${all.length} sources</summary><p>Checked ${checked}.${s.riders ? ` Riders are entries from ${RIDERS_WEEK}, counting any stations joined to this one.` : ''}</p><ul>${all.map(([label, url]) => `<li><a href="${esc(url)}" rel="noopener">${esc(label)}</a></li>`).join('')}</ul></details>`;
 }
 
 const paint = (html) => html.replace(/data-bg="([0-9A-Fa-f]{6})" data-fg="([0-9A-Fa-f]{6})"/g, 'style="background:#$1;color:#$2"');

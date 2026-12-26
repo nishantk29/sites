@@ -1,6 +1,6 @@
 /* Austerlitz: Prata, a high-contrast face of the Didot kind, the lettering of French printing under Napoleon. It has one weight.
    The reading section is French blue in the light theme and near black in the dark one. */
-@font-face { font-family: Prata; src: url(/fonts/prata-latin-400-normal.woff2) format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: Prata; src: url(/fonts/prata-latin-400-normal.woff2) format('woff2'); font-weight: 400 700; font-display: block; }
 :root:root { --battle-font: Prata, serif; --french: #28426f; --russian: #3f5a35; --austrian: #7b6d58; }
 :root:root { --deep: #10182b; --gold: #e8c25a;
   --bg: #28426f; --surface: #213863; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #5f7bb0; --hairline: #fff1e8; --link: #ffd98a;

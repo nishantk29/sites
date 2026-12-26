@@ -7,14 +7,14 @@
   font-family: "Newsreader";
   font-style: normal;
   font-weight: 200 800;
-  font-display: swap;
+  font-display: block;
   src: url("/fonts/newsreader-var.woff2") format("woff2");
 }
 @font-face {
   font-family: "Public Sans";
   font-style: normal;
   font-weight: 100 900;
-  font-display: swap;
+  font-display: block;
   src: url("/fonts/public-sans-var.woff2") format("woff2");
 }
 :root {

@@ -1,0 +1,9 @@
+{
+  "id": "R-059",
+  "rule": "Each app registers itself in its own app.json; shared lists are generated and not stale",
+  "source": "docs/deploying.md",
+  "scope": "all",
+  "check": "scripts/registry.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

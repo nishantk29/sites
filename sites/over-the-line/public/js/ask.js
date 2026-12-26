@@ -7,6 +7,7 @@ import { future } from './future.js';
 import { myth } from './myths.js';
 import { club } from './clubs.js';
 import { man } from './men.js';
+import { whoIsBest } from './roles.js';
 
 export function createEngine({ league, people, forecast, pitch = null }) {
   const L = createLeague(league), P = createPeople(people, L), N = namer(L), read = createReader(L, P), base = { L, P, F: forecast, N, T: pitch };
@@ -16,6 +17,8 @@ export function createEngine({ league, people, forecast, pitch = null }) {
     const t = plain(text);
     if (!/^(who|which)\b/.test(t)) return text;
     if (/\b(golden boot|top scorer|most goals)\b/.test(t)) return `${P.players[forecast.boot.slice().sort((a, b) => b[2] - a[2])[0][0]].n} will win the Golden Boot`;
+    const top = whoIsBest(t, P.roles);
+    if (top) return `${P.players[top.p].n} is the best ${top.job}`;
     if (/\b(relegated|go(ing)? down)\b/.test(t)) return `${best([17, 20])} will be relegated`;
     if (/\b(win|winning|champions?)\b/.test(t) && /\b(league|title|it)\b/.test(t)) return `${best([0, 1])} will win the league`;
     return text;

@@ -2,7 +2,7 @@
 // in-memory storage and history stand in for the browser's.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { savedGame, resumeAction, backStack, guardLeave, menuItems, menuView, menuButton, mountMenu, lastSetup, enterStarts } from './play.js';
+import { savedGame, resumeAction, backStack, guardLeave, menuItems, menuView, menuButton, mountMenu, lastSetup, enterStarts, painted } from './play.js';
 
 const memory = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }; };
 
@@ -66,6 +66,26 @@ test('backStack: Back goes to the previous in-game screen, not out of the game',
   win.history.back(); await tick();
   assert.deepEqual(seen.at(-1), [1, 'setup']);
   assert.equal(win.at, 1, 'still inside the game');
+});
+
+test('backStack: a browser that refuses history, or never answers a step back, never holds up the game', async () => {
+  const refuse = () => { throw new Error('refused'); };
+  const shut = backStack({ win: { history: { state: null, pushState: refuse, replaceState: refuse, go: refuse }, addEventListener() {} } });
+  shut.push('play');
+  assert.equal(shut.depth, 0, 'an entry that was refused is not counted');
+  await shut.layer(() => {})();
+  await shut.reset();
+
+  const win = fakeWindow(), seen = [];
+  const stack = backStack({ win, patience: 5, onBack: (d) => seen.push(d) });
+  const go = win.history.go;
+  win.history.go = () => {}; // silent: no popstate ever
+  stack.push('play');
+  await stack.reset(); // resolves all the same
+  win.history.go = go;
+  stack.push('levels');
+  win.history.go(-1); await tick();
+  assert.equal(seen.length, 1, 'the next real Back still works');
 });
 
 test('backStack: Back closes an open sheet first; closing it by its button removes its entry', async () => {
@@ -284,4 +304,22 @@ test('enterStarts: Enter in a setup field starts the game, other keys do not', (
   fire('a'); assert.equal(started, 0);
   fire('Enter', { isComposing: true }); assert.equal(started, 0, 'not while an IME is composing');
   fire('Enter'); assert.equal(started, 1);
+});
+
+test('painted: waits for a frame, and gives up on a browser that never sends one', async () => {
+  const log = [];
+  const timers = [];
+  let frame;
+  const win = { requestAnimationFrame: (f) => { frame = f; }, setTimeout: (f, ms) => timers.push([f, ms]) };
+  const wait = painted(win).then(() => log.push('drawn'));
+  await tick();
+  assert.deepEqual(log, [], 'not before the frame');
+  frame();
+  timers.find(([, ms]) => ms === 0)[0]();
+  await wait;
+  assert.deepEqual(log, ['drawn']);
+  timers.length = 0;
+  const silent = painted(win);
+  timers[0][0]();
+  await silent;
 });

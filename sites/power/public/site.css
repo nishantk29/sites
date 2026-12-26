@@ -3,15 +3,19 @@
    space and faint rules instead of boxes. Archivo (wide, bold) for headings, IBM Plex Sans for text, tables, labels and
    inputs, tabular numerals. Light and dark follow the system; the manual choice is on /settings/.
    Sizes stay on the shared type scale and spacing on the shared tokens. */
-@font-face{font-family:"Archivo";font-style:normal;font-weight:500 800;font-display:swap;src:url("/fonts/archivo-latin-wdth112-wght.woff2") format("woff2")}
-@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url("/fonts/ibm-plex-sans-latin-wght.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:500 800;font-display:block;src:url("/fonts/archivo-latin-wdth112-wght.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:block;src:url("/fonts/ibm-plex-sans-latin-wght.woff2") format("woff2")}
+/* Until those two arrive, the page is laid out with the phone's own face at the same width, so lines break in the same places and nothing moves when the real letters come in. */
+@font-face{font-family:"Stand-in";font-weight:400 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:100.6%}
+@font-face{font-family:"Stand-in";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:97%}
+@font-face{font-family:"Stand-in Wide";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:111.2%}
 
 :root{
-  --font:"IBM Plex Sans",system-ui,sans-serif;
-  --font-display:"Archivo",system-ui,sans-serif;
+  --font:"IBM Plex Sans","Stand-in",system-ui,sans-serif;
+  --font-display:"Archivo","Stand-in Wide",system-ui,sans-serif;
   --bg:#fff;--bg-alt:#f2f4f7;--surface:#fff;--ink:#0f141b;--ink-2:#36404d;--ink-3:#576070;--hairline:#0f141b;--rule:#e4e8ee;--fill:#e8ecf2;
   --glass:#fff;--glass-line:#e4e8ee;--nk-ground:#fff;--nk-ground-ink:#0f141b;
-  --accent:#23406e;--accent-ink:#fff;--link:#0f141b;
+  --accent:var(--brand);--accent-ink:#fff;--link:#0f141b;
   --line:1px;--measure:40rem;
   --tr-display:-0.02em;--tr-title1:-0.015em;--tr-title2:-0.01em;--tr-title3:0;--tr-lead:0;--tr-body:0;
   /* the four parts of a breakeven price, the same colours on every chart */
@@ -20,12 +24,12 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#14161a;--bg-alt:#20242b;--surface:#1c1f25;--ink:#eceae4;--ink-2:#c9c6bd;--ink-3:#a4a199;--hairline:#eceae4;--rule:#383d46;--fill:#2b3038;
   --glass:#14161a;--glass-line:#383d46;--nk-ground:#14161a;--nk-ground-ink:#eceae4;
-  --accent:#9dbdf2;--accent-ink:#10151d;--link:#eceae4;
+  --accent:#f8cd74;--accent-ink:#1d120a;--link:#eceae4;
   --c-capital:#8fb0ea;--c-fixed:#5cc2b6;--c-variable:#e3bd62;--c-fuel:#ee8b72}}
 :root[data-theme="dark"]{
   --bg:#14161a;--bg-alt:#20242b;--surface:#1c1f25;--ink:#eceae4;--ink-2:#c9c6bd;--ink-3:#a4a199;--hairline:#eceae4;--rule:#383d46;--fill:#2b3038;
   --glass:#14161a;--glass-line:#383d46;--nk-ground:#14161a;--nk-ground-ink:#eceae4;
-  --accent:#9dbdf2;--accent-ink:#10151d;--link:#eceae4;
+  --accent:#f8cd74;--accent-ink:#1d120a;--link:#eceae4;
   --c-capital:#8fb0ea;--c-fixed:#5cc2b6;--c-variable:#e3bd62;--c-fuel:#ee8b72}
 
 /* the shared top bar, in this site's hand: a thin rule under it and the name in the serif */
@@ -39,7 +43,9 @@
 .page{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding-top:var(--s4)}
 .page>main{display:grid;gap:var(--section-gap);min-width:0}
 .page>main>*{min-width:0}
-h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;text-wrap:balance}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;text-wrap:balance;overflow-wrap:break-word}
+/* with the text set larger, a section never grows wider than the screen */
+.dash,.stop,.dash__head,.town__head,.start>.town{min-width:0}.stop,.dash__head,.town{grid-template-columns:minmax(0,1fr)}
 .num,table,input,select,.bars,.answer{font-variant-numeric:tabular-nums lining-nums}
 
 /* Section links: one plain row under the top bar, the same on every page. */
@@ -123,18 +129,18 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .plant{display:grid;gap:var(--s4);align-content:center;align-items:center;min-width:0;background:var(--tint);padding:var(--s7) var(--side)}
 .plant__pic{margin-inline:calc(-1 * var(--margin))}
 .plant__pic img{display:block;width:100%;height:auto;max-height:36rem;object-fit:contain}
-.plant__words{display:grid;gap:var(--s3);min-width:0}
+.plant__words{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3);min-width:0}
 .plant__name{font-size:var(--fs-title1);line-height:var(--lh-title1)}
 .plant__what,.plant__also{font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);text-wrap:pretty}
 .plant__also{font-size:var(--fs-sub)}
 .prices{display:grid;gap:var(--s3);margin:0}
-.quote{display:grid;grid-template-columns:4.5rem minmax(0,1fr);align-items:baseline;column-gap:var(--s3);row-gap:var(--s1)}
-.quote dt{font-size:var(--fs-sub);color:var(--ink-2);font-weight:600}
-.quote dd{margin:0}
+.quote{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:var(--s3);row-gap:var(--s1)}
+.quote dt{flex:0 0 4.5rem;font-size:var(--fs-sub);color:var(--ink-2);font-weight:600}
+.quote dd{flex:1 1 auto;margin:0}
 .quote .num{font-family:var(--font-display);font-size:var(--fs-display);line-height:var(--lh-display);font-weight:700;letter-spacing:var(--tr-display)}
 .quote__unit{font-size:var(--fs-sub);color:var(--ink-2)}
 .quote .est{margin-left:var(--s2);color:var(--ink-2)}
-.quote__bar{grid-column:1/-1}
+.quote .quote__bar{flex:0 0 100%}
 .plant .bar__track{height:var(--s3)}
 .plant__go{display:flex;flex-wrap:wrap;gap:0 var(--s5);margin:0}
 .plant__go a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
@@ -185,6 +191,13 @@ a.src{display:inline-flex;align-items:center;min-height:var(--tap)}
 .inputs .nk-field input,.inputs .nk-field select{height:var(--control-h);min-height:var(--control-h);border:0;border-bottom:2px solid var(--ink-3);border-radius:0;background:transparent;color:var(--ink);font-family:inherit;font-size:var(--fs-title3);font-weight:600;width:100%;min-width:0;box-sizing:border-box;padding:0}
 .inputs .nk-field input:focus-visible,.inputs .nk-field select:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .inputs .nk-field select option{background:var(--surface)}
+/* The market list and the numbers are drawn the same way: a value on a line, with no browser box or stepper buttons. */
+.inputs .nk-field select{appearance:none;padding-inline-end:var(--s5)}
+.inputs .nk-field:has(select){position:relative}
+.inputs .nk-field:has(select)::after{content:"";position:absolute;inset-inline-end:var(--s1);bottom:var(--s5);width:8px;height:8px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.inputs .nk-field input{appearance:textfield}
+.inputs .nk-field input::-webkit-inner-spin-button,.inputs .nk-field input::-webkit-outer-spin-button{appearance:none;margin:0}
+.inputs__note a{display:inline;min-height:0;padding-block:var(--s3)}
 /* heat rate means nothing for a plant that burns no fuel */
 .inputs .nk-field:has(input:disabled){display:none}
 .inputs__note{grid-column:1/-1;display:grid;gap:var(--s3);justify-items:start;font-size:var(--fs-sub);color:var(--ink-3)}
@@ -415,7 +428,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 
 /* The grid pages: one full band of colour per stop along the way, words on the measure. */
 .dash>.stop{display:grid;gap:var(--s3);justify-items:start;background:var(--tint);padding-top:var(--s7);padding-bottom:var(--s7);scroll-margin-top:var(--bar-h)}
-.stop>*{max-width:44rem;margin:0;text-wrap:pretty}
+.stop>*{max-width:min(44rem,100%);margin:0;text-wrap:pretty}
 .stop h2{font-size:var(--fs-title2);line-height:var(--lh-title2)}
 .stop a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 /* every source sits at the foot of the page, under the name of the section that uses it */
@@ -430,7 +443,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 @media (min-width:740px){.src-list .fold>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* every other stop is a lighter tone of the part's colour; the last one always is, so the way on stands out */
 .lesson .stop:nth-last-child(even of .stop){background:var(--tint)}.lesson .stop:nth-last-child(odd of .stop){background:color-mix(in srgb,var(--tint) 45%,var(--bg))}
-.whole{white-space:nowrap}
+.whole{display:inline-block;max-width:100%}.dash__lede{overflow-wrap:break-word} /* kept on one line wherever one line has room for it */
 .unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .lesson .next{margin-top:0}
 /* the voltage picture: each stretch of the line is a link */
@@ -530,7 +543,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .bal figcaption{font-size:var(--fs-sub);color:var(--on-brand-2)}
 .stack,.who{list-style:none;padding:0;display:grid;gap:var(--s2);width:100%}
 .stack li{display:grid;gap:var(--s1);background:var(--tint);padding:var(--s3) var(--s4)}
-.stack li:nth-child(1){width:55%;min-width:14rem}.stack li:nth-child(2){width:70%}.stack li:nth-child(3){width:85%}
+.stack li:nth-child(1){width:55%;min-width:min(14rem,100%)}.stack li:nth-child(2){width:70%}.stack li:nth-child(3){width:85%}
 .dash__head>.who{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);max-width:none}
 .who li{display:grid;align-content:start;justify-items:center;text-align:center;text-wrap:balance}
 .who img{display:block;width:100%;height:auto;aspect-ratio:640/474;object-fit:cover;margin-bottom:var(--s2)}
@@ -546,16 +559,17 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .dash>.town{display:grid;gap:var(--s4);padding-top:var(--s5);padding-bottom:var(--s6);--ground:#114e40;background:var(--ground);color:var(--on-brand)}
 .town__head{display:grid;gap:var(--s3)}
 .town .dash__title{font-size:var(--fs-title2);line-height:var(--lh-title2)}
-.town__bar{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem;gap:var(--s4);align-items:center;min-height:3.5rem}
-.town .dash__lede{margin:0;font-size:var(--fs-body);line-height:var(--lh-body);color:inherit;text-wrap:balance}
-.town__play{padding-inline:var(--s2);color:#10201a;border-color:#ffdf70;background:#ffdf70}
-.town__pic{position:relative;justify-self:center;width:clamp(320px,(100svh - 14rem) * .769,100% + 2 * var(--side));margin-inline:calc(-1 * var(--side));aspect-ratio:1170/1521}
+.town__bar{display:flex;flex-wrap:wrap;gap:var(--s4);align-items:center;min-height:3.5rem}
+.town .dash__lede{flex:1 1 10rem;margin:0;font-size:var(--fs-body);line-height:var(--lh-body);color:inherit;text-wrap:balance}
+.town__play{flex:0 0 6.5rem;padding-inline:var(--s2);color:#10201a;border-color:#ffdf70;background:#ffdf70}
+.town__pic{position:relative;justify-self:center;width:clamp(min(20rem,100%),(100svh - 14rem) * .769,100% + 2 * var(--side));margin-inline:calc(-1 * var(--side));aspect-ratio:1170/1521}
 .town__pic img,.town__pic canvas{position:absolute;inset:0;width:100%;height:100%}
 .town__pic img,.band__pic{mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
 .town__pic canvas{pointer-events:none}
 .town__names{list-style:none;margin:0;padding:0}
 .town__names a,.town__ground{position:absolute}
 .town__names a{display:flex;align-items:flex-end;justify-content:center;color:var(--on-brand);font-weight:600;font-size:var(--fs-body);line-height:var(--lh-title2);text-decoration:none;white-space:nowrap}
+@media (max-width:639px){.town__names a{font-size:1.0625rem}} /* the names sit on a picture, so they stop growing where they would run into each other; the full-size ones are in the parts below */
 .town__names span{padding:var(--s2)}
 .town__names a:hover span,.town__names .is-now span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .town__names .is-now{color:#ffd27a}
@@ -566,7 +580,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
   .dash>.town{gap:var(--s2);padding-bottom:var(--s7)}
   .town .dash__title{font-size:var(--fs-title1);line-height:var(--lh-title1)}
   .town .dash__lede{font-size:var(--fs-lead)}
-  .town__bar{grid-template-columns:auto 6.5rem;justify-content:start;gap:var(--s5);min-height:0}
+  .town__bar{gap:var(--s5);min-height:0}.town .dash__lede{flex-grow:0;flex-basis:auto;max-width:calc(100% - 9rem)}
   .town__pic{aspect-ratio:2200/946;width:clamp(min(44rem,100%),(100svh - 15.5rem) * 2.325,100%)}
   .town__names [data-part="run"]{align-items:flex-start;justify-content:flex-start}.town__names [data-part="keep"]{justify-content:center}
   .town__names [data-part="make"]{left:0.5%;top:30%;width:22%;height:42.5%}.town__names [data-part="move"]{left:32%;top:26%;width:24%;height:44%}.town__names [data-part="keep"]{left:54.5%;top:51%;width:22%;height:34%}.town__names [data-part="pay"]{left:77%;top:48%;width:19.5%;height:42.5%}.town__names [data-part="run"]{left:59%;top:15%;width:29%;height:34%}.town__ground{left:28.5%;top:71%;width:14%;height:26%}
@@ -585,14 +599,14 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .band p{font-size:var(--fs-lead);line-height:var(--lh-lead);text-wrap:pretty}
 .leg__pages{display:grid;justify-items:start;list-style:none;padding:0}
 .leg__pages--many{grid-template-columns:repeat(3,minmax(0,max-content));column-gap:var(--s6)}.leg__pages--many li:last-child{grid-column:1/-1}
-.leg__pages a{display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.leg__pages a{padding-inline:var(--s2);margin-inline:calc(-1 * var(--s2));display:inline-flex;align-items:center;min-height:var(--tap);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .band .nk-btn{justify-self:start}
 .band a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* on a phone the picture sits beside the heading, so a part takes half a screen rather than a whole one */
 @media (max-width:759px){
   .band--end h2{font-size:var(--fs-title2);line-height:var(--lh-title2)}
-  .dash>.band:has(.band__pic){grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:var(--s2) var(--s3);padding-block:var(--s5)}
-  .band:has(.band__pic) .band__words{display:contents}.band:has(.band__pic) .band__words>:not(h2){grid-column:1/-1}.band:has(.band__pic) h2{grid-area:1/1;min-width:12.75rem;font-size:var(--fs-title2);line-height:var(--lh-title2)}.band__pic{grid-area:1/2}
+  .dash>.band:has(.band__pic){grid-template-columns:fit-content(68%) minmax(0,1fr);align-items:center;gap:var(--s2) var(--s3);padding-block:var(--s5)}
+  .band:has(.band__pic) .band__words{display:contents}.band:has(.band__pic) .band__words>:not(h2){grid-column:1/-1}.band:has(.band__pic) h2{grid-area:1/1;min-width:min(12.75rem,100%);font-size:var(--fs-title2);line-height:var(--lh-title2)}.band__pic{grid-area:1/2}
   .band .leg__pages{display:flex;flex-wrap:wrap;column-gap:var(--s5)}
 }
 @media (min-width:760px){.dash>.band{grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;column-gap:var(--s7);padding-block:var(--s6)}.band:nth-of-type(odd) .band__pic{order:2}.band__pic{max-width:28rem}.band .leg__pages:not(.leg__pages--many){display:flex;flex-wrap:wrap;column-gap:var(--s5)}}
@@ -617,7 +631,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 /* On a phone the five parts go by one word each, so they fit one row; the logo is the way back to the start. */
 @media (max-width:599px){
   .pw-more{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .pw-sections ul,.dash>.pw-sections ul,.nk-textpage>.pw-sections ul{flex-wrap:nowrap;justify-content:space-between;gap:0}
+  .pw-sections ul,.dash>.pw-sections ul,.nk-textpage>.pw-sections ul{flex-wrap:wrap;justify-content:space-between;gap:0}
   .pw-sections li:first-child{display:none}
   .dash>.pw-sections a,.nk-textpage>.pw-sections li a{justify-content:center;font-size:var(--fs-sub)}
   .dash>.dash__head{padding-top:var(--s5);padding-bottom:var(--s6)}
@@ -756,3 +770,4 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 :is(.web__pick,.disp__pick) input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
 .web__pick{gap:var(--s2)}
 .disp__pick{gap:var(--s2)}
+.nk-notfound .nk-notfound__list{padding:0}

@@ -82,7 +82,7 @@ function searchForm({ q = '', names = null, focus = false, compact = false } = {
 
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 // Where you are, one tap back up each step. The last item is the page itself.
-const trail = (items) => `<nav class="crumbs" aria-label="You are here">${items.map(([label, href]) => (href ? `<a href="${href}">${esc(label)}</a>` : `<span aria-current="page">${esc(label)}</span>`)).join('')}</nav>`;
+const trail = (items) => `<nav class="crumbs" aria-label="You are here">${items.map(([label, href]) => (href ? `<a href="${href}"><span>${esc(label)}</span></a>` : `<span aria-current="page">${esc(label)}</span>`)).join('')}</nav>`;
 const kindRow = (href, label, n, note = '') => `<li><a class="row" href="${href}"><span class="row__name">${esc(label)}</span><span class="row__kind">${manuals(n)}${note}</span>${CHEVRON}</a></li>`;
 const manuals = (n) => `${n.toLocaleString('en-US')} ${n === 1 ? 'manual' : 'manuals'}`;
 
@@ -208,7 +208,7 @@ ${searchElsewhere()}`;
 export function typePage({ group, kinds = [], entries, brands, count }) {
   const sorted = kinds.filter((k) => k.slug);
   const unsorted = kinds.find((k) => !k.slug);
-  const lead = group.slug === 'other' ? 'Manuals we could not sort into a group yet. Search still finds them.' : count < 50 ? `A small group so far: ${manuals(count)}.` : '';
+  const lead = group.slug === 'other' ? 'Manuals we could not sort into a group yet. Search still finds them.' : count < 50 ? 'A small group so far.' : '';
   const kindRows = sorted.map((k) => kindRow(`/t/${group.slug}/${k.slug}`, k.label, k.count));
   if (unsorted && sorted.length) kindRows.push(kindRow(`/t/${group.slug}/other`, `Other ${group.name.toLowerCase()}`, unsorted.count, ' (not sorted into a kind yet)'));
   const body = `<section class="top top--art">
@@ -283,7 +283,7 @@ function docItem(entry, doc, primary) {
   const { title, langs } = splitTitleLanguages(doc.title);
   const names = [...new Set(langs.map(languageName))];
   const multi = names.length > 1;
-  const meta = [TYPE_LABEL[doc.type], multi ? `${names.length} languages` : languageName(doc.lang), 'PDF', size].filter(Boolean).join(' · ');
+  const meta = [TYPE_LABEL[doc.type], multi ? `${names.length} languages` : languageName(doc.lang), ['PDF', size?.replace(' ', '\u00a0')].filter(Boolean).join('\u00a0·\u00a0')].filter(Boolean).join(' · ');
   return `<li class="doc">
   <div class="doc__text">
     <h2 class="doc__name">${esc(title)}</h2>
@@ -308,7 +308,7 @@ export function model(entry) {
   const group = groupOf(entry);
   const how = howFor(entry.category);
   const body = `<section class="top top--art">
-  <div><p class="crumbs"><a href="/b/${entry.brandSlug}">${esc(entry.brand)}</a> <a href="/t/${group.slug}">${group.name}</a></p>
+  <div><p class="crumbs"><a href="/b/${entry.brandSlug}"><span>${esc(entry.brand)}</span></a> <a href="/t/${group.slug}"><span>${group.name}</span></a></p>
   <h1>${esc(fullName(entry))}</h1>
   <p class="sub">${esc([entry.category, sourceLabel(entry)].filter(Boolean).join('. '))}</p></div>
   ${art(group.slug)}

@@ -1,0 +1,9 @@
+{
+  "id": "R-093",
+  "rule": "Cribbage has Easy, Medium and Hard computers (exact discard EV with crib estimate, ISMCTS pegging), picker on the setup step, default Hard, remembered per game (games/cribbage/public/js/ai.js)",
+  "source": "owner ask 2026-12-15",
+  "scope": "all",
+  "check": "games/cribbage/test/ai.test.js",
+  "status": "enforced",
+  "note": ""
+}

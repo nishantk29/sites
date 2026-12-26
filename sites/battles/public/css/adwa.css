@@ -1,8 +1,8 @@
 /* Adwa: Abyssinica SIL, drawn from the hand of Ethiopian manuscript scribes, for the battle's name, its headings
    and every word in Amharic. It has one weight, so headings are not made bold. The reading section is deep green in the
    light theme and near black green in the dark one. */
-@font-face { font-family: 'Abyssinica SIL'; src: url(/fonts/abyssinica-sil-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2010-2027; }
-@font-face { font-family: 'Abyssinica SIL'; src: url(/fonts/abyssinica-sil-ethiopic-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F; }
+@font-face { font-family: 'Abyssinica SIL'; src: url(/fonts/abyssinica-sil-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: block; unicode-range: U+0000-00FF, U+2010-2027; }
+@font-face { font-family: 'Abyssinica SIL'; src: url(/fonts/abyssinica-sil-ethiopic-400-normal.woff2) format('woff2'); font-weight: 400; font-display: block; unicode-range: U+1200-139F, U+2D80-2DDF, U+AB00-AB2F; }
 :root:root { --battle-font: 'Abyssinica SIL', Alegreya, serif; }
 :root:root { --deep: #16110c; --gold: #f2c14e;
   --bg: #1d5a38; --surface: #174a2e; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #5a9a72; --hairline: #fff1e8; --link: #ffd98a;

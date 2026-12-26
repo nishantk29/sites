@@ -48,11 +48,12 @@ async function whole(name, size, touch) {
   page.on('pageerror', (e) => faults.push(e.message));
   const shot = (n) => out && page.screenshot({ path: path.join(out, `${name}-${n}.png`) });
   const press = (sel) => (touch ? page.tap(sel) : page.click(sel));
+  const started = () => page.waitForFunction(() => window.linesDown); // the screen comes first, the picture a frame later
   if (FIRST) { // the worlds before this one are finished already
     await page.goto(URL0); await page.evaluate(async (ids) => { const { makeProgress } = await import('/js/progress.js'); const q = makeProgress(); for (const id of ids) q.finish(id, { lit: [0], glass: [0, 0, 0], falls: 0, time: 3600, post: 0 }); }, LEVELS.slice(0, FIRST).map((L) => L.id));
   }
   await page.goto(`${URL0}?bench=step`);
-  await press('[data-act="play"]');
+  await press('[data-act="play"]'); await started();
   for (const [n, { L, moves }] of RUNS.entries()) {
     const hold = await hands(page, touch); let m = 0, last = [];
     const half = ['mill-race', 'penstock', 'turbine-hall', 'live-side', 'the-collector', 'hut-to-hut', 'whiteout', 'the-auditor', 'cable-cars', 'under-the-bridge', 'the-toll'].includes(L.id) ? Math.floor(moves.length / 2) : -1;
@@ -67,7 +68,7 @@ async function whole(name, size, touch) {
     await page.evaluate(() => { for (let i = 0; i < 10; i++) window.linesDown.step(15); });
     await page.waitForSelector('.ld-card:not([hidden])'); await shot(`${L.id}-lit`);
     console.log(`${name}: ${L.name} finished in ${(moves.length * 8 / 60).toFixed(0)} s of play`);
-    if (n < RUNS.length - 1) await press('.ld-card .f-btn--primary');
+    if (n < RUNS.length - 1) { await press('.ld-card .f-btn--primary'); await started(); }
   }
   const read = () => page.evaluate(() => JSON.parse(localStorage.getItem('gk:lines-down:save')).state), before = await read();
   await page.goto(URL0); await page.reload();
@@ -76,10 +77,10 @@ async function whole(name, size, touch) {
   assert.equal(await page.locator('.ld-stop[data-lit]').count(), FIRST + CHOSEN.length); await shot('levels-after-reload');
 
   // Closed in the middle of a level: the front page offers the last pole, and that is where she stands.
-  await page.goto(`${URL0}?bench=step`); await press('[data-act="levels"]'); await (touch ? page.locator('.ld-stop').nth(FIRST).tap() : page.locator('.ld-stop').nth(FIRST).click());
+  await page.goto(`${URL0}?bench=step`); await press('[data-act="levels"]'); await (touch ? page.locator('.ld-stop').nth(FIRST).tap() : page.locator('.ld-stop').nth(FIRST).click()); await started();
   const hold = await hands(page, touch); let pole = 0;
   for (const m of RUNS[0].moves) { await hold(HELD[m]); pole = await page.evaluate(() => { window.linesDown.step(8, false); return window.linesDown.s.post; }); if (pole) break; }
-  await page.goto(`${URL0}?bench=step`); await shot('carry-on'); await press('[data-act="resume"]');
+  await page.goto(`${URL0}?bench=step`); await shot('carry-on'); await press('[data-act="resume"]'); await started();
   assert.deepEqual(await page.evaluate(() => [window.linesDown.s.post, window.linesDown.s.hero.x]), [pole, CHOSEN[0].posts[pole].x]);
   assert.deepEqual(faults, []); await context.close(); console.log(`${name}: progress and pole kept after a reload`);
 }

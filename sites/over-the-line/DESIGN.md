@@ -42,6 +42,8 @@ Russo One, heavy and broad like a shirt number, for headings and verdicts. Sofia
 - **Time in a match** is always six quarter hours, never minute by minute.
 - **Hidden**: ask about the Invincibles, or type COYG.
 - **The page explains itself in order**: how to read the ball (three balls where a yes, an it depends and a no lie, each with a real example), what the answers are based on, then the claims. A solid dark board across the pitch opens each part and says in one sentence what is in it.
+- **One lawn**: the grass is laid once under all of a page's sections, never per section, so no patch starts again part way down. The camera's painted line narrows at the same angle as the strip below it and has the same short dark blades showing through.
 - **One idea in each chart**, with the finding as its title and the labels on the drawing. Normal shows two charts, Everything shows them all.
 - **The matches page**: one mown stripe for each match, the score between the two names. Predictions are a bar in three parts, home, draw, away, with the likeliest in orange. A chance that moved is an empty ring where it was and an orange ball where it is now.
 - **The simulations page**: one stripe of grass for each club; each season a club wins rolls its ball further, leaving a chalk line. It starts slowly enough to follow, then speeds up. Under reduced motion it goes straight to the result.
+- **Nothing jumps**: on the matches and simulations pages the parts under the title wait for the numbers, and a shared answer opens on the answer, never on the front page first.

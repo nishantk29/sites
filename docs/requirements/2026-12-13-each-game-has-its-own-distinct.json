@@ -1,0 +1,9 @@
+{
+  "id": "R-030",
+  "rule": "Each game has its own distinct logo and favicon (no two games share one)",
+  "source": "owner ask 2026-12-13",
+  "scope": "games",
+  "check": "scripts/logo-distinct.test.mjs",
+  "status": "enforced",
+  "note": "Fails on byte-identical favicon.svg files or the same glyph recoloured (tile, colours and style stripped). Covers every game and site."
+}

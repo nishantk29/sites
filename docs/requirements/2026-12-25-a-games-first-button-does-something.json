@@ -1,0 +1,9 @@
+{
+  "id": "R-260",
+  "rule": "A game's first button does something on tap, also where the browser refuses storage",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "scripts/home-buttons.e2e.mjs",
+  "status": "enforced",
+  "note": ""
+}

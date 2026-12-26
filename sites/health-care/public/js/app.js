@@ -45,9 +45,14 @@ if (year) {
   });
 }
 
-// Keep the current page's name in view in the scrolling strip.
+// Keep the current page's name in the middle of the scrolling strip, with a neighbour showing on each side. Measured again once the
+// letters have arrived, because they change how wide the names are.
 const here = document.querySelector('.hc-sections [aria-current]');
-if (here) here.closest('ul').scrollLeft = here.parentElement.offsetLeft - 24;
+if (here) {
+  const strip = here.closest('ul'), centre = () => { strip.scrollLeft = here.parentElement.offsetLeft - (strip.clientWidth - here.offsetWidth) / 2; };
+  centre();
+  document.fonts?.ready.then(centre);
+}
 const money = document.querySelector('[data-money]');
 if (money) money.addEventListener('click', (e) => {
   const button = e.target.closest('button[data-from]');

@@ -1,0 +1,9 @@
+{
+  "id": "R-052",
+  "rule": "Visible focus ring on every control, keyboard works",
+  "source": "design standard (Accessibility floor)",
+  "scope": "all",
+  "check": "scripts/interaction-states.test.mjs",
+  "status": "enforced",
+  "note": "Focus ring only; full keyboard operation of every control is not tested."
+}

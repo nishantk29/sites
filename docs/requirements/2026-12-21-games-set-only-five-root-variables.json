@@ -1,0 +1,9 @@
+{
+  "id": "R-047",
+  "rule": "Games set only five :root variables and use no own header, button classes or fonts",
+  "source": "design standard (Apps may set only)",
+  "scope": "games",
+  "check": "scripts/design-standard.test.mjs",
+  "status": "enforced",
+  "note": "Sites are exempt from the variables and fonts part (R-112). Known violations are listed in design-standard-known.json and can only shrink."
+}

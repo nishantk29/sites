@@ -1,8 +1,8 @@
 /* Manuals: a reference book you search. A safety-yellow band with the search in it, a thumb index of letters,
    and one ink drawing per device type. Dark is a deep shade of the same yellow. See DESIGN.md. Headings are Jost, like an
    old instruction book; the rest is Atkinson Hyperlegible Mono, which keeps 0 and O apart in model numbers. */
-@font-face{font-family:'Jost';src:url(/fonts/jost-700.woff2) format('woff2');font-weight:100 900;font-display:swap;size-adjust:104%}
-@font-face{font-family:'Atkinson Hyperlegible Mono';src:url(/fonts/atkinson-mono-var.woff2) format('woff2');font-weight:200 800;font-display:swap;size-adjust:92%}
+@font-face{font-family:'Jost';src:url(/fonts/jost-700.woff2) format('woff2');font-weight:100 900;font-display:block;size-adjust:104%}
+@font-face{font-family:'Atkinson Hyperlegible Mono';src:url(/fonts/atkinson-mono-var.woff2) format('woff2');font-weight:200 800;font-display:block;size-adjust:92%}
 :root{
   --system:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --font:'Atkinson Hyperlegible Mono',var(--system);
@@ -82,14 +82,15 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
 .top h1,.nk-textpage h1{margin:0;font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:-0.02em;font-weight:var(--nk-w-black);overflow-wrap:anywhere}
 .top--art{grid-template-columns:minmax(0,1fr) minmax(0,7.5rem);align-items:center;column-gap:var(--s4)}
 @media (max-width:29.99rem){.top--art{grid-template-columns:minmax(0,1fr) minmax(0,5rem)}.top--art h1{font-size:var(--fs-title2);line-height:var(--lh-title2)}}
-@media (min-width:48rem){.top--art{grid-template-columns:minmax(0,1fr) minmax(0,18rem)}}
+@media (min-width:48rem){.top--art{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,18rem)}}
 @media (min-width:64rem){.top--art{grid-template-columns:minmax(0,1fr) minmax(0,22rem)}}
 .block{display:grid;gap:var(--s4);align-content:start}
 .block h2{margin:0;font-size:var(--fs-title3);line-height:var(--lh-title3);letter-spacing:-0.01em;font-weight:var(--nk-w-black)}
 .nk-textpage h2{font-size:var(--fs-lead);letter-spacing:0}
 .sub{color:var(--ink-3);margin:0}
-.crumbs{margin:0;display:flex;flex-wrap:wrap;gap:var(--s4)}
-.crumbs a{display:inline-flex;align-items:center;min-width:var(--tap);min-height:var(--tap);color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
+.crumbs{margin:0;display:flex;flex-wrap:wrap;gap:0 var(--s2)}
+.crumbs a{display:inline-flex;align-items:center;min-width:var(--tap);min-height:var(--tap);color:var(--ink-2);text-decoration:none}
+.crumbs a span{text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
 .icon{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 /* The drawings: ink in the page's own text colour, so dark mode is light ink on the dark ground. */
@@ -116,7 +117,7 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
 .nk-btn{font-weight:var(--w-strong);letter-spacing:0;text-decoration:none;transition:transform var(--press) ease-out,background-color var(--press) ease-out}
 .nk-btn:hover{text-decoration:none}
 .nk-btn--primary{border-color:var(--accent)}
-.nk-btn--secondary{background:transparent;color:var(--ink)}
+.nk-btn--secondary{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .nk-btn--secondary:hover{background:var(--bg-alt)}
 .nk-btn:active{transform:translateY(1px)}
 
@@ -148,6 +149,7 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
 .row__name{grid-area:name;font-weight:var(--w-strong);font-size:var(--fs-lead);overflow-wrap:anywhere}
 .row__kind,.row__docs,.row__from{color:var(--ink-3);font-size:var(--fs-sub)}
 .row__kind{grid-area:kind}
+.row__docs,.row__from{white-space:nowrap}
 .row__docs{grid-area:docs;font-variant-numeric:tabular-nums}
 .row__from{grid-area:from;justify-self:end;text-align:right}
 .row__go{grid-area:go;color:var(--ink-3)}
@@ -208,12 +210,15 @@ main p a{text-decoration-line:underline}
 .links--cols{grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));column-gap:var(--s4)}
 
 /* Where you are: one step per link, the last one is the page itself. */
-.crumbs>*+*::before{content:"\203A";margin-inline-end:var(--s4);color:var(--ink-2);text-decoration:none;display:inline-block}
+.crumbs>*+*::before{content:"\203A";margin-inline-end:var(--s2);color:var(--ink-2)}
 .crumbs [aria-current]{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:600;color:var(--ink)}
+/* On a phone the title right under it already says where you are. */
+@media (max-width:39.99rem){.crumbs [aria-current]{display:none}}
 /* A brand's kinds: each a link, the chosen one marked. */
-.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s4)}
-.chips a{display:inline-flex;align-items:center;gap:var(--s4);min-height:var(--tap);padding-inline:var(--s5);color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
-.chips a[aria-current]{font-weight:700;background:var(--go);color:var(--go-ink);text-decoration:none}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--s1) var(--s5)}
+.chips a{display:inline-flex;align-items:center;gap:var(--s2);min-height:var(--tap);color:var(--ink);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
+.chips a[aria-current]{padding-inline:var(--s3);border-radius:var(--r-control);font-weight:700;background:var(--go);color:var(--go-ink);text-decoration:none}
+.chips a[aria-current] .count{color:inherit}
 .sub a{color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
 .narrow{max-width:40rem}.narrow .row{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name kind go"}
 .also{margin:0 0 var(--s3);color:var(--ink-3);font-size:var(--fs-sub)}

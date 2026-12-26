@@ -1,0 +1,9 @@
+{
+  "id": "R-195",
+  "rule": "A full-colour illustrated logo may skip the 3:1 glyph-on-tile check only when it is listed in scripts/logo-illustrated.json with the owner's approval and a reason; it still needs a tile and the dark-ground check",
+  "source": "owner approval 2026-12-24",
+  "scope": "all",
+  "check": "scripts/logo-tiles.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

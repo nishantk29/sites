@@ -1,0 +1,9 @@
+{
+  "id": "R-034",
+  "rule": "Every site and game carries the coyg module exactly once",
+  "source": "owner ask 2026-12",
+  "scope": "all",
+  "check": "scripts/coyg.test.mjs",
+  "status": "enforced",
+  "note": "Kit copy identical, play.js imports it once (games), one egg script tag per static page with a footer and EGG_SCRIPT in Worker renderers (sites). Gaps: scripts/coyg-known.json."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-263",
+  "rule": "NYC Trains: on the Map tab the map runs to the edges of the screen and down to the footer",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "sites/nyc-trains/test/e2e/browse.spec.js",
+  "status": "enforced",
+  "note": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "R-086",
+  "rule": "Cribbage screens keep every button and pane inside the 16px phone inset and never scroll sideways at 390 (discard, play, show breakdown, board, game over), and the show names the cards behind every score",
+  "source": "owner ask 2026-12-13 (Cribbage)",
+  "scope": "all",
+  "check": null,
+  "status": "gap",
+  "note": ""
+}

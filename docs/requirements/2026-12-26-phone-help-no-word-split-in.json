@@ -1,0 +1,9 @@
+{
+  "id": "R-285",
+  "rule": "Phone Help: no word split in two, no word alone on a heading's last line, little words and numbers stay with the word they belong to, names in one list are one size, and each drawing starts where its name starts",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

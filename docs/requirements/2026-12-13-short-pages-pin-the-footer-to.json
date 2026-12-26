@@ -1,0 +1,9 @@
+{
+  "id": "R-024",
+  "rule": "Short pages pin the footer to the bottom at laptop and phone size",
+  "source": "bug fix 2026-12",
+  "scope": "all",
+  "check": "scripts/footer-pin.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

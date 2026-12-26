@@ -1,6 +1,6 @@
 /* Siege of Malta: Della Respira, letterforms after Florentine Renaissance inscriptions, for the name and headings.
    The reading section is deep sea green in the light theme and near black in the dark one. */
-@font-face { font-family: "Della Respira"; src: url(/fonts/della-respira-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Della Respira"; src: url(/fonts/della-respira-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: block; }
 :root:root { --battle-font: "Della Respira", serif; --umber: #2b1a13; --chalk: #98402b; }
 :root:root { --deep: #1b110c; --gold: #e8b95a;
   --bg: #1f4f5c; --surface: #194250; --ink: #fff1e8; --ink-2: #ffdcc8; --ink-3: #f0bda6; --rule: #5a95a3; --hairline: #fff1e8; --link: #ffd98a;

@@ -1,0 +1,9 @@
+{
+  "id": "R-058",
+  "rule": "Every app credits its inspirations and reused code, built from docs/credits.json",
+  "source": "owner ask 2026-12",
+  "scope": "all",
+  "check": "scripts/credits.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

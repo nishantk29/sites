@@ -53,7 +53,13 @@ main.battle { padding: 0; }
 .theatre .nk-btn:disabled { opacity: 0.4; }
 .theatre .controls [aria-pressed="true"] { color: #ffd27c; text-decoration-color: var(--gold); }
 .theatre .scrub { order: 1; }
-.theatre .scrub input { accent-color: var(--gold); }
+/* The slider is drawn here: a phone's own track is a dark grey that vanished on the battle's dark ground. Gold up to the moment shown
+   (--at, set by the player), pale after it. */
+.theatre .scrub input { appearance: none; -webkit-appearance: none; margin: 0; background: transparent; cursor: pointer; --line: linear-gradient(to right, var(--gold) var(--at, 0%), #8d7f70 var(--at, 0%)); }
+.theatre .scrub input::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: var(--line); }
+.theatre .scrub input::-moz-range-track { height: 4px; border-radius: 999px; background: var(--line); }
+.theatre .scrub input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; transform: translateY(-10px); border: 0; border-radius: 999px; background: var(--gold); }
+.theatre .scrub input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 999px; background: var(--gold); }
 .theatre .controls__row--small { order: 2; margin: 0; width: 100%; justify-content: space-between; gap: var(--s1) var(--s3); flex-wrap: wrap; }
 @media (max-width: 599px) { .theatre .controls__row--small { flex-wrap: nowrap; gap: var(--s2); } }
 /* No room for a fifth control on a phone, until the reader has taken the camera: then it is the only way back, on a line of its own. */
@@ -65,11 +71,14 @@ main.battle { padding: 0; }
 .theatre .pick { color: #e8d5bb; font-size: 0.9375rem; }
 /* Safari and iPhone paint a native dropdown white and ignore its colours, which left cream words on a white box. The page draws it. */
 .theatre .pick select { appearance: none; -webkit-appearance: none; border-radius: 0; color: #f6e9d4; border: 0; border-bottom: 2px solid var(--gold);
-  background: #140e15 url("/caret.svg") no-repeat right var(--s1) center / 0.7em; }
-.theatre .pick select option { background: #140e15; color: #f6e9d4; }
-.theatre .pick input { accent-color: var(--gold); }
+  background: var(--deep) url("/caret.svg") no-repeat right var(--s1) center / 0.7em; }
+.theatre .pick select option { background: var(--deep); color: #f6e9d4; }
+/* The Names box: an outline when off, gold with a dark tick when on. */
+.theatre .pick input { appearance: none; -webkit-appearance: none; display: inline-grid; place-items: center; width: 22px; height: 22px; margin: 0; border: 2px solid #f6e9d4; border-radius: 4px; background: transparent; }
+.theatre .pick input:checked { border-color: var(--gold); background: var(--gold); }
+.theatre .pick input:checked::after { content: ""; width: 6px; height: 11px; border: solid #07050a; border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); }
 .theatre .controls__row--small .nk-btn { min-width: 0; padding-inline: var(--s2); font-size: 0.9375rem; }
-.theatre .pick select { max-width: 9em; padding-inline: var(--s1) var(--s5); }
+.theatre .pick select { max-width: 9em; padding-inline: 0 var(--s5); }
 .theatre .nk-btn:focus-visible, .theatre select:focus-visible, .theatre input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .stage canvas:focus-visible { outline-color: var(--gold); }
 @media (max-width: 599px) { .theatre .pick__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }

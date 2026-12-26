@@ -2,8 +2,8 @@
    black, vermilion and gold. Nothing sits in a box; the words lie on the picture, where the night is deepest.
    ZCOOL XiaoWei sets the battle's name and headings, Ma Shan Zheng the Chinese characters. Both files hold only the
    letters and characters used. */
-@font-face { font-family: "ZCOOL XiaoWei"; src: url(/fonts/zcool-xiaowei-latin.woff2) format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Ma Shan Zheng"; src: url(/fonts/ma-shan-zheng-red-cliffs.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: "ZCOOL XiaoWei"; src: url(/fonts/zcool-xiaowei-latin.woff2) format('woff2'); font-weight: 400; font-display: block; }
+@font-face { font-family: "Ma Shan Zheng"; src: url(/fonts/ma-shan-zheng-red-cliffs.woff2) format('woff2'); font-weight: 400; font-display: block; }
 
 /* Below the picture: vermilion lacquer in the light theme, black lacquer in the dark one. */
 :root:root { --battle-font: "ZCOOL XiaoWei", Alegreya, serif;

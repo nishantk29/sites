@@ -1,0 +1,9 @@
+{
+  "id": "R-235",
+  "rule": "Front Room: the TV is never sent a secret (a drawing's name, who said yes, who wrote an ending) before the reveal, and the room's clock ends each turn on time with every phone asleep.",
+  "source": "owner ask 2026-12-25",
+  "scope": "all",
+  "check": "games/front-room/test/room.test.js",
+  "status": "enforced",
+  "note": ""
+}

@@ -13,6 +13,8 @@ import { forecast, fitted } from './forecast.mjs';
 import { rounds } from './rounds.mjs';
 import { fixturesOf } from './fixtures.mjs';
 import { CAREER, BOOTS, club } from './known.mjs';
+import { jobOf } from './roles.mjs';
+import { MEASURES } from '../public/js/roles.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const raw = process.argv[2] || join(here, '../.raw');
@@ -159,13 +161,25 @@ for (const r of readCsv(join(raw, 'nightly/player-xg.csv'))) {
 const STATS = ['goals', 'expectedGoals', 'totalShots', 'goalConversion', 'goalAssists', 'expectedAssists', 'bigChanceCreated', 'successfulDribbles',
   'totalTouchesInOppositionBox', 'finalThirdEntries', 'penAreaEntries', 'passAccuracy', 'totalPasses', 'tacklesWon', 'interceptions', 'recoveries',
   'aerialsWonPct', 'duelsWonPct', 'savePct', 'goalsPrevented'];
+const regular = new Map(); // player -> { position, minutes, rank among the same position, rank among everyone }
 for (const r of readCsv(join(raw, 'nightly/player-percentiles.csv'))) {
-  const i = STATS.indexOf(r.stat_key);
-  if (i < 0 || r.competition !== 'Premier League') continue;
-  const id = clubPlayer.get(`${now}|${club(r.club)}|${r.player}`);
+  if (r.competition !== 'Premier League' || +r.season !== now) continue;
+  const id = clubPlayer.get(`${now}|${club(r.club)}|${r.player}`), i = STATS.indexOf(r.stat_key);
   if (id === undefined) continue;
+  const m = regular.get(id) || regular.set(id, { position: r.player_position, minutes: +r.minutes, same: {}, all: {} }).get(id);
+  m.same[r.stat_key] = +r.percentile_position; m.all[r.stat_key] = +r.percentile_all;
+  if (i < 0) continue;
   (players[id].r ||= Array(STATS.length).fill(-1))[i] = Math.round(+r.percentile_position);
 }
+
+// the job each regular does and their rank for every measure the comparisons use, in tenths. Keepers are ranked among keepers.
+for (const [id, m] of regular) {
+  const from = m.position === 'Goalkeeper' ? m.same : m.all, job = jobOf(m.position, m.same);
+  players[id].o = [job, m.minutes, ...Object.keys(MEASURES).map((k) => (from[k] === undefined ? -1 : Math.round(from[k] * 10)))];
+}
+const weekly = readCsv(join(raw, 'nightly/player-match-xg.csv')).filter((r) => r.competition === 'Premier League' && +r.season === now);
+const form = { through: weekly.map((r) => r.date_uk).sort().at(-1), min: Math.round(Math.max(...weekly.map((r) => +r.matchweek)) * 90 * 0.3) };
+need(regular.size > 150 || Object.keys(matches[now]).length < 400, `only ${regular.size} regulars`);
 
 // ---- managers and referees --------------------------------------------------------------------------------------------
 const managers = readCsv(join(raw, 'nightly/manager-spells.csv')).filter((m) => teamId[club(m.club)] !== undefined && m.source === 'official match sheets')
@@ -184,7 +198,7 @@ const through = top.map((r) => r.Date).sort().at(-1);
 mkdirSync(out, { recursive: true });
 const write = (f, data) => { const s = JSON.stringify(data); writeFileSync(join(out, f), s); console.log(f, Math.round(s.length / 1024), 'KB'); };
 write('league.json', { through, teams, seasons, matches, docked, champions });
-write('people.json', { through, stats: STATS, players, goals, managers, refs, refTeams, boots });
+write('people.json', { through, form, stats: STATS, players, goals, managers, refs, refTeams, boots });
 write('forecast.json', forecast({ results, teams, club, matches, docked, now, through, goals, players }));
 
 // ---- the latest round, and a prediction for every match still to play ---------------------------------------------------

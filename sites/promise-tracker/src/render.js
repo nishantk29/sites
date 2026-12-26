@@ -566,7 +566,7 @@ export function renderSettings(site = {}) {
     </fieldset>
   </form>
   <p class="rc-fine" data-appearance-note>Changing this needs JavaScript. Without it the site follows your device.</p>`);
-  return layout({ ...site, title: `Settings | ${name}`, description: `Choose light, dark or automatic appearance for ${name}.`, body, current: '/settings/', canonical: `${SITE_ORIGIN}/settings/` });
+  return layout({ ...site, title: `Settings | ${name}`, description: `Choose light, dark or automatic appearance for ${name}.`, body: (site.nav || '') + body, current: '/settings/', canonical: `${SITE_ORIGIN}/settings/` });
 }
 
 // ---------- credits ----------
@@ -589,7 +589,7 @@ export function renderCredits(people) {
 
 export function renderNotFound(site = {}) {
   const name = site.name || SITE_NAME;
-  return layout({ ...site, title: `Page not found | ${name}`, body: siteNotFound({ name }).replace(/^<main\b[^>]*class="([^"]*)">/, '<div class="$1 rc-404 rc-text">').replace(/<\/main>$/, '</div>'), noindex: true });
+  return layout({ ...site, title: `Page not found | ${name}`, body: (site.nav || '') + siteNotFound({ name }).replace(/^<main\b[^>]*class="([^"]*)">/, '<div class="$1 rc-404 rc-text">').replace(/<\/main>$/, '</div>'), noindex: true });
 }
 
 export { STATUS_ORDER };

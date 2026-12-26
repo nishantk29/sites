@@ -1,0 +1,9 @@
+{
+  "id": "R-009",
+  "rule": "One home template per game, built by homeHtml(): hero then one action panel",
+  "source": "owner ask 2026-12-10",
+  "scope": "games",
+  "check": "scripts/design-standard.test.mjs",
+  "status": "enforced",
+  "note": "home-template and template-restyle rules."
+}

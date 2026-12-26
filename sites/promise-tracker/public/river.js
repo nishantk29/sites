@@ -13,7 +13,6 @@ vec3 px(vec3 c,vec3 d,float a){return mix(c,d,clamp(a,0.,1.));}
 void main(){
  vec2 p=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/dpr;
  float s=vert>.5?p.y+off:p.x; float down=s; float c=vert>.5?p.x:p.y;
- float wob=(noise(vec2(s*.02,c*.02))-.5)*10.+(noise(vec2(s*.07,c*.07))-.5)*4.;
  float mid=base+bend(s); float w=width(s); float d; float u; float seed=0.; float sl=bend(s+1.)-bend(s-1.); sl*=.5; float cs=1./sqrt(1.+sl*sl);
  u=(c-mid)*cs;  d=abs(u)-w;
  // on a phone the river comes in from the side and leaves by it
@@ -35,10 +34,14 @@ void main(){
   float ca=mid-w+a-gap*.6; float cb=mid+w-b+gap*.8; float q1=abs(c-ca)-a; float q2=abs(c-cb)-b;
   float dd=min(q1,q2); if(t0<.12) dd=mix(d,dd,t0/.12); d=dd; if(q2<q1){u=c-cb;seed=5.*t0;}else u=c-ca; u=mix(c-mid,u,min(1.,t0*4.));
  }
- d+=wob*.55;
+ // the banks wander by a few pixels, which only matters near them
+ if(d<56.) d+=((noise(vec2(s*.02,c*.02))-.5)*10.+(noise(vec2(s*.07,c*.07))-.5)*4.)*.55;
  // the land changes colour with each place the river passes
- vec3 land=zc[0]; float lip=(noise(vec2(c*.012,3.))-.5)*48.+(noise(vec2(c*.05,9.))-.5)*12.;
+ vec3 land=zc[0]; float lip=0.; float edgeNear=1e6; for(int i=0;i<5;i++) edgeNear=min(edgeNear,abs(down-ze[i]));
+ if(edgeNear<32.) lip=(noise(vec2(c*.012,3.))-.5)*48.+(noise(vec2(c*.05,9.))-.5)*12.;
  for(int i=1;i<6;i++) land=mix(land,zc[i],clamp((down+lip-ze[i-1])*dpr,0.,1.));
+ // most of the page is plain land: past the last shoreline there is nothing left to work out
+ if(d>47.){gl_FragColor=vec4(land,1.);return;}
  vec3 l2=dark>.5?land*1.35+.012:mix(land,pow(land,vec3(1.5)),.7);
  vec3 l3=dark>.5?land*1.75+.025:pow(land,vec3(1.95));
  vec3 bed=dark>.5?vec3(.13,.13,.33):vec3(.83,.53,.05);
@@ -49,6 +52,7 @@ void main(){
  vec3 col=land;
  // shorelines, as on a chart
  col=px(col,l2,.5+(46.-d)); col=px(col,land,.5+(43.-d)); col=px(col,l2,.5+(30.-d)); col=px(col,l3,.5+(14.-d));
+ if(d>.5){gl_FragColor=vec4(col,1.);return;}
  float fr=front+(noise(vec2(c*.05,time*.8))-.5)*34.-u*u/(w*w)*16.;
  float wet=clamp((fr-s)*.8,0.,1.);
  // dry bed
@@ -116,6 +120,7 @@ export class River {
   constructor(canvas, { long = false, phase = 0, measure, place = () => {} }) {
     Object.assign(this, { canvas, long, phase, measure, place, gates: [], zones: [{ land: 'city', to: 1e6 }], goal: 0, front: 0, off: 0, red: 0, redNow: 0, split: null, turn: null, slide: null, mouth: 1e6, share: 0.5, time: 20, stir: [0, 0, 0, 0], pool: 0, speed: 1, touched: performance.now(), on: true, raf: 0, last: 0 });
     const g = this.g = canvas.getContext('webgl', { antialias: false, powerPreference: 'low-power' });
+    this.zoom = 1;
     this.p = g && program(g);
     if (!this.p) return this.lose();
     this.u = {};
@@ -143,7 +148,7 @@ export class River {
     const r = this.box.getBoundingClientRect();
     const x = e.clientX - r.left;
     const y = e.clientY - r.top;
-    const s = this.vertical ? [y + this.off, x] : [x, y];
+    const s = (this.vertical ? [y + this.off, x] : [x, y]).map((n) => n / this.zoom);
     const was = this.was;
     const pull = (now, d) => Math.max(-60, Math.min(60, now + d * 1.4));
     if (was) { this.stir[2] = pull(this.stir[2], s[0] - was[0]); this.stir[3] = pull(this.stir[3], s[1] - was[1]); }
@@ -157,7 +162,8 @@ export class River {
     const h = this.box.clientHeight;
     if (!w || !h) return;
     const phone = innerWidth <= 900;
-    Object.assign(this, { w, h, phone, vertical: this.long || phone, dpr: Math.min(phone ? 2 : 1.25, devicePixelRatio) });
+    // A phone shows the river twice life size, and flat bands of colour need no more than one dot to a point there.
+    Object.assign(this, { w, h, phone, vertical: this.long || phone, dpr: Math.min(phone ? 1 : 1.25, devicePixelRatio), zoom: phone ? 2 : 1 });
     const cw = Math.round(w * this.dpr);
     const ch = Math.round(h * this.dpr);
     if (this.canvas.width !== cw || this.canvas.height !== ch) { this.canvas.width = cw; this.canvas.height = ch; }
@@ -165,6 +171,8 @@ export class River {
     this.measure(this);
     if (this.front > 1) this.front = this.aim();
     this.place(this);
+    // A new size empties the canvas: draw now, or the river blinks out for a frame.
+    if (this.g) this.draw();
     this.wake();
   }
 
@@ -202,7 +210,7 @@ export class River {
     this.last = t;
     const busy = this.step(dt);
     this.draw();
-    if (busy && this.on) this.raf = requestAnimationFrame((n) => this.tick(n));
+    if (busy && this.on && !this.raf) this.raf = requestAnimationFrame((n) => this.tick(n));
   }
 
   /** Moves everything on by dt seconds. Returns false when there is nothing left to move. */
@@ -233,12 +241,12 @@ export class River {
     if (!this.colours) this.colours = Object.fromEntries(['washington', 'albany', 'authority', 'city', 'neighborhood', 'voters'].map((n) => [n, landColour(n)]));
     const zones = Array.from({ length: 6 }, (_, i) => this.zones[Math.min(i, this.zones.length - 1)]);
     g.uniform3fv(at('zc'), zones.flatMap((z) => this.colours[z.land]));
-    g.uniform1fv(at('ze'), zones.map((z, i) => (i < this.zones.length - 1 ? z.to : 1e6)));
+    g.uniform1fv(at('ze'), zones.map((z, i) => (i < this.zones.length - 1 ? z.to / this.zoom : 1e6)));
     g.uniform2f(at('res'), this.canvas.width, this.canvas.height);
-    f('dpr', this.dpr); f('time', this.time); f('front', this.long ? 1e6 : this.front); f('len', this.len); f('base', this.base);
-    f('half0', this.half); f('amp', this.amp); f('off', this.off); f('vert', +this.vertical); f('longp', +this.long);
+    f('dpr', this.dpr * this.zoom); f('time', this.time); f('front', this.long ? 1e6 : this.front); f('len', this.len); f('base', this.base);
+    f('half0', this.half); f('amp', this.amp); f('off', this.off / this.zoom); f('vert', +this.vertical); f('longp', +this.long);
     f('red', this.redNow); f('dark', +isDark()); f('mouth', this.mouth); f('pool', this.pool); f('share', this.share); f('ph', this.phase);
-    g.uniform2f(at('split'), ...(this.split || [1e7, 1e7 + 400]));
+    g.uniform2f(at('split'), ...(this.split || [1e7, 1e7 + 400]).map((n) => n / this.zoom));
     g.uniform2f(at('slide'), ...(this.slide || [1e7, 0]));
     g.uniform2f(at('turn'), ...(this.turn || [-1e5, 1e5]));
     g.uniform4f(at('stir'), ...this.stir);

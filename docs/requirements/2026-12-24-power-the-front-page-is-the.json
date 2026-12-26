@@ -1,0 +1,9 @@
+{
+  "id": "R-182",
+  "rule": "Power: the front page is the whole system from plant to plug in named parts in order (making, moving, keeping it on, paying, running it), and each page says which part it is in and links what comes next",
+  "source": "owner ask 2026-12-24",
+  "scope": "all",
+  "check": "sites/power/test/how-index.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
