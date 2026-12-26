@@ -4,7 +4,7 @@ import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
 import { loadIndex, scriptsIn, decide, blend, rank, urgent, setConcepts, clean, latin, normalise, RISKY } from './search.js';
 import { picker } from './picker.js';
-import { phrases, thai, burmese, closed, particle } from './phrases.js';
+import { phrases, thai, burmese, closed, khmer, particle } from './phrases.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
@@ -286,6 +286,7 @@ async function speak(code) {
   lang = langs.some((l) => l.code === code) ? code : 'en';
   words = lang === 'en' ? english : await json(`lang/${lang}.json`).catch(() => ({}));
   if (lang === 'my') words = JSON.parse(closed(JSON.stringify(words)));
+  if (lang === 'km') words = JSON.parse(khmer(JSON.stringify(words)));
   root.lang = lang; root.dir = L().dir;
   said({ code: lang, name: L().name, language: t('place.language'), search: t('place.search'), close: t('place.close') });
 }

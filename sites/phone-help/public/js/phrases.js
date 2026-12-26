@@ -42,3 +42,10 @@ export const burmese = (text) => closed(text.replaceAll(WJ, '').replace(/[\u1000
   bits.forEach((b, i) => { groups.at(-1).push(b); if (i > 0 && i < bits.length - 2 && groups.at(-1).length > 1 && SMALL.test(groups.at(-1).join(''))) groups.push([]); });
   return groups.map((g) => (g.length < 8 ? g.join(WJ) : [g.slice(0, 2).join(WJ), ...g.slice(2, -3), g.slice(-3).join(WJ)].join(''))).join('');
 }).replace(/(\]\]|[\w)]) (?=(?:ကို|က|မှာ|ထဲ|နဲ့)(?:[ ။၊\u2060]|$))/g, '$1\u00a0').replace(/ (?=[\u1000-\u109f]{1,4}$)/, '\u00a0')); // nothing tiny left for the last line
+
+// Khmer has no spaces between words either. Browsers find most of them, but split these. A space here marks a place where a line may break.
+const KHMER = 'អេមីរ៉ាត|អារ៉ាប់រួម|នរណា|ជំហាន|ស៊ីម|នីមួយ|ព្រីភ្លើង|និយាយ|អាលែហ្ស៊ី|រំញ័រ|ប៊្លូធូស|កំណែ|ហតស្ប៉ត|កោង|បកប្រែ|មុខងារ|ឌូបៃ|អាប៊ូដាប៊ី|ការងារ|ឯកសារ|អនឡាញ|គេហទំព័រ|ទំព័រ|របៀប|ល្ងាច|ចម្លើយ|ខ្មែរ|ក្រុមហ៊ុន|ជជែក|កែលម្អ|កម្មវិធី|ធៀបការ|ឧក្រិដ្ឋកម្ម|ប៉ុស្តិ៍ប៉ូលិស|ពាក្យសម្ងាត់|ទូរសព្ទ|អត្តសញ្ញាណប័ណ្ណ|រុករក|មីក្រូហ្វូន|ប្រតិបត្តិការ|អ៊ីនធឺណិត|អាច យក|អាច បកប្រែ|មក រក|អូស រូប|គេ បិទ|ការងារ ងាយ|ខ្មែរ ងាយ|ល្ងាច ងាយ|មិន ហ៊ាន|សន្ទនា ពិត|អក្សរ ស លើ|អនឡាញ នេះ|ពាក្យ បណ្ដឹង|សម្រាប់ ឯកសារ|លេខ ទូរសព្ទ|អាច បង្កើត|ចង់ បើក|មនុស្ស ពិតៗ|ចែករំលែក|លើក ដំបូង'
+  .split('|').sort((a, b) => b.length - a.length), whole = (w) => w.replace(/([^\u17d2])(?=[\u1780-\u17b3])/g, `$1${WJ}`);
+const SPLIT = new RegExp(KHMER.map((w) => w.replaceAll(' ', '')).join('|'), 'g'), MENDED = Object.fromEntries(KHMER.map((w) => [w.replaceAll(' ', ''), `\u200b${w.split(' ').map(whole).join('\u200b')}\u200b`]));
+export const khmer = (text) => text.replace(SPLIT, (w) => MENDED[w]).replace(/\u200b(?=[\s"?។៖ៗ,\]\u200b])/g, '').replace(/([\s"[(])\u200b/g, '$1')
+  .replace(/([\u1780-\u17d2])\u200b?((?:ទេ|ពេក|ខ្ញុំ|វា|បាន|ណាស់|ហើយ|ថ្មី|គេ|អ្នក|មក|អស់|នេះ|នោះ|ឮ|ធំ|តូច|ទៀត|ផង|សិន)[?។]*)(?=["\s])/g, `$1${WJ}$2`); // nothing tiny left for the last line
