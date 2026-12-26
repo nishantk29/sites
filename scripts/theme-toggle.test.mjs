@@ -36,6 +36,26 @@ test('the head script is the one place that reads the choice: cookie first, loca
   assert.match(themeSettings('nk-'), /^<details class="nk-settings" data-theme-settings><summary>[\s\S]*<span>Settings<\/span><\/summary>/, 'closed until Settings is pressed');
 });
 
+test('Text size sits under Settings: Standard, Large and Largest, saved for every app and applied before first paint', () => {
+  assert.deepEqual([...themeSettings('f-').matchAll(/data-text-choice="([a-z]+)" aria-pressed="([a-z]+)"><span>([A-Za-z]+)</g)].map((m) => m.slice(1)),
+    [['standard', 'true', 'Standard'], ['large', 'false', 'Large'], ['largest', 'false', 'Largest']]);
+  assert.match(THEME_SCRIPT, /size\(okz\(get\('text'\)\)\);/);
+  for (const f of ['packages/game-kit/family.css', 'packages/nk-design-system/css/chrome.css']) {
+    assert.match(read(f), /:root\[data-text="large"\]\{font-size:112\.5%\}\s*:root\[data-text="largest"\]\{font-size:125%\}/, f);
+  }
+  for (const f of ['sites/power/public/settings/index.html', 'sites/promise-tracker/src/render.js', 'sites/reelmap/src/client/views/settings.ts', 'sites/manuals/src/render.js']) {
+    assert.match(read(f), /data-text-choice|name="text"/, `${f}: a site with its own Settings page offers it there`);
+  }
+});
+
+// Text set in px would not grow with the setting, so site styles size type in rem (or a token).
+test('no site sizes type in px', () => {
+  const walk = (d) => (fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }) : []).flatMap((e) => (['ds', 'vendor', 'node_modules', 'dist', '.wrangler'].includes(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.css') ? [path.join(d, e.name)] : []));
+  for (const app of fs.readdirSync(path.join(ROOT, 'sites'))) for (const f of [...walk(path.join(ROOT, 'sites', app, 'public')), ...walk(path.join(ROOT, 'sites', app, 'src/client'))]) {
+    assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /(?<![\w-])(font-size|font)\s*:[^;}]*(?<![\w.-])\d*\.?\d+px/, path.relative(ROOT, f));
+  }
+});
+
 test('the sites whose Content-Security-Policy allows only hashed inline scripts carry the current hash', () => {
   for (const f of ['sites/reelmap/src/worker/headers.ts', 'sites/promise-tracker/src/app.js', 'sites/sites-hub/public/_headers', 'sites/promise-tracker/public/_headers', 'sites/reelmap/public/_headers']) {
     assert.ok(read(f).includes(THEME_SCRIPT_HASH), `${f} needs ${THEME_SCRIPT_HASH} in script-src (packages/foundation/theme-hash.mjs)`);

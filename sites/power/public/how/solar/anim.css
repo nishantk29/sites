@@ -19,8 +19,8 @@
 .sol-day .sol-svg .curve{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
 .sol-day .sol-svg .dot{fill:var(--sol-panel);stroke:var(--ink);stroke-width:3}
 .sol-day .sol-svg .cloud{fill:var(--surface);stroke:var(--ink);stroke-width:3}
-.sol-day .sol-svg .tick{font-size:17px}
-.sol-day .sol-svg .axl{font-size:17px;font-weight:var(--w-heavy)}
+.sol-day .sol-svg .tick{font-size:1.0625rem}
+.sol-day .sol-svg .axl{font-size:1.0625rem;font-weight:var(--w-heavy)}
 .sol-day__row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5)}
 .sol-day__range{display:grid;gap:var(--s1);flex:1 1 16rem;font-weight:var(--w-heavy)}
 .sol-day__range input{width:100%;min-height:var(--tap);accent-color:var(--accent)}

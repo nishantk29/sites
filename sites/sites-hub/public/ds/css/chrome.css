@@ -97,6 +97,12 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-settings button[aria-pressed="true"]::before{content:"\2713"}
 .nk-settings > summary:hover,.nk-settings button:hover{background:color-mix(in srgb, var(--ink) 7%, var(--bg))}
 .nk-settings > summary:focus-visible,.nk-settings button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.nk-settings__label{display:block;padding:var(--s3) var(--s3) 0;font-size:var(--nk-fs-small);font-weight:var(--nk-w-bold)}
+/* The chosen text size, on top of the device's own: every size here is in rem. */
+:root[data-text="large"]{font-size:112.5%}
+:root[data-text="largest"]{font-size:125%}
+/* Bigger text may need two lines in a button rather than run off a narrow phone. */
+:root[data-text] .nk-btn{white-space:normal}
 @supports not selector(:popover-open){.nk-nav-btn{display:none}.nk-nav{display:flex;margin-left:auto}}
 @media print{.nk-nav-btn{display:none}}
 

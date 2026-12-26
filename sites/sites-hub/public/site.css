@@ -1,6 +1,4 @@
-/* Sites hub. Its own top, bottom and ground (scripts/site-identity.json): a one-row top bar with a menu, one full screen per site
-   and a large sign-off.
-   Shrikhand for the title and headings, Gabarito for everything else, both SIL OFL 1.1 and served from /fonts/. */
+/* Sites hub: its own top, bottom and ground (scripts/site-identity.json), one screen per site. Fonts are SIL OFL 1.1, in /fonts/. */
 @font-face{font-family:"Shrikhand";font-style:normal;font-weight:400;size-adjust:88%;font-display:swap;src:url("/fonts/shrikhand-400.woff2") format("woff2")}
 @font-face{font-family:"Gabarito";font-style:normal;font-weight:400 900;font-display:swap;src:url("/fonts/gabarito-var.woff2") format("woff2")}
 :root{--font:"Gabarito",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
@@ -9,7 +7,7 @@
 h1,h2,.nk-textpage h1,.nk-textpage h2{font-weight:var(--w-regular)}
 h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 
-/* The homepage's own ground and ink. Each site's ground, ink, mark and lettering come from the site itself: cards.css. */
+/* Each site's colours and lettering come from the site itself: cards.css. */
 :root{--bg:#ffffff;--bg-alt:#eef0f4;--surface:#ffffff;--ink:#0d0f13;--ink-2:#2a2e36;--ink-3:#474d58;--rule:#d5d9e0;--link:#0d0f13;--stage-dark:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1}}
 :root[data-theme="dark"]{--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1}
@@ -17,7 +15,7 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .intro,.site__words{box-sizing:border-box;width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
 .site{box-sizing:border-box;color:var(--ink)}
 
-/* The top and the foot are one deep shade, light ink on it in both modes: the logo and name, and one menu button. */
+/* Top and foot: one deep shade, light ink in both modes. */
 .nk-top,.nk-foot{--band:#2b0a16;--ink:#fff4f6;--ink-2:#fff4f6;--bg:var(--band);color:var(--ink);background:var(--band)}
 :root[data-theme="dark"] :is(.nk-top,.nk-foot){--band:#220812}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.nk-top,.nk-foot){--band:#220812}}
@@ -27,7 +25,7 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .nk-top__name{font-size:var(--fs-title3);line-height:var(--lh-title3);min-width:0;overflow-wrap:anywhere}
 .mast{margin:0;min-width:0;font-size:inherit;font-weight:var(--w-regular)}
 
-/* The first screen: every site as a band of its own colour, rows on a phone, columns when wide. */
+/* First screen: a band per site, rows on a phone, columns when wide. */
 .intro{display:flex;flex-direction:column;gap:var(--s3);min-height:calc(100vh - var(--top-h));min-height:calc(100svh - var(--top-h))}
 /* A translated page has a note above this. */
 .i18n-note+.intro{min-height:calc(100svh - var(--top-h) - 6.75rem)}
@@ -67,13 +65,13 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .pick__out{margin:0;max-width:52ch;color:var(--ink-2)}
 .pick__out:empty{display:none}
 
-/* One swipe, wheel turn or page key settles on the next screen: the first screen, each site in turn (none can be skipped), the foot. */
+/* One swipe, wheel turn or page key settles on the next screen; none can be skipped. */
 :root{--top-h:56px;--where-h:calc(var(--control-h) + env(safe-area-inset-bottom,0px));--foot-h:10.25rem}
 html:has(body.home){scroll-snap-type:y mandatory}
 .home .nk-top,.site{scroll-snap-align:start}
 .site{scroll-snap-stop:always}
 .home .nk-foot{scroll-snap-align:end}
-/* The last site and the sign-off share the last screen, so there is no extra half step between them. */
+/* The last site and the sign-off share the last screen. */
 .home .nk-foot{box-sizing:border-box;min-height:var(--foot-h)}
 
 /* One screen per site. Without the stage: its still picture and its words on its own tint. */
@@ -101,7 +99,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .tick::before{content:"";width:1.5rem;height:4px;background:var(--ink-3)}
 .tick[aria-current]::before{width:2.25rem;height:12px;background:var(--mark)}
 .where__count{margin:0;min-width:3.5em;font-variant-numeric:tabular-nums;white-space:nowrap}
-/* A narrow phone: the count sits above the marks, whose tap targets overlap a little. */
+/* Narrow phone: the count sits above the marks. */
 @media (max-width:29.99rem){
   :root{--where-h:calc(var(--control-h) + var(--s5) + env(safe-area-inset-bottom,0px))}
   .where{flex-direction:column-reverse;gap:0}
@@ -114,18 +112,16 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .site__words{grid-column:1;grid-row:1}
 }
 
-/* With the stage: one canvas stays put behind the screens and the things pass across it as you scroll. */
+/* With the stage, one canvas stays put and things pass across it as you scroll. */
 .has-stage .walk__stage{grid-area:1/1;align-self:start;display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .has-stage #stage{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .has-stage #stage:active{cursor:grabbing}
 .has-stage .walk__sites{position:relative;pointer-events:none}
-/* The ground behind the words is the site on show, so on the way from one to the next the words wear its ink too. */
+/* The words wear the ink of the site on show. */
 .has-stage .site{align-content:end;background:transparent;--ink:inherit;--ink-2:inherit;--ink-3:inherit;--mark:inherit}
 .has-stage .site__words>*{transition:color .5s ease}
 .has-stage .site__art{display:none}
-/* A phone held upright: the picture has its own band at the top and the words their own room under it. The band is solid, so words
-   that scroll up go behind it and never over the picture. The margin lets go of the band when the last site moves up for the foot,
-   so the two leave together and the name is never cut. */
+/* Phone upright: the picture has its own solid band on top, so scrolling words never cover it. The margin lets the band leave with the last site. */
 @media (max-width:59.99rem) and (orientation:portrait){
   .has-stage .walk{--stage-h:max(11rem,42svh)}
   .has-stage .walk__stage{z-index:2;height:var(--stage-h);margin-bottom:calc(var(--last,var(--stage-h)) - var(--stage-h));background:var(--tint,var(--bg));transition:background-color .5s ease}
@@ -144,7 +140,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .intro__line{padding:var(--s4) max(var(--margin),calc((100% - var(--maxw)) / 2)) 0}
 .intro .pick{padding:0 max(var(--margin),calc((100% - var(--maxw)) / 2)) calc(var(--s3) + env(safe-area-inset-bottom,0px))}
 
-/* Short screens (a small phone, a phone on its side): tighter type and spacing, so each screen still holds a whole site. */
+/* Short screens: tighter, so each screen still holds a whole site. */
 @media (max-height:44rem){
   .intro{gap:var(--s2)}
   .intro__line{padding-top:var(--s2);font-size:var(--fs-title3);line-height:var(--lh-title3)}
@@ -172,13 +168,12 @@ html:has(body.home){scroll-snap-type:y mandatory}
 /* The last site leaves room for the sign-off under it. */
 .walk__sites>.site:last-child{min-height:calc(100vh - var(--foot-h));min-height:calc(100svh - var(--foot-h))}
 
-/* The end: the same deep shade, generous room, the sign-off in the heading face and one quiet link. A thin rule in the sites' colours. */
+/* The end: the same deep shade, the sign-off and a rule in the sites' colours. */
 .nk-foot{border:0;margin-top:0}
 .nk-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0}
 .nk-foot__in::before{content:"";flex:0 0 100%;height:3px;background:0 0 / 100% 100%}
 .nk-foot a{color:inherit}
-/* COYG under the colour line on the home page: three-line Art Deco letters, centred, in room taken from the padding, so the foot
-   is no taller and the last site still shares its screen. */
+/* COYG under the colour line, in room taken from the padding so the foot is no taller. */
 .why{flex:0 0 100%;display:flex;justify-content:center;margin:0}
 .why svg{display:block;height:3.625rem;max-width:100%}
 .why svg{fill:none;stroke:#fff4f6;stroke-width:18}
@@ -189,7 +184,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 body.home{--page-bottom:0px}
 .home main{padding-bottom:0}
 
-/* Credits and help: lines short enough to read (the design review measured about 90 characters on a laptop). */
+/* Credits and help: lines short enough to read. */
 .nk-textpage :is(p,li){max-width:60ch}
 @media(max-width:30rem){html:not([lang=en]) .index{grid-template-columns:1fr}}
 .pick__go{max-width:100%;white-space:normal}

@@ -1,7 +1,7 @@
 # The headers on every page and file, the same set src/worker/headers.ts puts on /api answers (test/static.test.ts). No long
 # cache life here: a rule would also cover a 404, and a file missed during a deploy would then stay missing.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-mFFrXRhJ0dL2jWvHu4I+RFL0164V6KChrClEcAEvABY=' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' https://image.tmdb.org data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-MtfJDM8UGz2rtY4hkuNxKM3txLWi7j4NBi/9JQtuT5c=' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' https://image.tmdb.org data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

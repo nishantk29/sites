@@ -65,7 +65,9 @@ export function shorthandSize(value) {
 }
 
 export function fontSizes(file, text) {
-  const css = strip(styleText(file, text));
+  // The Text size setting (owner ask 2026-12-26) scales the root by a percentage. That is not a size on the type scale:
+  // the scale's own rem sizes grow with it. Only that selector is left out.
+  const css = strip(styleText(file, text)).replace(/:root\[data-text="\w+"\]\s*\{\s*font-size:\s*1\d\d(?:\.\d+)?%\s*\}/g, '');
   let offScale = 0, small = 0;
   for (const m of css.matchAll(/(?:^|[;{\s])(font-size|font)\s*:\s*([^;}]+)/g)) {
     const size = m[1] === 'font' ? shorthandSize(m[2]) : m[2];

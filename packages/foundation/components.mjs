@@ -144,6 +144,12 @@ const TEMPLATE = `
 .$psettings button[aria-pressed="true"]::before{content:"\\2713"}
 .$psettings > summary:hover,.$psettings button:hover{background:$wash}
 .$psettings > summary:focus-visible,.$psettings button:focus-visible{outline:3px solid $ink;outline-offset:-3px}
+.$psettings__label{display:block;padding:$s3 $s3 0;font-size:$fs-small;font-weight:$w-bold}
+/* The chosen text size, on top of the device's own: every size here is in rem. */
+:root[data-text="large"]{font-size:112.5%}
+:root[data-text="largest"]{font-size:125%}
+/* Bigger text may need two lines in a button rather than run off a narrow phone. */
+:root[data-text] .$pbtn{white-space:normal}
 @supports not selector(:popover-open){.$pnav-btn{display:none}.$pnav{display:flex;margin-left:auto}}
 @media print{.$pnav-btn{display:none}}
 

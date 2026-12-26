@@ -20,7 +20,7 @@ test('the default top bar is the one family header: icon and name on the left, o
   assert.equal(items[0], 'Home');
   assert.equal(items[1], 'All sites');
   assert.equal(items.at(-1), 'Help');
-  assert.deepEqual(items.slice(2, -1), ['Automatic', 'Light', 'Dark'], 'the three choices sit between All sites and Help');
+  assert.deepEqual(items.slice(2, -1), ['Automatic', 'Light', 'Dark', 'Standard', 'Large', 'Largest'], 'light or dark, then text size, sit between All sites and Help');
   assert.match(html, /data-theme-settings[\s\S]*data-theme-choice="auto"[\s\S]*data-theme-choice="light"[\s\S]*data-theme-choice="dark"/, 'light/dark is behind Settings in the menu');
 });
 

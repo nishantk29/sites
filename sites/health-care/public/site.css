@@ -173,7 +173,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;text-wrap:balance
 .hc-money{margin:0;display:grid;gap:var(--s4)}
 .hc-money figcaption{max-width:42rem;font-size:var(--fs-body);line-height:var(--lh-body)}
 .hc-money svg{display:block;width:100%;height:auto;overflow:visible}
-.hc-money text{fill:var(--ink-2);font-size:15px}
+.hc-money text{fill:var(--ink-2);font-size:0.9375rem}
 .hc-money .hc-name{fill:var(--ink);font-weight:700}
 .hc-money .hc-end{fill:var(--ink)}
 .f-priv{fill:var(--m1)}.f-care{fill:var(--m2)}.f-caid{fill:var(--m3)}.f-oop{fill:var(--m4)}.f-oth{fill:var(--m5)}

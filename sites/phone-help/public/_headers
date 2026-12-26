@@ -3,7 +3,7 @@
 # its hash (test/worker.test.mjs fails when page and hash drift apart). Styles may be inline because the drawings carry
 # their own colours. The microphone is allowed for this page only, so a question can be spoken.
 /*
-  Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; script-src 'self' 'sha256-mFFrXRhJ0dL2jWvHu4I+RFL0164V6KChrClEcAEvABY=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; script-src 'self' 'sha256-MtfJDM8UGz2rtY4hkuNxKM3txLWi7j4NBi/9JQtuT5c=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(self), geolocation=()

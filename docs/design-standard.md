@@ -126,6 +126,15 @@ Every game and site follows the system setting (`prefers-color-scheme`) until th
 - **Colour identity.** The choice swaps ground, ink and surface tokens only. Accent colours stay the app's own in both themes (an app may tune an accent's lightness for the dark ground, never its hue). `scripts/theme-toggle.test.mjs` checks this in Chromium and WebKit on every app.
 - **Content-Security-Policy.** A Worker that allows only hashed inline scripts lists the hash from `packages/foundation/theme-hash.mjs`; the same test fails when one drifts.
 
+## Text size
+
+Owner ask, 2026-12-26. Under Settings, beside light and dark: Standard, Large (112.5%) and Largest (125%), on top of the device's own size. Source: `packages/foundation/theme.mjs`.
+
+- The choice is one `text` cookie shared by every app, with `localStorage` as the fallback, applied before first paint as `<html data-text="large|largest">`. Manuals' Worker writes it on the server.
+- Sites with their own Settings page (City Hall Explained, Manuals, Power, Reelmap) offer it there.
+- Size type in rem or a token, never px, or it will not grow. `scripts/theme-toggle.test.mjs` checks the sites' stylesheets.
+- At Largest nothing may scroll sideways on a 360px phone. Buttons may wrap to two lines.
+
 ## Logo
 
 Every app's logo is its `favicon.svg`. It shows in three places only: the browser tab, the phone's home screen, and the homepage list. **It is not in the top bar** (Nishant, 2026-12-25: "Yes, take them out"): the bar is the app's name in its own lettering, a 44px home link on the page's left edge, and the menu button.
