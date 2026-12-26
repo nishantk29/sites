@@ -5,6 +5,7 @@ import { tile } from './tiles.js';
 import { loadIndex, scriptsIn, decide, blend, rank, urgent, setConcepts, clean, latin, normalise, RISKY } from './search.js';
 import { picker } from './picker.js';
 import { PLACES, countryOf } from './countries.js';
+import { SCAM, NETS, WITHOUT } from './local.js';
 import { globe } from './globe.js';
 import { flow, phrases, thai, burmese, closed, khmer, lao, particle } from './phrases.js';
 
@@ -236,11 +237,15 @@ function roll(stage, step, look, g, end = false) {
   if (end) { film.seek(film.dur); return; }
   b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); face(film.running ? 'playing' : 'rest');
 }
-const callBtn = (n, cls = '') => `<a class="big ${cls}" href="tel:${n}">${ico('phone', 30)}<bdi>${esc(t('scam.call', { number: n }))}</bdi></a>`;
+const callBtn = (n, cls = '') => `<a class="big ${cls}" href="tel:${encodeURIComponent(n.replace(/[ -]/g, ''))}">${ico('phone', 30)}<bdi>${esc(t('scam.call', { number: n }))}</bdi></a>`;
 const here = () => (COUNTRIES[country] ? [country] : country ? [] : Object.keys(COUNTRIES));
+// The people who take reports of scams: a number, a page, or both.
+const report = (c) => { const [n, url] = COUNTRIES[c] ? [COUNTRIES[c].report] : SCAM[c] || []; return n || url
+  ? `<div class="moves">${n ? callBtn(n) : ''}${url ? `<a class="link" rel="noopener" href="${url}"><bdi>${esc(new URL(url).hostname.replace(/^www\./, ''))}</bdi></a>` : ''}</div>` : `<p>${prose(t('local.none'))}</p>`; };
+const offered = (a) => !country || !WITHOUT[a.name.toLowerCase()].split(' ').includes(country);
 function told() {
   main.innerHTML = `<div class="page trick"><div class="stage"></div><div class="read"><h1>${head(t('scam.told.bank'))}</h1>
-    ${here().map((c) => `<div class="group"><p class="steps">${prose(t(`scam.told.${c}`, { number: COUNTRIES[c].report }))}${country ? '' : ` (${esc(region(c))})`}</p><div class="moves">${callBtn(COUNTRIES[c].report)}</div></div>`).join('') || `<div class="group"><p class="steps">${prose(t('report.none'))}</p></div>`}
+    ${here().map((c) => `<div class="group"><p class="steps">${prose(t(`scam.told.${c}`, { number: COUNTRIES[c].report }))}${country ? '' : ` (${esc(region(c))})`}</p><div class="moves">${callBtn(COUNTRIES[c].report)}</div></div>`).join('') || `<div class="group"><p class="steps">${prose(t('report.none'))}</p>${SCAM[country] ? report(country) : ''}</div>`}
     <p class="steps">${prose(t('scam.told.trust'))}</p><a class="link" href="#">${esc(t('end.more'))}</a></div></div>`;
   roll(main.querySelector('.stage'), FIXES.scam.all[3], FIXES.scam, glass('scam'));
 }
@@ -262,10 +267,10 @@ function ask() {
   const first = tried ? t(`ask.q.${tried}`) : asked?.text ? (/[.?!।؟]$/.test(asked.text) ? asked.text : `${asked.text}.`) : t('ask.q.blank');
   const q = ready ? t(`${ready}.ask`) : [first, t('ask.q.phone', { phone }), tried ? t('ask.q.tried') : '', t('ask.q.how')].filter(Boolean).join(' ');
   const shop = kind === 'iphone' ? 'App Store' : 'Google Play', cc = COUNTRIES[country]?.store.iphone;
-  const list = kind === 'iphone' ? [APPS[1], APPS[0], APPS[2], APPS[3]] : APPS;
+  const list = (kind === 'iphone' ? [APPS[1], APPS[0], APPS[2], APPS[3]] : APPS).filter(offered);
   main.innerHTML = `<div class="page"><div class="stage"></div><div class="read"><div class="group"><h1>${head(t('ask.title'))}</h1><p>${esc(ready ? t('ask.ready') : asked?.none && !tried ? t('ask.nomatch') : t('ask.what'))}</p></div>
     <div class="group"><h2>${head(t('ask.yours'))}</h2><p class="bubble" dir="auto" id="yours">${esc(q)}</p>${asked?.removed && !tried && !ready ? `<p class="quiet">${prose(t('ask.removed'))}</p>` : ''}<div class="moves"><button class="big" type="button" id="copy">${esc(t('ask.copy'))}</button></div></div>
-    <div class="group"><h2>${head(t('ask.pick'))}</h2><ul class="apps">${list.map((a) => `<li><a rel="noopener" href="${kind === 'iphone' ? `https://apps.apple.com/${cc ? `${cc}/` : ''}app/id${a.ios}` : `https://play.google.com/store/apps/details?id=${a.play}`}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul><p>${prose(t('ask.how'))}</p><p class="quiet">${prose(t('ask.official', { store: shop }))}</p></div>
+    <div class="group"><h2>${head(t('ask.pick'))}</h2>${list.length ? '' : `<p>${prose(t('local.none'))}</p>`}<ul class="apps">${list.map((a) => `<li><a rel="noopener" href="${kind === 'iphone' ? `https://apps.apple.com/${cc ? `${cc}/` : ''}app/id${a.ios}` : `https://play.google.com/store/apps/details?id=${a.play}`}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul><p>${prose(t('ask.how'))}</p><p class="quiet">${prose(t('ask.official', { store: shop }))}</p></div>
     <p class="warn"><span class="art">${tile('password')}</span><span>${esc(t('ask.safe'))}</span></p>
     <p><a class="link" href="#danger">${esc(t('danger.title'))}</a></p></div></div>`;
   roll(main.querySelector('.stage'), { on: ['chat', {}], do: 'voice' }, ASK, glass('ask'));
@@ -279,11 +284,18 @@ function place() {
     <div class="group"><h2 id="where">${head(t('place.country'))}</h2><button class="pick" type="button" popovertarget="lands" aria-describedby="where"><span>${esc(country ? region(country) : t('place.find'))}</span>${FIND}</button><p class="quiet">${prose(t('place.spin'))}</p></div>
     <div class="group"><h2>${head(t('place.language'))}</h2><ul class="names">${shown.map((l) => `<li><button type="button" data-lang="${l.code}" lang="${l.code}" aria-pressed="${l.code === lang}">${esc(l.name)}</button></li>`).join('')}</ul><button class="link" type="button" popovertarget="lang-sheet">${esc(t('place.all'))}</button></div>
     <div class="moves"><button class="big" type="button" data-go="">${esc(t('place.done'))}</button></div>
-    ${country ? `<div class="group help"><h2>${head(t('danger.title'))}</h2>${sos(country)}</div>` : ''}</div>`;
+    ${country ? `<div class="group help"><h2>${head(t('danger.title'))}</h2>${sos(country)}</div>${local(country)}` : ''}</div>`;
   main.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', async () => { await speak(b.dataset.lang); store.set('lang', lang); place(); main.querySelector(`[data-lang="${lang}"]`).focus(); }));
   lands();
   const canvas = main.querySelector('#globe'), from = world?.from;
   globe(canvas, { chosen: from || country, still: still.matches, pick: settle }).then((g) => { if (!canvas.isConnected) { g.stop(); return; } world = { stop: g.stop, look: g.look, from: country }; if (country && from && from !== country) g.show(country); }).catch(() => canvas.remove());
+}
+// Copilot is left out here: its maker publishes no list of countries.
+function local(c) {
+  const comma = { ar: '، ', fa: '، ', ur: '، ', ja: '、', zh: '、' }[lang.slice(0, 2)] || ', ';
+  const row = (names) => (names.length ? `<p class="known">${names.map((n) => `<bdi>${esc(n)}</bdi>`).join(comma)}</p>` : `<p>${prose(t('local.none'))}</p>`);
+  const part = (name, body) => `<div class="group help"><h2>${head(t(name))}</h2>${body}</div>`;
+  return part('local.scam', report(c)) + part('local.nets', row(NETS[c]?.split(', ') || [])) + part('local.ai', row(APPS.slice(0, 3).filter(offered).map((a) => a.name)));
 }
 function settle(c) { if (!PLACES[c]) return; const top = scrollY; world?.stop(); country = c; store.set('country', c); place(); scrollTo(0, top); main.querySelector('.pick').focus({ preventScroll: true }); }
 // Every country, A to Z in the page's language. Typing finds the English name too.

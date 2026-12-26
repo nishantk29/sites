@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '../public/js/fixes.js';
 import { TILES, tile } from '../public/js/tiles.js';
 import { PLACES, countryOf } from '../public/js/countries.js';
+import { SCAM, NETS, WITHOUT } from '../public/js/local.js';
 import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
 import { ICONS, joined, text, wide } from '../public/js/draw.js';
@@ -265,4 +266,17 @@ test('every country has a place on the globe, languages this site speaks, and an
 test('the country is guessed from the clock setting alone, old names of a zone included', () => {
   for (const [zone, c] of [['Asia/Kolkata', 'in'], ['Asia/Calcutta', 'in'], ['Asia/Dubai', 'ae'], ['Asia/Muscat', 'om'], ['America/Argentina/Buenos_Aires', 'ar'], ['Europe/Kiev', 'ua'], ['Asia/Saigon', 'vn'], ['UTC', null], ['', null]]) assert.equal(countryOf(zone), c, zone);
   assert.doesNotMatch(readFileSync(new URL('js/app.js', pub), 'utf8'), /geolocation\.|ipapi|cf-ipcountry/i);
+});
+
+test('what is said about a country is about a real one, on a secure or official page, and a gap is said out loud', () => {
+  for (const c of [...Object.keys(SCAM), ...Object.keys(NETS), ...Object.values(WITHOUT).flatMap((l) => l.split(' '))]) assert.ok(PLACES[c], c);
+  for (const [c, [number, url]] of Object.entries(SCAM)) {
+    assert.ok(number || url, c);
+    if (number) assert.match(number, /^#?[\d -]{3,16}$/, c);
+    if (url) assert.match(new URL(url).protocol, /^https?:$/, c);
+  }
+  for (const [c, names] of Object.entries(NETS)) { const all = names.split(', '); assert.ok(all.length <= 6 && new Set(all).size === all.length && all.every(Boolean), c); }
+  assert.deepEqual(Object.keys(WITHOUT).sort(), APPS.map((a) => a.name.toLowerCase()).sort());
+  assert.ok(!SCAM.in && !SCAM.ae, 'India and the UAE keep their own number in fixes.js');
+  assert.match(json('lang/en.json')['local.none'], /not found/);
 });
