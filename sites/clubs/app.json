@@ -28,6 +28,15 @@
         ]
       },
       {
+        "name": "Abril Fatface (typeface for Chelsea headings)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fontsource.org/fonts/abril-fatface",
+        "files": [
+          "public/fonts/abril-fatface-400.woff2",
+          "public/fonts/abril-fatface-OFL.txt"
+        ]
+      },
+      {
         "name": "Geist (typeface, via the nk design system)",
         "licence": "SIL Open Font License 1.1",
         "url": "https://github.com/vercel/geist-font",
