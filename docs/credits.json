@@ -1384,6 +1384,15 @@
      ]
     },
     {
+     "name": "Old Standard TT (typeface for Tottenham headings)",
+     "licence": "SIL Open Font License 1.1",
+     "url": "https://fontsource.org/fonts/old-standard-tt",
+     "files": [
+      "public/fonts/old-standard-tt-700.woff2",
+      "public/fonts/old-standard-tt-OFL.txt"
+     ]
+    },
+    {
      "name": "Geist (typeface, via the nk design system)",
      "licence": "SIL Open Font License 1.1",
      "url": "https://github.com/vercel/geist-font",

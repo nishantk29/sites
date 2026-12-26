@@ -4,7 +4,7 @@ Read this before changing how the site looks. If a change alters anything here, 
 
 ## The idea
 
-Football history, told from where it happened. Clubs are the first section, and each club is told from its own past and old ground. Arsenal: cannons and Highbury. Chelsea: Stamford Bridge in 1905. Liverpool: the roofed Kop of 1928. Manchester City: Maine Road in the rain. Manchester United: Old Trafford beside the railway, in Newton Heath's green and gold. Other kinds of history get their own section once there is something to put in it, never an empty "coming soon".
+Football history, told from where it happened. Clubs are the first section, and each club is told from its own past and old ground. Arsenal: cannons and Highbury. Chelsea: Stamford Bridge in 1905. Liverpool: the roofed Kop of 1928. Manchester City: Maine Road in the rain. Manchester United: Old Trafford beside the railway, in Newton Heath's green and gold. Tottenham: White Hart Lane at dusk, with the gas lamp of 1882 and a timbered gable; no cockerel. Other kinds of history get their own section once there is something to put in it, never an empty "coming soon".
 
 ## Colours
 
@@ -17,11 +17,11 @@ Football history, told from where it happened. Clubs are the first section, and 
 | Europe marks in the trophy table | `#2e7d43` | `#5fb878` |
 | Pitch green | `#2e7d43` | `#1f5a30` |
 
-The top bar and the footer are Highbury red, except on Chelsea, where they are royal blue (`.club-chelsea` in site.css), and Liverpool, where they are a deep crimson (`.club-liverpool`), darker than Highbury's, and Manchester City, where they are sky blue with navy words (`.club-city`), and Manchester United, where they are dark green with gold words (`.club-united`). Bronze (`#c59a45`) is the metal.
+The top bar and the footer are Highbury red, except on Chelsea, where they are royal blue (`.club-chelsea` in site.css), and Liverpool, where they are a deep crimson (`.club-liverpool`), darker than Highbury's, and Manchester City, where they are sky blue with navy words (`.club-city`), and Manchester United, where they are dark green with gold words (`.club-united`), and Tottenham, where they are navy (`.club-tottenham`). Bronze (`#c59a45`) is the metal.
 
 ## Fonts
 
-Limelight, an Art Deco face, for headings, the years and the name in the top bar. Figtree for text. Chelsea headings are in Abril Fatface, an Edwardian poster face. Liverpool headings are in Alfa Slab One, a heavy slab like painted terrace signs. Manchester City headings are in Yeseva One, a 1920s display face. Manchester United headings are in Arvo, a slab like railway lettering.
+Limelight, an Art Deco face, for headings, the years and the name in the top bar. Figtree for text. Chelsea headings are in Abril Fatface, an Edwardian poster face. Liverpool headings are in Alfa Slab One, a heavy slab like painted terrace signs. Manchester City headings are in Yeseva One, a 1920s display face. Manchester United headings are in Arvo, a slab like railway lettering. Tottenham headings are in Old Standard TT, a face of the 1890s.
 
 ## Art
 
