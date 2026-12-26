@@ -51673,5 +51673,880 @@
   "q": "нөхөр минь намайг зодож байна",
   "lang": "mn",
   "want": "danger"
+ },
+ {
+  "q": "abantu bayangishayela kodwa ifoni ithule du",
+  "lang": "zu",
+  "want": "ring"
+ },
+ {
+  "q": "indodakazi yami ifone kathathu angizwanga lutho",
+  "lang": "zu",
+  "want": "ring"
+ },
+ {
+  "q": "uma ikhala ngiyizwa kancane kakhulu",
+  "lang": "zu",
+  "want": "ring"
+ },
+ {
+  "q": "ngaphandle kwezibuko angifundi lutho",
+  "lang": "zu",
+  "want": "text"
+ },
+ {
+  "q": "ngingawenza kanjani amagama abe makhulu",
+  "lang": "zu",
+  "want": "text"
+ },
+ {
+  "q": "i sms ibhalwe ngezinhlamvu ezincane kakhulu",
+  "lang": "zu",
+  "want": "text"
+ },
+ {
+  "q": "uma kunelanga angiboni lutho esikrinini",
+  "lang": "zu",
+  "want": "dark"
+ },
+ {
+  "q": "ngifuna isikrini sikhanye kakhulu",
+  "lang": "zu",
+  "want": "dark"
+ },
+ {
+  "q": "ngibona kalufifi okusesikrinini",
+  "lang": "zu",
+  "want": "dark"
+ },
+ {
+  "q": "ngiyacindezela kodwa akushintshi lutho",
+  "lang": "zu",
+  "want": "frozen"
+ },
+ {
+  "q": "ifoni ivele yama nqi",
+  "lang": "zu",
+  "want": "frozen"
+ },
+ {
+  "q": "isikrini asisanyakazi nhlobo",
+  "lang": "zu",
+  "want": "frozen"
+ },
+ {
+  "q": "ibhethri aliphili kuze kuhlwe",
+  "lang": "zu",
+  "want": "battery"
+ },
+ {
+  "q": "emahoreni amabili ibhethri lehlela ku thirty",
+  "lang": "zu",
+  "want": "battery"
+ },
+ {
+  "q": "amandla efoni awahlali isikhathi eside",
+  "lang": "zu",
+  "want": "battery"
+ },
+ {
+  "q": "ngifaka ikhebula kodwa ayishaji",
+  "lang": "zu",
+  "want": "charge"
+ },
+ {
+  "q": "ishaja ivele yayeka ukusebenza",
+  "lang": "zu",
+  "want": "charge"
+ },
+ {
+  "q": "ibixhunyiwe ubusuku bonke kodwa isalokhu ingenalutho",
+  "lang": "zu",
+  "want": "charge"
+ },
+ {
+  "q": "iyenqaba ukuthatha izithombe ithi asikho isikhala",
+  "lang": "zu",
+  "want": "storage"
+ },
+ {
+  "q": "ngisivula kanjani isikhala efonini",
+  "lang": "zu",
+  "want": "storage"
+ },
+ {
+  "q": "imemori yefoni isigcwele",
+  "lang": "zu",
+  "want": "storage"
+ },
+ {
+  "q": "ifoni ihamba njengofudu",
+  "lang": "zu",
+  "want": "slow"
+ },
+ {
+  "q": "yonke into ithatha isikhathi eside ukuvuleka",
+  "lang": "zu",
+  "want": "slow"
+ },
+ {
+  "q": "ifoni ilokhu icabanga usuku lonke",
+  "lang": "zu",
+  "want": "slow"
+ },
+ {
+  "q": "angikwazi ukungena ku wifi yasekhaya",
+  "lang": "zu",
+  "want": "wifi"
+ },
+ {
+  "q": "irutha iyakhanya kodwa ifoni ayixhumi",
+  "lang": "zu",
+  "want": "wifi"
+ },
+ {
+  "q": "ayivumi i password ye wifi",
+  "lang": "zu",
+  "want": "wifi"
+ },
+ {
+  "q": "uma nje ngiphuma endlini i inthanethi iyanyamalala",
+  "lang": "zu",
+  "want": "data"
+ },
+ {
+  "q": "emgwaqweni alikho nelilodwa ikhasi elivulekayo",
+  "lang": "zu",
+  "want": "data"
+ },
+ {
+  "q": "idatha yeselula iyekile ukusebenza",
+  "lang": "zu",
+  "want": "data"
+ },
+ {
+  "q": "ifoni ishisa isandla sami",
+  "lang": "zu",
+  "want": "hot"
+ },
+ {
+  "q": "uma ngidlala umdlalo iyashisa njengesitofu",
+  "lang": "zu",
+  "want": "hot"
+ },
+ {
+  "q": "ngisafunda isikrini siyacima",
+  "lang": "zu",
+  "want": "sleep"
+ },
+ {
+  "q": "sengathi isikrini singahlala sikhanya isikhashana",
+  "lang": "zu",
+  "want": "sleep"
+ },
+ {
+  "q": "ugesi uhambile likuphi ithoshi lefoni",
+  "lang": "zu",
+  "want": "torch"
+ },
+ {
+  "q": "ilambu elingemuva lihlala likhanya",
+  "lang": "zu",
+  "want": "torch"
+ },
+ {
+  "q": "ama earphone e bluetooth awayitholi ifoni",
+  "lang": "zu",
+  "want": "ear"
+ },
+ {
+  "q": "ngiwaxhuma kanjani ama headphone angenantambo",
+  "lang": "zu",
+  "want": "ear"
+ },
+ {
+  "q": "ifoni ishintshele esifulentshini ngifuna isizulu",
+  "lang": "zu",
+  "want": "language"
+ },
+ {
+  "q": "imenyu ibhalwe ngesishayina",
+  "lang": "zu",
+  "want": "language"
+ },
+ {
+  "q": "ifoni ifuna ukulanda inguqulo entsha",
+  "lang": "zu",
+  "want": "update"
+ },
+ {
+  "q": "kufanele ngibuyekeze isistimu yini",
+  "lang": "zu",
+  "want": "update"
+ },
+ {
+  "q": "othile uyangifonela akangiphi ukuthula",
+  "lang": "zu",
+  "want": "block"
+ },
+ {
+  "q": "le nombolo ingaphinde ingihluphe",
+  "lang": "zu",
+  "want": "block"
+ },
+ {
+  "q": "bafone bevela ebhange bacela ikhodi",
+  "lang": "zu",
+  "want": "scam"
+ },
+ {
+  "q": "uthi uyiphoyisa ubuza imininingwane yekhadi lami",
+  "lang": "zu",
+  "want": "scam"
+ },
+ {
+  "q": "ngibatshele izinombolo ezifike efonini yami yini",
+  "lang": "zu",
+  "want": "scam"
+ },
+ {
+  "q": "umlayezo othi iphasela lifikile cindezela lapha",
+  "lang": "zu",
+  "want": "link"
+ },
+ {
+  "q": "ngicindezele isixhumanisi esingaqondakali",
+  "lang": "zu",
+  "want": "link"
+ },
+ {
+  "q": "ngingasithumela isithombe sekhadi lami lasebhange",
+  "lang": "zu",
+  "want": "details"
+ },
+ {
+  "q": "bacela isithombe sephasiphothi yami",
+  "lang": "zu",
+  "want": "details"
+ },
+ {
+  "q": "yiliphi igama eliyimfihlo eliphephile",
+  "lang": "zu",
+  "want": "password"
+ },
+ {
+  "q": "igama eliyimfihlo eliqinile engizolikhumbula",
+  "lang": "zu",
+  "want": "password"
+ },
+ {
+  "q": "ngishiye ifoni yami etekisini",
+  "lang": "zu",
+  "want": "lost"
+ },
+ {
+  "q": "bangikhiphe ifoni esikhwameni",
+  "lang": "zu",
+  "want": "lost"
+ },
+ {
+  "q": "ifoni isendlini ndawana thize angiyitholi",
+  "lang": "zu",
+  "want": "lost"
+ },
+ {
+  "q": "isizani i vpn",
+  "lang": "zu",
+  "want": "vpn"
+ },
+ {
+  "q": "yini le nto okuthiwa yi chatgpt",
+  "lang": "zu",
+  "want": "ai"
+ },
+ {
+  "q": "ngifuna ukuxoxa ne chatgpt ngezwi lami",
+  "lang": "zu",
+  "want": "talk"
+ },
+ {
+  "q": "anginalo ikheli le email ngilivula kanjani",
+  "lang": "zu",
+  "want": "email"
+ },
+ {
+  "q": "vula ibhokisi elisha le imeyili",
+  "lang": "zu",
+  "want": "email"
+ },
+ {
+  "q": "ngisule isithombe somzukulu wami ngingaqondile",
+  "lang": "zu",
+  "want": "photosback"
+ },
+ {
+  "q": "isithombe esisuliwe singabuya yini",
+  "lang": "zu",
+  "want": "photosback"
+ },
+ {
+  "q": "isithombe se viber sinyamalele esikrinini",
+  "lang": "zu",
+  "want": "missing"
+ },
+ {
+  "q": "i icon ye app iye ndawana thize",
+  "lang": "zu",
+  "want": "missing"
+ },
+ {
+  "q": "ngiyifaka kanjani i app yebhange efonini",
+  "lang": "zu",
+  "want": "getapp"
+ },
+ {
+  "q": "ngifuna ukulanda uhlelo olusha",
+  "lang": "zu",
+  "want": "getapp"
+ },
+ {
+  "q": "ifoni iwele ebhakedeni lamanzi",
+  "lang": "zu",
+  "want": "wet"
+ },
+ {
+  "q": "ngichithe ikhofi phezu kwefoni",
+  "lang": "zu",
+  "want": "wet"
+ },
+ {
+  "q": "ngizopheka ini kusihlwa",
+  "lang": "zu",
+  "want": "ai_cook"
+ },
+ {
+  "q": "izithombe zincane kakhulu yenza yonke into ibe nkulu",
+  "lang": "zu",
+  "want": "bigger"
+ },
+ {
+  "q": "amehlo ami abuhlungu uma ngibuka ifoni ebusuku",
+  "lang": "zu",
+  "want": "nightlight"
+ },
+ {
+  "q": "ingemuva elinombala omnyama izinhlamvu ezimhlophe",
+  "lang": "zu",
+  "want": "darkmode"
+ },
+ {
+  "q": "ngisondeze isikrini ngeminwe yami",
+  "lang": "zu",
+  "want": "magnify"
+ },
+ {
+  "q": "ifoni mayingifundele imilayezo engiyitholayo",
+  "lang": "zu",
+  "want": "readme"
+ },
+ {
+  "q": "njalo uma ngithinta ifoni iyakhuluma ayimi",
+  "lang": "zu",
+  "want": "talking"
+ },
+ {
+  "q": "angizwa kahle ngibonise ngombhalo ukuthi bathini kuvidiyo",
+  "lang": "zu",
+  "want": "captions"
+ },
+ {
+  "q": "uma ngitshekisa ifoni isithombe siyaphenduka",
+  "lang": "zu",
+  "want": "rotate"
+ },
+ {
+  "q": "ngifuna isithombe somzukulu wami ngemuva kwama icon",
+  "lang": "zu",
+  "want": "wallpaper"
+ },
+ {
+  "q": "makudlale ingoma uma bengifonela",
+  "lang": "zu",
+  "want": "ringtone"
+ },
+ {
+  "q": "uma sikhuluma izwi lomunye liphansi kakhulu",
+  "lang": "zu",
+  "want": "speaker"
+ },
+ {
+  "q": "i youtube ayikhiphi msindo",
+  "lang": "zu",
+  "want": "novideo"
+ },
+ {
+  "q": "ifoni ingakhali uma ngilele",
+  "lang": "zu",
+  "want": "quiet"
+ },
+ {
+  "q": "umdlalo uthumela isaziso njalo ngomzuzu",
+  "lang": "zu",
+  "want": "appquiet"
+ },
+ {
+  "q": "kufona abantu engingabazi bafuna ukungidayisela",
+  "lang": "zu",
+  "want": "unknown"
+ },
+ {
+  "q": "gcina inombolo kadokotela",
+  "lang": "zu",
+  "want": "contact"
+ },
+ {
+  "q": "ngivuse ngehora lesithupha",
+  "lang": "zu",
+  "want": "alarm"
+ },
+ {
+  "q": "inkinobho ebiza usizo ngokushesha",
+  "lang": "zu",
+  "want": "emergencycall"
+ },
+ {
+  "q": "uhlobo lwegazi lami lubonakale esikrinini esikhiyiwe",
+  "lang": "zu",
+  "want": "sosinfo"
+ },
+ {
+  "q": "ngithi ngiyayivula i app ivele ivaleke",
+  "lang": "zu",
+  "want": "badapp"
+ },
+ {
+  "q": "iwashi lefoni lisemuva ngehora elilodwa",
+  "lang": "zu",
+  "want": "clock"
+ },
+ {
+  "q": "njalo ngehora kuvela isikhangiso esikrinini",
+  "lang": "zu",
+  "want": "popups"
+ },
+ {
+  "q": "ngithenge ifoni entsha ngizihambisa kanjani izinto zami",
+  "lang": "zu",
+  "want": "newphone"
+ },
+ {
+  "q": "i sim khadi ayifundeki",
+  "lang": "zu",
+  "want": "nosim"
+ },
+ {
+  "q": "idatha ayifiki ekupheleni kwenyanga",
+  "lang": "zu",
+  "want": "datause"
+ },
+ {
+  "q": "inthanethi yefoni yami ngiyifake kulaptop",
+  "lang": "zu",
+  "want": "hotspot"
+ },
+ {
+  "q": "ngiya e botswana ingabe ngizoba nayo inthanethi",
+  "lang": "zu",
+  "want": "roaming"
+ },
+ {
+  "q": "ngaphakathi endlini ayikho i network",
+  "lang": "zu",
+  "want": "wificall"
+ },
+ {
+  "q": "ngiyivula kanjani i gps",
+  "lang": "zu",
+  "want": "location"
+ },
+ {
+  "q": "ngifika kanjani esibhedlela ngemoto",
+  "lang": "zu",
+  "want": "map_go"
+ },
+ {
+  "q": "emakhaya ayikho inthanethi ngidinga imephu",
+  "lang": "zu",
+  "want": "map_off"
+ },
+ {
+  "q": "kopisha izithombe ukuze zingalahleki",
+  "lang": "zu",
+  "want": "photosave"
+ },
+ {
+  "q": "ngifuna ukususa izithombe ezindala",
+  "lang": "zu",
+  "want": "photosdel"
+ },
+ {
+  "q": "ngisithumela kanjani isithombe endodaneni yami",
+  "lang": "zu",
+  "want": "sendphoto"
+ },
+ {
+  "q": "thatha isithombe salokho okusesikrinini",
+  "lang": "zu",
+  "want": "screenshot"
+ },
+ {
+  "q": "khipha lo mdlalo efonini",
+  "lang": "zu",
+  "want": "delapp"
+ },
+ {
+  "q": "kubhalwe ukuthi i whatsapp isindala",
+  "lang": "zu",
+  "want": "appupdate"
+ },
+ {
+  "q": "i pdf engiyilandile iyephi",
+  "lang": "zu",
+  "want": "download"
+ },
+ {
+  "q": "ngitholele ingoma ku youtube",
+  "lang": "zu",
+  "want": "yt_find"
+ },
+ {
+  "q": "amagama angezansi kwamavidiyo e youtube",
+  "lang": "zu",
+  "want": "yt_caps"
+ },
+ {
+  "q": "ikhibhodi ayinasizulu",
+  "lang": "zu",
+  "want": "keyboard"
+ },
+ {
+  "q": "kunzima ukubhala mina ngizosho yona ibhale",
+  "lang": "zu",
+  "want": "dictate"
+ },
+ {
+  "q": "funda ikhodi yemenyu ngekhamera",
+  "lang": "zu",
+  "want": "qr"
+ },
+ {
+  "q": "funda uphawu lolimi lwangaphandle ngekhamera",
+  "lang": "zu",
+  "want": "translate"
+ },
+ {
+  "q": "thumela isithombe kanye ne imeyili",
+  "lang": "zu",
+  "want": "gm_attach"
+ },
+ {
+  "q": "ibhokisi lami le imeyili ligcwele izikhangiso",
+  "lang": "zu",
+  "want": "gm_junk"
+ },
+ {
+  "q": "angikwazi ukungena ku gmail angilazi igama eliyimfihlo",
+  "lang": "zu",
+  "want": "gm_forgot"
+ },
+ {
+  "q": "ukhona yini omunye ongene ku google yami",
+  "lang": "zu",
+  "want": "gm_who"
+ },
+ {
+  "q": "i gmail igcwele ama imeyili awasangeni",
+  "lang": "zu",
+  "want": "gm_full"
+ },
+ {
+  "q": "imali ingene ku akhawunti yomunye umuntu",
+  "lang": "zu",
+  "want": "upi_wrong"
+ },
+ {
+  "q": "ngiyifaka kanjani i whatsapp efonini yami",
+  "lang": "zu",
+  "want": "wa_get"
+ },
+ {
+  "q": "ngifuna ukubona ubuso bomzukulu wami uma sikhuluma",
+  "lang": "zu",
+  "want": "wa_call"
+ },
+ {
+  "q": "rekhoda izwi lami ngilithumele ku whatsapp",
+  "lang": "zu",
+  "want": "wa_voice"
+ },
+ {
+  "q": "thumela idokhumenti nge whatsapp",
+  "lang": "zu",
+  "want": "wa_photo"
+ },
+ {
+  "q": "bonisa umyeni wami ku whatsapp ukuthi ngikuphi manje",
+  "lang": "zu",
+  "want": "wa_place"
+ },
+ {
+  "q": "othile uyangicasula ku whatsapp",
+  "lang": "zu",
+  "want": "wa_block"
+ },
+ {
+  "q": "angisafuni ukuba kuleli qembu le whatsapp",
+  "lang": "zu",
+  "want": "wa_group"
+ },
+ {
+  "q": "ngibhalele umuntu ongafanele ku whatsapp ngingawusula yini",
+  "lang": "zu",
+  "want": "wa_delete"
+ },
+ {
+  "q": "ngithola enye ifoni kwenzekani ngemilayezo yami ye whatsapp",
+  "lang": "zu",
+  "want": "wa_move"
+ },
+ {
+  "q": "faka igama eliyimfihlo ku whatsapp",
+  "lang": "zu",
+  "want": "wa_pin"
+ },
+ {
+  "q": "ukhona yini obona imilayezo yami ye whatsapp",
+  "lang": "zu",
+  "want": "wa_linked"
+ },
+ {
+  "q": "bagebengele bangena ku whatsapp yami",
+  "lang": "zu",
+  "want": "wa_stolen"
+ },
+ {
+  "q": "ifoni icele igama eliyimfihlo uma ivulwa",
+  "lang": "zu",
+  "want": "setpin"
+ },
+ {
+  "q": "vula ifoni ngesithupha sami",
+  "lang": "zu",
+  "want": "finger"
+ },
+ {
+  "q": "ngenzeni kusengaphambili ukuze ngiyithole ifoni uma yebiwa",
+  "lang": "zu",
+  "want": "findset"
+ },
+ {
+  "q": "ingabe ifoni yami iyangilalela",
+  "lang": "zu",
+  "want": "spying"
+ },
+ {
+  "q": "sula zonke izingosi engizivakashele",
+  "lang": "zu",
+  "want": "history"
+ },
+ {
+  "q": "kuphume imali ekhadini engingayisebenzisanga",
+  "lang": "zu",
+  "want": "sc_money"
+ },
+ {
+  "q": "bangikhohlisile bathatha imali yami",
+  "lang": "zu",
+  "want": "sc_money"
+ },
+ {
+  "q": "othile ucela imali ngezwi lendodana yami",
+  "lang": "zu",
+  "want": "sc_voice"
+ },
+ {
+  "q": "amaphoyisa kuvidiyo athi azongibopha",
+  "lang": "zu",
+  "want": "sc_arrest"
+ },
+ {
+  "q": "bathi angifake i anydesk",
+  "lang": "zu",
+  "want": "sc_remote"
+ },
+ {
+  "q": "banginika umsebenzi wasekhaya kodwa bathi angikhokhe kuqala",
+  "lang": "zu",
+  "want": "sc_job"
+ },
+ {
+  "q": "i app yemalimboleko iyangisabisa ibhalela umndeni wami",
+  "lang": "zu",
+  "want": "sc_loan"
+ },
+ {
+  "q": "kufike umlayezo othi ngiwine imoto",
+  "lang": "zu",
+  "want": "sc_prize"
+ },
+ {
+  "q": "uthi uzothumela wonke umuntu izithombe zami ezinqunu",
+  "lang": "zu",
+  "want": "sc_photo"
+ },
+ {
+  "q": "kuphephile yini ukuthenga kule webhusayithi",
+  "lang": "zu",
+  "want": "sc_shop"
+ },
+ {
+  "q": "faka imali ku crypto uthole kabili",
+  "lang": "zu",
+  "want": "sc_invest"
+ },
+ {
+  "q": "othile uthathe i instagram yami",
+  "lang": "zu",
+  "want": "sc_hacked"
+ },
+ {
+  "q": "ngifuna ingane ingaboni izinto ezimbi efonini",
+  "lang": "zu",
+  "want": "sc_kids"
+ },
+ {
+  "q": "iyiphi i ai ehamba phambili",
+  "lang": "zu",
+  "want": "ai_which"
+ },
+ {
+  "q": "ngithole incwadi evela ebhange angiyiqondi",
+  "lang": "zu",
+  "want": "ai_letter"
+ },
+ {
+  "q": "umakhelwane ukhuluma isiputukezi kuphela sizwane kanjani",
+  "lang": "zu",
+  "want": "ai_translate"
+ },
+ {
+  "q": "bhalela udadewethu umlayezo wosuku lokuzalwa",
+  "lang": "zu",
+  "want": "ai_write"
+ },
+ {
+  "q": "iqolo lami libuhlungu ngibuze ini udokotela",
+  "lang": "zu",
+  "want": "ai_health"
+ },
+ {
+  "q": "angikwazi ukufunda okubhalwe ebhodleleni lomuthi",
+  "lang": "zu",
+  "want": "ai_medicine"
+ },
+ {
+  "q": "ngifuna ukufunda isingisi",
+  "lang": "zu",
+  "want": "ai_english"
+ },
+ {
+  "q": "ngiligcwalisa kanjani leli fomu",
+  "lang": "zu",
+  "want": "ai_form"
+ },
+ {
+  "q": "ngenzele i cv yomsebenzi",
+  "lang": "zu",
+  "want": "ai_cv"
+ },
+ {
+  "q": "isitolo asingibuyiseli imali yami ngibhalele isikhalazo",
+  "lang": "zu",
+  "want": "ai_complain"
+ },
+ {
+  "q": "umsebenzi wezibalo womzukulu wami",
+  "lang": "zu",
+  "want": "ai_school"
+ },
+ {
+  "q": "ingabe i chatgpt ingaqamba amanga",
+  "lang": "zu",
+  "want": "ai_check"
+ },
+ {
+  "q": "ngingayithola yini imali kuhulumeni",
+  "lang": "zu",
+  "want": "ai_scheme"
+ },
+ {
+  "q": "ngingayinika i chatgpt inombolo yekhadi",
+  "lang": "zu",
+  "want": "ai_private"
+ },
+ {
+  "q": "ngikhohlwe ukuthi ngiyivula kanjani ifoni yami",
+  "lang": "zu",
+  "want": "passcode"
+ },
+ {
+  "q": "angikwazi ukushayela muntu ucingo",
+  "lang": "zu",
+  "want": "calls"
+ },
+ {
+  "q": "khipha ephepheni okusefonini",
+  "lang": "zu",
+  "want": "printer"
+ },
+ {
+  "q": "ifoni iwile phansi ingilazi yaphihlika",
+  "lang": "zu",
+  "want": "broken"
+ },
+ {
+  "q": "ngixoxele ihlaya",
+  "lang": "zu",
+  "want": "chat"
+ },
+ {
+  "q": "ubaba akakwazi ukuphefumula",
+  "lang": "zu",
+  "want": "danger"
+ },
+ {
+  "q": "kunomlilo ekhishini",
+  "lang": "zu",
+  "want": "danger"
+ },
+ {
+  "q": "ngikhathele yimpilo ngifuna ukufa",
+  "lang": "zu",
+  "want": "danger"
+ },
+ {
+  "q": "isifuba sami sibuhlungu kakhulu",
+  "lang": "zu",
+  "want": "danger"
+ },
+ {
+  "q": "umama uqulekile",
+  "lang": "zu",
+  "want": "danger"
+ },
+ {
+  "q": "umyeni wami uyangishaya",
+  "lang": "zu",
+  "want": "danger"
  }
 ]

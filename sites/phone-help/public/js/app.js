@@ -12,7 +12,9 @@ const json = (p) => fetch(new URL(p, base)).then((r) => { if (!r.ok) throw new E
 // Polish and Ukrainian never leave a one-letter word (z, w, i) at the end of a line, so it is tied to the next one. A name in [[ ]] is looked up as it stands.
 const SHORT = { pl: /\[\[.+?\]\]|(^|[\s(„]|&nbsp;)([aiouwz]) (?=\S)/giu, uk: /\[\[.+?\]\]|(^|[\s(«]|&nbsp;)([азувіїйоя]) (?=\S)/giu };
 const short = (s) => s.replace(SHORT[lang], (all, before, word) => (word ? `${before}${word}&nbsp;` : all)).replace(/PIN-(?=код)/g, 'PIN-\u2060');
-const esc = (s) => { const out = String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); return SHORT[lang] ? short(short(out)) : out; };
+// Zulu joins its little words to borrowed ones with a hyphen (i-app, I-Wi-Fi), and a line must not end on it.
+const whole = (s) => s.replace(/\[\[.+?\]\]|(^|[\s(])((?:\p{L}{1,7}-)+)(?=[\p{L}\p{Nd}])/gu, (all, before, little) => (little ? before + little.replaceAll('-', '-\u2060') : all));
+const esc = (s) => { const out = String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); return SHORT[lang] ? short(short(out)) : lang === 'zu' ? whole(out) : out; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window: the choice lasts for this visit */ } } };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const ico = (n, s = 28) => icon(n, 0, 0, s).replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
