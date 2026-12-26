@@ -88,9 +88,9 @@ test('every game on the page has its own picture, and it is in the offline cache
 });
 
 test('each section stands on its own colour and says how much it holds (owner, 2026-12-26)', () => {
-  for (const id of ['party', 'cards', 'daily']) assert.match(css, new RegExp(`\\[data-shelf="${id}"\\]\\{--sec:var\\(--sec-${id}\\)\\}`), id);
+  for (const id of ['party', 'cards', 'daily', 'action']) assert.match(css, new RegExp(`\\[data-shelf="${id}"\\]\\{--sec:var\\(--sec-${id}\\)\\}`), id);
   assert.match(css, /\.tonight\{--sec:var\(--sec-pick\)\}/);
   // light, the device's dark and a chosen dark each set all four
-  for (const id of ['pick', 'party', 'cards', 'daily']) assert.equal(css.split(`--sec-${id}:#`).length - 1, 3, id);
+  for (const id of ['pick', 'party', 'cards', 'daily', 'action']) assert.equal(css.split(`--sec-${id}:#`).length - 1, 3, id);
   assert.match(idx, /data-shelf="party"[\s\S]*?class="shelf-count">\d+ games</);
 });
