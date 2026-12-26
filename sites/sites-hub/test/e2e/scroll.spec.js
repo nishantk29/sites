@@ -1,4 +1,4 @@
-// The front page settles one screen at a time: the list, each site in turn, the foot. This scrolls all the way down and back up with
+// The front page settles on a screen: the list, each site in turn, the foot. This scrolls all the way down and back up with
 // a wheel (laptop) or a finger (phone), gently and hard, and checks every stop. Run `npm run build`, then `npm run e2e`.
 import { loadSites } from '../../scripts/cards.mjs';
 import { test, expect } from '@playwright/test';
@@ -78,14 +78,28 @@ async function walk(page, move) {
   for (let i = at.length - 2; i >= 0; i--) { await move(-1); await check(i); }
 }
 
-// A finger on a phone: a small flick must still reach the next screen, and a hard fling must not skip one.
-for (const [how, share, ms] of [['a short flick', 0.25, 16], ['a hard fling', 0.6, 8]]) {
-  test(`${how} moves exactly one screen, down to the foot and back up`, async ({ page, hasTouch }) => {
-    test.skip(!hasTouch, 'touch screens only');
-    test.setTimeout(90_000);
-    await walk(page, (way) => swipe(page, true, way * share * page.viewportSize().height, ms));
-  });
-}
+// A finger on a phone: a small flick reaches the next screen, and a hard fling runs on as a phone does and comes to rest on a screen,
+// never between two and never back where it began.
+test('a short flick moves exactly one screen, down to the foot and back up', async ({ page, hasTouch }) => {
+  test.skip(!hasTouch, 'touch screens only');
+  test.setTimeout(90_000);
+  await walk(page, (way) => swipe(page, true, way * 0.25 * page.viewportSize().height, 16));
+});
+test('a hard fling runs on and rests on a screen, down to the foot and back up', async ({ page, hasTouch }) => {
+  test.skip(!hasTouch, 'touch screens only');
+  test.setTimeout(90_000);
+  const at = await stops(page);
+  for (const way of [1, -1]) {
+    for (let now = way > 0 ? 0 : at.length - 1, n = 0; now !== (way > 0 ? at.length - 1 : 0); n++) {
+      expect(n, 'flings to cross the page').toBeLessThan(at.length);
+      await swipe(page, true, way * 0.6 * page.viewportSize().height, 8);
+      const y = await rest(page), next = at.findIndex((stop) => Math.abs(stop - y) <= 2);
+      expect(next, `rest at ${y}, the screens are at ${at}`).toBeGreaterThanOrEqual(0);
+      expect((next - now) * way, `from screen ${now} to ${next}`).toBeGreaterThan(0);
+      now = next;
+    }
+  }
+});
 
 test('a wheel turn moves one screen, down to the foot and back up', async ({ page, hasTouch }) => {
   test.skip(hasTouch, 'mouse only');
@@ -167,5 +181,29 @@ test('every mark at the foot is on the screen and can be tapped, on the narrowes
   for (const s of SITES) {
     await expect(page.locator(`.tick--${s.host}`)).toBeInViewport({ ratio: 1 });
     expect(await page.locator(`.tick--${s.host}`).evaluate((e) => { const r = e.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === e; }), s.host).toBe(true);
+  }
+});
+
+test('nothing moves when the button and the 3D scene arrive', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => ({}); });
+  let arrive;
+  const held = new Promise((done) => { arrive = done; });
+  await page.route('**/{stage-3d,pick}.js', async (route) => {
+    await held;
+    const stage = route.request().url().includes('stage-3d');
+    return route.fulfill({ contentType: 'text/javascript', body: stage ? 'export const mount = (canvas, sections, { show }) => show();' : fs.readFileSync(path.join(ROOT, 'pick.js')) });
+  });
+  for (const [width, height] of [[394, 859], [394, 700], [375, 548]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'commit' });
+    await page.waitForSelector('footer.nk-foot', { state: 'attached' });
+    await page.evaluate(() => document.fonts.ready);
+    const tops = () => page.evaluate(() => [...document.querySelectorAll('.jump, .site__name, .go')].map((e) => Math.round(e.getBoundingClientRect().top + scrollY)));
+    const before = await tops();
+    arrive();
+    await page.waitForSelector('.has-stage #pick:not([hidden])', { state: 'attached' });
+    const after = await tops();
+    expect(before.map((y, i) => Math.abs(after[i] - y)).filter((by) => by > 1), `${width}x${height}`).toEqual([]);
   }
 });

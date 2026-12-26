@@ -62,22 +62,21 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
   .jump__art{width:2.9rem}
   .index li:nth-child(odd):last-child{grid-column:span 2}
 }
-.pick{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
+.pick{box-sizing:content-box;min-height:var(--control-h);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3)}
 .pick__go[hidden]{display:none}
 .pick__out{margin:0;max-width:52ch;color:var(--ink-2)}
 .pick__out:empty{display:none}
 
-/* One swipe, wheel turn or page key settles on the next screen: the first screen, each site in turn (none can be skipped), the foot. */
+/* A swipe, wheel turn or page key settles on a screen. A mouse wheel goes one at a time; a finger's fling runs on and lands on one. */
 :root{--top-h:56px;--where-h:calc(var(--control-h) + env(safe-area-inset-bottom,0px));--foot-h:10.25rem}
 html:has(body.home){scroll-snap-type:y mandatory}
 .home .nk-top,.site{scroll-snap-align:start}
-.site{scroll-snap-stop:always}
+@media (pointer:fine){.site{scroll-snap-stop:always}}
 .home .nk-foot{scroll-snap-align:end}
-/* The last site and the sign-off share the last screen, so there is no extra half step between them. */
 .home .nk-foot{box-sizing:border-box;min-height:var(--foot-h)}
 
 /* One screen per site. Without the stage: its still picture and its words on its own tint. */
-.walk{display:grid;position:relative;background:var(--tint,var(--bg));transition:background-color .5s ease}
+.walk{display:grid;position:relative;background:var(--tint,var(--bg))}
 .walk__stage{display:none}
 .walk__sites{grid-area:1/1;min-width:0}
 .site{display:grid;gap:var(--s4);align-content:center;min-height:100vh;min-height:100svh;background:var(--tint);padding:var(--s5) var(--margin) calc(var(--where-h) + var(--s3))}
@@ -100,7 +99,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .tick::before{content:"";width:1.5rem;height:4px;background:var(--ink-3)}
 .tick[aria-current]::before{width:2.25rem;height:12px;background:var(--mark)}
 .where__count{margin:0;min-width:3.5em;font-variant-numeric:tabular-nums;white-space:nowrap}
-/* A phone: the count sits above the marks, which run from the text's left edge to its right; their tap targets overlap a little. */
+/* A phone: the count above the marks, which run edge to edge; their tap targets overlap a little. */
 @media (max-width:39.99rem) and (orientation:portrait){
   :root{--where-h:calc(var(--control-h) + var(--s5) + env(safe-area-inset-bottom,0px))}
   .where{flex-direction:column-reverse;align-items:start;gap:0}
@@ -116,20 +115,23 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .site__words{grid-column:1;grid-row:1}
 }
 
-/* With the stage: one canvas stays put behind the screens and the things pass across it as you scroll. */
+/* With the stage: one canvas stays put and the things pass across it. */
 .has-stage .walk__stage{grid-area:1/1;align-self:start;display:block;position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .has-stage #stage{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 .has-stage #stage:active{cursor:grabbing}
 .has-stage .walk__sites{position:relative;pointer-events:none}
-/* The ground behind the words is the site on show, so on the way from one to the next the words wear its ink too. */
+/* The words wear the ink of the site on show. */
 .has-stage .site{align-content:end;background:transparent;--ink:inherit;--ink-2:inherit;--ink-3:inherit;--mark:inherit}
-.has-stage .site__words>*{transition:color .5s ease}
+.has-stage .site__words>*{transition:color .2s}
 .has-stage .site__art{display:none}
-/* Held upright: a solid band for the picture, the words under it, so words that scroll up go behind it. The band takes what the
-   words leave. Its margin lets go of it --up before the last site is in place: that much of the band goes to the foot. */
+/* Held upright: a solid band for the picture, as tall as the words leave room for, and the words under it. Its margin lets go of
+   it --up before the last site is in place: that much goes to the foot. */
 @media (max-width:59.99rem) and (orientation:portrait){
-  .has-stage .walk{--stage-h:calc(100svh - var(--where-h) - 18.5rem);--up:7.5rem;--under:var(--s4)}
-  .has-stage .walk__stage{z-index:2;height:var(--stage-h);margin-bottom:calc(var(--last,var(--stage-h)) - var(--stage-h) + var(--up));background:var(--tint,var(--bg));transition:background-color .5s ease}
+  .walk{--stage-h:calc(100svh - var(--where-h) - 18.5rem);--up:var(--foot-h);--under:var(--s4)}
+  .site{align-content:start;gap:var(--under);padding-top:0}
+  .site__art{max-height:none;height:calc(var(--stage-h) * .92);margin-top:calc(var(--stage-h) * .08)}
+  .site:last-child .site__art{height:calc((var(--stage-h) - var(--up)) * .92);margin-top:calc((var(--stage-h) - var(--up)) * .08)}
+  .has-stage .walk__stage{z-index:2;height:var(--stage-h);margin-bottom:calc(var(--last,var(--stage-h)) - var(--stage-h) + var(--up));background:var(--tint,var(--bg))}
   .has-stage .site{align-content:start;padding-top:calc(var(--stage-h) + var(--under))}
   .has-stage .site:last-child{padding-top:calc(var(--stage-h) - var(--up) + var(--under))}
 }
@@ -139,7 +141,6 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .has-stage .site__words{grid-column:1;pointer-events:none}
   .has-stage .site__words>*{pointer-events:auto;max-width:min(24rem,100%)}
 }
-@media (prefers-reduced-motion:reduce){.walk,.has-stage .walk__stage{transition:none}}
 
 /* The first words run the full width; the bands under them reach both edges. */
 .home .intro{width:100%}
@@ -161,18 +162,19 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .has-stage .site__words>*{max-width:min(28rem,100%)}
 }
 @media (max-width:59.99rem) and (orientation:portrait) and (max-height:44rem){
-  .has-stage .walk{--stage-h:calc(100svh - 22.5rem);--up:1.5rem;--under:var(--s2)}
+  .walk{--stage-h:calc(100svh - 22.5rem);--up:1.5rem;--under:var(--s2)}
+  .site{padding-top:0}
+  .site__art{max-height:none}
 }
-/* The last site leaves room for the sign-off under it. */
+/* The last site and the sign-off share the last screen. */
 .walk__sites>.site:last-child{min-height:calc(100vh - var(--foot-h));min-height:calc(100svh - var(--foot-h))}
 
-/* The end: the same deep shade, generous room, the sign-off in the heading face and one quiet link. A thin rule in the sites' colours. */
+/* The end, with a thin rule in the sites' colours. */
 .nk-foot{border:0;margin-top:0}
 .nk-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0}
 .nk-foot__in::before{content:"";flex:0 0 100%;height:3px;background:0 0 / 100% 100%}
 .nk-foot a{color:inherit}
-/* COYG under the colour line on the home page: three-line Art Deco letters, centred, in room taken from the padding, so the foot
-   is no taller and the last site still shares its screen. */
+/* COYG under the colour line on the home page: in room taken from the padding, so the foot is no taller. */
 .why{flex:0 0 100%;display:flex;justify-content:center;margin:0}
 .why svg{display:block;height:3.625rem;max-width:100%}
 .why svg{fill:none;stroke:#fff4f6;stroke-width:18}

@@ -38,17 +38,21 @@ export async function mount(canvas, sections, { still = false, only = null, show
   // the canvas faces the sites' own type, so wait for it before drawing on canvases
   await Promise.allSettled([document.fonts.load('400 40px "Shrikhand"'), document.fonts.load('600 40px "Gabarito"'), document.fonts.load('700 40px "Gabarito"')]);
 
+  const fetched = (src) => new Promise((done) => { const img = new Image(); img.onload = () => img.decode().then(() => done(img), () => done(img)); img.onerror = () => done(null); img.src = src; });
+  // the moving pictures' own code is small, and all of it is asked for at once
+  const moving = sections.map((el) => (!still && el.dataset.art?.includes('moves') ? import(el.querySelector('.site__art').getAttribute('src').replace(/\.\w+$/, '/card.js')).catch(() => null) : null));
   const items = [];
   for (const [i, el] of sections.entries()) {
     if (!still) await pause();
     const data = JSON.parse(el.dataset.print || '{}');
     // a site's own art (its card.json), for the things that show it; without it the thing draws its own
-    const { thing: kind = 'panel', art } = el.dataset, src = el.querySelector('.site__art')?.getAttribute('src');
-    const load = (src) => new Promise((done) => { const img = new Image(); img.onload = () => done(img); img.onerror = () => done(null); img.src = src; });
+    const { thing: kind = 'panel', art } = el.dataset, pic = el.querySelector('.site__art'), src = pic?.getAttribute('src');
     if (art !== undefined && src) {
-      data.art = await load(src);
-      if (art.includes('dark')) data.artDark = await load(src.replace('.', '-dark.'));
-      if (art.includes('moves') && !still) data.motion = await import(src.replace(/\.\w+$/, '/card.js')).catch(() => null);
+      const [day, night] = [src, art.includes('dark') ? src.replace('.', '-dark.') : src], got = {};
+      if (kind === 'panel') {
+        Object.assign(data, { width: +pic.getAttribute('width') || 3, height: +pic.getAttribute('height') || 2, art: (dark) => (got[dark ? night : day] ??= fetched(dark ? night : day)) });
+        if (art.includes('moves') && !still) data.motion = await moving[i];
+      } else data.art = await fetched(src);
     }
     data.mark = getComputedStyle(el).getPropertyValue('--mark').trim() || undefined;
     const thing = MAKE[kind](data);
@@ -60,7 +64,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
 
   // The light follows the ground of the site on show: bright on a pale one, lower on a deep one, easing from one to the next.
   const night = matchMedia('(prefers-color-scheme: dark)');
-  let mood = null, wanted = 0, after = null;
+  let mood = null, wanted = 0, after = null, dirty = true;
   const shine = () => {
     const m = (a, b) => a + (b - a) * mood;
     renderer.toneMappingExposure = m(1.02, 0.92);
@@ -73,8 +77,11 @@ export async function mount(canvas, sections, { still = false, only = null, show
     wanted = still ? +(chosen === 'dark') : +(getComputedStyle(canvas).getPropertyValue('--stage-dark').trim() === '1');
     if (mood === null) { mood = wanted; shine(); }
     const dark = chosen ? chosen === 'dark' : !still && night.matches;
-    if (dark !== after) { after = dark; for (const it of items) it.thing.theme?.(dark); }
+    if (dark !== after) { const first = after === null; after = dark; for (const it of items) it.thing.theme?.(dark); if (!first) hang(); }
   };
+  // The stills, the nearest screen's first, one after another: together they weigh more than the rest of the page.
+  const nearest = (to) => items.map((_, n) => n).sort((a, b) => Math.abs(a - to) - Math.abs(b - to));
+  const hang = async (list = nearest(where())) => { const dark = after; for (const n of list) { if (dark !== after) return; await items[n].thing.hang?.(dark); dirty = true; } };
 
   let W = 0, H = 0, edge = 16, wide = false, foot = 0, sharp = 1, quick = 1; // pixels per CSS pixel: at rest, and while moving
   const resize = () => {
@@ -119,9 +126,9 @@ export async function mount(canvas, sections, { still = false, only = null, show
   let stale = true, fresh = false, lit = null; // stale: the shadows are out of date; fresh: the last frame redrew them
   const relight = () => { stale = true; fresh = false; };
   const aim = (at) => {
-    const i = Math.floor(clamp(at, 0, items.length - 1)), j = Math.min(items.length - 1, i + 1), k = smooth((at - i - 0.12) / 0.76);
+    const i = Math.floor(clamp(at, 0, items.length - 1)), j = Math.min(items.length - 1, i + 1), k = wide ? smooth((at - i - 0.12) / 0.76) : at - i; // under a finger the pictures move exactly as far as it does
     const a = frame(i), b = frame(j), m = (p) => a[p] + (b[p] - a[p]) * k;
-    const d = m('dist') + Math.sin(Math.PI * k) * 3.4;
+    const d = m('dist') + Math.sin(Math.PI * k) * (wide ? 3.4 : 0.8);
     look.set(m('x'), m('y'), m('z'));
     camera.position.set(look.x, look.y + d * m('tilt'), look.z + d * Math.sqrt(1 - m('tilt') ** 2));
     camera.lookAt(look);
@@ -143,6 +150,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   // used by tools/stage/stills.mjs to photograph one object for the fallback pictures and the other sites
   if (still) {
     resize(); theme();
+    await Promise.all(items.map((it) => it.thing.hang?.(after)));
     return { shoot(name, t = 1) { const i = items.findIndex((x) => x.el.id === name); items.forEach((x, n) => { x.turn.visible = n === i; }); items[i].thing.act(t); theme(); relight(); draw(i); return canvas.toDataURL('image/png'); } };
   }
 
@@ -156,9 +164,20 @@ export async function mount(canvas, sections, { still = false, only = null, show
     return c.length - 1;
   };
 
+  // On the way from one site to the next the ground turns from one's colour into the other's, as far as the page has moved.
+  const grounds = [canvas.parentElement, canvas.closest('.walk'), document.querySelector('.where')].filter(Boolean);
+  const rgb = (n) => (getComputedStyle(items[n].el).getPropertyValue('--tint').match(/[\da-f]{2}/gi) || []).map((v) => parseInt(v, 16));
+  let laid = '';
+  const ground = (at) => {
+    const i = Math.floor(at), k = smooth((at - i - 0.25) / 0.5);
+    let colour = '';
+    if (k > 0 && k < 1) { const a = rgb(i), b = rgb(i + 1); if (a.length === 3 && b.length === 3) colour = `rgb(${a.map((v, n) => Math.round(v + (b[n] - v) * k))})`; }
+    if (colour !== laid) { laid = colour; for (const e of grounds) e.style.backgroundColor = colour; }
+  };
+
   let playing = null; // the thing whose own picture is moving
   let at = 0, shown = -1, last = performance.now(), seen = true, lost = false;
-  let drag = null, vel = 0, dirty = true, slow = 0, moved = 0;
+  let drag = null, vel = 0, calm = 0, slow = 0, moved = 0;
   // A machine that cannot keep up draws fewer pixels while things move, and goes sharp again once they stop.
   const pace = (gap, moving, now) => {
     if (!moving) {
@@ -176,7 +195,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
     if (seen && !lost && !document.hidden) {
       const target = where();
       let moving = dirty;
-      if (Math.abs(target - at) > 0.0005) { at += (target - at) * Math.min(1, dt * 7); moving = true; } else at = target;
+      if (Math.abs(target - at) > 0.0005) { at += (target - at) * (wide ? Math.min(1, dt * 7) : 1); moving = true; } else at = target;
       const i = Math.round(at), it = items[i];
       if (it.age < 1) { it.age = Math.min(1, it.age + dt / 2.1); it.thing.act(it.age); moving = stale = true; }
       // a flat picture leans a little when dragged, then comes back to face you: it has no other side to show
@@ -186,11 +205,15 @@ export async function mount(canvas, sections, { still = false, only = null, show
       items.forEach((o, n) => { if (Math.abs(n - at) > 0.9) { if (o.turn.rotation.y) stale = true; o.turn.rotation.y = 0; o.age = 0; } });
       if (stale) moving = true;
       if (mood !== wanted) { mood = Math.abs(wanted - mood) < 0.02 ? wanted : mood + (wanted - mood) * Math.min(1, dt * 6); shine(); moving = true; }
+      ground(at);
       const front = Math.abs(at - i) < 0.3 ? it : null;
       if (front !== playing) { playing?.thing.play?.(false); playing = front; playing?.thing.play?.(true); moving = true; }
       const held = !moving; // only the picture itself moves, which costs the same at any size
       if (playing?.thing.live?.()) moving = true;
       pace(gap, moving && !held, now);
+      // at rest, the pictures on either side are built, so that arriving at one does not stop the page
+      calm = target === at && Math.abs(at - i) < 0.01 && !drag ? calm + dt : 0;
+      if (calm > 0.5) { calm = 0; for (const n of [i + 1, i - 1, i + 2]) if (items[n]?.thing.ready?.()) break; }
       if (moving) { dirty = false; draw(at); if (shown !== i) { shown = i; document.documentElement.dataset.showing = it.el.id; theme(); dirty = true; } }
     } else if (playing) { playing.thing.play?.(false); playing = null; }
     requestAnimationFrame(tick);
@@ -198,6 +221,8 @@ export async function mount(canvas, sections, { still = false, only = null, show
 
   // the slow parts of a first drawing, done ahead: pictures sent to the graphics chip one at a time, then the shaders
   theme();
+  const order = nearest(where());
+  await hang(order.slice(0, 2));
   const pictures = new Set();
   scene.traverse((o) => { for (const m of [o.material].flat()) for (const k of ['map', 'bumpMap', 'alphaMap', 'emissiveMap']) if (m?.[k]) pictures.add(m[k]); if (o.material?.uniforms?.map) pictures.add(o.material.uniforms.map.value); });
   for (const picture of pictures) { await pause(); renderer.initTexture(picture); }
@@ -206,6 +231,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
   show();
 
   resize(); at = where();
+  hang(order.slice(2));
   addEventListener('resize', () => { resize(); dirty = true; });
   new MutationObserver(() => { theme(); dirty = true; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   night.addEventListener('change', () => { theme(); dirty = true; });
@@ -227,7 +253,7 @@ export async function mount(canvas, sections, { still = false, only = null, show
     items.forEach((o) => { o.turn.visible = true; });
     renderer.setViewport(0, 0, W, H); relight(); draw(at);
   };
-  const near = items.map((_, n) => n).filter((n) => n !== Math.round(at)).sort((a, b) => Math.abs(a - at) - Math.abs(b - at));
+  const near = nearest(at).filter((n) => n !== Math.round(at));
   (async () => { for (const k of near) { await pause(); if (lost) return; warm(k); } })();
   return { draw: () => draw(at) };
 }
