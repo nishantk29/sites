@@ -6,7 +6,7 @@ A merge to `main` that changes this folder deploys it (`.github/workflows/deploy
 
 What is here:
 
-- **Cannae, 216 BC** (`/cannae/`): a Roman floor mosaic that plays the battle in six chapters. Play, pause, speed, a slider to any moment, Back and Next between chapters, drag to turn, pinch or Ctrl and wheel to zoom, name tags on or off, and a button that hands the camera back. Below the picture: how to read it, the numbers, what happened next, where historians disagree, a note on the art, and the sources.
+- **Cannae, 216 BC** (`/cannae/`): the battle in six chapters, seen from among the men, as a Roman mosaic come to life. Play, pause, speed, a slider to any moment, Back and Next between chapters, drag to turn, pinch or Ctrl and wheel to zoom, name tags on or off, and a button that hands the camera back. Below the picture: how to read it, the numbers, what happened next, where historians disagree, a note on the art, and the sources.
 - **Home** (`/`): one full screen to each battle, with a moving picture made in a craft of its own place (`public/js/plates/`, played by `public/js/plates.js`) and its strategy; then a map and list filtered by strategy, age and place.
 - **Help** (`/help/`) and a 404 page.
 
