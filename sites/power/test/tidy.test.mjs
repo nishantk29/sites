@@ -46,3 +46,11 @@ test('a phone gets one menu row under the top bar, and sources wait at the foot 
     assert.ok(at > 0 && page.indexOf('<section class=', at) === -1, `${f} keeps its sources after every section`);
   }
 });
+
+test('the front and path pictures are built from the machine pages\' own models, so every drawing is in one style', () => {
+  const front = path.join(PUBLIC, '../tools/web/front'), scene = fs.readFileSync(path.join(front, 'scene.js'), 'utf8'), machines = fs.readFileSync(path.join(front, 'machines.js'), 'utf8');
+  assert.match(scene, /import \{ batteries, gasPlant, solarRows, windBlades, windTower \} from '\.\/machines\.js'/);
+  for (const model of ['parts', 'cc-scene', 'wd-scene', 'bt-scene', 'sl-scene']) assert.match(machines, new RegExp(`from '\\.\\./src/${model}\\.js'`));
+  const blades = scene.match(/BLADES = ([\d.]+)/)[1];
+  assert.ok(fs.readFileSync(path.join(PUBLIC, 'js/town.js'), 'utf8').includes(`u * ${blades};`), 'the turning blades are the size of the drawn ones');
+});

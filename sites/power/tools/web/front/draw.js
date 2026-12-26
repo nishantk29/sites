@@ -50,6 +50,6 @@ export function draw({ kind, W, lit = false, only = null, frames = 48 }) {
   x.putImageData(im, 0, 0);
   cam.clearViewOffset(); cam.updateProjectionMatrix();
   const flat = (p) => { const v = p.clone().project(cam); return [+((v.x + 1) * 50).toFixed(2), +((1 - v.y) * 50).toFixed(2)]; };
-  return { png: out.toDataURL('image/png'), W, H, span, points: made && !made.stops ? { hubs: made.hubs.map(flat) } : made && { line: made.line.map(flat), hubs: made.hubs.map(flat), field: flat(made.field), floods: made.floods.map(flat), home: flat(made.home), names: made.names.map(flat), lands: made.lands.map((l) => l.map(flat)), tops: made.tops.map(flat), lit: Object.fromEntries(Object.entries(made.lit).map(([k, l]) => { const q = l.map(flat), xs = q.map((p) => p[0]), ys = q.map((p) => p[1]); return [k, [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]]; })), stops: Object.fromEntries(Object.entries(made.stops).map(([k, p]) => [k, flat(p)])) } };
+  return { png: out.toDataURL('image/png'), W, H, span, points: made && !made.stops ? { hubs: made.hubs.map(flat) } : made && { line: made.line.map(flat), hubs: made.hubs.map(flat), field: flat(made.field), floods: made.floods.map(flat), home: flat(made.home), lit: Object.fromEntries(Object.entries(made.lit).map(([k, l]) => { const q = l.map(flat), xs = q.map((p) => p[0]), ys = q.map((p) => p[1]); return [k, [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]]; })), stops: Object.fromEntries(Object.entries(made.stops).map(([k, p]) => [k, flat(p)])) } };
 }
 window.draw = draw;

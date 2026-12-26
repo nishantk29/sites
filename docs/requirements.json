@@ -2541,7 +2541,34 @@
     },
     {
       "id": "R-284",
+      "rule": "Over the Line's front page shows how to read the ball, says what the answers are based on (match records for the past, the site's own 10,000 simulations for the future) and who runs the simulations, and heads each group of claims with what it holds",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/over-the-line/test/rows.test.js",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-285",
+      "rule": "Phone Help: no word split in two, no word alone on a heading's last line, little words and numbers stay with the word they belong to, names in one list are one size, and each drawing starts where its name starts",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/phone-help/test/site.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-286",
       "rule": "Power: one menu row under the top bar on phones, and each page's sources in one list at its foot",
+      "source": "owner ask 2026-12-26",
+      "scope": "all",
+      "check": "sites/power/test/tidy.test.mjs",
+      "status": "enforced",
+      "note": ""
+    },
+    {
+      "id": "R-287",
+      "rule": "Power: every drawing is in one style, built from the machine pages' own models",
       "source": "owner ask 2026-12-26",
       "scope": "all",
       "check": "sites/power/test/tidy.test.mjs",

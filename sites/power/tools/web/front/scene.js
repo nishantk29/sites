@@ -155,8 +155,6 @@ export const LAYOUT = {
     pylons: [[2.9, -9, 0.75], [6.9, -6.2, 0.15], [2.8, -3.4, -0.9]], storage: [-4.6, 0.8, 0.3], poles: [[1, 4.6, 0.8], [2.4, 7.7, 0.9]], house: [4.6, 11.7, -0.3], hall: [-4.2, 12.3, 0.35],
     homes: [], ground: [6.4, 4.2, 0.2, 0.9],
     trees: [[-8.7, -9.6, 1.2], [-8.7, -0.6, 1.1], [7.6, 9.2, 1], [-7.5, 9, 1.1], [-0.5, 8.6, 1.1], [0.2, 9.2, 0.8], [8.5, -8.8, 1.2], [7.8, -9.4, 0.9]],
-    lands: [[-3.3, -10.8, 6, 3.3], [4.9, -6.2, 4.3, 4], [-4.5, 1.8, 4.5, 2.7], [4.8, 11.4, 3.2, 2.8], [-4.3, 12.2, 3.5, 2.8]],
-    names: [[-5.6, -6.9], [4.9, -1.7], [-4.9, 5], [4.8, 14.9], [-4.3, 15.6]],
   },
   wide: {
     size: [20, 8.6], eye: { el: 0.48, az: 0.0, target: [0, 2.3, -1.2], span: 37 },
@@ -164,26 +162,24 @@ export const LAYOUT = {
     pylons: [[-5.4, -2.4, 1.35], [-1.6, -4.4, 1.45], [2, -3, 1.15]], storage: [5.4, 0.2, 0.25], poles: [[9.5, 2.2, 1.4]], house: [13.4, 1.4, -0.3], hall: [11, -8.4, -0.3],
     homes: [], ground: [-5.2, 7.4, 0.25, 1],
     trees: [[-16.4, -1.8, 1.2], [-17, -1, 0.9], [15.9, 2.9, 1.2], [16.3, 2, 0.9], [1.3, 1, 1]],
-    lands: [[-11.8, -2.6, 5.9, 4.3], [-1.6, -3.2, 5.2, 2.9], [5.4, 0.6, 4.6, 2.7], [13.4, 1.7, 3.7, 2.7], [11, -7.9, 4.2, 2.6]],
-    names: [[-11.8, 3.2], [-1.2, 0.6], [5.5, 4.7], [13.4, 5.8], [5.9, -10.8]],
   },
 };
 const sag = (a, b, s, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return V(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t - 4 * s * t * (1 - t), a.z + (b.z - a.z) * t); });
 
 // One part on its own, for the band about it further down the page.
-const LONE = { panels: null, turbines: [], homes: [], trees: [], names: [], size: [10, 8] };
+const LONE = { panels: null, turbines: [], homes: [], trees: [], size: [10, 8] };
 Object.assign(LAYOUT, {
-  make: { ...LONE, eye: { el: 0.42, az: 0, target: [0, 2.6, 0], span: 14.4 }, plant: [-0.6, -1, 0.3], panels: [1.7, 1.5, 0.3], turbines: [[4.6, -2.2, 4.6]], lands: [[-0.2, 0.2, 6.9, 4.6]], trees: [[5.4, 1.6, 1.2], [6, 2.3, 0.9]] },
-  move: { ...LONE, eye: { el: 0.36, az: 0, target: [0, 1.9, 0], span: 15.4 }, pylons: [[-4.7, 1.2, 1.05], [0.2, -0.6, 1.25], [4.9, -1.6, 1.35]], lands: [[0, 0, 6.9, 4]], trees: [[2.7, 1.7, 1.2], [3.5, 2.3, 0.9], [-2.2, -1.9, 1]] },
-  keep: { ...LONE, eye: { el: 0.42, az: 0, target: [0, 1.5, 0], span: 10.6 }, storage: [-0.3, 0, 0.3], lands: [[0, 0.2, 5, 3.2]], trees: [[-4, 1.2, 0.9]] },
-  pay: { ...LONE, eye: { el: 0.36, az: 0, target: [0, 1.4, 0], span: 10 }, house: [0.6, 0, -0.3], poles: [[-3.3, 0.6, 1.4]], lands: [[-0.2, 0.2, 4.5, 3]], trees: [[3.3, -0.6, 1.2], [3.4, 0.6, 0.8]] },
-  run: { ...LONE, eye: { el: 0.36, az: 0, target: [0, 1.7, 0], span: 10 }, hall: [0, 0, 0.35], lands: [[0, 0.2, 4.4, 3.2]], trees: [[-3.5, 0.6, 1.1], [3.3, -0.9, 1.2]] },
+  make: { ...LONE, eye: { el: 0.42, az: 0, target: [0, 2.6, 0], span: 14.4 }, plant: [-0.6, -1, 0.3], panels: [1.7, 1.5, 0.3], turbines: [[4.6, -2.2, 4.6]], trees: [[5.4, 1.6, 1.2], [6, 2.3, 0.9]] },
+  move: { ...LONE, eye: { el: 0.36, az: 0, target: [0, 1.9, 0], span: 15.4 }, pylons: [[-4.7, 1.2, 1.05], [0.2, -0.6, 1.25], [4.9, -1.6, 1.35]], trees: [[2.7, 1.7, 1.2], [3.5, 2.3, 0.9], [-2.2, -1.9, 1]] },
+  keep: { ...LONE, eye: { el: 0.42, az: 0, target: [0, 1.5, 0], span: 10.6 }, storage: [-0.3, 0, 0.3], trees: [[-4, 1.2, 0.9]] },
+  pay: { ...LONE, eye: { el: 0.36, az: 0, target: [0, 1.4, 0], span: 10 }, house: [0.6, 0, -0.3], poles: [[-3.3, 0.6, 1.4]], trees: [[3.3, -0.6, 1.2], [3.4, 0.6, 0.8]] },
+  run: { ...LONE, eye: { el: 0.36, az: 0, target: [0, 1.7, 0], span: 10 }, hall: [0, 0, 0.35], trees: [[-3.5, 0.6, 1.1], [3.3, -0.9, 1.2]] },
 });
 
 // The path page's six stops, all to one scale, so the tower looks as tall beside the house as it is.
-const STOP = { ...LONE, size: [10, 7.4], eye: { el: 0.36, az: 0, target: [0, 1.95, 0], span: 9.6 }, lands: [[0, 0.2, 4.3, 2.8]] };
+const STOP = { ...LONE, size: [10, 7.4], eye: { el: 0.36, az: 0, target: [0, 1.95, 0], span: 9.6 } };
 Object.assign(LAYOUT, {
-  'stop-make': { ...STOP, eye: { ...STOP.eye, target: [0, 1.7, 0], span: 9.7 }, plant: [0, -0.3, 0.25], lands: [[-0.5, 0, 5.2, 3.2]] },
+  'stop-make': { ...STOP, eye: { ...STOP.eye, target: [0, 1.7, 0], span: 9.7 }, plant: [0, -0.3, 0.25] },
   'stop-up': { ...STOP, yard: { transformer: [-0.7, 0.7, 0.35, 1.2], gantry: [1.3, -0.9, 0.35] }, trees: [[-3.3, -0.3, 1.1], [3.3, 0.9, 0.9]] },
   'stop-carry': { ...STOP, pylons: [[0, 0, 1.05]], trees: [[-2.6, 0.9, 1.2], [2.5, 1.1, 1], [3.1, 0.6, 0.8]], reach: true },
   'stop-down': { ...STOP, yard: { transformer: [1, 0.8, -0.3, 0.8], gantry: [-1.2, -0.7, -0.3] }, trees: [[3.4, 0.4, 1], [-3.4, 1, 1.1]] },
@@ -214,7 +210,7 @@ export function build(kind) {
     if (L.reach) for (const [x, y] of ARMS) for (const z of [-4.4, 4.4]) string(sag(w(pylons[0], V(x, y, 0)), w(pylons[0], V(x, y - 0.25, z)), 0.18), 0.03, C.copper, false); // wires running off both ways
     if (!home && poles.length) for (const x of [-0.42, 0.42]) for (let k = 0; k < poles.length - 1; k++) string(sag(w(poles[k], V(x, 2.46, 0)), w(poles[k + 1], V(x, 2.46, 0)), 0.15), 0.03, C.copper, false);
     if (home) { const a = w(poles[0], V(0.42, 2.46, 0)); string(sag(a, w(home, home.userData.in), 0.2), 0.035, C.copper, false); }
-    return { root, line, hubs, names: [], home: home && w(home, V(0, 1.2, 1.6)) };
+    return { root, line, hubs, home: home && w(home, V(0, 1.2, 1.6)) };
   }
   const field = put(ground_(), L.ground); field.scale.setScalar(L.ground[3]); field.updateMatrixWorld(true);
   const start = w(plantG, plantG.userData.out), upright = kind === 'tall', end = w(st, upright ? st.userData.out : st.userData.in); // upright, the wire comes and goes on the same side
@@ -229,5 +225,5 @@ export function build(kind) {
   line.push(w(home, home.userData.meter));
   // the box round each part's windows, so each can be lit in turn
   const boxed = (g) => { const b = []; g.traverse((o) => { if (o.material?.userData?.lit) { o.geometry.computeBoundingBox(); const { min, max } = o.geometry.boundingBox; for (const x of [min.x, max.x]) for (const y of [min.y, max.y]) for (const z of [min.z, max.z]) b.push(o.localToWorld(V(x, y, z))); } }); return b; };
-  return { root, line, hubs, lit: { make: boxed(plantG), keep: boxed(st), pay: boxed(home), run: boxed(hallG) }, lands: L.lands.map(([x, z, a, b]) => [V(x - a, 0, z), V(x + a, 0, z), V(x, 0, z + b)]), tops: [plantG, pylons[0], st, home, hallG].map((g, i) => w(g, V(0, [5.8, 4.6, 3.8, 3.8, 4.4][i], 0))), names: L.names.map(([x, z]) => V(x, 0, z)), field: w(field, V(0, 0.4, 0)), floods: field.userData.lamps.map((p) => w(field, p)), home: w(home, V(0, 1.2, 1.6)), stops: { plant: start, pylon: w(pylons[1], V(1.25, 2.88, 0)), storage: end, meter: w(home, home.userData.meter) } };
+  return { root, line, hubs, lit: { make: boxed(plantG), keep: boxed(st), pay: boxed(home), run: boxed(hallG) }, field: w(field, V(0, 0.4, 0)), floods: field.userData.lamps.map((p) => w(field, p)), home: w(home, V(0, 1.2, 1.6)), stops: { plant: start, pylon: w(pylons[1], V(1.25, 2.88, 0)), storage: end, meter: w(home, home.userData.meter) } };
 }
