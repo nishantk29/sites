@@ -26,7 +26,7 @@ const open = async (page, width, height) => {
 };
 
 // A phone with and without the browser's bars, a small phone, a tablet and a laptop.
-for (const [width, height] of [[394, 859], [394, 700], [375, 548], [820, 1106], [1280, 720]]) {
+for (const [width, height] of [[394, 859], [394, 700], [375, 548], [320, 568], [820, 1106], [1280, 720]]) {
   test(`${width}x${height}: the words, the marks and the count share their edges, with close lines and small gaps`, async ({ page }) => {
     await page.addInitScript(() => { HTMLCanvasElement.prototype.getContext = () => ({}); });
     await page.route('**/stage-3d.js', (route) => route.fulfill({ contentType: 'text/javascript', body: 'export const mount = (canvas, sections, { show }) => show();' }));

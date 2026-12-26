@@ -123,7 +123,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 /* Held upright: a solid band for the picture, as tall as the words leave room for, and the words under it. Its margin lets go of
    it --up before the last site is in place: that much goes to the foot. */
 @media (max-width:59.99rem) and (orientation:portrait){
-  .walk{--stage-h:calc(100svh - var(--where-h) - 18.5rem);--up:var(--foot-h);--under:var(--s4)}
+  .walk{--room:18.5rem;--stage-h:max(5rem,calc(100svh - var(--where-h) - max(var(--room),var(--words,0px))));--up:var(--foot-h);--under:var(--s4)}
   .site{align-content:start;gap:var(--under);padding-top:0}
   .site__art{max-height:none;height:calc(var(--stage-h) * .92);margin-top:calc(var(--stage-h) * .08)}
   .site:last-child .site__art{height:calc((var(--stage-h) - var(--up)) * .92);margin-top:calc((var(--stage-h) - var(--up)) * .08)}
@@ -161,7 +161,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
   .has-stage .site__words>*{max-width:min(28rem,100%)}
 }
 @media (max-width:59.99rem) and (orientation:portrait) and (max-height:44rem){
-  .walk{--stage-h:calc(100svh - 22.5rem);--up:1.5rem;--under:var(--s2)}
+  .walk{--room:calc(22.5rem - var(--where-h));--up:1.5rem;--under:var(--s2)}
   .site{padding-top:0}
   .site__art{max-height:none}
 }

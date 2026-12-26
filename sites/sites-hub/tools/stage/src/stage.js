@@ -161,9 +161,9 @@ export async function mount(canvas, sections, { still = false, only = null, show
 
   // how far along the page we are, in sections: 0 is the first, 1.5 is half way from the second to the third
   const where = () => {
-    const mid = innerHeight * 0.5;
+    const mid = wide ? innerHeight * 0.5 : 0; // upright, a site is in place when its top is at the top of the screen
     const tops = items.map((it) => it.el.getBoundingClientRect());
-    const c = tops.map((r) => r.top + r.height / 2);
+    const c = tops.map((r) => (wide ? r.top + r.height / 2 : Math.abs(r.top) < 1 ? 0 : r.top));
     if (mid <= c[0]) return 0;
     for (let i = 0; i < c.length - 1; i++) if (mid < c[i + 1]) return i + (mid - c[i]) / (c[i + 1] - c[i]);
     return c.length - 1;
