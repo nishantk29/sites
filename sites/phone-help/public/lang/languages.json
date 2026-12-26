@@ -32,6 +32,7 @@
   { "code": "sl", "name": "Slovenščina", "english": "Slovenian", "dir": "ltr", "voice": "sl-SI", "font": "latin", "own": true },
   { "code": "lv", "name": "Latviešu", "english": "Latvian", "dir": "ltr", "voice": "lv-LV", "font": "latin", "own": true },
   { "code": "et", "name": "Eesti", "english": "Estonian", "dir": "ltr", "voice": "et-EE", "font": "latin", "own": true },
+  { "code": "ca", "name": "Català", "english": "Catalan", "dir": "ltr", "voice": "ca-ES", "font": "latin", "own": true },
   { "code": "el", "name": "Ελληνικά", "english": "Greek", "dir": "ltr", "voice": "el-GR", "font": "greek", "own": true },
   { "code": "he", "name": "עברית", "english": "Hebrew", "dir": "rtl", "voice": "he-IL", "font": "hebrew", "own": true },
   { "code": "ru", "name": "Русский", "english": "Russian", "dir": "ltr", "voice": "ru-RU", "font": "cyrillic", "own": true },
