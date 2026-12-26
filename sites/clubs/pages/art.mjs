@@ -168,6 +168,29 @@ ${rect(196, 166, 120, 42, 'u-engine', 20)}${rect(284, 122, 22, 48, 'u-engine')}$
 ${wheel(160, 24)}${wheel(226, 20)}${wheel(284, 20)}
 ${[0, 1].map((i) => rect(-4 - i * 132, 158, 124, 52, 'u-wall', 8) + many(3, (j) => rect(8 - i * 132 + j * 38, 168, 26, 20, 'u-sky')) + wheel(22 - i * 132, 14) + wheel(94 - i * 132, 14)).join('')}`;
 
+// White Hart Lane: a gas lamp on the High Road and a long stand with a timbered gable. No cockerel, which is the badge.
+export function whiteHartLane(label) {
+  const window_ = (x) => rect(x, 436, 30, 40, 't-glass') + rect(x + 13.5, 436, 3, 40, 't-post') + rect(x, 454, 30, 3, 't-post');
+  return `<svg class="stand" viewBox="0 40 1200 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
+${rect(-2400, -1000, 6000, 1600, 't-sky')}
+${rect(360, 262, 700, 26, 't-roof')}
+${rect(370, 288, 680, 132, 't-shade')}
+${many(96, (i) => `<circle cx="${384 + (i % 32) * 21 + (Math.floor(i / 32) % 2) * 9}" cy="${328 + Math.floor(i / 32) * 30}" r="7" class="t-head${i % 3 ? ' t-head--white' : ''}"/>`)}
+${many(8, (i) => rect(370 + i * 96, 288, 8, 132, 't-post'))}
+${rect(360, 420, 700, 68, 't-wall')}${many(12, (i) => window_(388 + i * 56))}
+<path d="M570 288l140-140 140 140z" class="t-plaster"/>
+<path d="M570 288l140-140 140 140M614 288v-44M662 288v-92M710 288V160M758 288v-92M806 288v-44M596 262h228M640 218h140" class="t-beam"/>
+<path d="M556 292l154-154 154 154" class="t-eave"/>
+${rect(-2400, 488, 6000, 82, 't-grass')}
+${many(30, (i) => rect(-2400 + i * 200, 488, 100, 82, 't-grass2'))}
+${rect(-2400, 496, 6000, 4, 't-line')}
+<circle cx="190" cy="214" r="92" class="t-glow"/>
+${rect(184, 250, 12, 238, 't-iron')}${rect(168, 468, 44, 20, 't-iron', 4)}${rect(156, 252, 68, 8, 't-iron', 3)}
+<path d="M168 192h44l-10 50h-24z" class="t-light"/>
+<path d="M168 192h44l-10 50h-24zM190 192v50M160 192l30-26 30 26z" class="t-frame"/>
+</svg>`;
+}
+
 export function oldTrafford(label) {
   return `<svg class="stand" viewBox="0 40 1200 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
 ${rect(-2400, -1000, 6000, 1600, 'u-sky')}

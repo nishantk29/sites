@@ -5,6 +5,7 @@
 @font-face { font-family: "Alfa Slab One"; src: url("/fonts/alfa-slab-one-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Yeseva One"; src: url("/fonts/yeseva-one-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Arvo"; src: url("/fonts/arvo-700.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Old Standard TT"; src: url("/fonts/old-standard-tt-700.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-700.woff2") format("woff2"); font-weight: 700 900; font-display: block; }
 
@@ -213,6 +214,27 @@ caption { text-wrap: balance; }
 .u-grass { fill: var(--turf-ot); } .u-grass2 { fill: var(--turf-ot2); } .u-line { fill: #fff; }
 /* Two long words: on a narrow phone the title sizes to the screen so large text never spills. */
 @media (max-width: 29.99rem) { .club-united .hero__say h1 { font-size: min(var(--nk-fs-h1), 9vw); } }
+
+/* Tottenham: White Hart Lane at dusk, navy and white, a gas lamp and a turn-of-the-century face. */
+.club-tottenham {
+  --font-display: "Old Standard TT", Georgia, serif;
+  --accent: #132257; --accent-ink: #ffffff; --link: #132257; --red: #132257; --on-red: #ffffff;
+  --dusk: #c5d2ec; --slates: #2b3560; --under: #141a33; --stone: #e7e9f0; --plaster: #f6f4ee; --timber: #1b1d26; --pane: #ffd98a; --pitch: #2e7d43; --pitch-2: #276d3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .club-tottenham { --accent: #b9c8ff; --accent-ink: #0b1230; --link: #c4d1ff; --red: #132257;
+    --dusk: #121a3a; --slates: #252d52; --under: #0c1022; --stone: #9ea2b3; --plaster: #c9c6bd; --timber: #101117; --pitch: #1f5a30; --pitch-2: #1a4e29; }
+}
+:root[data-theme="dark"] .club-tottenham { --accent: #b9c8ff; --accent-ink: #0b1230; --link: #c4d1ff; --red: #132257;
+  --dusk: #121a3a; --slates: #252d52; --under: #0c1022; --stone: #9ea2b3; --plaster: #c9c6bd; --timber: #101117; --pitch: #1f5a30; --pitch-2: #1a4e29; }
+.club-tottenham .band--next .nk-btn--primary { background: #fff; color: #132257; border-color: #fff; }
+.t-sky { fill: var(--dusk); } .t-roof { fill: var(--slates); } .t-shade { fill: var(--under); } .t-wall { fill: var(--stone); } .t-post { fill: var(--stone); }
+.t-glass { fill: var(--pane); } .t-head { fill: #f0d9bd; } .t-head--white { fill: #fff; } .t-plaster { fill: var(--plaster); }
+.t-beam { stroke: var(--timber); stroke-width: 9; fill: none; } .t-eave { stroke: var(--slates); stroke-width: 14; fill: none; }
+.t-grass { fill: var(--pitch); } .t-grass2 { fill: var(--pitch-2); } .t-line { fill: #fff; }
+.t-iron { fill: var(--timber); } .t-glow { fill: var(--pane); opacity: .3; } .t-light { fill: var(--pane); } .t-frame { stroke: var(--timber); stroke-width: 5; fill: none; }
+/* A long name: on a narrow phone the title sizes to the screen so large text never spills. */
+@media (max-width: 29.99rem) { .club-tottenham .hero__say h1 { font-size: min(var(--nk-fs-h1), 9vw); } }
 
 /* The front page's other clubs: each is a name, a line and its button, set apart from the next; two abreast when there is room. */
 .club { display: grid; gap: var(--s3); justify-items: start; align-content: start; margin-top: var(--s4); }

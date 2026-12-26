@@ -86,6 +86,16 @@ const S = {
   sec: ['Manchester United: results filed November 2026', 'https://www.sec.gov/Archives/edgar/data/1549107/000110465926129933/tm2630154d1_ex99-1.htm'],
   mufcPoch: ['Business Wire: Pochettino appointed', 'https://www.businesswire.com/news/home/20261113128601/en/Manchester-United-plc---Pochettino-Agrees-to-Become-Manchester-United-Head-Coach'],
   eplUnited: ['eplmatches: Manchester United', 'https://www.eplmatches.com/clubs/england/manchester-united-fc'],
+  thfcYears: ['Tottenham: year by year', 'https://www.tottenhamhotspur.com/the-club/history/year-by-year'],
+  thfc144: ['Tottenham: 144 years of Spurs', 'https://www.tottenhamhotspur.com/news/1088387/144-years-of-spurs-a-special-feature'],
+  thfcLane: ['Tottenham: White Hart Lane', 'https://www.tottenhamhotspur.com/the-club/history/white-hart-lane'],
+  thfc1901: ['Tottenham: the 1901 FA Cup', 'https://www.tottenhamhotspur.com/news/988085/1901-the-year-we-beat-the-blades-to-make-fa-cup-history'],
+  thfcRowe: ['Tottenham: Arthur Rowe and push and run', 'https://www.tottenhamhotspur.com/news/2024/october/history-arthur-rowe-and-the-hungarian-influence-on-our-push-and-run-football'],
+  thfcDouble: ['Tottenham: the day the double was won', 'https://www.tottenhamhotspur.com/news/2020/may/59-years-ago-today-spurs-clinch-the-double'],
+  bbcAjax: ['BBC: Ajax 2-3 Tottenham, 2019', 'https://www.bbc.co.uk/sport/football/48192369'],
+  thfcKane: ['Tottenham: Harry Kane', 'https://www.tottenhamhotspur.com/the-club/history/legends/harry-kane'],
+  bbc2026: ['BBC: Tottenham after the 2025-26 season', 'https://www.bbc.com/sport/football/articles/c3v22p6nvx5o'],
+  thfcZerbi: ['Tottenham: Roberto De Zerbi joins', 'https://www.tottenhamhotspur.com/news/1018014/roberto-de-zerbi-joins-as-mens-head-coach'],
   derby: ['Manchester City: the history of the derby', 'https://www.mancity.com/features/siblingrivarry'],
 };
 
