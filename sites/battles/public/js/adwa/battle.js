@@ -46,7 +46,7 @@ export const UNITS = [
     { t: 56, x: -3, z: 30, w: 9, d: 9, alive: 0.55, wild: 1 }, { t: 64, x: 14, z: 27, w: 12, d: 6, alive: 0.5 },
     { t: 76, x: 44, z: 31 }, { t: 90, x: 70, z: 37, w: 6, d: 8 } ] },
   { id: 'gunsA', side: 'italy', kind: 'gun', figures: 4, through: true, keys: [
-    { t: 0, x: 40, z: 23, w: 6, d: 1 }, { t: 4, x: 29, z: 24 }, { t: 6 }, { t: 14, x: -14, z: 24, w: 2, d: 12 },
+    { t: 0, x: 40, z: 23, w: 6, d: 1 }, { t: 4, x: 29, z: 24 }, { t: 6 }, { t: 14, x: -14, z: 24, w: 13, a: 90 }, { t: 18 }, { t: 20, wild: 0.4 },
     { t: 52 }, { t: 56, alive: 0 } ] },
   { id: 'arimondi', side: 'italy', kind: 'italian', figures: 25, through: true, label: '1st Brigade', who: 'Arimondi', tag: [0, 0], keys: [
     { t: 0, x: 52, z: 5, w: 12, d: 3 }, { t: 3, x: 43, z: 6 }, { t: 8 }, { t: 20, x: 27, z: -9, w: 6, d: 8 }, { t: 26 },
@@ -55,7 +55,7 @@ export const UNITS = [
     { t: 94, x: 52, z: -26, w: 12, d: 8 }, { t: 106, x: 68, z: -44, w: 6, d: 8 } ] },
   { id: 'gunsB', side: 'italy', kind: 'gun', figures: 2, through: true, keys: [
     { t: 0, x: 60, z: 5, w: 4, d: 1 }, { t: 3, x: 50, z: 6 }, { t: 8 }, { t: 20, x: 30, z: -7 }, { t: 26 },
-    { t: 32, x: 15, z: -3, w: 1, d: 8 }, { t: 78 }, { t: 82, alive: 0 } ] },
+    { t: 32, x: 15, z: -3, w: 10, a: 90 }, { t: 78 }, { t: 82, alive: 0 } ] },
   { id: 'staff', side: 'italy', kind: 'staff', figures: 2, through: true, label: 'Baratieri', tag: [0, 0], keys: [
     { t: 0, x: 64, z: 9, w: 3, d: 1 }, { t: 22, x: 34, z: -4 }, { t: 30, x: 24, z: 1 }, { t: 78 },
     { t: 88, x: 46, z: -16, wild: 0.6 }, { t: 100, x: 70, z: -34 } ] },
@@ -67,7 +67,7 @@ export const UNITS = [
     { t: 62, wild: 0.2 }, { t: 70, x: 25, z: -5, w: 7, d: 15, wild: 0.6, alive: 0.96 }, { t: 82, x: 28, z: -5, alive: 0.79, wild: 1 },
     { t: 94, x: 56, z: -14, w: 12, d: 9, alive: 0.75 }, { t: 106, x: 68, z: -24, w: 8, d: 10 } ] },
   { id: 'gunsD', side: 'italy', kind: 'gun', figures: 2, through: true, keys: [
-    { t: 0, x: 72, z: 1, w: 3, d: 1 }, { t: 6 }, { t: 24, x: 52, z: 0 }, { t: 34, x: 33, z: -4, w: 1, d: 5 }, { t: 80 }, { t: 84, alive: 0 } ] },
+    { t: 0, x: 72, z: 1, w: 3, d: 1 }, { t: 6 }, { t: 24, x: 52, z: 0 }, { t: 34, x: 33, z: -4, w: 8, a: 90 }, { t: 80 }, { t: 84, alive: 0 } ] },
   { id: 'dabormida', side: 'italy', kind: 'italian', figures: 38, through: true, label: '2nd Brigade', who: 'Dabormida', tag: [0, 0], keys: [
     { t: 0, x: 58, z: -19, w: 14, d: 3 }, { t: 14, x: 25, z: -15, w: 6, d: 8 }, { t: 26 }, { t: 32, x: 14, z: -22, w: 12, d: 4 },
     { t: 44, x: -8, z: -34, w: 5, d: 15 }, { t: 50, wild: 0.3 }, { t: 84, alive: 0.92, wild: 0.4 },
@@ -75,7 +75,7 @@ export const UNITS = [
     { t: 100, x: 2, z: -43, w: 10, d: 8, alive: 0.66 }, { t: 106, x: 26, z: -56, w: 12, d: 6, alive: 0.6 }, { t: 112, x: 48, z: -64 } ] },
   { id: 'gunsC', side: 'italy', kind: 'gun', figures: 3, through: true, keys: [
     { t: 0, x: 67, z: -19, w: 5, d: 1 }, { t: 14, x: 29, z: -13 }, { t: 26 }, { t: 32, x: 20, z: -20 },
-    { t: 44, x: -4, z: -32, w: 1, d: 10 }, { t: 94 }, { t: 98, alive: 0 } ] },
+    { t: 44, x: -4, z: -32, w: 13, a: 90 }, { t: 94 }, { t: 98, alive: 0 } ] },
 
   // --- Menelik's army: about 100,000 fighting men; the shares between the lords are rough ----------------------
   { id: 'court', side: 'ethiopia', kind: 'court', figures: 8, through: true, label: 'Menelik and Taytu', who: 'with the clergy', tag: [0, 0], keys: [

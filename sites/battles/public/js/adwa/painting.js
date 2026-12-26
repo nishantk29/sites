@@ -348,15 +348,16 @@ export function create(canvas, soldiers) {
         stand(look, x, y, z, look.side, 0.24 * man.down, seen, deep + man.down * 0.6, man.lean * (f.phase > Math.PI ? 1 : -1));
         if (man.puff >= 0 && !horse && (gun || look.kind === 'rifle' || look.kind === 'side')) {
           whereIs(look.kind, gun ? 'body' : 'tool', gun ? MOUTH : look.kind === 'side' ? MUZZLE.side : MUZZLE.rifle, bends, tip);
-          const reach = ((tip[0] - 64) / 128) * tall * ASPECT * look.side, high = ((GROUND - tip[1]) / 192) * tall, big = gun ? 2.4 : 1, p = man.puff;
+          const reach = ((tip[0] - 64) / 128) * tall * ASPECT * look.side, high = ((GROUND - tip[1]) / 192) * tall, big = gun ? 1.9 : 1, p = man.puff;
           if (man.flash > 0) put(UV.flash, x + rx * reach + ux * high, y + uy * high - 1.35 * big, z + rz * reach + uz * high, 1.5 * big, 2.25 * big, 0, 0, 0, 0, 1, deep - 0.2, p * 9, 1);
           const size = (0.7 + 1.6 * Math.sqrt(p)) * big * Math.min(1, (1 - p) * 3), out = reach - look.side * (0.3 + p * 1.1) * big;
-          if (near > 0) put(UV.smoke, x + rx * out + ux * high, y + uy * high - size * 0.75 + p * 0.5, z + rz * out + uz * high, size, size * 1.5, fi & 1, 0, 0, 0, near, deep - 0.15);
+          // A puff grows upwards from the ground rather than into it.
+          if (near > 0) put(UV.smoke, x + rx * out + ux * high, Math.max(y + uy * high - size * 0.75 + p * 0.5, y + 0.1 - size * 0.4), z + rz * out + uz * high, size, size * 1.5, fi & 1, 0, 0, 0, near, deep - 0.15);
         }
       });
       if (PEACEFUL.includes(unit.kind) || pose.alive < 0.02) return;
       // Powder smoke where a unit is fighting, and by day the dust a marching or riding unit lifts.
-      if (pose.wild > 0.25) cloud(UV.smoke, pose, Math.min(6, Math.ceil(unit.figures.length / 16)), 0.42, ui * 0.17, t, 4.2, 3, pose.wild * 0.62, depth, near);
+      if (pose.wild > 0.25 && !gun) cloud(UV.smoke, pose, Math.min(6, Math.ceil(unit.figures.length / 16)), 0.42, ui * 0.17, t, 4.2, 3, pose.wild * 0.62, depth, near);
       if (move.go > 0.45 && night < 0.6) cloud(UV.dust, pose, Math.min(horse ? 9 : 5, Math.ceil(unit.figures.length / 9)), 0.7, ui * 0.23 + 0.5, t, 1.2, horse ? 4.6 : 3.4, move.go * (1 - night) * (horse ? 0.75 : 0.5), depth);
       // The mountain guns and the cartridges went on mules: a short train walks behind each battery while it marches.
       if (unit.kind === 'gun' && move.go > 0.1) {

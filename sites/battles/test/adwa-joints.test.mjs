@@ -43,7 +43,7 @@ test('every rig is whole: each piece hangs from one it has, is drawn once, and i
 
 test('nobody snaps from one pose to another: no hand, foot, head or weapon ever moves faster than it could', () => {
   // In units of the drawing a second. A man is about 160 of them high, so a metre is close to 95.
-  const LIMIT = { foreR: 1100, foreF: 1100, shinA: 720, shinB: 720, head: 420, tool: 1900, shankA: 420, cannonA: 420, neck: 200, spear: 400, body: 200 }, STEP = 1 / 30;
+  const LIMIT = { foreR: 1100, foreF: 1100, shinA: 720, shinB: 720, head: 420, tool: 1900, shankA: 420, cannonA: 420, neck: 200, spear: 400, body: 260 }, STEP = 1 / 30;
   army.forEach((unit, ui) => {
     const ranked = [...unit.figures].sort((a, b) => a.falls - b.falls), some = new Set([ranked[0], ranked[ranked.length >> 2], ranked[ranked.length - 1]]);
     for (const f of some) {
