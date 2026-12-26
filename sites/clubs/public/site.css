@@ -1,6 +1,9 @@
-/* The Big Six. Highbury's colours: the red, a white stone front, bronze, the green of the pitch. Headings in Limelight,
+/* Football History. Highbury's colours: the red, a white stone front, bronze, the green of the pitch. Headings in Limelight,
    an Art Deco face; text in Figtree. */
 @font-face { font-family: "Limelight"; src: url("/fonts/limelight-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Abril Fatface"; src: url("/fonts/abril-fatface-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Alfa Slab One"; src: url("/fonts/alfa-slab-one-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
+@font-face { font-family: "Yeseva One"; src: url("/fonts/yeseva-one-400.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-700.woff2") format("woff2"); font-weight: 700 900; font-display: block; }
 
@@ -36,6 +39,7 @@ main a:not(.nk-btn) { color: var(--link); text-decoration: underline; text-decor
 
 /* The opening: words, then the picture edge to edge, then what you can do. Words never sit on the picture. */
 .hero__say { width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin-inline: auto; padding: var(--s6) 0 var(--s5); display: grid; gap: var(--s3); }
+.section-name { width: min(var(--maxw), calc(100% - 2 * var(--margin))); margin-inline: auto; padding-bottom: var(--s3); }
 .lead { font-size: var(--nk-fs-lead); max-width: 34em; }
 .scene { position: relative; height: clamp(160px, min(52vw, 100svh - 440px), 520px); overflow: hidden; }
 .stand { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -70,7 +74,7 @@ main a:not(.nk-btn) { color: var(--link); text-decoration: underline; text-decor
 .chapter { scroll-margin-top: var(--s5); display: grid; gap: var(--s2); padding: var(--s6) 0; border-top: 2px solid var(--ink); }
 .chapter > div { display: grid; gap: var(--s3); max-width: 40rem; }
 .when { font-family: var(--font-display); font-size: var(--nk-fs-h1); line-height: var(--nk-lh-heading); color: var(--link); text-wrap: balance; }
-@media (min-width: 48rem) { .chapter { grid-template-columns: 17rem minmax(0, 1fr); gap: var(--s6); } }
+@media (min-width: 48rem) { .chapter { grid-template-columns: 17rem minmax(0, 1fr); gap: var(--s6); scroll-margin-top: var(--s6); } }
 .sides { display: grid; gap: var(--s5); }
 .sides > div { display: grid; gap: var(--s2); align-content: start; border-top: 4px solid var(--red); padding-top: var(--s3); }
 @media (min-width: 48rem) { .sides { grid-template-columns: 1fr 1fr; } }
@@ -93,6 +97,7 @@ th, td { text-align: left; vertical-align: baseline; padding: var(--s2) var(--s3
 .cabinet th, .cabinet td { font-size: var(--nk-fs-small); padding-right: var(--s2); }
 .cabinet th { white-space: nowrap; }
 .cabinet th:last-child, .cabinet td:last-child { padding-right: 0; }
+.cabinet thead .key { display: block; margin: 0 0 var(--s1); }
 .versus td { font-family: var(--font-display); font-size: var(--nk-fs-h2); }
 
 .run { display: grid; gap: var(--s2); }
@@ -121,7 +126,7 @@ th, td { text-align: left; vertical-align: baseline; padding: var(--s2) var(--s3
 .score div { display: flex; flex-direction: column-reverse; border-top: 4px solid #fff; padding-top: var(--s2); }
 .score dt { font-weight: 700; font-size: var(--nk-fs-small); }
 .score dd { font-family: var(--font-display); font-size: var(--nk-fs-display); line-height: var(--nk-lh-display); }
-.band--score + .story .chapter:first-child { border-top: 0; }
+.band--score + .story .chapter:first-child, .scene + .story .chapter:first-child, .hero + .story .chapter:first-child { border-top: 0; }
 
 .sources { padding-top: var(--section-gap); }
 .sources ul { padding: 0; margin: var(--s3) 0 var(--s5); max-width: 40rem; }
@@ -132,3 +137,59 @@ caption { text-wrap: balance; }
 
 /* A phone: the two buttons share the width, so they read as a pair; on the narrowest they stack, each full width. */
 @media (max-width: 29.99rem) { .hero__do .nk-btn { flex: 1 1 auto; padding-inline: var(--s2); } }
+/* A small phone: the title stays on one line and the first button stays on the first screen. */
+@media (max-width: 29.99rem) and (max-height: 40rem) { .hero__say { padding-top: var(--s4); padding-bottom: var(--s3); } .hero__say h1 { font-size: var(--nk-fs-h1); } .section-name { font-size: var(--nk-fs-h3); } }
+
+/* Chelsea: Stamford Bridge in 1905. Royal blue, a brick stand, the cinder track, an Edwardian poster face. */
+.club-chelsea {
+  --font-display: "Abril Fatface", Georgia, serif;
+  --accent: #0b3d91; --accent-ink: #ffffff; --link: #0b3d91; --red: #0b3d91; --on-red: #ffffff;
+  --sky: #a9cbe6; --bank: #4d6b3c; --wall: #8c4a32; --roof: #24324f; --roof-2: #35476b; --post: #efe6d2; --track: #a8603c; --grass: #2e7d43; --grass-2: #276d3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .club-chelsea { --accent: #8fb4ff; --accent-ink: #0d1426; --link: #a6c3ff; --red: #0b3d91;
+    --sky: #0c1330; --bank: #27381f; --wall: #5c3122; --roof: #131b2e; --roof-2: #202b45; --post: #bdb4a0; --track: #6e3f27; --grass: #1f5a30; --grass-2: #1a4e29; }
+}
+:root[data-theme="dark"] .club-chelsea { --accent: #8fb4ff; --accent-ink: #0d1426; --link: #a6c3ff; --red: #0b3d91;
+  --sky: #0c1330; --bank: #27381f; --wall: #5c3122; --roof: #131b2e; --roof-2: #202b45; --post: #bdb4a0; --track: #6e3f27; --grass: #1f5a30; --grass-2: #1a4e29; }
+.c-sky { fill: var(--sky); } .c-bank { fill: var(--bank); } .c-wall { fill: var(--wall); } .c-roof { fill: var(--roof); } .c-roof2 { fill: var(--roof-2); }
+.c-post { fill: var(--post); } .c-track { fill: var(--track); } .c-grass { fill: var(--grass); } .c-grass2 { fill: var(--grass-2); } .c-line { fill: #fff; }
+.c-head { fill: #f0d9bd; } .c-head--blue { fill: #4f83e0; } .c-blue { fill: #1d5fd1; stroke: #fff; stroke-width: 2; } .c-pole { stroke: #efe6d2; stroke-width: 4; }
+.c-sign { fill: #0b3d91; stroke: #efe6d2; stroke-width: 3; } .c-name { fill: #fff; font: 400 var(--nk-fs-h2) var(--font-display); }
+.c-hurdle { fill: none; stroke: #fff; stroke-width: 5; } .c-ball { fill: #9a5427; stroke: #1d1416; stroke-width: 3; } .c-seam { stroke: #1d1416; stroke-width: 2; }
+
+/* Liverpool: the Kop in 1928. Deep crimson, a grey Mersey sky, a slate roof, a ship's mast, heavy painted slab letters. */
+.club-liverpool {
+  --font-display: "Alfa Slab One", Georgia, serif;
+  --accent: #7d0c22; --accent-ink: #ffffff; --link: #7d0c22; --red: #7d0c22; --on-red: #ffffff;
+  --cloud: #c3ced1; --slate: #3c4650; --shade: #241c22; --brick: #8a4430; --iron: #efe9dc; --spar: #6b4a2b; --scarf: #c8102e; --turf: #2e7d43; --turf-2: #276d3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .club-liverpool { --accent: #ff8a96; --accent-ink: #1f0a0e; --link: #ff9aa4; --red: #7d0c22;
+    --cloud: #1b2329; --slate: #262d35; --shade: #140f13; --brick: #572a1f; --iron: #b9b2a4; --spar: #8a6440; --scarf: #a80d27; --turf: #1f5a30; --turf-2: #1a4e29; }
+}
+:root[data-theme="dark"] .club-liverpool { --accent: #ff8a96; --accent-ink: #1f0a0e; --link: #ff9aa4; --red: #7d0c22;
+  --cloud: #1b2329; --slate: #262d35; --shade: #140f13; --brick: #572a1f; --iron: #b9b2a4; --spar: #8a6440; --scarf: #a80d27; --turf: #1f5a30; --turf-2: #1a4e29; }
+.k-sky { fill: var(--cloud); } .k-roof { fill: var(--slate); } .k-shade { fill: var(--shade); } .k-wall { fill: var(--brick); } .k-post { fill: var(--iron); }
+.k-rib { stroke: var(--iron); stroke-width: 2; opacity: .35; } .k-head { fill: #f0d9bd; } .k-head--red { fill: var(--scarf); } .k-scarf { fill: var(--scarf); } .k-stripe { fill: #fff; }
+.k-mast { stroke: var(--spar); stroke-width: 10; fill: none; } .k-stay { stroke: var(--spar); stroke-width: 2; fill: none; } .k-grass { fill: var(--turf); } .k-grass2 { fill: var(--turf-2); } .k-line { fill: #fff; }
+/* The slab face is wide: its year column needs more room, or "2001 to 2006" drops its last year. */
+@media (min-width: 48rem) { .club-liverpool .chapter { grid-template-columns: 20rem minmax(0, 1fr); } }
+
+/* Manchester City: Maine Road in the rain. Sky blue with navy words, red brick, a curved roof, a 1920s face. */
+.club-city {
+  --font-display: "Yeseva One", Georgia, serif;
+  --accent: #0b4a75; --accent-ink: #ffffff; --link: #0b4a75; --red: #8cc6ee; --on-red: #0b1f33;
+  --drizzle: #b9cdd9; --lid: #3f5566; --brow: #2c3e4d; --deep: #1f2b36; --brickwork: #8f4a35; --trim: #efeae0; --sash: #6cb4e4; --lawn: #2e7d43; --lawn-2: #276d3a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .club-city { --accent: #8fd0fa; --accent-ink: #08131f; --link: #9ad5fb; --red: #8cc6ee;
+    --drizzle: #17242f; --lid: #273845; --brow: #1c2933; --deep: #121a22; --brickwork: #5a2e21; --trim: #b8b3a8; --sash: #5a9bc8; --lawn: #1f5a30; --lawn-2: #1a4e29; }
+}
+:root[data-theme="dark"] .club-city { --accent: #8fd0fa; --accent-ink: #08131f; --link: #9ad5fb; --red: #8cc6ee;
+  --drizzle: #17242f; --lid: #273845; --brow: #1c2933; --deep: #121a22; --brickwork: #5a2e21; --trim: #b8b3a8; --sash: #5a9bc8; --lawn: #1f5a30; --lawn-2: #1a4e29; }
+.club-city .band--next .nk-btn--primary { background: #0b1f33; color: #fff; border-color: #0b1f33; }
+.mr-sky { fill: var(--drizzle); } .mr-roof { fill: var(--lid); } .mr-brow { fill: var(--brow); } .mr-shade { fill: var(--deep); } .mr-wall { fill: var(--brickwork); } .mr-trim { fill: var(--trim); }
+.mr-head { fill: #f0d9bd; } .mr-head--sky { fill: var(--sash); } .mr-rain { stroke: #fff; stroke-width: 2; opacity: .4; } .mr-grass { fill: var(--lawn); } .mr-grass2 { fill: var(--lawn-2); } .mr-line { fill: #fff; }
+/* "Manchester" is a long word: on a narrow phone the title steps down so large text never spills. */
+@media (max-width: 29.99rem) { .club-city .hero__say h1 { font-size: min(var(--nk-fs-h1), 9vw); } }

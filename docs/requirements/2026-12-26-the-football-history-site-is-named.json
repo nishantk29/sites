@@ -1,0 +1,8 @@
+{
+  "rule": "The football history site is named Football History, not The Big Six, and is shaped so clubs are one section and other football history can be added, with no coming-soon parts",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/clubs/test/pages.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

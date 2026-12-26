@@ -75,3 +75,86 @@ export const map = `<svg class="map" viewBox="0 0 640 520" role="img" aria-label
 <text x="626" y="468" text-anchor="end" class="m-name">Plumstead</text><text x="626" y="504" text-anchor="end" class="m-note">Arsenal to 1913</text>
 <text x="20" y="440" class="m-note">River Thames</text>
 </svg>`;
+
+
+// Stamford Bridge as it opened in 1905: the long stand with the gable Archibald Leitch liked, the earth bank heaped
+// up behind, and the running track that was there first.
+const crowd = (x, y, cols, rows, dx, dy) => many(rows, (r) => many(cols, (c) => `<circle cx="${x + c * dx + (r % 2) * (dx / 2)}" cy="${y + r * dy}" r="4.5" class="c-head${(c * 7 + r * 3) % 5 === 0 ? ' c-head--blue' : ''}"/>`));
+const blueFlag = (x, y) => `<path d="M${x} ${y}v-56" class="c-pole"/><path d="M${x + 2} ${y - 55}l40 10-40 12z" class="c-blue"/>`;
+const hurdle = (x) => `<path d="M${x} 522v-30h34v30" class="c-hurdle"/>`;
+
+export function bridge(label) {
+  return `<svg class="stand" viewBox="0 40 1200 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
+${rect(-2400, -1000, 6000, 1600, 'c-sky')}
+<path d="M-2400 440H20C150 300 250 250 420 262S700 330 760 440H3600v70H-2400z" class="c-bank"/>
+${crowd(130, 356, 26, 4, 22, 20)}
+${blueFlag(330, 268)}${blueFlag(120, 330)}
+${rect(560, 232, 580, 24, 'c-roof')}
+<path d="M560 232 590 190h520l30 42z" class="c-roof2"/>
+<path d="M770 192 850 116l80 76z" class="c-roof"/>
+<path d="M794 184 850 132l56 52z" class="c-wall"/>
+${blueFlag(850, 120)}
+${rect(560, 256, 580, 184, 'c-wall')}
+${crowd(578, 312, 24, 5, 23, 24)}
+${many(9, (i) => rect(566 + i * 70.5, 256, 8, 184, 'c-post'))}
+${rect(560, 256, 580, 8, 'c-post')}
+${rect(696, 266, 308, 34, 'c-sign')}
+<text x="850" y="291" text-anchor="middle" class="c-name" textLength="276" lengthAdjust="spacingAndGlyphs">STAMFORD BRIDGE</text>
+${rect(-2400, 440, 6000, 8, 'c-post')}
+${rect(-2400, 448, 6000, 82, 'c-track')}
+${rect(-2400, 476, 6000, 3, 'c-line')}${rect(-2400, 504, 6000, 3, 'c-line')}
+${hurdle(360)}${hurdle(760)}${hurdle(1010)}
+${rect(-2400, 530, 6000, 40, 'c-grass')}
+${many(30, (i) => rect(-2400 + i * 200, 530, 100, 40, 'c-grass2'))}
+${rect(-2400, 530, 6000, 4, 'c-line')}
+<circle cx="180" cy="526" r="16" class="c-ball"/><path d="M164 526h32M180 510v32" class="c-seam"/>
+</svg>`;
+}
+
+// The Kop as rebuilt in 1928: one long roof, scarves held up under it, and the Great Eastern's top mast alongside.
+const kopHeads = (x, y, cols, rows) => many(rows, (r) => many(cols, (c) => `<circle cx="${x + c * 21 + (r % 2) * 10}" cy="${y + r * 22}" r="5" class="k-head${(c * 5 + r * 3) % 4 === 0 ? ' k-head--red' : ''}"/>`));
+const scarf = (x, y) => rect(x, y, 58, 12, 'k-scarf') + rect(x + 12, y, 7, 12, 'k-stripe') + rect(x + 39, y, 7, 12, 'k-stripe');
+
+export function kop(label) {
+  return `<svg class="stand" viewBox="0 40 1200 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
+${rect(-2400, -1000, 6000, 1700, 'k-sky')}
+<path d="M300 250 360 150H1040l60 100z" class="k-roof"/>
+${many(17, (i) => `<path d="M${380 + i * 40} 154l${(i - 8) * 3} 92" class="k-rib"/>`)}
+${rect(290, 246, 820, 18, 'k-post')}
+${rect(300, 264, 800, 216, 'k-shade')}
+${kopHeads(316, 292, 37, 8)}
+${[[350, 300], [520, 344], [690, 290], [860, 366], [990, 312], [430, 408], [760, 420]].map(([x, y]) => scarf(x, y)).join('')}
+${many(7, (i) => rect(300 + i * 132, 264, 8, 216, 'k-post'))}
+<path d="M196 480V70M150 150h92M168 222h56" class="k-mast"/>
+<path d="M196 76 96 480M196 76 290 250M150 150 196 222M242 150 196 222" class="k-stay"/>
+<path d="M201 74h78l-18 17 18 17h-78z" class="k-scarf"/>
+${rect(-2400, 480, 6000, 40, 'k-wall')}${rect(-2400, 480, 6000, 6, 'k-post')}
+${rect(-2400, 520, 6000, 50, 'k-grass')}
+${many(30, (i) => rect(-2400 + i * 200, 520, 100, 50, 'k-grass2'))}
+${rect(-2400, 524, 6000, 4, 'k-line')}
+</svg>`;
+}
+
+// Maine Road between the wars: a long curved roof, open banking on both sides, and Manchester rain over all of it.
+const skyHeads = (x, y, cols, rows) => many(rows, (r) => many(cols, (c) => `<circle cx="${x + c * 21 + (r % 2) * 10}" cy="${y + r * 21}" r="5" class="mr-head${(c * 5 + r * 7) % 4 === 0 ? ' mr-head--sky' : ''}"/>`));
+
+export function maineRoad(label) {
+  return `<svg class="stand" viewBox="0 40 1200 520" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${label}">
+${rect(-2400, -1000, 6000, 1700, 'mr-sky')}
+<path d="M-2400 300H40L330 390v90H-2400zM3600 300H1160L870 390v90H3600z" class="mr-brow"/>
+${skyHeads(26, 402, 13, 4)}
+${skyHeads(900, 402, 13, 4)}
+<path d="M300 262Q600 80 900 262z" class="mr-roof"/>
+<path d="M300 262Q600 116 900 262" fill="none" stroke-width="8" class="mr-roof"/>
+${rect(286, 258, 628, 22, 'mr-trim')}
+${rect(300, 280, 600, 150, 'mr-shade')}
+${skyHeads(316, 302, 28, 6)}
+${many(6, (i) => rect(300 + i * 118, 280, 10, 150, 'mr-trim'))}
+${rect(300, 430, 600, 50, 'mr-wall')}${many(12, (i) => rect(322 + i * 49, 442, 18, 38, 'mr-shade', 9))}
+${rect(-2400, 480, 6000, 8, 'mr-trim')}
+${rect(-2400, 488, 6000, 82, 'mr-grass')}
+${many(30, (i) => rect(-2400 + i * 200, 488, 100, 82, 'mr-grass2'))}
+${rect(-2400, 494, 6000, 4, 'mr-line')}
+${many(70, (i) => `<path d="M${(i * 137) % 1200} ${50 + ((i * 89) % 400)}l-9 26" class="mr-rain"/>`)}
+</svg>`;
+}
