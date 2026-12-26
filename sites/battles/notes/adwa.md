@@ -42,3 +42,5 @@ opens on that, and `near` in `painting.js` fades from one to the other as the ey
 - Cost: every figure is one instance of up to fourteen pieces. Units and men out of sight are skipped, the joints of far men are
   worked out one picture in three or five, and a man who is down is only put where he lies. About 7 to 8 ms of script a frame on
   a processor slowed four times once the page has run a few seconds, 10 to start with (`tools/motion-check.mjs cost`).
+  On the graphics side, the solid parts of the near men are laid into the depth buffer first, nearest first (`SOLID` in
+  `painting.js`), so what is behind them is never painted; in the densest crowd that is a third of the work it was without.

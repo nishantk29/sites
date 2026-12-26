@@ -54,7 +54,7 @@ void main(){
     else { float c=cos(more.x), s=sin(more.x); w=at+right*(l.x*c-l.y*s)+up*(l.x*s+l.y*c); }
     vec4 anchor=vp*vec4(at,1.); clip=vp*vec4(w,1.);
     // The whole cut-out takes the depth of its foot, so a slope behind a figure never slices through it.
-    clip.z=(anchor.z/anchor.w-.0006-glass*float(n)*.000004)*clip.w;
+    clip.z=(anchor.z/anchor.w-.0006+(glass>1.5?.00006:0.)-(glass>.5?float(n)*.000004:0.))*clip.w;
   }
   gl_Position=clip;
   vFade=how.w; vAlpha=alpha; vMore=vec3(more.y,more.z*shade,jointed);
@@ -67,7 +67,8 @@ uniform sampler2D sheet; uniform float glass; uniform float night; uniform float
 out vec4 o;
 void main(){
   vec4 t=texture(sheet,vUV,vMore.z*-.6);
-  if(t.a<(glass>.5?.4:.02)) discard;
+  if(t.a<(glass>1.5?.985:glass>.5?.4:.02)) discard;
+  if(glass>1.5){ o=vec4(0.); return; }
   vec3 c=mix(t.rgb, vec3(.72,.57,.3)*t.a, vFade)*vMore.y;
   // Fires, flashes, the moon and the sun keep their own light; everything else takes the hour's.
   vec3 lit=mix(c,c*vec3(.6,.72,1.)+vec3(.0,.01,.05)*t.a,night); lit=mix(lit,lit*vec3(1.12,.86,.8),dawn*.5); lit=mix(lit,lit*vec3(1.,.8,.62),dusk*.6);
@@ -109,6 +110,7 @@ const HANDS = { woman: 'water', captive: 'captive' };
 const frac = (v) => v - Math.floor(v);
 
 const CLOSE = 9.2; // nearer than this a man thins out, and at 8 he is gone
+const SOLID = 45; // men nearer than this hide what is behind them
 const STRIDE = 33; // numbers for one cut-out: 17 for where and how, 16 for its joints
 export function create(canvas, soldiers) {
   const army = [...soldiers, ...buildArmy(FOLK, 7)];
@@ -388,10 +390,25 @@ export function create(canvas, soldiers) {
     let whole = n;
     for (let i = flat, to = flat * STRIDE; i < n; i++) { if (whole === n && near > 0 && keys[order[i]] < CLOSE) whole = i; for (let k = order[i] * STRIDE, end = k + STRIDE; k < end;) sorted[to++] = rows[k++]; }
 
+    // In a crowd most of a man is behind other men. Where the near ones are solid is found first, nearest first, so that neither the
+    // land nor the men behind them are painted there only to be painted over.
+    let solid = 0;
+    if (near > 0) for (let i = whole - 1; i >= flat && n + solid < max; i--) {
+      const row = order[i] * STRIDE; if (keys[order[i]] > SOLID) break;
+      if (rows[row + 10] > 2.5 && rows[row + 12] === 0 && rows[row + 13] === 1) { for (let k = row, to = (n + solid) * STRIDE, end = k + STRIDE; k < end;) sorted[to++] = rows[k++]; solid++; }
+    }
+
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0.11 * (1 - night * 0.5), 0.09 * (1 - night * 0.3), 0.075 + night * 0.06, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(cut.p); gl.disable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.BLEND);
+    gl.uniformMatrix4fv(cut.u.vp, false, viewProj); gl.uniform3f(cut.u.right, rx, 0, rz); gl.uniform3f(cut.u.up, ux, uy, uz);
+    gl.uniform1f(cut.u.night, night); gl.uniform1f(cut.u.dawn, dawn); gl.uniform1f(cut.u.dusk, dusk);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, rig); gl.uniform1i(cut.u.rig, 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sheet); gl.uniform1i(cut.u.sheet, 0);
+    gl.bindVertexArray(cutVao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, cutBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sorted, 0, (n + solid) * STRIDE);
+    if (solid) { gl.colorMask(false, false, false, false); gl.uniform1f(cut.u.glass, 2); from(n); gl.drawArraysInstanced(gl.TRIANGLES, 0, PARTS * 6, solid); gl.colorMask(true, true, true, true); }
     if (near > 0) {
-      gl.useProgram(sky.p); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.bindVertexArray(null);
+      gl.useProgram(sky.p); gl.depthMask(false); gl.disable(gl.BLEND); gl.bindVertexArray(null);
       gl.uniform3f(sky.u.f, fx, fy, fz); gl.uniform3f(sky.u.r, rx, 0, rz); gl.uniform3f(sky.u.u, ux, uy, uz); gl.uniform2f(sky.u.k, Math.tan(0.28) * canvas.width / canvas.height, Math.tan(0.28));
       gl.uniform1f(sky.u.night, night); gl.uniform1f(sky.u.dawn, dawn); gl.uniform1f(sky.u.dusk, dusk); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
@@ -403,13 +420,8 @@ export function create(canvas, soldiers) {
     gl.uniform2f(land.u.camp, PLACES.adwa[0] - 2, PLACES.adwa[1]);
     gl.bindVertexArray(landVao); gl.drawElements(gl.TRIANGLES, mesh.idx.length, gl.UNSIGNED_INT, 0);
 
-    gl.useProgram(cut.p);
+    gl.useProgram(cut.p); gl.bindVertexArray(cutVao); gl.bindBuffer(gl.ARRAY_BUFFER, cutBuf);
     gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.uniformMatrix4fv(cut.u.vp, false, viewProj); gl.uniform3f(cut.u.right, rx, 0, rz); gl.uniform3f(cut.u.up, ux, uy, uz);
-    gl.uniform1f(cut.u.night, night); gl.uniform1f(cut.u.dawn, dawn); gl.uniform1f(cut.u.dusk, dusk);
-    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, rig); gl.uniform1i(cut.u.rig, 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, sheet); gl.uniform1i(cut.u.sheet, 0);
-    gl.bindVertexArray(cutVao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, cutBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, sorted, 0, n * STRIDE);
     gl.uniform1f(cut.u.glass, 0); from(0); gl.drawArraysInstanced(gl.TRIANGLES, 0, PARTS * 6, whole);
     // Those about to pass the eye turn to glass. Their pieces must not show through each other, so they are laid down front piece
     // first and each keeps out whatever would come behind it.
