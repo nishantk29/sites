@@ -1,8 +1,0 @@
-{
-  "rule": "Every night Play is pressed in Safari on an iPhone simulator, on a first and a return visit, in the games where it once did nothing",
-  "source": "owner ask 2026-12-26",
-  "scope": "all",
-  "check": "scripts/ios-play.mjs",
-  "status": "enforced",
-  "note": ""
-}
