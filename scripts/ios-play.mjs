@@ -11,17 +11,23 @@ import { liveHost } from './layout-ci.mjs';
 export const GAMES = ['property-deal', 'lines-down', 'beeswax', 'on-the-hour', 'wards', 'early-round', 'right-of-way'];
 const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 
+// The control: a plain button of our own, tapped the same way. If it gets no click either, the tap is at fault, not the game.
+const CONTROL = `const b = document.createElement('button'); b.id = 'ios-control'; b.textContent = 'control';
+  b.style.cssText = 'position:fixed;left:20px;top:40%;width:200px;height:60px;z-index:2147483647';
+  window.__control = false; b.addEventListener('click', () => { window.__control = true; }); document.body.append(b); return b;`;
+
 // Run in the page. The mark is lost if the page loads again, which is what the game's safety net does when Play sticks.
 const ARM = `window.__errors = []; addEventListener('error', (e) => window.__errors.push(e.message));
   addEventListener('unhandledrejection', (e) => window.__errors.push(String(e.reason)));
   window.__before = document.querySelector('main')?.innerText || '';
-  window.__heard = []; for (const t of ['touchstart', 'pointerdown', 'click']) addEventListener(t, (e) => window.__heard.push(t + ' on ' + (e.target.innerText || e.target.tagName).trim().slice(0, 30)), true);
+  window.__heard = []; for (const t of ['pointerdown', 'pointerup', 'pointercancel', 'touchend', 'touchcancel', 'click']) addEventListener(t, (e) => window.__heard.push(t + ' on ' + (e.target.innerText || e.target.tagName).trim().slice(0, 30)), true);
   return [...document.querySelectorAll('.f-home__actions button, .f-home__actions a')].find((e) => e.checkVisibility()) || null;`;
 const AFTER = `return { heard: window.__heard || [], reloaded: window.__before === undefined, same: (document.querySelector('main')?.innerText || '') === window.__before,
   dialog: !!document.querySelector('dialog[open]'), stuck: !!document.querySelector('#gk-stuck'), errors: window.__errors || [] };`;
 const VISIT = `return { saved: !!navigator.serviceWorker?.controller, automation: navigator.webdriver };`;
 
 export function verdict(after) {
+  if (after.control === false) return 'not tested: a plain button got no click from the simulator either';
   // No click in the page means the simulator never delivered the tap, which says nothing about the game.
   if (!after.reloaded && !after.heard.length) return 'not tested: the tap never reached the page';
   if (after.stuck) return 'stuck: the game gave up and shows "Load again"';
@@ -53,6 +59,11 @@ async function main(args) {
           await wait(5000);
         }
         const { saved } = await run(VISIT);
+        const plain = await run(CONTROL);
+        await call('POST', `${at}/element/${plain[ELEMENT]}/click`, {});
+        await wait(2000);
+        const control = await run("const ok = window.__control; document.querySelector('#ios-control')?.remove(); return ok;");
+        console.log(`     control button clicked: ${control}`);
         const button = await run(ARM);
         let why = 'no Play button on the home screen';
         if (button) {
@@ -67,7 +78,9 @@ async function main(args) {
             after = await run(AFTER);
           }
           console.log(`     heard: ${after.heard.join(', ') || 'nothing'}`);
-          why = verdict(after);
+          why = verdict({ ...after, control });
+          // Does the game move when the click arrives without a finger? Tells a dead handler from a lost tap.
+          if (why) console.log(`     by script instead: ${verdict({ ...(await run("document.querySelector('.f-home__actions button, .f-home__actions a')?.click();").then(() => wait(5000)).then(() => run(AFTER))), heard: ['script'] }) || 'moves on'}`);
         }
         fs.writeFileSync(path.join(out, `${game}-${visit.replace(' ', '-')}.png`), Buffer.from(await call('GET', `${at}/screenshot`), 'base64'));
         const note = visit === 'return visit' && !saved ? ' (no saved copy was in place, so the return visit is not proven)' : '';

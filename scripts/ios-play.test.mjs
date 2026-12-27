@@ -15,6 +15,10 @@ test('a tap the page never heard is not counted as the game sticking', () => {
   assert.match(verdict({ ...moved, heard: [], same: true }), /^not tested/);
 });
 
+test('nor is a run where the simulator clicks nothing at all', () => {
+  assert.match(verdict({ ...moved, control: false, same: true }), /^not tested/);
+});
+
 test('every game pressed exists', () => {
   for (const g of GAMES) assert.ok(fs.existsSync(new URL(`../games/${g}/wrangler.jsonc`, import.meta.url)), g);
 });

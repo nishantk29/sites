@@ -45,7 +45,7 @@ async function main(args) {
   try {
     for (const app of apps) {
       let found;
-      for (let go = 1; go <= 2; go++) try {
+      for (let go = 1; go <= 3; go++) try {
         await call('POST', `${at}/url`, { url: `https://${liveHost(app)}/` });
         await new Promise((done) => setTimeout(done, 3000));
         found = faults(await call('POST', `${at}/execute/sync`, { script: PROBE, args: [] }));
@@ -55,6 +55,7 @@ async function main(args) {
         found = [e.message.split('\n')[0]];
         // Safari's driver drops a long session ("answered 404"), so the app gets one go in a new one.
         await call('DELETE', at).catch(() => {});
+        await new Promise((done) => setTimeout(done, 10000));
         at = await open().catch(() => at);
       }
       console.log(`${found.length ? 'FAIL' : 'ok  '} ${app}${found.map((f) => `\n::error title=iPhone Safari ${app}::${f}`).join('')}`);
