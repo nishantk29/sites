@@ -60,7 +60,7 @@ h1, h2, h3 { text-wrap: balance; }
 .chapter__count { color: var(--ink-3); font-size: 0.9375rem; }
 .chapter .chapter__count { margin-bottom: var(--s2); }
 .controls__row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
-.controls__row .nk-btn { height: 52px; box-shadow: none; }
+.controls__row .nk-btn { box-shadow: none; }
 .controls [aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .scrub { flex: 1 1 260px; }
 .scrub input { width: 100%; height: 52px; accent-color: var(--accent); box-shadow: none; }

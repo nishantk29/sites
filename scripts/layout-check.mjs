@@ -206,13 +206,24 @@ function longLabels() {
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.textContent.trim()) { changed.push([n, n.textContent]); n.textContent = `${n.textContent.trim()} ${n.textContent.trim()}`; }
   }
+  // The words themselves, measured: a button's invisible wider tap area (::after), or a name kept for
+  // screen readers in a 1px box, is not a spill.
+  const spills = (el, box) => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      if (node.parentElement !== el && node.parentElement.offsetWidth <= 1) continue;
+      const words = document.createRange(); words.selectNodeContents(node);
+      if ([...words.getClientRects()].some((w) => w.width > 0 && (w.right > box.right + 2 || w.left < box.left - 2 || w.bottom > box.bottom + 2 || w.top < box.top - 2))) return true;
+    }
+    return false;
+  };
   controls.forEach((el, i) => {
     const r = el.getBoundingClientRect(), s = getComputedStyle(el);
     let boxed = false;
     for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).overflowX !== 'visible') boxed = true;
     if (!boxed && r.right > vw + 1) found.push(['long label', `${names[i]} runs off the screen`]);
     else if (/hidden|clip/.test(s.overflowX) && el.scrollWidth > el.clientWidth + 1) found.push(['long label', `${names[i]} is cut off`]);
-    else if (el.scrollWidth > el.clientWidth + 2 && s.display !== 'inline') found.push(['long label', `${names[i]} spills out of its button`]);
+    else if (s.display !== 'inline' && spills(el, r)) found.push(['long label', `${names[i]} spills out of its button`]);
   });
   if (document.documentElement.scrollWidth > Math.max(before, vw) + 1) found.push(['long label', 'the page scrolls sideways']);
   for (const [n, text] of changed) n.textContent = text;
