@@ -5,9 +5,13 @@
 @font-face { font-family: "Overpass"; font-style: normal; font-weight: 400; font-display: block; src: url("/fonts/overpass-400.woff2") format("woff2"); }
 @font-face { font-family: "Overpass"; font-style: normal; font-weight: 700; font-display: block; src: url("/fonts/overpass-700.woff2") format("woff2"); }
 @font-face { font-family: "Righteous"; font-style: normal; font-weight: 400 700; font-display: block; src: url("/fonts/righteous-400.woff2") format("woff2"); size-adjust: 96%; }
+/* Until a font arrives its words take the same room in Arial, so nothing moves (scripts/font-standin.mjs prints these). */
+@font-face{font-family:"Text stand-in";font-weight:400 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:100%;ascent-override:88.5%;descent-override:38.5%;line-gap-override:0%}
+@font-face{font-family:"Text stand-in";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:97.9%;ascent-override:90.4%;descent-override:39.3%;line-gap-override:0%}
+@font-face{font-family:"Title stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:94.8%;ascent-override:99.7%;descent-override:25.8%;line-gap-override:0%}
 :root {
-  --font: "Overpass", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Righteous", "Overpass", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font: "Overpass", "Text stand-in", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Righteous", "Title stand-in", "Overpass", "Text stand-in", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --tr-display: 0; --tr-title1: 0; --tr-title2: 0; --tr-title3: 0; --tr-lead: 0; --tr-body: 0;
 }
 * { box-sizing: border-box; }
