@@ -4,6 +4,6 @@
   "source": "owner ask 2026-12-23",
   "scope": "all",
   "check": "games/last-letter/test/e2e/onephone.e2e.mjs",
-  "status": "enforced",
-  "note": ""
+  "status": "manual",
+  "note": "No workflow runs this check (2026-12-27)."
 }

@@ -4,6 +4,6 @@
   "source": "owner ask 2026-12-24",
   "scope": "all",
   "check": "sites/battles/test/snaps.mjs",
-  "status": "enforced",
-  "note": ""
+  "status": "manual",
+  "note": "No workflow runs this check (2026-12-27)."
 }

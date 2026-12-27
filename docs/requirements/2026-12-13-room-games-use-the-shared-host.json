@@ -4,6 +4,6 @@
   "source": "design standard (Host, join and lobby)",
   "scope": "games",
   "check": "scripts/e2e-lobby.mjs",
-  "status": "enforced",
-  "note": "Each room game has test/e2e/lobby.e2e.mjs calling lobbyFlow."
+  "status": "manual",
+  "note": "Each room game has test/e2e/lobby.e2e.mjs calling lobbyFlow. No workflow runs this check (2026-12-27)."
 }

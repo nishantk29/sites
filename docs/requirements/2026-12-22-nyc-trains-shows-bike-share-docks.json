@@ -4,6 +4,6 @@
   "source": "owner ask 2026-12-21",
   "scope": "sites/nyc-trains",
   "check": "sites/nyc-trains/test/e2e/bikes.spec.js",
-  "status": "enforced",
-  "note": ""
+  "status": "manual",
+  "note": "No workflow runs this check (2026-12-27)."
 }
