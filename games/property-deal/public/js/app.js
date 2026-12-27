@@ -226,7 +226,9 @@ const screens = {
       startGame(mode, clean, loadSkin());
     };
     const modeButtons = h('div', { class: 'pd-modes', role: 'group', 'aria-label': 'How to play' });
+    const levels = levelBox();
     const paintModes = () => {
+      levels.hidden = mode === 'pass'; // only people are playing: no computer to set
       modeButtons.replaceChildren(
         btn('Pass the phone', () => { mode = 'pass'; paintModes(); drawNames(); }, 'secondary', { 'aria-pressed': String(mode === 'pass') }),
         btn('Play the computer', () => { mode = 'bot'; paintModes(); drawNames(); }, 'secondary', { 'aria-pressed': String(mode === 'bot') }),
@@ -241,7 +243,7 @@ const screens = {
         : last ? h('p', { class: 'f-text' }, 'Set up as last time. Change anything, or deal.') : null,
       modeButtons,
       h('div', { class: 'pd-field' }, h('span', { class: 'f-text', id: 'pd-seats-label' }, 'How many seats'), count),
-      levelBox(),
+      levels,
       btn('Deal the cards', deal),
       h('details', { class: 'f-more' }, h('summary', {}, 'Names and skin (optional)'), names, skinBox()));
   },
