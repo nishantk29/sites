@@ -16,6 +16,8 @@ export const PROBE = `return {
   words: document.body.innerText.trim().length, over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   text: document.body.innerText.slice(0, 400) };`;
 
+export const SESSION = { capabilities: { alwaysMatch: { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } } };
+
 export function faults(page) {
   const found = [];
   if (!page.title || page.words < 20) found.push('the page is empty or has no title');
@@ -25,7 +27,7 @@ export function faults(page) {
   return found;
 }
 
-async function call(method, url, body) {
+export async function call(method, url, body) {
   const res = await fetch(DRIVER + url, { method, headers: { 'content-type': 'application/json' }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(180000) });
   const data = await res.json();
   if (!res.ok) throw new Error(data.value?.message || `WebDriver answered ${res.status}`);
@@ -37,7 +39,7 @@ async function main(args) {
   const out = path.resolve(i < 0 ? 'ios-shots' : args.splice(i, 2)[1]);
   fs.mkdirSync(out, { recursive: true });
   const apps = (args.length ? args : allApps()).filter(liveHost);
-  const { sessionId } = await call('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } } });
+  const { sessionId } = await call('POST', '/session', SESSION);
   const at = `/session/${sessionId}`;
   let failed = 0;
   try {
