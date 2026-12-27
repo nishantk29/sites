@@ -3,7 +3,7 @@
 :root{
   --f-accent:#FFBE98;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Lobster Two","Rubik",system-ui,sans-serif;
+  --f-display-font:"Lobster Two","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#FFEDE6;
   --f-ink:#3D0C18;
   color-scheme:light;
@@ -141,4 +141,5 @@ body.f-std{--ft-cloth:#8A1B35;--ft-mark:url("data:image/svg+xml,%3Csvg xmlns='ht
 }
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Lobster Two";src:url("/fonts/lobster-two.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Lobster Two";src:url("/fonts/lobster-two.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:82.4%;ascent-override:121.4%;descent-override:30.3%;line-gap-override:0%}

@@ -15,15 +15,15 @@ const rule = (src, sel) => {
 
 test('Medievalsharp titles over Rubik. No other face is declared or named in the game', () => {
   const faces = [...css().matchAll(/@font-face\s*\{[^}]*font-family:\s*"?([^";}]+)/g)].map((m) => m[1].trim());
-  assert.deepEqual([...new Set(faces)].filter((f) => f !== 'Instrument Serif').sort(), ['Medievalsharp', 'Rubik']); // Instrument Serif is the kit signature face (signature.css)
+  assert.deepEqual([...new Set(faces)].filter((f) => f !== 'Instrument Serif').sort(), ['Medievalsharp', 'Rubik', 'Text stand-in', 'Title stand-in']); // Instrument Serif is the kit signature face (signature.css)
   const named = new Set();
   for (const m of strip([...fs.readdirSync(pub).filter((f) => f.endsWith('.css')).map(rd)].join('\n')).matchAll(/font(?:-family)?:[^;}]*/g)) {
     for (const f of m[0].matchAll(/"([^"]+)"/g)) named.add(f[1]);
   }
   // 'Segoe UI' is only a system fallback at the end of a stack, never a declared face
-  for (const f of named) assert.ok(['Rubik', 'Segoe UI', 'Instrument Serif', 'Medievalsharp'].includes(f), `unexpected font name: ${f}`);
+  for (const f of named) assert.ok(['Rubik', 'Segoe UI', 'Instrument Serif', 'Medievalsharp', 'Title stand-in', 'Text stand-in'].includes(f), `unexpected font name: ${f}`);
   // the game names one face of its own, for titles
-  assert.match(rd('styles.css'), /--f-display-font:"Medievalsharp","Rubik",system-ui,sans-serif/);
+  assert.match(rd('styles.css'), /--f-display-font:"Medievalsharp","Title stand-in","Rubik",system-ui,sans-serif/);
   assert.match(rd('family.css'), /--f-ui-font:"Rubik"/);
   for (const f of ['theme.css', 'redesign.css', 'setup.css', 'fx.css', 'motion.css', 'print.css']) assert.doesNotMatch(strip(rd(f)), /@font-face|--font-display|--font-ui|--display-serif/, f);
 });

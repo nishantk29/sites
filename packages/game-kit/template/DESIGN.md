@@ -8,7 +8,7 @@ Uses the Game Night family kit (`packages/game-kit`). Do not edit `public/family
 | --- | --- |
 | `--f-accent` | `__ACCENT__` (the one primary action colour) |
 | `--f-on-accent` | `#0B0B0D` |
-| `--f-display-font` | `"Geist"` |
+| `--f-display-font` | `var(--f-ui-font)` until the game has a title face of its own |
 | `--f-bg` / `--f-ink` | light and dark pairs in `public/styles.css`; follows the system colour scheme, no toggle |
 
 ## Exceptions

@@ -34,13 +34,13 @@ test(':root sets the five per-game variables, plus only the hub extras', () => {
   const allowed = new Set(['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink', '--f-line', '--muted', '--paper-2', '--wash', '--f-danger']);
   for (const k of Object.keys(light)) assert.ok(allowed.has(k), `unexpected ${k}`);
   assert.equal(light['--f-line'], light['--f-ink'], 'outline colour is the ink');
-  assert.match(light['--f-display-font'], /^"Patrick Hand","Rubik"/);
+  assert.match(light['--f-display-font'], /^"Patrick Hand","Title stand-in","Rubik"/);
   assert.equal(light['--f-bg'], '#EFE9F9');
   assert.equal(dark['--f-bg'], '#140B20');
 });
 
 test('Rubik and the game title face: no other face named, controls inherit the font', () => {
-  assert.deepEqual([...everyCss.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]).filter((f) => !/^(Rubik|Instrument Serif)$/.test(f)), ['Patrick Hand']);
+  assert.deepEqual([...everyCss.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]).filter((f) => !/^(Rubik|Text stand-in|Instrument Serif)$/.test(f)), ['Patrick Hand', 'Title stand-in']);
   assert.doesNotMatch((css + app).replace(/@font-face\{[^}]*\}|"Patrick Hand",/g, ''), /Geist|Cinzel|Limelight|Alegreya|Arial|Helvetica|Georgia|monospace|@font-face/i);
   assert.doesNotMatch(read('public/sw.js'), /geist/i);
   assert.match(css, /button,input,select,textarea,fieldset,summary\{font-family:inherit\}/);

@@ -3,7 +3,7 @@
 :root{
   --f-accent:#8B9CF5;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Oleo Script","Rubik",system-ui,sans-serif;
+  --f-display-font:"Oleo Script","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#E8EDFF;
   --f-ink:#111A47;
   color-scheme:light;
@@ -179,4 +179,5 @@ body.f-std{--ft-cloth:#2C3C93;--ft-mark:url("data:image/svg+xml,%3Csvg xmlns='ht
 }
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Oleo Script";src:url("/fonts/oleo-script.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Oleo Script";src:url("/fonts/oleo-script.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:84.1%;ascent-override:119.5%;descent-override:45.2%;line-gap-override:0%}

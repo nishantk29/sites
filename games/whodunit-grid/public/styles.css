@@ -3,7 +3,7 @@
 :root{
   --f-accent:#8CC63F;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Special Elite","Rubik",system-ui,sans-serif;
+  --f-display-font:"Special Elite","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#F0F7EB;
   --f-ink:#1E330F;
   color-scheme:light;
@@ -154,4 +154,5 @@ body.f-std{--f-band:#2F471F}
 html[data-fx="off"] .fa-play *,html[data-fx="off"] .fa-play *::before{animation:none!important}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Special Elite";src:url("/fonts/special-elite.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Special Elite";src:url("/fonts/special-elite.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:106.8%;ascent-override:66%;descent-override:27.6%;line-gap-override:0%}

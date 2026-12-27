@@ -6,7 +6,7 @@
 :root{
   --f-accent:#A77BF0;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Patrick Hand","Rubik",system-ui,sans-serif;
+  --f-display-font:"Patrick Hand","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#EFE9F9;
   --f-ink:#1D0A38;
   --f-line:#1D0A38;
@@ -189,4 +189,5 @@ textarea.field-input{resize:vertical}
 body.f-std{--f-band:#2E194D}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Patrick Hand";src:url("/fonts/patrick-hand.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Patrick Hand";src:url("/fonts/patrick-hand.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:74.1%;ascent-override:140.3%;descent-override:41.8%;line-gap-override:0%}

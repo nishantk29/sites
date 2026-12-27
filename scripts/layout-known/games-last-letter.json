@@ -1,5 +1,0 @@
-[
- "/ | long label | button \"Play on everyone’s phones\" runs off the screen",
- "/ | long label | the page scrolls sideways",
- "/help | text moves when a font loads | the page jumps as its font arrives"
-]

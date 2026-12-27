@@ -3,7 +3,7 @@
 :root{
   --f-accent:#8CC084;
   --f-on-accent:#111113;
-  --f-display-font:"Caudex","Rubik",system-ui,sans-serif;
+  --f-display-font:"Caudex","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#ECF6ED;
   --f-ink:#123016;
   color-scheme:light;
@@ -165,4 +165,5 @@
 body.f-std{--f-band:#244228}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Caudex";src:url("/fonts/caudex.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Caudex";src:url("/fonts/caudex.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:94.4%;ascent-override:105.4%;descent-override:31.3%;line-gap-override:0%}

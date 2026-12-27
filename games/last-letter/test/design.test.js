@@ -38,14 +38,14 @@ test('the five game variables are on :root, plus only the hub extras', () => {
   assert.equal(dark['--f-bg'], '#0A1E22');
   assert.equal(dark['--f-ink'], '#F5F9FA');
   assert.equal(light['--f-line'], light['--f-ink']);
-  assert.match(light['--f-display-font'], /^"Abril Fatface","Rubik"/);
+  assert.match(light['--f-display-font'], /^"Abril Fatface","Title stand-in","Rubik"/);
 });
 
 test('Rubik and the game title face: no other face in any shipped file, controls inherit the page font', () => {
   for (const f of SHIPPED) assert.doesNotMatch(f.endsWith('styles.css') ? read(f).replace(/@font-face\{[^}]*\}|"Abril Fatface",/g, '') : read(f), /Geist|Cinzel|Limelight|Arial|Helvetica|Georgia|monospace/i, f);
   // Rubik, plus the kit footer's "Made by hatethespurs" signature in Instrument Serif (AGENTS.md, Nishant 2026-12-10)
   assert.deepEqual(readdirSync('public/fonts').sort(), ['LICENSE-rubik.txt', 'LICENSE-instrument-serif.txt', 'LICENSE-abril-fatface.txt', 'rubik-var.woff2', 'instrument-serif-400.woff2', 'abril-fatface.woff2'].sort());
-  assert.deepEqual([...css.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Abril Fatface']);
+  assert.deepEqual([...css.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Abril Fatface', 'Title stand-in']);
   for (const m of css.replace(/@font-face\{[^}]*\}/g, '').matchAll(/font-family:\s*([^;}]+)/g)) assert.match(m[1].trim(), /^(var\(--f-[a-z-]+\)|inherit)$/);
   assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/);
   assert.match(css, /\.field\{[^}]*font:500 var\(--f-fs-md\)\/1\.2 var\(--f-ui-font\)/);
