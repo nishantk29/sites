@@ -159,7 +159,7 @@ export function create({ level = 1, sfx = { blip() {} }, calm = false, best = 0 
     c.restore();
     c.fillStyle = shade(meta.field, -0.45); rr(c, 20, 16, W - 40, 8, 4);
     c.fillStyle = GRASS; rr(c, 20, 16, Math.max(8, (W - 40) * Math.min(1, p.x / spec.end)), 8, 4);
-    if (frames < 120 && !g.over) label(c, 'Press to jump', W / 2, 54, { size: 17, align: 'center' });
+    if (frames < 120 && !g.over && !g.still) label(c, 'Press to jump', W / 2, 54, { size: 17, align: 'center' });
   };
   g.debug = () => ({ p, spec });
   return g;
