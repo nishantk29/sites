@@ -1,6 +1,5 @@
 [
  "/ | one word on the last line | hN.site__name \"City Hall Explained\" (\"Explained\")",
  "/ | one word on the last line | span \"City Hall Explained\" (\"Explained\")",
- "/ar/ | one word on the last line | span \"شرح دار البلدية\" (\"البلدية\")",
- "/ar/help/ | text moves when a font loads | the page jumps as its font arrives"
+ "/ar/ | one word on the last line | span \"شرح دار البلدية\" (\"البلدية\")"
 ]
