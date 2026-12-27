@@ -1,0 +1,8 @@
+{
+  "rule": "Play is checked by a real tap on an iPhone, on a first and a return visit, in the games where it once did nothing",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": null,
+  "status": "gap",
+  "note": "The iPhone simulator on a Mac runner could not complete a tap (element click, touch and mouse actions all failed on a plain button, 2026-12-27), so only a person with an iPhone can check this."
+}

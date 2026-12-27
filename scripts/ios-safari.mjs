@@ -16,6 +16,8 @@ export const PROBE = `return {
   words: document.body.innerText.trim().length, over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   text: document.body.innerText.slice(0, 400) };`;
 
+export const SESSION = { capabilities: { alwaysMatch: { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } } };
+
 export function faults(page) {
   const found = [];
   if (!page.title || page.words < 20) found.push('the page is empty or has no title');
@@ -25,7 +27,7 @@ export function faults(page) {
   return found;
 }
 
-async function call(method, url, body) {
+export async function call(method, url, body) {
   const res = await fetch(DRIVER + url, { method, headers: { 'content-type': 'application/json' }, body: body && JSON.stringify(body), signal: AbortSignal.timeout(180000) });
   const data = await res.json();
   if (!res.ok) throw new Error(data.value?.message || `WebDriver answered ${res.status}`);
@@ -37,18 +39,25 @@ async function main(args) {
   const out = path.resolve(i < 0 ? 'ios-shots' : args.splice(i, 2)[1]);
   fs.mkdirSync(out, { recursive: true });
   const apps = (args.length ? args : allApps()).filter(liveHost);
-  const { sessionId } = await call('POST', '/session', { capabilities: { alwaysMatch: { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } } });
-  const at = `/session/${sessionId}`;
+  const open = async () => `/session/${(await call('POST', '/session', SESSION)).sessionId}`;
+  let at = await open();
   let failed = 0;
   try {
     for (const app of apps) {
       let found;
-      try {
+      for (let go = 1; go <= 3; go++) try {
         await call('POST', `${at}/url`, { url: `https://${liveHost(app)}/` });
         await new Promise((done) => setTimeout(done, 3000));
         found = faults(await call('POST', `${at}/execute/sync`, { script: PROBE, args: [] }));
         fs.writeFileSync(path.join(out, `${app.replace('/', '-')}.png`), Buffer.from(await call('GET', `${at}/screenshot`), 'base64'));
-      } catch (e) { found = [e.message.split('\n')[0]]; }
+        break;
+      } catch (e) {
+        found = [e.message.split('\n')[0]];
+        // Safari's driver drops a long session ("answered 404"), so the app gets one go in a new one.
+        await call('DELETE', at).catch(() => {});
+        await new Promise((done) => setTimeout(done, 10000));
+        at = await open().catch(() => at);
+      }
       console.log(`${found.length ? 'FAIL' : 'ok  '} ${app}${found.map((f) => `\n::error title=iPhone Safari ${app}::${f}`).join('')}`);
       failed += found.length;
     }
