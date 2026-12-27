@@ -3,6 +3,10 @@
    and narrow, like film credits) for page headings and poster titles. The sign's own letters are Big Shoulders. It loads after the shared design system (/ds) and re-values its
    tokens. Spacing and type sizes stay on the shared scale. */
 
+/* Until a font arrives its words take the same room in Arial, so nothing moves (scripts/font-standin.mjs prints these). */
+@font-face{font-family:"Text stand-in";font-weight:400 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:108%;ascent-override:73.6%;descent-override:24.5%;line-gap-override:0%}
+@font-face{font-family:"Text stand-in";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:107%;ascent-override:74.3%;descent-override:24.8%;line-gap-override:0%}
+@font-face{font-family:"Title stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:60.9%;ascent-override:173.2%;descent-override:46%;line-gap-override:0%}
 @font-face {
   font-family: 'Josefin Sans';
   src: url('/fonts/josefin-sans-var.woff2') format('woff2');
@@ -39,8 +43,8 @@
 
 /* ---------- tokens: light ---------- */
 :root {
-  --font: 'Josefin Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
-  --font-display: 'Stint Ultra Condensed', 'Avenir Next Condensed', 'Arial Narrow', var(--font);
+  --font: 'Josefin Sans', 'Text stand-in', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-display: 'Stint Ultra Condensed', 'Title stand-in', 'Avenir Next Condensed', 'Arial Narrow', var(--font);
   --bg: #ffffff;
   --bg-alt: #f0f5f5;
   --tint: #dbeaea;
