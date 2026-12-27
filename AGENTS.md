@@ -81,7 +81,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 
 - Every new owner ask or standing rule gets an entry in the same change: `node scripts/requirements.mjs --add "<rule>" --source "owner ask <date>" --check <path>`. It writes a file named by the date and a few words. New rules have no number. No check yet? Leave `--check` out and it is recorded as a gap.
 - A branch that still has changes in the old `docs/requirements.json`: `git merge origin/main`, then `npm run regen -- --resolve`, then `git commit --no-edit`. It moves the branch's rules into files.
-- `npm run check-requirements` (part of `precheck` and the CI `quick` job) fails on a malformed entry or an `enforced` entry whose check path is missing.
+- `npm run check-requirements` (part of `precheck` and the CI `quick` job) fails on a malformed entry or an `enforced` entry whose check path is missing or is run by no GitHub workflow (that is `manual`).
 - Do not mark a game ready, and do not flip it visible in the hub, until the PR's Done checklist (`.github/pull_request_template.md`) is filled in: ledger IDs touched, what you viewed live (phone, laptop, TV, dark, rules source), and what you did not verify.
 
 ## Run and test

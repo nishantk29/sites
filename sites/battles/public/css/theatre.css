@@ -61,7 +61,7 @@ main.battle { padding: 0; }
 .theatre .scrub input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; transform: translateY(-10px); border: 0; border-radius: 999px; background: var(--gold); }
 .theatre .scrub input::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 999px; background: var(--gold); }
 .theatre .controls__row--small { order: 2; margin: 0; width: 100%; justify-content: space-between; gap: var(--s1) var(--s3); flex-wrap: wrap; }
-@media (max-width: 599px) { .theatre .controls__row--small { flex-wrap: nowrap; gap: var(--s2); } }
+@media (max-width: 599px) { .theatre .controls__row--small { flex-wrap: nowrap; gap: var(--s2); } .theatre .controls__row--small .nk-btn { flex-shrink: 1; } }
 /* No room for a fifth control on a phone, until the reader has taken the camera: then it is the only way back, on a line of its own. */
 @media (max-width: 599px) {
   .theatre .controls__row--small #follow[aria-pressed="true"] { display: none; }

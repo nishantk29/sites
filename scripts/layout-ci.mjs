@@ -54,6 +54,8 @@ async function findings(app, out, live) {
   if (live) return check(out, liveArgs(liveHost(app)), `https://${liveHost(app)}`);
   const cwd = path.join(ROOT, app);
   if (readJson(`${app}/package.json`).scripts?.build) execFileSync('npm', ['run', 'build'], { cwd, stdio: 'ignore' });
+  // A site's build writes its pages without the shared header and footer; put them back, as a release does.
+  if (app.startsWith('sites/')) execFileSync('npm', ['run', 'sync-ds'], { cwd: ROOT, stdio: 'ignore' });
   const { base, stop } = await startApp(cwd);
   try { return check(out, localArgs(app, base), base); } finally { stop(); }
 }

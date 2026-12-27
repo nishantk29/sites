@@ -12,7 +12,7 @@
     "sync-sw": "node scripts/sync-sw.mjs",
     "check-kit": "node scripts/sync-kit.mjs --check",
     "new-game": "node scripts/new-game.mjs",
-    "test": "node --test scripts/*.test.mjs packages/rooms/test/*.test.mjs packages/nk-design-system/test/*.test.mjs packages/game-kit/*.test.js packages/card-table/test/*.test.mjs packages/playthrough/test/*.test.mjs",
+    "test": "node --test scripts/*.test.mjs packages/rooms/test/*.test.mjs packages/nk-design-system/test/*.test.mjs packages/game-kit/*.test.js packages/card-table/test/*.test.mjs packages/playthrough/test/*.test.mjs packages/hosts/test/*.test.js",
     "sync-ds": "node scripts/sync-ds.mjs",
     "check-ds": "node scripts/sync-ds.mjs --check",
     "sync-foundation": "node scripts/sync-foundation.mjs",

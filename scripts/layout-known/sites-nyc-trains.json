@@ -1,5 +1,0 @@
-[
- "/ | long label | button \"Map\" runs off the screen",
- "/ | long label | the page scrolls sideways",
- "/learn/stations/times-sq | text moves when a font loads | the page jumps as its font arrives"
-]

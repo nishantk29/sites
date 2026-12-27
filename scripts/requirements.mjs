@@ -10,12 +10,13 @@
 // Entry: { rule, source, scope (all | sites | games | an app folder), check (a path in the repo, or null),
 //          status: "enforced" | "gap" | "manual", note }. Its id is the file name. Rules from before one-file-each also keep
 //          their old number as "id" (R-001), so references to them still resolve; new rules get no number.
-//   enforced  a test or script fails when the rule breaks; check must be an existing path
+//   enforced  a test or script fails when the rule breaks; check must be a path that a GitHub workflow runs
 //   manual    a person checks it (review, looking at the live page); check may name the nearest script
 //   gap       nothing checks it yet; always listed in the .md and counted in the check output
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { runner } from './check-runs.mjs';
 
 export const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const DIR = 'docs/requirements';
@@ -44,6 +45,7 @@ export function validate(data, base = root) {
   const es = data?.entries;
   if (!Array.isArray(es)) return ['entries must be an array'];
   const ids = new Set();
+  const runs = existsSync(join(base, '.github/workflows')) ? runner(base) : () => true;
   es.forEach((e, i) => {
     const at = e?.id || `entry ${i + 1}`;
     if (!NAME.test(e?.file || '')) problems.push(`${at}: the file name must be a date and a few words, like 2026-12-26-front-page-sections.json`);
@@ -58,6 +60,7 @@ export function validate(data, base = root) {
     if (e.status === 'enforced' && !e.check) problems.push(`${at}: enforced needs a check path`);
     if (e.status === 'gap' && e.check) problems.push(`${at}: a gap has no check; use manual or enforced`);
     if (e.check && e.status !== 'gap' && !existsSync(join(base, e.check))) problems.push(`${at}: check path does not exist: ${e.check}`);
+    else if (e.status === 'enforced' && e.check && !runs(e.check)) problems.push(`${at}: no workflow runs ${e.check}, so this is "manual", not "enforced"`);
   });
   return problems;
 }
