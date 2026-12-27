@@ -11,7 +11,7 @@
 /* Until a font arrives its words take the same room in Arial, so nothing moves (scripts/font-standin.mjs prints these). */
 @font-face{font-family:"Text stand-in";font-weight:400;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:100.4%;ascent-override:94.7%;descent-override:24.9%;line-gap-override:0%}
 @font-face{font-family:"Text stand-in";font-weight:700 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:96.4%;ascent-override:98.6%;descent-override:25.9%;line-gap-override:0%}
-@font-face{font-family:"Limelight stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:108.6%;ascent-override:83.8%;descent-override:28.1%;line-gap-override:0%}
+@font-face{font-family:"Limelight stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:112%;ascent-override:81.3%;descent-override:27.2%;line-gap-override:0%}
 @font-face{font-family:"Abril stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:95.8%;ascent-override:110.7%;descent-override:30.3%;line-gap-override:0%}
 @font-face{font-family:"Alfa stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:112.8%;ascent-override:91.8%;descent-override:29.7%;line-gap-override:0%}
 @font-face{font-family:"Yeseva stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:105.5%;ascent-override:86.8%;descent-override:22.8%;line-gap-override:0%}
