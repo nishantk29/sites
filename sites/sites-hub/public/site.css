@@ -174,5 +174,6 @@ body.home{--page-bottom:0px}
 .home main{padding-bottom:0}
 
 .nk-textpage :is(p,li){max-width:60ch}
-@media(max-width:30rem){html:not([lang=en]) .index{grid-template-columns:1fr}}
+@media(max-width:30rem){html:not([lang=en]) .index{grid-template-columns:1fr}
+  .intro__line a{display:flex;align-items:center;width:fit-content;min-height:var(--tap);margin-block:calc(-1 * var(--s2));padding:0}}
 .pick__go{max-width:100%;white-space:normal}
