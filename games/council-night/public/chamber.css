@@ -244,6 +244,7 @@ html[data-phase="lobby"] .gs .rm-step:has([data-slot="code"]){display:block}
 .rm-entrypage .chamber-pic{width:min(100%,15rem)}
 .f-std .home .home-hero::before{content:none}
 .home-hero{--gold:#E2B04A}
+.home-hero .f-h1{font-size:min(var(--f-fs-2xl),9.2vw);white-space:nowrap} /* the name on one line, on a 360px phone too */
 .home-hero .chamber-pic{width:min(100%,30rem)}
 
 /* ---- log, chat, tools, host: straight on the page */
@@ -439,6 +440,3 @@ html[data-phase="lobby"] .gs .rm-step:has([data-slot="code"]){display:block}
 .f-std .gs-guest .rm-code{padding:0;border:0;background:none;box-shadow:none;color:var(--f-ink)}
 .f-std .gs-guest .rm-code :not(.rm-qr,.rm-qr *){color:var(--f-ink)}
 
-/* the way to the rules on the front page: one plain row, a rule above it */
-.f-std .home .home-links{border:0;padding:0;background:none}
-.f-std .home .home-links .f-row{border:0;border-radius:0;background:none;box-shadow:none;padding-inline:0;border-top:1px solid color-mix(in srgb,var(--f-ink) 22%,transparent)}

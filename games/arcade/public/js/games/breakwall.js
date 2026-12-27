@@ -174,6 +174,7 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
     }
     fx2.draw(c);
     c.restore();
+    if (g.still) return;
     if (banner > 0 && !g.over) { c.globalAlpha = Math.min(1, banner / 15); label(c, `Level ${g.level}`, W / 2, 330, { size: 28, align: 'center' }); c.globalAlpha = 1; }
     else if (balls.some((b) => b.stuck) && !g.over) label(c, 'Tap to launch', W / 2, 330, { size: 17, align: 'center' });
   };
