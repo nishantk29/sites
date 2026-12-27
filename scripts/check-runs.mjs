@@ -37,6 +37,7 @@ export function runner(base) {
   const { seen, workflows } = named(base);
   const root = /\bnpm test\b/.test(workflows) ? testPatterns(base, '.') : [];
   return (check) => {
+    if (check.startsWith('.github/workflows/')) return existsSync(join(base, check)); // a workflow runs itself
     if (seen.has(check) || root.some((re) => re.test(check))) return true;
     // A workflow loop: `for t in new-game moved; do node "dir/$t.e2e.mjs"`.
     const [file, at] = [posix.basename(check), posix.dirname(check)];
