@@ -44,6 +44,7 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
 /* Top: the shared one-row bar in the site's yellow, then the search. On the front page the yellow is the first screen. */
 .nk-top{position:static;border:0;box-shadow:none;background:var(--band);color:var(--band-ink);backdrop-filter:none}
 .nk-top__brand,.nk-top .nk-nav-btn{color:var(--band-ink)}
+.nk-top__brand{min-width:var(--tap)}
 .finder{background:var(--band);color:var(--band-ink);padding-bottom:var(--s4)}
 .finder .find{width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto}
 .finder .find__box{max-width:36rem}
@@ -258,6 +259,7 @@ main p a{text-decoration-line:underline}
 .how-home h2{margin-bottom:var(--s2)}
 .how-home p{margin:0 0 var(--s3)}
 .how-home .links{display:flex;flex-wrap:wrap;column-gap:var(--s5)}
+.how-home .links a{min-width:var(--tap);justify-content:center}
 @media (min-width:40rem){.how-home{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .how__sources summary{padding-block:var(--s3);cursor:pointer;font-weight:var(--w-strong)}
 @media (min-width:40rem){.how__steps,.how__dates{grid-template-columns:repeat(2,minmax(0,1fr))}.how__fixes{grid-template-columns:repeat(3,minmax(0,1fr))}.how__fixes li{grid-template-columns:minmax(0,1fr)}}
