@@ -22,9 +22,9 @@
 
 /* Buttons: three looks only. Filled primary (one per view), a soft-tint secondary, and the red-tint danger.
    The shared control: 52px tall, 20px corners, no outline, no resting shadow (cards keep theirs). Press sinks. */
-.nk-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: var(--control-h); min-height: var(--control-h); padding: 0 var(--s5);
-  border-radius: var(--r-button); border: var(--line) solid var(--hairline); font-size: var(--fs-callout); font-weight: var(--nk-w-bold); cursor: pointer; white-space: nowrap;
-  box-shadow: none; }
+.nk-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--control-h); max-width: 100%; flex-shrink: 0; padding: var(--s2) var(--s5);
+  border-radius: var(--r-button); border: var(--line) solid var(--hairline); font-size: var(--fs-callout); font-weight: var(--nk-w-bold); cursor: pointer; line-height: 1.2; text-align: center;
+  box-shadow: none; } /* a long label (a translation, large text) wraps inside the screen instead of running off it */
 .nk-btn--primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .nk-btn--secondary { background: color-mix(in srgb, var(--ink) 12%, transparent); color: var(--ink); border-color: transparent; }
 .nk-btn--danger { background: color-mix(in srgb, var(--st-broken-text) 12%, transparent); color: var(--st-broken-text); border-color: transparent; }
