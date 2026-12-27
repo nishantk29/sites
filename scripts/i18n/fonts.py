@@ -142,7 +142,7 @@ def main(cache):
         cuts = [(name, kind, w) for name, (kind, weights, *_) in FAMILIES.items() for w in weights]
         if 'bold' in s:
             cuts = [(name, 'bold' if name in DISPLAY or int(w.split()[0]) >= 500 else 'regular', w) for name, (_, weights, *_) in FAMILIES.items() for w in weights]
-        faces = [f"@font-face {{ font-family: {name}; src: url({heavy.get(name, f'{files}-{kind}')}.woff2) format('woff2'); font-weight: {w};{' font-style: italic;' if len(FAMILIES[name]) > 2 else ''} font-display: swap; unicode-range: {s['range']};{adjust} }}"
+        faces = [f"@font-face {{ font-family: {name}; src: url({heavy.get(name, f'{files}-{kind}')}.woff2) format('woff2'); font-weight: {w};{' font-style: italic;' if len(FAMILIES[name]) > 2 else ''} font-display: block; unicode-range: {s['range']};{adjust} }}"
                  for name, kind, w in cuts]
         (OUT / f'{code}.css').write_text(HEADER + '\n'.join(faces) + '\n')
     for code, faces in OWN.items():
@@ -150,7 +150,7 @@ def main(cache):
         for family, source, name, weight, spec in faces:
             file = f'{code}-heavy' if family in HEAVY else f'{code}-{name}'
             cut(cache, source, list(numbers(spec)), OUT / f'{file}.woff2', HEAVY.get(family))
-            rules.append(f"@font-face {{ font-family: {family}; src: url({file}.woff2) format('woff2'); font-weight: {weight}; font-display: swap; unicode-range: {spec}; }}")
+            rules.append(f"@font-face {{ font-family: {family}; src: url({file}.woff2) format('woff2'); font-weight: {weight}; font-display: block; unicode-range: {spec}; }}")
         (OUT / f'{code}.css').write_text(HEADER + '\n'.join(rules) + '\n')
 
 
