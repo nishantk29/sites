@@ -5,10 +5,14 @@
 /* Gloock has one weight, so every weight asks for it. */
 @font-face { font-family: "Gloock"; font-style: normal; font-weight: 400 900; size-adjust: 96%; font-display: block; src: url("/fonts/gloock-400.woff2") format("woff2"); }
 @font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 400 800; font-display: block; src: url("/fonts/libre-franklin-var.woff2") format("woff2"); }
+/* Until a font arrives its words take the same room in Arial, so nothing moves (scripts/font-standin.mjs prints these). */
+@font-face{font-family:"Text stand-in";font-weight:400 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:104.6%;ascent-override:93.1%;descent-override:23.6%;line-gap-override:0%}
+@font-face{font-family:"Text stand-in";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:99.9%;ascent-override:96.6%;descent-override:24.5%;line-gap-override:0%}
+@font-face{font-family:"Title stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:91.6%;ascent-override:102%;descent-override:23.5%;line-gap-override:0%}
 :root {
   --bar-h: 56px; /* this site's bar has no rule under it */
-  --font: "Libre Franklin", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Gloock", "Iowan Old Style", Georgia, serif;
+  --font: "Libre Franklin", "Text stand-in", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Gloock", "Title stand-in", "Iowan Old Style", Georgia, serif;
   --w-serif: 600;
   --w-label: 600;
   --land-washington: #cfdcff;
