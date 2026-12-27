@@ -1,0 +1,43 @@
+# Each night, every app's live front page in Safari on an iPhone simulator, with a picture of each (scripts/ios-safari.mjs).
+# A red run means a page is broken on an iPhone; it blocks nothing. Free on a public repo. Also runs when the check itself changes.
+name: iPhone Safari
+
+on:
+  schedule:
+    - cron: '47 7 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/ios-safari.mjs
+      - .github/workflows/ios-safari.yml
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Start an iPhone simulator and Safari's driver
+        run: |
+          id=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))] | last | .udid')
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id" -b
+          sudo safaridriver --enable
+          nohup safaridriver -p 4444 >"$RUNNER_TEMP/safaridriver.log" 2>&1 &
+          for i in $(seq 1 30); do curl -s http://127.0.0.1:4444/status >/dev/null && break; sleep 2; done
+      - name: Open every front page
+        run: node scripts/ios-safari.mjs --out "$RUNNER_TEMP/ios"
+      - name: Keep the pictures
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-safari
+          path: ${{ runner.temp }}/ios
+          retention-days: 14
+          if-no-files-found: ignore
