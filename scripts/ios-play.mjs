@@ -39,6 +39,14 @@ export function verdict(after) {
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
+const actions = (at, pointerType, el) => call('POST', `${at}/actions`, { actions: [{ type: 'pointer', id: pointerType, parameters: { pointerType }, actions: [
+  { type: 'pointerMove', duration: 0, origin: el, x: 0, y: 0 }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 80 }, { type: 'pointerUp', button: 0 }] }] });
+export const TAPS = {
+  'element click': (at, el) => call('POST', `${at}/element/${el[ELEMENT]}/click`, {}),
+  'touch action': (at, el) => actions(at, 'touch', el),
+  'mouse action': (at, el) => actions(at, 'mouse', el),
+};
+
 async function main(args) {
   const i = args.indexOf('--out');
   const out = path.resolve(i < 0 ? 'ios-play' : args.splice(i, 2)[1]);
@@ -59,24 +67,22 @@ async function main(args) {
           await wait(5000);
         }
         const { saved } = await run(VISIT);
-        const plain = await run(CONTROL);
-        await call('POST', `${at}/element/${plain[ELEMENT]}/click`, {});
-        await wait(2000);
-        const control = await run("const ok = window.__control; document.querySelector('#ios-control')?.remove(); return ok;");
-        console.log(`     control button clicked: ${control}`);
+        // Find a way of tapping that this simulator completes, on a button of our own, before blaming a game.
+        let tap = null;
+        for (const [name, way] of Object.entries(TAPS)) {
+          const plain = await run(CONTROL);
+          await way(at, plain);
+          await wait(2000);
+          if (await run("const ok = window.__control; document.querySelector('#ios-control')?.remove(); return ok;")) { tap = way; console.log(`     control button clicked by ${name}`); break; }
+        }
+        const control = !!tap;
+        if (!tap) console.log('     control button clicked: by no way of tapping');
         const button = await run(ARM);
         let why = 'no Play button on the home screen';
         if (button) {
-          await call('POST', `${at}/element/${button[ELEMENT]}/click`, {});
+          await (tap || TAPS['element click'])(at, button);
           await wait(7000); // the safety net acts at 3.5 s
-          let after = await run(AFTER);
-          // WebDriver's element click can go nowhere on a simulator; a touch at the button's place is the other way in.
-          if (!after.reloaded && !after.heard.length) {
-            await call('POST', `${at}/actions`, { actions: [{ type: 'pointer', id: 'finger', parameters: { pointerType: 'touch' }, actions: [
-              { type: 'pointerMove', duration: 0, origin: button, x: 0, y: 0 }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 80 }, { type: 'pointerUp', button: 0 }] }] });
-            await wait(7000);
-            after = await run(AFTER);
-          }
+          const after = await run(AFTER);
           console.log(`     heard: ${after.heard.join(', ') || 'nothing'}`);
           why = verdict({ ...after, control });
           // Does the game move when the click arrives without a finger? Tells a dead handler from a lost tap.
