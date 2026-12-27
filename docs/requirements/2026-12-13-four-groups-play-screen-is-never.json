@@ -4,6 +4,6 @@
   "source": "owner ask 2026-12-13 (Four groups)",
   "scope": "all",
   "check": "games/four-groups/scripts/e2e-overflow.mjs",
-  "status": "enforced",
-  "note": ""
+  "status": "manual",
+  "note": "No workflow runs this check (2026-12-27)."
 }
