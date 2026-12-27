@@ -116,8 +116,8 @@ export function create({ opts = {}, level: n = 1, rand = rng(Date.now()), sfx = 
       k.moveTo(60, 0); k.lineTo(60, 96); k.lineTo(W - 60, 96); k.lineTo(W - 60, 0); k.moveTo(60, H); k.lineTo(60, H - 96); k.lineTo(W - 60, H - 96); k.lineTo(W - 60, H); k.stroke();
     });
     c.save(); fx.shift(c);
-    label(c, String(g.cpu), W / 2, H / 2 - 34, { size: 40, color: 'rgba(236,238,255,.5)', align: 'center' });
-    label(c, String(g.me), W / 2, H / 2 + 37, { size: 40, color: 'rgba(236,238,255,.5)', align: 'center' });
+    if (!g.still) label(c, String(g.cpu), W / 2, H / 2 - 34, { size: 40, color: 'rgba(236,238,255,.5)', align: 'center' });
+    if (!g.still) label(c, String(g.me), W / 2, H / 2 + 37, { size: 40, color: 'rgba(236,238,255,.5)', align: 'center' });
     if (post) block(c, post.x, post.y - 1, post.w, 13, PAL.iron, { r: 5 });
     block(c, cpu.x - PW / 2, PY_CPU - 2, PW, 13, PAL.clay, { r: 6 });
     block(c, me.x - PW / 2, PY_ME, PW, 13, PAL.barley, { r: 6 });
