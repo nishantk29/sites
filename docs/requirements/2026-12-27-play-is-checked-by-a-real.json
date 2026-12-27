@@ -4,5 +4,5 @@
   "scope": "all",
   "check": null,
   "status": "gap",
-  "note": "The iPhone simulator on a Mac runner could not complete a tap (element click, touch and mouse actions all failed on a plain button, 2026-12-27), so Apple's XCUITest, tapping Safari from outside the page, got no click from the same plain button either (one try, cause not known). Only a person with an iPhone can check this."
+  "note": "The iPhone simulator on a Mac runner could not complete a tap (element click, touch and mouse actions all failed on a plain button, 2026-12-27). Apple's XCUITest, tapping Safari from outside the page, got no click from the same plain button either (one try, cause not known). Only a person with an iPhone can check this."
 }
