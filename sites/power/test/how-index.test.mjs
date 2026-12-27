@@ -170,3 +170,10 @@ test('the footer is one quiet row: no picture strip, no large sign-off, no extra
   assert.ok(!/nk-foot__made\{[^}]*fs-display/.test(css), 'the sign-off is large again');
   for (const f of walk('.').filter((x) => x.endsWith('.html'))) assert.ok(!/class="pw-end"/.test(read(f)), `${f} has an extra footer row`);
 });
+
+test('a machine page takes its colour again once the stylesheets are in, so Safari never leaves a grey box behind the picture', () => {
+  assert.match(fs.readFileSync(new URL('../tools/web/src/stage.js', import.meta.url), 'utf8'), /readyState !== 'complete'\) addEventListener\('load', \(\) => \{ theme\(\); resize\(\); \}/);
+  // and the built copy the pages load has it too
+  const dir = new URL('../public/3d/', import.meta.url);
+  assert.ok(fs.readdirSync(dir).some((f) => /readyState!=="complete"&&addEventListener\("load"/.test(fs.readFileSync(new URL(f, dir), 'utf8'))), 'run node tools/web/build.mjs');
+});

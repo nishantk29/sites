@@ -608,6 +608,8 @@ function start(m) {
 
   root.classList.add('is-live');
   pick(); theme(); resize();
+  // Safari can run this before the stylesheets are in, when the page's colour is not known yet: take it again once they are
+  if (document.readyState !== 'complete') addEventListener('load', () => { theme(); resize(); }, { once: true });
   // for the browser checks
   root.gt = { shot: () => name, hover: () => hover, pointed: () => pointed, yaw: () => yaw, coast: () => [vYaw, vPitch], quality: () => ({ ratio, ...lean }), shots: SHOTS, wake };
 }
