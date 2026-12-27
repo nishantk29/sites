@@ -81,7 +81,7 @@ test('home: one primary "Host", "Join", "Questions and answers", and a one-line 
   const app = rd('js/app.js');
   assert.match(app, /data-a="goHost">Host a game<\/button>/);
   assert.match(app, /data-a="goJoinStep">Join a game<\/button>/);
-  assert.match(app, /<span class="f-row__main">How to play<\/span>/);
+  assert.match(app, /<a class="f-btn f-btn--secondary" href="#\/rules">How to play<\/a>/);
   assert.match(app, /class="f-lede lede">A party game of quests and hidden traitors, played on phones\.</);
   assert.match(app, /class="f-text home-count">5 to 10 players</);
   const home = app.slice(app.indexOf('function home('), app.indexOf('function rulesPage('));
