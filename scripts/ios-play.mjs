@@ -15,12 +15,15 @@ const ELEMENT = 'element-6066-11e4-a52e-4f735466cecf';
 const ARM = `window.__errors = []; addEventListener('error', (e) => window.__errors.push(e.message));
   addEventListener('unhandledrejection', (e) => window.__errors.push(String(e.reason)));
   window.__before = document.querySelector('main')?.innerText || '';
+  window.__heard = []; for (const t of ['touchstart', 'pointerdown', 'click']) addEventListener(t, (e) => window.__heard.push(t + ' on ' + (e.target.innerText || e.target.tagName).trim().slice(0, 30)), true);
   return [...document.querySelectorAll('.f-home__actions button, .f-home__actions a')].find((e) => e.checkVisibility()) || null;`;
-const AFTER = `return { reloaded: window.__before === undefined, same: (document.querySelector('main')?.innerText || '') === window.__before,
+const AFTER = `return { heard: window.__heard || [], reloaded: window.__before === undefined, same: (document.querySelector('main')?.innerText || '') === window.__before,
   dialog: !!document.querySelector('dialog[open]'), stuck: !!document.querySelector('#gk-stuck'), errors: window.__errors || [] };`;
 const VISIT = `return { saved: !!navigator.serviceWorker?.controller, automation: navigator.webdriver };`;
 
 export function verdict(after) {
+  // No click in the page means the simulator never delivered the tap, which says nothing about the game.
+  if (!after.reloaded && !after.heard.length) return 'not tested: the tap never reached the page';
   if (after.stuck) return 'stuck: the game gave up and shows "Load again"';
   if (after.reloaded) return 'stuck: the page had to load itself again';
   if (after.same && !after.dialog) return 'stuck: nothing changed after Play';
@@ -55,7 +58,16 @@ async function main(args) {
         if (button) {
           await call('POST', `${at}/element/${button[ELEMENT]}/click`, {});
           await wait(7000); // the safety net acts at 3.5 s
-          why = verdict(await run(AFTER));
+          let after = await run(AFTER);
+          // WebDriver's element click can go nowhere on a simulator; a touch at the button's place is the other way in.
+          if (!after.reloaded && !after.heard.length) {
+            await call('POST', `${at}/actions`, { actions: [{ type: 'pointer', id: 'finger', parameters: { pointerType: 'touch' }, actions: [
+              { type: 'pointerMove', duration: 0, origin: button, x: 0, y: 0 }, { type: 'pointerDown', button: 0 }, { type: 'pause', duration: 80 }, { type: 'pointerUp', button: 0 }] }] });
+            await wait(7000);
+            after = await run(AFTER);
+          }
+          console.log(`     heard: ${after.heard.join(', ') || 'nothing'}`);
+          why = verdict(after);
         }
         fs.writeFileSync(path.join(out, `${game}-${visit.replace(' ', '-')}.png`), Buffer.from(await call('GET', `${at}/screenshot`), 'base64'));
         const note = visit === 'return visit' && !saved ? ' (no saved copy was in place, so the return visit is not proven)' : '';
