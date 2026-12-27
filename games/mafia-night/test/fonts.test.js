@@ -12,8 +12,8 @@ test('the web UI has no Mafia Deco or Limelight face: no @font-face for it, no d
   assert.doesNotMatch(css('index.html'), /mafia-deco|Mafia Deco/);
 });
 test('titles are Federo over the kit Rubik; Mafia adds only its title face', () => {
-  assert.match(css('styles.css'), /:root\{[^}]*--f-display-font:"Federo","Rubik",system-ui,sans-serif/);
-  assert.deepEqual([...css('styles.css').matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Federo']);
+  assert.match(css('styles.css'), /:root\{[^}]*--f-display-font:"Federo","Title stand-in","Rubik",system-ui,sans-serif/);
+  assert.deepEqual([...css('styles.css').matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Federo', 'Title stand-in']);
   for (const f of ['redesign.css', 'setup.css', 'story.css', 'print.css']) assert.doesNotMatch(css(f), /@font-face/, `${f} declares its own font`);
 });
 test('the printed card guide uses the kit font too: no Mafia Deco, no Alegreya', () => {

@@ -6,7 +6,7 @@
 :root{
   --f-accent:#3CC8E6;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Abril Fatface","Rubik",system-ui,sans-serif;
+  --f-display-font:"Abril Fatface","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#E7F8FB;
   --f-ink:#07333C;
   --f-line:#07333C;
@@ -264,4 +264,5 @@ html[data-fx="off"] .ll-drive{transition:none}
 body.f-std{--f-band:#154751}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Abril Fatface";src:url("/fonts/abril-fatface.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Abril Fatface";src:url("/fonts/abril-fatface.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:93.6%;ascent-override:113.2%;descent-override:31%;line-gap-override:0%}

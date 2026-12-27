@@ -3,7 +3,7 @@
 :root{
   --f-accent:#1FA6B8;
   --f-on-accent:#111113;
-  --f-display-font:"Fondamento","Rubik",system-ui,sans-serif;
+  --f-display-font:"Fondamento","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#E8F6F6;
   --f-ink:#06323B;
   color-scheme:light;
@@ -224,4 +224,5 @@ button.sl-take::after{content:"";position:absolute;inset:-4px}
 @keyframes sl-flow{from{transform:translateX(30%);opacity:.3}to{transform:none}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Fondamento";src:url("/fonts/fondamento.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Fondamento";src:url("/fonts/fondamento.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:89%;ascent-override:112.9%;descent-override:42.7%;line-gap-override:0%}

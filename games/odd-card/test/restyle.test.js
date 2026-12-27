@@ -44,12 +44,12 @@ test('titles are Ribeye and text is the kit Rubik; Geist is gone from the game',
     assert.doesNotMatch(readFileSync(f, 'utf8'), /geist/i, f.replace(PUB, ''));
   }
   const root = vars(rootBlock(CSS));
-  assert.equal(root['--f-display-font'], '"Ribeye","Rubik",system-ui,sans-serif');
+  assert.equal(root['--f-display-font'], '"Ribeye","Title stand-in","Rubik",system-ui,sans-serif');
   assert.equal(root['--f-ui-font'], undefined, 'the kit sets the UI font; the game names the display face only');
   assert.match(read('family.css'), /@font-face\{font-family:"Rubik";src:url\("\/fonts\/rubik-var\.woff2"\)/);
   // No font preload: WebKit (Safari, iPhones) sometimes never fires load on a page that has one when it is opened again at its own address (PR 412). Do not put it back.
   assert.doesNotMatch(read('index.html'), /<link[^>]+rel="preload"[^>]*as="font"/);
-  assert.deepEqual([...CSS.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Ribeye'], 'the kit owns Rubik; the game adds its title face only');
+  assert.deepEqual([...CSS.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Ribeye', 'Title stand-in'], 'the kit owns Rubik; the game adds its title face only');
 });
 
 test('the kit is linked first, and the game sets exactly the five per-site hooks on :root', () => {

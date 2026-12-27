@@ -4,7 +4,7 @@
 :root{
   --f-accent:#FFC20E;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Stardos Stencil","Rubik",system-ui,sans-serif;
+  --f-display-font:"Stardos Stencil","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#EDEFF5;
   --f-ink:#151A2E;
   --f-line:#151A2E;
@@ -161,7 +161,8 @@ button.ro-car{cursor:pointer;touch-action:manipulation}
 html[data-fx="off"] *{animation:none!important;transition:none!important}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Stardos Stencil";src:url("/fonts/stardos-stencil.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Stardos Stencil";src:url("/fonts/stardos-stencil.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:96.9%;ascent-override:100.6%;descent-override:41.8%;line-gap-override:0%}
 
 /* The front page on a phone: the train is long and low, so its picture gets the page's width and only the height it fills. */
 @media (max-width:40rem) and (orientation:portrait){

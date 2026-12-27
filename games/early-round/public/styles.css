@@ -3,7 +3,7 @@
 :root{
   --f-accent:#E2643C;
   --f-on-accent:#17121F;
-  --f-display-font:"Paytone One","Rubik",system-ui,sans-serif;
+  --f-display-font:"Paytone One","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#ECECF4;
   --f-ink:#1C2040;
   color-scheme:light;
@@ -185,4 +185,5 @@ html:has(.er-play){overflow:hidden;overscroll-behavior:none}
 @media (prefers-reduced-motion:reduce){.er-title,.er-sign,.er-stop img,.er-switch i,.er-switch i::after{transition:none}.er-stop:not(:disabled):hover img{transform:none}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Paytone One";src:url("/fonts/paytone-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Paytone One";src:url("/fonts/paytone-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:104.2%;ascent-override:107%;descent-override:27.3%;line-gap-override:0%}

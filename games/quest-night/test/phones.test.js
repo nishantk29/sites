@@ -135,7 +135,7 @@ test('every startViewTransition use handles aborted transitions and still paints
 });
 
 test('theme display font is Medievalsharp over the kit Rubik, which is preloaded', () => {
-  assert.match(read('styles.css'), /--f-display-font:"Medievalsharp","Rubik",system-ui,sans-serif/);
+  assert.match(read('styles.css'), /--f-display-font:"Medievalsharp","Title stand-in","Rubik",system-ui,sans-serif/);
   assert.match(read('family.css'), /--f-ui-font:"Rubik"/);
   assert.match(read('family.css'), /@font-face\{font-family:"Rubik";src:url\("\/fonts\/rubik-var\.woff2"\)/);
   assert.match(read('index.html'), /rel="preload" href="\/fonts\/rubik-var\.woff2"/);

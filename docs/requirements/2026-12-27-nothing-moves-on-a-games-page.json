@@ -1,0 +1,8 @@
+{
+  "rule": "Nothing moves on a game's page when its fonts arrive: text waits for its font, and a stand-in of the same width holds its place",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/font-standin.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

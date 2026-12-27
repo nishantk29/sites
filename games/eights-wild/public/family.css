@@ -6,18 +6,21 @@
    Source of truth: packages/game-kit/family.css. Run `npm run sync-kit` to copy it into each game. Never edit a copy.
    The UI font is Rubik (fonts/rubik-var.woff2, SIL OFL). A site may set --f-display-font to its own face.
    ====================================================================================== */
-@font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Rubik";src:url("/fonts/rubik-var.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:block}
+/* Arial stretched to Rubik's width and height (scripts/font-standin.mjs): it holds the text's place, unseen, until Rubik is here, so nothing moves. */
+@font-face{font-family:"Text stand-in";font-weight:300 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:104%;ascent-override:89.9%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:"Text stand-in";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:103.3%;ascent-override:90.5%;descent-override:24.2%;line-gap-override:0%}
 
 :root{
   /* per-site hooks (override in the site's own CSS) */
   --f-accent:#E0AE52;            /* the one primary action colour */
-  --f-display-font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display-font:"Rubik","Text stand-in",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-bg:#0B0B0D;
   --f-ink:#F1E6D2;
   --f-on-accent:#1B1410;
   --f-danger:#F26B66;
   --f-line:rgba(255,255,255,.36);
-  --f-ui-font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ui-font:"Rubik","Text stand-in",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono-font:var(--f-ui-font);
 
   /* the standard look (docs/design-standard.md): 2px ink outlines, 5px hard shadows, 4px corners, no gradients.
@@ -156,6 +159,8 @@
 .f-btn-row{display:flex;flex-wrap:wrap;gap:var(--f-s2);container-type:inline-size}
 .f-btn-row > .f-btn{flex:1 1 auto}
 @container (max-width:30rem){.f-btn-row > .f-btn{flex-basis:100%}}
+/* a button with a row to itself wraps a long label (a translation, large text) instead of running off a phone */
+:is(.f-btn-row,.f-home__action) > .f-btn,.f-textpage .f-btn{white-space:normal;padding-block:var(--f-s2)}
 
 /* ---- header: one bar for every game, as on Last Letter. It sits full width, lines its contents up with the
    76rem frame on a laptop, keeps the safe-area insets on a phone and has a 2px ink rule underneath (no radius).

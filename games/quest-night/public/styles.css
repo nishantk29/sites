@@ -8,7 +8,7 @@
 :root{
   --f-accent:#E0AE52;
   --f-on-accent:#1B1410;
-  --f-display-font:"Medievalsharp","Rubik",system-ui,sans-serif;
+  --f-display-font:"Medievalsharp","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#17317E;
   --f-ink:#FFFFFF;
   color-scheme:dark;
@@ -573,4 +573,5 @@ body.f-std{--f-band:#17317E}
   .stage>.sticky-act>button{min-width:0;white-space:normal}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Medievalsharp";src:url("/fonts/medievalsharp.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Medievalsharp";src:url("/fonts/medievalsharp.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:94.8%;ascent-override:91.2%;descent-override:27.9%;line-gap-override:0%}
