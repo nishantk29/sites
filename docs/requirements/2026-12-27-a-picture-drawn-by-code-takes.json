@@ -1,0 +1,8 @@
+{
+  "rule": "A picture drawn by code takes its page's colours again once the stylesheets are in, so Safari never leaves a grey box behind it.",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "sites/power/test/how-index.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
