@@ -8,10 +8,19 @@
 @font-face { font-family: "Old Standard TT"; src: url("/fonts/old-standard-tt-700.woff2") format("woff2"); font-weight: 400 900; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-400.woff2") format("woff2"); font-weight: 400; font-display: block; }
 @font-face { font-family: "Figtree"; src: url("/fonts/figtree-700.woff2") format("woff2"); font-weight: 700 900; font-display: block; }
+/* Until a font arrives its words take the same room in Arial, so nothing moves (scripts/font-standin.mjs prints these). */
+@font-face{font-family:"Text stand-in";font-weight:400;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:100.4%;ascent-override:94.7%;descent-override:24.9%;line-gap-override:0%}
+@font-face{font-family:"Text stand-in";font-weight:700 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:96.4%;ascent-override:98.6%;descent-override:25.9%;line-gap-override:0%}
+@font-face{font-family:"Limelight stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:108.6%;ascent-override:83.8%;descent-override:28.1%;line-gap-override:0%}
+@font-face{font-family:"Abril stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:95.8%;ascent-override:110.7%;descent-override:30.3%;line-gap-override:0%}
+@font-face{font-family:"Alfa stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:112.8%;ascent-override:91.8%;descent-override:29.7%;line-gap-override:0%}
+@font-face{font-family:"Yeseva stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:105.5%;ascent-override:86.8%;descent-override:22.8%;line-gap-override:0%}
+@font-face{font-family:"Arvo stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:106.6%;ascent-override:90%;descent-override:23%;line-gap-override:0%}
+@font-face{font-family:"Old Standard stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:95.3%;ascent-override:79.7%;descent-override:25.2%;line-gap-override:0%}
 
 :root {
-  --font: "Figtree", system-ui, sans-serif;
-  --font-display: "Limelight", Georgia, serif;
+  --font: "Figtree", "Text stand-in", system-ui, sans-serif;
+  --font-display: "Limelight", "Limelight stand-in", Georgia, serif;
   --bg: #f7f4ef; --surface: #ffffff; --bg-alt: #ece7df; --ink: #1d1416; --ink-2: #3d3033; --ink-3: #5a4c4f; --hairline: #1d1416;
   --accent: #b3111f; --accent-ink: #ffffff; --link: #9c0f1b;
   --red: #b3111f; --on-red: #ffffff; --gold: #c59a45; --sky: #2b1a3a; --stone: #f2ebdd; --stone-shade: #c9bda6; --glass-pane: #23414a; --grass: #2e7d43; --mark-europe: #2e7d43; --grass-2: #276d3a;
@@ -144,7 +153,7 @@ caption { text-wrap: balance; }
 
 /* Chelsea: Stamford Bridge in 1905. Royal blue, a brick stand, the cinder track, an Edwardian poster face. */
 .club-chelsea {
-  --font-display: "Abril Fatface", Georgia, serif;
+  --font-display: "Abril Fatface", "Abril stand-in", Georgia, serif;
   --accent: #0b3d91; --accent-ink: #ffffff; --link: #0b3d91; --red: #0b3d91; --on-red: #ffffff;
   --sky: #a9cbe6; --bank: #4d6b3c; --wall: #8c4a32; --roof: #24324f; --roof-2: #35476b; --post: #efe6d2; --track: #a8603c; --grass: #2e7d43; --grass-2: #276d3a;
 }
@@ -162,7 +171,7 @@ caption { text-wrap: balance; }
 
 /* Liverpool: the Kop in 1928. Deep crimson, a grey Mersey sky, a slate roof, a ship's mast, heavy painted slab letters. */
 .club-liverpool {
-  --font-display: "Alfa Slab One", Georgia, serif;
+  --font-display: "Alfa Slab One", "Alfa stand-in", Georgia, serif;
   --accent: #7d0c22; --accent-ink: #ffffff; --link: #7d0c22; --red: #7d0c22; --on-red: #ffffff;
   --cloud: #c3ced1; --slate: #3c4650; --shade: #241c22; --brick: #8a4430; --iron: #efe9dc; --spar: #6b4a2b; --scarf: #c8102e; --turf: #2e7d43; --turf-2: #276d3a;
 }
@@ -180,7 +189,7 @@ caption { text-wrap: balance; }
 
 /* Manchester City: Maine Road in the rain. Sky blue with navy words, red brick, a curved roof, a 1920s face. */
 .club-city {
-  --font-display: "Yeseva One", Georgia, serif;
+  --font-display: "Yeseva One", "Yeseva stand-in", Georgia, serif;
   --accent: #0b4a75; --accent-ink: #ffffff; --link: #0b4a75; --red: #8cc6ee; --on-red: #0b1f33;
   --drizzle: #b9cdd9; --lid: #3f5566; --brow: #2c3e4d; --deep: #1f2b36; --brickwork: #8f4a35; --trim: #efeae0; --sash: #6cb4e4; --lawn: #2e7d43; --lawn-2: #276d3a;
 }
@@ -198,7 +207,7 @@ caption { text-wrap: balance; }
 
 /* Manchester United: Old Trafford beside the railway, in Newton Heath's green and gold, with a slab face. */
 .club-united {
-  --font-display: "Arvo", Georgia, serif;
+  --font-display: "Arvo", "Arvo stand-in", Georgia, serif;
   --accent: #14532d; --accent-ink: #ffffff; --link: #14532d; --red: #14532d; --on-red: #ffd766;
   --haze: #e9dcb4; --tile: #7c2d22; --ridge: #a23b2b; --dark: #2a1d1a; --brick-ot: #9c4a32; --cream: #efe6d2; --engine: #1f2a24; --brass: #c59a45; --smoke: #fbf7ea; --turf-ot: #2e7d43; --turf-ot2: #276d3a;
 }
@@ -217,7 +226,7 @@ caption { text-wrap: balance; }
 
 /* Tottenham: White Hart Lane at dusk, navy and white, a gas lamp and a turn-of-the-century face. */
 .club-tottenham {
-  --font-display: "Old Standard TT", Georgia, serif;
+  --font-display: "Old Standard TT", "Old Standard stand-in", Georgia, serif;
   --accent: #132257; --accent-ink: #ffffff; --link: #132257; --red: #132257; --on-red: #ffffff;
   --dusk: #c5d2ec; --slates: #2b3560; --under: #141a33; --stone: #e7e9f0; --plaster: #f6f4ee; --timber: #1b1d26; --pane: #ffd98a; --pitch: #2e7d43; --pitch-2: #276d3a;
 }
