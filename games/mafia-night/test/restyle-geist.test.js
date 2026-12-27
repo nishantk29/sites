@@ -22,7 +22,7 @@ test('interface text is Rubik: no Geist font is loaded, preloaded or cached', ()
 test('the UI font variable resolves to Rubik, and titles use Federo', () => {
   // design standard: the kit owns the font; Mafia only points its display token at the kit UI font
   assert.match(read('public/family.css'), /--f-ui-font:"Rubik"/);
-  assert.match(stripComments(read('public/styles.css')), /--f-display-font:"Federo","Rubik",system-ui,sans-serif/);
+  assert.match(stripComments(read('public/styles.css')), /--f-display-font:"Federo","Title stand-in","Rubik",system-ui,sans-serif/);
   for (const f of ['styles.css', 'redesign.css']) assert.doesNotMatch(stripComments(read(`public/${f}`)), /--font-ui|--font-display/, f);
 });
 

@@ -3,7 +3,7 @@
 :root{
   --f-accent:#FF6B4A;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Bowlby One","Rubik",system-ui,sans-serif;
+  --f-display-font:"Bowlby One","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#FCEAE6;
   --f-ink:#3C1107;
   color-scheme:light;
@@ -322,7 +322,8 @@ main :is(p, li) { text-wrap: pretty; }
 @media (max-height:44rem) and (max-width:699px){.pd-curtain .pd-street--lead{max-height:18svh;overflow:hidden}.screen.pd-curtain{gap:var(--f-s2)}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Bowlby One";src:url("/fonts/bowlby-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Bowlby One";src:url("/fonts/bowlby-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:127.3%;ascent-override:87.2%;descent-override:35.7%;line-gap-override:0%}
 /* The smallest phone, held upright: less air above the hand, so both rows of cards clear the bar at the foot. */
 @media (max-height:36rem) and (max-width:699px) and (orientation:portrait){
   .screen.pd-table{padding-top:0}

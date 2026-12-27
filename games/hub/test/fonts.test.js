@@ -24,13 +24,13 @@ test('every numeric font-weight in the CSS sits inside the declared range', () =
 });
 test('font stacks: Rubik first (or inherit / a token), no Arial, Helvetica, serif, monospace or display faces', () => {
   for (const [name, raw] of everyCss()) {
-    const src = raw.replace(/@font-face\{font-family:"Unbounded"[^}]*\}/, '').replace(/--f-display-font:[^;]*;/, ''); // family.css's own default display face (Limelight) is overridden by the hub; every other mention is banned
+    const src = raw.replace(/@font-face\{font-family:"(?:Title|Text) stand-in"[^}]*\}/g, '').replace(/@font-face\{font-family:"Unbounded"[^}]*\}/, '').replace(/--f-display-font:[^;]*;/, ''); // family.css's own default display face (Limelight) is overridden by the hub; every other mention is banned
     assert.doesNotMatch(src, /\b(Arial|Helvetica|Times|Georgia|Courier|Verdana|Tahoma|Limelight|Cinzel|Alegreya)\b/i, name);
     assert.doesNotMatch(src, /[^-\w]serif\b|monospace/, name + ' has a bare serif/monospace');
     for (const m of src.matchAll(/font-family:\s*([^;}]+)/g)) {
       const v = m[1].trim();
       assert.match(v, /^("Rubik"|var\(--f-[a-z-]+\)|inherit)/, `${name}: font-family ${v}`);
-      for (const part of v.split(',').map((x) => x.trim().replace(/^"|"$/g, ''))) assert.match(part, /^(Rubik|system-ui|-apple-system|Segoe UI|sans-serif|inherit|var\(--f-[a-z-]+\))$/, `${name}: ${part}`);
+      for (const part of v.split(',').map((x) => x.trim().replace(/^"|"$/g, ''))) assert.match(part, /^(Rubik|Text stand-in|system-ui|-apple-system|Segoe UI|sans-serif|inherit|var\(--f-[a-z-]+\))$/, `${name}: ${part}`);
     }
   }
 });
@@ -50,7 +50,7 @@ test('html sets Rubik via the family UI font token and turns font synthesis off'
   assert.match(rd('public/family.css'), /--f-ui-font:"Rubik"/);
 });
 test('the hub display font is Unbounded (the family display-font hook points at it)', () => {
-  assert.match(css('public/styles.css'), /--f-display-font:"Unbounded","Rubik"/);
+  assert.match(css('public/styles.css'), /--f-display-font:"Unbounded","Title stand-in","Rubik"/);
 });
 test('SVG art text, if any, names Rubik first', () => {
   const src = rd('public/games.js') + rd('public/app.js') + rd('public/index.html');

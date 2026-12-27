@@ -3,7 +3,7 @@
 :root{
   --f-accent:#E4603A;
   --f-on-accent:#17120F;
-  --f-display-font:"Exo 2","Rubik",system-ui,sans-serif;
+  --f-display-font:"Exo 2","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#E9EEF3;
   --f-ink:#1A2436;
   color-scheme:light;
@@ -108,4 +108,5 @@ html:has(.oh-play){overflow:hidden;overscroll-behavior:none}
 @media (prefers-reduced-motion:reduce){.oh-title,.oh-sign,.oh-gain,.oh-stop img,.oh-switch i,.oh-switch i::after{transition:none}.oh-stop:not(:disabled):hover img{transform:none}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Exo 2";src:url("/fonts/exo-2.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Exo 2";src:url("/fonts/exo-2.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:98.7%;ascent-override:101.4%;descent-override:20.3%;line-gap-override:0%}
