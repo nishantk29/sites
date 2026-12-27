@@ -194,6 +194,43 @@ function measure({ phone }) {
   return found;
 }
 
+// Every button's words written twice over, as a long translation would be: it must still fit. Restored afterwards.
+function longLabels() {
+  const vw = document.documentElement.clientWidth;
+  const found = [], changed = [];
+  const controls = [...document.querySelectorAll('button, summary, [role=button], a[class*="btn"], a[class*="button"]')]
+    .filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 2 && e.innerText.trim() && !e.closest('svg'));
+  const before = document.documentElement.scrollWidth;
+  const names = controls.map((e) => `${e.tagName.toLowerCase()} "${e.innerText.trim().replace(/\s+/g, ' ').slice(0, 40)}"`);
+  for (const el of controls) {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.textContent.trim()) { changed.push([n, n.textContent]); n.textContent = `${n.textContent.trim()} ${n.textContent.trim()}`; }
+  }
+  controls.forEach((el, i) => {
+    const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+    let boxed = false;
+    for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).overflowX !== 'visible') boxed = true;
+    if (!boxed && r.right > vw + 1) found.push(['long label', `${names[i]} runs off the screen`]);
+    else if (/hidden|clip/.test(s.overflowX) && el.scrollWidth > el.clientWidth + 1) found.push(['long label', `${names[i]} is cut off`]);
+    else if (el.scrollWidth > el.clientWidth + 2 && s.display !== 'inline') found.push(['long label', `${names[i]} spills out of its button`]);
+  });
+  if (document.documentElement.scrollWidth > Math.max(before, vw) + 1) found.push(['long label', 'the page scrolls sideways']);
+  for (const [n, text] of changed) n.textContent = text;
+  return found;
+}
+
+// How far the page jumped when its own fonts arrived: the layout shifts Chromium recorded around that moment.
+async function fontShift() {
+  const fonts = performance.getEntriesByType('resource').filter((e) => /\.(woff2?|ttf|otf)(\?|$)/.test(e.name));
+  if (!fonts.length) return 0;
+  const shifts = await new Promise((done) => {
+    const seen = [];
+    new PerformanceObserver((list) => seen.push(...list.getEntries())).observe({ type: 'layout-shift', buffered: true });
+    setTimeout(() => done(seen), 100);
+  });
+  return shifts.filter((s) => fonts.some((f) => s.startTime >= f.responseEnd - 20 && s.startTime <= f.responseEnd + 300)).reduce((sum, s) => sum + s.value, 0);
+}
+
 // The tallest band of the screen, as a share of its height, with no words, picture or control in it.
 function blank() {
   const spans = [];
@@ -246,6 +283,8 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
   const ctx = await browsers[engine].newContext({ viewport: { width: z.width, height: z.height }, colorScheme: scheme, hasTouch: z.phone, deviceScaleFactor: z.scale || 1, serviceWorkers: 'block', ...(z.phone && engine === 'webkit' ? { isMobile: true } : {}) });
   if (noLive) await ctx.route((u) => u.pathname.startsWith('/api/') || !/^(localhost|127\.0\.0\.1)$/.test(u.hostname), (r) => r.abort());
   if (engine === 'webkit' && url.startsWith('http:')) await ctx.route('**/*', allowHttp);
+  // A font that arrives late, as on a phone's connection, so a page that jumps when it lands is seen to.
+  if (engine === 'chromium' && z.phone) await ctx.route(/\.(woff2?|ttf|otf)(\?|$)/, async (r) => { await new Promise((done) => setTimeout(done, 700)); await r.fallback().catch(() => {}); });
   const page = await ctx.newPage();
   // Every other check measures the styled page, so a page that lost a stylesheet of its own must say so.
   const noStyle = (req) => { if (req.resourceType() === 'stylesheet' && new URL(req.url()).hostname === new URL(url).hostname) add(url, 'stylesheet did not load', new URL(req.url()).pathname, where); };
@@ -270,6 +309,10 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
     const full = `${id}--full.jpg`;
     await page.screenshot({ path: path.join(out, full), type: 'jpeg', quality: 60, fullPage: true, ...(tall > 16000 ? { clip: { x: 0, y: 0, width: z.width, height: 16000 } } : {}) });
     for (const [kind, what] of await page.evaluate(measure, { phone: z.phone })) add(url, kind, what, where);
+    if (z.phone) {
+      if (engine === 'chromium' && await page.evaluate(fontShift) > 0.05) add(url, 'text moves when a font loads', 'the page jumps as its font arrives', where);
+      for (const [kind, what] of await page.evaluate(longLabels)) add(url, kind, what, where);
+    }
     if (size === 'se') { // a phone with its text set large must still not scroll sideways
       const style = await page.addStyleTag({ content: 'html { font-size: 150% !important }' });
       await page.waitForTimeout(300);
