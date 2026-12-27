@@ -16,7 +16,8 @@ permissions:
 
 jobs:
   iphone:
-    runs-on: macos-latest
+    # The Intel runner: jobs for the arm64 ones (macos-latest) were twice never picked up for lack of capacity.
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
