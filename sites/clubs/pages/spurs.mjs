@@ -25,10 +25,10 @@ ${moment('1913', 'The move', `<p>Until then the two were on opposite sides of Lo
 <p>When football restarted after the First World War, the First Division grew from 20 clubs to 22. Chelsea, who had finished in the bottom two, were let stay. Tottenham had finished bottom and hoped for the same. Instead the other clubs voted on the last place: Arsenal 18, Tottenham 8, Barnsley 5, Wolves 4, others 6. Arsenal had finished sixth in the Second Division.</p>
 <div class="sides"><div><h3>The case against</h3><p>Barnsley finished third and Spurs were already in the top division. Norris lobbied hard, and was banned from football in 1927 over money matters. A local Tottenham paper called the result a gross injustice.</p></div>
 <div><h3>The case for</h3><p>Arsenal argued long service: they had been in the League since 1893, years before Spurs. No bribe has ever been shown, and no newspaper of the day reported one. The famous speech for Arsenal by the League's president appears in accounts written decades later, not in the reports from 1919.</p></div></div>
-<p>Spurs won the Second Division the next season and came straight back up. They have not forgiven it.</p></div></section>
+<p>Spurs won the Second Division the next season and came straight back up.</p></div></section>
 ${moment('1971', 'Champions at their place', `<p>Ray Kennedy's late header won the game 1-0 at White Hart Lane, and with it Arsenal's first league title in 18 years.</p>`)}
 ${moment('1987 to 1993', 'Three semi-finals', `<p>1987, League Cup: level after two legs, so a third game was played. Spurs scored first in that one too, at White Hart Lane, and David Rocastle still won it for Arsenal.</p>
-<p>1991, FA Cup, the first semi-final played at Wembley: Spurs won 3-1, starting with a Paul Gascoigne free kick from a very long way out. That one is theirs.</p>
+<p>1991, FA Cup, the first semi-final played at Wembley: Spurs won 3-1, starting with a Paul Gascoigne free kick from a very long way out.</p>
 <p>1993, FA Cup, Wembley again: Tony Adams headed the only goal.</p>`)}
 ${moment('2001', 'Sol Campbell', `<p>Tottenham's captain let his contract run out and joined Arsenal for nothing. In his first season Arsenal did the Double. Some Spurs supporters still will not say his name.</p>`)}
 ${moment('2004 and 2006', 'Champions there again, then fourth', `<p>A 2-2 draw at White Hart Lane in April 2004 made the Invincibles champions, again on Tottenham's grass.</p>

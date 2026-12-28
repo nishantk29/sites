@@ -26,7 +26,7 @@ ${part('short', 'The short version', steps([
   ['The plan pays the doctor', 'If the plan refuses, you can appeal.'],
 ]))}
 
-${part('coverage', 'Who is covered, and by what', `<p class="hc-intro">The figure beside each kind is the share of people who had it at some point in 2025. Some people had two, so they add up to more than 100%. Open one to read more.</p>
+${part('coverage', 'Who is covered, and by what', `<p class="hc-intro">The figure beside each kind is the share of people who had it at some point in 2025. Some people had two, so they add up to more than 100%.</p>
 ${opens([
   ['Through a job', '<p>The usual way to be insured. In 2026 a family plan cost $28,303 a year on average, and workers paid $7,471 of it. A plan for one person averaged $9,804.</p><p>71% of covered workers are in self-funded plans. The employer pays the claims itself and hires an insurer to run the paperwork.</p>', '53.5%'],
   ['Medicare', '<p>Federal insurance from age 65, and for some younger people with disabilities or kidney failure. Its four parts are below. Private Medigap policies help with the costs that Parts A and B leave to you.</p><p>Medicare does not generally cover long-term help with daily living. Part A may cover up to 100 days of skilled care in a nursing home after a hospital stay.</p>', '20.1%'],
