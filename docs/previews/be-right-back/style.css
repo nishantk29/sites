@@ -185,7 +185,7 @@ footer { padding: 32px 16px calc(32px + env(safe-area-inset-bottom)); text-align
   #home .intro { grid-column: 1; align-self: end; }
   #home .dial { grid-column: 1; grid-row: 2; align-self: start; }
   #home .device { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-  #year .stage { grid-template-columns: 1fr 340px; column-gap: 56px; align-items: center; }
+  #year .stage { padding-block: 56px; }
   .month { grid-template-columns: 150px minmax(0, 1fr); column-gap: 24px; }
   .month > h3 { align-self: start; top: 72px; margin-top: 18px; }
 }

@@ -13,12 +13,20 @@ function showYear(year) {
   $('#dial').value = dialled;
   $('#dial-year').textContent = dialled;
   $('#dial-text').textContent = text.textContent.trim();
+  if (document.body.dataset.era !== String(eraOf(dialled))) {
+    const device = $('.device');
+    device.classList.remove('swap');
+    void device.offsetWidth;
+    device.classList.add('swap');
+  }
   document.body.dataset.era = eraOf(dialled);
 }
 $('#dial').addEventListener('input', (e) => showYear(Number(e.target.value)));
 $$('.step').forEach((b) => b.addEventListener('click', () => showYear(dialled + Number(b.dataset.step))));
 
 function route() {
+  // a link to a scene stays on the year page and just scrolls there
+  if (location.hash.startsWith('#s-')) return;
   const year = location.hash === '#2004';
   document.body.dataset.view = year ? 'year' : 'home';
   document.body.dataset.era = year ? 1 : eraOf(dialled);
@@ -51,43 +59,52 @@ const TUNES = [
 ];
 let audio = null;
 let notes = [];
+let muted = false;
+// Browsers only allow sound after a tap, so the context is made the first time one is wanted.
+function sound() {
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (muted || !Ctx) return null;
+  audio = audio || new Ctx();
+  audio.resume();
+  return audio;
+}
+function beep(freq, at = 0, length = 0.08, type = 'square', level = 0.05) {
+  const ctx = sound();
+  if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  const start = ctx.currentTime + at;
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.value = level;
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(start);
+  osc.stop(start + length);
+  notes.push(osc);
+}
 function stopTune() {
   notes.forEach((o) => o.stop());
   notes = [];
 }
 function playTune([, ms, tune]) {
   stopTune();
-  const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return false;
-  audio = audio || new Ctx();
-  audio.resume();
-  tune.forEach((note, i) => {
-    if (!note) return;
-    const osc = audio.createOscillator();
-    const gain = audio.createGain();
-    const start = audio.currentTime + (i * ms) / 1000;
-    osc.type = 'square';
-    osc.frequency.value = 440 * 2 ** ((note - 69) / 12);
-    gain.gain.value = 0.06;
-    osc.connect(gain).connect(audio.destination);
-    osc.start(start);
-    osc.stop(start + (ms / 1000) * 0.9);
-    notes.push(osc);
-  });
+  if (!sound()) return false;
+  tune.forEach((note, i) => { if (note) beep(440 * 2 ** ((note - 69) / 12), (i * ms) / 1000, (ms / 1000) * 0.9); });
   return true;
 }
 
 // The phone. Press a key again within a second to move to its next letter.
 const LETTERS = { 1: '.,?!1', 2: 'abc2', 3: 'def3', 4: 'ghi4', 5: 'jkl5', 6: 'mno6', 7: 'pqrs7', 8: 'tuv8', 9: 'wxyz9', 0: ' 0', '*': '*' };
-const phone = { screen: 'menu', text: '', presses: 0, last: null, turn: 0, timer: 0, upper: false, pick: 0, playing: -1 };
+const phone = { rings: 0, ringing: 0, screen: 'menu', text: '', presses: 0, last: null, turn: 0, timer: 0, upper: false, pick: 0, playing: -1 };
 const lcd = $('#lcd');
 const el = (tag, props = {}, ...children) => { const node = Object.assign(document.createElement(tag), props); node.append(...children); return node; };
 const item = (label, pressed, run) => { const b = el('button', { type: 'button', className: 'item', onclick: run }, label); b.setAttribute('aria-pressed', pressed); return b; };
-const softKeys = (left, right) => { $('#soft-left').textContent = left; $('#soft-right').textContent = right; };
+const softKeys = (left, right) => { $('#soft-left').style.visibility = left ? '' : 'hidden'; $('#soft-left').textContent = left; $('#soft-right').textContent = right; };
 
 function go(screen) {
   stopTune();
   clearTimeout(phone.timer);
+  clearInterval(phone.ringing);
   Object.assign(phone, { screen, last: null, playing: -1, pick: 0 });
   if (screen === 'text') Object.assign(phone, { text: '', presses: 0 });
   draw();
@@ -99,7 +116,7 @@ function draw() {
     lcd.replaceChildren(el('h2', {}, 'Menu'),
       item('1  Write a text', phone.pick === 0, () => go('text')),
       item('2  Ringtones', phone.pick === 1, () => go('tones')),
-      el('p', { className: 'meta' }, 'Tap a line, or press its number.'));
+      item('3  Missed call to Mum', phone.pick === 2, () => dial()));
   } else if (phone.screen === 'text') {
     softKeys('Send', phone.text ? 'Clear' : 'Back');
     lcd.replaceChildren(el('h2', {}, 'New message'), el('p', { className: 'typed' }, phone.text),
@@ -111,19 +128,68 @@ function draw() {
   } else if (phone.screen === 'sent') {
     softKeys('New', 'Back');
     lcd.replaceChildren(el('h2', {}, 'Message sent'),
-      el('p', {}, `${phone.presses} key presses for ${phone.text.length} characters. Now imagine paying for each message.`),
+      el('p', {}, `${phone.presses} key presses for ${phone.text.length} ${phone.text.length === 1 ? 'character' : 'characters'}. Now imagine paying for each message.`),
       el('p', { className: 'meta' }, 'Britain sent 26 billion texts in 2004.'));
+  } else if (phone.screen === 'call') {
+    softKeys('', 'Hang up');
+    lcd.replaceChildren(el('h2', {}, 'Calling Mum'), el('p', { className: 'rings' }, phone.rings === 1 ? '1 ring' : `${phone.rings} rings`),
+      el('p', { className: 'meta' }, 'Hang up after one or two. At four she answers, and you pay.'));
+  } else if (phone.screen === 'called') {
+    softKeys('Again', 'Back');
+    const answered = phone.rings >= 4;
+    const title = answered ? '“Hello? HELLO?”' : phone.rings ? 'Missed call sent' : 'Too quick';
+    const text = answered ? 'She answered. That’s coming out of your credit.' : phone.rings ? 'Mum sees your name and knows: you’re ready to be picked up. Cost: nothing.' : 'It never rang at her end. Let it ring once.';
+    lcd.replaceChildren(el('h2', {}, title), el('p', {}, text));
+  } else if (phone.screen === 'inbox') {
+    softKeys('Reply', 'Back');
+    lcd.replaceChildren(el('h2', {}, '1 new message'), el('p', { className: 'typed' }, 'k'), el('p', { className: 'meta' }, 'From Sam. All that typing, and you get “k”.'));
   } else {
     softKeys('Menu', 'Back');
     lcd.replaceChildren(el('h2', {}, 'Unbeaten'), el('p', {}, 'Played 38'), el('p', {}, 'Won 26'), el('p', {}, 'Drawn 12'), el('p', {}, 'Lost 0'), el('p', { className: 'meta' }, 'Still the only 38-game season like it.'));
   }
 }
+function dial() {
+  go('call');
+  phone.rings = 0;
+  draw();
+  phone.ringing = setInterval(() => {
+    phone.rings += 1;
+    beep(420, 0, 0.35, 'sine', 0.08);
+    beep(460, 0, 0.35, 'sine', 0.08);
+    if (phone.rings >= 4) hangUp(); else draw();
+  }, 1200);
+}
+function hangUp() {
+  clearInterval(phone.ringing);
+  phone.screen = 'called';
+  draw();
+}
+function send() {
+  phone.screen = 'sent';
+  draw();
+  const box = $('.phone');
+  box.append(el('i', { className: 'envelope' }));
+  beep(880); beep(1175, 0.12); beep(1568, 0.24);
+  setTimeout(() => box.querySelector('.envelope')?.remove(), 900);
+  // the reply lands a few seconds later, as long as you are still looking at the phone
+  phone.timer = setTimeout(() => {
+    if (phone.screen !== 'sent') return;
+    phone.screen = 'inbox';
+    draw();
+    box.classList.add('buzz');
+    navigator.vibrate?.(200);
+    [0, 0.15, 0.45, 0.6].forEach((t) => beep(1320, t));
+    setTimeout(() => box.classList.remove('buzz'), 800);
+  }, 3500);
+}
 function play(i) {
   phone.playing = playTune(TUNES[i]) ? i : -1;
   draw();
 }
+const TONE = { 1: 697, 2: 697, 3: 697, 4: 770, 5: 770, 6: 770, 7: 852, 8: 852, 9: 852, '*': 941, 0: 941, '#': 941 };
 function press(key) {
-  if (phone.screen === 'menu') { if (key === '1') go('text'); if (key === '2') go('tones'); return; }
+  beep(TONE[key], 0, 0.06, 'sine');
+  if (phone.screen === 'menu') { if (key === '1') go('text'); if (key === '2') go('tones'); if (key === '3') dial(); return; }
   if (phone.screen === 'tones') { if (TUNES[key - 1]) play(key - 1); return; }
   if (phone.screen !== 'text') return;
   if (key === '#') { phone.upper = !phone.upper; return; }
@@ -143,15 +209,19 @@ $('#flip').addEventListener('click', () => { $('.phone').dataset.open = 'true'; 
 $$('[data-key]').forEach((b) => b.addEventListener('click', () => press(b.dataset.key)));
 $('#soft-left').addEventListener('click', () => {
   if (phone.screen === 'menu') go(phone.pick ? 'tones' : 'text');
+  else if (phone.screen === 'call') return;
+  else if (phone.screen === 'called') dial();
+  else if (phone.screen === 'inbox') go('text');
   else if (phone.screen === 'text') {
     if (/arsenal|invincible/i.test(phone.text)) go('unbeaten');
-    else if (phone.text) { phone.screen = 'sent'; draw(); }
+    else if (phone.text) send();
   } else if (phone.screen === 'sent') go('text');
   else if (phone.screen === 'tones') { stopTune(); phone.playing = -1; draw(); }
   else go('menu');
 });
 $('#soft-right').addEventListener('click', () => {
   if (phone.screen === 'text' && phone.text) { phone.text = phone.text.slice(0, -1); phone.last = null; draw(); }
+  else if (phone.screen === 'call') hangUp();
   else if (phone.screen !== 'menu') go('menu');
   else { $('.phone').dataset.open = 'false'; $('#flip').focus(); }
 });

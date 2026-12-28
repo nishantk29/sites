@@ -1,5 +1,5 @@
 // Writes index.html from the facts below, so every line on the page sits beside its source.
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 const years = [
   [2000, 'The PlayStation 2 reaches the US and Europe. It plays DVDs too, so it was many homes’ first DVD player.', 'PlayStation', 'https://www.playstation.com/en-us/playstation-history/2000-ps2-psp'],
@@ -96,6 +96,19 @@ const timeline = months.map((name, i) => {
 
 const keys = [['1', '.,?'], ['2', 'abc'], ['3', 'def'], ['4', 'ghi'], ['5', 'jkl'], ['6', 'mno'], ['7', 'pqrs'], ['8', 'tuv'], ['9', 'wxyz'], ['*', ''], ['0', 'space'], ['#', 'ABC']];
 
+const phone = `    <div class="phone js" data-open="false">
+      <div class="lid">
+        <div class="lcd" id="lcd" aria-live="polite"></div>
+        <p class="cover" aria-hidden="true">12:00<span>Sat 1 May</span></p>
+      </div>
+      <button type="button" class="primary" id="flip">Open the phone</button>
+      <div class="pad">
+        <div class="soft"><button type="button" id="soft-left">Menu</button><button type="button" id="soft-right">Clear</button></div>
+        <div class="keys">${keys.map(([k, l]) => `<button type="button" data-key="${k}"><b>${k}</b><span>${l}</span></button>`).join('')}</div>
+      </div>
+    </div>`;
+const scenes = readFileSync(new URL('scenes.html', import.meta.url), 'utf8').replace('    PHONE', () => phone);
+
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -105,6 +118,7 @@ const html = `<!DOCTYPE html>
 <meta name="claude:search" content="A time capsule of the years 2000 to 2019. Drag through the years and the page changes with them, then open 2004 to type a text on a flip phone, play ringtones and read the year month by month.">
 <meta name="description" content="The years 2000 to 2019: what arrived, what people did with it and why it mattered.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="scenes.css">
 </head>
 <body data-view="home" data-era="0">
 <header class="bar">
@@ -156,22 +170,12 @@ const html = `<!DOCTYPE html>
 <main id="year">
   <div class="stage">
     <div class="intro">
-      <h1><span class="big">2004</span> The year your phone got thin and your life went online</h1>
-      <p>Open the phone and send a text the way it was done then: each number key holds a few letters.</p>
+      <h1><span class="big">2004</span> It’s Saturday, and the house is yours until seven</h1>
+      <p>Five things to do with your hands, then the year month by month.</p>
+      <p class="go js"><a class="primary" id="start" href="#s-ears">Start the afternoon</a><button type="button" class="secondary" id="sound" aria-pressed="true">Sound on</button></p>
     </div>
-    <div class="phone js" data-open="false">
-      <div class="lid">
-        <div class="lcd" id="lcd" aria-live="polite"></div>
-        <p class="cover" aria-hidden="true">12:00<span>Sat 1 May</span></p>
-      </div>
-      <button type="button" class="primary" id="flip">Open the phone</button>
-      <div class="pad">
-        <div class="soft"><button type="button" id="soft-left">Menu</button><button type="button" id="soft-right">Clear</button></div>
-        <div class="keys">${keys.map(([k, l]) => `<button type="button" data-key="${k}"><b>${k}</b><span>${l}</span></button>`).join('')}</div>
-      </div>
-    </div>
-    <noscript><p>The phone needs JavaScript. The year below reads without it.</p></noscript>
   </div>
+${scenes}
   <div class="months">
     <h2>2004, month by month</h2>
     <div class="filters js" role="group" aria-label="Show">${kinds.map(([k, l], i) => `<button type="button" data-filter="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>${timeline}
@@ -181,6 +185,7 @@ const html = `<!DOCTYPE html>
 
 <footer><p>Every entry links to where it came from.</p><p class="sign">Made by hatethespurs</p></footer>
 <script src="app.js"></script>
+<script src="scenes.js"></script>
 </body>
 </html>
 `;
