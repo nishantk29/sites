@@ -6,3 +6,11 @@ A first look at a time capsule of 2000 to 2019. Not deployed. Working name.
 Fonts: VT323, Michroma, Raleway, Asap and Instrument Serif, all under the SIL Open Font License (`fonts/`).
 
 Before going live: shared site chrome, its own `DESIGN.md`, checklist rules, tests, real iPhone check.
+
+## desk/: the one screen being worked on now
+
+A 2004 family computer that fills the whole window: log-on screen, wallpaper, messenger, music
+player, homepage with a pop-up, photos, and a help file holding the sourced facts (`facts.js`,
+copied from `build.mjs`). Plain files, no build. All drawings and tunes are ours. The font is
+DejaVu Sans Condensed (`desk/fonts/LICENSE-dejavu.txt`). The pages above it are the earlier
+direction, kept until this one is judged.
