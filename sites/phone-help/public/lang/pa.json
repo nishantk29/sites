@@ -358,7 +358,7 @@
  "wallpaper.g1": "ਹੋਮ ਸਕ੍ਰੀਨ ਦੀ ਖ਼ਾਲੀ ਥਾਂ ’ਤੇ ਉਂਗਲ ਦਬਾ ਕੇ ਰੱਖੋ।",
  "wallpaper.g2": "[[Wallpaper & style]] ਦਬਾਓ।",
  "wallpaper.g3": "[[More wallpapers]] ਦਬਾਓ। ਪਸੰਦ ਦੀ ਤਸਵੀਰ ਚੁਣੋ।",
- "wallpaper.g4": "[[Apply]] ਦਬਾਓ।",
+ "wallpaper.g4": "[[Preview]] ਦਬਾਓ, ਫਿਰ [[Apply]]।",
  "wallpaper.gnote": "ਇਹ ਨਾਮ Pixel ਦੇ ਹਨ। ਹੋਰ ਫ਼ੋਨਾਂ ਵਿੱਚ ਸ਼ਬਦ ਥੋੜ੍ਹੇ ਵੱਖਰੇ ਹੋ ਸਕਦੇ ਹਨ।",
  "wallpaper.s1": "ਤਸਵੀਰ ਚੁਣੋ, ਫਿਰ [[Done]] ਦਬਾਓ।",
  "wallpaper.s2": "[[Lock screen]] ਜਾਂ [[Home screen]] ਚੁਣੋ। [[Next]] ਦਬਾਓ, ਫਿਰ [[Done]]।",
@@ -1646,7 +1646,7 @@
    "Block": "Block",
    "Privacy": "Privacy"
   },
-  "google": {
+  "google": {"Preview":"ਪੂਰਵ-ਝਲਕ",
    "Restart": "ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ",
    "Wi-Fi": "ਵਾਈ-ਫਾਈ",
    "Airplane mode": "ਹਵਾਈ ਜਹਾਜ਼ ਮੋਡ",
@@ -1706,7 +1706,7 @@
     "Gemini History",
     "Chat content"
    ],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

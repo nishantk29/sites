@@ -358,7 +358,7 @@
  "wallpaper.g1": "Pridržite prst na praznem delu začetnega zaslona.",
  "wallpaper.g2": "Tapnite [[Wallpaper & style]].",
  "wallpaper.g3": "Tapnite [[More wallpapers]]. Izberite sliko, ki vam je všeč.",
- "wallpaper.g4": "Tapnite [[Apply]].",
+ "wallpaper.g4": "Tapnite [[Preview]], nato [[Apply]].",
  "wallpaper.gnote": "Ta imena so s Pixla. Na drugih telefonih so lahko malo drugačna.",
  "wallpaper.s1": "Izberite sliko, nato tapnite [[Done]].",
  "wallpaper.s2": "Izberite [[Lock screen]] ali [[Home screen]]. Tapnite [[Next]], nato [[Done]].",
@@ -1646,7 +1646,7 @@
    "Turn Passcode On": "Vklop kode za dostop",
    "Find My iPhone": "Najdi iPhone"
   },
-  "google": {
+  "google": {"Preview":"Predogled",
    "Restart": "Zaženi znova",
    "Mobile data": "Prenos podatkov v mobilnem omrežju",
    "Camera": "Fotoaparat"
@@ -1705,7 +1705,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Select to Speak shortcut",
     "Use TalkBack",

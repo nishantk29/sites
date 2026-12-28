@@ -358,7 +358,7 @@
  "wallpaper.g1": "انگشتتان را روی جای خالی صفحهٔ اصلی نگه دارید.",
  "wallpaper.g2": "روی [[Wallpaper & style]] بزنید.",
  "wallpaper.g3": "روی [[More wallpapers]] بزنید. عکسی را که دوست دارید انتخاب کنید.",
- "wallpaper.g4": "روی [[Apply]] بزنید.",
+ "wallpaper.g4": "روی [[Preview]] و بعد [[Apply]] بزنید.",
  "wallpaper.gnote": "این نام‌ها از Pixel است. گوشی‌های دیگر شاید کلمه‌های کمی متفاوت داشته باشد.",
  "wallpaper.s1": "یک عکس انتخاب کنید، بعد روی [[Done]] بزنید.",
  "wallpaper.s2": "[[Lock screen]] یا [[Home screen]] را انتخاب کنید. روی [[Next]] و بعد [[Done]] بزنید.",
@@ -1642,7 +1642,7 @@
    "Gemini History": "Gemini History",
    "Chat content": "Chat content"
   },
-  "google": {
+  "google": {"Preview":"پیش‌نما",
    "Settings": "تنظیمات",
    "Display": "نمایشگر",
    "Font size": "اندازه قلم",
@@ -1751,7 +1751,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Select to Speak",
     "Select to Speak shortcut",

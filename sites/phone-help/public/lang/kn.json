@@ -358,7 +358,7 @@
  "wallpaper.g1": "ಹೋಮ್ ಸ್ಕ್ರೀನ್‌ನ ಖಾಲಿ ಜಾಗವನ್ನು ಒತ್ತಿ ಹಿಡಿಯಿರಿ.",
  "wallpaper.g2": "[[Wallpaper & style]] ಒತ್ತಿ.",
  "wallpaper.g3": "[[More wallpapers]] ಒತ್ತಿ. ಇಷ್ಟವಾದ ಚಿತ್ರ ಆರಿಸಿ.",
- "wallpaper.g4": "[[Apply]] ಒತ್ತಿ.",
+ "wallpaper.g4": "[[Preview]] ಒತ್ತಿ, ನಂತರ [[Apply]] ಒತ್ತಿ.",
  "wallpaper.gnote": "ಈ ಹೆಸರುಗಳು Pixel ಫೋನ್‌ನವು. ಬೇರೆ ಫೋನ್‌ಗಳಲ್ಲಿ ಪದಗಳು ಸ್ವಲ್ಪ ಬೇರೆ ಇರಬಹುದು.",
  "wallpaper.s1": "ಚಿತ್ರ ಆರಿಸಿ, ನಂತರ [[Done]] ಒತ್ತಿ.",
  "wallpaper.s2": "[[Lock screen]] ಅಥವಾ [[Home screen]] ಆರಿಸಿ. [[Next]] ಒತ್ತಿ, ನಂತರ [[Done]] ಒತ್ತಿ.",
@@ -1645,7 +1645,7 @@
    "Block": "Block",
    "Privacy": "Privacy"
   },
-  "google": {
+  "google": {"Preview":"ಪೂರ್ವವೀಕ್ಷಣೆ",
    "Settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
    "Apps": "ಅಪ್ಲಿಕೇಶನ್‌ಗಳು",
    "Wi-Fi": "ವೈ-ಫೈ",
@@ -1708,7 +1708,7 @@
     "Gemini History",
     "Chat content"
    ],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

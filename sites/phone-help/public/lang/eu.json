@@ -358,7 +358,7 @@
  "wallpaper.g1": "Eduki hatza hasierako pantailaren leku huts batean.",
  "wallpaper.g2": "Sakatu [[Wallpaper & style]].",
  "wallpaper.g3": "Sakatu [[More wallpapers]]. Aukeratu gustuko irudi bat.",
- "wallpaper.g4": "Sakatu [[Apply]].",
+ "wallpaper.g4": "Sakatu [[Preview]] eta gero [[Apply]].",
  "wallpaper.gnote": "Izen hauek Pixel telefonoetakoak dira. Beste telefono batzuek hitz apur bat desberdinak izan ditzakete.",
  "wallpaper.s1": "Aukeratu irudi bat, eta gero sakatu [[Done]].",
  "wallpaper.s2": "Aukeratu [[Lock screen]] edo [[Home screen]]. Sakatu [[Next]] eta gero [[Done]].",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Aurreikusi",
    "Settings": "Ezarpenak",
    "Battery": "Bateria",
    "Apps": "Aplikazioak",
@@ -1759,7 +1759,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

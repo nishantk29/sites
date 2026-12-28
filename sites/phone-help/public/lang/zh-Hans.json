@@ -358,7 +358,7 @@
  "wallpaper.g1": "按住主屏幕上空白的地方。",
  "wallpaper.g2": "点[[Wallpaper & style]]。",
  "wallpaper.g3": "点[[More wallpapers]]，选一张喜欢的图。",
- "wallpaper.g4": "点[[Apply]]。",
+ "wallpaper.g4": "点[[Preview]]，再点[[Apply]]。",
  "wallpaper.gnote": "这是 Pixel 手机上的名字。别的手机写法可能稍有不同。",
  "wallpaper.s1": "选一张图，再点[[Done]]。",
  "wallpaper.s2": "选[[Lock screen]]或[[Home screen]]。点[[Next]]，再点[[Done]]。",
@@ -1625,7 +1625,7 @@
    "Collections": "精选集",
    "Share": "共享"
   },
-  "google": {
+  "google": {"Preview":"预览",
    "Apps": "应用",
    "Wi-Fi": "WLAN",
    "Mobile data": "移动数据网络",
@@ -1687,7 +1687,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Select to Speak shortcut",
     "More wallpapers",

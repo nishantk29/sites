@@ -358,7 +358,7 @@
  "wallpaper.g1": "Turiet pirkstu tukšā sākuma ekrāna vietā.",
  "wallpaper.g2": "Pieskarieties [[Wallpaper & style]].",
  "wallpaper.g3": "Pieskarieties [[More wallpapers]]. Izvēlieties attēlu, kas patīk.",
- "wallpaper.g4": "Pieskarieties [[Apply]].",
+ "wallpaper.g4": "Pieskarieties [[Preview]], tad [[Apply]].",
  "wallpaper.gnote": "Šie nosaukumi ir no Pixel. Citos telefonos vārdi var būt mazliet citādi.",
  "wallpaper.s1": "Izvēlieties attēlu, tad pieskarieties [[Done]].",
  "wallpaper.s2": "Izvēlieties [[Lock screen]] vai [[Home screen]]. Pieskarieties [[Next]], tad [[Done]].",
@@ -1656,7 +1656,7 @@
    "Gemini History": "Gemini History",
    "Chat content": "Chat content"
   },
-  "google": {
+  "google": {"Preview":"Priekšskatīt",
    "Settings": "Iestatījumi",
    "Battery": "Akumulators",
    "Apps": "Lietotnes",
@@ -1736,7 +1736,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Use TalkBack",
     "More wallpapers",

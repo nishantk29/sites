@@ -358,7 +358,7 @@
  "wallpaper.g1": "Uždėkite ir laikykite pirštą ant tuščios pradžios ekrano vietos.",
  "wallpaper.g2": "Palieskite [[Wallpaper & style]].",
  "wallpaper.g3": "Palieskite [[More wallpapers]]. Pasirinkite patinkantį paveikslėlį.",
- "wallpaper.g4": "Palieskite [[Apply]].",
+ "wallpaper.g4": "Palieskite [[Preview]], tada [[Apply]].",
  "wallpaper.gnote": "Šie pavadinimai yra iš „Pixel“. Kiti telefonai gali vartoti kiek kitokius žodžius.",
  "wallpaper.s1": "Pasirinkite paveikslėlį, tada palieskite [[Done]].",
  "wallpaper.s2": "Pasirinkite [[Lock screen]] arba [[Home screen]]. Palieskite [[Next]], tada [[Done]].",
@@ -1648,7 +1648,7 @@
    "Turn Passcode On": "Įjungti prieigos kodą",
    "Find My iPhone": "„iPhone“ lokatorius"
   },
-  "google": {
+  "google": {"Preview":"Peržiūrėti",
    "Battery": "Akumuliatorius",
    "Airplane mode": "Lėktuvo režimas",
    "Mobile data": "Mobiliojo ryšio duomenys",
@@ -1726,7 +1726,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Use TalkBack",
     "More wallpapers",

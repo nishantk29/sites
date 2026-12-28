@@ -358,7 +358,7 @@
  "wallpaper.g1": "ホーム画面の何もないところを、長く押します。",
  "wallpaper.g2": "[[Wallpaper & style]]を押します。",
  "wallpaper.g3": "[[More wallpapers]]を押して、好きな写真を選びます。",
- "wallpaper.g4": "[[Apply]]を押します。",
+ "wallpaper.g4": "[[Preview]]を押して、[[Apply]]を押します。",
  "wallpaper.gnote": "これはPixelでの名前です。ほかの機種では少し違うことがあります。",
  "wallpaper.s1": "写真を選んで、[[Done]]を押します。",
  "wallpaper.s2": "[[Lock screen]]か[[Home screen]]を選びます。[[Next]]を押して、[[Done]]を押します。",
@@ -1626,7 +1626,7 @@
    "Accessibility": "アクセシビリティ",
    "Do Not Disturb": "おやすみモード"
   },
-  "google": {
+  "google": {"Preview":"プレビュー",
    "Font size": "フォントサイズ",
    "Screen timeout": "画面自動消灯",
    "Accessibility": "ユーザー補助",
@@ -1673,7 +1673,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Display size and text",
     "Block / report spam",
     "See caller ID & spam",

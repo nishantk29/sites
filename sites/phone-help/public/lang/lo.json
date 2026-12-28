@@ -358,7 +358,7 @@
  "wallpaper.g1": "ແຕະບ່ອນຫວ່າງໃນໜ້າຈໍຫຼັກຄ້າງໄວ້.",
  "wallpaper.g2": "ແຕະ [[Wallpaper & style]].",
  "wallpaper.g3": "ແຕະ [[More wallpapers]]. ເລືອກຮູບທີ່ທ່ານມັກ.",
- "wallpaper.g4": "ແຕະ [[Apply]].",
+ "wallpaper.g4": "ແຕະ [[Preview]] ແລ້ວແຕະ [[Apply]].",
  "wallpaper.gnote": "ຊື່ເຫຼົ່ານີ້ມາຈາກ Pixel. ເຄື່ອງອື່ນອາດໃຊ້ຄຳຕ່າງກັນໜ້ອຍໜຶ່ງ.",
  "wallpaper.s1": "ເລືອກຮູບ ແລ້ວແຕະ [[Done]].",
  "wallpaper.s2": "ເລືອກ [[Lock screen]] ຫຼື [[Home screen]]. ແຕະ [[Next]] ແລ້ວແຕະ [[Done]].",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"ຕົວຢ່າງ",
    "Settings": "ການຕັ້ງຄ່າ",
    "Battery": "ແບັດເຕີຣີ",
    "Apps": "ແອັບ",
@@ -1756,7 +1756,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Ring",
     "Display & touch",
     "Software updates",

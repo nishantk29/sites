@@ -358,7 +358,7 @@
  "wallpaper.g1": "Håll fingret på en tom del av startskärmen.",
  "wallpaper.g2": "Tryck på [[Wallpaper & style]].",
  "wallpaper.g3": "Tryck på [[More wallpapers]]. Välj en bild du gillar.",
- "wallpaper.g4": "Tryck på [[Apply]].",
+ "wallpaper.g4": "Tryck på [[Preview]] och sedan [[Apply]].",
  "wallpaper.gnote": "Namnen kommer från Pixel. Andra mobiler kan ha lite andra ord.",
  "wallpaper.s1": "Välj en bild och tryck på [[Done]].",
  "wallpaper.s2": "Välj [[Lock screen]] eller [[Home screen]]. Tryck på [[Next]] och sedan [[Done]].",
@@ -1645,7 +1645,7 @@
    "Data Roaming": "Data-roaming",
    "Sync this iPhone": "Synkronisera denna iPhone"
   },
-  "google": {
+  "google": {"Preview":"Förhandsgranska",
    "Wi-Fi": "Wifi",
    "Accessibility": "Tillgänglighet",
    "Turn off": "Inaktivera",
@@ -1702,7 +1702,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Block / report spam",
     "Use TalkBack",

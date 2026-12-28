@@ -358,7 +358,7 @@
  "wallpaper.g1": "Mantenga el dedo en una parte vacía de la pantalla de inicio.",
  "wallpaper.g2": "Toque [[Wallpaper & style]].",
  "wallpaper.g3": "Toque [[More wallpapers]]. Elija una imagen que le guste.",
- "wallpaper.g4": "Toque [[Apply]].",
+ "wallpaper.g4": "Toque [[Preview]] y después [[Apply]].",
  "wallpaper.gnote": "Estos nombres son de Pixel. En otros teléfonos pueden cambiar un poco.",
  "wallpaper.s1": "Elija una imagen y toque [[Done]].",
  "wallpaper.s2": "Elija [[Lock screen]] o [[Home screen]]. Toque [[Next]] y después [[Done]].",
@@ -1624,7 +1624,7 @@
    "Wi-Fi Calling": "Llamadas por Wi-Fi",
    "Delete": "Eliminar"
   },
-  "google": {
+  "google": {"Preview":"Vista previa",
    "Settings": "Configuración",
    "Apps": "Aplicaciones",
    "Magnification shortcut": "Combinación para ampliación",
@@ -1682,7 +1682,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Select to Speak shortcut",
     "Use TalkBack",

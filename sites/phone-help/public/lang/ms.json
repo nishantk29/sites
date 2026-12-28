@@ -358,7 +358,7 @@
  "wallpaper.g1": "Tekan lama pada bahagian kosong di skrin utama.",
  "wallpaper.g2": "Ketik [[Wallpaper & style]].",
  "wallpaper.g3": "Ketik [[More wallpapers]]. Pilih gambar yang anda suka.",
- "wallpaper.g4": "Ketik [[Apply]].",
+ "wallpaper.g4": "Ketik [[Preview]], kemudian [[Apply]].",
  "wallpaper.gnote": "Nama-nama ini daripada Pixel. Telefon lain mungkin guna perkataan yang sedikit berbeza.",
  "wallpaper.s1": "Pilih gambar, kemudian ketik [[Done]].",
  "wallpaper.s2": "Pilih [[Lock screen]] atau [[Home screen]]. Ketik [[Next]], kemudian [[Done]].",
@@ -1643,7 +1643,7 @@
    "Dictate": "Rencanakan",
    "Turn Passcode On": "Aktifkan Kod Laluan"
   },
-  "google": {
+  "google": {"Preview":"Pratonton",
    "Apps": "Apl",
    "Accessibility": "Kebolehaksesan",
    "TalkBack": "Talkback",
@@ -1701,7 +1701,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "More wallpapers",
     "Bedtime",

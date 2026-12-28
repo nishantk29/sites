@@ -358,7 +358,7 @@
  "wallpaper.g1": "Tahan jari di bagian layar utama yang kosong.",
  "wallpaper.g2": "Ketuk [[Wallpaper & style]].",
  "wallpaper.g3": "Ketuk [[More wallpapers]]. Pilih gambar yang Anda suka.",
- "wallpaper.g4": "Ketuk [[Apply]].",
+ "wallpaper.g4": "Ketuk [[Preview]], lalu [[Apply]].",
  "wallpaper.gnote": "Nama-nama ini dari Pixel. Ponsel lain bisa sedikit berbeda.",
  "wallpaper.s1": "Pilih gambar, lalu ketuk [[Done]].",
  "wallpaper.s2": "Pilih [[Lock screen]] atau [[Home screen]]. Ketuk [[Next]], lalu [[Done]].",
@@ -1628,7 +1628,7 @@
    "Add": "Tambah",
    "More": "Lainnya"
   },
-  "google": {
+  "google": {"Preview":"Pratinjau",
    "Settings": "Setelan",
    "Display": "Layar",
    "Apps": "Aplikasi",
@@ -1677,7 +1677,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "More wallpapers",
     "Set up Bedtime",
     "Filter spam calls",

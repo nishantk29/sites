@@ -358,7 +358,7 @@
  "wallpaper.g1": "होम स्क्रिनको खाली ठाउँमा औँला थिचिराख्नुहोस्।",
  "wallpaper.g2": "[[Wallpaper & style]] मा ट्याप गर्नुहोस्।",
  "wallpaper.g3": "[[More wallpapers]] मा ट्याप गर्नुहोस्। मन परेको तस्बिर छान्नुहोस्।",
- "wallpaper.g4": "[[Apply]] मा ट्याप गर्नुहोस्।",
+ "wallpaper.g4": "[[Preview]], अनि [[Apply]] मा ट्याप गर्नुहोस्।",
  "wallpaper.gnote": "यी नाम Pixel का हुन्। अरू फोनमा शब्द अलि फरक हुन सक्छ।",
  "wallpaper.s1": "तस्बिर छान्नुहोस्, अनि [[Done]] मा ट्याप गर्नुहोस्।",
  "wallpaper.s2": "[[Lock screen]] वा [[Home screen]] छान्नुहोस्। [[Next]], अनि [[Done]] मा ट्याप गर्नुहोस्।",
@@ -1665,7 +1665,7 @@
    "You": "You",
    "Block": "Block"
   },
-  "google": {
+  "google": {"Preview":"प्रिभ्यू",
    "Settings": "सेटिङ",
    "Battery": "ब्याट्री",
    "Apps": "एपहरू",
@@ -1764,7 +1764,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

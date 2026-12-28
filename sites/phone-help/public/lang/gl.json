@@ -358,7 +358,7 @@
  "wallpaper.g1": "Mantén o dedo nun sitio baleiro da pantalla de inicio.",
  "wallpaper.g2": "Toca [[Wallpaper & style]].",
  "wallpaper.g3": "Toca [[More wallpapers]]. Escolle unha imaxe que che guste.",
- "wallpaper.g4": "Toca [[Apply]].",
+ "wallpaper.g4": "Toca [[Preview]] e despois [[Apply]].",
  "wallpaper.gnote": "Estes nomes son dos Pixel. Noutros móbiles poden cambiar un pouco.",
  "wallpaper.s1": "Escolle unha imaxe e despois toca [[Done]].",
  "wallpaper.s2": "Escolle [[Lock screen]] ou [[Home screen]]. Toca [[Next]] e despois [[Done]].",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Vista previa",
    "Settings": "Configuración",
    "Battery": "Batería",
    "Apps": "Aplicacións",
@@ -1758,7 +1758,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

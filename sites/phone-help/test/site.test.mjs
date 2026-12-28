@@ -81,6 +81,20 @@ test('a subject and an answer never share an address', () => {
   for (const g of Object.keys(GROUPS)) assert.ok(!FIXES[g], g);
 });
 
+test('Settings is open before a step names something inside it', () => {
+  // Your own name is the first row of Settings, so it can never come before opening Settings. Nor can a row, once some step opens Settings.
+  for (const [id, f] of Object.entries(FIXES)) for (const os of ['iphone', 'google', 'samsung']) {
+    const says = (f[os] || []).map((s) => s.say), name = says.indexOf('photosave.i1'), open = says.indexOf('open.settings');
+    if (name >= 0) assert.equal(open, name - 1, `${id} ${os}`);
+    if (open >= 0) for (const s of f[os].slice(0, open)) assert.ok(!['list', 'controls'].includes(s.on[0]), `${id} ${os}: ${s.say} comes before Settings is open`);
+  }
+  assert.deepEqual(FIXES.findset.iphone.slice(0, 3).map((s) => s.w || s.say), ['open.settings', 'photosave.i1', 'Find My']);
+});
+
+test('the phones Google makes ask for Preview before Apply when the wallpaper changes', () => {
+  assert.match(en['wallpaper.g4'], /\[\[Preview\]\].*\[\[Apply\]\]/);
+});
+
 test('every moving picture can be drawn', () => {
   for (const [id, f] of Object.entries(FIXES)) for (const s of [f.all, f.iphone, f.google, f.samsung].flat().filter(Boolean)) {
     assert.ok(s.on, `${id} ${s.say} has no picture`);

@@ -358,7 +358,7 @@
  "wallpaper.g1": "Hou jou vinger op ’n leë deel van die tuisskerm.",
  "wallpaper.g2": "Tik op [[Wallpaper & style]].",
  "wallpaper.g3": "Tik op [[More wallpapers]]. Kies ’n prent waarvan jy hou.",
- "wallpaper.g4": "Tik op [[Apply]].",
+ "wallpaper.g4": "Tik op [[Preview]], en dan [[Apply]].",
  "wallpaper.gnote": "Hierdie name is van Pixel. Ander fone kan effens ander woorde gebruik.",
  "wallpaper.s1": "Kies ’n prent, en tik dan op [[Done]].",
  "wallpaper.s2": "Kies [[Lock screen]] of [[Home screen]]. Tik op [[Next]], en dan [[Done]].",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Voorbeskou",
    "Settings": "Instellings",
    "Wi-Fi": "Wi-fi",
    "More": "Meer",
@@ -1754,7 +1754,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

@@ -358,7 +358,7 @@
  "wallpaper.g1": "Задръжте пръст върху празно място на началния екран.",
  "wallpaper.g2": "Докоснете [[Wallpaper & style]].",
  "wallpaper.g3": "Докоснете [[More wallpapers]]. Изберете картина, която ви харесва.",
- "wallpaper.g4": "Докоснете [[Apply]].",
+ "wallpaper.g4": "Докоснете [[Preview]], после [[Apply]].",
  "wallpaper.gnote": "Тези имена са от Pixel. На други телефони думите може да са малко различни.",
  "wallpaper.s1": "Изберете картина и докоснете [[Done]].",
  "wallpaper.s2": "Изберете [[Lock screen]] или [[Home screen]]. Докоснете [[Next]], после [[Done]].",
@@ -1657,7 +1657,7 @@
    "Find My iPhone": "Намери моя iPhone",
    "Send Last Location": "Изпращане на последно местоположение"
   },
-  "google": {
+  "google": {"Preview":"Визуализация",
    "Screen timeout": "Време до автоматично изключване на екрана",
    "Alarm": "Будилник"
   },
@@ -1724,7 +1724,7 @@
     "Gemini History",
     "Chat content"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Use TalkBack",
     "More wallpapers",

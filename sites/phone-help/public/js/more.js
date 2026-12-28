@@ -1,7 +1,7 @@
 // The second hundred or so answers, in short form. Each names the menus or buttons to press, in the words printed on the phone,
 // and the makers' own pages where they were read on 2026-12-25. tile is the front picture: a big thing, then a small one.
 // steps.js turns the lists into moving pictures; lang/*.json has the sentences.
-import { tap, on, off, open, press, say } from './steps.js';
+import { tap, top, on, off, open, press, say } from './steps.js';
 
 export const MORE = {
   bigger: {
@@ -63,7 +63,7 @@ export const MORE = {
   wallpaper: {
     tile: 'photo brush',
     iphone: [tap('Wallpaper', 'photo'), tap('Add New Wallpaper', 'photo'), say('wallpaper.i1', 'btn|Photos'), say('wallpaper.i2', 'btn|Add|Set as Wallpaper Pair')],
-    google: [say('wallpaper.g1', 'hold|photo'), say('wallpaper.g2', 'btn|Wallpaper & style'), say('wallpaper.g3', 'btn|More wallpapers'), say('wallpaper.g4', 'btn|Apply', 'wallpaper.gnote')],
+    google: [say('wallpaper.g1', 'hold|photo'), say('wallpaper.g2', 'btn|Wallpaper & style'), say('wallpaper.g3', 'btn|More wallpapers'), say('wallpaper.g4', 'btn|Preview|Apply', 'wallpaper.gnote')],
     samsung: [tap('Wallpaper and style', 'photo'), tap('Change wallpapers', 'photo'), tap('Gallery', 'photo'), say('wallpaper.s1', 'btn|Done'), say('wallpaper.s2', 'btn|Lock screen|Home screen')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph3d267104/ios'], google: ['https://support.google.com/pixelphone/answer/7289143', 'https://support.google.com/android/answer/9730472'], samsung: ['https://www.samsung.com/us/support/answer/ANS10001632', 'https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
   },
@@ -72,7 +72,7 @@ export const MORE = {
     iphone: [tap('Sounds & Haptics', 'sound'), tap('Ringtone', 'note'), say('ringtone.i1', 'pick|note')],
     google: [tap('Sound & vibration', 'sound'), tap('Phone ringtone', 'note'), say('ringtone.g1', 'pick|note'), say('ringtone.g2', 'btn|Save', 'ringtone.gnote')],
     samsung: [tap('Sounds and vibration', 'sound'), tap('Ringtone', 'note'), say('ringtone.s1', 'pick|note')],
-    urls: { iphone: ['https://support.apple.com/guide/iphone/iph07c867f28/ios'], google: ['https://support.google.com/android/answer/9082609', 'https://support.google.com/pixelphone/answer/2819577'], samsung: ['https://www.samsung.com/us/support/answer/ANS10002034', 'https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
+    urls: { iphone: ['https://support.apple.com/guide/iphone/iph07c867f28/ios'], google: ['https://support.google.com/android/answer/9082609', 'https://support.google.com/pixelphone/answer/2819577'], samsung: ['https://www.samsung.com/us/support/answer/ANS00089085', 'https://www.samsung.com/us/support/answer/ANS10002034', 'https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
   },
   speaker: {
     tile: 'phone sound',
@@ -135,7 +135,7 @@ export const MORE = {
     iphone: [open('Health'), say('app.me', 'corner|person'), tap('Medical ID', 'siren'), say('sosinfo.i1', 'btn|Get Started|Edit'), press('Add Emergency Contact', 'press|plus|b'), on('Show When Locked', 'lock'), press('Done', 'btn|Done', 'sosinfo.inote')],
     google: [open('Safety'), tap('Your info', 'person'), tap('Medical information', 'siren'), say('sosinfo.g1', 'type|health'), tap('Emergency contacts', 'siren'), say('sosinfo.g2', 'btn|Add contact'), say('sosinfo.g3', 'btn|Emergency info access|Show when locked', 'sosinfo.gnote')],
     samsung: [tap('Safety and emergency', 'siren'), tap('Medical info', 'siren'), say('sosinfo.s1', 'type|health'), tap('Emergency contacts', 'siren'), say('sosinfo.s2', 'btn|Add emergency contact|Done', 'sosinfo.snote')],
-    urls: { iphone: ['https://support.apple.com/guide/iphone/iph08022b192/ios'], google: ['https://support.google.com/android/answer/9319337'], samsung: ['https://www.samsung.com/us/support/answer/ANS10001579', 'https://www.samsung.com/ae/support/mobile-devices/setting-up-safety-and-emergency-on-your-galaxy-device', 'https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
+    urls: { iphone: ['https://support.apple.com/guide/iphone/iph08022b192/ios'], google: ['https://support.google.com/pixelphone/answer/7055029', 'https://support.google.com/android/answer/9319337'], samsung: ['https://www.samsung.com/us/support/answer/ANS10001579', 'https://www.samsung.com/ae/support/mobile-devices/setting-up-safety-and-emergency-on-your-galaxy-device', 'https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
   },
   wet: {
     tile: 'drop phone',
@@ -191,14 +191,14 @@ export const MORE = {
     iphone: [tap('Cellular', 'bars'), tap('Cellular Data Options', 'bars'), tap('Data Mode', 'bars'), tap('Low Data Mode', 'bars', 'datause.inote')],
     google: [tap('Network & internet', 'wifi'), tap('Data Saver', 'bars'), on('Data Saver', 'bars', 'datause.gnote')],
     samsung: [tap('Connections', 'wifi'), tap('Data usage', 'bars'), tap('Data saver', 'bars'), on('Turn on now', 'settings')],
-    urls: { iphone: ['https://support.apple.com/guide/iphone/iph3dd5f213/ios', 'https://support.apple.com/en-us/102433', 'https://support.apple.com/en-in/120000'], google: ['https://support.google.com/pixelphone/answer/7055392'], samsung: ['https://www.samsung.com/us/support/answer/ANS10002914', 'https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
+    urls: { iphone: ['https://support.apple.com/guide/iphone/iph3dd5f213/ios', 'https://support.apple.com/en-us/102433', 'https://support.apple.com/en-in/120000'], google: ['https://support.google.com/pixelphone/answer/7055392'], samsung: ['https://www.samsung.com/us/support/answer/ANS10002546', 'https://www.samsung.com/us/support/answer/ANS10002914', 'https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
   },
   hotspot: {
     tile: 'hotspot laptop',
     iphone: [tap('Personal Hotspot', 'hotspot'), on('Allow Others to Join', 'hotspot'), say('hotspot.i1', 'art|key'), say('hotspot.i2', 'pick|wifi'), say('hotspot.i3', 'code', 'hotspot.inote')],
     google: [say('hotspot.g1', 'swipe|down|hotspot'), say('hotspot.g2', 'pick|wifi'), say('hotspot.g3', 'pick|hotspot', 'hotspot.gnote')],
     samsung: [tap('Connections', 'wifi'), tap('Mobile Hotspot and Tethering', 'hotspot'), on('Mobile Hotspot', 'hotspot'), tap('Mobile Hotspot', 'hotspot'), say('hotspot.s1', 'btn|QR code', 'hotspot.snote')],
-    urls: { iphone: ['https://support.apple.com/en-us/111785', 'https://support.apple.com/en-us/119837', 'https://support.apple.com/guide/iphone/iph45447ca6/ios'], google: ['https://support.google.com/android/answer/9059108'], samsung: ['https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf', 'https://www.samsung.com/us/support/answer/ANS10002918'] },
+    urls: { iphone: ['https://support.apple.com/en-us/111785', 'https://support.apple.com/en-us/119837', 'https://support.apple.com/guide/iphone/iph45447ca6/ios'], google: ['https://support.google.com/android/answer/9059108'], samsung: ['https://www.samsung.com/us/support/answer/ANS10002546', 'https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf', 'https://www.samsung.com/us/support/answer/ANS10002918'] },
   },
   roaming: {
     tile: 'plane bars', also: 'esim',
@@ -240,7 +240,7 @@ export const MORE = {
   },
   photosave: {
     tile: 'photo cloud',
-    iphone: [say('photosave.i1', 'corner|person|l'), tap('iCloud', 'cloud'), tap('Photos', 'photo'), on('Sync this iPhone', 'cloud', 'photosave.inote')],
+    iphone: [top('photosave.i1', 'person'), tap('iCloud', 'cloud'), tap('Photos', 'photo'), on('Sync this iPhone', 'cloud', 'photosave.inote')],
     google: [open('Google Photos'), say('app.me', 'corner|person'), tap('Photos settings', 'photo'), tap('Backup', 'cloud'), on('Backup', 'cloud')],
     samsung: [open('Google Photos'), say('app.me', 'corner|person'), tap('Photos settings', 'photo'), tap('Backup', 'cloud'), on('Backup', 'cloud')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph961b96c4d/ios'], google: ['https://support.google.com/photos/answer/6193313?hl=en&co=GENIE.Platform%3DAndroid'], samsung: ['https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&hl=en'] },
@@ -467,7 +467,7 @@ export const MORE = {
   },
   findset: {
     tile: 'phone pin',
-    iphone: [say('photosave.i1', 'corner|person|l'), tap('Find My', 'pin'), tap('Find My iPhone', 'pin'), on('Find My iPhone', 'pin'), on('Send Last Location', 'pin')],
+    iphone: [top('photosave.i1', 'person'), tap('Find My', 'pin'), tap('Find My iPhone', 'pin'), on('Find My iPhone', 'pin'), on('Send Last Location', 'pin')],
     google: [tap('Security & privacy', 'lock'), tap('Lost device protection', 'pin'), tap('Find Hub', 'pin'), on('Allow device to be located', 'pin', 'findset.gnote')],
     samsung: [tap('Security and privacy', 'lock'), tap('Lost device protection', 'pin'), on('Allow this phone to be found', 'pin'), on('Send last location', 'pin'), on('Offline finding', 'pin', 'findset.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph9a847efc7/ios'], google: ['https://support.google.com/android/answer/3265955', 'https://support.google.com/accounts/answer/3265955'], samsung: ['https://www.samsung.com/us/support/answer/ANS10003600'] },

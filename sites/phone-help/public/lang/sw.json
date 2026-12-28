@@ -358,7 +358,7 @@
  "wallpaper.g1": "Shikilia kidole kwenye sehemu tupu ya skrini ya kwanza.",
  "wallpaper.g2": "Gusa [[Wallpaper & style]].",
  "wallpaper.g3": "Gusa [[More wallpapers]]. Chagua picha unayoipenda.",
- "wallpaper.g4": "Gusa [[Apply]].",
+ "wallpaper.g4": "Gusa [[Preview]], kisha [[Apply]].",
  "wallpaper.gnote": "Majina haya ni ya Pixel. Simu nyingine zinaweza kutumia maneno tofauti kidogo.",
  "wallpaper.s1": "Chagua picha, kisha gusa [[Done]].",
  "wallpaper.s2": "Chagua [[Lock screen]] au [[Home screen]]. Gusa [[Next]], kisha [[Done]].",
@@ -1617,7 +1617,7 @@
    "Gemini History": "Gemini History",
    "Chat content": "Chat content"
   },
-  "google": {
+  "google": {"Preview":"Onyesho la kukagua",
    "Settings": "Mipangilio",
    "Display": "Skrini",
    "Font size": "Ukubwa wa fonti",
@@ -1791,7 +1791,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Archive",
     "Software updates",

@@ -358,7 +358,7 @@
  "wallpaper.g1": "Mantingueu el dit en un lloc buit de la pantalla d'inici.",
  "wallpaper.g2": "Toqueu [[Wallpaper & style]].",
  "wallpaper.g3": "Toqueu [[More wallpapers]]. Trieu una imatge que us agradi.",
- "wallpaper.g4": "Toqueu [[Apply]].",
+ "wallpaper.g4": "Toqueu [[Preview]] i després [[Apply]].",
  "wallpaper.gnote": "Aquests noms són del Pixel. En altres telèfons les paraules poden canviar una mica.",
  "wallpaper.s1": "Trieu una imatge i toqueu [[Done]].",
  "wallpaper.s2": "Trieu [[Lock screen]] o [[Home screen]]. Toqueu [[Next]] i després [[Done]].",
@@ -1650,7 +1650,7 @@
    "Turn Passcode On": "Activa el codi",
    "Find My iPhone": "Cerca de l’iPhone"
   },
-  "google": {
+  "google": {"Preview":"Previsualitza",
    "Display": "Visualització",
    "Apps": "Aplicacions",
    "TalkBack": "Talkback",
@@ -1715,7 +1715,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Use TalkBack",
     "More wallpapers",

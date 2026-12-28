@@ -358,7 +358,7 @@
  "wallpaper.g1": "Podržte prst na prázdnom mieste domovskej obrazovky.",
  "wallpaper.g2": "Ťuknite na [[Wallpaper & style]].",
  "wallpaper.g3": "Ťuknite na [[More wallpapers]]. Vyberte obrázok, ktorý sa vám páči.",
- "wallpaper.g4": "Ťuknite na [[Apply]].",
+ "wallpaper.g4": "Ťuknite na [[Preview]] a potom na [[Apply]].",
  "wallpaper.gnote": "Tieto názvy sú z telefónu Pixel. Iné telefóny môžu mať trochu iné slová.",
  "wallpaper.s1": "Vyberte obrázok a ťuknite na [[Done]].",
  "wallpaper.s2": "Vyberte [[Lock screen]] alebo [[Home screen]]. Ťuknite na [[Next]] a potom na [[Done]].",
@@ -1647,7 +1647,7 @@
    "Enable Dictation": "Zapnúť diktovanie",
    "Face ID & Passcode": "Face ID a heslo"
   },
-  "google": {
+  "google": {"Preview":"Zobraziť ukážku",
    "Display": "Obrazovka",
    "Airplane mode": "Režim v lietadle",
    "Screen timeout": "Časový limit obrazovky",
@@ -1733,7 +1733,7 @@
     "Gemini History",
     "Chat content"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Use TalkBack",
     "More wallpapers",

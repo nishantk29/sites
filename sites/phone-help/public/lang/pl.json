@@ -358,7 +358,7 @@
  "wallpaper.g1": "Przytrzymaj palec na pustym miejscu ekranu głównego.",
  "wallpaper.g2": "Dotknij [[Wallpaper & style]].",
  "wallpaper.g3": "Dotknij [[More wallpapers]]. Wybierz obraz, który ci się podoba.",
- "wallpaper.g4": "Dotknij [[Apply]].",
+ "wallpaper.g4": "Dotknij [[Preview]], potem [[Apply]].",
  "wallpaper.gnote": "Te nazwy są z telefonu Pixel. Inne telefony mogą mieć trochę inne.",
  "wallpaper.s1": "Wybierz obraz, potem dotknij [[Done]].",
  "wallpaper.s2": "Wybierz [[Lock screen]] albo [[Home screen]]. Dotknij [[Next]], potem [[Done]].",
@@ -1644,7 +1644,7 @@
    "App Updates": "Uakt. aplikacji",
    "Send Last Location": "Wysyłaj ostatnie położenie"
   },
-  "google": {
+  "google": {"Preview":"Wyświetl podgląd",
    "Airplane mode": "Tryb samolotowy",
    "Mobile data": "Mobilna transmisja danych",
    "Screen timeout": "Automatyczne wygaszanie",
@@ -1712,7 +1712,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Display size and text",
     "Software updates",
     "Use TalkBack",

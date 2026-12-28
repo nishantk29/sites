@@ -358,7 +358,7 @@
  "wallpaper.g1": "Hold fingeren på et tomt sted på startskjermen.",
  "wallpaper.g2": "Trykk på [[Wallpaper & style]].",
  "wallpaper.g3": "Trykk på [[More wallpapers]]. Velg et bilde du liker.",
- "wallpaper.g4": "Trykk på [[Apply]].",
+ "wallpaper.g4": "Trykk på [[Preview]] og deretter [[Apply]].",
  "wallpaper.gnote": "Navnene er fra Pixel. Andre telefoner kan bruke litt andre ord.",
  "wallpaper.s1": "Velg et bilde, og trykk på [[Done]].",
  "wallpaper.s2": "Velg [[Lock screen]] eller [[Home screen]]. Trykk på [[Next]] og deretter [[Done]].",
@@ -1644,7 +1644,7 @@
    "Enable Dictation": "Aktiver diktering",
    "Find My iPhone": "Finn iPhone"
   },
-  "google": {
+  "google": {"Preview":"Forhåndsvis",
    "Screen timeout": "Skjermsparer",
    "Magnification shortcut": "Forstørring-snarvei",
    "Notifications": "Varsler",
@@ -1698,7 +1698,7 @@
     "Improve the model for everyone",
     "Chat content"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Select to Speak shortcut",
     "Use TalkBack",

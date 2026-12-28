@@ -358,7 +358,7 @@
  "wallpaper.g1": "თითი დიდხანს დააჭირეთ მთავარი ეკრანის ცარიელ ადგილს.",
  "wallpaper.g2": "აირჩიეთ [[Wallpaper & style]].",
  "wallpaper.g3": "აირჩიეთ [[More wallpapers]]. აირჩიეთ სურათი, რომელიც მოგწონთ.",
- "wallpaper.g4": "აირჩიეთ [[Apply]].",
+ "wallpaper.g4": "აირჩიეთ [[Preview]], მერე [[Apply]].",
  "wallpaper.gnote": "ეს სახელები Pixel-იდანაა. სხვა ტელეფონებზე სიტყვები ცოტა განსხვავდება.",
  "wallpaper.s1": "აირჩიეთ სურათი, მერე [[Done]].",
  "wallpaper.s2": "აირჩიეთ [[Lock screen]] ან [[Home screen]]. აირჩიეთ [[Next]], მერე [[Done]].",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"გადახედვა",
    "Settings": "პარამეტრები",
    "Battery": "ბატარეა",
    "Apps": "აპები",
@@ -1756,7 +1756,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

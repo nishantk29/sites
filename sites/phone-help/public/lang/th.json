@@ -358,7 +358,7 @@
  "wallpaper.g1": "กดนิ้วค้างไว้บนที่ว่างของหน้าจอหลัก",
  "wallpaper.g2": "แตะ [[Wallpaper & style]]",
  "wallpaper.g3": "แตะ [[More wallpapers]] แล้วเลือกรูปที่ชอบ",
- "wallpaper.g4": "แตะ [[Apply]]",
+ "wallpaper.g4": "แตะ [[Preview]] แล้วแตะ [[Apply]]",
  "wallpaper.gnote": "ชื่อเหล่านี้มาจาก Pixel เครื่องอื่นอาจใช้คำต่างไปเล็กน้อย",
  "wallpaper.s1": "เลือกรูป แล้วแตะ [[Done]]",
  "wallpaper.s2": "เลือก [[Lock screen]] หรือ [[Home screen]] แตะ [[Next]] แล้วแตะ [[Done]]",
@@ -1633,7 +1633,7 @@
    "Update All": "อัปเดตทั้งหมด",
    "Turn Passcode On": "เปิดการใช้รหัส"
   },
-  "google": {
+  "google": {"Preview":"แสดงตัวอย่าง",
    "Display": "จอแสดงผล",
    "Font size": "ขนาดแบบอักษร",
    "Airplane mode": "โหมดบนเครื่องบิน",
@@ -1697,7 +1697,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "More wallpapers",
     "Bedtime",

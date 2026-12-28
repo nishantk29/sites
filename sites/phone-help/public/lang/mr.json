@@ -358,7 +358,7 @@
  "wallpaper.g1": "होम स्क्रीनच्या रिकाम्या भागावर बोट दाबून ठेवा.",
  "wallpaper.g2": "[[Wallpaper & style]] वर टॅप करा.",
  "wallpaper.g3": "[[More wallpapers]] वर टॅप करा. आवडणारे चित्र निवडा.",
- "wallpaper.g4": "[[Apply]] वर टॅप करा.",
+ "wallpaper.g4": "[[Preview]] वर टॅप करा, मग [[Apply]] वर.",
  "wallpaper.gnote": "ही नावे Pixel फोनची आहेत. दुसऱ्या फोनवर शब्द थोडे वेगळे असू शकतात.",
  "wallpaper.s1": "चित्र निवडा, मग [[Done]] वर टॅप करा.",
  "wallpaper.s2": "[[Lock screen]] किंवा [[Home screen]] निवडा. [[Next]] वर टॅप करा, मग [[Done]] वर.",
@@ -1628,7 +1628,7 @@
    "More": "अधिक",
    "Notifications": "नोटिफिकेशन्स"
   },
-  "google": {
+  "google": {"Preview":"पूर्वावलोकन",
    "Settings": "सेटिंग्ज",
    "Font size": "फॉंटचा आकार",
    "Apps": "अ‍ॅप्स",
@@ -1700,7 +1700,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Block / report spam",
     "Use TalkBack",

@@ -358,7 +358,7 @@
  "wallpaper.g1": "ចុចឱ្យជាប់លើកន្លែងទំនេរនៃអេក្រង់ដើម។",
  "wallpaper.g2": "ចុច [[Wallpaper & style]]។",
  "wallpaper.g3": "ចុច [[More wallpapers]]។ ជ្រើសរើសរូបដែលអ្នកចូលចិត្ត។",
- "wallpaper.g4": "ចុច [[Apply]]។",
+ "wallpaper.g4": "ចុច [[Preview]] រួចចុច [[Apply]]។",
  "wallpaper.gnote": "ឈ្មោះទាំងនេះមកពី Pixel។ ទូរសព្ទផ្សេងទៀតអាចប្រើពាក្យខុសបន្តិច។",
  "wallpaper.s1": "ជ្រើសរើសរូប រួចចុច [[Done]]។",
  "wallpaper.s2": "ជ្រើសរើស [[Lock screen]] ឬ [[Home screen]]។ ចុច [[Next]] រួចចុច [[Done]]។",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"មើល​សាកល្បង",
    "Settings": "ការកំណត់",
    "Battery": "ថ្ម",
    "Apps": "កម្មវិធី",
@@ -1757,7 +1757,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Ring volume",
     "Display & touch",
     "Battery Saver",
