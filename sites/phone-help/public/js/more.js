@@ -125,7 +125,7 @@ export const MORE = {
   },
   emergencycall: {
     tile: 'siren', end: 'know',
-    iphone: [say('emergencycall.i1', 'squeeze|power'), say('emergencycall.i2', 'squeeze|power,down'), say('emergencycall.i3', 'wait|siren'), say('emergencycall.i4', 'art|phone|w|siren'), say('emergencycall.i5', 'says|phone|g|tick', 'emergencycall.inote')],
+    iphone: [say({ in: 'emergencycall.i1' }, 'squeeze|power'), say({ in: '', none: 'emergencycall.i2' }, 'squeeze|power,down'), say('emergencycall.i3', 'wait|siren'), say('emergencycall.i4', 'art|phone|w|siren'), say('emergencycall.i5', 'says|phone|g|tick', { in: 'emergencycall.inote' })],
     google: [tap('Safety & emergency', 'siren'), tap('Emergency SOS', 'siren'), say('emergencycall.g1', 'press|settings|k'), say('emergencycall.g2', 'squeeze|power'), say('emergencycall.g3', 'press|siren|r'), say('emergencycall.g4', 'says|phone|g|tick', 'emergencycall.gnote')],
     samsung: [say('emergencycall.s1', 'squeeze|power'), say('emergencycall.s2', 'art|dial'), tap('Safety and emergency', 'siren'), tap('Emergency SOS', 'siren'), on('Require swipe to call', 'phone', 'emergencycall.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph3c99374c/ios', 'https://support.apple.com/en-in/guide/iphone/iph3c99374c/ios'], google: ['https://support.google.com/android/answer/9319337', 'https://support.google.com/pixelphone/answer/7055029'], samsung: ['https://www.samsung.com/us/support/answer/ANS10001579', 'https://www.samsung.com/ae/support/mobile-devices/setting-up-safety-and-emergency-on-your-galaxy-device'] },
@@ -384,7 +384,7 @@ export const MORE = {
   },
   wa_call: {
     tile: 'video person',
-    all: [open('WhatsApp'), say('app.chat', 'pick|person|g'), say('wa_call.1', 'press|video|g'), say('wa_call.2', 'btn|Call', 'wa_call.note')],
+    all: [open('WhatsApp'), say('app.chat', 'pick|person|g'), say('wa_call.1', 'press|video|g'), say('wa_call.2', 'btn|Call', { ae: 'wa_call.note' })],
     urls: ['https://faq.whatsapp.com/1862285217468140?cms_platform=android', 'https://faq.whatsapp.com/1862285217468140?cms_platform=iphone', 'https://tdra.gov.ae/en/About/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines'],
   },
   wa_voice: {
@@ -481,7 +481,7 @@ export const MORE = {
   },
   sc_money: {
     tile: 'cash siren', end: 'lost',
-    all: [say('sc_money.1', 'call|bank'), say('sc_money.2', 'no|card'), say({ in: 'sc_money.3', ae: 'sc_money.4', none: 'report.none' }, 'call|bank'), say({ in: 'sc_money.5', ae: 'sc_money.6' }, 'web|cybercrime.gov.in'), say('sc_money.7', 'yes|papers', 'sc_money.note')],
+    all: [say('sc_money.1', 'call|bank'), say('sc_money.2', 'no|card'), say({ in: 'sc_money.3', ae: 'sc_money.4', none: 'report.none' }, 'call|bank'), say({ in: 'sc_money.5' }, 'web|cybercrime.gov.in'), say({ ae: 'sc_money.6' }, 'web|ecrime.ae'), say('sc_money.7', 'yes|papers', 'sc_money.note')],
     urls: ['https://i4c.mha.gov.in/FAQ.aspx', 'https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13543', 'https://ksp.karnataka.gov.in/page/FAQ/Cybercrime/en', 'https://ecrimehub.gov.ae/en/report-and-recover/what-to-do-if-youve-been-scammed', 'https://fraud.gov.ae/', 'https://www.moi.gov.ae/content/media/dflmqef3/ennov26.pdf'],
   },
   sc_voice: {
@@ -545,8 +545,8 @@ export const MORE = {
     urls: ['https://www.sebi.gov.in/sebi_data/attachdocs/apr-2025/1744374585901.pdf', 'https://cybercrime.gov.in/pdf/Advisories/ADVISORY%20TAU-ADV-001%20%2822.04.2024%29.pdf', 'https://fraud.gov.ae/', 'https://www.dubaipolice.gov.ae/app/home/media/news/news-details?id=arwvoiqk98ybecgr2qwg08ex', 'https://www.moi.gov.ae/content/media/dflmqef3/ennov26.pdf'],
   },
   sc_dial: {
-    tile: 'pad stop', end: 'lost',
-    all: [say('sc_dial.1', 'no|pad'), say('sc_dial.2', 'art|ear|w|mask'), say({ in: 'sc_dial.3', ae: 'sc_dial.4', none: 'sc_dial.4' }, 'btn|##002#'), say('sc_dial.5', 'call|bank'), say({ in: 'sc_arrest.5', ae: 'sc_remote.5', none: 'report.none' }, 'call|bank', 'sc_dial.note')],
+    tile: 'pad stop', end: 'lost', only: 'in ae',
+    all: [say('sc_dial.1', 'no|pad'), say('sc_dial.2', 'art|ear|w|mask'), say({ in: 'sc_dial.3', ae: 'sc_dial.4', none: 'sc_dial.4' }, 'btn|##002#'), say('sc_dial.5', 'call|bank'), say({ in: 'sc_arrest.5', ae: 'sc_remote.5', none: 'report.none' }, 'call|bank', { in: 'sc_dial.note' })],
     urls: ['https://www.pib.gov.in/PressReleasePage.aspx?PRID=1995304&lang=2&reg=48', 'https://sancharsaathi.gov.in/SancharSaathiDocuments/KeepYourselfAwareDocuments/UndeliverableParcelScam.pdf', 'https://www.moi.gov.ae/content/media/dflmqef3/ennov26.pdf'],
   },
   sc_hacked: {

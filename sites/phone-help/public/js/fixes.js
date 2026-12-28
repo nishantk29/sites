@@ -288,6 +288,11 @@ export const GROUPS = {
   mail: ['email', 'gm_forgot', 'gm_junk', 'gm_attach', 'gm_full', 'gm_who', 'upi_pay', 'upi_wrong', 'digilocker', 'uaepass'],
   aiapps: ['ai', 'talk', 'ai_which', 'ai_real', 'ai_signin', 'ai_ask', 'ai_letter', 'ai_translate', 'ai_write', 'ai_health', 'ai_medicine', 'ai_cook', 'ai_english', 'ai_form', 'ai_cv', 'ai_complain', 'ai_school', 'ai_trip', 'ai_scam', 'ai_check', 'ai_camera', 'ai_picture', 'ai_scheme', 'ai_phone', 'ai_slow', 'ai_limit', 'ai_meta', 'ai_private', 'ai_delete', 'ai_train'],
 };
+// What fits a country. An answer marked `only` is for the countries it names, a sentence or a note may differ from one to the next, and
+// `none` is what is said everywhere else. Until the country is known, only what holds everywhere is shown.
+export const fits = (id, country) => !FIXES[id]?.only || FIXES[id].only.split(' ').includes(country);
+const there = (words, country) => (words && typeof words === 'object' ? words[country] ?? words.none : words);
+export const stepsFor = (id, kind, country) => (FIXES[id].all || FIXES[id][kind]).map((s) => ({ ...s, say: there(s.say, country), note: there(s.note, country) })).filter((s) => s.say);
 export const TOP = ['ring', 'text', 'battery', 'wifi', 'storage', 'frozen', 'sc_money', 'scam', 'wa_photo', 'gm_forgot', 'lost', 'ai'];
 
 // The answers in more.js, made into steps.

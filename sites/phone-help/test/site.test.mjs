@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { FIXES, TIPS, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '../public/js/fixes.js';
+import { FIXES, TIPS, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL, fits, stepsFor } from '../public/js/fixes.js';
 import { TILES, tile, reach, TALL, WIDE, FLOOR } from '../public/js/tiles.js';
 import { PLACES, countryOf } from '../public/js/countries.js';
 import { SCAM, NETS, WITHOUT } from '../public/js/local.js';
@@ -34,7 +34,7 @@ test('no sentence tells anyone to erase the phone, except to warn against it', (
 
 test('every step has its sentence, and every phone word that has a picture has a real one', () => {
   const steps = Object.values(FIXES).flatMap((f) => (f.all ? f.all : ['iphone', 'samsung', 'google'].flatMap((k) => f[k])));
-  for (const s of steps) for (const key of [...(typeof s.say === 'string' ? [s.say] : Object.values(s.say)), ...(s.note ? [s.note] : [])]) assert.ok(en[key], key);
+  for (const s of steps) for (const key of [s.say, s.note].flatMap((w) => (w && typeof w === 'object' ? Object.values(w) : [w])).filter(Boolean)) assert.ok(en[key], key);
   for (const name of Object.values(WORD_ICONS)) assert.ok(ICONS[name], name);
   for (const s of steps) if (/\{w\}/.test(en[typeof s.say === 'string' ? s.say : ''] || '')) assert.ok(s.w, `${s.say} has no word to put in`);
   for (const id of [...Object.keys(FIXES), 'ask']) assert.ok(en[`${id}.name`], id);
@@ -113,9 +113,24 @@ test('one script is loaded at a time, so an Arabic page never waits for Malayala
   assert.equal([...css.matchAll(/@font-face/g)].length, [...css.matchAll(/unicode-range/g)].length);
 });
 
-test('pages whose numbers are for India and the UAE say so to a visitor from elsewhere', () => {
-  const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
-  assert.match(en['covers.here'], /India and the UAE/); assert.ok(app.includes("t('covers.here')"));
+test('a visitor sees nothing that is only for another country: India, the UAE, France, and a country not known yet', () => {
+  const INDIA = /India|UPI|BHIM|DigiLocker|Aadhaar|\b(1930|1915|14416)\b|\.gov\.in|\*401#/, UAE = /UAE|Emirat|eCrime|ecrime|Dubai|Abu Dhabi|BOTIM|\bu\.ae|\b(901|998|999|8002626)\b/;
+  const say = (keys, s) => keys.map((k) => en[k] || '').join(' ').replaceAll('{w}', s?.w && typeof s.w === 'string' ? s.w : '');
+  const here = (country) => Object.keys(FIXES).filter((id) => fits(id, country));
+  for (const [country, not] of [['in', UAE], ['ae', /India|UPI|BHIM|DigiLocker|Aadhaar|\b(1930|1915|14416)\b|\.gov\.in/], ['fr', new RegExp(`${INDIA.source}|${UAE.source}`)], [undefined, new RegExp(`${INDIA.source}|${UAE.source}`)]]) {
+    for (const id of here(country)) for (const os of ['iphone', 'samsung', 'google']) {
+      const steps = stepsFor(id, os, country);
+      assert.ok(steps.length, `${id} has no steps in ${country}`);
+      for (const s of steps) {
+        const words = `${say([`${id}.name`, `${id}.ask`, `ask.q.${id}`, s.say, s.note], s)} ${s.on?.[1]?.show || ''}`;
+        assert.doesNotMatch(words, not, `${id} on ${os} in ${country}`);
+      }
+    }
+    for (const [g, ids] of Object.entries(GROUPS)) assert.ok(ids.some((id) => fits(id, country)), `${g} is empty in ${country}`);
+  }
+  assert.ok(here('in').includes('upi_pay') && !here('ae').includes('upi_pay') && !here('fr').includes('upi_pay') && !here(undefined).includes('upi_pay'));
+  assert.ok(here('ae').includes('uaepass') && !here('in').includes('uaepass'));
+  assert.ok(stepsFor('sc_money', 'iphone', 'fr').some((s) => s.say === 'report.none'), 'a country without its own number still gets the step that says who to tell');
 });
 
 test('the steps are numbered down a line, each with a way back; a warning carries a mark instead of a number', () => {

@@ -1,4 +1,4 @@
-import { FIXES, TIPS, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from './fixes.js';
+import { FIXES, TIPS, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL, fits, stepsFor } from './fixes.js';
 import { play } from './player.js';
 import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
@@ -39,7 +39,7 @@ const t = (key, vars = {}) => (words[key] ?? english[key] ?? key).replace(/\{(\w
 // It speaks the visitor's language only when the maker's own pages gave us every word on its screens; else English.
 // A step's own words. Many steps share a sentence ("Tap …") and bring the word (w) with them.
 const told1 = (s, then) => t(then ? 'do.then' : s.say, { w: s.w?.[kind] || s.w });
-const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] || []).flatMap((s) => [...told1(s).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
+const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] ? stepsFor(fix, kind, country) : []).flatMap((s) => [...told1(s).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
 const BURMESE = /[\u1000-\u109f]/, kept = (s) => (BURMESE.test(s) ? burmese(s) : s);
 function glass(fix) {
   const own = words._phone ? { ...words._phone.all, ...words._phone[kind] } : LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
@@ -98,18 +98,17 @@ function say(near, text) { let p = main.querySelector('.told'); if (!p) { p = do
 
 // --- Lists of problems, each with its drawing ------------------------------------------------------------------------------
 const LOOK = { ...FIXES, ask: ASK };
-// An answer for one country only is left out when the visitor has said they are in the other.
-const suits = (id) => !FIXES[id]?.only || !country || FIXES[id].only === country;
+const suits = (id) => fits(id, country);
+// An answer for another country, reached by a link or a search: which country it is for, and the way there.
+const abroad = (id, cls) => FIXES[id].only.split(' ').map((c) => `<p>${esc(t(`only.${c}`))}</p><button class="${cls}" type="button" data-country="${c}" data-then="${id}">${GLOBE}<span>${esc(`${t('place.change')}: ${region(c)}`)}</span></button>`).join('');
 // One row for each: its drawing in the same small space, its words, and an arrow that says "tap here".
-const pic = (id) => `<a class="row" href="#${id}"><span class="art">${tile(id, true)}</span><span class="name">${head(t(`${id}.name`))}${FIXES[id]?.only ? `<small>${esc(t(`only.${FIXES[id].only}`))}</small>` : ''}</span>${NEXT}</a>`;
+const pic = (id) => `<a class="row" href="#${id}"><span class="art">${tile(id, true)}</span><span class="name">${head(t(`${id}.name`))}</span>${NEXT}</a>`;
 const wall = (ids, few) => `<div class="wall wrap${few ? ' few' : ''}">${ids.filter(suits).map(pic).join('')}</div>`;
 const subject = (g) => `<a class="row" href="#${g}"><span class="art">${tile(g, true)}</span><span class="name">${head(t(`group.${g}`))}<small>${esc(t('top.count', { n: GROUPS[g].filter(suits).length }))}</small></span>${NEXT}</a>`;
-const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${head(t('top.topics'))}</h2><div class="wall wrap">${Object.keys(GROUPS).map(subject).join('')}<a class="row" href="#ask"><span class="art">${tile('ask', true)}</span><span class="name">${head(t('ask.name'))}</span>${NEXT}</a></div></section>`;
+const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${head(t('top.topics'))}</h2><div class="wall wrap">${Object.keys(GROUPS).filter((g) => GROUPS[g].some(suits)).map(subject).join('')}<a class="row" href="#ask"><span class="art">${tile('ask', true)}</span><span class="name">${head(t('ask.name'))}</span>${NEXT}</a></div></section>`;
 const walls = () => `<section class="set"><h2>${head(t('top.most'))}</h2>${wall(TOP)}<div class="wrap"><button class="link rest" type="button" data-rest>${esc(t('top.show'))}</button></div></section>${subjects()}`;
-// Emergency numbers, bank rules and government papers differ by country. The rest of the site does not.
-const LOCAL = ['scams', 'mail'];
 function topic(g) {
-  main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${head(t(`group.${g}`))}</h1>${LOCAL.includes(g) && !COUNTRIES[country] ? `<p class="quiet">${prose(t('covers.here'))}</p>` : ''}</div></div><section class="set list">${wall(GROUPS[g])}${translated('wrap')}</section>`;
+  main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${head(t(`group.${g}`))}</h1></div></div><section class="set list">${wall(GROUPS[g])}${translated('wrap')}</section>`;
 }
 
 // --- Pages -----------------------------------------------------------------------------------------------------------------------
@@ -186,15 +185,18 @@ async function answer(text, final) {
   if (seek.normalise(text).length < 3) { box.innerHTML = walls(); main.classList.remove('found'); return; }
   if (COYG.test(seek.normalise(text))) { egg(box); return; }
   await loadSearch(text);
-  const ranked = (final ? await scores(text) : seek.rank(index, text)).filter((x) => suits(x.intent));
+  const all = final ? await scores(text) : seek.rank(index, text), ranked = all.filter((x) => suits(x.intent));
   if (mine !== turn || !box.isConnected) return; // they typed on, or left, while it was thinking
+  // What they ask for is only for another country: say so, offer to change, and still show what fits here.
+  const best = all.find((x) => x.intent !== 'danger'), far = best && best.score >= 0.5 && !suits(best.intent) ? `<div class="abroad wrap"><h2>${head(t(`${best.intent}.name`))}</h2>${abroad(best.intent, 'big plain')}</div>` : '';
   const r = seek.decide(index, text, undefined, ranked), c = seek.clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
   shown = r.kind === 'one' ? [r.intent] : r.kind === 'ask' ? r.intents : [];
   if (final && r.kind !== 'danger') tell(text, shown);
   if (r.kind === 'danger') { if (final) location.hash = 'danger'; else box.innerHTML = `<div class="read alarm">${alarm()}</div>`; return; }
+  if (r.kind === 'none' && far) { main.classList.add('found'); box.innerHTML = far; return; }
   if (r.kind === 'none') { if (final) location.hash = 'ask'; else { main.classList.add('found'); box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s2)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`;} return; }
   const ids = shown; main.classList.add('found');
-  box.innerHTML = `${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s2)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask" data-none>${esc(t('search.none'))}</a></p>${ids.some((i) => seek.RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
+  box.innerHTML = `${far}${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s2)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask" data-none>${esc(t('search.none'))}</a></p>${ids.some((i) => seek.RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
   mend(); // the answers found come after the page was laid out
   if (final) box.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' }); else lift(box);
 }
@@ -212,10 +214,7 @@ function egg(box) {
   art.querySelector('[data-face]').innerHTML = '<circle cx="138" cy="122" r="50" fill="#fff"/><text x="138" y="140" font-size="50" font-weight="800" fill="#db0007" text-anchor="middle">49</text>';
 }
 
-const stepsOf = (id) => {
-  const f = FIXES[id]; if (!f.all) return f[kind];
-  return f.all.map((s) => (typeof s.say === 'string' ? s : { ...s, say: s.say[country || 'none'] })).filter((s) => s.say);
-};
+const stepsOf = (id) => stepsFor(id, kind, country);
 // The site works out which phone this is. Someone helping with another one says so once; a laptop is asked.
 const PHONES = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android' };
 const notThis = () => (lang === 'en' && kind === 'samsung' ? t('phone.not', { phone: PHONES[kind] }).replace(' an ', ' a ') : t('phone.not', { phone: PHONES[kind] }));
@@ -245,7 +244,7 @@ function fix(id, n) {
   let then = false; // of two taps in a row the second begins with "Then", so the steps read as one piece
   const lines = all.map((step, i) => ({ step, mark: TIPS.has(step.say) ? '!' : (count += 1), say: told1(step, then = !then && step.say === 'do.tap' && all[i - 1]?.say === 'do.tap'), note: step.note ? t(step.note) : '' })), ending = lines.length + 1;
   lines.push({ mark: YES, say: t(f.told || last.say), note: '' });
-  main.innerHTML = `<div class="answer${GROUPS.scams.includes(id) ? ' trick' : ''}${!known && !(f.all && !f.kinds) ? ' which' : ''}"><div class="top topic"><div class="wrap"><h1>${head(t(`${id}.name`))}</h1>${f.only ? `<p class="quiet">${esc(t(`only.${f.only}`))}</p>` : ''}${f.all && !f.kinds ? '' : kinds()}</div></div>
+  main.innerHTML = `<div class="answer${GROUPS.scams.includes(id) ? ' trick' : ''}${!known && !(f.all && !f.kinds) ? ' which' : ''}"><div class="top topic"><div class="wrap"><h1>${head(t(`${id}.name`))}</h1>${suits(id) ? '' : `<div class="abroad">${abroad(id, 'link')}</div>`}${f.all && !f.kinds ? '' : kinds()}</div></div>
     <div class="trail wrap"><ol role="list">${lines.map((l, i) => `<li${l.mark === '!' ? ' class="tip"' : ''}><span class="num" aria-hidden="true">${l.mark}</span><div class="words"><h2 class="say"><a href="#${id}-${i + 1}" data-step="${i + 1}">${rich(l.say, g)}</a></h2>${l.note ? `<p class="quiet">${rich(l.note, g)}</p>` : ''}${i + 1 === ending && last.more ? `<div class="more">${last.more(id)}</div>` : ''}</div></li>`).join('')}</ol><div class="stage"></div></div>
     <div class="bar"><div class="wrap moves"></div></div></div>`;
   const box = main.querySelector('.answer'), rows = [...box.querySelectorAll('.trail li')], stage = box.querySelector('.stage'), bar = box.querySelector('.moves');
@@ -286,14 +285,14 @@ function roll(stage, step, look, g, end = false) {
   b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); face(film.running ? 'playing' : 'rest');
 }
 const callBtn = (n, cls = '') => `<a class="big ${cls}" href="tel:${encodeURIComponent(n.replace(/[ -]/g, ''))}">${ico('phone', 30)}<bdi>${esc(t('scam.call', { number: n }))}</bdi></a>`;
-const here = () => (COUNTRIES[country] ? [country] : country ? [] : Object.keys(COUNTRIES));
+const here = () => (COUNTRIES[country] ? [country] : []);
 // The people who take reports of scams: a number, a page, or both.
 const report = (c) => { const [n, url] = COUNTRIES[c] ? [COUNTRIES[c].report] : SCAM[c] || []; return n || url
   ? `<div class="moves">${n ? callBtn(n) : ''}${url ? `<a class="link" rel="noopener" href="${url}"><bdi>${esc(new URL(url).hostname.replace(/^www\./, ''))}</bdi></a>` : ''}</div>` : `<p>${prose(t('local.none'))}</p>`; };
 const offered = (a) => !country || !WITHOUT[a.name.toLowerCase()].split(' ').includes(country);
 function told() {
   main.innerHTML = `<div class="page trick"><div class="stage"></div><div class="read"><h1>${head(t('scam.told.bank'))}</h1>
-    ${here().map((c) => `<div class="group"><p class="steps">${prose(t(`scam.told.${c}`, { number: COUNTRIES[c].report }))}${country ? '' : ` (${esc(region(c))})`}</p><div class="moves">${callBtn(COUNTRIES[c].report)}</div></div>`).join('') || `<div class="group"><p class="steps">${prose(t('report.none'))}</p>${SCAM[country] ? report(country) : ''}</div>`}
+    ${here().map((c) => `<div class="group"><p class="steps">${prose(t(`scam.told.${c}`, { number: COUNTRIES[c].report }))}</p><div class="moves">${callBtn(COUNTRIES[c].report)}</div></div>`).join('') || `<div class="group"><p class="steps">${prose(t('report.none'))}</p>${SCAM[country] ? report(country) : ''}</div>`}
     <p class="steps">${prose(t('scam.told.trust'))}</p><a class="link" href="#">${esc(t('end.more'))}</a></div></div>`;
   roll(main.querySelector('.stage'), FIXES.scam.all[3], FIXES.scam, glass('scam'));
 }
@@ -304,7 +303,7 @@ function sos(c) {
   if (!n[0]) return `<p>${prose(t('place.unsure'))}</p><div class="moves">${callBtn('112')}</div>`;
   return `<ul class="sos">${['police', 'ambulance', 'fire'].map((k, i) => (n[i] ? row(t(`place.${k}`), n[i]) : '')).join('')}</ul>`;
 }
-const alarm = () => `<h1>${head(t('danger.title'))}</h1><div class="group">${(country ? [country] : Object.keys(COUNTRIES)).map((c) => `<p><strong>${esc(region(c))}</strong></p>${sos(c)}`).join('')}</div><a class="link" href="#">${esc(t('step.back'))}</a>`;
+const alarm = () => `<h1>${head(t('danger.title'))}</h1><div class="group">${country ? `<p><strong>${esc(region(country))}</strong></p>${sos(country)}` : `<p>${prose(t('place.unsure'))}</p><div class="moves">${callBtn('112')}<a class="big plain" href="#place">${esc(t('place.change'))}</a></div>`}</div><a class="link" href="#">${esc(t('step.back'))}</a>`;
 function danger() { main.innerHTML = `<div class="read alarm" style="min-height:calc(100svh - var(--bar-h));align-content:center">${alarm()}</div>`; }
 function good() {
   main.innerHTML = `<div class="fix"><div class="stage"></div><div class="side"><div class="line"><h1 class="say">${head(t('end.good'))}</h1></div><div class="moves"><a class="big" href="#">${esc(t('end.more'))}${NEXT}</a></div></div></div>`;
@@ -386,6 +385,7 @@ function show() {
 }
 // Six questions are enough to read at once. The others open below them, and the first of those is read next.
 main.addEventListener('click', (e) => { const b = e.target.closest('[data-rest]'); if (!b) return; const set = b.closest('.set'); set.classList.add('all'); set.querySelectorAll('.row')[6]?.focus({ preventScroll: true }); });
+document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-country][data-then]'); if (!b) return; country = b.dataset.country; store.set('country', country); store.set('zone', zone); doing = null; if (location.hash === `#${b.dataset.then}`) show(); else location.hash = b.dataset.then; });
 document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-go]'); if (!b) return; ready = b.dataset.ready || null; tried = b.dataset.tried || null; location.hash = b.dataset.go; });
 document.querySelectorAll('.nk-top__brand,.nk-nav__home').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); a.closest('[popover]')?.hidePopover?.(); if (location.hash && location.hash !== '#') location.hash = ''; else show(); }));
 { // How questions are kept has its own page, under the one about the pictures
