@@ -1245,6 +1245,8 @@
  "end.open": "Yapay zekâ uygulaması aç",
  "end.lost": "Kod veya para verdim",
  "ask.ready": "Bunu kopyalayın, sonra uygulamaya yapıştırın. Sözleri kendinize göre değiştirin.",
+ "cuts.title": "Telefonda kısa yollar",
+ "cuts.count": "{n} hızlı yol",
  "_phone": {
   "all": {
    "Settings": "Ayarlar",

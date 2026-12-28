@@ -1245,6 +1245,8 @@
  "end.open": "Mở một ứng dụng AI",
  "end.lost": "Tôi đã đưa mã hoặc tiền",
  "ask.ready": "Sao chép câu này, rồi dán vào ứng dụng. Đổi lời cho hợp với bạn.",
+ "cuts.title": "Thao tác nhanh trên điện thoại",
+ "cuts.count": "{n} cách làm nhanh",
  "_phone": {
   "all": {
    "Settings": "Cài đặt",
