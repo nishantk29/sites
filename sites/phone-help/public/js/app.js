@@ -133,7 +133,7 @@ const picks = (then) => {
   main.querySelector('[data-other]')?.addEventListener('click', (e) => { const more = e.currentTarget.nextElementSibling; more.hidden = !more.hidden; e.currentTarget.setAttribute('aria-expanded', !more.hidden); });
   main.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; known = true; store.set('phone', kind); then(); main.querySelector('[data-other]')?.focus({ preventScroll: true }); }));
 };
-const oneCut = (g) => (id) => `<a class="row cut" href="#cut-${id}" data-cut="${id}"><span class="stage"></span><span class="name">${head(t(`cut.${id}.name`))}<small>${rich(t(cutKey(id)), g).replaceAll('\u00a0', ' ')}</small></span>${NEXT}</a>`;
+const oneCut = (g) => (id) => `<a class="row cut" href="#cut-${id}" data-cut="${id}"><span class="stage"></span><span class="name">${head(t(`cut.${id}.name`))}<small>${rich(t(cutKey(id)), g)}</small></span>${NEXT}</a>`;
 // Only what is on the screen moves, and each plays twice when it comes into view.
 function moving(box) {
   const films = new Map(), stage = (a) => a.firstElementChild;
