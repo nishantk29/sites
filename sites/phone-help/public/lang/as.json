@@ -358,7 +358,7 @@
  "wallpaper.g1": "মূল স্ক্ৰীনৰ খালী ঠাইত আঙুলি থৈ ৰাখক।",
  "wallpaper.g2": "[[Wallpaper & style]] টিপক।",
  "wallpaper.g3": "[[More wallpapers]] টিপক। ভাল লগা ছবি এখন বাছক।",
- "wallpaper.g4": "[[Apply]] টিপক।",
+ "wallpaper.g4": "[[Preview]] টিপক, তাৰ পিছত [[Apply]] টিপক।",
  "wallpaper.gnote": "এই নামবোৰ Pixelৰ। আন ফোনত অলপ বেলেগ শব্দ থাকিব পাৰে।",
  "wallpaper.s1": "ছবি এখন বাছক, তাৰ পিছত [[Done]] টিপক।",
  "wallpaper.s2": "[[Lock screen]] বা [[Home screen]] বাছক। [[Next]] টিপক, তাৰ পিছত [[Done]] টিপক।",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"পূৰ্বদৰ্শন কৰক",
    "Settings": "ছেটিং",
    "Battery": "বেটাৰী",
    "Apps": "এপ্",
@@ -1759,7 +1759,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Call history",

@@ -358,7 +358,7 @@
  "wallpaper.g1": "Bosh ekranning bo‘sh joyini barmog‘ingiz bilan bosib turing.",
  "wallpaper.g2": "[[Wallpaper & style]] ustiga bosing.",
  "wallpaper.g3": "[[More wallpapers]] ustiga bosing. Yoqqan rasmni tanlang.",
- "wallpaper.g4": "[[Apply]] ustiga bosing.",
+ "wallpaper.g4": "[[Preview]], keyin [[Apply]] ustiga bosing.",
  "wallpaper.gnote": "Bu nomlar Pixel telefonidan. Boshqa telefonlarda so‘zlar biroz boshqacha bo‘lishi mumkin.",
  "wallpaper.s1": "Rasmni tanlang, keyin [[Done]] ustiga bosing.",
  "wallpaper.s2": "[[Lock screen]] yoki [[Home screen]] ni tanlang. [[Next]], keyin [[Done]] ustiga bosing.",
@@ -1655,7 +1655,7 @@
    "My contacts": "My contacts",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Razm solish",
    "Settings": "Sozlamalar",
    "Battery": "Batareya",
    "Apps": "Ilovalar",
@@ -1743,7 +1743,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help: menu names, their order and switches in every answer match the real phone, checked against the maker's current help pages; the page says when each was checked",
+  "source": "owner ask 2026-12-28",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

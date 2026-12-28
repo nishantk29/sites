@@ -358,7 +358,7 @@
  "wallpaper.g1": "මුල් තිරයේ හිස් තැනක ඇඟිල්ල තද කරගෙන සිටින්න.",
  "wallpaper.g2": "[[Wallpaper & style]] තට්ටු කරන්න.",
  "wallpaper.g3": "[[More wallpapers]] තට්ටු කරන්න. කැමති පින්තූරයක් තෝරන්න.",
- "wallpaper.g4": "[[Apply]] තට්ටු කරන්න.",
+ "wallpaper.g4": "[[Preview]] තට්ටු කර, [[Apply]] තට්ටු කරන්න.",
  "wallpaper.gnote": "මේ නම් Pixel ෆෝන්වල ඒවායි. වෙනත් ෆෝන්වල වචන ටිකක් වෙනස් විය හැකියි.",
  "wallpaper.s1": "පින්තූරයක් තෝරා, [[Done]] තට්ටු කරන්න.",
  "wallpaper.s2": "[[Lock screen]] හෝ [[Home screen]] තෝරන්න. [[Next]] තට්ටු කර, [[Done]] තට්ටු කරන්න.",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"පෙරදසුන",
    "Settings": "සැකසීම්",
    "Battery": "බැටරිය",
    "Apps": "යෙදුම්",
@@ -1757,7 +1757,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Archive",
     "Software updates",

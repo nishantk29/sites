@@ -358,7 +358,7 @@
  "wallpaper.g1": "Houd uw vinger op een lege plek van het startscherm.",
  "wallpaper.g2": "Tik op [[Wallpaper & style]].",
  "wallpaper.g3": "Tik op [[More wallpapers]]. Kies een foto die u mooi vindt.",
- "wallpaper.g4": "Tik op [[Apply]].",
+ "wallpaper.g4": "Tik op [[Preview]] en dan op [[Apply]].",
  "wallpaper.gnote": "Deze namen komen van een Pixel. Op andere telefoons kunnen de woorden iets anders zijn.",
  "wallpaper.s1": "Kies een foto en tik op [[Done]].",
  "wallpaper.s2": "Kies [[Lock screen]] of [[Home screen]]. Tik op [[Next]] en dan op [[Done]].",
@@ -1630,7 +1630,7 @@
    "Update All": "Werk alle bij",
    "Enable Dictation": "Schakel dicteerfunctie in"
   },
-  "google": {
+  "google": {"Preview":"Voorbeeld",
    "Display": "Scherm",
    "Wi-Fi": "Wifi",
    "Mobile data": "Mobiele data",
@@ -1709,7 +1709,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Use TalkBack",
     "More wallpapers",

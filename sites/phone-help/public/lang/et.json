@@ -358,7 +358,7 @@
  "wallpaper.g1": "Hoidke sõrme avakuva tühjal kohal.",
  "wallpaper.g2": "Puudutage [[Wallpaper & style]].",
  "wallpaper.g3": "Puudutage [[More wallpapers]]. Valige pilt, mis teile meeldib.",
- "wallpaper.g4": "Puudutage [[Apply]].",
+ "wallpaper.g4": "Puudutage [[Preview]] ja siis [[Apply]].",
  "wallpaper.gnote": "Need nimed on Pixelist. Teistes telefonides võivad sõnad veidi erineda.",
  "wallpaper.s1": "Valige pilt ja puudutage [[Done]].",
  "wallpaper.s2": "Valige [[Lock screen]] või [[Home screen]]. Puudutage [[Next]] ja siis [[Done]].",
@@ -1655,7 +1655,7 @@
    "Gemini History": "Gemini History",
    "Chat content": "Chat content"
   },
-  "google": {
+  "google": {"Preview":"Eelvaade",
    "Settings": "Seaded",
    "Battery": "Aku",
    "Apps": "Rakendused",
@@ -1739,7 +1739,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Select to Speak",
     "Select to Speak shortcut",

@@ -358,7 +358,7 @@
  "wallpaper.g1": "Halten Sie den Finger auf eine leere Stelle im Startbildschirm.",
  "wallpaper.g2": "Tippen Sie auf [[Wallpaper & style]].",
  "wallpaper.g3": "Tippen Sie auf [[More wallpapers]]. Wählen Sie ein Bild, das Ihnen gefällt.",
- "wallpaper.g4": "Tippen Sie auf [[Apply]].",
+ "wallpaper.g4": "Tippen Sie auf [[Preview]], dann auf [[Apply]].",
  "wallpaper.gnote": "Diese Namen gelten für Pixel. Auf anderen Handys kann es etwas anders heißen.",
  "wallpaper.s1": "Wählen Sie ein Bild und tippen Sie auf [[Done]].",
  "wallpaper.s2": "Wählen Sie [[Lock screen]] oder [[Home screen]]. Tippen Sie auf [[Next]], dann auf [[Done]].",
@@ -1619,7 +1619,7 @@
    "Notifications": "Mitteilungen",
    "Location": "Standort"
   },
-  "google": {
+  "google": {"Preview":"Vorschau anzeigen",
    "Display": "Display",
    "Battery": "Akku",
    "Restart": "Neu starten",
@@ -1686,7 +1686,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Set up Bedtime",
     "Touch & hold to start actions",

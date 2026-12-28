@@ -358,7 +358,7 @@
  "wallpaper.g1": "Подержите палец на пустом месте главного экрана.",
  "wallpaper.g2": "Нажмите [[Wallpaper & style]].",
  "wallpaper.g3": "Нажмите [[More wallpapers]]. Выберите картинку по душе.",
- "wallpaper.g4": "Нажмите [[Apply]].",
+ "wallpaper.g4": "Нажмите [[Preview]], потом [[Apply]].",
  "wallpaper.gnote": "Эти названия для Pixel. На других телефонах они могут немного отличаться.",
  "wallpaper.s1": "Выберите картинку и нажмите [[Done]].",
  "wallpaper.s2": "Выберите [[Lock screen]] или [[Home screen]]. Нажмите [[Next]], потом [[Done]].",
@@ -1615,7 +1615,7 @@
    "More": "Еще",
    "Security & sign-in": "Безопасность и вход"
   },
-  "google": {
+  "google": {"Preview":"Посмотреть",
    "Display": "Экран",
    "Battery": "Батарея",
    "Restart": "Перезапустить",
@@ -1701,7 +1701,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Block / report spam",
     "Use TalkBack",

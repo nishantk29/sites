@@ -358,7 +358,7 @@
  "wallpaper.g1": "Тримайте палець на порожньому місці головного екрана.",
  "wallpaper.g2": "Натисніть [[Wallpaper & style]].",
  "wallpaper.g3": "Натисніть [[More wallpapers]]. Виберіть картинку, яка подобається.",
- "wallpaper.g4": "Натисніть [[Apply]].",
+ "wallpaper.g4": "Натисніть [[Preview]], потім [[Apply]].",
  "wallpaper.gnote": "Це назви з телефона Pixel. На інших телефонах слова можуть трохи відрізнятися.",
  "wallpaper.s1": "Виберіть картинку й натисніть [[Done]].",
  "wallpaper.s2": "Виберіть [[Lock screen]] або [[Home screen]]. Натисніть [[Next]], потім [[Done]].",
@@ -1648,7 +1648,7 @@
    "Find My iPhone": "Де iPhone",
    "Send Last Location": "Надіслати останнє місце"
   },
-  "google": {
+  "google": {"Preview":"Переглянути",
    "Settings": "Налаштування",
    "Display": "Екран",
    "Apps": "Додатки",
@@ -1728,7 +1728,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Select to Speak shortcut",
     "Use TalkBack",

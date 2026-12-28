@@ -358,7 +358,7 @@
  "wallpaper.g1": "Haltu fingri á auðum stað á heimaskjánum.",
  "wallpaper.g2": "Ýttu á [[Wallpaper & style]].",
  "wallpaper.g3": "Ýttu á [[More wallpapers]]. Veldu mynd sem þér líkar.",
- "wallpaper.g4": "Ýttu á [[Apply]].",
+ "wallpaper.g4": "Ýttu á [[Preview]] og svo [[Apply]].",
  "wallpaper.gnote": "Þessi heiti eru úr Pixel. Orðin geta verið aðeins önnur í öðrum símum.",
  "wallpaper.s1": "Veldu mynd og ýttu svo á [[Done]].",
  "wallpaper.s2": "Veldu [[Lock screen]] eða [[Home screen]]. Ýttu á [[Next]] og svo [[Done]].",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Forskoða",
    "Settings": "Stillingar",
    "Battery": "Rafhlaða",
    "Apps": "Forrit",
@@ -1756,7 +1756,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

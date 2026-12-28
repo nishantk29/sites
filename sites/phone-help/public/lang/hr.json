@@ -358,7 +358,7 @@
  "wallpaper.g1": "Držite prst na praznom dijelu početnog zaslona.",
  "wallpaper.g2": "Dodirnite [[Wallpaper & style]].",
  "wallpaper.g3": "Dodirnite [[More wallpapers]]. Odaberite sliku koja vam se sviđa.",
- "wallpaper.g4": "Dodirnite [[Apply]].",
+ "wallpaper.g4": "Dodirnite [[Preview]], pa [[Apply]].",
  "wallpaper.gnote": "Ovi su nazivi s Pixela. Drugi telefoni mogu imati malo drukčije riječi.",
  "wallpaper.s1": "Odaberite sliku, pa dodirnite [[Done]].",
  "wallpaper.s2": "Odaberite [[Lock screen]] ili [[Home screen]]. Dodirnite [[Next]], pa [[Done]].",
@@ -1650,7 +1650,7 @@
    "Enable Dictation": "Omogući diktat",
    "Find My iPhone": "Nađi moj iPhone"
   },
-  "google": {
+  "google": {"Preview":"Isprobaj",
    "Restart": "Ponovo pokreni",
    "Screen timeout": "Automatsko isključivanje zaslona",
    "Done": "Gotovo",
@@ -1724,7 +1724,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Block / report spam",
     "Select to Speak",

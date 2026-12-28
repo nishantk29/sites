@@ -358,7 +358,7 @@
  "wallpaper.g1": "Barmağınızı əsas ekranın boş yerində saxlayın.",
  "wallpaper.g2": "[[Wallpaper & style]] seçiminə toxunun.",
  "wallpaper.g3": "[[More wallpapers]] seçiminə toxunun. Bəyəndiyiniz şəkli seçin.",
- "wallpaper.g4": "[[Apply]] seçiminə toxunun.",
+ "wallpaper.g4": "[[Preview]], sonra [[Apply]] seçiminə toxunun.",
  "wallpaper.gnote": "Bu adlar Pixel telefonundandır. Başqa telefonlarda sözlər bir az fərqli ola bilər.",
  "wallpaper.s1": "Şəkil seçin, sonra [[Done]] seçiminə toxunun.",
  "wallpaper.s2": "[[Lock screen]] və ya [[Home screen]] seçin. [[Next]], sonra [[Done]] seçiminə toxunun.",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Önizləmə",
    "Settings": "Ayarlar",
    "Battery": "Batareya",
    "Apps": "Tətbiqlər",
@@ -1756,7 +1756,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

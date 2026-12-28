@@ -358,7 +358,7 @@
  "wallpaper.g1": "Tieni il dito su un punto vuoto della schermata Home.",
  "wallpaper.g2": "Tocca [[Wallpaper & style]].",
  "wallpaper.g3": "Tocca [[More wallpapers]]. Scegli un'immagine che ti piace.",
- "wallpaper.g4": "Tocca [[Apply]].",
+ "wallpaper.g4": "Tocca [[Preview]], poi [[Apply]].",
  "wallpaper.gnote": "Questi nomi sono dei Pixel. Su altri telefoni le parole possono cambiare un po'.",
  "wallpaper.s1": "Scegli un'immagine, poi tocca [[Done]].",
  "wallpaper.s2": "Scegli [[Lock screen]] o [[Home screen]]. Tocca [[Next]], poi [[Done]].",
@@ -1624,7 +1624,7 @@
    "Contacts": "Contatti",
    "Camera": "Fotocamera"
   },
-  "google": {
+  "google": {"Preview":"Anteprima",
    "Display": "Display",
    "Apps": "App",
    "Mobile data": "Dati mobili",
@@ -1682,7 +1682,7 @@
     "Improve the model for everyone",
     "Chat content"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Use TalkBack",
     "More wallpapers",

@@ -358,7 +358,7 @@
  "wallpaper.g1": "Κρατήστε το δάχτυλο σε ένα άδειο σημείο της αρχικής οθόνης.",
  "wallpaper.g2": "Πατήστε [[Wallpaper & style]].",
  "wallpaper.g3": "Πατήστε [[More wallpapers]]. Διαλέξτε μια εικόνα που σας αρέσει.",
- "wallpaper.g4": "Πατήστε [[Apply]].",
+ "wallpaper.g4": "Πατήστε [[Preview]] και μετά [[Apply]].",
  "wallpaper.gnote": "Αυτά τα ονόματα είναι από Pixel. Σε άλλα τηλέφωνα μπορεί να διαφέρουν λίγο.",
  "wallpaper.s1": "Διαλέξτε μια εικόνα και πατήστε [[Done]].",
  "wallpaper.s2": "Διαλέξτε [[Lock screen]] ή [[Home screen]]. Πατήστε [[Next]] και μετά [[Done]].",
@@ -1639,7 +1639,7 @@
    "Enable Dictation": "Ενεργοποίηση της Υπαγόρευσης",
    "Send Last Location": "Αποστολή τοποθεσίας"
   },
-  "google": {
+  "google": {"Preview":"Προεπισκόπηση",
    "Display": "Προβολή",
    "Accessibility": "Προσβασιμότητα",
    "Magnification": "Μεγιστοποίηση",
@@ -1709,7 +1709,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Use TalkBack",
     "More wallpapers",
     "Bedtime",

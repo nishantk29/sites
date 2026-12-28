@@ -358,7 +358,7 @@
  "wallpaper.g1": "ပင်မမျက်နှာပြင်၏ လွတ်နေသောနေရာကို ဖိထားပါ။",
  "wallpaper.g2": "[[Wallpaper & style]] ကို နှိပ်ပါ။",
  "wallpaper.g3": "[[More wallpapers]] ကို နှိပ်ပါ။ ကြိုက်သောပုံကို ရွေးပါ။",
- "wallpaper.g4": "[[Apply]] ကို နှိပ်ပါ။",
+ "wallpaper.g4": "[[Preview]] ကို နှိပ်ပြီး [[Apply]] ကို နှိပ်ပါ။",
  "wallpaper.gnote": "ဤအမည်များမှာ Pixel မှ ဖြစ်သည်။ တခြားဖုန်းများမှာ နည်းနည်း ကွဲနိုင်သည်။",
  "wallpaper.s1": "ပုံကို ရွေးပြီး [[Done]] ကို နှိပ်ပါ။",
  "wallpaper.s2": "[[Lock screen]] သို့မဟုတ် [[Home screen]] ကို ရွေးပါ။ [[Next]] ကို နှိပ်ပြီး [[Done]] ကို နှိပ်ပါ။",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"အစမ်းကြည့်ရန်",
    "Settings": "ဆက်တင်များ",
    "Battery": "ဘက်ထရီ",
    "Apps": "အက်ပ်များ",
@@ -1757,7 +1757,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

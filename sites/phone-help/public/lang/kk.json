@@ -358,7 +358,7 @@
  "wallpaper.g1": "Негізгі экранның бос жерін басып тұрыңыз.",
  "wallpaper.g2": "[[Wallpaper & style]] дегенді басыңыз.",
  "wallpaper.g3": "[[More wallpapers]] дегенді басыңыз. Ұнаған суретті таңдаңыз.",
- "wallpaper.g4": "[[Apply]] дегенді басыңыз.",
+ "wallpaper.g4": "[[Preview]], сосын [[Apply]] дегенді басыңыз.",
  "wallpaper.gnote": "Бұл атаулар Pixel телефонынан. Басқа телефондарда сөздері сәл өзгеше болуы мүмкін.",
  "wallpaper.s1": "Сурет таңдап, [[Done]] дегенді басыңыз.",
  "wallpaper.s2": "[[Lock screen]] не [[Home screen]] дегенді таңдаңыз. [[Next]], сосын [[Done]] дегенді басыңыз.",
@@ -1654,7 +1654,7 @@
    "My contacts": "My contacts",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Алдын ала көру",
    "Settings": "Параметрлер",
    "Battery": "Батарея",
    "Apps": "Қолданбалар",
@@ -1744,7 +1744,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "More",

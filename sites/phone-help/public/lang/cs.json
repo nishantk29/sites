@@ -358,7 +358,7 @@
  "wallpaper.g1": "Podržte prst na prázdném místě plochy.",
  "wallpaper.g2": "Klepněte na [[Wallpaper & style]].",
  "wallpaper.g3": "Klepněte na [[More wallpapers]]. Vyberte obrázek, který se vám líbí.",
- "wallpaper.g4": "Klepněte na [[Apply]].",
+ "wallpaper.g4": "Klepněte na [[Preview]], pak na [[Apply]].",
  "wallpaper.gnote": "Tyto názvy jsou z Pixelu. Jiné telefony je mohou mít trochu jinak.",
  "wallpaper.s1": "Vyberte obrázek, pak klepněte na [[Done]].",
  "wallpaper.s2": "Vyberte [[Lock screen]] nebo [[Home screen]]. Klepněte na [[Next]], pak na [[Done]].",
@@ -1638,7 +1638,7 @@
    "Data Mode": "Využití dat",
    "Low Data Mode": "Režim malého objemu dat"
   },
-  "google": {
+  "google": {"Preview":"Náhled",
    "Uninstall": "Odinstalovat",
    "Screen timeout": "Interval vypnutí obrazovky",
    "More": "Další",
@@ -1710,7 +1710,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Use TalkBack",
     "More wallpapers",

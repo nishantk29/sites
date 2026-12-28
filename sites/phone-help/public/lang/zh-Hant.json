@@ -358,7 +358,7 @@
  "wallpaper.g1": "按住主螢幕上空白的地方。",
  "wallpaper.g2": "點[[Wallpaper & style]]。",
  "wallpaper.g3": "點[[More wallpapers]]，選一張喜歡的圖。",
- "wallpaper.g4": "點[[Apply]]。",
+ "wallpaper.g4": "點[[Preview]]，再點[[Apply]]。",
  "wallpaper.gnote": "這是 Pixel 手機上的名字。別的手機寫法可能稍有不同。",
  "wallpaper.s1": "選一張圖，再點[[Done]]。",
  "wallpaper.s2": "選[[Lock screen]]或[[Home screen]]。點[[Next]]，再點[[Done]]。",
@@ -1631,7 +1631,7 @@
    "Update All": "更新全部",
    "Send Last Location": "傳送最後記錄的位置"
   },
-  "google": {
+  "google": {"Preview":"預覽",
    "Display": "螢幕",
    "Apps": "應用程式",
    "Screen timeout": "螢幕自動關閉",
@@ -1703,7 +1703,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "More wallpapers",
     "Set up Bedtime",
     "Touch & hold to start actions",

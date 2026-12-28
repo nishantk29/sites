@@ -358,7 +358,7 @@
  "wallpaper.g1": "Gardez le doigt sur un endroit vide de l'écran d'accueil.",
  "wallpaper.g2": "Touchez [[Wallpaper & style]].",
  "wallpaper.g3": "Touchez [[More wallpapers]]. Choisissez une image qui vous plaît.",
- "wallpaper.g4": "Touchez [[Apply]].",
+ "wallpaper.g4": "Touchez [[Preview]], puis [[Apply]].",
  "wallpaper.gnote": "Ces noms viennent du Pixel. D'autres téléphones peuvent avoir des mots un peu différents.",
  "wallpaper.s1": "Choisissez une image, puis touchez [[Done]].",
  "wallpaper.s2": "Choisissez [[Lock screen]] ou [[Home screen]]. Touchez [[Next]], puis [[Done]].",
@@ -1619,7 +1619,7 @@
    "Location": "Localisation",
    "Microphone": "Micro"
   },
-  "google": {
+  "google": {"Preview":"Prévisualiser",
    "Settings": "Paramètres",
    "Display": "Affichage",
    "Font size": "Taille de la police",
@@ -1686,7 +1686,7 @@
     "Improve the model for everyone",
     "Chat content"
    ],
-   "google": [
+   "google": ["Preview",
     "Block / report spam",
     "Use TalkBack",
     "Set up Bedtime",

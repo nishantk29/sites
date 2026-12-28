@@ -358,7 +358,7 @@
  "wallpaper.g1": "Үндсэн дэлгэцийн хоосон газар хуруугаа удаан байлгана уу.",
  "wallpaper.g2": "[[Wallpaper & style]] дээр дарна уу.",
  "wallpaper.g3": "[[More wallpapers]] дээр дарна уу. Таалагдсан зургаа сонгоно уу.",
- "wallpaper.g4": "[[Apply]] дээр дарна уу.",
+ "wallpaper.g4": "[[Preview]], дараа нь [[Apply]] дээр дарна уу.",
  "wallpaper.gnote": "Эдгээр нэр Pixel утасных. Бусад утсанд үг нь бага зэрэг өөр байж болно.",
  "wallpaper.s1": "Зургаа сонгоод, [[Done]] дээр дарна уу.",
  "wallpaper.s2": "[[Lock screen]] эсвэл [[Home screen]]-ийг сонгоно уу. [[Next]], дараа нь [[Done]] дээр дарна уу.",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Урьдчилан үзэх",
    "Settings": "Тохиргоо",
    "Battery": "Батарей",
    "Apps": "Апп",
@@ -1756,7 +1756,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

@@ -358,7 +358,7 @@
  "wallpaper.g1": "Մատը պահեք հիմնական էկրանի դատարկ տեղում։",
  "wallpaper.g2": "Հպեք [[Wallpaper & style]]։",
  "wallpaper.g3": "Հպեք [[More wallpapers]]։ Ընտրեք նկար, որը Ձեզ դուր է գալիս։",
- "wallpaper.g4": "Հպեք [[Apply]]։",
+ "wallpaper.g4": "Հպեք [[Preview]], հետո [[Apply]]։",
  "wallpaper.gnote": "Այս անունները Pixel-ից են։ Ուրիշ հեռախոսներում բառերը կարող են մի քիչ տարբեր լինել։",
  "wallpaper.s1": "Ընտրեք նկար, հետո հպեք [[Done]]։",
  "wallpaper.s2": "Ընտրեք [[Lock screen]] կամ [[Home screen]]։ Հպեք [[Next]], հետո [[Done]]։",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Նախադիտում",
    "Settings": "Կարգավորումներ",
    "Battery": "Մարտկոց",
    "Apps": "Հավելվածներ",
@@ -1756,7 +1756,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Ring",
     "Display & touch",
     "Software updates",

@@ -358,7 +358,7 @@
  "wallpaper.g1": "Држете го прстот на празно место на почетниот екран.",
  "wallpaper.g2": "Допрете [[Wallpaper & style]].",
  "wallpaper.g3": "Допрете [[More wallpapers]]. Изберете слика што ви се допаѓа.",
- "wallpaper.g4": "Допрете [[Apply]].",
+ "wallpaper.g4": "Допрете [[Preview]], па [[Apply]].",
  "wallpaper.gnote": "Овие имиња се од Pixel. На други телефони зборовите може да се малку поинакви.",
  "wallpaper.s1": "Изберете слика, па допрете [[Done]].",
  "wallpaper.s2": "Изберете [[Lock screen]] или [[Home screen]]. Допрете [[Next]], па [[Done]].",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Преглед",
    "Settings": "Поставки",
    "Battery": "Батерија",
    "Apps": "Апликации",
@@ -1756,7 +1756,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

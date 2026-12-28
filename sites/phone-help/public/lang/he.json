@@ -358,7 +358,7 @@
  "wallpaper.g1": "לחצו לחיצה ארוכה על מקום ריק במסך הבית.",
  "wallpaper.g2": "הקישו על [[Wallpaper & style]].",
  "wallpaper.g3": "הקישו על [[More wallpapers]]. בחרו תמונה שאתם אוהבים.",
- "wallpaper.g4": "הקישו על [[Apply]].",
+ "wallpaper.g4": "הקישו על [[Preview]], ואז על [[Apply]].",
  "wallpaper.gnote": "השמות האלה הם מ-Pixel. בטלפונים אחרים המילים יכולות להיות קצת שונות.",
  "wallpaper.s1": "בחרו תמונה, ואז הקישו על [[Done]].",
  "wallpaper.s2": "בחרו [[Lock screen]] או [[Home screen]]. הקישו על [[Next]], ואז על [[Done]].",
@@ -1641,7 +1641,7 @@
    "Update All": "עדכן הכל",
    "Turn Passcode On": "הפעל את קוד הגישה"
   },
-  "google": {
+  "google": {"Preview":"תצוגה מקדימה",
    "Font size": "גודל הגופן",
    "Apps": "אפליקציות",
    "Uninstall": "הסרה",
@@ -1724,7 +1724,7 @@
     "Improve the model for everyone",
     "Chat content"
    ],
-   "google": [
+   "google": ["Preview",
     "Use TalkBack",
     "More wallpapers",
     "Set up Bedtime",

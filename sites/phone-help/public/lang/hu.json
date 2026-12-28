@@ -358,7 +358,7 @@
  "wallpaper.g1": "Tartsa az ujját a kezdőképernyő egy üres részén.",
  "wallpaper.g2": "Koppintson erre: [[Wallpaper & style]].",
  "wallpaper.g3": "Koppintson erre: [[More wallpapers]]. Válasszon egy képet, amely tetszik.",
- "wallpaper.g4": "Koppintson erre: [[Apply]].",
+ "wallpaper.g4": "Koppintson erre: [[Preview]], aztán erre: [[Apply]].",
  "wallpaper.gnote": "Ezek a nevek a Pixelről valók. Más telefonokon kicsit mások lehetnek a szavak.",
  "wallpaper.s1": "Válasszon egy képet, aztán koppintson erre: [[Done]].",
  "wallpaper.s2": "Válassza ezt: [[Lock screen]] vagy [[Home screen]]. Koppintson erre: [[Next]], aztán erre: [[Done]].",
@@ -1639,7 +1639,7 @@
    "Send Last Location": "Utolsó helyzet küldése",
    "Use Zoomed": "Alkalmazás"
   },
-  "google": {
+  "google": {"Preview":"Előnézet",
    "Display": "Megjelenítés",
    "Apps": "Alkalmazások",
    "Mobile data": "Mobiladat",
@@ -1700,7 +1700,7 @@
     "Continue with Google",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "More wallpapers",
     "Set up Bedtime",

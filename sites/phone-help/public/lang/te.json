@@ -358,7 +358,7 @@
  "wallpaper.g1": "హోమ్ స్క్రీన్‌లో ఖాళీగా ఉన్న చోట వేలు నొక్కి పట్టుకోండి.",
  "wallpaper.g2": "[[Wallpaper & style]] నొక్కండి.",
  "wallpaper.g3": "[[More wallpapers]] నొక్కండి. నచ్చిన బొమ్మ ఎంచుకోండి.",
- "wallpaper.g4": "[[Apply]] నొక్కండి.",
+ "wallpaper.g4": "[[Preview]] నొక్కి, [[Apply]] నొక్కండి.",
  "wallpaper.gnote": "ఈ పేర్లు Pixel ఫోన్‌వి. వేరే ఫోన్లలో మాటలు కొద్దిగా వేరుగా ఉండవచ్చు.",
  "wallpaper.s1": "బొమ్మ ఎంచుకుని, [[Done]] నొక్కండి.",
  "wallpaper.s2": "[[Lock screen]] లేదా [[Home screen]] ఎంచుకోండి. [[Next]] నొక్కి, [[Done]] నొక్కండి.",
@@ -1641,7 +1641,7 @@
    "Block": "Block",
    "Privacy": "Privacy"
   },
-  "google": {
+  "google": {"Preview":"ప్రివ్యూ చూడండి",
    "Settings": "సెట్టింగ్‌లు",
    "Font size": "ఫాంట్ సైజ్‌",
    "Apps": "యాప్‌లు",
@@ -1706,7 +1706,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

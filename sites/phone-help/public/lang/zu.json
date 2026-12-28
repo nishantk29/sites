@@ -358,7 +358,7 @@
  "wallpaper.g1": "Beka umunwe wakho endaweni engenalutho esikrinini sasekhaya, uwubambe.",
  "wallpaper.g2": "Thepha okuthi [[Wallpaper & style]].",
  "wallpaper.g3": "Thepha okuthi [[More wallpapers]]. Khetha isithombe osithandayo.",
- "wallpaper.g4": "Thepha okuthi [[Apply]].",
+ "wallpaper.g4": "Thepha okuthi [[Preview]], bese uthepha okuthi [[Apply]].",
  "wallpaper.gnote": "Lawa magama awe-Pixel. Ezinye izifoni zingase zisebenzise amagama ahluke kancane.",
  "wallpaper.s1": "Khetha isithombe, bese uthepha okuthi [[Done]].",
  "wallpaper.s2": "Khetha okuthi [[Lock screen]] noma [[Home screen]]. Thepha okuthi [[Next]], bese uthepha okuthi [[Done]].",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Hlola kuqala",
    "Settings": "Izilungiselelo",
    "Battery": "Ibhethri",
    "Apps": "Izinhlelo zokusebenza",
@@ -1756,7 +1756,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

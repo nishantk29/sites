@@ -358,7 +358,7 @@
  "wallpaper.g1": "Țineți degetul pe un loc gol de pe ecranul principal.",
  "wallpaper.g2": "Atingeți [[Wallpaper & style]].",
  "wallpaper.g3": "Atingeți [[More wallpapers]]. Alegeți o poză care vă place.",
- "wallpaper.g4": "Atingeți [[Apply]].",
+ "wallpaper.g4": "Atingeți [[Preview]], apoi [[Apply]].",
  "wallpaper.gnote": "Aceste nume sunt de pe Pixel. Pe alte telefoane cuvintele pot fi puțin diferite.",
  "wallpaper.s1": "Alegeți o poză și atingeți [[Done]].",
  "wallpaper.s2": "Alegeți [[Lock screen]] sau [[Home screen]]. Atingeți [[Next]], apoi [[Done]].",
@@ -1648,7 +1648,7 @@
    "Dictate": "Dictați",
    "Turn Passcode On": "Activați codul"
   },
-  "google": {
+  "google": {"Preview":"Previzualizează",
    "Settings": "Setări",
    "Font size": "Dimensiunea fontului",
    "Uninstall": "Dezinstalează",
@@ -1735,7 +1735,7 @@
     "Continue with Google",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Use TalkBack",
     "More wallpapers",

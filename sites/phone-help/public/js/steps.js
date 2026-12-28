@@ -12,6 +12,7 @@ export const rowOf = ([label, ic]) => row(label, ic, tint(ic));
 
 // The short forms used in more.js.
 export const tap = (w, ic, note) => ({ kind: 'tap', w, ic, note }); // a row in Settings, or in the app that is open
+export const top = (key, ic, note) => ({ kind: 'tap', key, w: ' ', ic, note }); // the first row of Settings when it carries no fixed word, such as your own name
 export const on = (w, ic, note) => ({ kind: 'on', w, ic, note });
 export const off = (w, ic, note) => ({ kind: 'off', w, ic, note });
 export const open = (w, note) => ({ kind: 'open', w, note }); // start an app from the front of the phone
@@ -25,7 +26,7 @@ const appOf = (name) => { const [, ic, c] = LOOKS.find(([re]) => re.test(name)) 
 // steps: the short forms above. Out come the player's steps: each knows the screen it starts on and the one that follows.
 export function walk(steps) {
   const out = []; let title = null, deep = 0; // title: the page the visitor is on. null: still on the front of the phone
-  const pageOf = (s) => (s.kind === 'tap' ? list(title, rowOf([s.w, s.ic], deep), deep ? 1 : 2) : page(title, ...(deep ? [null, flip(s.w, s.ic, s.kind === 'off')] : [flip(s.w, s.ic, s.kind === 'off'), null, null])));
+  const pageOf = (s) => (s.kind === 'tap' ? list(title, rowOf([s.w, s.ic], deep), s.key || deep ? 1 : 2) : page(title, ...(deep ? [null, flip(s.w, s.ic, s.kind === 'off')] : [flip(s.w, s.ic, s.kind === 'off'), null, null])));
   steps.forEach((s, i) => {
     const next = steps[i + 1], more = next && ['tap', 'on', 'off'].includes(next.kind), note = s.note;
     if (s.kind === 'say') { out.push({ say: s.key, note, ...s.more, ...picture(s.scene) }); return; }
@@ -36,7 +37,7 @@ export function walk(steps) {
     }
     if (title === null) { title = 'Settings'; deep = 0; out.push({ say: 'open.settings', on: ['home', {}], do: 'tap', at: 'settings', to: pageOf(s) }); }
     const here = pageOf(s);
-    if (s.kind === 'tap') { title = s.w; deep += 1; out.push({ say: 'do.tap', w: s.w, note, on: here, do: 'tap', at: 'row', to: more ? pageOf(next) : list(title, null) }); return; }
+    if (s.kind === 'tap') { title = s.w; deep += 1; out.push({ say: s.key || 'do.tap', w: s.key ? undefined : s.w, note, on: here, do: 'tap', at: 'row', to: more ? pageOf(next) : list(title, null) }); return; }
     out.push({ say: s.kind === 'on' ? 'do.on' : 'do.off', w: s.w, note, on: here, do: 'switch' }); deep = Math.max(1, deep);
   });
   return out;

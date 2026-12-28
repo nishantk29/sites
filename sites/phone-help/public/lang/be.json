@@ -358,7 +358,7 @@
  "wallpaper.g1": "Утрымлівайце палец на пустым месцы галоўнага экрана.",
  "wallpaper.g2": "Націсніце [[Wallpaper & style]].",
  "wallpaper.g3": "Націсніце [[More wallpapers]]. Выберыце малюнак, які падабаецца.",
- "wallpaper.g4": "Націсніце [[Apply]].",
+ "wallpaper.g4": "Націсніце [[Preview]], потым [[Apply]].",
  "wallpaper.gnote": "Гэтыя назвы з Pixel. На іншых тэлефонах словы могуць быць крыху іншыя.",
  "wallpaper.s1": "Выберыце малюнак, потым націсніце [[Done]].",
  "wallpaper.s2": "Выберыце [[Lock screen]] або [[Home screen]]. Націсніце [[Next]], потым [[Done]].",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Прагледзець",
    "Settings": "Налады",
    "Battery": "Акумулятар",
    "Apps": "Праграмы",
@@ -1756,7 +1756,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

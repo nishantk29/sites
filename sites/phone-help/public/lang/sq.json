@@ -358,7 +358,7 @@
  "wallpaper.g1": "Mbaje gishtin në një vend bosh të ekranit bazë.",
  "wallpaper.g2": "Trokit te [[Wallpaper & style]].",
  "wallpaper.g3": "Trokit te [[More wallpapers]]. Zgjidh një figurë që të pëlqen.",
- "wallpaper.g4": "Trokit te [[Apply]].",
+ "wallpaper.g4": "Trokit te [[Preview]], pastaj te [[Apply]].",
  "wallpaper.gnote": "Këta emra janë nga Pixel. Telefonat e tjerë mund të kenë fjalë pak të ndryshme.",
  "wallpaper.s1": "Zgjidh një figurë, pastaj trokit te [[Done]].",
  "wallpaper.s2": "Zgjidh [[Lock screen]] ose [[Home screen]]. Trokit te [[Next]], pastaj te [[Done]].",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"Pamja paraprake",
    "Settings": "Cilësimet",
    "Battery": "Bateria",
    "Apps": "Aplikacionet",
@@ -1757,7 +1757,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

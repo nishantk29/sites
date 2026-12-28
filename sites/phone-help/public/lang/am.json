@@ -358,7 +358,7 @@
  "wallpaper.g1": "ጣትዎን በመነሻ ስክሪኑ ባዶ ቦታ ላይ ተጭነው ይያዙ።",
  "wallpaper.g2": "[[Wallpaper & style]] የሚለውን ይንኩ።",
  "wallpaper.g3": "[[More wallpapers]] የሚለውን ይንኩ። የወደዱትን ምስል ይምረጡ።",
- "wallpaper.g4": "[[Apply]] የሚለውን ይንኩ።",
+ "wallpaper.g4": "[[Preview]] የሚለውን፣ ከዚያ [[Apply]] የሚለውን ይንኩ።",
  "wallpaper.gnote": "እነዚህ ስሞች ከPixel ናቸው። ሌሎች ስልኮች ትንሽ የተለያዩ ቃላት ሊጠቀሙ ይችላሉ።",
  "wallpaper.s1": "ምስል ይምረጡ፣ ከዚያ [[Done]] የሚለውን ይንኩ።",
  "wallpaper.s2": "[[Lock screen]] ወይም [[Home screen]] የሚለውን ይምረጡ። [[Next]] የሚለውን፣ ከዚያ [[Done]] የሚለውን ይንኩ።",
@@ -1670,7 +1670,7 @@
    "Log out": "Log out",
    "You": "You"
   },
-  "google": {
+  "google": {"Preview":"ቅድመ ዕይታ",
    "Settings": "ቅንብሮች",
    "Battery": "ባትሪ",
    "Apps": "መተግበሪያዎች",
@@ -1757,7 +1757,7 @@
   },
   "unsure": {
    "iphone": [],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

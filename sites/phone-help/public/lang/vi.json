@@ -358,7 +358,7 @@
  "wallpaper.g1": "Giữ ngón tay ở chỗ trống trên màn hình chính.",
  "wallpaper.g2": "Bấm [[Wallpaper & style]].",
  "wallpaper.g3": "Bấm [[More wallpapers]]. Chọn hình bạn thích.",
- "wallpaper.g4": "Bấm [[Apply]].",
+ "wallpaper.g4": "Bấm [[Preview]], rồi [[Apply]].",
  "wallpaper.gnote": "Đây là tên trên máy Pixel. Máy khác có thể ghi hơi khác.",
  "wallpaper.s1": "Chọn một hình, rồi bấm [[Done]].",
  "wallpaper.s2": "Chọn [[Lock screen]] hoặc [[Home screen]]. Bấm [[Next]], rồi [[Done]].",
@@ -1620,7 +1620,7 @@
    "More": "Khác",
    "Camera": "Camera"
   },
-  "google": {
+  "google": {"Preview":"Xem trước",
    "Font size": "Cỡ chữ",
    "Restart": "Bắt đầu lại",
    "Airplane mode": "Chế độ trên máy bay",
@@ -1687,7 +1687,7 @@
     "Improve the model for everyone",
     "Chat content"
    ],
-   "google": [
+   "google": ["Preview",
     "Display size and text",
     "Software updates",
     "Use TalkBack",

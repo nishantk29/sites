@@ -358,7 +358,7 @@
  "wallpaper.g1": "홈 화면의 빈 곳을 길게 누르세요.",
  "wallpaper.g2": "[[Wallpaper & style]]을(를) 누르세요.",
  "wallpaper.g3": "[[More wallpapers]]을(를) 누르세요. 마음에 드는 그림을 고르세요.",
- "wallpaper.g4": "[[Apply]]을(를) 누르세요.",
+ "wallpaper.g4": "[[Preview]]을(를) 누른 뒤 [[Apply]]을(를) 누르세요.",
  "wallpaper.gnote": "이 이름들은 Pixel 기준입니다. 다른 휴대폰은 말이 조금 다를 수 있습니다.",
  "wallpaper.s1": "그림을 고른 뒤 [[Done]]을(를) 누르세요.",
  "wallpaper.s2": "[[Lock screen]] 또는 [[Home screen]]을(를) 고르세요. [[Next]]을(를) 누른 뒤 [[Done]]을(를) 누르세요.",
@@ -1626,7 +1626,7 @@
    "Collections": "모음",
    "More": "더 보기"
   },
-  "google": {
+  "google": {"Preview":"미리보기",
    "Font size": "글꼴 크기",
    "Apps": "앱",
    "Uninstall": "제거",
@@ -1685,7 +1685,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "Use TalkBack",
     "More wallpapers",

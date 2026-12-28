@@ -358,7 +358,7 @@
  "wallpaper.g1": "Pidä sormea aloitusnäytön tyhjässä kohdassa.",
  "wallpaper.g2": "Napauta [[Wallpaper & style]].",
  "wallpaper.g3": "Napauta [[More wallpapers]]. Valitse kuva, josta pidät.",
- "wallpaper.g4": "Napauta [[Apply]].",
+ "wallpaper.g4": "Napauta [[Preview]] ja sitten [[Apply]].",
  "wallpaper.gnote": "Nämä nimet ovat Pixelistä. Muissa puhelimissa sanat voivat olla hieman erilaisia.",
  "wallpaper.s1": "Valitse kuva ja napauta [[Done]].",
  "wallpaper.s2": "Valitse [[Lock screen]] tai [[Home screen]]. Napauta [[Next]] ja sitten [[Done]].",
@@ -1643,7 +1643,7 @@
    "Delete App": "Poista appi",
    "App Updates": "Appipäivitykset"
   },
-  "google": {
+  "google": {"Preview":"Esikatsele",
    "Font size": "Fontin koko",
    "Apps": "Sovellukset",
    "Accessibility": "Saavutettavuus",
@@ -1721,7 +1721,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Display & touch",
     "Software updates",
     "Block / report spam",

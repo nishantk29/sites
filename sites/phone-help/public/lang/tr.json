@@ -358,7 +358,7 @@
  "wallpaper.g1": "Ana ekranda boş bir yerde parmağınızı basılı tutun.",
  "wallpaper.g2": "[[Wallpaper & style]] yazısına dokunun.",
  "wallpaper.g3": "[[More wallpapers]] yazısına dokunun. Beğendiğiniz resmi seçin.",
- "wallpaper.g4": "[[Apply]] yazısına dokunun.",
+ "wallpaper.g4": "Önce [[Preview]], sonra [[Apply]] yazısına dokunun.",
  "wallpaper.gnote": "Bu adlar Pixel telefonlardandır. Başka telefonlarda yazılar biraz farklı olabilir.",
  "wallpaper.s1": "Bir resim seçin, sonra [[Done]] yazısına dokunun.",
  "wallpaper.s2": "[[Lock screen]] veya [[Home screen]] seçin. Önce [[Next]], sonra [[Done]] yazısına dokunun.",
@@ -1630,7 +1630,7 @@
    "Wi-Fi Calling": "Wi-Fi ile Arama",
    "More": "Daha Fazla"
   },
-  "google": {
+  "google": {"Preview":"Önizleme",
    "Wi-Fi": "Kablosuz",
    "Airplane mode": "Uçak modu",
    "More": "Diğer",
@@ -1681,7 +1681,7 @@
     "Data controls",
     "Improve the model for everyone"
    ],
-   "google": [
+   "google": ["Preview",
     "Software updates",
     "More wallpapers",
     "Set up Bedtime",
