@@ -1245,6 +1245,8 @@
  "end.open": "Otvoriť AI",
  "end.lost": "Niekto má môj kód alebo peniaze",
  "ask.ready": "Skopírujte toto a prilepte to do aplikácie. Slová si upravte podľa seba.",
+ "cuts.title": "Skratky v telefóne",
+ "cuts.count": "Skratky: {n}",
  "_phone": {
   "all": {
    "Settings": "Nastavenia",

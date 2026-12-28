@@ -1245,6 +1245,8 @@
  "end.open": "Otvori AI",
  "end.lost": "Otkriven kod ili dan novac",
  "ask.ready": "Kopirajte ovo i zalijepite u aplikaciju. Promijenite riječi da odgovaraju vama.",
+ "cuts.title": "Prečaci na telefonu",
+ "cuts.count": "Prečaci: {n}",
  "_phone": {
   "all": {
    "Settings": "Postavke",
