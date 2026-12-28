@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createEngine } from '../public/js/ask.js';
+import { byChance } from '../public/js/tools.js';
 import { SETTLED, LIVE, UNKNOWN, CHECKED_THROUGH } from './claims.js';
 
 const load = (f) => JSON.parse(readFileSync(new URL(`../public/data/${f}.json`, import.meta.url), 'utf8'));
@@ -21,8 +22,15 @@ test('claims outside the data say so and offer something else', () => {
 });
 test('"not" turns the answer round', () => {
   for (const [a, b] of [['Arsenal will win the league', "Arsenal won't win the league"], ['Everton have been relegated', 'Everton have never been relegated'], ['Haaland will win the Golden Boot', "Haaland won't win the Golden Boot"]]) {
-    const [x, y] = [E.ask(a), E.ask(b)]; assert.notEqual(x.verdict, y.verdict, a); assert.ok(Math.abs(x.x + y.x - 1) < 0.02, a);
+    const [x, y] = [E.ask(a), E.ask(b)];
+    // a chance in the middle is "it depends" whichever way round it is said, and new results can put a claim there
+    assert.equal(y.verdict, { yes: 'no', no: 'yes', depends: 'depends' }[x.verdict], a);
+    assert.ok(Math.abs(x.x + y.x - 1) < 0.02, a);
   }
+  assert.equal(E.ask('Everton have been relegated').verdict, 'no'); // history, so this one must always flip
+});
+test('the verdict goes by the number on the page', () => {
+  assert.deepEqual([0.746, 0.744, 0.254, 0.256].map(byChance), ['yes', 'depends', 'no', 'depends']);
 });
 test('every sentence is clean, and every suggestion can be answered', () => {
   const seen = new Set();
