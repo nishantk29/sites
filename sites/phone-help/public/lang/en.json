@@ -1228,5 +1228,7 @@
   "end.use": "Now ask it this.",
   "end.open": "Open an AI app",
   "end.lost": "I gave a code or money",
-  "ask.ready": "Copy this, then paste it in the app. Change the words to fit you."
+  "ask.ready": "Copy this, then paste it in the app. Change the words to fit you.",
+  "cuts.title": "Phone shortcuts",
+  "cuts.count": "{n} quick ways"
 }

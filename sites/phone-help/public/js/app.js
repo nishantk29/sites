@@ -6,6 +6,7 @@ import { picker } from './picker.js';
 import { PLACES, countryOf } from './countries.js';
 import { SCAM, NETS, WITHOUT } from './local.js';
 import { globe } from './globe.js';
+import { CUTS, QUICK, SHELVES, SWITCH, apart, cutsFor, named, wordsFor } from './shortcuts.js';
 import { flow, phrases, thai, burmese, closed, khmer, lao, particle } from './phrases.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
@@ -96,12 +97,69 @@ const suits = (id) => !FIXES[id]?.only || !country || FIXES[id].only === country
 const pic = (id) => `<a class="pic" href="#${id}"><span class="art">${tile(id)}${NEXT}</span><span class="name">${head(t(`${id}.name`))}${FIXES[id]?.only ? `<small>${esc(t(`only.${FIXES[id].only}`))}</small>` : ''}</span></a>`;
 const wall = (ids, few) => `<div class="wall wrap${few ? ' few' : ''}">${ids.filter(suits).map(pic).join('')}</div>`;
 const subject = (g) => `<a class="subject" href="#${g}"><span class="art">${tile(g, true)}</span><span class="name">${head(t(`group.${g}`))}<small>${esc(t('top.count', { n: GROUPS[g].filter(suits).length }))}</small></span>${NEXT}</a>`;
-const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${head(t('top.topics'))}</h2><div class="subjects wrap">${Object.keys(GROUPS).map(subject).join('')}<a class="subject" href="#ask"><span class="art">${tile('ask', true)}</span><span class="name">${head(t('ask.name'))}</span>${NEXT}</a></div></section>`;
+// A language offers the shortcuts once it has their words.
+const quick = () => words === english || !!words['cuts.title'];
+const shortcuts = () => !quick() ? '' : `<a class="subject" href="#shortcuts"><span class="art">${tile('cuts', true)}</span><span class="name">${head(t('cuts.title'))}<small>${esc(t('cuts.count', { n: Object.keys(SHELVES).flatMap((s) => cutsFor(kind, s)).length }))}</small></span>${NEXT}</a>`;
+const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${head(t('top.topics'))}</h2><div class="subjects wrap">${shortcuts()}${Object.keys(GROUPS).map(subject).join('')}<a class="subject" href="#ask"><span class="art">${tile('ask', true)}</span><span class="name">${head(t('ask.name'))}</span>${NEXT}</a></div></section>`;
 const walls = () => `<section class="set"><h2>${head(t('top.most'))}</h2>${wall(TOP)}</section>${subjects()}`;
 // Emergency numbers, bank rules and government papers differ by country. The rest of the site does not.
 const LOCAL = ['scams', 'mail'];
 function topic(g) {
   main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${head(t(`group.${g}`))}</h1>${LOCAL.includes(g) ? `<p class="quiet">${prose(t('covers.here'))}</p>` : ''}</div></div>${wall(GROUPS[g])}${translated('wrap')}`;
+}
+
+// --- Shortcuts: small moves of a finger or a side button, each shown moving (moves.js, fetched when somebody comes to look) ----
+const has = (key) => words[key] ?? english[key], cutKey = (id, k = kind) => wordsFor(id, k).find(has);
+const cutLook = (id) => ({ hand: Object.keys(CUTS).indexOf(id) });
+const cutGlass = () => { const g = glass('cuts'), own = { ...LABELS[kind]?.[lang], ...words._cuts }; return { ...g, rtl: false, say: (w) => { const v = g.say(w); return v === w ? own[w] || w : v; } }; };
+// Their words are a file of their own, fetched the first time somebody wants them.
+let cutWords; const cutsReady = () => cutWords === words;
+async function loadCuts() {
+  const mine = words, code = quick() ? lang : 'en';
+  const got = await json(`lang/cuts/${code}.json`); Object.assign(code === 'en' ? english : mine, shaped(got, code)); if (mine === words) cutWords = words;
+}
+// What to do when it is turned off: the name of the setting is said only where it is known in the language of the page.
+const switchNote = (id, g) => { const w = SWITCH[id]?.[kind]; return w === undefined ? '' : [t('cuts.on'), w && (lang === 'en' || g.say(w) !== w) && t('cuts.find', { name: w })].filter(Boolean).join(' '); };
+const picks = (then) => main.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; store.set('phone', kind); then(); main.querySelector(`[data-kind="${kind}"]`)?.focus({ preventScroll: true }); }));
+const oneCut = (g) => (id) => `<a class="pic cut" href="#cut-${id}" data-cut="${id}"><span class="stage"></span><span class="name">${head(t(`cut.${id}.name`)).replaceAll('\u00a0', ' ')}</span><span class="how">${rich(t(cutKey(id)), g).replaceAll('\u00a0', ' ')}</span></a>`;
+// Only what is on the screen moves, and each plays twice when it comes into view.
+function moving(box) {
+  const films = new Map(), stage = (a) => a.firstElementChild;
+  const g = cutGlass(); let see = null, gone = false;
+  const all = { stop() { gone = true; see?.disconnect(); films.forEach((f) => f.stop()); }, pause() { films.forEach((f) => f.running && f.pause()); }, fit() { films.forEach((f) => f.fit()); } };
+  import('./moves.js').then(({ run }) => {
+    if (gone) return;
+    see = new IntersectionObserver((seen) => {
+      let turn = 0;
+      for (const { target: a, isIntersecting: on, intersectionRatio: part } of seen) {
+        const id = a.dataset.cut, f = films.get(a);
+        if (!on) { f?.rest(); continue; }
+        if (!f) films.set(a, run(stage(a), CUTS[id][kind], cutLook(id), g, { still: still.matches || part < 0.6, wait: 260 * turn++, edge: root.dir !== 'rtl' }));
+        else if (part >= 0.6 && !f.running && !still.matches) f.start(true);
+      }
+    }, { threshold: [0, 0.6] });
+    box.querySelectorAll('[data-cut]').forEach((a) => { see.observe(a); a.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !still.matches) { const f = films.get(a); if (f && !f.running) f.start(true); } }); });
+  }).catch(() => { /* offline before it was saved: the words are there */ });
+  return all;
+}
+function cuts() {
+  const one = oneCut(cutGlass());
+  main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${head(t('cuts.title'))}</h1><p>${prose(t('cuts.what'))}</p>${kinds()}</div></div>
+    ${Object.keys(SHELVES).map((s) => [s, cutsFor(kind, s)]).filter(([, ids]) => ids.length).map(([s, ids]) => `<section class="set"><h2>${head(t(`cuts.${s}`))}</h2><div class="wall cuts wrap">${ids.map(one).join('')}</div></section>`).join('')}${translated('wrap')}`;
+  picks(() => { film?.stop(); cuts(); });
+  film = moving(main);
+}
+function cut(id) {
+  const all = Object.keys(SHELVES).flatMap((s) => cutsFor(kind, s)), g = cutGlass(), key = cutKey(id), how = t(key), note = [has(`${key}.note`) && t(`${key}.note`), switchNote(id, g)].filter(Boolean).join(' '), name = t(`cut.${id}.name`), next = all[(all.indexOf(id) + 1) % all.length];
+  main.innerHTML = `<div class="fix"><div class="stage"></div><div class="side${how.length + note.length > 110 ? ' much' : ''}">
+    <div class="line mid"><a class="link" href="#shortcuts">${PREV}${esc(t('cuts.all'))}</a><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 30)}</button></div>
+    <h1 class="say">${head(name)}</h1><p class="how">${rich(how, g)}</p>${note ? `<p class="quiet">${rich(note, g)}</p>` : ''}
+    ${CUTS[id][kind].turnon ? `<a class="link" href="#${CUTS[id][kind].turnon}">${esc(t('cuts.how'))}</a>` : ''}
+    <div class="moves"><button class="big" type="button" data-go="cut-${next}">${esc(t('cuts.next'))}${NEXT}</button></div></div></div>`;
+  const stage = main.querySelector('.stage'), b = document.createElement('button'); b.type = 'button'; b.className = 'film act';
+  const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
+  main.querySelector('.hear').addEventListener('click', (e) => hear(e.currentTarget, [name, how, note].filter(Boolean).map((s) => spoken(s, g)).join('. ').replace(/([.?!।])\. /g, '$1 ')));
+  import('./moves.js').then(({ run }) => { if (!stage.isConnected) return; film = run(stage, CUTS[id][kind], cutLook(id), g, { still: still.matches, onstate: face }); b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); face(film.running ? 'playing' : 'rest'); }).catch(() => {});
 }
 
 // --- Pages -----------------------------------------------------------------------------------------------------------------------
@@ -170,11 +228,24 @@ function tell(text, got, none = false) {
   if (FAR && sent && !seek.urgent(text)) fetch('/api/asked', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: sent, lang, got, none }) }).catch(() => { /* offline */ });
 }
 let turn = 0, shown = [], heard = '';
+// Shortcuts that do the same thing faster, or that carry the words of the question in their name.
+async function quickly(text, ids) {
+  const none = { html: '' }; if (!quick()) return none;
+  try { if (!cutsReady()) await loadCuts(); } catch { return none; }
+  const n = seek.normalise, here = Object.keys(SHELVES).flatMap((s) => cutsFor(kind, s));
+  const names = here.map((id) => [id, n(t(`cut.${id}.name`))]), exact = named(n(text), names);
+  const got = [...new Set([...exact, ...ids.flatMap((i) => QUICK[i] || [])])].filter((id) => here.includes(id)).slice(0, 2);
+  // "Shortcuts", in English or in the word this language uses; not "phone", which is in many of the names.
+  const all = apart(n(t('cuts.title')), names.map(([, name]) => name)).some((w) => n(text).includes(w)) || /shortcut/.test(n(text)) ? shortcuts() : '';
+  const html = got.length || all ? `<section class="set fast">${got.length ? `<h2>${head(t('cuts.title'))}</h2><div class="wall cuts wrap">${got.map(oneCut(cutGlass())).join('')}</div>` : ''}${all ? `<div class="subjects wrap">${all}</div>` : ''}</section>` : '';
+  return { html, sure: !!(exact.length || all), only: !!all };
+}
 async function answer(text, final) {
   const mine = ++turn;
   const box = document.getElementById('found'); if (!box) return;
   await finder(); if (mine !== turn || !box.isConnected) return;
   if (lang === 'sr' || lang === 'uz') text = seek.latin(text, lang);
+  film?.stop(); film = null;
   if (seek.normalise(text).length < 3) { box.innerHTML = walls(); main.classList.remove('found'); return; }
   if (COYG.test(seek.normalise(text))) { egg(box); return; }
   await loadSearch(text);
@@ -184,9 +255,11 @@ async function answer(text, final) {
   shown = r.kind === 'one' ? [r.intent] : r.kind === 'ask' ? r.intents : [];
   if (final && r.kind !== 'danger') tell(text, shown);
   if (r.kind === 'danger') { if (final) location.hash = 'danger'; else box.innerHTML = `<div class="read alarm">${alarm()}</div>`; return; }
-  if (r.kind === 'none') { if (final) location.hash = 'ask'; else { main.classList.add('found'); box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`;} return; }
-  const ids = shown; main.classList.add('found');
-  box.innerHTML = `${r.kind === 'ask' ? `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('search.unsure'))}</p>` : ''}${wall(ids, true)}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask" data-none>${esc(t('search.none'))}</a></p>${ids.some((i) => seek.RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
+  const fast = await quickly(text, shown); if (mine !== turn || !box.isConnected) return;
+  if (r.kind === 'none' && !fast.html) { if (final) location.hash = 'ask'; else { main.classList.add('found'); box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`;} return; }
+  const ids = fast.only ? [] : shown; main.classList.add('found');
+  box.innerHTML = `${fast.sure ? fast.html : ''}${r.kind === 'ask' && ids.length ? `<p class="tell wrap" style="padding-block:var(--s1) var(--s4)">${esc(t('search.unsure'))}</p>` : ''}${ids.length ? wall(ids, true) : ''}${fast.sure ? '' : fast.html}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask" data-none>${esc(t('search.none'))}</a></p>${ids.some((i) => seek.RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
+  if (fast.html) film = moving(box);
   mend(); // the answers found come after the page was laid out
   if (final) box.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' }); else lift(box);
 }
@@ -334,8 +407,9 @@ let first = true;
 function show() {
   film?.stop(); film = null; synth?.cancel(); main.classList.remove('found'); world?.stop(); world = null; document.getElementById('lands')?.remove();
   const h = decodeURIComponent(location.hash.slice(1)), [id, n] = h.split('-');
-  const pages = { ask, told, danger, good, place, about };
-  if (FIXES[id]) fix(id, Math.min(Math.max(1, +n || 1), stepsOf(id).length + 1)); else if (GROUPS[id]) topic(id); else if (pages[id]) pages[id](); else if (h !== 'main') home();
+  if ((id === 'shortcuts' || id === 'cut') && !cutsReady()) { loadCuts().then(() => { if (location.hash.slice(1).startsWith(id) && cutsReady()) show(); }).catch(() => { location.hash = 'subjects'; }); return; }
+  const pages = { ask, told, danger, good, place, about, shortcuts: cuts };
+  if (id === 'cut' && CUTS[n]?.[kind]) cut(n); else if (id === 'cut') cuts(); else if (FIXES[id]) fix(id, Math.min(Math.max(1, +n || 1), stepsOf(id).length + 1)); else if (GROUPS[id]) topic(id); else if (pages[id]) pages[id](); else if (h !== 'main') home();
   const named = FIXES[id] ? t(`${id}.name`) : h && main.querySelector('h1')?.textContent; document.title = named && !main.querySelector('.find') ? `${named} | Phone Help` : 'Phone Help';
   if (!first) { scrollTo(0, 0); main.focus({ preventScroll: true }); } first = false;
   if (id === 'subjects') document.getElementById(id).scrollIntoView();
@@ -356,13 +430,13 @@ new MutationObserver(() => { mend(); document.fonts.ready.then(mend); }).observe
 document.fonts.addEventListener('loadingdone', mend);
 document.addEventListener('visibilitychange', () => { if (document.hidden) film?.pause?.(); });
 
+// Some languages need marks between or inside words so that lines break in the right places. Google-ის stays in one piece.
+const SHAPE = { my: closed, km: khmer, lo: lao, ka: (s) => s.replace(/-(?=[ა-ჰ])/g, '-\u2060') };
+const shaped = (w, code) => (SHAPE[code] ? JSON.parse(SHAPE[code](JSON.stringify(w))) : w);
+
 async function speak(code) {
   lang = langs.some((l) => l.code === code) ? code : 'en';
-  words = lang === 'en' ? english : await json(`lang/${lang}.json`).catch(() => ({}));
-  if (lang === 'my') words = JSON.parse(closed(JSON.stringify(words)));
-  if (lang === 'km') words = JSON.parse(khmer(JSON.stringify(words)));
-  if (lang === 'lo') words = JSON.parse(lao(JSON.stringify(words)));
-  if (lang === 'ka') words = JSON.parse(JSON.stringify(words).replace(/-(?=[ა-ჰ])/g, '-\u2060')); // Google-ის stays in one piece
+  words = lang === 'en' ? english : shaped(await json(`lang/${lang}.json`).catch(() => ({})), lang);
   root.lang = lang; root.dir = L().dir;
   // The shared bar is written in English: its own words follow the page.
   const bar = { '.nk-nav-btn__word': 'nav.menu', '.nk-nav__home span': 'nav.home', '.nk-nav a[href="#about"] span': 'help.title' };
