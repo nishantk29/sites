@@ -1245,6 +1245,8 @@
  "end.open": "打开 AI 应用",
  "end.lost": "我给了验证码或钱",
  "ask.ready": "复制这段话，贴到应用里。把词改成您自己的情况。",
+ "cuts.title": "手机快捷操作",
+ "cuts.count": "{n} 个快捷方法",
  "_phone": {
   "all": {
    "Settings": "设置",

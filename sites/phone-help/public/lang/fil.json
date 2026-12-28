@@ -1244,5 +1244,7 @@
   "end.use": "Ngayon, ito ang itanong mo.",
   "end.open": "Magbukas ng AI app",
   "end.lost": "Nakapagbigay ako ng code o pera",
-  "ask.ready": "Kopyahin ito, tapos i-paste sa app. Palitan ang mga salita para bumagay sa iyo."
+  "ask.ready": "Kopyahin ito, tapos i-paste sa app. Palitan ang mga salita para bumagay sa iyo.",
+  "cuts.title": "Mga shortcut sa phone",
+  "cuts.count": "{n} mabilis na paraan"
 }

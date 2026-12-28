@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help lists the quick moves of iPhone, Samsung and other Android phones, each with a moving picture, and finds them by name in the search",
+  "source": "owner ask 2026-12-28",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

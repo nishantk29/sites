@@ -1756,5 +1756,7 @@
     "Chat content"
    ]
   }
- }
+ },
+  "cuts.title": "Raccourcis du téléphone",
+  "cuts.count": "{n} gestes rapides"
 }
