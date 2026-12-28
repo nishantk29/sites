@@ -1245,6 +1245,8 @@
  "end.open": "Buka aplikasi AI",
  "end.lost": "Saya sudah beri kod atau wang",
  "ask.ready": "Salin ini, kemudian tampal dalam aplikasi. Ubah perkataannya supaya sesuai dengan anda.",
+ "cuts.title": "Pintasan telefon",
+ "cuts.count": "{n} cara pantas",
  "_phone": {
   "all": {
    "Settings": "Tetapan",

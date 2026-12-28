@@ -1245,6 +1245,8 @@
  "end.open": "Odpri UI",
  "end.lost": "Koda ali denar je že pri njih",
  "ask.ready": "Kopirajte to in prilepite v aplikacijo. Besede spremenite, da bodo ustrezale vam.",
+ "cuts.title": "Bližnjice na telefonu",
+ "cuts.count": "Bližnjice: {n}",
  "_phone": {
   "all": {
    "Settings": "Nastavitve",

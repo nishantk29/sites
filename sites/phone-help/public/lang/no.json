@@ -1245,6 +1245,8 @@
  "end.open": "Åpne en AI-app",
  "end.lost": "Jeg har gitt bort en kode eller penger",
  "ask.ready": "Kopier dette, og lim det inn i appen. Endre ordene så de passer for deg.",
+ "cuts.title": "Snarveier på telefonen",
+ "cuts.count": "{n} snarveier",
  "_phone": {
   "all": {
    "Settings": "Innstillinger",
