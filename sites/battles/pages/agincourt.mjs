@@ -44,7 +44,7 @@ page({
   <p class="opening__watch" data-opening><strong>Watch for</strong> the narrow, muddy field. The French cannot spread out, and their horsemen cannot pass the stakes.</p>
   <p class="lesson__why" id="why">A narrow field between woods suited the smaller army, and it had rained all night.</p>
   <div class="lesson__end" id="end" hidden>
-    <p>The idea: pick ground where the enemy’s numbers count for nothing, and let him wear himself out reaching you.</p>
+    <p class="lesson__idea">Pick ground where the enemy’s numbers count for nothing, and let him wear himself out reaching you.</p>
     <p class="lesson__where">Used again at <a href="/gettysburg/">Gettysburg</a>, 1863, where one side held the hills.</p>
     <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the French cross the mud again</button>
   </div>

@@ -1,0 +1,8 @@
+{
+  "rule": "Site text must not be stale or read as AI-written: no slogans, labels or clever closing lines; keep facts, sources and notices",
+  "source": "owner ask 2026-12-28",
+  "scope": "all",
+  "check": null,
+  "status": "gap",
+  "note": ""
+}

@@ -18,7 +18,7 @@ const cabinet = `<table class="cabinet">
 
 const unbeaten = `<figure class="run">
 <div class="run__grid" role="img" aria-label="49 league matches without defeat: 36 wins and 13 draws">${'<i class="w"></i>'.repeat(36)}${'<i class="d"></i>'.repeat(13)}</div>
-<figcaption><b>49 league games, no defeats.</b> 36 wins (red) and 13 draws (white), May 2003 to October 2004. Counted, not in order.</figcaption>
+<figcaption><b>49 league games, no defeats.</b> 36 wins (red) and 13 draws (white), May 2003 to October 2004. Results are grouped, not in match order.</figcaption>
 </figure>`;
 
 const chapter = (when, title, body) => `<section class="chapter"><p class="when">${when}</p><div><h2>${title}</h2>${body}</div></section>`;
@@ -38,7 +38,7 @@ export default {
 ${chapter('1886', 'Men from the gun works', `<p>Workers at the Royal Arsenal in Woolwich, south-east London, where the army's guns were made, clubbed together for a football. Fifteen of them paid sixpence each.</p>
 <p>They played their first game as Dial Square, after one of the workshops, and won 6-0. On Christmas Day 1886 they met in a pub by Woolwich Arsenal station and renamed themselves Royal Arsenal.</p>
 <p>In 1893, by then called Woolwich Arsenal, they became the first club from the south of England in the Football League.</p>`)}
-${chapter('1913', 'Across the river to Highbury', `<p>Woolwich was hard to get to and crowds were thin. The new owner, Henry Norris, leased a college sports field in Highbury, north London. Tottenham and local residents objected. He went ahead.</p>
+${chapter('1913', 'Across the river to Highbury', `<p>Woolwich was hard to get to and crowds were thin. The new owner, Henry Norris, leased a college sports field in Highbury, north London. Tottenham and local residents objected, but he went ahead.</p>
 <p>The first game there was on 6 September 1913: a 2-1 win over Leicester Fosse. The club soon dropped "Woolwich" from its name.</p>
 <p>In 1919 Arsenal were voted into the First Division ahead of Tottenham, having finished sixth in the Second. People still argue about it. <a href="/arsenal/spurs/#vote">Both sides of the 1919 vote</a></p>`)}
 ${chapter('1925 to 1938', "Herbert Chapman's years", `<p>Chapman arrived in 1925 from Huddersfield. He reshaped the team around the "WM" formation, added white sleeves to the red shirt in 1933, and talked London's Underground into renaming Gillespie Road station after the club.</p>
