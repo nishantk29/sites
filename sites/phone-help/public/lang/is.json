@@ -1245,6 +1245,8 @@
  "end.open": "Opna gervigreindarforrit",
  "end.lost": "Ég gaf upp kóða eða peninga",
  "ask.ready": "Afritaðu þetta og límdu það í forritið. Breyttu orðunum svo þau passi við þig.",
+ "cuts.title": "Flýtileiðir í símanum",
+ "cuts.count": "Flýtileiðir: {n}",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sounds & Haptics",

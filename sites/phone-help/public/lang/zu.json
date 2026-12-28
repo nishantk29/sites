@@ -1245,6 +1245,8 @@
  "end.open": "Vula i-app ye-AI",
  "end.lost": "Nginikeze ikhodi noma imali",
  "ask.ready": "Kopisha lokhu, bese ukunamathisela ku-app. Shintsha amagama akufanele.",
+ "cuts.title": "Izindlela ezisheshayo zefoni",
+ "cuts.count": "Izindlela ezisheshayo: {n}",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sounds & Haptics",

@@ -1245,6 +1245,8 @@
  "end.open": "Ireki AA aplikazio bat",
  "end.lost": "Kode bat edo dirua eman dut",
  "ask.ready": "Kopiatu hau eta itsatsi aplikazioan. Aldatu hitzak zure erara.",
+ "cuts.title": "Telefonoko lasterbideak",
+ "cuts.count": "{n} lasterbide",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sounds & Haptics",
