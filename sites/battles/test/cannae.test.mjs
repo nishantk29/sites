@@ -14,7 +14,7 @@ test('every chapter has a lesson of what each side wanted and why it worked', ()
 test('the page names the strategy, ends on the idea in one sentence, and says where else it was used', () => {
   assert.equal(STRATEGY, 'Surround them');
   assert.ok(page.includes('The strategy: surround them'));
-  assert.ok(page.includes(IDEA.replace(/^L/, 'l')), 'the idea is on the page');
+  assert.ok(page.includes(IDEA), 'the idea is on the page');
   assert.equal(IDEA.split('. ').length, 1, 'one sentence');
   assert.match(page, /First Panipat/);
   assert.match(page, /Schlieffen/);

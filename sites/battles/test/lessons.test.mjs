@@ -26,10 +26,10 @@ for (const slug of slugs) {
     assert.match(page, /id="end"/);
     assert.match(page, /id="again"/);
     assert.match(page, /class="lesson__where"/, 'where else it was used');
-    const idea = page.match(/<p>The idea: (.+?)<\/p>/)?.[1];
+    const idea = page.match(/<p class="lesson__idea">(.+?)<\/p>/)?.[1];
     assert.ok(idea, 'the idea is on the page');
     assert.equal(idea.split('. ').length, 1, 'one sentence');
-    if (IDEA) assert.equal(idea, IDEA[0].toLowerCase() + IDEA.slice(1));
+    if (IDEA) assert.equal(idea, IDEA);
   });
 }
 

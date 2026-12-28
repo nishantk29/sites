@@ -62,7 +62,7 @@ page({
   </nav>
   <div class="scene__words">
     <h1>Battles</h1>
-    <p class="scene__plan">Ten famous fights, and the move that won each one.</p>
+    <p class="scene__plan">How ten famous battles were won.</p>
     <p><a class="nk-btn nk-btn--primary" href="/red-cliffs/">Watch Red Cliffs</a></p>
     <nav aria-label="Battles by strategy"><ul class="plans">
       ${PLANS.map(([id, text]) => `<li><a href="#find" data-pick="${id}">${text}</a></li>`).join('\n      ')}

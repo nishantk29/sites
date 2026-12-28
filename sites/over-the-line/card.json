@@ -1,6 +1,6 @@
 {
   "name": "Over the Line",
-  "desc": "Type a claim about England’s Premier League. Every result since 1992 decides it.",
+  "desc": "Type a claim about England’s Premier League and it is checked against every result since 1992.",
   "descFrom": "public/index.html",
   "css": "public/site.css",
   "colours": {
