@@ -65,6 +65,10 @@ An answer whose name is the same word everywhere can be found by that word alone
 - India: a seller of foreign SIMs needs a permit from the Department of Telecommunications (dot.gov.in). In January 2024 the Economic Times and MediaNama reported that Airalo and Holafly were taken out of the app stores there on its order; no later report says they are back. So no company is named to buy from, and the answer never shows a way round it.
 - UAE: only licensed companies and their agents may sell SIMs (tdra.gov.ae). The comparison is shown with that rule above it.
 
+## Shortcuts
+
+`#shortcuts` lists the quick moves of a finger or a side button, with one page each (`#cut-shot`). `public/js/shortcuts.js` says what each one does on an iPhone, a Samsung and other Androids, with the maker's page it was checked against; `public/js/moves.js` draws it moving. Their words are in `public/lang/cuts/<code>.json`, fetched only when somebody opens the list or searches. A language shows the shortcuts once it has that file and `cuts.title` and `cuts.count` in its own file; the test wants both or neither. In Arabic and Hebrew the corners and swipes are the other way round, as Apple's Arabic guide says, so the words name the corner by what is in it (the battery sign, the clock) and the drawing is mirrored; Persian and Urdu only on Android. Keyboards and numbers are never mirrored. The name of a setting is shown only where it was checked: English, and Android's own words.
+
 ## Countries
 
 - `public/js/countries.js`: every country and territory where people live, with its place, emergency number and the site's languages spoken there, and the clock settings used to guess it. `public/js/world.json`: the shapes on the globe.

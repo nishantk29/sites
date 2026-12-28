@@ -1758,5 +1758,7 @@
     "Chat content"
    ]
   }
- }
+ },
+  "cuts.title": "Scorciatoie del telefono",
+  "cuts.count": "{n} modi rapidi"
 }

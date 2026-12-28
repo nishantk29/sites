@@ -1245,6 +1245,8 @@
  "end.open": "打開 AI App",
  "end.lost": "我給了驗證碼或錢",
  "ask.ready": "複製這段話，貼到 App 裡。把內容改成您自己的情況。",
+ "cuts.title": "手機快速操作",
+ "cuts.count": "{n} 個快速方法",
  "_phone": {
   "all": {
    "Settings": "設定",
