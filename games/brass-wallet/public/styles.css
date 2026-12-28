@@ -80,7 +80,7 @@ h1,h2,h3,th,b,strong{font-weight:700} li{list-style:none}
 .i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .i.f{fill:currentColor;stroke:none}
 .i.sm{width:16px;height:16px}
-.disp{font-family:var(--disp);font-weight:700;line-height:1.1;text-wrap:balance;letter-spacing:-.01em}
+.disp{font-family:var(--disp);font-weight:700;line-height:1.1;letter-spacing:-.01em}
 .tint{color:var(--tint)} .tint2{color:var(--tint2)}
 .xs{font-size:var(--f-fs-sm);font-weight:400;line-height:1.35} .sm{font-size:var(--f-fs-sm)} .lg{font-size:var(--f-fs-lead);font-weight:700;line-height:1.25}
 .num{font-variant-numeric:tabular-nums}
@@ -200,7 +200,6 @@ h1,h2,h3,th,b,strong{font-weight:700} li{list-style:none}
 }
 /* The same left and right edges as the shared top bar and the purse below. */
 @media (min-width:48rem){.bar,.seats,.dock{width:100%;--edge:max(var(--f-s6),calc((100vw - var(--f-frame)) / 2 + var(--f-s4)));--pad-l:max(var(--edge),env(safe-area-inset-left));--pad-r:max(var(--edge),env(safe-area-inset-right))}}
-p{text-wrap:pretty}
 
 /* credits footer (home only): one line, Credits as a link that opens the note. Nothing else is listed here. */
 .credits{display:grid;gap:var(--s1);margin-top:auto;padding-top:var(--s4);border-top:1px solid var(--hair);font-size:var(--f-fs-sm);color:var(--tint)}
