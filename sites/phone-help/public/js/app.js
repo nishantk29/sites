@@ -186,7 +186,7 @@ function home() {
     <h1>${head(t('search.label'))}</h1>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
       <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
-      <p class="quiet">${prose(t('search.note'))} <a href="#privacy">${esc(t('privacy.title'))}</a></p></div>
+      <p class="quiet">${prose(t('search.note'))}&nbsp;<a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p></div>
     ${innerWidth < 740 ? '' : '<div class="stage hero"></div>'}</div></div><div id="found" aria-live="polite">${walls()}</div>${lang === 'en' ? '' : `<div class="after">${translated('wrap')}</div>`}`;
   // The words on this phone are too small, and a finger makes them big: what the whole site is for, in one picture.
   // On a phone the first problems are worth more than the picture.
