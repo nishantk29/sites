@@ -23,7 +23,8 @@ export function chance(p) {
   return `${pct(p)} times in 100`;
 }
 // Where the ball sits: 0 is well short of the line, 1 is well over it. Between a quarter and three quarters it depends.
-export const byChance = (p) => (p >= 0.75 ? 'yes' : p <= 0.25 ? 'no' : 'depends');
+// It goes by the whole number the reader is shown, so "75 times in 100" never gets two different answers.
+export const byChance = (p) => (pct(p) >= 75 ? 'yes' : pct(p) <= 25 ? 'no' : 'depends');
 export const byFact = (ok) => (ok ? 'yes' : 'no');
 
 export function answer(a) {
