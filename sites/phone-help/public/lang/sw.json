@@ -1245,6 +1245,8 @@
  "end.open": "Fungua programu ya AI",
  "end.lost": "Nilitoa msimbo au pesa",
  "ask.ready": "Nakili hii, kisha uibandike kwenye programu. Badilisha maneno yakufae.",
+ "cuts.title": "Njia za haraka za simu",
+ "cuts.count": "Njia {n} za haraka",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sounds & Haptics",
