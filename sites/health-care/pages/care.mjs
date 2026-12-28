@@ -18,7 +18,7 @@ export default {
   main: `<main id="main" class="hc">
 ${top('hospital', 'Where people get health care in the United States', 'Start with a family doctor for most things, urgent care for small problems that cannot wait, and the emergency room when a life could be at risk.')}
 
-${part('places', 'Six kinds of place', `<p class="hc-intro">From the lightest care to the heaviest. Open one to read more.</p>
+${part('places', 'Six kinds of place', `<p class="hc-intro">From the lightest care to the heaviest.</p>
 ${places}
 ${src(['AHA Fast Facts on US Hospitals, 2026', 'https://www.aha.org/statistics/fast-facts-us-hospitals'], ['MedlinePlus on care providers', 'https://medlineplus.gov/ency/article/001933.htm'], ['MedlinePlus on urgent and emergency care', 'https://medlineplus.gov/ency/patientinstructions/000593.htm'], ['CMS surgery center rule', 'https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-416/subpart-A/section-416.2'], ['Medicare Part A settings', 'https://www.medicare.gov/providers-services/original-medicare/part-a'], ['Medicare inpatient rehabilitation', 'https://www.medicare.gov/coverage/inpatient-rehabilitation-care'], ['Medicare long-term care hospitals', 'https://www.medicare.gov/coverage/long-term-care-hospital-services'], ['CMS on EMTALA', 'https://www.cms.gov/medicare/regulations-guidance/legislation/emergency-medical-treatment-labor-act'], ['CMS critical access hospitals', 'https://www.cms.gov/medicare/health-safety-standards/certification-compliance/critical-access-hospitals'], ['American Trauma Society levels', 'https://www.amtrauma.org/page/TraumaLevels'])}`)}
 
