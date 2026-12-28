@@ -162,7 +162,7 @@ function cuts() {
   film = moving(main);
 }
 function cut(id) {
-  const all = Object.keys(SHELVES).flatMap((s) => cutsFor(kind, s)), g = cutGlass(), key = cutKey(id), how = t(key), note = [has(`${key}.note`) && t(`${key}.note`), switchNote(id, g)].filter(Boolean).join(' '), name = t(`cut.${id}.name`), next = all[(all.indexOf(id) + 1) % all.length], turnon = CUTS[id][kind].turnon;
+  const all = Object.keys(SHELVES).flatMap((s) => cutsFor(kind, s)), g = cutGlass(), key = cutKey(id), how = t(key), note = [has(`${key}.note`) && t(`${key}.note`), has(`${key}.${country}`) && t(`${key}.${country}`), switchNote(id, g)].filter(Boolean).join(' '), name = t(`cut.${id}.name`), next = all[(all.indexOf(id) + 1) % all.length], turnon = CUTS[id][kind].turnon;
   main.innerHTML = `<div class="answer"><div class="top topic"><div class="wrap"><h1>${head(name)}</h1></div></div>
     <div class="trail one wrap"><div class="words now"><p class="say">${rich(how, g)}</p><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 26)}</button>${note ? `<p class="quiet">${rich(note, g)}</p>` : ''}${turnon ? `<a class="link" href="#${turnon}">${esc(t('cuts.how'))}</a>` : ''}</div><div class="stage"></div></div>
     <div class="bar"><div class="wrap moves"><button class="big plain" type="button" data-back>${PREV}${esc(t('step.back'))}</button><button class="big" type="button" data-go="cut-${next}">${esc(t('cuts.next'))}${NEXT}</button></div></div></div>`;

@@ -384,6 +384,7 @@ test('a language offers the shortcuts only with every word of them, and every sh
     assert.ok(kinds.includes(kind), kind); assert.ok(words[`cut.${id}.name`], id); assert.ok(wordsFor(id, kind).some((k) => words[k]), `${id} ${kind} has no words`);
     assert.match(c.from, /^https:\/\/(support\.apple\.com|support\.google\.com|www\.samsung(photographyacademy)?\.com)\//, `${id} ${kind}`);
   }
+  for (const [k, v] of Object.entries(words)) assert.equal(/India|UAE/.test(v), /\.(in|ae)$/.test(k), `${k}: words for one country have that country at the end of their key`);
   for (const id of Object.keys(QUICK)) assert.ok(FIXES[id], id);
 });
 
