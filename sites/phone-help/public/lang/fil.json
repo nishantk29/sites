@@ -1227,5 +1227,7 @@
   "end.lost": "Nakapagbigay ako ng code o pera",
   "ask.ready": "Kopyahin ito, tapos i-paste sa app. Palitan ang mga salita para bumagay sa iyo.",
   "home.covers": "Mga hakbang sa phone at emergency number para sa bawat bansa. Para sa India at UAE ang tulong sa bangko at gobyerno.",
-  "covers.here": "Para sa India at UAE ang mga numero at serbisyo ng gobyerno sa mga pahinang ito."
+  "covers.here": "Para sa India at UAE ang mga numero at serbisyo ng gobyerno sa mga pahinang ito.",
+  "cuts.title": "Mga shortcut sa phone",
+  "cuts.count": "{n} mabilis na paraan"
 }

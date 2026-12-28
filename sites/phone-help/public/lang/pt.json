@@ -1228,6 +1228,8 @@
  "end.open": "Abrir um app de IA",
  "end.lost": "Passei um código ou dinheiro",
  "ask.ready": "Copie isto e cole no app. Mude as palavras para servir para você.",
+ "cuts.title": "Atalhos do celular",
+ "cuts.count": "{n} jeitos rápidos",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Som e Tato",

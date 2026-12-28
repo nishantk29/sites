@@ -28,7 +28,6 @@
 "cut.fresh.name": "Load the page again",
 "cut.fresh.iphone": "At the top of a page, pull it down and let go.",
 "cut.menu.name": "See more choices",
-"cut.menu.iphone": "Keep your finger on an app or a picture until a list opens.",
 "cut.reach.name": "Bring the top closer",
 "cut.reach.iphone": "Slide down on the bottom edge. The screen moves down to your thumb.",
 "cut.shot.name": "Take a picture of the screen",
@@ -99,7 +98,6 @@
 "cut.controls.samsung.note": "On an older Samsung, slide down from the top with two fingers.",
 "cut.news.google": "Slide down from the top.",
 "cut.news.samsung": "Slide down from the top left corner.",
-"cut.menu.android": "Keep your finger on an app until a list opens.",
 "cut.reach.google": "Slide down on the bottom edge. The screen moves down to your thumb.",
 "cut.reach.samsung": "Slide down in the middle of the bottom edge. The picture gets smaller, so your thumb reaches it all.",
 "cut.shot.android": "Press the short button and the bottom of the long button together. Let go at once.",
@@ -138,10 +136,11 @@
 "cuts.on": "If nothing happens, turn it on in the settings of the phone.",
 "cuts.find": "Open [[Settings]] and search for [[{name}]].",
 "cut.backtap.google.note": "This is for a Pixel.",
-"cut.film.all": "In the camera, keep your finger on the round button. Let go to stop.",
-"cut.stop.all": "Tap the space bar twice.",
+"cut.switch.all": "Slide to the right along the bottom edge.",
 "cut.letters.all": "Hold a letter. Slide to the one you want and let go.",
-"cut.caps.all": "Tap the arrow key twice. Tap it once to stop.",
+"cut.film.all": "In the camera, keep your finger on the round button. Let go to stop.",
 "cut.near.all": "Put two fingers on it and spread them.",
-"cut.switch.all": "Slide to the right along the bottom edge."
+"cut.stop.all": "Tap the space bar twice.",
+"cut.caps.all": "Tap the arrow key twice. Tap it once to stop.",
+"cut.menu.all": "Keep your finger on an app until a list opens."
 }

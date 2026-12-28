@@ -1228,6 +1228,8 @@
  "end.open": "Ouvrir une appli d'IA",
  "end.lost": "J'ai donné un code ou de l'argent",
  "ask.ready": "Copiez ceci, puis collez-le dans l'appli. Changez les mots pour qu'ils vous aillent.",
+ "cuts.title": "Raccourcis du téléphone",
+ "cuts.count": "{n} gestes rapides",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sons et vibrations",

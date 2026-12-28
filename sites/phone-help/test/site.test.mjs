@@ -10,7 +10,8 @@ import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
 import { ICONS, joined, text, wide } from '../public/js/draw.js';
 import { phrases, thai, particle } from '../public/js/phrases.js';
-import { HIDDEN, SCRIPTS, clean, latin, setConcepts, urgent } from '../public/js/search.js';
+import { HIDDEN, SCRIPTS, clean, latin, normalise, setConcepts, urgent } from '../public/js/search.js';
+import { CUTS, QUICK, SHELVES, apart, named, wordsFor } from '../public/js/shortcuts.js';
 import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
 
 const pub = new URL('../public/', import.meta.url);
@@ -21,7 +22,7 @@ const holes = (s) => (s.match(/\{\w+\}|\[\[.+?\]\]/g) || []).sort();
 test('every language has every sentence, with the same blanks and the same phone words', () => {
   for (const { code } of langs) {
     const own = json(`lang/${code}.json`);
-    for (const key of Object.keys(en).filter((k) => !k.startsWith('_'))) {
+    for (const key of Object.keys(en).filter((k) => !k.startsWith('_') && !k.startsWith('cuts.'))) {
       assert.ok(own[key]?.trim(), `${code} has no ${key}`);
       assert.deepEqual(holes(own[key]), holes(en[key]), `${code} ${key} has different blanks`);
     }
@@ -52,7 +53,7 @@ test('every answer is in one subject, in the search, and has a picture', () => {
   for (const id of Object.keys(MORE)) assert.match(tile(id, '#fff'), /<path|<g/, id);
   for (const g of Object.keys(GROUPS)) { assert.ok(en[`group.${g}`], g); assert.match(tile(g), /<path/, g); }
   assert.match(tile('ask'), /<path/);
-  for (const id of Object.keys(TILES)) assert.ok(FIXES[id] || GROUPS[id] || id === 'ask', id);
+  for (const id of Object.keys(TILES)) assert.ok(FIXES[id] || GROUPS[id] || id === 'ask' || id === 'cuts', id);
 });
 
 test('a subject and an answer never share an address', () => {
@@ -311,4 +312,29 @@ test('the page is drawn before the search, its largest file, is fetched', () => 
 });
 test('nothing jumps: the page keeps its place until it is drawn', () => {
   assert.match(readFileSync(new URL('site.css', pub), 'utf8'), /@media \(scripting:enabled\)\{main:not\(:has\(> :not\(noscript\)\)\)\{min-height:100svh\}\}/);
+});
+
+test('a language offers the shortcuts only with every word of them, and every shortcut has its words, its phone and its source', () => {
+  const words = json('lang/cuts/en.json'), kinds = ['iphone', 'google', 'samsung'];
+  for (const { code } of langs) {
+    const own = json(`lang/${code}.json`), file = existsSync(new URL(`lang/cuts/${code}.json`, pub));
+    assert.equal(!!own['cuts.title'] && !!own['cuts.count'], file, `${code}: cuts.title and lang/cuts/${code}.json come together`);
+    if (!file) continue;
+    assert.deepEqual(holes(own['cuts.count']), ['{n}'], code);
+    const w = json(`lang/cuts/${code}.json`);
+    for (const [k, v] of Object.entries(words)) { assert.ok(w[k]?.trim(), `${code} has no ${k}`); assert.deepEqual(holes(w[k]), holes(v), `${code} ${k} has different blanks`); }
+  }
+  assert.deepEqual(Object.values(SHELVES).flat().sort(), Object.keys(CUTS).sort());
+  for (const [id, phones] of Object.entries(CUTS)) for (const [kind, c] of Object.entries(phones)) {
+    assert.ok(kinds.includes(kind), kind); assert.ok(words[`cut.${id}.name`], id); assert.ok(wordsFor(id, kind).some((k) => words[k]), `${id} ${kind} has no words`);
+    assert.match(c.from, /^https:\/\/(support\.apple\.com|support\.google\.com|www\.samsung(photographyacademy)?\.com)\//, `${id} ${kind}`);
+  }
+  for (const id of Object.keys(QUICK)) assert.ok(FIXES[id], id);
+});
+
+test('the search finds a shortcut by the words of its name, and leaves other questions alone', () => {
+  const w = json('lang/cuts/en.json'), list = Object.keys(CUTS).map((id) => [id, normalise(w[`cut.${id}.name`])]), found = (q) => named(normalise(q), list);
+  assert.equal(found('how do i copy and paste')[0], 'copy'); assert.equal(found('turn off phone')[0], 'off');
+  for (const q of ['my phone is lost', 'no sound', 'left my mobile in a taxi']) assert.deepEqual(found(q), [], q);
+  assert.deepEqual(apart('phone shortcuts', list.map(([, n]) => n)), ['shortcuts']);
 });

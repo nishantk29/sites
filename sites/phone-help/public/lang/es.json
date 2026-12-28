@@ -1228,6 +1228,8 @@
  "end.open": "Abrir una app de IA",
  "end.lost": "Di un código o dinero",
  "ask.ready": "Copie esto y péguelo en la app. Cambie las palabras para que sirvan para usted.",
+ "cuts.title": "Atajos del teléfono",
+ "cuts.count": "{n} maneras rápidas",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sonidos y vibración",

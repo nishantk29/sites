@@ -111,7 +111,9 @@ function topic(g) {
 // --- Shortcuts: small moves of a finger or a side button, each shown moving (moves.js, fetched when somebody comes to look) ----
 const has = (key) => words[key] ?? english[key], cutKey = (id, k = kind) => wordsFor(id, k).find(has);
 const cutLook = (id) => ({ hand: Object.keys(CUTS).indexOf(id) });
-const cutGlass = () => { const g = glass('cuts'), own = { ...LABELS[kind]?.[lang], ...words._cuts }; return { ...g, rtl: false, say: (w) => { const v = g.say(w); return v === w ? own[w] || w : v; } }; };
+// A phone set to Arabic or Hebrew has its corners and swipes the other way round, as Apple's Arabic guide says. An iPhone has no Persian or Urdu.
+const turned = () => ['ar', 'he'].includes(lang) || (kind !== 'iphone' && ['fa', 'ur'].includes(lang));
+const cutGlass = () => { const g = glass('cuts'), own = { ...LABELS[kind]?.[lang], ...words._cuts }; return { ...g, rtl: turned(), say: (w) => { const v = g.say(w); return v === w ? own[w] || w : v; } }; };
 // Their words are a file of their own, fetched the first time somebody wants them.
 let cutWords; const cutsReady = () => cutWords === words;
 async function loadCuts() {
@@ -119,7 +121,7 @@ async function loadCuts() {
   const got = await json(`lang/cuts/${code}.json`); Object.assign(code === 'en' ? english : mine, shaped(got, code)); if (mine === words) cutWords = words;
 }
 // What to do when it is turned off: the name of the setting is said only where it is known in the language of the page.
-const switchNote = (id, g) => { const w = SWITCH[id]?.[kind]; return w === undefined ? '' : [t('cuts.on'), w && (lang === 'en' || g.say(w) !== w) && t('cuts.find', { name: w })].filter(Boolean).join(' '); };
+const switchNote = (id, g) => { const w = SWITCH[id]?.[kind]; return w === undefined ? '' : [t('cuts.on'), w && (lang === 'en' || (kind === 'google' && g.say(w) !== w)) && t('cuts.find', { name: w })].filter(Boolean).join(' '); };
 const picks = (then) => main.querySelectorAll('[data-kind]').forEach((b) => b.addEventListener('click', () => { kind = b.dataset.kind; store.set('phone', kind); then(); main.querySelector(`[data-kind="${kind}"]`)?.focus({ preventScroll: true }); }));
 const oneCut = (g) => (id) => `<a class="pic cut" href="#cut-${id}" data-cut="${id}"><span class="stage"></span><span class="name">${head(t(`cut.${id}.name`)).replaceAll('\u00a0', ' ')}</span><span class="how">${rich(t(cutKey(id)), g).replaceAll('\u00a0', ' ')}</span></a>`;
 // Only what is on the screen moves, and each plays twice when it comes into view.

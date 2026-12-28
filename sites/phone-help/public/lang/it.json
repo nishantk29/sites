@@ -1228,6 +1228,8 @@
  "end.open": "Apri un'app di IA",
  "end.lost": "Ho dato un codice o dei soldi",
  "ask.ready": "Copia questo e incollalo nell'app. Cambia le parole per il tuo caso.",
+ "cuts.title": "Scorciatoie del telefono",
+ "cuts.count": "{n} modi rapidi",
  "_phone": {
   "all": {
    "Settings": "Impostazioni",

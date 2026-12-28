@@ -1228,6 +1228,8 @@
  "end.open": "Eine KI-App öffnen",
  "end.lost": "Ich habe einen Code oder Geld weggegeben",
  "ask.ready": "Kopieren Sie das und fügen Sie es in der App ein. Ändern Sie die Wörter, bis sie zu Ihnen passen.",
+ "cuts.title": "Handgriffe am Telefon",
+ "cuts.count": "{n} schnelle Wege",
  "_phone": {
   "all": {
    "Settings": "Einstellungen",
