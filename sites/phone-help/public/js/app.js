@@ -136,7 +136,7 @@ function moving(box) {
       for (const { target: a, isIntersecting: on, intersectionRatio: part } of seen) {
         const id = a.dataset.cut, f = films.get(a);
         if (!on) { f?.rest(); continue; }
-        if (!f) films.set(a, run(stage(a), CUTS[id][kind], cutLook(id), g, { still: still.matches || part < 0.6, wait: 260 * turn++, edge: root.dir !== 'rtl' }));
+        if (!f) films.set(a, run(stage(a), CUTS[id][kind], cutLook(id), g, { still: still.matches || part < 0.6, wait: 260 * turn++, edge: root.dir === 'rtl' ? 'right' : 'left' }));
         else if (part >= 0.6 && !f.running && !still.matches) f.start(true);
       }
     }, { threshold: [0, 0.6] });

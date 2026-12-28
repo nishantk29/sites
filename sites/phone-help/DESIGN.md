@@ -29,6 +29,8 @@ Yellow (`#ffd21f`) fills the second object in a pair, which is the trouble itsel
 - One brush, wider on the way down than across, never quite steady. The small signs on the drawn phone's screen are plain, as a phone's are.
 - One big object per problem, found without reading. In a grid each starts at the edge of its name, stands on one line and is as tall as the next. An arrow at the end of the row says that it can be tapped. Hands have different skin tones across the fixes.
 
+Shortcuts are the same phone and the same hands, each drawn whole so it is clear where on the phone to press. A side button turns red with an arrow beside it; dots count the presses and a line shows how long to hold. In the list they play one after another while they are on the screen, never all at once. Reading from the right, the phone stands on the right and a left hand reaches in.
+
 ## What to avoid
 
 - Tiles, cards or circles behind the drawings.

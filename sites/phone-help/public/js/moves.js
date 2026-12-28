@@ -96,17 +96,18 @@ const HOW = {
 
 let made = 0;
 // cut: from shortcuts.js. look.hand picks whose hand it is. ctx: { os, rtl }.
-// edge: in a list the picture starts where its words start; alone, it stands in the middle.
-export function move(stage, cut, look, ctx, edge = false) {
+// edge: in a list the picture starts where its words start, 'left' or 'right'; alone, it stands in the middle. From the right, the hand is a left hand.
+export function move(stage, cut, look, ctx, edge = '') {
   const c = { ...ctx, rtl: false, say: () => ' ' }, g = G[cut.do[0]](cut.do[1] || {}), id = `m${(made += 1)}`;
   const draw = (n) => (n ? (S[n] || (() => ''))(c) : '');
-  const turn = ctx.rtl ? `transform="translate(${W} 0) scale(-1 1)"` : ''; // a phone set to Arabic is the other way round, pictures and edges
+  // A phone set to Arabic is the other way round, pictures and edges, but never its numbers, nor the keys of a keyboard.
+  const turned = ctx.rtl && cut.a !== 'write', across = turned || (ctx.rtl && cut.sided), turn = turned ? `class="turned" transform="translate(${W} 0) scale(-1 1)"` : '';
   const glass = `<g ${turn}><rect width="${W}" height="${H}" fill="#05050a"/>${cut.over ? `<g data-a>${draw(cut.a)}</g><g data-b opacity="0">${draw(cut.b)}</g>` : `<g data-b opacity="0">${draw(cut.b)}</g><g data-a>${draw(cut.a)}</g>`}<g data-fx></g><rect data-flash width="${W}" height="${H}" fill="#fff" opacity="0"/></g>`;
   const press = g.buttons, mark = press || g.knocks || cut.do[0] === 'shake';
   stage.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g data-out></g><g data-body>${phone(c, glass, { id })}${g.flip ? '<g data-flip opacity="0"><rect x="-6" y="-6" width="288" height="608" rx="44" fill="#3d6f86"/><g fill="#10161c"><circle cx="226" cy="52" r="22"/><circle cx="226" cy="108" r="22"/><circle cx="226" cy="164" r="22"/></g></g>' : ''}</g><g data-marks></g>${g.at && g.fingers === 1 ? `<g data-hand transform="translate(900 900)">${hand(look.hand || 0)}</g>` : ''}</svg>`;
   const svg = stage.firstElementChild, $ = (q) => svg.querySelector(`[data-${q}]`);
   const set = (e, k, v) => { const n = typeof e === 'string' ? $(e) : e; if (n) n.setAttribute(k, v); };
-  const A = $('a'), B = $('b'), side = (e) => (k, v) => e.setAttribute(k, v), X = (x) => (ctx.rtl ? W - x : x);
+  const A = $('a'), B = $('b'), side = (e) => (k, v) => e.setAttribute(k, v), X = (x) => (across ? W - x : x);
   const from = cut.live ? START + (cut.do[1].rest || 0) : g.end + (cut.wait ?? 60), last = from + (cut.live ? cut.do[1].ms || 620 : cut.ms || 520);
   const pose = cut.pose ?? (g.at && !g.times ? START + (cut.do[1].rest || 0) + 420 : START + 120), dur = Math.max(last, g.end) + (cut.rest || 1500);
   const fx = cut.fx && FX[cut.fx];
@@ -119,8 +120,8 @@ export function move(stage, cut, look, ctx, edge = false) {
       if (g.fingers === 'palm') marks += t > START - 60 ? `<g transform="translate(${x.toFixed(1)} 0)"><path d="M-20 150c0-26 40-26 40 0l6 120c14 40 20 90 14 160v90h-72V420c-8-60-4-110 6-150z" fill="#a86f47" stroke="var(--pen)" stroke-width="6" stroke-linejoin="round"/><path d="M-17 206h14M-22 268h22M-28 330q14 10 30 4" fill="none" stroke="var(--pen)" stroke-width="4" stroke-linecap="round"/><path d="M-44 500h96l10 160H-56z" fill="#fff" stroke="var(--pen)" stroke-width="6" stroke-linejoin="round"/></g>` : '';
       else if (g.fingers === 1) {
         const come = seg(t, 250, START - 80, out), go = seg(t, g.end + 120, g.end + 700), away = 1 - come + go;
-        const lean = x > 170 ? -20 : -28;
-        set('hand', 'transform', `translate(${(x + away * 260).toFixed(1)} ${(y + away * 380 + (on ? 0 : 9)).toFixed(1)}) rotate(${lean}) scale(${on ? 0.86 : 0.92})`);
+        const m = edge === 'right' ? -1 : 1, lean = m * ((m > 0 ? x : W - x) > 170 ? -20 : -28);
+        set('hand', 'transform', `translate(${(x + m * away * 260).toFixed(1)} ${(y + away * 380 + (on ? 0 : 9)).toFixed(1)}) rotate(${lean}) scale(${m * (on ? 0.86 : 0.92)} ${on ? 0.86 : 0.92})`);
       } else marks += dots(g.fingers === 2 ? [[x - 27, y], [x + 27, y]] : [[x - 50, y + 8], [x, y - 6], [x + 50, y + 8]], on);
       if (g.trail && g.fingers !== 'palm' && on && Math.hypot(x - sx, y - g.from[1]) > 16) marks = `<path d="M${sx} ${g.from[1]}L${x.toFixed(1)} ${y.toFixed(1)}" stroke="var(--mark)" stroke-width="${g.fingers === 1 ? 15 : 24}" stroke-linecap="round" opacity="${g.fingers === 1 ? 0.92 : 0.3}"/>${marks}`;
       if (g.times && on) { const s = g.hold ? clamp((t - START) / (g.hold + 150)) : 1; marks += `<circle cx="${x}" cy="${y}" r="38" fill="none" stroke="var(--mark)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${(s * 239).toFixed(0)} 240" transform="rotate(-90 ${x} ${y})"/>`; }
@@ -149,14 +150,16 @@ export function move(stage, cut, look, ctx, edge = false) {
     const v = cut.live ? seg(t, from, last, both) : seg(t, from, last);
     HOW[cut.how || 'none'](v, { a: side(A), b: side(B) });
     if (fx) fx({ t, v, g, set, $, A, B, from, last, svg, ctx });
+    if (turned) svg.querySelectorAll('.turned text:not([transform])').forEach((e) => { const b = e.getBBox(); if (b.width) e.setAttribute('transform', `translate(${(2 * b.x + b.width).toFixed(1)} 0) scale(-1 1)`); });
   }
   // The whole phone, always: a corner of it says nothing about where on the phone to press.
-  const wide = mark || cut.fx === 'light' ? 424 : 330, high = H + 64;
+  const wide = cut.do[0] === 'shake' ? 476 : mark || cut.fx === 'light' ? 424 : 330, high = H + 64;
   function fit() {
     const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
     const k = Math.min(w / wide, h / high), vw = w / k, vh = h / k, y = (H - vh) / 2;
-    const ink = press?.some((n) => BUTTONS[ctx.os].find((q) => q[3] === n.replace(/[+-]$/, ''))[0] === 'l') ? (g.turn ? -84 : -78) : -16;
-    svg.setAttribute('viewBox', `${(edge ? Math.max(ink, 138 - vw / 2) : 138 - vw / 2).toFixed(1)} ${y.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+    const on = (d) => press?.some((n) => BUTTONS[ctx.os].find((q) => q[3] === n.replace(/[+-]$/, ''))[0] === d), ink = (d) => (cut.do[0] === 'shake' ? 100 : on(d) ? (g.turn ? 84 : 78) : 16);
+    const left = edge === 'left' ? Math.max(-ink('l'), 138 - vw / 2) : edge === 'right' ? Math.min(W + (g.knocks ? 132 : ink('r')) - vw, 138 - vw / 2) : 138 - vw / 2;
+    svg.setAttribute('viewBox', `${left.toFixed(1)} ${y.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
   }
   fit();
   return { dur, pose, frame, fit };

@@ -59,7 +59,7 @@ export const CUTS = {
   words: { iphone: { a: 'write', do: tap([128, 134], { times: 3 }), fx: 'words', from: EDITING } },
   copy: { iphone: { a: 'write', do: pinch([138, 210], { wide: false, fingers: 3 }), fx: 'copy', from: EDITING } },
   paste: { iphone: { a: 'write', do: pinch([138, 210], { fingers: 3 }), fx: 'paste', from: EDITING } },
-  undo: { iphone: { a: 'write', do: slide([206, 280], [76, 280], { fingers: 3 }), fx: 'undo', from: EDITING }, samsung: { a: 'write', do: slide([206, 450], [76, 450], { fingers: 2 }), fx: 'undo', from: 'https://www.samsung.com/ae/support/mobile-devices/how-to-find-the-useful-features-of-the-samsung-keyboard-on-your-galaxy-phone' } },
+  undo: { iphone: { a: 'write', do: slide([206, 280], [76, 280], { fingers: 3 }), sided: true, fx: 'undo', from: EDITING }, samsung: { a: 'write', do: slide([206, 450], [76, 450], { fingers: 2 }), fx: 'undo', from: 'https://www.samsung.com/ae/support/mobile-devices/how-to-find-the-useful-features-of-the-samsung-keyboard-on-your-galaxy-phone' } },
   aloud: { iphone: { a: 'app', do: slide([138, 20], [138, 230], { fingers: 2 }), fx: 'aloud', turnon: 'readme', rest: 2600, from: guide('iph96b214f0') }, google: { a: 'app', do: slide([138, 584], [138, 380], { fingers: 2 }), fx: 'aloud', turnon: 'readme', rest: 2600, from: 'https://support.google.com/accessibility/android/answer/7349565' } },
   back: { google: { a: 'other', b: 'app', do: slide([8, 330], [150, 330]), how: 'peel', live: true, from: NAV }, samsung: { a: 'other', b: 'app', do: slide([8, 330], [150, 330]), how: 'peel', live: true, from: `${GALAXY}ANS10002427` } },
   palm: { samsung: { a: 'app', do: slide([300, 330], [10, 330], { fingers: 'palm', ms: 800 }), fx: 'shot', rest: 2100, from: `${GALAXY}ANS10002500` } },
