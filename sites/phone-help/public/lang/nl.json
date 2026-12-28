@@ -1245,6 +1245,8 @@
  "end.open": "Open een AI-app",
  "end.lost": "Ik gaf een code of geld",
  "ask.ready": "Kopieer dit en plak het in de app. Verander de woorden zodat ze bij u passen.",
+ "cuts.title": "Snelle handelingen",
+ "cuts.count": "{n} snelle handelingen",
  "_phone": {
   "all": {
    "Settings": "Instellingen",
