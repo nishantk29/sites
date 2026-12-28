@@ -4,7 +4,7 @@
 name: Manuals load library
 on:
   push:
-    branches: [claude/project-thread-rq4h8e, claude/manuals-home-library-17980668668675, claude/manuals-directory-179812374728028]
+    branches: [claude/manuals-load-day4-179841664324735, claude/project-thread-rq4h8e, claude/manuals-home-library-17980668668675, claude/manuals-directory-179812374728028]
     paths: [sites/manuals/import/load-batch.txt]
 permissions:
   contents: read
@@ -50,7 +50,7 @@ jobs:
           grep -o "https://archive.org/details/[^']*" sync.sql | shuf -n 200 > sample-links.txt
           ok=0; bad=0
           while read -r u; do
-            c=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$u"); if [ "$c" = 200 ]; then ok=$((ok+1)); else bad=$((bad+1)); echo "bad $c $u"; fi
+            c=$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$u" || echo 000); if [ "$c" = 200 ]; then ok=$((ok+1)); else bad=$((bad+1)); echo "bad $c $u"; fi
             sleep 0.2
           done < sample-links.txt
           echo "links open: $ok  not open: $bad"
