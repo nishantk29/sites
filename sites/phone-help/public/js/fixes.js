@@ -23,7 +23,7 @@ const turn = (key, on, w, note) => ({ say: key, w, note, on, do: 'switch' });
 const tell = (id, story, more = {}) => ({ say: id, on: ['story', STORIES[story]], do: 'story', ...more });
 const TIMES = (title) => page(title, { choice: [['30 s', 'clock'], ['2 min', 'clock'], ['5 min', 'clock']], pick: 0 });
 const longer = (title) => ({ say: 'sleep.pick', on: TIMES(title), do: 'choose', pick: 2 });
-const HOME_WIFI = (title) => list(title, row('Home Wi-Fi', 'wifi', '#2b7de9'), 1);
+const HOME_WIFI = (title) => list(title, row('Home Wi-Fi', 'wifi', '#0a7aff'), 1);
 const join = (title) => ({ say: 'wifi.name1', note: 'wifi.pass', on: HOME_WIFI(title), do: 'row', at: 'row' });
 const BUDS = (title) => list(title, row('Earphones', 'ear', '#17162b'), 1);
 const pair = (title) => ({ say: 'ear.pick', on: BUDS(title), do: 'row', at: 'row' });
@@ -38,8 +38,8 @@ export const FIXES = {
   ring: {
     hand: 0,
     iphone: [
-      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Sounds & Haptics', 'sound', '#e0457b')) },
-      { say: 'ring.i2', on: list('Settings', row('Sounds & Haptics', 'sound', '#e0457b')), do: 'tap', at: 'row', to: iSounds(true) },
+      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Sounds & Haptics', 'sound', '#ff2d55')) },
+      { say: 'ring.i2', on: list('Settings', row('Sounds & Haptics', 'sound', '#ff2d55')), do: 'tap', at: 'row', to: iSounds(true) },
       { say: 'ring.i3', on: iSounds(true), do: 'switch' },
       { say: 'ring.i4', on: iSounds(false), do: 'slide', then: 'rings' },
     ],
@@ -49,8 +49,8 @@ export const FIXES = {
       { say: 'ring.g3', on: ['volume', { stage: 'more' }], do: 'more', then: 'rings' },
     ],
     samsung: [
-      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Sounds and vibration', 'sound', '#7a5af0')) },
-      { say: 'ring.s2', on: list('Settings', row('Sounds and vibration', 'sound', '#7a5af0')), do: 'tap', at: 'row', to: sModes(1) },
+      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Sounds and vibration', 'sound', '#ff2d55')) },
+      { say: 'ring.s2', on: list('Settings', row('Sounds and vibration', 'sound', '#ff2d55')), do: 'tap', at: 'row', to: sModes(1) },
       { say: 'ring.s3', on: sModes(1), do: 'choose' },
       { say: 'ring.s4', on: sVolume, do: 'slide', then: 'rings' },
     ],
@@ -63,21 +63,21 @@ export const FIXES = {
   text: {
     hand: 1,
     iphone: [
-      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Appearance', 'letters', '#2b7de9')) },
-      { say: 'text.i2', note: 'text.i2.note', on: list('Settings', row('Appearance', 'letters', '#2b7de9')), do: 'tap', at: 'row', to: list('Appearance', row('Text Size', 'size', '#5b6172'), 1) },
-      { say: 'text.i3', on: list('Appearance', row('Text Size', 'size', '#5b6172'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Text Size' }] },
+      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Appearance', 'letters', '#0a7aff')) },
+      { say: 'text.i2', note: 'text.i2.note', on: list('Settings', row('Appearance', 'letters', '#0a7aff')), do: 'tap', at: 'row', to: list('Appearance', row('Text Size', 'size', '#0a7aff'), 1) },
+      { say: 'text.i3', on: list('Appearance', row('Text Size', 'size', '#0a7aff'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Text Size' }] },
       { say: 'text.i4', on: ['letters', { title: 'Text Size' }], do: 'grow' },
     ],
     google: [
-      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Display & touch', 'sun', '#e88a1a')) },
-      { say: 'text.g2', note: 'text.g2.note', on: list('Settings', row('Display & touch', 'sun', '#e88a1a')), do: 'tap', at: 'row', to: list('Display & touch', row('Display size and text', 'size', '#5b6172'), 1) },
-      { say: 'text.g3', on: list('Display & touch', row('Display size and text', 'size', '#5b6172'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Font size' }] },
+      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Display & touch', 'sun', '#0a7aff')) },
+      { say: 'text.g2', note: 'text.g2.note', on: list('Settings', row('Display & touch', 'sun', '#0a7aff')), do: 'tap', at: 'row', to: list('Display & touch', row('Display size and text', 'size', '#0a7aff'), 1) },
+      { say: 'text.g3', on: list('Display & touch', row('Display size and text', 'size', '#0a7aff'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Font size' }] },
       { say: 'text.g4', on: ['letters', { title: 'Font size' }], do: 'grow' },
     ],
     samsung: [
-      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Display', 'sun', '#3aa655')) },
-      { say: 'text.s2', on: list('Settings', row('Display', 'sun', '#3aa655')), do: 'tap', at: 'row', to: list('Display', row('Font size and style', 'size', '#5b6172'), 1) },
-      { say: 'text.s3', on: list('Display', row('Font size and style', 'size', '#5b6172'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Font size' }] },
+      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Display', 'sun', '#0a7aff')) },
+      { say: 'text.s2', on: list('Settings', row('Display', 'sun', '#0a7aff')), do: 'tap', at: 'row', to: list('Display', row('Font size and style', 'size', '#0a7aff'), 1) },
+      { say: 'text.s3', on: list('Display', row('Font size and style', 'size', '#0a7aff'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Font size' }] },
       { say: 'text.s4', on: ['letters', { title: 'Font size' }], do: 'grow' },
     ],
     checked: {
@@ -178,11 +178,11 @@ export const FIXES = {
   data: {
     hand: 2,
     iphone: [{ say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: page('Settings', flip('Airplane Mode', 'plane', true), null, null) }, turn('do.off', page('Settings', flip('Airplane Mode', 'plane', true), null, null), 'Airplane Mode'),
-      { say: 'do.tap', w: 'Mobile Data', note: 'data.i.note', on: list('Settings', row('Mobile Data', 'bars', '#3aa655')), do: 'tap', at: 'row', to: page('Mobile Data', flip('Mobile Data', 'bars', false), null) }, turn('do.on', page('Mobile Data', flip('Mobile Data', 'bars', false), null), 'Mobile Data', 'data.plan')],
+      { say: 'do.tap', w: 'Mobile Data', note: 'data.i.note', on: list('Settings', row('Mobile Data', 'bars', '#34c759')), do: 'tap', at: 'row', to: page('Mobile Data', flip('Mobile Data', 'bars', false), null) }, turn('do.on', page('Mobile Data', flip('Mobile Data', 'bars', false), null), 'Mobile Data', 'data.plan')],
     google: [...menu([['Network & internet', 'wifi']], page('Network & internet', null, flip('Airplane mode', 'plane', true), null)), turn('do.off', page('Network & internet', null, flip('Airplane mode', 'plane', true), null), 'Airplane mode'),
-      { say: 'do.tap', w: 'SIMs', on: list('Network & internet', row('SIMs', 'bars', '#3aa655'), 1), do: 'tap', at: 'row', to: page('SIMs', null, flip('Mobile data', 'bars', false)) }, turn('do.on', page('SIMs', null, flip('Mobile data', 'bars', false)), 'Mobile data', 'data.plan')],
+      { say: 'do.tap', w: 'SIMs', on: list('Network & internet', row('SIMs', 'bars', '#34c759'), 1), do: 'tap', at: 'row', to: page('SIMs', null, flip('Mobile data', 'bars', false)) }, turn('do.on', page('SIMs', null, flip('Mobile data', 'bars', false)), 'Mobile data', 'data.plan')],
     samsung: [...menu([['Connections', 'wifi']], page('Connections', null, flip('Airplane mode', 'plane', true), null)), turn('do.off', page('Connections', null, flip('Airplane mode', 'plane', true), null), 'Airplane mode'),
-      { say: 'do.tap', w: 'Data usage', on: list('Connections', row('Data usage', 'bars', '#3aa655'), 3), do: 'tap', at: 'row', to: page('Data usage', null, flip('Mobile data', 'bars', false)) }, turn('do.on', page('Data usage', null, flip('Mobile data', 'bars', false)), 'Mobile data', 'data.plan')],
+      { say: 'do.tap', w: 'Data usage', on: list('Connections', row('Data usage', 'bars', '#34c759'), 3), do: 'tap', at: 'row', to: page('Data usage', null, flip('Mobile data', 'bars', false)) }, turn('do.on', page('Data usage', null, flip('Mobile data', 'bars', false)), 'Mobile data', 'data.plan')],
     checked: seen(['en-in/109323', 'en-ae/109323'], ['pixelphone/answer/14116080'], ['au/support/mobile-devices/troubleshoot-mobile-data-connection-issues-samsung-galaxy-device']),
   },
   hot: {
