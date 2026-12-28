@@ -1754,5 +1754,7 @@
     "Improve the model for everyone"
    ]
   }
- }
+ },
+  "cuts.title": "Atajos del teléfono",
+  "cuts.count": "{n} maneras rápidas"
 }
