@@ -1245,6 +1245,8 @@
  "end.open": "AI ilovasini oching",
  "end.lost": "Kod yoki pul berib qo‘ydim",
  "ask.ready": "Buni nusxalab, ilovaga joylang. So‘zlarni o‘zingizga moslab o‘zgartiring.",
+ "cuts.title": "Telefondagi tez usullar",
+ "cuts.count": "{n} ta tez usul",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sounds & Haptics",

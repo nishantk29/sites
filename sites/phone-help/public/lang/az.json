@@ -1245,6 +1245,8 @@
  "end.open": "Süni intellekt tətbiqi aç",
  "end.lost": "Kodu və ya pulu vermişəm",
  "ask.ready": "Bunu kopyalayın, sonra tətbiqə yapışdırın. Sözləri özünüzə uyğun dəyişin.",
+ "cuts.title": "Telefonda qısa yollar",
+ "cuts.count": "{n} qısa yol",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sounds & Haptics",
