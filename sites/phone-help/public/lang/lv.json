@@ -1245,6 +1245,8 @@
  "end.open": "Atvērt MI",
  "end.lost": "Kods vai nauda jau ir atdota",
  "ask.ready": "Nokopējiet to un ielīmējiet lietotnē. Vārdus pamainiet, lai tie der jums.",
+ "cuts.title": "Tālruņa ātrie paņēmieni",
+ "cuts.count": "Ātrie paņēmieni: {n}",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sounds & Haptics",

@@ -1245,6 +1245,8 @@
  "end.open": "Ava AI-rakendus",
  "end.lost": "Andsin koodi või raha",
  "ask.ready": "Kopeerige see ja kleepige rakendusse. Muutke sõnu, et need teile sobiksid.",
+ "cuts.title": "Telefoni kiirvõtted",
+ "cuts.count": "Kiirvõtteid: {n}",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sounds & Haptics",
