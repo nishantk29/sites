@@ -1245,6 +1245,8 @@
  "end.open": "Obre una aplicació d'IA",
  "end.lost": "He donat un codi o diners",
  "ask.ready": "Copieu això i enganxeu-ho a l'aplicació. Canvieu les paraules segons el vostre cas.",
+ "cuts.title": "Dreceres del telèfon",
+ "cuts.count": "Dreceres: {n}",
  "_phone": {
   "all": {
    "Settings": "Configuració",

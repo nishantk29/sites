@@ -1245,6 +1245,8 @@
  "end.open": "Otevřít aplikaci s AI",
  "end.lost": "Kód nebo peníze už mají",
  "ask.ready": "Zkopírujte to a vložte do aplikace. Slova si upravte podle sebe.",
+ "cuts.title": "Zkratky v telefonu",
+ "cuts.count": "Zkratky: {n}",
  "_phone": {
   "all": {
    "Settings": "Nastavení",
