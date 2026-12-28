@@ -1245,6 +1245,8 @@
  "end.open": "AI መተግበሪያ ይክፈቱ",
  "end.lost": "ኮድ ወይም ገንዘብ ሰጠሁ",
  "ask.ready": "ይህን ይቅዱና በመተግበሪያው ውስጥ ይለጥፉት። ቃላቱን ለእርስዎ እንዲስማሙ ይቀይሩ።",
+ "cuts.title": "የስልክ ፈጣን መንገዶች",
+ "cuts.count": "{n} ፈጣን መንገዶች",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sounds & Haptics",
