@@ -16,7 +16,7 @@ export const open = (w, note) => ({ kind: 'open', w, note }); // start an app fr
 export const press = (w, scene, note) => ({ kind: 'press', w, scene, note }); // a button with this word on it
 export const say = (key, scene, note) => ({ kind: 'say', key, scene, note }); // anything else, in its own words
 
-// Our own small picture for each app. Never the app's real logo.
+// A small picture for each app on the front of the phone. Apps with their real look are in apps.js.
 const LOOKS = [[/^Settings/, 'settings', '#6d7480'], [/clock/i, 'clock', '#1d1b3a'], [/photos|gallery/i, 'photo', '#c2418f'], [/whatsapp/i, 'chat', '#1fa463'], [/contacts/i, 'person', '#e88a1a'], [/phone/i, 'phone', '#1fa463'], [/mail/i, 'mail', '#e3342f'], [/maps/i, 'pin', '#0e7c5a'], [/youtube/i, 'play', '#e3342f'], [/camera/i, 'camera', '#454a63'], [/health|safety/i, 'health', '#e3342f'], [/files/i, 'files', '#2b7de9'], [/store/i, 'bag', '#2b7de9'], [/translate/i, 'abc', '#2b7de9'], [/chrome|browser/i, 'world', '#2b7de9'], [/bhim/i, 'rupee', '#0e7c5a'], [/digi/i, 'papers', '#6a45d8'], [/smart switch/i, 'swap', '#2b7de9']];
 const appOf = (name) => { const [, ic, c] = LOOKS.find(([re]) => re.test(name)) || [0, 'apps', '#2b7de9']; return ['home', { app: [ic, c, name] }]; };
 

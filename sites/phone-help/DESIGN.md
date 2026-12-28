@@ -4,7 +4,7 @@ Read this before changing how the site looks. If a change alters anything here, 
 
 ## The idea
 
-For someone worried, with an unfamiliar phone. One thing per screen, one big button, no account, no jargon, never talking down.
+For someone worried, with an unfamiliar phone. One step open at a time, one big button, no account, no jargon, never talking down.
 
 ## Colours
 
@@ -41,14 +41,18 @@ Yellow (`#ffd21f`) fills the second object in a pair, which is the trouble itsel
 - Words: say the thing. Comfort only where someone is being threatened. "If it still talks, tap once", not "Still talking? Tap once". Never call it easy.
 - Language and country (`place()` in app.js): one globe in the site's own pen line, the country's name under it, then only the languages spoken there, with every other one behind "All languages". The globe is an extra: the button under it opens all countries A to Z with a search, and that is the way for keyboards and screen readers. The country is guessed from the clock setting (`countries.js`), so nothing is asked, sent or kept; a choice made by hand wins.
 - Emergency numbers are shown only when independent lists agree. Where they do not, the page says so.
-- Where the help stops: the front page and the scam, email and country pages say that bank and government help covers India and the UAE only. Answers for one country carry its name.
+- Where the help stops: the scam, email and country pages say that bank and government help covers India and the UAE only. Answers for one country carry its name. The front page doesn't list countries.
 - What else a country page says (scam reports, phone companies, AI apps) comes from `local.js`. A gap is said out loud, never filled by a guess.
 - In the dark, a lesson's picture stands on its own blue (`#0f3a5c`), so a hand comes in from an edge that can be seen.
 - Letter sizes are in rem, so they grow with the size chosen in the browser; px only caps a heading.
-- The front page asks one question, shows the most asked problems, then the subjects as a plain list, so the two parts don't look alike. On a phone the picture at the top is short, with the whole hand in view, so that the questions come soon.
-- The picture leads. The sentence under it says the same thing, and can be read aloud.
+- The front page is the question, the search and then the problems, one row each on white: a small drawing, the name, an arrow. Six of the most asked show first. The drawing at the top is for wide screens only. Which company runs the search, and what is kept, is on the privacy page.
+- An answer is one page with its steps numbered down a line. The open step has its moving picture under its words; steps done are filled in. A warning carries a "!" in the same line and no number, because it is not a step. With room, the picture stands beside the steps.
+- Back is there on every step, the first included, and does what the phone's own Back does.
+- The kind of phone is guessed. A small link ("Not an iPhone?") changes it; three big buttons ask only when it can't be guessed.
+- Steps read as one piece from first to last: whole sentences in normal weight, with only the thing to tap in bold. Lines fill the width. No balanced lines, and only a number with what it counts, or the last two words, held together.
+- Apps on the drawn phone have the colour, shape and name they really have (`apps.js`), drawn by hand and only to point at the app a step names. The phone's screens look like the maker's: a share sheet is a share sheet.
 - The moving picture plays twice, then rests on the frame that shows the tap. Reduced motion shows that frame only. Pause and replay sit on the picture.
-- The film button, the read-aloud button and the Back and Next buttons keep their places on every step.
+- The film button and the Back and Next buttons keep their places on every step. The read-aloud button follows the last word of the open step.
 - On Arabic pages the drawn phone turns too, but only when we have the maker's Arabic words for that fix.
 - The page draws first and fetches the search after. While someone types, the question moves to the top, so that the first answer shows above the phone's keyboard.
 - Buttons and the search box have the family's one corner (`--r-button`).

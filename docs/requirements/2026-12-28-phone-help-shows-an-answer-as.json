@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help shows an answer as numbered steps down a line, with Back on every step and the kind of phone behind a small link",
+  "source": "owner ask 2026-12-28",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

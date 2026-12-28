@@ -22,7 +22,7 @@ function moment(keys, t) {
 
 // step: from fixes.js. look: the fix (whose hand it is). ctx: { os, rtl, uiRtl, say, sample }.
 export function scene(stage, step, look, ctx) {
-  const name = step.on[0], args = step.on[1].show ? show(step.on[1].show) : step.on[1];
+  const name = step.on[0], args = step.on[1].show ? show(step.on[1].show, ctx.os) : step.on[1];
   const s = screens[name](ctx, args);
   const next = step.to && screens[step.to[0]](ctx, step.to[1]);
   const friend = step.then === 'rings' && screens.call(ctx, { friend: true });

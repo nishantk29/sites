@@ -32,6 +32,8 @@ const own = (title, note) => ({ say: 'language.pick', note, on: OWN(title), do: 
 const day = '2026-12-24', apple = 'https://support.apple.com/', goog = 'https://support.google.com/', sam = 'https://www.samsung.com/';
 const seen = (iphone, google, samsung) => ({ iphone: { version: 'iOS 27', on: day, urls: iphone.map((u) => apple + u) }, google: { version: 'Android and Pixel help pages', on: day, urls: google.map((u) => goog + u) }, samsung: { version: 'One UI', on: day, urls: samsung.map((u) => sam + u) } });
 
+// Advice and what-ifs that close an answer. They stand in the line of steps with a mark of their own, not a number.
+export const TIPS = new Set(['link.4', 'lost.in5', 'emergencycall.g4', 'badapp.g3', 'popups.g1', 'roaming.i2', 'sc_voice.4', 'sc_voice.5', 'sc_care.4', 'sc_job.5', 'sc_prize.5', 'sc_sim.5', 'sc_shop.5', 'ai_real.5', 'ai_signin.4', 'ai_ask.4', 'ai_medicine.5', 'ai_form.4', 'ai_complain.5', 'ai_school.5', 'ai_check.4', 'ai_phone.4', 'ai_phone.5', 'ai_limit.4', 'ai_private.5']);
 export const FIXES = {
   ring: {
     hand: 0,

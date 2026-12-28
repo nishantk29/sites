@@ -254,9 +254,9 @@ export const MORE = {
   },
   sendphoto: {
     tile: 'photo send',
-    iphone: [say('sendphoto.i1', 'pick|photo'), say('sendphoto.i2', 'press|share|b'), say('sendphoto.i3', 'btn|Messages'), say('sendphoto.i4', 'pick|person')],
-    google: [say('sendphoto.g1', 'pick|photo'), say('sendphoto.g2', 'press|share|b'), say('sendphoto.g3', 'swipe|left|chat'), say('sendphoto.g4', 'pick|person')],
-    samsung: [say('sendphoto.s1', 'pick|photo'), say('sendphoto.s2', 'press|share|b'), say('sendphoto.s3', 'pick|person')],
+    iphone: [say('sendphoto.i1', 'photos'), say('sendphoto.i2', 'sharing'), say('sendphoto.i3', 'sheet|Messages'), say('sendphoto.i4', 'message')],
+    google: [say('sendphoto.g1', 'photos'), say('sendphoto.g2', 'sharing'), say('sendphoto.g3', 'sheet|WhatsApp'), say('sendphoto.g4', 'message')],
+    samsung: [say('sendphoto.s1', 'photos'), say('sendphoto.s2', 'sharing'), say('sendphoto.s3', 'sheet|WhatsApp')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iphf28f17237/ios'], google: ['https://support.google.com/photos/answer/6131416'], samsung: ['https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
   },
   screenshot: {
