@@ -7,18 +7,19 @@
 <title>Be Right Back</title>
 <link rel="stylesheet" href="desk.css">
 <link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="real.css">
 </head>
 <body>
 <noscript><p class="noscript">This old computer needs JavaScript to switch on.</p></noscript>
 
 <div id="welcome">
-  <div class="band"><nav id="years" aria-label="Pick a year"></nav></div>
+  <div class="band"></div>
   <div class="mid">
     <div class="hello">welcome</div>
     <button type="button" id="login"><canvas id="face" width="48" height="48" aria-hidden="true"></canvas><span><b>Me</b><small>Tap to log on</small></span></button>
-    <div id="systems" role="group" aria-label="Pick a computer"></div>
   </div>
   <div class="band foot"></div>
+  <div id="picker"><nav id="years" aria-label="Pick a year"></nav><div id="systems" role="group" aria-label="Pick a computer"></div></div>
 </div>
 
 <main id="desk" hidden>
@@ -42,6 +43,7 @@
 <script src="y2009.js"></script>
 <script src="y2014.js"></script>
 <script src="y2019.js"></script>
+<script src="real.js"></script>
 <script src="era.js"></script>
 </body>
 </html>

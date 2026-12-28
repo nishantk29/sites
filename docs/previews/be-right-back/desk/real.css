@@ -1,0 +1,161 @@
+@font-face { font-family: Seg; src: url(fonts/win7-400.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Seg; font-weight: 600 700; src: url(fonts/win7-600.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Lucy; src: url(fonts/mac-400.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Lucy; font-weight: 600 700; src: url(fonts/mac-700.woff2) format('woff2'); font-display: swap; }
+
+/* The year and system picker stays out of the way of each system's own log-on screen. */
+#picker { display: flex; flex-direction: column; gap: 6px; align-items: center; padding: 8px 6px max(10px, env(safe-area-inset-bottom)); background: rgba(0,0,0,.45); }
+.win .bar .max { display: none; }
+.win.full { left: 0 !important; width: 100% !important; top: var(--top, 0) !important; height: calc(100% - 48px) !important; max-height: none !important; }
+
+/* 2004 Windows keeps the look it had: slim title bars and a slim taskbar, with wide tap areas. */
+@media (max-width: 699px) {
+  body.y2004.win .bar { height: 31px; gap: 14px; }
+  body.y2004.win .bar h2 { font-size: 13px; }
+  body.y2004.win .bar button { width: 23px; height: 23px; }
+  body.y2004.win .bar button::after { inset: -12px -7px; }
+  body.y2004.win .bar .x { margin-left: 4px; }
+  body.y2004.win #taskbar { height: calc(42px + env(safe-area-inset-bottom)); }
+}
+
+/* ================= 2004 Mac ================= */
+body.y2004.mac { font-family: 'Lucida Grande', Lucy, sans-serif; }
+body.y2004.mac #welcome { background: linear-gradient(#2b62ad, #0b2a63); }
+body.y2004.mac #welcome .band { display: none; }
+body.y2004.mac #welcome .mid { margin: auto; flex: none; width: min(340px, 92vw); gap: 0; background: repeating-linear-gradient(#fdfdfd 0 2px, #efefef 2px 4px); border-radius: 9px; box-shadow: 0 20px 50px rgba(0,0,0,.6); overflow: hidden; color: #000; padding-bottom: 16px; }
+body.y2004.mac .hello { width: 100%; font: 700 15px/1 Lucy, sans-serif; text-align: center; padding: 12px; margin-bottom: 14px; text-shadow: none; border-bottom: 1px solid #aaa; background: linear-gradient(#eee, #cfcfcf); }
+body.y2004.mac #login { width: calc(100% - 28px); background: #3875d7; border: 0; border-radius: 4px; }
+body.y2004.mac #picker { margin-top: auto; }
+body.y2004.mac #macbar { height: 24px; font-size: 14px; gap: 14px; background: repeating-linear-gradient(#fff 0 2px, #ebebeb 2px 4px); border-bottom: 1px solid #777; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+body.y2004.mac #macbar b { width: 14px; height: 14px; flex: none; border-radius: 50%; font-size: 0; background: radial-gradient(circle at 50% 25%, #dff0ff, #3d8ae8 55%, #12427f); }
+body.y2004.mac #appname { font-weight: 700; }
+@media (max-width: 699px) {
+  body.y2004.mac #macbar { height: 44px; }
+  body.y2004.mac #macbar span:not(.right):not(#appname) { display: inline; }
+  body.y2004.mac #macbar span:nth-of-type(n+4):not(.right) { display: none; }
+  body.y2004.mac #macbar .travel, body.y2004.mac .mmute { min-height: 44px; }
+}
+body.y2004.mac #macclock { font-size: 13px; }
+
+/* Plain windows: pinstripes. Finder and iTunes: brushed metal. */
+body.y2004.mac .win, body.y2004.mac .win:not(.top) { background: repeating-linear-gradient(#f6f6f6 0 2px, #ececec 2px 4px); border: 0; border-radius: 8px 8px 0 0; box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 16px 36px rgba(0,0,0,.55); }
+body.y2004.mac .bar, body.y2004.mac .win:not(.top) .bar { height: 26px; margin: 0; background: repeating-linear-gradient(rgba(255,255,255,.55) 0 2px, transparent 2px 4px), linear-gradient(#f2f2f2, #cdcdcd); border-bottom: 1px solid #8e8e8e; color: #000; font-weight: 400; font-size: 14px; }
+body.y2004.mac .win.metal, body.y2004.mac .win.metal:not(.top) { background: repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 1px, transparent 1px 3px), linear-gradient(#cfcfcf, #a9a9a9 40%, #b9b9b9); border-radius: 9px; }
+body.y2004.mac .win.metal .bar, body.y2004.mac .win.metal:not(.top) .bar { background: none; border: 0; }
+body.y2004.mac .win:not(.top) .bar h2 { color: #777; }
+body.y2004.mac .bar h2 { padding-right: 62px; }
+body.y2004.mac .win .bar button, body.y2004.mac .win .bar .max { display: block; width: 14px; height: 14px; font-size: 0; border: 1px solid rgba(0,0,0,.45); box-shadow: inset 0 1px 2px rgba(0,0,0,.35); position: relative; margin: 0; }
+body.y2004.mac .bar button::before { content: ''; position: absolute; left: 3px; right: 3px; top: 1px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.75); }
+body.y2004.mac .bar .x { order: -3; background: #e4453a; }
+body.y2004.mac .bar .min { order: -2; background: #f3b02c; }
+body.y2004.mac .bar .max { order: -1; background: #62b23c; }
+@media (max-width: 699px) {
+  body.y2004.mac .bar { height: 34px; gap: 9px; padding-left: 9px; }
+  body.y2004.mac .bar button::after { inset: -14px -5px; }
+}
+
+/* Finder */
+.ftools { display: flex; gap: 8px; align-items: center; padding: 0 10px 8px; flex: none; }
+.seg { display: flex; border: 1px solid #666; border-radius: 6px; overflow: hidden; background: linear-gradient(#fff, #d8d8d8 50%, #c4c4c4 51%, #eee); }
+.seg i { font-style: normal; font-size: 12px; padding: 3px 7px; border-right: 1px solid #999; }
+.seg i.on { background: linear-gradient(#bfe0ff, #5a9fe8); }
+.find { flex: 1; min-width: 40px; background: #fff; border: 1px solid #777; border-radius: 12px; padding: 1px 8px; font-size: 14px; }
+.fbody { display: flex; gap: 7px; padding: 0 8px; flex: 1; min-height: 0; }
+.side { list-style: none; width: 116px; flex: none; background: #fff; border: 1px solid #777; overflow: auto; font-size: 13px; }
+.side li { display: flex; align-items: center; gap: 4px; padding: 5px 4px; white-space: nowrap; overflow: hidden; }
+.side li.on { background: #3875d7; color: #fff; }
+.side svg { width: 22px; height: 22px; flex: none; }
+.pane.icons { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); align-content: start; padding: 8px 2px; border-color: #777; }
+.pane.icons button, .drives button { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; min-height: 72px; font-size: 12px; }
+.pane.icons svg, .drives svg { width: 46px; height: 46px; }
+body.y2004.mac .finder .status { text-align: center; border: 0; color: #111; }
+.drives { position: absolute; top: 34px; right: 6px; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.drives button { width: 86px; color: #fff; text-shadow: 0 1px 3px #000; }
+@media (max-width: 699px) { .drives { top: 418px; } body.y2004.mac .find { min-width: 30px; } }
+
+/* iTunes */
+.deck { display: flex; gap: 6px; align-items: center; padding: 2px 10px 8px; flex: none; }
+.deck > button { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 1px solid #555; background: linear-gradient(#fff, #bbb); font-size: 9px; position: relative; }
+.deck > button:nth-child(2) { width: 38px; height: 38px; font-size: 13px; }
+.deck > button::after { content: ''; position: absolute; inset: -7px -3px; }
+.lcd04 { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; background: linear-gradient(#e8ecd2, #cdd3b0); border: 1px solid #666; border-radius: 8px; padding: 3px 8px; font-size: 12px; }
+.lcd04 progress { width: 100%; height: 6px; accent-color: #444; }
+.libs { display: flex; gap: 2px; padding: 0 8px; font-size: 12px; flex: none; }
+.libs span { padding: 3px 8px; background: #dfe3ea; border: 1px solid #888; border-bottom: 0; }
+.libs .on { background: #3875d7; color: #fff; }
+.cols, .tracks button { display: grid; grid-template-columns: 1.4fr 44px 1fr; gap: 6px; }
+.cols { margin: 0 8px; padding: 2px 8px; font-size: 12px; background: linear-gradient(#fff, #ddd); border: 1px solid #888; flex: none; }
+.tracks { list-style: none; margin: 0 8px; flex: 1; }
+.tracks button { width: 100%; min-height: 44px; align-items: center; text-align: left; padding: 0 8px; border: 0; background: none; font-size: 14px; }
+.tracks li:nth-child(even) { background: #edf3fe; }
+.tracks button[aria-current="true"] { background: #3875d7; color: #fff; }
+body.y2004.mac .itunes .status { text-align: center; border: 0; color: #111; }
+
+/* iChat: speech balloons with pictures */
+body.y2004.mac .chat .tools, body.y2004.mac .chat .to, body.y2004.mac .chat .pics, body.y2004.mac .log .who { display: none; }
+body.y2004.mac .chat .row { padding: 0; }
+body.y2004.mac .chat .row .pane { border: 0; border-radius: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 8px; }
+body.y2004.mac .log .said { position: relative; align-self: flex-start; margin: 0 0 0 46px; padding: 8px 14px; border-radius: 18px; max-width: 76%; background: linear-gradient(#fff, #d9d9d9 30%, #cfcfcf 75%, #ececec); box-shadow: 0 1px 4px rgba(0,0,0,.35); font-size: 16px; }
+body.y2004.mac .log .said.mine { align-self: flex-end; margin: 0 46px 0 0; background: linear-gradient(#e4f2ff, #9fccff 30%, #86bdfb 75%, #c4e2ff); }
+body.y2004.mac .log .said::before { content: ''; position: absolute; left: -44px; bottom: -2px; width: 34px; height: 34px; background: var(--them) center / cover; border: 1px solid #777; border-radius: 3px; image-rendering: pixelated; }
+body.y2004.mac .log .said.mine::before { left: auto; right: -44px; background-image: var(--me); }
+
+/* The dock: a clear striped shelf, triangles under what is running */
+body.y2004.mac #dock { bottom: 0; border-radius: 0; gap: 0; padding: 4px 6px 8px; background: repeating-linear-gradient(rgba(255,255,255,.34) 0 2px, rgba(255,255,255,.22) 2px 4px); border: 1px solid rgba(255,255,255,.6); border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.y2004.mac #dock button { position: relative; }
+body.y2004.mac #dock button.running::after { content: ''; position: absolute; bottom: -7px; left: 50%; margin-left: -4px; border: 4px solid transparent; border-bottom-color: #000; }
+body.y2004.mac #dock button:last-child { border-left: 2px solid rgba(255,255,255,.6); margin-left: 4px; }
+
+/* ================= 2009 Windows ================= */
+body.y2009.win { font-family: 'Segoe UI', Seg, sans-serif; }
+body.y2009.win #welcome { background: radial-gradient(ellipse at 50% 46%, #7fd0f5 0, #2489cf 30%, #0b4f96 65%, #06315f); }
+body.y2009.win #welcome .band { display: none; }
+body.y2009.win .hello { display: none; }
+body.y2009.win #login { flex-direction: column; background: none; border: 0; text-align: center; gap: 10px; }
+body.y2009.win #login canvas { width: 118px; height: 118px; border: 8px solid rgba(255,255,255,.55); border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 0 24px rgba(255,255,255,.7); }
+body.y2009.win #login b { font-size: 24px; font-weight: 400; text-shadow: 0 1px 4px #000; }
+
+body.y2009.win .win, body.y2009.win .win:not(.top) { background: linear-gradient(120deg, rgba(255,255,255,.55), rgba(255,255,255,0) 30%), rgba(160,200,240,.66); border: 0; padding: 0 7px 7px; border-radius: 8px 8px 6px 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.75), 0 10px 30px rgba(0,0,0,.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body.y2009.win .bar, body.y2009.win .win:not(.top) .bar { height: 30px; margin: 0 -7px; padding: 0 6px 0 9px; gap: 0; align-items: center; background: none; font-weight: 400; font-size: 13px; }
+body.y2009.win .win > :not(.bar) { outline: 1px solid rgba(0,0,0,.45); }
+body.y2009.win .bar h2 { margin-left: 6px; }
+body.y2009.win .win .bar button, body.y2009.win .win .bar .max { display: block; align-self: flex-start; width: 29px; height: 20px; border: 1px solid rgba(0,0,0,.55); border-top: 0; border-radius: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); background: linear-gradient(#dce9f7, #a9c2df 45%, #7f9cc2 50%, #a7c4e4); color: #fff; font: 700 13px/1 Seg, sans-serif; text-shadow: 0 0 2px #000, 0 0 1px #000; margin: 0; }
+body.y2009.win .bar .min { border-radius: 0 0 0 5px !important; }
+body.y2009.win .win .bar .x { width: 46px; border-radius: 0 0 5px 0; background: linear-gradient(#f0b4a8, #d9705c 45%, #b83820 50%, #d9684a); }
+@media (max-width: 699px) {
+  body.y2009.win .bar, body.y2009.win .win:not(.top) .bar { height: 38px; }
+  body.y2009.win .win .bar button, body.y2009.win .win .bar .max { width: 40px; height: 28px; }
+  body.y2009.win .win .bar .x { width: 56px; }
+  body.y2009.win .bar button::after { inset: -2px 0 -18px; }
+}
+
+body.y2009.win #taskbar { height: calc(48px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.1) 40%, transparent 41%), rgba(32,78,130,.78); gap: 2px; }
+body.y2009.win #start { width: 46px; height: 46px; margin: 0 4px; align-self: center; background: radial-gradient(circle at 50% 22%, #cdefff, #3b9ae0 35%, #0c4f92 65%, #031c38); box-shadow: 0 0 0 1px #0a2140, 0 0 8px #7fd4ff; }
+body.y2009.win #start i { display: block; width: 18px; height: 18px; box-shadow: none; background: conic-gradient(from 20deg, #ff9a2e, #8fd436, #3fa9f5, #ffe14a, #ff9a2e); -webkit-mask: radial-gradient(circle, transparent 2px, #000 3px); mask: radial-gradient(circle, transparent 2px, #000 3px); }
+.pins { display: flex; align-items: center; gap: 2px; flex: none; }
+.pins button { width: 48px; height: 44px; background: none; border: 1px solid transparent; border-radius: 3px; }
+.pins svg { width: 32px; height: 32px; }
+body.y2009.win #tasks button { border: 1px solid rgba(255,255,255,.55); border-radius: 3px; background: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.14) 50%, rgba(255,255,255,.06) 51%, rgba(180,230,255,.35)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.flags { display: flex; gap: 4px; }
+.flags svg { width: 15px; height: 15px; }
+body.y2009.win #tray { display: grid; grid-template-columns: auto auto auto auto; grid-template-rows: 1fr 1fr; align-content: center; column-gap: 6px; padding-right: 0; }
+body.y2009.win #tray .flags { grid-row: 1 / 3; align-self: center; }
+body.y2009.win #tray #mute { grid-row: 1 / 3; grid-column: 2; width: 24px; }
+body.y2009.win #tray .travel { grid-column: 3; grid-row: 1 / 3; min-width: 48px; height: 46px; }
+body.y2009.win #clock { grid-column: 4; grid-row: 1; align-self: end; text-align: center; padding-right: 14px; }
+body.y2009.win #tray .date { grid-column: 4; grid-row: 2; text-align: center; font-size: 12px; padding-right: 14px; }
+.peek { position: absolute; right: 0; top: 0; bottom: 0; width: 9px; border-left: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.18); }
+@media (max-width: 699px) { .pins button { width: 40px; } .pins button:nth-child(3) { display: none; } .flags { display: none; } body.y2009.win #tasks button { flex-basis: 44px; min-width: 40px; } }
+
+body.y2009.win #startmenu { display: grid; grid-template-columns: 1.35fr 1fr; width: min(420px, 98vw); bottom: calc(48px + env(safe-area-inset-bottom)); left: 0; padding: 7px; gap: 7px; background: rgba(40,75,110,.86); border: 1px solid rgba(0,0,0,.7); border-radius: 6px 6px 0 0; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body.y2009.win #startmenu[hidden] { display: none; }
+#startmenu .left { background: #fff; border-radius: 3px; padding: 4px; display: flex; flex-direction: column; min-width: 0; }
+#startmenu .left button { min-height: 40px; font-size: 14px; border-radius: 3px; }
+#startmenu .left button:hover { background: #cfe8fb; color: #000; }
+#startmenu .all { border-top: 1px solid #ddd; padding: 8px 6px; font-size: 13px; margin-top: 4px; }
+#startmenu input { width: 100%; min-height: 40px; font-size: 16px; border: 1px solid #9bb; border-radius: 3px; padding: 0 6px; }
+#startmenu .right { display: flex; flex-direction: column; color: #fff; }
+#startmenu .right canvas { width: 56px; height: 56px; align-self: center; margin: -30px 0 6px; border: 4px solid #dbe9f7; border-radius: 6px; image-rendering: pixelated; }
+body.y2009.win #startmenu .right button { color: #fff; min-height: 40px; font-size: 14px; border-radius: 3px; }
+body.y2009.win #startmenu .right button:hover { background: rgba(255,255,255,.2); }
+body.y2009.win #startmenu .down { margin-top: auto; border: 1px solid rgba(255,255,255,.4); justify-content: center; }

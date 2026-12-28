@@ -11,12 +11,12 @@ Object.assign(ICON, {
 
 /* ---------- WhatsApp: blue ticks arrive this year ---------- */
 function whatsapp() {
-  const [log, replies] = chatBody('Priya', [
+  const [log, replies] = chatBody('Chloe', [
     ['did u see the blue ticks?? now u know ive read it', [['this is the end of privacy', 'u cant ignore me anymore 😂'], ['ill just never open ur msgs', 'i can see ur last seen also']]],
     ['ok do the ice bucket thing. i nominated u', [['its literally december', 'no excuses. 24 hours'], ['ill donate instead', 'boring but fine']]],
     ['send pic of ur office fit', [['📷 (mirror selfie)', 'why is the flash on'], ['no', 'ok then i send mine. 14 of them']]],
   ], 'good morning ☀️🌹 (forwarded)');
-  appWindow('wa', 'WhatsApp - Priya', 'wa', 'wawin', 400, el('div', { className: 'bar2 wahead' }, el('span', {}, el('b', {}, 'Priya'), el('small', {}, ' last seen today at 9:12 AM')), el('small', {}, 'Dubai Friends (187 unread)')), log, replies);
+  appWindow('wa', 'WhatsApp - Chloe', 'wa', 'wawin', 400, el('div', { className: 'bar2 wahead' }, el('span', {}, el('b', {}, 'Chloe'), el('small', {}, ' last seen today at 9:12 AM')), el('small', {}, 'Old classmates (187 unread)')), log, replies);
 }
 
 /* ---------- Vine: six seconds, forever ---------- */
@@ -132,7 +132,7 @@ function stream() {
 
 const mail2014 = () => mailbox('mail14', 'Gmail - Inbox', 'me@gmail.example', [
   ['LinkedIn', 'You appeared in 3 searches this week', ['See who is looking. (Premium only.)']],
-  ['Priya', 'save the date!!!', ['February. Udaipur. Three days. Start practising the group dance.']],
+  ['Mei', 'save the date!!!', ['June. Lisbon. Three days. Start practising the group dance.']],
   ['HR', 'Welcome to your first week', ['Your lanyard is at reception.']],
   ['Candy Crush', 'Sam sent you a life', ['You did not ask for this life.']],
 ], 'You are using 4.1 GB of your 15 GB.');
@@ -151,7 +151,7 @@ COMPUTERS[2014] = {
     ['grid', '2048', game2048], ['stream', 'Spotify', stream], ['mail', 'Gmail', mail2014], ['folder', 'Photos', photos2014], ['tube', 'YouTube', youtube], ['help', 'About 2014', help2014]],
   start() {
     whatsapp();
-    later(() => { message(); toast('Family group', 'Mum: 🌹🌹 good morning beta'); }, 3000);
+    later(() => { message(); toast('Family group', 'Mum: 🌹🌹 good morning sweetheart'); }, 3000);
     later(() => toast('Updates are ready', 'Your computer will restart. Probably mid-sentence.'), 9000);
   },
 };

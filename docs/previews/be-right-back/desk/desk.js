@@ -128,6 +128,12 @@ function front(id) {
     o.node.classList.toggle('top', other === id);
     o.task?.setAttribute('aria-pressed', String(other === id));
   }
+  markDock();
+}
+// The Mac dock shows which programs have a window open.
+function markDock() {
+  const names = { finder: 'Finder', chat: 'iChat', music: 'iTunes', web: 'Safari', hotmail: 'Hotmail', pics: 'iPhoto' };
+  document.querySelectorAll('#dock button').forEach((b) => b.classList.toggle('running', [...open.keys()].some((id) => names[id] === b.title)));
 }
 // Whatever was underneath comes forward.
 function nextUp() {
@@ -145,6 +151,7 @@ function close(id) {
   const win = open.get(id);
   win.node.remove(); win.task.remove(); open.delete(id);
   win.done?.();
+  markDock();
   nextUp();
 }
 
@@ -154,9 +161,11 @@ function makeWindow(id, title, icon, place, cls, ...body) {
   const bar = el('div', { className: 'bar' });
   bar.innerHTML = ICON[icon];
   bar.append(el('h2', {}, title),
-    el('button', { type: 'button', 'aria-label': `Minimise ${title}`, onclick: () => hide(id) }, '_'),
+    el('button', { type: 'button', className: 'min', 'aria-label': `Minimise ${title}`, onclick: () => hide(id) }, '_'),
+    el('button', { type: 'button', className: 'max', 'aria-label': `Maximise ${title}`, onclick: () => $(`[data-win="${id}"]`).classList.toggle('full') }, '□'),
     el('button', { type: 'button', className: 'x', 'aria-label': `Close ${title}`, onclick: () => close(id) }, '×'));
   const node = el('section', { className: `win ${cls}`, 'aria-label': title }, bar, ...body);
+  node.dataset.win = id;
   const room = area();
   const [x, y, w, h] = place(innerWidth, room.height);
   const top = Math.max(0, Math.min(y, room.height - 200));
@@ -196,7 +205,7 @@ function toast(title, text, cls = '') {
 const CHAT = [
   ['heyyy', [['heyy', 'did u get the photo??'], ['asl? :P', 'its ME u idiot. did u get the photo??']]],
   [null, [['its still loading', 'lol its been 20 mins'], ['mum picked up the phone', 'classic']]],
-  ['can u burn me a cd', [['only if u like my songs', 'deal!! write my name on it'], ['whats in it for me', 'ill give u my last samosa']]],
+  ['can u burn me a cd', [['only if u like my songs', 'deal!! write my name on it'], ['whats in it for me', 'ill give u my last cookie']]],
   ['whats ur msn name today', [['~*~ cant talk, revising ~*~', 'liar. ur online'], ['song lyrics obviously', 'so deep']]],
   ['g2g mum needs the phone', [['nooo stay', '5 more mins then'], ['ok ttyl', 'ttyl!!  dont forget the cd']]],
 ];
@@ -208,10 +217,12 @@ function messenger() {
   const them = el('canvas', { 'aria-label': 'Sam’s picture, a rubber duck' });
   const me = el('canvas', { 'aria-label': 'Your picture' });
   avatar(them, 'duck'); avatar(me, 'me');
+  document.body.style.setProperty('--them', `url(${them.toDataURL()})`);
+  document.body.style.setProperty('--me', `url(${me.toDataURL()})`);
   const add = (...kids) => { log.append(el('p', {}, ...kids)); log.scrollTop = log.scrollHeight; };
   const say = (who, text) => {
     add(el('span', { className: 'who' }, `${who} says:`));
-    const said = el('p', { className: 'said' }, text);
+    const said = el('p', { className: who === 'me' ? 'said mine' : 'said' }, text);
     if (/lol|!!|:P/.test(text)) { const s = el('span'); s.innerHTML = ` ${ICON.smile}`; said.append(s); }
     log.append(said); log.scrollTop = log.scrollHeight;
   };
@@ -268,6 +279,16 @@ function stopMusic() {
   nodes.forEach((n) => n?.stop());
   nodes = []; playing = -1;
 }
+function playTune(i) {
+  stopMusic();
+  current = i; playing = i;
+  const [, ms, seq] = TUNES[i];
+  const loop = () => {
+    nodes = seq.flatMap((n, k) => (n ? [note(n, k * ms / 1000, ms / 1000 * 1.6, 'square', 0.035), k % 4 ? null : note(n - 24, k * ms / 1000, ms / 250, 'triangle', 0.09)] : []));
+    again = setTimeout(loop, ms * seq.length);
+  };
+  loop();
+}
 function player(start = false) {
   const title = el('span');
   const viz = el('canvas', { width: 38, height: 18, 'aria-hidden': 'true' });
@@ -287,16 +308,7 @@ function player(start = false) {
     }
     if (playing >= 0 && !calm) bars = requestAnimationFrame(draw);
   }
-  function play(i) {
-    stopMusic();
-    current = i; playing = i;
-    const [, ms, seq] = TUNES[i];
-    const loop = () => {
-      nodes = seq.flatMap((n, k) => (n ? [note(n, k * ms / 1000, ms / 1000 * 1.6, 'square', 0.035), k % 4 ? null : note(n - 24, k * ms / 1000, ms / 250, 'triangle', 0.09)] : []));
-      again = setTimeout(loop, ms * seq.length);
-    };
-    loop(); show(); draw();
-  }
+  const play = (i) => { playTune(i); show(); draw(); };
   const key = (label, name, fn) => el('button', { type: 'button', 'aria-label': name, onclick: fn }, label);
   const made = makeWindow('music', 'MIXTAPE AMP', 'music',
     (W, H) => (phone() ? [W - 292, 120, 288] : [Math.min(W - 300, W / 2 + 180), 30, 280]), 'player',

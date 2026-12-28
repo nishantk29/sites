@@ -24,12 +24,12 @@ function webWindow(id, title, address, icon, cls, page) {
 /* ---------- Hotmail, then the Gmail invite ---------- */
 const MAIL = [
   { from: 'Sam', subject: 'i got u a gmail invite!!!', size: 4, body: ['ok so it is 1 GB. ONE. GIGABYTE. u never have to delete anything again', 'its invite only so dont tell omar'], invite: true },
-  { from: 'Priya', subject: 'FW: FW: FW: send this to 10 ppl or else', size: 310, body: ['>>>> THIS IS NOT A JOKE', '>>>> a girl in Ohio did not forward this and her crush never msged her again', '>>>> send 2 10 ppl in 5 minutes and ur name will apear on screen', '>>>> sorry i had to :('] },
-  { from: 'Mum', subject: 'DONT DELETE (recipe)', size: 12, body: ['Beta this is the recipe from your nani. Print it. Also is the computer switched off?'] },
-  { from: 'Omar', subject: 'pics from the mall!!!', size: 940, body: ['attached: DSC00012.jpg, DSC00013.jpg, DSC00014.jpg', 'took 40 mins to send. say thank u'], attach: true },
+  { from: 'Chloe', subject: 'FW: FW: FW: send this to 10 ppl or else', size: 310, body: ['>>>> THIS IS NOT A JOKE', '>>>> a girl in Ohio did not forward this and her crush never msged her again', '>>>> send 2 10 ppl in 5 minutes and ur name will apear on screen', '>>>> sorry i had to :('] },
+  { from: 'Mum', subject: 'DONT DELETE (recipe)', size: 12, body: ['Sweetheart, this is your gran’s lasagne recipe. Print it. Also is the computer switched off?'] },
+  { from: 'Diego', subject: 'pics from the beach!!!', size: 940, body: ['attached: DSC00012.jpg, DSC00013.jpg, DSC00014.jpg', 'took 40 mins to send. say thank u'], attach: true },
   { from: 'Birthday e-card', subject: 'Someone sent u an e-card!', size: 220, body: ['🎂 HAPPY BIRTHDAY!!! (the cake is animated, please wait)', 'love, Sam xoxo'] },
   { from: 'MSN Hotmail Staff', subject: 'Your mailbox is almost full', size: 6, body: ['You are using most of your 2 MB. Messages sent to you may be returned. Delete old mail to make room.'] },
-  { from: 'orkut', subject: 'priya wrote in your scrapbook', size: 3, body: ['You have 1 new scrap. Open Orkut from the desktop to read it.'] },
+  { from: 'orkut', subject: 'mei wrote in your scrapbook', size: 3, body: ['You have 1 new scrap. Open Orkut from the desktop to read it.'] },
 ];
 let mail = MAIL.slice();
 function hotmail() {
@@ -62,7 +62,7 @@ function hotmail() {
 }
 function gmail() {
   const page = el('div', { className: 'pane page gm', tabIndex: 0, 'aria-label': 'Gmail' });
-  const rows = [['Gmail Team', 'Gmail is different. Here’s what you need to know.'], ['Sam (3)', 'did u get in?? — is it actually 1 gb'], ['Priya', 'INVITE ME INVITE ME — please please please'], ['me, Omar (12)', 'Re: Re: Re: cricket on saturday?']];
+  const rows = [['Gmail Team', 'Gmail is different. Here’s what you need to know.'], ['Sam (3)', 'did u get in?? — is it actually 1 gb'], ['Mei', 'INVITE ME INVITE ME — please please please'], ['me, Diego (12)', 'Re: Re: Re: football on saturday?']];
   const left = el('b', {}, '6');
   page.append(
     el('div', { className: 'gmhead' }, el('b', {}, 'Gmail'), el('small', {}, 'BETA'), el('span', {}, 'me@gmail.example')),
@@ -81,9 +81,9 @@ function orkut() {
   const scraps = el('div');
   const scrap = (who, text) => el('p', { className: 'scrap' }, el('b', {}, `${who}: `), text);
   scraps.append(
-    scrap('priya', 'hiiiii!!! long time no scrap. scrap me back ok'),
-    scrap('omar', 'frandship? (joking. its omar)'),
-    scrap('rahul_the_rockstar', 'nice profile dude, plz write testimonial 4 me'));
+    scrap('mei', 'hiiiii!!! long time no scrap. scrap me back ok'),
+    scrap('diego', 'frandship? (joking. its diego)'),
+    scrap('tom_the_rockstar', 'nice profile dude, plz write testimonial 4 me'));
   const input = el('input', { maxLength: 80, placeholder: 'write a scrap...', 'aria-label': 'Your scrap' });
   page.append(
     el('div', { className: 'okhead' }, el('b', {}, 'orkut'), el('span', {}, 'Home · Friends · Communities')),
@@ -92,7 +92,7 @@ function orkut() {
     el('h3', {}, 'Scrapbook'), scraps,
     el('form', { onsubmit: (e) => { e.preventDefault(); if (!input.value.trim()) return; scraps.prepend(scrap('me', input.value.trim())); input.value = ''; signedIn(); } }, input, el('button', { type: 'submit', className: 'btn' }, 'post scrap')),
     el('h3', {}, 'My communities'),
-    el('ul', {}, ...['I hate waking up early (2,41,338)', 'Sachin fan club (9,02,115)', 'I love my mom (but not her forwards)', 'Dubai Desi Kids (1,204)', 'Arsenal - The Invincibles (38,000)', 'I sleep in class'].map((n) => el('li', {}, n))),
+    el('ul', {}, ...['I hate waking up early (2,41,338)', 'Ronaldinho fan club (9,02,115)', 'I love my mom (but not her forwards)', 'Expat kids of Dubai (1,204)', 'Arsenal - The Invincibles (38,000)', 'I sleep in class'].map((n) => el('li', {}, n))),
     el('p', { className: 'bad' }, 'Bad, bad server. No donut for you.'));
   webWindow('orkut', 'orkut - home', 'http://www.orkut.com', 'people', '', page);
 }
@@ -142,7 +142,7 @@ function limewire() {
 const CDS = [
   ['SUMMER MIX 04 !!', '#cfe3ff', ['Yeah! - Usher', 'Toxic - Britney Spears', 'Hey Ya! - OutKast', 'This Love - Maroon 5', 'Dragostea Din Tei - O-Zone', 'In the Shadows - The Rasmus']],
   ['desi hits (dont touch)', '#ffe0b8', ['Dhoom Machale', 'Main Hoon Na', 'Kal Ho Naa Ho', 'Kaanta Laga (remix)', 'Najane Kyun - Strings']],
-  ['for the drive to Sharjah', '#d8f5c8', ['Leily Nahary - Amr Diab', 'Ah W Noss - Nancy Ajram', 'Didi - Khaled', 'Akhasmak Ah - Nancy Ajram']],
+  ['road trip, arabic mix', '#d8f5c8', ['Leily Nahary - Amr Diab', 'Ah W Noss - Nancy Ajram', 'Didi - Khaled', 'Akhasmak Ah - Nancy Ajram']],
 ];
 const mymusic = () => makeWindow('cds', 'My Music', 'folder',
   (W, H) => (phone() ? [8, 40, W - 16, H - 50] : [170, 50, 520, H - 80]), '',
@@ -232,7 +232,7 @@ function snake() {
 const cheats = () => makeWindow('cheats', 'cheats.txt - Notepad', 'note',
   (W) => (phone() ? [16, 110, W - 32] : [200, 120, 360]), '',
   menubar('File', 'Edit', 'Format', 'View', 'Help'),
-  el('pre', { className: 'pane txt', tabIndex: 0 }, 'GTA VICE CITY (pc) - type while playing\n\nASPIRINE           = health\nPRECIOUSPROTECTION = armour\nLEAVEMEALONE       = cops forget u\nPANZER             = TANK!!!\n\nDO NOT SAVE AFTER (omar did)\n\nrahul says press L1 L2 for flying cars.\nrahul lies.'));
+  el('pre', { className: 'pane txt', tabIndex: 0 }, 'GTA VICE CITY (pc) - type while playing\n\nASPIRINE           = health\nPRECIOUSPROTECTION = armour\nLEAVEMEALONE       = cops forget u\nPANZER             = TANK!!!\n\nDO NOT SAVE AFTER (omar did)\n\ntom says press L1 L2 for flying cars.\ntom lies.'));
 
 const APPS_2004 = [
   ['chat', 'Messenger', messenger], ['mail', 'Hotmail', hotmail], ['people', 'Orkut', orkut], ['web', 'Internet', browser],

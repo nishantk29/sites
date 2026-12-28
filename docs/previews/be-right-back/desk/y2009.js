@@ -56,11 +56,11 @@ function facebook() {
   feed.append(
     el('div', { className: 'fbhead' }, el('b', {}, 'facebook'), el('span', {}, 'Home · Profile · Friends · Inbox (3)')),
     el('form', { onsubmit: (e) => { e.preventDefault(); if (!input.value.trim()) return; feed.querySelector('form').after(post('Me', 'just now', input.value.trim(), 0)); input.value = ''; signedIn(); later(() => toast('Mum', 'commented on your status: "who is this"'), 2000); } }, input, el('button', { type: 'submit', className: 'btn' }, 'Share')),
-    post('Priya', '2 minutes ago', 'is finally done with final exams!!! ✈️ Dubai here i come', 14),
+    post('Chloe', '2 minutes ago', 'is finally done with final exams!!! ✈️ Barcelona here i come', 14),
     post('Sam', '1 hour ago', 'added 47 photos to the album "farewell party!!! (dont judge)"', 6, el('div', { className: 'album' }, photo('cake', ''), photo('fireworks', ''), photo('beach', ''))),
     post('Omar', '3 hours ago', 'just took the first ride on the Dubai Metro. no driver. NO DRIVER.', 32),
-    post('Rahul', 'yesterday', 'is watching 3 Idiots for the 4th time. all izz well', 21),
-    el('article', {}, el('p', {}, el('b', {}, 'Priya'), ' poked you.'), button('Poke back', (e) => { e.target.textContent = 'You poked Priya. This never ends.'; e.target.disabled = true; click(); }, 'link')),
+    post('Diego', 'yesterday', 'is watching Avatar in 3D for the 4th time', 21),
+    el('article', {}, el('p', {}, el('b', {}, 'Mei'), ' poked you.'), button('Poke back', (e) => { e.target.textContent = 'You poked Mei. This never ends.'; e.target.disabled = true; click(); }, 'link')),
     el('article', {}, el('p', {}, el('b', {}, 'Omar'), ' needs a fence post for his farm.'), button('Open FarmTown', farm, 'link')));
   appWindow('fb', 'Facebook', 'fb', '', 520, feed);
 }
@@ -111,7 +111,7 @@ function youtube() {
     el('div', { className: 'ythead' }, el('b', {}, 'You', el('i', {}, 'Tube')), el('small', {}, 'Broadcast Yourself')),
     el('h3', {}, 'keyboard cat plays my ringtone (ORIGINAL!!)'), video, bar, play,
     el('p', {}, el('b', {}, '2,041,118'), ' views · ★★★★★'),
-    el('h3', {}, 'Comments'), ...[['xX_omar_Xx', 'first!!!'], ['priya92', 'who is watching in 2009??'], ['rahul_rockz', 'thumbs up if ur sister showed u this'], ['mum', 'Why are you watching a cat. Exam tomorrow.']].map(([who, text]) => el('p', { className: 'comment' }, el('b', {}, who), ` ${text}`)));
+    el('h3', {}, 'Comments'), ...[['xX_omar_Xx', 'first!!!'], ['mei92', 'who is watching in 2009??'], ['diego_rockz', 'thumbs up if ur sister showed u this'], ['mum', 'Why are you watching a cat. Exam tomorrow.']].map(([who, text]) => el('p', { className: 'comment' }, el('b', {}, who), ` ${text}`)));
   const made = appWindow('yt', 'YouTube - Broadcast Yourself', 'tube', '', 480, page);
   if (!made) return;
   frame();
@@ -128,7 +128,7 @@ function youtube() {
 function bbm() {
   const [log, replies] = chatBody('Sam', [
     ['whats ur BB pin', [['its 2A9F41C7', 'added u. dont give it to rahul'], ['why should i tell u', 'bc i can see u read my msg. R means read']]],
-    ['u coming saturday? IPL at mine', [['only if theres biryani', 'obviously theres biryani'], ['parents say no', 'tell them its group study']]],
+    ['u coming saturday? match at mine', [['only if theres pizza', 'obviously theres pizza'], ['parents say no', 'tell them its group study']]],
     ['did u see the news about michael jackson', [['yeah cant believe it', 'been playing thriller all day'], ['my status says RIP', 'saw it. everyones does']]],
   ]);
   const win = appWindow('bbm', 'BlackBerry Messenger - Sam', 'bbm', 'bbmwin', 360,
@@ -170,7 +170,7 @@ function mailbox(id, title, address, rows, foot) {
   appWindow(id, title, 'mail', '', 520, page);
 }
 const mail2009 = () => mailbox('mail9', 'Gmail - Inbox', 'me@gmail.example', [
-  ['Priya', 'FLIGHT BOOKED!!!', ['landing terminal 1, 14 December. bring karak']],
+  ['Chloe', 'FLIGHT BOOKED!!!', ['landing terminal 1, 14 December. bring snacks']],
   ['Facebook', 'Sam tagged you in 23 photos', ['Untag yourself before your relatives see.']],
   ['University of Life', 'Your application has been received', ['Please do not reply to this email.']],
   ['Mum', 'fwd: fwd: drinking warm water in the morning', ['Beta please read. Very important.']],
@@ -194,6 +194,7 @@ const help2009 = () => helpWindow('help9', '2009', [
 ]);
 
 COMPUTERS[2009] = {
+  ...COMPUTERS[2009],
   clock: '9:41 PM', date: 'Fri 20 Nov', foot: 'college applications, 2009',
   apps: () => [['fb', 'Facebook', facebook], ['farm', 'FarmTown', farm], ['tube', 'YouTube', youtube], ['bbm', 'BBM', bbm],
     ['ipod', 'iTunes', itunes], ['mail', 'Gmail', mail2009], ['folder', os === 'mac' ? 'iPhoto' : 'Photos', photos2009],

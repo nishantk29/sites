@@ -9,11 +9,11 @@ Object.assign(ICON, {
 /* ---------- The group chat ---------- */
 function groupchat() {
   const [log, replies] = chatBody('the group', [
-    ['Priya: who is free for NYE. reply in 5 mins or ur not invited', [['im in 🙋', 'Omar: bro u said that last year'], ['maybe (means no)', 'Sam: removing u from the group']]],
-    ['Omar: send ur best meme of 2019', [['this is fine 🐶🔥', 'Priya: that one is from like 2013'], ['ok boomer', 'Sam: 😂😂😂 ok that wins']]],
-    ['Sam: whats everyones goal for 2020', [['travel more!!', 'Priya: yes!! 2020 is going to be OUR year'], ['go to the gym', 'Omar: see u there never']]],
+    ['Chloe: who is free for NYE. reply in 5 mins or ur not invited', [['im in 🙋', 'Omar: bro u said that last year'], ['maybe (means no)', 'Sam: removing u from the group']]],
+    ['Omar: send ur best meme of 2019', [['this is fine 🐶🔥', 'Chloe: that one is from like 2013'], ['ok boomer', 'Sam: 😂😂😂 ok that wins']]],
+    ['Sam: whats everyones goal for 2020', [['travel more!!', 'Chloe: yes!! 2020 is going to be OUR year'], ['go to the gym', 'Omar: see u there never']]],
   ], 'Mum added you to "Family NYE 2019"');
-  appWindow('group', 'the group 🎉 (5)', 'wa', 'wawin darkwin', 420, el('div', { className: 'bar2' }, el('span', {}, el('b', {}, 'the group 🎉'), el('small', {}, ' Priya, Omar, Sam, Rahul, you'))), log, replies);
+  appWindow('group', 'the group 🎉 (5)', 'wa', 'wawin darkwin', 420, el('div', { className: 'bar2' }, el('span', {}, el('b', {}, 'the group 🎉'), el('small', {}, ' Chloe, Omar, Sam, Diego, you'))), log, replies);
 }
 
 /* ---------- A browser with too many tabs ---------- */
@@ -28,7 +28,7 @@ function tabs() {
 }
 
 /* ---------- Short videos, one after another ---------- */
-const CLIPS = [['@dance.with.omar', 'doing the #hillbillies walk in the office 🤠', '#2d1b4e', '1.2M'], ['@priya.cooks', 'dalgona coming soon (not yet, its still 2019)', '#4e2d1b', '88K'], ['@catvibes', 'billu vs cucumber', '#1b4e3a', '4.5M']];
+const CLIPS = [['@dance.with.omar', 'doing the #hillbillies walk in the office 🤠', '#2d1b4e', '1.2M'], ['@mei.cooks', 'dalgona coming soon (not yet, its still 2019)', '#4e2d1b', '88K'], ['@catvibes', 'billu vs cucumber', '#1b4e3a', '4.5M']];
 function shorts() {
   const c = el('canvas', { width: 90, height: 140, className: 'video tall', role: 'img', 'aria-label': 'A short vertical video of a person dancing' });
   const g = c.getContext('2d');
@@ -86,7 +86,7 @@ const wrapped = () => appWindow('wrap', 'Spotify - Your 2019 Wrapped', 'stream',
   el('div', { className: 'status' }, 'You listened for 41,207 minutes. Are you okay?'));
 
 const mail2019 = () => mailbox('mail19', 'Gmail - Inbox (4,812)', 'me@gmail.example', [
-  ['Priya', 'Flights for 2020?? Japan in April', ['Booking it this week. Nothing can go wrong.']],
+  ['Mei', 'Flights for 2020?? Japan in April', ['Booking it this week. Nothing can go wrong.']],
   ['Calendar', 'Reminder: cancel free trial', ['You will not.']],
   ['Zara', 'END OF YEAR SALE', ['Unsubscribe (does not work)']],
   ['Mum', 'how to make text bigger on phone', ['Call me.']],
@@ -106,7 +106,7 @@ COMPUTERS[2019] = {
     ['mail', 'Gmail', mail2019], ['folder', 'Photos', photos2019], ['dino', 'No internet', dino], ['grid', '2048', game2048], ['help', 'About 2019', help2019]],
   start() {
     groupchat();
-    const pings = [['WhatsApp', '187 new messages in 6 chats'], ['Instagram', 'priya and 41 others liked a story'], ['Screen Time', 'You averaged 6 h 12 min a day'], ['Calendar', 'Tomorrow: nothing. 2020 is wide open.']];
+    const pings = [['WhatsApp', '187 new messages in 6 chats'], ['Instagram', 'mei and 41 others liked a story'], ['Screen Time', 'You averaged 6 h 12 min a day'], ['Calendar', 'Tomorrow: nothing. 2020 is wide open.']];
     pings.forEach(([who, what], i) => later(() => { message(); toast(who, what); }, 2000 + i * 3500));
     later(() => { $('#clock').textContent = '12:00 AM'; $('#macclock').textContent = 'Wed 1 Jan  12:00 AM'; [72, 76, 79, 84, 88].forEach((n, i) => note(n, i * 0.12, 0.6)); toast('Happy New Year!! 🎆', '2020 is going to be a great year.', 'tip'); }, 40000);
   },

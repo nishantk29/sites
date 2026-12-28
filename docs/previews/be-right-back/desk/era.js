@@ -20,17 +20,18 @@ function every(fn, ms) {
   return id;
 }
 
-COMPUTERS[2004] = {
+COMPUTERS[2004] = COMPUTERS[2004] || {};
+Object.assign(COMPUTERS[2004], {
   clock: '4:10 PM', date: 'Sat 17 Jul', foot: 'after school, 2004',
   apps: () => (os === 'win' ? APPS_2004 : APPS_2004.map(([icon, name, fn]) => [icon, { bin: 'Trash', music: 'iTunes', folder: 'iPhoto', chat: 'iChat', web: 'Safari' }[icon] || name, fn])),
   start() {
     player(false);
     messenger();
     if (phone()) hide('music'), front('chat');
-    later(() => { signedIn(); toast('priya (in Pune)', 'has just signed in.'); }, 2500);
+    later(() => { signedIn(); toast('chloe (in London)', 'has just signed in.'); }, 2500);
     later(() => toast('Connected at 46.6 Kbps', 'Nobody pick up the phone.', 'tip'), 8000);
   },
-};
+});
 
 /* ---------- Wallpapers: all painted here ---------- */
 function paintWall() {
@@ -44,8 +45,22 @@ function paintWall() {
   const ribbon = (y, amp, col, width, phase) => { g.strokeStyle = col; g.lineWidth = width; g.beginPath(); for (let x = -20; x <= w + 20; x += 12) g.lineTo(x, y + Math.sin(x / w * 4 + phase) * amp - x * 0.18); g.stroke(); };
   const ridge = (top, col, jag) => { g.fillStyle = col; g.beginPath(); g.moveTo(0, h); let y = h * top; for (let x = 0; x <= w + 40; x += 40) { y = h * top + (r() - 0.5) * h * jag; g.lineTo(x, y); } g.lineTo(w, h); g.fill(); };
   const stars = (n) => { for (let i = 0; i < n; i += 1) { g.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.7})`; g.fillRect(r() * w, r() * h, r() > 0.95 ? 2 : 1, r() > 0.95 ? 2 : 1); } };
-  if (year === 2004) { sky('#1b4f9c', '#3d86d6', '#8cc4f4'); for (let i = 0; i < 9; i += 1) ribbon(h * (0.45 + i * 0.07), h * (0.08 + r() * 0.06), `rgba(255,255,255,${0.05 + r() * 0.14})`, 8 + r() * 60, r() * 6); }
-  if (year === 2009 && os === 'win') { sky('#0b3c78', '#1a78c2', '#0e5a9e'); glow(w * 0.5, h * 0.45, h * 0.6, 'rgba(190,235,255,.75)'); for (let i = 0; i < 40; i += 1) glow(r() * w, r() * h, 8 + r() * 40, 'rgba(255,255,255,.18)'); ribbon(h * 0.8, 60, 'rgba(150,230,120,.35)', 30, 1); ribbon(h * 0.86, 40, 'rgba(255,230,120,.3)', 14, 3); }
+  if (year === 2004) {
+    sky('#2b62ad', '#1d5096', '#0b2a63'); glow(w * 0.3, h * 0.12, h * 0.6, 'rgba(120,180,240,.45)');
+    const sweep = (y0, y1, bend, a) => { const s = g.createLinearGradient(0, y0 * h, 0, (y0 + 0.2) * h); s.addColorStop(0, `rgba(150,205,255,${a})`); s.addColorStop(1, 'rgba(150,205,255,0)'); g.fillStyle = s; g.beginPath(); g.moveTo(-20, y0 * h); g.quadraticCurveTo(w * 0.45, (y0 - bend) * h, w + 20, y1 * h); g.lineTo(w + 20, (y1 + 0.3) * h); g.quadraticCurveTo(w * 0.45, (y0 - bend + 0.3) * h, -20, (y0 + 0.3) * h); g.fill(); };
+    sweep(0.42, 0.05, 0.02, 0.3); sweep(0.55, 0.3, 0.12, 0.34); sweep(0.78, 0.45, 0.14, 0.22);
+  }
+  if (year === 2009 && os === 'win') {
+    sky('#0a4ca8', '#0d6fd0', '#0a4fae'); const cx = w * 0.56, cy = h * 0.5;
+    glow(cx, cy, Math.max(w, h) * 0.55, 'rgba(120,220,255,.85)'); glow(cx, cy, h * 0.22, 'rgba(235,252,255,.85)');
+    const arc = (y, bend, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); g.moveTo(0, h * y); g.quadraticCurveTo(w * 0.5, h * (y - bend), w, h * (y + 0.12)); g.stroke(); };
+    arc(0.93, 0.2, 'rgba(255,255,255,.75)', 3); arc(0.97, 0.16, 'rgba(255,255,255,.35)', 10); arc(0.86, 0.3, 'rgba(255,255,255,.14)', 1);
+    const leaf = (x, y, rot, col, len) => { g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = col; g.beginPath(); g.ellipse(len / 2, 0, len / 2, len / 5, 0, 0, 7); g.fill(); g.restore(); };
+    const s = Math.min(w, h) / 9;
+    [[-2.5, '#ff9a2e'], [-0.7, '#8fd436'], [0.7, '#ffe14a'], [2.4, '#3fa9f5']].forEach(([rot, col], i) => { leaf(cx, cy, rot, col, s * 1.7); leaf(cx, cy, rot + 0.42, col, s); });
+    glow(cx, cy, s * 0.8, 'rgba(255,255,255,.95)');
+    for (let i = 0; i < 26; i += 1) glow(cx + (r() - 0.5) * s * 7, cy + (r() - 0.5) * s * 5, 3 + r() * 9, 'rgba(255,255,255,.55)');
+  }
   if (year === 2009 && os === 'mac') { sky('#05031a', '#1d1150', '#0a0620'); stars(700); for (let i = 0; i < 5; i += 1) ribbon(h * (0.55 + i * 0.05), h * 0.14, ['rgba(180,80,220,.25)', 'rgba(80,120,255,.22)', 'rgba(255,120,200,.14)'][i % 3], 30 + r() * 50, i); glow(w * 0.6, h * 0.45, h * 0.4, 'rgba(200,150,255,.35)'); }
   if (year === 2014 && os === 'win') { sky('#f59a06', '#ffc107'); const tri = (col, ...pts) => { g.fillStyle = col; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x * w, y * h) : g.moveTo(x * w, y * h))); g.fill(); }; tri('#ee7d00', [0, 0.2], [0.3, 0.55], [0, 0.9]); tri('#ffd34d', [0.35, 1], [1, 0.3], [1, 1]); tri('#fff0cf', [0.55, 1], [0.66, 0.72], [0.92, 1]); tri('#c9b08a', [0.66, 0.72], [0.92, 1], [0.7, 1]); }
   if (year === 2014 && os === 'mac') { sky('#f7b58c', '#d9779a', '#4a3f7d'); glow(w * 0.7, h * 0.35, h * 0.2, 'rgba(255,240,200,.9)'); ridge(0.55, '#8b5a86', 0.1); ridge(0.66, '#5a3f6e', 0.12); ridge(0.78, '#342a52', 0.1); }
@@ -63,9 +78,11 @@ function chooser() {
   $('.band.foot').textContent = `Family ${os === 'mac' ? 'Mac' : 'computer'} · ${COMPUTERS[year].foot}`;
   $('#login small').textContent = 'Tap to log on';
   $('#login').disabled = false;
+  COMPUTERS[year][os]?.login?.();
 }
 function shutDown() {
   epoch += 1;
+  document.querySelectorAll('.extra').forEach((n) => n.remove());
   for (const id of [...open.keys()]) close(id);
   stopMusic();
   $('#toasts').replaceChildren();
@@ -77,7 +94,7 @@ function shutDown() {
 }
 function switchOn() {
   const machine = COMPUTERS[year];
-  APPS.splice(0, APPS.length, ...machine.apps());
+  APPS.splice(0, APPS.length, ...(machine[os]?.apps || machine.apps)());
   $('#welcome').hidden = true;
   $('#desk').hidden = false;
   shelf();
@@ -88,7 +105,8 @@ function switchOn() {
   $('#title').textContent = `A family computer, ${nameOf()}`;
   paintWall();
   if (year === 2004) startupSound(); else if (os === 'mac') [[53, 0], [60, 0], [65, 0], [69, 0]].forEach(([n]) => note(n, 0, 1.8, 'triangle', 0.07)); else [[67, 0], [72, 0.14], [79, 0.3]].forEach(([n, t]) => note(n, t, 0.9, 'sine', 0.1));
-  machine.start();
+  (machine[os]?.start || machine.start)();
+  machine[os]?.desktop?.();
 }
 
 // One way back to the time machine, in the taskbar and in the Mac menu bar.
