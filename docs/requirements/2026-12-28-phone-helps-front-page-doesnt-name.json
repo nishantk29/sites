@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help's front page doesn't name the company that runs the search or list countries; that is on the privacy page",
+  "source": "owner ask 2026-12-28",
+  "scope": "all",
+  "check": "sites/phone-help/test/meaning.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

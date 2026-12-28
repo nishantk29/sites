@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '../public/js/fixes.js';
+import { FIXES, TIPS, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '../public/js/fixes.js';
 import { TILES, tile, reach, TALL, WIDE, FLOOR } from '../public/js/tiles.js';
 import { PLACES, countryOf } from '../public/js/countries.js';
 import { SCAM, NETS, WITHOUT } from '../public/js/local.js';
@@ -113,9 +113,18 @@ test('one script is loaded at a time, so an Arabic page never waits for Malayala
   assert.equal([...css.matchAll(/@font-face/g)].length, [...css.matchAll(/unicode-range/g)].length);
 });
 
-test('the front page and the pages that differ by country say which countries are covered', () => {
+test('pages whose numbers are for India and the UAE say so to a visitor from elsewhere', () => {
   const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
-  for (const k of ['home.covers', 'covers.here']) { assert.match(en[k], /India and the UAE/, k); assert.ok(app.includes(`t('${k}')`), k); }
+  assert.match(en['covers.here'], /India and the UAE/); assert.ok(app.includes("t('covers.here')"));
+});
+
+test('the steps are numbered down a line, each with a way back; a warning carries a mark instead of a number', () => {
+  const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8'), css = readFileSync(new URL('site.css', pub), 'utf8');
+  assert.match(app, /bar\.innerHTML = `<button class="big plain" type="button" data-back>/, 'Back is there on every step, the first and the last too');
+  assert.match(css, /\.trail li:not\(:last-child\)::before\{[^}]*position:absolute/);
+  const said = new Set(Object.values(FIXES).flatMap((f) => f.all || ['iphone', 'samsung', 'google'].flatMap((k) => f[k])).flatMap((s) => (typeof s.say === 'string' ? [s.say] : Object.values(s.say))));
+  for (const k of TIPS) assert.ok(said.has(k), k);
+  for (const { code } of langs) { const w = json(`lang/${code}.json`); assert.ok(w['phone.not'].includes('{phone}'), code); assert.notEqual(w['do.then'], w['do.tap'], code); }
 });
 
 test('an added language has its own word for every button a step names, so no answer falls back to English', () => {
@@ -241,12 +250,15 @@ test('everyday talk about the family does not bring up the ambulance page, and r
   setConcepts(json('data/concepts.json'), {});
 });
 
-test('lines end at natural points: little words, numbers and short last words stay with their neighbour', async () => {
+test('lines fill the width: only a number and what it counts, and the last two words, are held together', async () => {
   const { flow } = await import('../public/js/phrases.js'), shown = (s, lang) => flow(s, lang).replaceAll('\u00a0', '_');
-  assert.equal(shown('An AI app is a helper. Go on.', 'en'), 'An_AI app is a_helper. Go_on.');
-  assert.equal(shown('Нажмите на кнопку, 90 дней.', 'ru'), 'Нажмите на_кнопку, 90_дней.');
-  assert.equal(shown('Tap [[Display and touch]] on it now', 'en'), 'Tap [[Display and touch]] on_it now'); // names are looked up as they stand
+  assert.equal(shown('An AI app is a helper. Go on.', 'en'), 'An AI app is a helper. Go_on.');
+  assert.equal(shown('Open the [[Photos]] app and tap the photo', 'en'), 'Open the [[Photos]] app and tap the_photo');
+  assert.equal(shown('Нажмите на кнопку, 90 дней назад.', 'ru'), 'Нажмите на кнопку, 90_дней_назад.');
+  assert.equal(shown('Tap [[Display and touch]] on it now', 'en'), 'Tap [[Display and touch]] on it_now'); // names are looked up as they stand
   assert.equal(shown('Bấm vào ô', 'vi'), 'Bấm vào ô');
+  const css = readFileSync(new URL('site.css', pub), 'utf8');
+  assert.doesNotMatch(css, /text-wrap:balance/, 'balanced lines stop long before the edge');
 });
 
 test('every country has a place on the globe, languages this site speaks, and an emergency number or an honest gap', () => {
@@ -295,8 +307,7 @@ test('in the grid of problems every drawing starts at the edge of its name, stan
   }
   const css = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8'), app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
   assert.match(app, /const pic = .*NEXT/, 'an arrow says that a problem can be tapped');
-  assert.match(css, /\.pic \.art\{height:[^}]*align-items:flex-end/);
-  assert.match(css, /\.tie\{display:inline-block;/, 'Safari does not break the line before words held together unless they are a block of their own: the name ran past its column');
+  assert.match(css, /\.row \.art\{flex:none;width:\d+px;height:\d+px/, 'every drawing has the same small space, so the names start on one line');
 });
 
 // --- Opening fast -------------------------------------------------------------------------------------------------------------------

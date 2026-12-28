@@ -3,6 +3,7 @@
 import { W, H, screens, icon, ICONS, wide, text, joined } from './draw.js';
 import { props as P, big as plain, ink } from './props.js';
 import { DRAWINGS } from './drawings.js';
+import { APPS } from './apps.js';
 import './icons.js';
 
 const INK = 'var(--pen)';
@@ -23,7 +24,30 @@ const col = (c) => COLOURS[c];
 const label = (s, w, colour, y = 9) => { const z = Math.min(26, w / Math.max(2.2, wide(s))); return joined(s) ? text(s, 0, y, z, { weight: 750, fill: colour, anchor: 'middle', max: w * 1.1 }) : `<text text-anchor="middle" y="${y}" font-size="${z.toFixed(1)}" font-weight="750" fill="${colour}">${esc(s)}</text>`; };
 const KEYS = (y = 400) => `<rect y="${y}" width="${W}" height="220" fill="var(--si)" opacity=".1"/>${[10, 9, 7].map((n, r) => [...Array(n)].map((_, i) => `<rect x="${(W - n * 26) / 2 + i * 26 + 2}" y="${y + 14 + r * 42}" width="22" height="33" rx="6" fill="var(--sp)"/>`).join('')).join('')}<rect x="70" y="${y + 142}" width="136" height="33" rx="8" fill="var(--sp)"/>`;
 
+// Photos with something in them, for the screens that show a visitor's own.
+const VIEWS = [
+  '<rect width="90" height="90" fill="#8fd0f5"/><circle cx="66" cy="24" r="11" fill="#ffd34d"/><path d="M0 66l28-30 22 22 14-12 26 26v18H0z" fill="#3c8f5a"/>',
+  '<rect width="90" height="90" fill="#f7b9a8"/><circle cx="45" cy="38" r="17" fill="#7a4a30"/><path d="M12 90c2-22 16-32 33-32s31 10 33 32z" fill="#7a5af0"/><path d="M27 36c0-26 36-26 36 0-8-3-12-7-15-11-5 6-12 10-21 11z" fill="#2a1a14"/>',
+  '<rect width="90" height="90" fill="#dff0c9"/><path d="M45 90V48" stroke="#3c8f5a" stroke-width="6"/><g fill="#e0457b"><circle cx="45" cy="26" r="11"/><circle cx="62" cy="38" r="11"/><circle cx="55" cy="57" r="11"/><circle cx="35" cy="57" r="11"/><circle cx="28" cy="38" r="11"/></g><circle cx="45" cy="43" r="9" fill="#ffd34d"/>',
+  '<rect width="90" height="90" fill="#ffe0a3"/><path d="M0 60h90v30H0z" fill="#2f8fc4"/><circle cx="45" cy="58" r="18" fill="#ff8a1f"/><path d="M0 62h90v28H0z" fill="#2f8fc4"/><path d="M14 74h24M50 80h26" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
+];
+const view = (i, x, y, w, h = w) => `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 90 90" preserveAspectRatio="xMidYMid slice">${VIEWS[i % 4]}</svg>`;
+const PEOPLE = ['#e88a1a', '#7a5af0', '#0e7c5a', '#e0457b'];
+const face = (i, x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${PEOPLE[i % 4]}"/><g transform="translate(${x} ${y + r * 0.1})">${big('person', r * 1.300, '#fff', PEOPLE[i % 4])}</g>`;
+// What each phone offers when a photo is shared, in order: [the app's look, its name].
+const OFFERS = { iphone: [['airdrop', 'AirDrop'], ['messages', 'Messages'], ['mail', 'Mail'], ['notes', 'Notes']], google: [['messages g', 'Messages'], ['whatsapp g', 'WhatsApp'], ['gmail', 'Gmail']], samsung: [['messages g', 'Messages'], ['whatsapp g', 'WhatsApp'], ['gmail', 'Gmail']] };
+
 const S = {
+  // Your photos in rows, and one of them is tapped.
+  photos: () => ({ y: 236, dur: 4200, pose: 1700, inner: () => `${blank()}${[...Array(15)].map((_, i) => view((i * 3 + Math.floor(i / 3)) % 4, 3 + (i % 3) * 91, 70 + Math.floor(i / 3) * 91, 88)).join('')}`, layers: [], hand: comes(146, 216), tap: 1500, ring: [138, 205, 52, 52] }),
+  // One photo fills the screen; the button that shares it is in the row below it.
+  sharing: () => { const x = { iphone: 42, google: 42, samsung: 138 }; return { y: 430, dur: 4200, pose: 1700, inner: (ctx) => `${blank()}${view(0, 0, 90, W, 350)}${({ iphone: ['share', 'heart', 'bin'], google: ['shareg', 'pen', 'bin'], samsung: ['heart', 'shareg', 'bin'] })[ctx.os].map((n, i) => { const at = 42 + i * 96; return `${ctx.os === 'iphone' ? `<circle cx="${at}" cy="492" r="29" fill="var(--si)" opacity=".09"/>` : ''}${icon(n, at - 16, 474, 32, 'var(--si)')}`; }).join('')}`, layers: [], hand: (os) => comes(x[os] + 8, 506), tap: 1500, ring: (os) => [x[os], 491, 42, 40] }; },
+  // The sheet that opens then: people first, then the apps, each with its real colours and its name under it.
+  sheet: (app) => { const at = (os) => { const all = OFFERS[os], i = all.findIndex(([, n]) => n === app), gap = W / all.length; return [gap * (i + 0.5), 372]; }; return { y: 330, dur: 4400, pose: 1700,
+    inner: (ctx) => `${blank()}${view(0, 0, 44, W, 200)}<rect width="${W}" height="596" fill="#05050a" opacity=".3"/><rect y="206" width="${W}" height="420" rx="28" fill="var(--sp)"/><rect x="116" y="216" width="44" height="5" rx="2.500" fill="var(--si)" opacity=".3"/>${[0, 1, 2, 3].map((i) => `${face(i, 34.500 + i * 69, 262, 24)}${bars([36], 16.500 + i * 69, 294)}`).join('')}<path d="M16 322H260" stroke="var(--si)" stroke-width="1.500" opacity=".2"/>${OFFERS[ctx.os].map(([look, name], i, all) => { const gap = W / all.length, x = gap * (i + 0.5); return `<g transform="translate(${x} 366)"><circle r="31" fill="var(--si)" opacity=".1"/><g transform="scale(.9)">${APPS[look]}</g>${text(ctx.say(name), 0, 48, 14, { weight: 650, fill: 'var(--si)', anchor: 'middle', max: gap - 4 })}</g>`; }).join('')}`,
+    layers: [], hand: (os) => { const [x, y] = at(os); return comes(x + 8, y + 50); }, tap: 1500, ring: (os) => { const [x, y] = at(os); return [x, y + 4, 45, 54]; } }; },
+  // The message with the photo in it: the person is chosen, then the arrow sends it.
+  message: () => ({ y: 300, dur: 5400, pose: 1700, inner: () => `${blank()}${[0, 1, 2].map((i) => `${face(i, 46, 110 + i * 70, 25)}${bars([[120, 150, 96][i]], 88, 105 + i * 70, 0.3)}`).join('')}<rect x="14" y="306" width="248" height="150" rx="24" fill="none" stroke="var(--si)" stroke-width="2" opacity=".35"/>${view(0, 28, 320, 120, 120)}<circle cx="234" cy="426" r="21" fill="#2b7de9"/><path d="M234 437v-21M225 424l9-9 9 9" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>`, layers: [['<circle r="15" fill="#0f8a5f"/><path d="M-7 1l5 5 9-10" fill="none" stroke="#fff" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>', pop(1700, 240, 180)]], hand: [[400, 480, 600], [1400, 150, 192], [2000, 150, 192], [2900, 240, 440], [3500, 240, 440], [4400, 480, 700]], tap: [1500, 3000], rings: [[128, 180, 118, 34], [234, 426, 32, 32]] }),
   // One or two buttons with the words that are printed on them.
   btn: (a, b) => {
     const c = /delete|remove|uninstall|clear|sign out|log out|exit|block|turn off|don.t|unsubscribe|stop/i.test(a + (b || '')) ? '#c4231c' : '#1f6fd6', y1 = b ? 236 : 262, pill = (s) => (ctx) => `${card(216, 62, '', c, 31)}${label(ctx.say(s), 186, '#fff')}`; // in the phone's own words
@@ -60,5 +84,6 @@ const S = {
   hang: () => ({ y: 230, dur: 4400, pose: 1700, inner: () => `${blank()}<circle cx="138" cy="150" r="66" fill="var(--si)" opacity=".08"/><g transform="translate(138 150)">${ink('mask', 92)}</g><circle cx="138" cy="360" r="46" fill="#e3342f"/><g transform="rotate(135 138 360)">${icon('phone', 114, 336, 48, '#fff')}</g>`, layers: [], hand: comes(150, 372), tap: 1500, ring: [138, 360, 62, 62], tops: [[P.tick(), pop(2500, 138, 150, 1.300)]] }),
   wait: (name = 'phone', c = 'w') => ({ flat: true, y: 132, dur: 5000, pose: 2400, layers: [[draw(name, 170), still(104, 132, 1, -4)], [P.clock(), pop(400, 222, 74, 1.050)]], minute: [600, 4400] }),
 };
-export function show(spec) { const [name, ...parts] = spec.split('|'); return S[name](...parts.map((p) => p || undefined)); }
+// A scene whose button has another place on each phone gives its hand and its ring for that phone.
+export function show(spec, os = 'iphone') { const [name, ...parts] = spec.split('|'), s = S[name](...parts.map((p) => p || undefined)); for (const k of ['hand', 'ring']) if (typeof s[k] === 'function') s[k] = s[k](os); return s; }
 const SCENES = Object.keys(S);
