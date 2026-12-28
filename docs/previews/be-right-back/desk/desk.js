@@ -129,15 +129,23 @@ function front(id) {
     o.task?.setAttribute('aria-pressed', String(other === id));
   }
 }
+// Whatever was underneath comes forward.
+function nextUp() {
+  const [id] = [...open].filter(([, w]) => !w.node.hidden).sort((a, b) => b[1].node.style.zIndex - a[1].node.style.zIndex)[0] || [];
+  if (id) front(id);
+}
 function hide(id) {
   const win = open.get(id);
   win.node.hidden = true;
+  win.node.classList.remove('top');
   win.task.setAttribute('aria-pressed', 'false');
+  nextUp();
 }
 function close(id) {
   const win = open.get(id);
   win.node.remove(); win.task.remove(); open.delete(id);
   win.done?.();
+  nextUp();
 }
 
 // place: [left, top, width, height] worked out from the screen it opens on.
@@ -230,7 +238,7 @@ function messenger() {
   }
   const tool = (icon, label, fn) => { const b = el('button', { type: 'button', onclick: fn }); b.innerHTML = ICON[icon]; b.append(label); return b; };
   const win = makeWindow('chat', '~*Sam*~ - Conversation', 'chat',
-    (W, H) => (phone() ? [4, 158, W - 8, H - 162] : [Math.max(110, W / 2 - 300), Math.max(20, H / 2 - 250), 460, Math.min(480, H - 30)]), 'chat',
+    (W, H) => (phone() ? [4, H > 560 ? 208 : 70, W - 8, H - (H > 560 ? 212 : 74)] : [Math.max(110, W / 2 - 300), Math.max(20, H / 2 - 250), 460, Math.min(480, H - 30)]), 'chat',
     menubar('File', 'Edit', 'Actions', 'Tools', 'Help'),
     el('div', { className: 'tools' },
       tool('invite', 'Invite', () => toast('Invite', 'Everyone else is offline. It is dinner time at theirs.')),
@@ -340,6 +348,7 @@ function browser() {
   const win = makeWindow('web', 'SaM’s CoRnEr - Internet', 'web',
     (W, H) => (phone() ? [6, 40, W - 12, H - 46] : [W / 2 - 140, 40, Math.min(520, W / 2 + 120), H - 70]), '',
     menubar('File', 'Edit', 'View', 'Favourites', 'Help'),
+    toolbar(),
     el('div', { className: 'address' }, 'Address', el('span', {}, 'http://www.sams-corner.example/index.html')),
     page, status);
   if (!win) return;
@@ -381,7 +390,7 @@ const bin = () => folder('bin', 'Recycle Bin', ...['homework_FINAL.doc', 'homewo
   .map((name) => el('figure', {}, el('figcaption', {}, name))));
 const help = () => makeWindow('help', 'Help: what happened in 2004', 'help',
   (W, H) => (phone() ? [6, 50, W - 12, H - 60] : [140, 30, 480, H - 60]), '',
-  el('div', { className: 'pane help', tabIndex: 0 }, ...window.FACTS.flatMap(([, date, , title, text, source, url]) => [
+  el('div', { className: 'pane help', tabIndex: 0 }, el('p', {}, 'Names of real services, games and songs are here because they were part of 2004. This page is not made by or connected with any of them. The people, mail and messages are invented, and every drawing and tune is our own.'), ...window.FACTS.flatMap(([, date, , title, text, source, url]) => [
     el('h3', {}, `${date}: ${title}`), el('p', {}, `${text} `, el('a', { href: url, target: '_blank', rel: 'noopener' }, source))])));
 
 /* ---------- Desktop, start menu, log on ---------- */
@@ -392,10 +401,15 @@ const appButton = ([icon, name, fn]) => {
   b.append(el('span', {}, name));
   return b;
 };
-$('#icons').append(...APPS.map((a) => el('li', {}, appButton(a))));
-const user = el('header', {}, el('span', {}, 'Me'));
-const off = el('button', { type: 'button', className: 'off', onclick: () => location.reload() }, 'Log off');
-$('#startmenu').append(user, ...APPS.map(appButton), off);
+function shelf() {
+  $('#icons').replaceChildren(...APPS.map((a) => el('li', {}, appButton(a))));
+  const user = el('header', {}, $('#face').cloneNode(), el('span', {}, 'Me'));
+  avatar(user.firstChild, 'me');
+  user.firstChild.removeAttribute('id');
+  const grid = el('div', { className: 'two' }, ...APPS.map(appButton));
+  const off = el('button', { type: 'button', className: 'off', onclick: () => location.reload() }, 'Log off');
+  $('#startmenu').replaceChildren(user, grid, off);
+}
 $('#start').addEventListener('click', () => {
   const menu = $('#startmenu');
   menu.hidden = !menu.hidden;

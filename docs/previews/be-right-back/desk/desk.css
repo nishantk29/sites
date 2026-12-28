@@ -125,7 +125,7 @@ a { color: #00c; }
 .toast { width: 210px; background: linear-gradient(#e8f1ff, #b7cdf5); border: 1px solid #47689f; border-radius: 6px 6px 0 0; padding: 8px 10px; font-size: 12px; box-shadow: 0 3px 8px rgba(0,0,0,.3); animation: rise .35s ease-out; }
 .toast.tip { background: #ffffe1; border-color: #000; border-radius: 8px; }
 @keyframes rise { from { transform: translateY(60px); opacity: 0; } }
-#startmenu { position: absolute; left: 0; bottom: calc(42px + env(safe-area-inset-bottom)); z-index: 70; width: min(300px, 92vw); background: #fff; border: 2px solid #0855dd; border-radius: 8px 8px 0 0; box-shadow: 3px 0 12px rgba(0,0,0,.4); overflow: hidden; }
+#startmenu { max-height: calc(100% - 50px); overflow-y: auto !important; position: absolute; left: 0; bottom: calc(42px + env(safe-area-inset-bottom)); z-index: 70; width: min(360px, 96vw); background: #fff; border: 2px solid #0855dd; border-radius: 8px 8px 0 0; box-shadow: 3px 0 12px rgba(0,0,0,.4); overflow: hidden; }
 #startmenu header { display: flex; gap: 10px; align-items: center; padding: 8px; background: linear-gradient(#1868ce, #2a88e8 50%, #1555b8); color: #fff; font-weight: 700; border-bottom: 3px solid #f49b3c; }
 #startmenu button { width: 100%; display: flex; gap: 10px; align-items: center; min-height: 44px; padding: 4px 10px; border: 0; background: none; text-align: left; }
 #startmenu button:hover, #startmenu button:focus-visible { background: #316ac5; color: #fff; }
@@ -149,9 +149,88 @@ a { color: #00c; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
+#startmenu .two { display: grid; grid-template-columns: 1fr 1fr; }
+#startmenu .two button { font-size: 13px; }
+#startmenu header canvas { width: 40px; height: 40px; border: 2px solid #fff; border-radius: 4px; image-rendering: pixelated; }
+
+/* Browser toolbar, mail, Orkut, file sharing */
+.toolbar { display: flex; gap: 10px; align-items: center; padding: 3px 8px; font-size: 11px; border-bottom: 1px solid #c9c5b2; flex: none; overflow: hidden; }
+.toolbar span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.toolbar i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-style: normal; color: #fff; background: radial-gradient(circle at 30% 25%, #9be36f, #2f8a1f 70%); }
+.toolbar span:nth-child(n+3) i { background: none; color: #235; font-size: 17px; }
+.hm, .gm, .ok { font-size: 13px; }
+.hm p, .hm h3, .gm p, .ok p, .ok h3, .ok ul { margin: 6px 8px; }
+.hm canvas { width: 46%; margin: 4px 2%; image-rendering: pixelated; }
+.hm > .btn, .gm > .btn, .ok form .btn { margin: 4px 8px; }
+.hmhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 8px; background: linear-gradient(#3f7fd0, #0b3f8f); color: #fff; }
+.hmhead b { font-size: 19px; font-style: italic; }
+.tabs { display: flex; gap: 2px; padding: 4px 6px 0; background: #0b3f8f; }
+.tabs span { background: #9db9e8; padding: 4px 10px; border-radius: 4px 4px 0 0; }
+.tabs .on { background: #fff; font-weight: 700; }
+.quota { display: flex; gap: 8px; align-items: center; padding: 6px 8px; background: #e8eefb; font-size: 12px; }
+.meter { width: 110px; height: 11px; border: 1px solid #456; background: #fff; }
+.meter i { display: block; height: 100%; background: #e2621b; }
+.mail { display: grid; grid-template-columns: 1fr auto; width: 100%; min-height: 46px; padding: 4px 8px; text-align: left; background: #fff; border: 0; border-bottom: 1px solid #cdd8ee; }
+.mail span { grid-column: 1; color: #00c; text-decoration: underline; overflow-wrap: anywhere; }
+.mail small { grid-column: 2; grid-row: 1; color: #555; }
+.acts { display: flex; gap: 8px; padding: 6px 8px; }
+.gm { font-family: Arial, Helvetica, sans-serif; }
+.gmhead { display: flex; align-items: baseline; gap: 5px; padding: 8px; flex-wrap: wrap; }
+.gmhead b { font: 700 26px/1 Georgia, serif; color: #c2362b; }
+.gmhead small { font-size: 10px; color: #777; }
+.gmhead span { margin-left: auto; }
+.search { display: flex; gap: 6px; padding: 0 8px; }
+.search span { flex: 1; border: 1px solid #7f9db9; }
+.conv { display: flex; gap: 6px; padding: 7px 4px; margin: 0 !important; border-bottom: 1px solid #ccc; background: #e8eef7; }
+.conv.new { background: #fff; font-weight: 700; }
+.conv b { flex: none; width: 88px; }
+.conv em { font-style: normal; min-width: 0; }
+.labels { background: #c3d9ff; padding: 5px 6px; margin: 8px 0 0 !important; }
+.store { color: #555; }
+.ok { background: #bfd0ea; }
+.okhead { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; padding: 6px 8px; background: #6d84b4; color: #fff; }
+.okhead b { font: 700 24px/1 Verdana, UI, sans-serif; color: #ff9ad0; }
+.fort { background: #fff; padding: 6px; border-radius: 6px; }
+.scrap { background: #e5ecf9; padding: 6px 8px; overflow-wrap: anywhere; }
+.ok form { display: flex; margin: 0 8px; gap: 4px; }
+.ok input { flex: 1; min-width: 0; font-size: 16px; }
+.ok ul { padding-left: 18px; }
+.bad { color: #555; font-size: 11px; }
+.share { list-style: none; flex: 1; margin: 0 2px; }
+.share li { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-bottom: 1px solid #ddd; }
+.share li > div { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 12px; overflow-wrap: anywhere; }
+.share progress { width: 100%; height: 9px; accent-color: #3c9b3c; }
+.share a { align-self: flex-start; padding: 4px 0; }
+.share .btn { min-width: 46px; min-height: 40px; }
+
+/* CDs, Paint, the spare phone, Notepad */
+.cds { flex: 1; padding: 10px; margin: 0 2px; }
+.cds section { display: flex; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid #ddd; }
+.cds ol { padding-left: 18px; font-size: 13px; }
+.disc { flex: none; width: 112px; height: 112px; border-radius: 50%; display: grid; grid-template-rows: 1fr 1fr; place-items: center; text-align: center; background: radial-gradient(circle, #fff 0 9px, #aaa 10px 12px, transparent 13px), conic-gradient(var(--tint), #fff, var(--tint), #e6d6ff, var(--tint), #fff, var(--tint)); border: 1px solid #999; }
+.disc span { font: 700 12px/1.1 'Marker Felt', 'Comic Sans MS', cursive; color: #13206e; transform: rotate(-6deg); padding: 0 10px; }
+.easel { background: #808080; padding: 6px; }
+.sheet { display: block; width: 100%; background: #fff; touch-action: none; image-rendering: pixelated; cursor: crosshair; }
+.swatches { display: flex; gap: 4px; padding: 5px; }
+.swatches button { flex: 1; height: 38px; border: 2px inset #fff; }
+.swatches button[aria-pressed="true"] { outline: 3px solid #f8b636; }
+.win.handset { background: #2f3b5a; border-color: #2f3b5a; border-radius: 14px 14px 46px 46px; }
+.glass { margin: 8px 16px; padding: 8px; background: #111; border-radius: 8px; }
+.glass .lcd { display: block; width: 100%; image-rendering: pixelated; }
+.pad { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; padding: 4px 20px 6px; }
+.pad button { min-height: 44px; border-radius: 40%; border: 1px solid #111; background: linear-gradient(#f4f6fb, #9aa3ba); }
+.handset .status { color: #fff; border: 0; text-align: center; padding-bottom: 18px; font-size: 13px; }
+.txt { flex: 1; margin: 0 2px 2px; padding: 8px; font: 13px/1.5 ui-monospace, 'Courier New', monospace; white-space: pre-wrap; }
+
 /* On a phone the icons sit in rows along the top, so every one stays in reach. */
 @media (max-width: 699px) {
-  #icons { flex-direction: row; right: 4px; bottom: auto; justify-content: flex-start; }
-  #icons button { width: 92px; min-height: 68px; }
+  #icons { flex-direction: row; left: 0; right: 0; bottom: auto; justify-content: flex-start; gap: 0; }
+  #icons li { width: 25%; display: flex; justify-content: center; }
+  #icons button { width: 100%; min-height: 66px; font-size: 11px; }
+  #icons svg { width: 36px; height: 36px; }
   .toast { width: 188px; }
+  /* Many windows open: only the one in front keeps its name. */
+  #tasks button[aria-pressed="false"] { flex: 0 1 38px; justify-content: center; padding: 0; }
+  #tasks button[aria-pressed="false"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #tasks button[aria-pressed="true"] { flex: 1 1 90px; }
 }

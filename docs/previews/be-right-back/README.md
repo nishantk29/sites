@@ -10,7 +10,8 @@ Before going live: shared site chrome, its own `DESIGN.md`, checklist rules, tes
 ## desk/: the one screen being worked on now
 
 A 2004 family computer that fills the whole window: log-on screen, wallpaper, messenger, music
-player, homepage with a pop-up, photos, and a help file holding the sourced facts (`facts.js`,
-copied from `build.mjs`). Plain files, no build. All drawings and tunes are ours. The font is
+player, old Hotmail and Gmail, Orkut, file sharing, burned CDs, Paint, Snake, cheat codes, homepage with a pop-up, photos, and a help file holding the sourced facts (`facts.js`,
+copied from `build.mjs`). Plain files, no build. Real service and song names appear as text; all drawings and tunes are ours,
+and nothing asks for a password. The font is
 DejaVu Sans Condensed (`desk/fonts/LICENSE-dejavu.txt`). The pages above it are the earlier
 direction, kept until this one is judged.
