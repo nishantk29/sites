@@ -90,7 +90,7 @@ export function headerLinks(file, text) {
 export function ownHeaderLink(file, text) {
   if (!file.endsWith('.html')) return 0;
   let n = 0;
-  const slot = /\bf-header-(home|help|gn|title|actions)\b|\bf-theme-toggle\b|\bf-nav(-btn|__home)\b/; // the menu button and its Home row (owner, 2026-12-22)
+  const slot = /\bf-header-(home|help|gn|title|actions)\b|\bf-settings(__choice)?\b|\bf-nav(-btn|__home)\b/; // the menu button and its Home row (owner, 2026-12-22)
   for (const m of text.matchAll(/<header\b[^>]*class\s*=\s*["'][^"']*\bf-header\b[^"']*["'][^>]*>([\s\S]*?)<\/header>/gi)) {
     for (const a of m[1].matchAll(/<(a|button)\b([^>]*)>/gi)) {
       const cls = /class\s*=\s*["']([^"']*)["']/i.exec(a[2]);
@@ -112,11 +112,14 @@ export function ownButton(file, text) {
   return n;
 }
 
+// Arial at the title face's width, which holds its place until it loads (scripts/font-standin.mjs). Never a face of its own: it only names fonts on the device.
+const STAND_IN = /^@font-face\{font-family:"Title stand-in";(?![^}]*url\()[^}]*size-adjust:/;
+
 export function ownFont(file, text) {
   if (!/\.(css|html)$/.test(file)) return 0;
   // A game's one title face is allowed (Nishant, 2026-12-25): a self-hosted @font-face that --f-display-font names first.
   const title = /--f-display-font\s*:\s*"([^"]+)"/.exec(text)?.[1];
-  const css = styleText(file, text).replace(/@font-face\s*\{[^}]*\}/g, (rule) => (title && rule.includes(`font-family:"${title}"`) && /url\("\/fonts\//.test(rule) ? '' : rule));
+  const css = styleText(file, text).replace(/@font-face\s*\{[^}]*\}/g, (rule) => (title && rule.includes(`font-family:"${title}"`) && /url\("\/fonts\//.test(rule) || STAND_IN.test(rule) ? '' : rule));
   let n = 0;
   if (file.endsWith('.css')) n += countOf(/@font-face\b/g, css);
   for (const m of css.matchAll(/font-family\s*:\s*([^;}]+)/gi)) {

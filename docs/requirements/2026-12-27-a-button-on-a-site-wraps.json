@@ -1,0 +1,8 @@
+{
+  "rule": "A button on a site wraps a long label (a translation, large text) inside the screen; the text never runs off or spills out of the button.",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/layout-check.mjs",
+  "status": "enforced",
+  "note": ""
+}

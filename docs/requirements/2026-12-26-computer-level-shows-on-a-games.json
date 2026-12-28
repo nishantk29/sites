@@ -1,0 +1,8 @@
+{
+  "rule": "Computer level shows on a game's setup screen only when a computer is playing",
+  "source": "design review 2026-12-26",
+  "scope": "all",
+  "check": "scripts/computer-level.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

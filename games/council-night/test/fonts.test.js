@@ -15,13 +15,13 @@ test('no art deco face (Limelight, Poiret One) anywhere in the site; it belongs 
   assert.deepEqual(fs.readdirSync(path.join(pub, 'fonts')).filter((f) => /limelight|poiret/i.test(f)), []);
 });
 
-test('the UI face is Rubik and titles are Uncial Antiqua, self-hosted with font-display swap, and it is the one face preloaded', () => {
+test('the UI face is Rubik and titles are Uncial Antiqua, self-hosted with text held back until they load, and it is the one face preloaded', () => {
   // the kit declares Rubik (family.css); the game declares no face of its own (design standard, 2026-12-10)
-  assert.match(fs.readFileSync(path.join(pub, 'family.css'), 'utf8'), /@font-face\{font-family:"Rubik";src:url\("\/fonts\/rubik-var\.woff2"\) format\("woff2"\);font-weight:300 900;font-style:normal;font-display:swap\}/);
+  assert.match(fs.readFileSync(path.join(pub, 'family.css'), 'utf8'), /@font-face\{font-family:"Rubik";src:url\("\/fonts\/rubik-var\.woff2"\) format\("woff2"\);font-weight:300 900;font-style:normal;font-display:block\}/);
   const css = fs.readFileSync(path.join(pub, 'styles.css'), 'utf8');
   for (const f of ['transit.css', 'redesign.css', 'fx.css', 'motion.css', 'setup.css', 'print.css']) assert.doesNotMatch(fs.readFileSync(path.join(pub, f), 'utf8'), /@font-face/, f);
-  assert.deepEqual([...css.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Uncial Antiqua']);
-  assert.match(css, /--f-display-font:"Uncial Antiqua","Rubik",system-ui,sans-serif;/);
+  assert.deepEqual([...css.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Uncial Antiqua', 'Title stand-in']);
+  assert.match(css, /--f-display-font:"Uncial Antiqua","Title stand-in","Rubik",system-ui,sans-serif;/);
   const html = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
   assert.match(html, /<link rel="preload" href="\/fonts\/rubik-var\.woff2" as="font" type="font\/woff2" crossorigin>/);
   assert.equal((html.match(/rel="preload"[^>]+as="font"/g) || []).length, 1);

@@ -4,7 +4,7 @@
     "old": []
   },
   "credits": {
-    "title": "The Big Six",
+    "title": "Football History",
     "attribution": "Each history page lists its sources. All drawings and diagrams were made for this site.",
     "inspiredBy": [],
     "reusedCode": [
@@ -25,6 +25,51 @@
           "public/fonts/figtree-400.woff2",
           "public/fonts/figtree-700.woff2",
           "public/fonts/figtree-OFL.txt"
+        ]
+      },
+      {
+        "name": "Abril Fatface (typeface for Chelsea headings)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fontsource.org/fonts/abril-fatface",
+        "files": [
+          "public/fonts/abril-fatface-400.woff2",
+          "public/fonts/abril-fatface-OFL.txt"
+        ]
+      },
+      {
+        "name": "Alfa Slab One (typeface for Liverpool headings)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fontsource.org/fonts/alfa-slab-one",
+        "files": [
+          "public/fonts/alfa-slab-one-400.woff2",
+          "public/fonts/alfa-slab-one-OFL.txt"
+        ]
+      },
+      {
+        "name": "Yeseva One (typeface for Manchester City headings)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fontsource.org/fonts/yeseva-one",
+        "files": [
+          "public/fonts/yeseva-one-400.woff2",
+          "public/fonts/yeseva-one-OFL.txt"
+        ]
+      },
+      {
+        "name": "Arvo (typeface for Manchester United headings)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fontsource.org/fonts/arvo",
+        "files": [
+          "public/fonts/arvo-700.woff2",
+          "public/fonts/arvo-OFL.txt"
+        ]
+      },
+      {
+        "name": "Old Standard TT (typeface for Tottenham headings)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://fontsource.org/fonts/old-standard-tt",
+        "files": [
+          "public/fonts/old-standard-tt-700.woff2",
+          "public/fonts/old-standard-tt-OFL.txt"
         ]
       },
       {

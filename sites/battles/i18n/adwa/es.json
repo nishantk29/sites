@@ -221,5 +221,14 @@
  "Play again": "Ver otra vez",
  "Keep going": "Seguir",
  "Switch to light mode": "Cambiar a modo claro",
- "{0} of {1}": "{0} de {1}"
+ "{0} of {1}": "{0} de {1}",
+ "Settings": "Ajustes",
+ "Light or dark": "Claro u oscuro",
+ "Automatic": "Automático",
+ "Light": "Claro",
+ "Dark": "Oscuro",
+ "Text size": "Tamaño del texto",
+ "Standard": "Estándar",
+ "Large": "Grande",
+ "Largest": "Muy grande"
 }

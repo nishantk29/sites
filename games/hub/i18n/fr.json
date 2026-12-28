@@ -163,5 +163,10 @@
  "1 game for 5+ players": "1 jeu pour 5+ joueurs",
  "{0} games for 5+ players": "{0} jeux pour 5+ joueurs",
  "Dark mode": "Mode sombre",
- "Light mode": "Mode clair"
+ "Light mode": "Mode clair",
+ "Light or dark": "Clair ou sombre",
+ "Text size": "Taille du texte",
+ "Standard": "Standard",
+ "Large": "Grande",
+ "Largest": "Très grande"
 }

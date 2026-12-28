@@ -13,11 +13,10 @@
 // The left/right edges must also be the same container in every app at one width (so the hub, a game and a site line up).
 // Env: PW_DIR (folder with playwright installed), SHOTS=/dir (a screenshot per page), ALIGN_TOL (px, default 1), SHARD=i/n.
 import fs from 'node:fs';
-import net from 'node:net';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { startApp } from './start-app.mjs';
 import { reporter } from './ci-report.mjs';
 import { sameness } from './design-scope.mjs';
 
@@ -52,7 +51,7 @@ export function measure() {
   const first = row.map(rect).sort((a, b) => a.l - b.l)[0];
   const made = q('.f-footer-made, .nk-foot__made');
   return {
-    hin: rect(q('.f-header__in, .nk-top__in')), home: rect(home), help: rect(icons[icons.length - 1]?.matches('.nk-nav-btn') ? icons[icons.length - 1].querySelector('path') : icons[icons.length - 1]), // a site's menu: its drawn lines end on the margin, its 44px box may reach past fin: rect(q('.f-footer__in, .nk-foot__in')), cred: cr, footFirst: first, made: rect(made),
+    hin: rect(q('.f-header__in, .nk-top__in')), home: rect(home), help: rect(icons[icons.length - 1]?.matches('.nk-nav-btn, .f-nav-btn') ? icons[icons.length - 1].querySelector('path') : icons[icons.length - 1]), // the menu: its drawn lines end on the margin, its 44px box may reach past fin: rect(q('.f-footer__in, .nk-foot__in')), cred: cr, footFirst: first, made: rect(made),
     content: main ? { l: minL, r: maxR } : null, textPage: !!q('.f-textpage, .nk-textpage, .f-page--left'), vw,
     titleSize: ts && `${ts.fontSize} ${ts.fontWeight}`,
     titleFace: ts && ts.fontFamily.split(',')[0].replace(/["']/g, '').trim(),
@@ -92,16 +91,6 @@ async function allowHttp(route) {
   return route.fulfill({ response: res, headers });
 }
 
-const freePort = () => new Promise((r) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const { port } = s.address(); s.close(() => r(port)); }); });
-async function startApp(app) {
-  const port = await freePort();
-  const child = spawn('npx', ['wrangler', 'dev', '--local', '--ip', '127.0.0.1', '--port', String(port), '--inspector-port', String(await freePort())], { cwd: path.join(ROOT, app), stdio: 'ignore', detached: true });
-  const base = `http://127.0.0.1:${port}`;
-  for (let i = 0; i < 160; i++) { try { await fetch(base + '/'); return { base, stop: () => { try { process.kill(-child.pid); } catch {} } }; } catch { await new Promise((r) => setTimeout(r, 500)); } }
-  try { process.kill(-child.pid); } catch {}
-  throw new Error('wrangler dev did not start in 80 seconds');
-}
-
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const pw = createRequire((process.env.PW_DIR || ROOT) + '/')('playwright');
   const apps = process.argv.slice(2).filter((a) => !a.startsWith('-'));
@@ -115,7 +104,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const cmd = (app) => `PW_DIR=<playwright dir> node scripts/header-align.e2e.mjs ${app}`;
   for (const app of todo) {
     let server;
-    try { server = await startApp(app); } catch (e) { rep.fail(app, `could not start the app: ${e.message}`, cmd(app)); failures++; continue; }
+    try { server = await startApp(path.join(ROOT, app)); } catch (e) { rep.fail(app, `could not start the app: ${e.message}`, cmd(app)); failures++; continue; }
     try {
       const open = async (w, route) => { const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, serviceWorkers: 'block' }); const page = await ctx.newPage(); await page.route('**/*', allowHttp); await page.goto(server.base + route, { waitUntil: 'load' }).catch(() => {}); await page.waitForTimeout(400);
         return { ctx, page }; };

@@ -14,9 +14,9 @@
 .wnd-chart .done{fill:none;stroke:var(--accent);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
 .wnd-chart .dot{fill:var(--wnd-air);stroke:var(--ink);stroke-width:3}
 .wnd-chart .pt circle{fill:var(--surface);stroke:var(--ink);stroke-width:3}
-.wnd-chart .pt text{font-size:17px;font-weight:var(--w-heavy)}
-.wnd-chart .tick{font-size:17px}
-.wnd-chart .axl{font-size:17px;font-weight:var(--w-heavy)}
+.wnd-chart .pt text{font-size:1.0625rem;font-weight:var(--w-heavy)}
+.wnd-chart .tick{font-size:1.0625rem}
+.wnd-chart .axl{font-size:1.0625rem;font-weight:var(--w-heavy)}
 .wnd-curve__row{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5)}
 .wnd-curve__range{display:grid;gap:var(--s1);flex:1 1 16rem;font-weight:var(--w-heavy)}
 .wnd-curve__range input{width:100%;min-height:var(--tap);accent-color:var(--accent)}

@@ -163,5 +163,10 @@
  "1 game for 5+ players": "1 игра для 5+ игроков",
  "{0} games for 5+ players": "Игр для 5+ игроков: {0}",
  "Dark mode": "Тёмная тема",
- "Light mode": "Светлая тема"
+ "Light mode": "Светлая тема",
+ "Light or dark": "Светлая или тёмная",
+ "Text size": "Размер текста",
+ "Standard": "Обычный",
+ "Large": "Крупный",
+ "Largest": "Самый крупный"
 }

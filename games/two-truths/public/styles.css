@@ -6,7 +6,7 @@
 :root{
   --f-accent:#8A9A2A;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Gochi Hand","Rubik",system-ui,sans-serif;
+  --f-display-font:"Gochi Hand","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#EBF7F1;
   --f-ink:#113222;
   --f-line:#113222;
@@ -201,4 +201,5 @@ button,label,a{-webkit-tap-highlight-color:transparent}
 body.f-std{--f-band:#224434}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Gochi Hand";src:url("/fonts/gochi-hand.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Gochi Hand";src:url("/fonts/gochi-hand.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:87.9%;ascent-override:87.6%;descent-override:46.6%;line-gap-override:0%}

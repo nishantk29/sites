@@ -163,5 +163,10 @@
  "1 game for 5+ players": "لعبة واحدة لـ5+ لاعبين",
  "{0} games for 5+ players": "ألعاب لـ5+ لاعبين: {0}",
  "Dark mode": "الوضع الداكن",
- "Light mode": "الوضع الفاتح"
+ "Light mode": "الوضع الفاتح",
+ "Light or dark": "فاتح أو داكن",
+ "Text size": "حجم النص",
+ "Standard": "عادي",
+ "Large": "كبير",
+ "Largest": "الأكبر"
 }

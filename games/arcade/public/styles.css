@@ -3,7 +3,7 @@
 :root{
   --f-accent:#EFCB6A;
   --f-on-accent:#111113;
-  --f-display-font:"Pixelify Sans","Rubik",system-ui,sans-serif;
+  --f-display-font:"Pixelify Sans","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#E4E6FA;
   --f-ink:#14163A;
   color-scheme:light;
@@ -35,17 +35,16 @@ body.f-std{--f-band:#14163A}
 /* ---- Arcade. Phone first: 390px portrait, thumb-reachable controls at the bottom, safe-area insets, dvh. ---- */
 .ar-home{width:100%;margin:0;box-sizing:border-box;display:grid;gap:0}
 .ar-status{margin:0;font-size:var(--f-fs-sm);font-weight:var(--f-w-regular);text-align:center;color:var(--f-muted)}
-.ar-update__in{margin:0;font-size:17px;display:flex;flex-wrap:wrap;gap:var(--f-s2);align-items:center;justify-content:center}
-.ar-grid{list-style:none;box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding:0;display:grid;gap:var(--f-s6) var(--f-s4);grid-template-columns:repeat(2,minmax(0,1fr))}
+.ar-grid{list-style:none;box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto var(--f-page-bottom);padding:0;display:grid;gap:var(--f-s6) var(--f-s4);grid-template-columns:repeat(2,minmax(0,1fr))}
 .ar-tile{position:relative;display:grid;gap:var(--f-s1);align-content:start}
 /* each game's own board is its picture */
 .ar-tile__pic{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--f-r-card);background:var(--field);transition:transform .16s ease-out}
 .ar-tile__name{margin:var(--f-s2) 0 0;font-size:var(--f-fs-h3);line-height:1.2;font-weight:var(--f-w-bold)}
-.ar-tile__go{appearance:none;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
+.ar-tile__go{appearance:none;display:block;width:100%;border:0;padding:var(--f-s3) 0;margin:calc(-1 * var(--f-s3)) 0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation}
 .ar-tile__go::after{content:"";position:absolute;inset:0;border-radius:var(--f-r-card)}
 .ar-tile__go:focus-visible{outline:0}
 .ar-tile__go:focus-visible::after{outline:3px solid var(--f-ink);outline-offset:4px}
-.ar-tile__tag{margin:0;font-size:var(--f-fs-sm);line-height:1.35;color:var(--f-muted)}
+.ar-tile__tag{text-wrap:balance;margin:0;font-size:var(--f-fs-sm);line-height:1.35;color:var(--f-muted)}
 @media (hover:hover){.ar-tile:hover .ar-tile__pic{transform:translateY(-4px)}.ar-tile:hover .ar-tile__go{text-decoration:underline;text-underline-offset:.2em}}
 .ar-tile:active .ar-tile__pic{transform:scale(.98)}
 @media (prefers-reduced-motion:reduce){.ar-tile__pic{transition:none}.ar-tile:hover .ar-tile__pic,.ar-tile:active .ar-tile__pic{transform:none}}
@@ -161,4 +160,5 @@ html.is-playing body.f-std{background:color-mix(in srgb,var(--field) 68%,#000)}
 .ar-live{display:block;position:absolute;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Pixelify Sans";src:url("/fonts/pixelify-sans.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Pixelify Sans";src:url("/fonts/pixelify-sans.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:101.5%;ascent-override:90.6%;descent-override:27.6%;line-gap-override:0%}

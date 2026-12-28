@@ -148,6 +148,14 @@ html[data-phase="lobby"] .rm-player .rm-name{min-width:0;overflow:hidden;text-ov
 html[data-phase="lobby"] .rm-player .rm-tag{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html[data-phase="lobby"] .rm-player .rm-remove{width:auto;flex:none;margin-left:auto}
 @media (max-width:26rem){html[data-phase="lobby"] .cs-prog > span{display:none}}
+/* a phone, step 1: the circles and the title start on the page edge like the room code under them */
+@media (max-width:699px){
+  .cs-top > span:first-child{display:none}
+  .cs-top > span:first-child + .cs-prog{margin-left:-7px}
+  .cs-head:has(+ .rm-step){justify-items:start;justify-self:start}
+  .cs-lead .rm-code .rm-qr{justify-self:end}
+  .cs-head:has(+ .rm-step) .cs-h{text-align:left}
+}
 @media (min-width:60rem),(orientation:landscape) and (min-width:40rem){
   html[data-phase="lobby"] .rm-lobby{grid-template-columns:minmax(14rem,22rem) minmax(0,1fr);gap:var(--f-s5);align-items:start}
   html[data-phase="lobby"] .rm-lobby .rm-lead{position:static}}
@@ -213,7 +221,7 @@ body:has(.cs) .f-playbar,body:has(.cs) .layout{--f-on-field:#FFFFFF}
 /* the room code on the field: the code, a white QR, the link */
 .f-std .cs-lead .rm-code{background:none;border:0;box-shadow:none;padding:0;color:#FFFFFF;width:min(100%,24rem)}
 .f-std .cs-lead .rm-code *{color:#FFFFFF}
-.f-std .cs-lead .rm-code .f-btn.f-btn--secondary{color:#FFFFFF;background:rgba(255,255,255,.16);text-decoration:none}
+.f-std .cs-lead .rm-code .f-btn.f-btn--secondary:not([aria-pressed="true"]){color:#FFFFFF;background:rgba(255,255,255,.16);text-decoration:none}
 html[data-phase="lobby"] .cs-lead .rm-qr{width:min(100%,9rem);border:0;border-radius:var(--f-r-inset)}
 html[data-phase="lobby"] .cs-rest .rm-player{background:none;padding-inline:0;border-bottom:var(--f-line-w,1px) solid color-mix(in srgb,var(--f-ink) 22%,transparent)}
 html[data-phase="lobby"] .cs-rest .rm-players{gap:0}

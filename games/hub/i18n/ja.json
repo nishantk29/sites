@@ -163,5 +163,10 @@
  "1 game for 5+ players": "5+人用のゲーム1件",
  "{0} games for 5+ players": "5+人用のゲーム{0}件",
  "Dark mode": "ダークモード",
- "Light mode": "ライトモード"
+ "Light mode": "ライトモード",
+ "Light or dark": "ライトかダーク",
+ "Text size": "文字サイズ",
+ "Standard": "標準",
+ "Large": "大",
+ "Largest": "最大"
 }

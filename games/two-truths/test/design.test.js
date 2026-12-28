@@ -38,13 +38,13 @@ test('exactly the five per-game variables are set on :root, plus the hub extras'
   assert.deepEqual(extras.sort(), ['--f-danger', '--f-line', '--muted', '--paper-2', '--wash']);
   assert.equal(token(lightRoot, '--f-line'), token(lightRoot, '--f-ink'));
   assert.equal(token(darkRoot, '--f-line'), token(darkRoot, '--f-ink'));
-  assert.match(token(lightRoot, '--f-display-font'), /^"Gochi Hand","Rubik"/);
+  assert.match(token(lightRoot, '--f-display-font'), /^"Gochi Hand","Title stand-in","Rubik"/);
 });
 
 test('Rubik and the game title face: no other face is named or declared, every control inherits the font', () => {
   const all = [css, ...pages.map(strip), ui].join('\n');
   assert.doesNotMatch(all.replace(/@font-face\{[^}]*\}|"Gochi Hand",/g, ''), /Geist|Cinzel|Limelight|Arial|Helvetica|Georgia|monospace|[^-\w]serif\b/);
-  assert.deepEqual([...css.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Gochi Hand']);
+  assert.deepEqual([...css.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Gochi Hand', 'Title stand-in']);
   assert.match(css, /button,input,select,textarea,summary\{font-family:inherit\}/);
   assert.match(css, /\.field\{[^}]*font:500 [^}]*var\(--f-ui-font\)/);
   for (const m of css.replace(/@font-face\{[^}]*\}/g, '').matchAll(/font-family:\s*([^;}]+)/g)) assert.match(m[1].trim(), /^(var\(--f-[a-z-]+\)|inherit)/);

@@ -32,6 +32,8 @@ test('fonts: kit variables and generics pass, named faces and @font-face are cau
   assert.equal(C.ownFont('styles.css', 'h1{font-family:var(--f-display-font),system-ui,sans-serif}'), 0);
   assert.equal(C.ownFont('styles.css', 'h1{font-family:"Alegreya",serif}'), 1);
   assert.ok(C.ownFont('styles.css', '@font-face{font-family:X;src:url(a.woff2)}') >= 1);
+  assert.equal(C.ownFont('styles.css', '@font-face{font-family:"Title stand-in";src:local("Arial");size-adjust:90%}'), 0);
+  assert.ok(C.ownFont('styles.css', '@font-face{font-family:"Title stand-in";src:url(a.woff2);size-adjust:90%}') >= 1, 'a stand-in ships no file');
   assert.equal(C.ownFont('index.html', '<link href="https://fonts.googleapis.com/css2?family=X" rel="stylesheet">'), 1);
 });
 

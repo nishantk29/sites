@@ -33,8 +33,8 @@ test('fonts: Rubik and the Almendra title face are the only typefaces named in t
   }
   const kit = fs.readFileSync('public/family.css', 'utf8');
   const faces = [...kit.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual([...new Set(faces)], ['Rubik'], 'the kit declares only Rubik; the game adds its title face in styles.css');
-  assert.match(css, /--f-display-font:"Almendra","Rubik"/);
+  assert.deepEqual([...new Set(faces)], ['Rubik', 'Text stand-in'], 'the kit declares only Rubik and its stand-in; the game adds its title face in styles.css');
+  assert.match(css, /--f-display-font:"Almendra","Title stand-in","Rubik"/);
   assert.match(css, /--f-ui-font:"Rubik"/);
   // No font preload: WebKit (Safari, iPhones) sometimes never fires load on a page that has one when it is opened again at its own address (PR 412). Do not put it back.
   assert.doesNotMatch(html, /<link[^>]+rel="preload"[^>]*as="font"/);

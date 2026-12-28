@@ -1,0 +1,8 @@
+{
+  "rule": "Every app built from a changed shared file is redeployed by the merge that changes it",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/deploy-apps.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

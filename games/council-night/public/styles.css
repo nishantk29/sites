@@ -329,7 +329,7 @@ html[data-screen="1"] .round{width:min(100%,620px)}
 
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:var(--f-r-inset);background:var(--f-bg);border:1px solid var(--f-ink)}
 .seg button{min-height:40px;padding:0 14px;border:0;border-radius:var(--f-r-inset);background:none;color:var(--f-muted);font-weight:700;font-size:var(--f-fs-sm)}
-.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-ink);color:var(--f-bg)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .seg.mini{padding:2px}.seg.mini button{min-height:36px;padding:0 10px}
 .side-seg{display:flex;width:100%}.side-seg button{flex:1}
 
@@ -408,7 +408,7 @@ html[data-screen="1"] .round{width:min(100%,620px)}
    --f-wash, --f-danger-ink). Dark follows the system scheme unless the sun/moon icon in the top bar set it by hand
    (html[data-theme="light" | "dark"], shared script). Every text pair is at least 4.5:1 in both (scripts/contrast.mjs). */
 :root{
-  --f-accent:#E39A01; --f-on-accent:#0C2A1A; --f-display-font:"Uncial Antiqua","Rubik",system-ui,sans-serif; --f-bg:#E6F4EC; --f-ink:#0C2A1A;
+  --f-accent:#E39A01; --f-on-accent:#0C2A1A; --f-display-font:"Uncial Antiqua","Title stand-in","Rubik",system-ui,sans-serif; --f-bg:#E6F4EC; --f-ink:#0C2A1A;
 }
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){
@@ -489,7 +489,7 @@ html{color-scheme:light}
 .tips .ico{width:20px;height:20px;flex:none;color:var(--f-ink)}
 .table-scroll{overflow-x:auto}
 .toggle input{accent-color:var(--f-ink)}
-.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-ink);color:var(--f-bg)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .round-felt{inset:21%;padding:9%}
 .knight{z-index:2}
 .knight-name{background:var(--f-bg);padding:0 4px;border-radius:var(--f-r-inset)}
@@ -600,7 +600,7 @@ body.f-std{--f-band:#103F27}
 /* The front page leads with the game's own picture on the band, with nothing boxed round it. */
 .f-std .home .home-hero{--f-ink:#F1F9F5;--f-bg:var(--f-band);color:#F1F9F5;background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);justify-items:center;text-align:center}
 .f-std .home .home-hero::before{content:"";display:block;width:100%;max-width:34rem;aspect-ratio:6 / 5;justify-self:center;margin:0 auto;background:url(/art/table.webp) center / contain no-repeat}
-.f-std .home .home-actions,.f-std .home .home-paths .f-box,.f-std .home-links > *{background:none;border:0;box-shadow:none;padding-inline:0}
+.f-std .home .home-actions,.f-std .home .home-paths .f-box{background:none;border:0;box-shadow:none;padding-inline:0}
 .f-std .home .home-hero .gc-mask{display:none}
 /* the band's colour spreads sideways, so the ways in go under the hero: beside it they were painted over */
 .f-std main.f-wrap.home{grid-template-columns:minmax(0,1fr);justify-items:center}
@@ -637,4 +637,5 @@ body.f-std{--f-band:#103F27}
 }
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Uncial Antiqua";src:url("/fonts/uncial-antiqua.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;size-adjust:80%;}
+@font-face{font-family:"Uncial Antiqua";src:url("/fonts/uncial-antiqua.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;size-adjust:80%;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:92.1%;ascent-override:85.7%;descent-override:28.8%;line-gap-override:0%}

@@ -4,6 +4,6 @@
   "source": "owner ask 2026-12-22",
   "scope": "all",
   "check": "packages/game-kit/table.css",
-  "status": "enforced",
-  "note": ""
+  "status": "manual",
+  "note": "No workflow runs this check (2026-12-27)."
 }

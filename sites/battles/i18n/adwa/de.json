@@ -221,5 +221,14 @@
  "Play again": "Noch einmal",
  "Keep going": "Fortfahren",
  "Switch to light mode": "Zum hellen Modus wechseln",
- "{0} of {1}": "{0} von {1}"
+ "{0} of {1}": "{0} von {1}",
+ "Settings": "Einstellungen",
+ "Light or dark": "Hell oder dunkel",
+ "Automatic": "Automatisch",
+ "Light": "Hell",
+ "Dark": "Dunkel",
+ "Text size": "Textgröße",
+ "Standard": "Standard",
+ "Large": "Groß",
+ "Largest": "Am größten"
 }

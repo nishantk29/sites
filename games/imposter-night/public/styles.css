@@ -1,7 +1,7 @@
 /* Imposter Night: the Game Night flat paper look (see ../DESIGN.md). family.css is linked first and brings Rubik and the three
    button looks. The five per-game variables are on :root; --f-line is set to ink because the outlined button uses it.
    Dark follows the phone. Every text pair is 4.5:1 or better. The canvas stays light paper in both schemes, like real paper. */
-:root{--f-accent:#D81E78;--f-on-accent:#FFFFFF;--f-display-font:"Metamorphous","Rubik",system-ui,sans-serif;--f-bg:#FBE6F0;--f-ink:#3C071E;
+:root{--f-accent:#D81E78;--f-on-accent:#FFFFFF;--f-display-font:"Metamorphous","Title stand-in","Rubik",system-ui,sans-serif;--f-bg:#FBE6F0;--f-ink:#3C071E;
   --f-line:#3C071E;--f-danger:#A4161A;--paper-2:#F0D6E2;--muted:#5F2F45;--wash:rgba(60,7,30,.08);--field:#86164C;--pawn:#FBE6F0;--pawn-shade:#E3A9C5;--pawn-imposter:#FF5FA8;--pawn-imposter-shade:#D81E78;color-scheme:light}
 @media (prefers-color-scheme:dark){
 :root:not([data-theme="light"]){--f-danger:#FF8F88;--f-bg:#230914;--f-ink:#FAF4F7;--f-line:#FAF4F7;--paper-2:#371525;--muted:#CEABBB;--wash:rgba(250,244,247,.1);color-scheme:dark}
@@ -61,8 +61,7 @@ a{color:inherit;text-underline-offset:3px}
 
 /* inputs: the hub's search box look */
 input,select,textarea{min-height:52px;padding:0 var(--f-s4);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font-size:var(--f-fs-md);font-weight:500;width:100%}
-select{min-height:52px;-webkit-appearance:none;appearance:none;padding-right:var(--f-s7);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231B1A17' stroke-width='3'/%3E%3C/svg%3E");background-position:right var(--f-s4) center;background-repeat:no-repeat}
-:root:not([data-theme="light"]) select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23F1EBDF' stroke-width='3'/%3E%3C/svg%3E")}
+select{min-height:52px}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 label{font-weight:700;font-size:var(--f-fs-sm)}
 .pair{display:grid;gap:var(--f-s1)}
@@ -235,10 +234,6 @@ body.f-std{--f-band:#541230}
   .is-board .votes .vname small{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   /* the room code beside its picture, so the players show on the first screen too */
   .rm.dock .rm-actions:has(.f-btn + .f-btn){grid-template-columns:repeat(2,minmax(0,1fr))}
-  .is-lobby .rm-code{grid-template-columns:minmax(7rem,9rem) minmax(0,1fr);justify-items:start;text-align:left;gap:var(--f-s1) var(--f-s4)}
-  .is-lobby .rm-code .rm-qr{grid-row:1 / span 5;align-self:center}
-  .is-lobby .rm-code > :not(.rm-qr){grid-column:2}
-  .is-lobby .rm-link{display:none}
   .is-lobby .rm-big{font-size:var(--f-fs-xl);letter-spacing:.06em}
 }
 @media (max-width:59.99rem) and (orientation:portrait) and (max-height:600px){
@@ -315,4 +310,5 @@ body.f-std{--f-band:#541230}
 }
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Metamorphous";src:url("/fonts/metamorphous.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;size-adjust:88%;}
+@font-face{font-family:"Metamorphous";src:url("/fonts/metamorphous.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;size-adjust:88%;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:101.8%;ascent-override:83%;descent-override:25%;line-gap-override:0%}

@@ -10,14 +10,14 @@ const js = (d = 'js/') => fs.readdirSync(new URL(d, pub)).filter((f) => f.endsWi
 test('no core-count or memory check gates motion', () => {
   for (const f of js()) assert.doesNotMatch(read(f), /hardwareConcurrency/, `${f} checks core count`);
 });
-test('service worker: HTML fetched with no-cache (background revalidate); a new build never reloads open pages', () => {
+test('service worker: a new build takes over by itself once it is whole (a phone can keep a tab for weeks), and never reloads open pages', () => {
   const sw = read('sw.js');
   assert.match(sw, /cache: 'no-cache'/);
   assert.doesNotMatch(sw.replace(/\/\/.*$/gm, ''), /\.navigate\(/);
-  assert.doesNotMatch(sw, /install[\s\S]{0,900}skipWaiting\(\)[\s\S]*addEventListener\('activate'/);
+  assert.match(sw, /throw new Error\('build incomplete'\); \}\s*await cache\.put\(WHOLE/);
 });
-test('index.html registers with updateViaCache none and reloads once on controllerchange', () => {
+test('index.html registers with updateViaCache none and never reloads under a round', () => {
   const idx = read('index.html');
   assert.match(idx, /updateViaCache:'none'/);
-  assert.match(idx, /controllerchange[\s\S]*swReloaded=true;location\.reload\(\)/);
+  assert.doesNotMatch(idx, /controllerchange/);
 });

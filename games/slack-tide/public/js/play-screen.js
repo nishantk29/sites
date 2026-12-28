@@ -24,7 +24,7 @@ export function playScreen({ table, names, seat, mine, draft, redraw, send, titl
   const last = table.last;
 
   const hint = !mine ? (last ? `${names[last.seat]} took ${named(last.kinds)}.` : 'Watch the currents.')
-    : !draft.pick ? 'Take 1, 2 or 3 from the front of one current.'
+    : !draft.pick ? 'Take 1 to 3 from the front of a current.'
     : ready ? `${gain >= 0 ? '+' : ''}${gain} points. Drop them in, or start again.`
     : `Tap a column for the ${CREATURES[next].name.toLowerCase()}.`;
 

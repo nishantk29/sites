@@ -3,8 +3,8 @@
    Nothing is boxed: each game is its own glossy object (tools/art) on the table, with its name under it.
    Dark mode follows the system (prefers-color-scheme) unless the page sets data-theme="light"; data-theme="dark" forces it.
    Every pair stays at 4.5:1 or better. */
-:root{--f-accent:#17123A;--f-on-accent:#EFECFF;--f-display-font:"Unbounded","Rubik",system-ui,sans-serif;--f-bg:#D6CEFF;--f-ink:#17123A;--f-line:#17123A;
-  --band:#2A1F6E;--band-ink:#F6F4FF;--sec-pick:#FFE3A3;--sec-party:#FFC9D2;--sec-cards:#BFE8D2;--sec-daily:#C4E0FF;--sec-action:#FFD6B0;--muted:#433D6B;--line-soft:rgba(23,18,58,.24);--wash:rgba(23,18,58,.08);--f-ui-font:"Rubik",system-ui,sans-serif;color-scheme:light}
+:root{--f-accent:#17123A;--f-on-accent:#EFECFF;--f-display-font:"Unbounded","Title stand-in","Rubik",system-ui,sans-serif;--f-bg:#D6CEFF;--f-ink:#17123A;--f-line:#17123A;
+  --band:#2A1F6E;--band-ink:#F6F4FF;--sec-pick:#FFE3A3;--sec-party:#FFC9D2;--sec-cards:#BFE8D2;--sec-daily:#C4E0FF;--sec-action:#FFD6B0;--muted:#433D6B;--line-soft:rgba(23,18,58,.24);--wash:rgba(23,18,58,.08);--f-ui-font:"Rubik","Text stand-in",system-ui,sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){--f-accent:#EFECFF;--f-on-accent:#100C2B;--f-bg:#100C2B;--f-ink:#EFECFF;--f-line:#EFECFF;
     --band:#1F1757;--sec-pick:#3B2C0C;--sec-party:#43162B;--sec-cards:#0D3326;--sec-daily:#102B50;--sec-action:#4A2410;--muted:#B7B1DC;--line-soft:rgba(239,236,255,.22);--wash:rgba(239,236,255,.1);color-scheme:dark}
@@ -239,7 +239,8 @@ dialog:not([open]) #sheet-close{box-shadow:none}
 @media (min-width:80rem){.wrap{max-width:88rem}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Unbounded";src:url("/fonts/unbounded.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;size-adjust:84%;}
+@font-face{font-family:"Unbounded";src:url("/fonts/unbounded.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;size-adjust:84%;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:108.9%;ascent-override:76.7%;descent-override:18.8%;line-gap-override:0%}
 
 /* The translated front pages (scripts/build.mjs): the shared language picker and note in the hub's own colours and
    spacing, and the header's ends swapped on right-to-left pages. */
@@ -248,7 +249,7 @@ dialog:not([open]) #sheet-close{box-shadow:none}
 [dir="rtl"] .f-header--game .f-header-home{margin-right:0;margin-left:auto}
 [dir="rtl"] .f-nav-btn{margin:0 auto 0 0}
 [dir="rtl"] .f-nav[popover]{left:max(var(--f-margin),calc((100% - var(--f-maxw)) / 2));right:auto}
-[dir="rtl"] .f-nav[popover] > a,[dir="rtl"] .f-nav[popover] > .f-theme-toggle{text-align:right}
+[dir="rtl"] .f-nav[popover] > a,[dir="rtl"] .f-settings > summary,[dir="rtl"] .f-settings button{text-align:right}
 .f-nav .lang-row{justify-content:flex-start}
 [dir="rtl"] .f-nav__home,[dir="rtl"] .f-nav .f-nav__item{text-align:right}
 @media (max-width:47.99rem){

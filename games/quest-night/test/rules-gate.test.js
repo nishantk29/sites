@@ -96,7 +96,7 @@ describe('house rule: the service worker version is fresh', () => {
   test('public/sw.js VERSION matches the content hash of public/', () => {
     assert.equal(swVersion(), computeVersion(), 'public/ changed since the last stamp: run `node scripts/stamp-sw.mjs public` or make-pwa');
   });
-  cites('pwa-fresh.test.js', 'service worker: HTML fetched with no-cache');
+  cites('pwa-fresh.test.js', 'service worker: a new build takes over by itself');
 });
 describe('house rule: whole simulated games never break an invariant', () => {
   cites('sim-invariants.test.js', 'sim: no impossible states', 'sim: right winner', 'sim: knowledge correct', 'sim: restart resets');

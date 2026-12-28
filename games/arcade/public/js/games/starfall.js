@@ -158,7 +158,7 @@ export function create({ level = 1, rand = rng(Date.now()), sfx = { blip() {} },
     }
     fx.draw(c);
     c.restore();
-    if (banner > 0 && !g.over) { c.globalAlpha = Math.min(1, banner / 15); label(c, isBossWave(g.wave) ? `Wave ${g.wave}: boss` : `Wave ${g.wave}`, W / 2, 250, { size: 28, align: 'center' }); c.globalAlpha = 1; }
+    if (banner > 0 && !g.over && !g.still) { c.globalAlpha = Math.min(1, banner / 15); label(c, isBossWave(g.wave) ? `Wave ${g.wave}: boss` : `Wave ${g.wave}`, W / 2, 250, { size: 28, align: 'center' }); c.globalAlpha = 1; }
   };
   g.debug = () => ({ enemies: enemies.length, gun });
   return g;

@@ -9,7 +9,10 @@
 //   --main SELECTOR  the button a first-time visitor needs; must be on the first screen
 //   --steps FILE     JSON list of button texts to tap in order, e.g. ["Play","Deal"]. Each must already be on screen:
 //                    Playwright's own click scrolls to a button by itself, which hides exactly this fault.
-//   --engines webkit,chromium   --schemes light,dark   --sizes se,max,ipad,laptop
+//   --engines webkit,chromium   --schemes light,dark   --sizes se,max,ipad,laptop (also: phone, the size CI uses)
+//   --json FILE      also write the findings as JSON (scripts/layout-ci.mjs compares them with the known list)
+//   --no-sheets      skip the contact sheets
+//   --no-live        refuse /api/ and other hosts, so a run does not change with the trains or the news
 //
 // URL may be live or local. WebKit is not preinstalled in cloud threads: see scripts/layout-check-webkit.sh.
 import fs from 'node:fs';
@@ -21,6 +24,7 @@ let pw;
 try { pw = require('playwright'); } catch { pw = createRequire('/opt/node-tools/node_modules/')('playwright'); }
 
 export const SIZES = {
+  phone: { label: 'iPhone 393x659', width: 393, height: 659, phone: true, scale: 2 },
   se: { label: 'small iPhone 375x548', width: 375, height: 548, phone: true },
   max: { label: 'large iPhone 430x739', width: 430, height: 739, phone: true },
   ipad: { label: 'iPad 820x1106', width: 820, height: 1106, phone: true },
@@ -32,10 +36,14 @@ const opt = (name, fallback) => { const i = args.indexOf(`--${name}`); return i 
 const out = path.resolve(opt('out', 'layout-shots'));
 const mainSel = opt('main', '');
 const stepsFile = opt('steps', '');
+const jsonFile = opt('json', '');
+const flag = (name) => { const i = args.indexOf(`--${name}`); if (i >= 0) args.splice(i, 1); return i >= 0; };
+const noSheets = flag('no-sheets');
+const noLive = flag('no-live');
 const steps = stepsFile ? JSON.parse(fs.readFileSync(stepsFile, 'utf8')) : [];
 const engines = opt('engines', 'webkit,chromium').split(',');
 const schemes = opt('schemes', 'light,dark').split(',');
-const sizes = opt('sizes', Object.keys(SIZES).join(',')).split(',');
+const sizes = opt('sizes', 'se,max,ipad,laptop').split(',');
 const urls = args;
 if (!urls.length) { console.error('Usage: node scripts/layout-check.mjs --out DIR URL [URL...]'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
@@ -126,6 +134,8 @@ function measure({ phone }) {
     if (!seen(el) || getComputedStyle(el).display === 'inline') continue;
     const words = (el.textContent || '').trim().split(/[ \t\n\r]+/); // a no-break space keeps two words one
     if (words.length < 2) continue;
+    // Words set inside a decorative drawing are part of the picture, and which frame is on screen changes from run to run.
+    if (el.closest('svg[aria-hidden="true"]')) continue;
     const heading = /^H[1-6]$/.test(el.tagName);
     const prose = /^(P|LI|DD|FIGCAPTION|BLOCKQUOTE)$/.test(el.tagName);
     const short = !prose && !heading && words.length <= 9 && !el.querySelector('br, svg, img');
@@ -167,8 +177,87 @@ function measure({ phone }) {
   }
   const main = [...edges].sort((a, b) => b[1].length - a[1].length)[0];
   if (main && main[1].length > 2) for (const [left, els] of edges) if (Math.abs(left - main[0]) >= 2 && Math.abs(left - main[0]) <= 6) found.push(['left edges do not line up', `${name(els[0])} starts ${left - main[0]}px from the rest`]);
+  // A picture stacked on its words, with left edges that nearly agree (owner ask 2026-12-26: the homepage panel).
+  for (const art of all) {
+    if (!art.matches('img, svg, canvas, video, picture') || art.closest('a, button, nav, header, footer') || !seen(art)) continue;
+    const a = art.getBoundingClientRect();
+    if (a.width < 60 || a.height < 40) continue;
+    const words = [...(art.parentElement?.children || [])].find((e) => /^(H[1-6]|P|UL|OL|DL)$/.test(e.tagName) && seen(e) && !/center|right|end/.test(getComputedStyle(e).textAlign) && e.getBoundingClientRect().top >= a.bottom - 2);
+    if (!words) continue;
+    const range = document.createRange(); range.selectNodeContents(words);
+    const q = range.getClientRects()[0];
+    if (!q) continue;
+    const off = Math.round(Math.abs(q.left - a.left)), centred = Math.abs(a.left + a.width / 2 - vw / 2) < 3;
+    if (off >= 2 && off <= 32 && !centred) found.push(['picture and words do not line up', `${name(words)} starts ${off}px from the edge of the picture above it`]);
+  }
   window.scrollTo(sx, sy);
   return found;
+}
+
+// Every button's words written twice over, as a long translation would be: it must still fit. Restored afterwards.
+function longLabels() {
+  const vw = document.documentElement.clientWidth;
+  const found = [], changed = [];
+  const controls = [...document.querySelectorAll('button, summary, [role=button], a[class*="btn"], a[class*="button"]')]
+    .filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 2 && e.innerText.trim() && !e.closest('svg'));
+  const before = document.documentElement.scrollWidth;
+  const names = controls.map((e) => `${e.tagName.toLowerCase()} "${e.innerText.trim().replace(/\s+/g, ' ').slice(0, 40)}"`);
+  for (const el of controls) {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.textContent.trim()) { changed.push([n, n.textContent]); n.textContent = `${n.textContent.trim()} ${n.textContent.trim()}`; }
+  }
+  // The words themselves, measured: a button's invisible wider tap area (::after), or a name kept for
+  // screen readers in a 1px box, is not a spill.
+  const spills = (el, box) => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      if (node.parentElement !== el && node.parentElement.offsetWidth <= 1) continue;
+      const words = document.createRange(); words.selectNodeContents(node);
+      if ([...words.getClientRects()].some((w) => w.width > 0 && (w.right > box.right + 2 || w.left < box.left - 2 || w.bottom > box.bottom + 2 || w.top < box.top - 2))) return true;
+    }
+    return false;
+  };
+  controls.forEach((el, i) => {
+    const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+    let boxed = false;
+    for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).overflowX !== 'visible') boxed = true;
+    if (!boxed && r.right > vw + 1) found.push(['long label', `${names[i]} runs off the screen`]);
+    else if (/hidden|clip/.test(s.overflowX) && el.scrollWidth > el.clientWidth + 1) found.push(['long label', `${names[i]} is cut off`]);
+    else if (s.display !== 'inline' && spills(el, r)) found.push(['long label', `${names[i]} spills out of its button`]);
+  });
+  if (document.documentElement.scrollWidth > Math.max(before, vw) + 1) found.push(['long label', 'the page scrolls sideways']);
+  for (const [n, text] of changed) n.textContent = text;
+  return found;
+}
+
+// How far the page jumped when its own fonts arrived: the layout shifts Chromium recorded around that moment.
+async function fontShift() {
+  const fonts = performance.getEntriesByType('resource').filter((e) => /\.(woff2?|ttf|otf)(\?|$)/.test(e.name));
+  if (!fonts.length) return 0;
+  const shifts = await new Promise((done) => {
+    const seen = [];
+    new PerformanceObserver((list) => seen.push(...list.getEntries())).observe({ type: 'layout-shift', buffered: true });
+    setTimeout(() => done(seen), 100);
+  });
+  return shifts.filter((s) => fonts.some((f) => s.startTime >= f.responseEnd - 20 && s.startTime <= f.responseEnd + 300)).reduce((sum, s) => sum + s.value, 0);
+}
+
+// The tallest band of the screen, as a share of its height, with no words, picture or control in it.
+function blank() {
+  const spans = [];
+  const add = (r) => { if (r.width > 1 && r.height > 1 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth) spans.push([Math.max(0, r.top), Math.min(innerHeight, r.bottom)]); };
+  for (const el of document.body.querySelectorAll('*')) {
+    if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    if (el.matches('img, svg, canvas, video, iframe, input, select, textarea, button, hr') || getComputedStyle(el).backgroundImage.startsWith('url(')) add(el.getBoundingClientRect());
+    for (const n of el.childNodes) {
+      if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+      const range = document.createRange(); range.selectNodeContents(n);
+      for (const r of range.getClientRects()) add(r);
+    }
+  }
+  let end = 0, gap = 0;
+  for (const [top, bottom] of spans.sort((a, b) => a[0] - b[0])) { gap = Math.max(gap, top - end); end = Math.max(end, bottom); }
+  return Math.max(gap, innerHeight - end) / innerHeight;
 }
 
 // Is this element wholly on the first screen and not under something else (a fixed bar, a pop-up)?
@@ -185,6 +274,15 @@ const results = new Map(); // "url | kind | what" -> set of "engine size scheme"
 const shots = [];
 const add = (url, kind, what, where) => { const k = JSON.stringify([url, kind, what]); if (!results.has(k)) results.set(k, new Set()); results.get(k).add(where); };
 
+// WebKit applies upgrade-insecure-requests to 127.0.0.1 too, which a local server cannot answer: the page is then
+// photographed with no styles (Reelmap). Drop that one directive from the page itself, as scripts/header-align.e2e.mjs does.
+async function allowHttp(route) {
+  if (route.request().resourceType() !== 'document' || !/^http:\/\/(localhost|127\.0\.0\.1)/.test(route.request().url())) return route.fallback();
+  const res = await route.fetch(); const headers = res.headers(); const csp = headers['content-security-policy'];
+  if (csp) headers['content-security-policy'] = csp.replace(/;?\s*upgrade-insecure-requests/, '');
+  return route.fulfill({ response: res, headers });
+}
+
 const browsers = {};
 for (const engine of engines) {
   const launch = process.env.HTTPS_PROXY && urls.some((u) => !/localhost|127\.0\.0\.1/.test(u)) ? { proxy: { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } } : {};
@@ -193,14 +291,23 @@ for (const engine of engines) {
 
 for (const url of urls) for (const engine of engines) for (const scheme of schemes) for (const size of sizes) {
   const z = SIZES[size], where = `${engine} ${size} ${scheme}`, id = `${slug(url)}--${engine}-${scheme}-${size}`;
-  const ctx = await browsers[engine].newContext({ viewport: { width: z.width, height: z.height }, colorScheme: scheme, hasTouch: z.phone, deviceScaleFactor: 1, serviceWorkers: 'block', ...(z.phone && engine === 'webkit' ? { isMobile: true } : {}) });
+  const ctx = await browsers[engine].newContext({ viewport: { width: z.width, height: z.height }, colorScheme: scheme, hasTouch: z.phone, deviceScaleFactor: z.scale || 1, serviceWorkers: 'block', ...(z.phone && engine === 'webkit' ? { isMobile: true } : {}) });
+  if (noLive) await ctx.route((u) => u.pathname.startsWith('/api/') || !/^(localhost|127\.0\.0\.1)$/.test(u.hostname), (r) => r.abort());
+  if (engine === 'webkit' && url.startsWith('http:')) await ctx.route('**/*', allowHttp);
+  // A font that arrives late, as on a phone's connection, so a page that jumps when it lands is seen to.
+  if (engine === 'chromium' && z.phone) await ctx.route(/\.(woff2?|ttf|otf)(\?|$)/, async (r) => { await new Promise((done) => setTimeout(done, 700)); await r.fallback().catch(() => {}); });
   const page = await ctx.newPage();
+  // Every other check measures the styled page, so a page that lost a stylesheet of its own must say so.
+  const noStyle = (req) => { if (req.resourceType() === 'stylesheet' && new URL(req.url()).hostname === new URL(url).hostname) add(url, 'stylesheet did not load', new URL(req.url()).pathname, where); };
+  page.on('requestfailed', noStyle);
+  page.on('response', (r) => { if (r.status() >= 400) noStyle(r.request()); });
   page.on('pageerror', (e) => add(url, 'script error', e.message.slice(0, 120), where));
   try {
     const res = await page.goto(url, { waitUntil: 'load', timeout: 45000 });
     if (res && res.status() >= 400 && !/404/.test(url)) add(url, 'did not load', `answered ${res.status()}`, where);
     await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
     await page.waitForTimeout(800);
+    if (/\/ar(\/|$)|[?&]lang=ar\b/.test(url) && await page.evaluate(() => document.documentElement.dir) !== 'rtl') add(url, 'not right to left', 'an Arabic page without dir="rtl"', where);
     const first = `${id}.jpg`;
     await page.screenshot({ path: path.join(out, first), type: 'jpeg', quality: 70 });
     if (mainSel) {
@@ -213,6 +320,10 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
     const full = `${id}--full.jpg`;
     await page.screenshot({ path: path.join(out, full), type: 'jpeg', quality: 60, fullPage: true, ...(tall > 16000 ? { clip: { x: 0, y: 0, width: z.width, height: 16000 } } : {}) });
     for (const [kind, what] of await page.evaluate(measure, { phone: z.phone })) add(url, kind, what, where);
+    if (z.phone) {
+      if (engine === 'chromium' && await page.evaluate(fontShift) > 0.05) add(url, 'text moves when a font loads', 'the page jumps as its font arrives', where);
+      for (const [kind, what] of await page.evaluate(longLabels)) add(url, kind, what, where);
+    }
     if (size === 'se') { // a phone with its text set large must still not scroll sideways
       const style = await page.addStyleTag({ content: 'html { font-size: 150% !important }' });
       await page.waitForTimeout(300);
@@ -225,6 +336,8 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
     for (let i = 1; i < screens; i += 1) {
       await page.evaluate((y) => scrollTo(0, y), Math.round(i * (tall - z.height) / (screens - 1)));
       await page.waitForTimeout(500);
+      // Not the last screen: a footer under a short page is not a fault.
+      if (z.phone && i < screens - 1 && await page.evaluate(blank) > 0.6) add(url, 'mostly empty screen', `screen ${i + 1} of ${screens}`, where);
       const file = `${id}--scroll${i}.jpg`;
       await page.screenshot({ path: path.join(out, file), type: 'jpeg', quality: 60 });
       scrolled.push(file);
@@ -255,7 +368,7 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
 const sheetBrowser = browsers[engines[0]];
 const data = (f) => `data:image/jpeg;base64,${fs.readFileSync(path.join(out, f)).toString('base64')}`;
 const sheets = [];
-for (const url of urls) for (const engine of engines) for (const scheme of schemes) {
+for (const url of noSheets ? [] : urls) for (const engine of engines) for (const scheme of schemes) {
   const set = shots.filter((s) => s.url === url && s.engine === engine && s.scheme === scheme);
   if (!set.length) continue;
   const fig = (s, f, style) => `<figure><figcaption>${SIZES[s.size].label}${s.step ? ` step ${s.step}` : ''}</figcaption><img src="${data(f)}" style="${style}"></figure>`;
@@ -282,4 +395,5 @@ for (const url of urls) {
   lines.push('', ...sheets.filter((s) => s.startsWith(`sheet-${slug(url)}--`)).map((s) => `- [ ] ${s}`), '');
 }
 fs.writeFileSync(path.join(out, 'report.md'), lines.join('\n'));
+if (jsonFile) fs.writeFileSync(jsonFile, JSON.stringify([...results].map(([k, w]) => [...JSON.parse(k), [...w]]), null, 1));
 console.log(`${results.size} findings, ${sheets.length} sheets to look at: ${path.join(out, 'report.md')}`);

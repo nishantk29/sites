@@ -1,4 +1,4 @@
-// index.html head (modulepreload for the whole app.js import graph, share-preview tags), the footer's game links,
+// index.html head (no modulepreload, share-preview tags), the footer's game links,
 // the Tools pill and the credits links.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,14 +20,13 @@ function graph(entry = 'js/app.js', seen = new Set()) {
   return seen;
 }
 
-test('index.html modulepreloads exactly the modules app.js imports (no more, no fewer)', () => {
-  const want = [...graph()].map((f) => '/' + f).sort();
-  const have = [...html.matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map((m) => m[1]);
+// Safari answers <link rel=modulepreload> from its memory, past the service worker, so the visit after a release ran old scripts
+// with new styles (scripts/cache-stale.e2e.mjs, 2026-12-26).
+test('index.html has no modulepreload, and every module app.js imports exists', () => {
+  assert.doesNotMatch(html, /<link rel="modulepreload"/);
+  const want = [...graph()];
   assert.ok(want.length > 20, 'the walk found the graph');
-  assert.equal(new Set(have).size, have.length, 'no duplicates');
-  assert.deepEqual([...have].sort(), want);
-  for (const p of have) assert.ok(fs.existsSync(new URL(`../public${p}`, import.meta.url)), p);
-  assert.ok(html.indexOf('rel="modulepreload"') < html.indexOf('</head>'), 'in the head');
+  for (const f of want) assert.ok(fs.existsSync(new URL(`../public/${f}`, import.meta.url)), f);
 });
 
 test('share preview: og:title, og:description and og:image (the 512 icon, absolute https URL)', () => {

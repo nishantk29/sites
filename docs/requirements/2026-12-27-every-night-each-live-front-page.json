@@ -1,0 +1,8 @@
+{
+  "rule": "Every night each live front page is opened in Safari on an iPhone simulator, with a picture kept",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": ".github/workflows/ios-safari.yml",
+  "status": "enforced",
+  "note": ""
+}

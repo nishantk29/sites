@@ -163,5 +163,10 @@
  "1 game for 5+ players": "适合 5+ 人的游戏：1 款",
  "{0} games for 5+ players": "适合 5+ 人的游戏：{0} 款",
  "Dark mode": "深色模式",
- "Light mode": "浅色模式"
+ "Light mode": "浅色模式",
+ "Light or dark": "浅色或深色",
+ "Text size": "文字大小",
+ "Standard": "标准",
+ "Large": "大",
+ "Largest": "最大"
 }

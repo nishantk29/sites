@@ -3,7 +3,7 @@
 :root{
   --f-accent:#FF6B4A;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Bowlby One","Rubik",system-ui,sans-serif;
+  --f-display-font:"Bowlby One","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#FCEAE6;
   --f-ink:#3C1107;
   color-scheme:light;
@@ -42,10 +42,10 @@
 .pd-btn{min-height:52px;min-width:44px;padding:0 var(--f-s4);font-size:17px;font-weight:700;border:2px solid transparent;border-radius:var(--f-r-card);cursor:pointer;box-sizing:border-box;color:var(--f-ink);background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .pd-btn.f-btn--primary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-accent)}
 .pd-btn.f-btn--secondary{background:var(--f-bg);color:var(--f-ink)}
-.pd-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
+.pd-btn[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .pd-btn:disabled,.pd-btn.f-btn--primary:disabled{background:var(--f-bg);color:var(--pd-muted);border:3px solid var(--pd-muted);border-style:solid;cursor:not-allowed;opacity:1}
-.pd-btn:focus-visible,.pd-input:focus-visible,.pd-select:focus-visible,.pd-face:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 .pd-btn:not(:disabled):hover{box-shadow:none}
+.pd-btn:focus-visible,.pd-input:focus-visible,.pd-select:focus-visible,.pd-face:focus-visible{outline:3px solid var(--f-ink);outline-offset:2px}
 .pd-btn:not(:disabled):active{transform:translate(1px,1px)}
 .pd-counter{margin:0;font-size:17px;font-weight:700}
 
@@ -198,7 +198,7 @@
 }
 .pd-panel{display:grid;gap:var(--f-s2)}
 .pd-panel p{margin:0}
-.pd-pick[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg)}
+.pd-pick[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .pd-result .pd-opps{width:100%;max-width:40rem}
 
 /* On a phone the town above the hand stays short, so the cards are on screen: each quarter is a name over one line. */
@@ -322,7 +322,8 @@ main :is(p, li) { text-wrap: pretty; }
 @media (max-height:44rem) and (max-width:699px){.pd-curtain .pd-street--lead{max-height:18svh;overflow:hidden}.screen.pd-curtain{gap:var(--f-s2)}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Bowlby One";src:url("/fonts/bowlby-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Bowlby One";src:url("/fonts/bowlby-one.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:127.3%;ascent-override:87.2%;descent-override:35.7%;line-gap-override:0%}
 /* The smallest phone, held upright: less air above the hand, so both rows of cards clear the bar at the foot. */
 @media (max-height:36rem) and (max-width:699px) and (orientation:portrait){
   .screen.pd-table{padding-top:0}

@@ -546,14 +546,23 @@ ${closed.length ? `
 export function renderSettings(site = {}) {
   const name = site.name || SITE_NAME;
   const opt = (value, label, hint) => `<label class="rc-choice"><input type="radio" name="appearance" value="${value}"${value === 'auto' ? ' checked' : ''} data-appearance><span class="rc-choice__text"><span class="rc-choice__label">${label}</span><span class="rc-choice__hint">${hint}</span></span></label>`;
+  const size = (value, label, hint) => `<label class="rc-choice"><input type="radio" name="text" data-text-choice="${value}"${value === 'standard' ? ' checked' : ''}><span class="rc-choice__text"><span class="rc-choice__label">${label}</span><span class="rc-choice__hint">${hint}</span></span></label>`;
   const body = textPage(`<h1>Settings</h1>
-  <p class="nk-textpage__lede">One setting, kept on this device.</p>
+  <p class="nk-textpage__lede">Two settings, kept on this device.</p>
   <h2 id="appearance">Appearance</h2>
   <form class="rc-choices" data-appearance-form>
     <fieldset><legend class="visually-hidden">Appearance</legend>
     ${opt('auto', 'Automatic', 'Follows your device.')}
     ${opt('light', 'Light', 'Always light.')}
     ${opt('dark', 'Dark', 'Always dark.')}
+    </fieldset>
+  </form>
+  <h2 id="text-size">Text size</h2>
+  <form class="rc-choices">
+    <fieldset><legend class="visually-hidden">Text size</legend>
+    ${size('standard', 'Standard', 'The size your device uses.')}
+    ${size('large', 'Large', 'A little bigger.')}
+    ${size('largest', 'Largest', 'Bigger still.')}
     </fieldset>
   </form>
   <p class="rc-fine" data-appearance-note>Changing this needs JavaScript. Without it the site follows your device.</p>`);

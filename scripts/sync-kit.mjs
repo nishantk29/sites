@@ -109,6 +109,7 @@ export const TEMPLATE_FILES = [
   ['play.js', 'js/play.js'],
   ['prefetch.js', 'js/prefetch.js'],
   ['egg.js', 'js/egg.js'],
+  ['trace.js', 'js/trace.js'],
   ['signature.css', 'signature.css'],
   ['fonts/instrument-serif-400.woff2', 'fonts/instrument-serif-400.woff2'],
   ['fonts/LICENSE-instrument-serif.txt', 'fonts/LICENSE-instrument-serif.txt'],

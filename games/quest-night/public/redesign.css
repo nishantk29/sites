@@ -322,7 +322,7 @@ body:has(main.home,.layout) :is(.bg-art,.bg-scene){display:none}
    caption and helper lines are at least 15px at full ink contrast. */
 .home-hero.f-pane--lead .f-hero{min-height:0;align-content:start}
 .hq-cap{font-size:max(var(--f-fs-sm),.9375rem);line-height:1.45}
-.home-paths .f-muted,.home-links .f-row__meta{font-size:max(var(--f-fs-sm),.9375rem);color:var(--f-ink-soft,var(--f-ink))}
+.home-paths .f-muted{font-size:max(var(--f-fs-sm),.9375rem);color:var(--f-ink-soft,var(--f-ink))}
 /* Host dashboard player rows: the name on its own line, then the row of small buttons wrapping inside the row (never past the right edge). */
 .dash-list li{min-width:0}
 .dash-list .f-btn-row{display:flex;flex-wrap:wrap;gap:var(--f-s2);margin:0;flex:1 1 100%;min-width:0}
@@ -528,7 +528,7 @@ body:has(.field) .f-playbar{margin:0;border:0;--f-ink:#FFFFFF;color:#FFFFFF;back
 .pane-sec > .seg button,.side-seg button{padding:0 var(--f-s1)}
 .pane-sec[aria-label="Game log"] > .seg button:first-child{font-size:var(--f-fs-sm)}
 .msg{background:none;padding-inline:0}
-.f-std :is(.col-side,.col-log,.tools-sheet) .f-btn--secondary{background:color-mix(in srgb,var(--f-ink) 10%,transparent);text-decoration:none}
+.f-std :is(.col-side,.col-log,.tools-sheet) .f-btn--secondary:not([aria-pressed="true"]){background:color-mix(in srgb,var(--f-ink) 10%,transparent);text-decoration:none}
 .tool-box{background:none;padding:0}
 .tools-sheet .tool-grid,.col-side .tool-grid{gap:var(--f-s4)}
 .f-std :is(.col-side,.tools-sheet) .f-btn.tool{min-height:0;height:auto}
