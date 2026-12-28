@@ -15,3 +15,8 @@ copied from `build.mjs`). Plain files, no build. Real service and song names app
 and nothing asks for a password. The font is
 DejaVu Sans Condensed (`desk/fonts/LICENSE-dejavu.txt`). The pages above it are the earlier
 direction, kept until this one is judged.
+
+It now holds eight computers: 2004, 2009, 2014 and 2019, each on Windows and Mac, picked on the
+log-on screen (or with a link such as `#2009-mac`). `era.js` switches them, `themes.css` gives each
+its look, and `y2009.js`, `y2014.js`, `y2019.js` hold the later apps. The person and friends carry
+through the years.

@@ -157,9 +157,11 @@ function makeWindow(id, title, icon, place, cls, ...body) {
     el('button', { type: 'button', 'aria-label': `Minimise ${title}`, onclick: () => hide(id) }, '_'),
     el('button', { type: 'button', className: 'x', 'aria-label': `Close ${title}`, onclick: () => close(id) }, '×'));
   const node = el('section', { className: `win ${cls}`, 'aria-label': title }, bar, ...body);
-  const [x, y, w, h] = place(innerWidth, innerHeight - 42);
-  Object.assign(node.style, { left: `${x}px`, top: `${y}px`, width: `${w}px` });
-  if (h) node.style.height = `${h}px`;
+  const room = area();
+  const [x, y, w, h] = place(innerWidth, room.height);
+  const top = Math.max(0, Math.min(y, room.height - 200));
+  Object.assign(node.style, { left: `${x}px`, top: `${room.top + top}px`, width: `${w}px`, maxHeight: `${room.height - top - 2}px` });
+  if (h) node.style.height = `${Math.min(h, room.height - top - 2)}px`;
   node.addEventListener('pointerdown', () => front(id));
   bar.addEventListener('pointerdown', (down) => {
     if (down.target.closest('button')) return;
@@ -395,6 +397,7 @@ const help = () => makeWindow('help', 'Help: what happened in 2004', 'help',
 
 /* ---------- Desktop, start menu, log on ---------- */
 const APPS = [['chat', 'Messenger', messenger], ['web', 'Internet', browser], ['music', 'My Music', () => player(false)], ['folder', 'My Pictures', pictures], ['help', 'Help 2004', help], ['bin', 'Recycle Bin', bin]];
+const COMPUTERS = {};
 const appButton = ([icon, name, fn]) => {
   const b = el('button', { type: 'button', onclick: () => { click(); $('#startmenu').hidden = true; $('#start').setAttribute('aria-expanded', 'false'); fn(); } });
   b.innerHTML = ICON[icon];
@@ -432,32 +435,4 @@ mute.addEventListener('click', () => {
   mute.innerHTML = muted ? ICON.muted : ICON.sound;
   mute.setAttribute('aria-pressed', String(muted));
 });
-let minutes = 16 * 60 + 10;
-setInterval(() => {
-  minutes += 1;
-  $('#clock').textContent = `${((Math.floor(minutes / 60) + 11) % 12) + 1}:${String(minutes % 60).padStart(2, '0')} PM`;
-}, 20000);
-let resize = 0;
-addEventListener('resize', () => { clearTimeout(resize); resize = setTimeout(() => { if (!$('#desk').hidden) wallpaper(); }, 200); });
 
-avatar($('#face'), 'me');
-$('#login').addEventListener('click', async () => {
-  $('#login').disabled = true;
-  $('#login small').textContent = 'Loading your personal settings...';
-  document.body.classList.add('busy');
-  ctx();
-  await wait(calm ? 100 : 1100);
-  $('#welcome').hidden = true;
-  $('#desk').hidden = false;
-  wallpaper();
-  startupSound();
-  await wait(calm ? 100 : 700);
-  document.body.classList.remove('busy');
-  player(false);
-  messenger();
-  if (phone()) hide('music'), front('chat');
-  await wait(2500);
-  signedIn(); toast('priya (in Pune)', 'has just signed in.');
-  await wait(5500);
-  toast('Connected at 46.6 Kbps', 'Nobody pick up the phone.', 'tip');
-});

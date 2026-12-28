@@ -234,8 +234,7 @@ const cheats = () => makeWindow('cheats', 'cheats.txt - Notepad', 'note',
   menubar('File', 'Edit', 'Format', 'View', 'Help'),
   el('pre', { className: 'pane txt', tabIndex: 0 }, 'GTA VICE CITY (pc) - type while playing\n\nASPIRINE           = health\nPRECIOUSPROTECTION = armour\nLEAVEMEALONE       = cops forget u\nPANZER             = TANK!!!\n\nDO NOT SAVE AFTER (omar did)\n\nrahul says press L1 L2 for flying cars.\nrahul lies.'));
 
-APPS.splice(0, APPS.length,
+const APPS_2004 = [
   ['chat', 'Messenger', messenger], ['mail', 'Hotmail', hotmail], ['people', 'Orkut', orkut], ['web', 'Internet', browser],
   ['share', 'LimeWire', limewire], ['music', 'My Music', mymusic], ['folder', 'My Pictures', pictures], ['paint', 'Paint', paint],
-  ['snake', 'Snake', snake], ['note', 'cheats.txt', cheats], ['help', 'Help 2004', help], ['bin', 'Recycle Bin', bin]);
-shelf();
+  ['snake', 'Snake', snake], ['note', 'cheats.txt', cheats], ['help', 'Help 2004', help], ['bin', 'Recycle Bin', bin]];
