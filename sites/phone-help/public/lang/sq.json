@@ -1245,6 +1245,8 @@
  "end.open": "Hap një aplikacion IA",
  "end.lost": "Dhashë një kod ose para",
  "ask.ready": "Kopjoje këtë, pastaj ngjite në aplikacion. Ndrysho fjalët sipas teje.",
+ "cuts.title": "Shkurtoret e telefonit",
+ "cuts.count": "{n} shkurtore",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sounds & Haptics",
