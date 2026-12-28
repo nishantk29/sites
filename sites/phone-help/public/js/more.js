@@ -6,7 +6,7 @@ import { tap, on, off, open, press, say } from './steps.js';
 export const MORE = {
   bigger: {
     tile: 'zoom',
-    iphone: [tap('Appearance', 'sun'), tap('Display Zoom', 'sun'), tap('Larger Text', 'settings'), say('bigger.i1', 'btn|Done|Use Zoomed', 'bigger.inote')],
+    iphone: [tap('Appearance', 'sun'), tap('Display Zoom', 'sun'), tap('Larger Text', 'size'), say('bigger.i1', 'btn|Done|Use Zoomed', 'bigger.inote')],
     google: [say('bigger.g1', 'btn|Settings|Display size'), say('bigger.g2', 'bar|zoom'), say('bigger.g3', 'bar|sound', 'bigger.gnote')],
     samsung: [tap('Display', 'sun'), tap('Screen zoom', 'zoom'), say('bigger.s1', 'bar|zoom', 'bigger.snote')],
     urls: { iphone: ['https://support.apple.com/en-in/guide/iphone/iphd6804774e/ios', 'https://support.apple.com/guide/iphone/iphd6804774e/ios'], google: ['https://support.google.com/accessibility/android/answer/11183305'], samsung: ['https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
@@ -15,14 +15,14 @@ export const MORE = {
     tile: 'moon eye',
     iphone: [tap('Display & Brightness', 'sun'), say('nightlight.i1', 'bar|sun'), tap('Night Shift', 'sun'), on('Scheduled', 'clock', 'nightlight.inote')],
     google: [tap('Display & touch', 'sun'), tap('Night Light', 'sun'), on('Night Light', 'sun', 'nightlight.gnote')],
-    samsung: [tap('Display', 'sun'), on('Eye comfort shield', 'settings', 'nightlight.snote')],
+    samsung: [tap('Display', 'sun'), on('Eye comfort shield', 'eye', 'nightlight.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph60ba71065/ios', 'https://support.apple.com/en-us/109351', 'https://support.apple.com/118583'], google: ['https://support.google.com/pixelphone/answer/6111557', 'https://support.google.com/pixelphone/answer/7169926'], samsung: ['https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
   },
   darkmode: {
     tile: 'half',
     iphone: [tap('Appearance', 'sun'), say('darkmode.i1', 'btn|Dark|Light', 'bigger.inote')],
-    google: [tap('Display', 'sun'), on('Dark theme', 'settings', 'darkmode.gnote')],
-    samsung: [tap('Display', 'sun'), tap('Dark', 'settings', 'darkmode.snote')],
+    google: [tap('Display', 'sun'), on('Dark theme', 'moon', 'darkmode.gnote')],
+    samsung: [tap('Display', 'sun'), tap('Dark', 'moon', 'darkmode.snote')],
     urls: { iphone: ['https://support.apple.com/en-us/108350'], google: ['https://support.google.com/android/answer/9730472'], samsung: ['https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
   },
   magnify: {
@@ -118,9 +118,9 @@ export const MORE = {
   },
   alarm: {
     tile: 'alarm sun',
-    iphone: [open('Clock'), tap('Alarms', 'settings'), press('Add', 'press|plus|b'), say('alarm.i1', 'art|clock'), press('Done', 'btn|Done', 'alarm.inote')],
-    google: [open('Clock'), tap('Alarm', 'settings'), press('Add', 'press|plus|b'), say('alarm.g1', 'btn|AM|PM'), say('alarm.g2', 'btn|OK', 'alarm.gnote')],
-    samsung: [open('Clock'), tap('Alarm', 'settings'), press('Add alarm', 'press|plus|b'), say('alarm.s1', 'swipe|up|clock'), press('Save', 'btn|Save')],
+    iphone: [open('Clock'), tap('Alarms', 'alarm'), press('Add', 'press|plus|b'), say('alarm.i1', 'art|clock'), press('Done', 'btn|Done', 'alarm.inote')],
+    google: [open('Clock'), tap('Alarm', 'alarm'), press('Add', 'press|plus|b'), say('alarm.g1', 'btn|AM|PM'), say('alarm.g2', 'btn|OK', 'alarm.gnote')],
+    samsung: [open('Clock'), tap('Alarm', 'alarm'), press('Add alarm', 'press|plus|b'), say('alarm.s1', 'swipe|up|clock'), press('Save', 'btn|Save')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph2909d3a74/ios'], google: ['https://support.google.com/android/answer/2840926'], samsung: ['https://www.samsung.com/us/support/answer/ANS10002623'] },
   },
   emergencycall: {
@@ -147,8 +147,8 @@ export const MORE = {
   badapp: {
     tile: 'crash again',
     iphone: [say('badapp.i1', 'swipe|up|crash'), say('badapp.i2', 'swipe|up|crash'), say('badapp.i3', 'press|apps|b'), say('badapp.i4', 'wait|again'), say('badapp.i5', 'press|down|b', 'badapp.inote')],
-    google: [say('badapp.g1', 'wait|again'), open('Play Store'), say('app.me', 'corner|person'), tap('Manage apps & device', 'settings'), say('badapp.g2', 'press|down|g'), say('badapp.g3', 'art|bin|w|apps', 'badapp.gnote')],
-    samsung: [say('badapp.s1', 'swipe|down|again'), tap('Apps', 'apps'), say('badapp.s2', 'pick|crash'), tap('Storage', 'cloud'), tap('Clear cache', 'settings', 'badapp.snote')],
+    google: [say('badapp.g1', 'wait|again'), open('Play Store'), say('app.me', 'corner|person'), tap('Manage apps & device', 'apps'), say('badapp.g2', 'press|down|g'), say('badapp.g3', 'art|bin|w|apps', 'badapp.gnote')],
+    samsung: [say('badapp.s1', 'swipe|down|again'), tap('Apps', 'apps'), say('badapp.s2', 'pick|crash'), tap('Storage', 'cloud'), tap('Clear cache', 'bin', 'badapp.snote')],
     urls: { iphone: ['https://support.apple.com/en-us/119876', 'https://support.apple.com/en-us/109359', 'https://support.apple.com/en-us/118259'], google: ['https://support.google.com/android/answer/2668665'], samsung: ['https://www.samsung.com/us/support/troubleshoot/TSG10000736'] },
   },
   missing: {
@@ -160,7 +160,7 @@ export const MORE = {
   },
   clock: {
     tile: 'clock again',
-    iphone: [tap('General', 'settings'), tap('Date & Time', 'clock'), on('Set Time Automatically', 'phone', 'clock.inote')],
+    iphone: [tap('General', 'settings'), tap('Date & Time', 'clock'), on('Set Time Automatically', 'alarm', 'clock.inote')],
     google: [tap('System', 'settings'), tap('Date & time', 'clock'), on('Automatic date and time', 'clock'), on('Automatic time zone', 'clock', 'clock.gnote')],
     samsung: [tap('General management', 'settings'), tap('Date and time', 'clock'), on('Automatic date and time', 'clock'), on('Automatic time zone', 'clock')],
     urls: { iphone: ['https://support.apple.com/en-us/101619', 'https://support.apple.com/guide/iphone/iph65f82af3e/ios'], google: ['https://support.google.com/android/answer/2668665', 'https://support.google.com/android/answer/2841106'], samsung: ['https://www.samsung.com/us/support/answer/ANS10002550'] },
@@ -181,7 +181,7 @@ export const MORE = {
   },
   nosim: {
     tile: 'sim question',
-    iphone: [on('Airplane Mode', 'settings'), say('nosim.i1', 'wait|plane'), off('Airplane Mode', 'settings'), say('badapp.i4', 'wait|again'), say('nosim.i2', 'art|sim', 'nosim.inote')],
+    iphone: [on('Airplane Mode', 'plane'), say('nosim.i1', 'wait|plane'), off('Airplane Mode', 'plane'), say('badapp.i4', 'wait|again'), say('nosim.i2', 'art|sim', 'nosim.inote')],
     google: [tap('Network & internet', 'wifi'), tap('SIMs', 'bars'), say('nosim.g1', 'btn|Use SIM'), say('nosim.g2', 'art|sim'), say('nosim.g3', 'yes|sim', 'nosim.gnote')],
     samsung: [say('nosim.s1', 'wait|again'), say('nosim.s2', 'art|power|w|sim'), say('nosim.s3', 'yes|sim'), say('nosim.s4', 'press|power|g', 'nosim.snote')],
     urls: { iphone: ['https://support.apple.com/en-us/120000', 'https://support.apple.com/en-us/108914', 'https://support.apple.com/en-us/118259'], google: ['https://support.google.com/pixelphone/answer/14116080'], samsung: ['https://www.samsung.com/uk/support/mobile-devices/how-to-fix-the-no-sim-card-detected-error-on-samsung-galaxy-devices', 'https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf'] },
@@ -195,7 +195,7 @@ export const MORE = {
   },
   hotspot: {
     tile: 'hotspot laptop',
-    iphone: [tap('Personal Hotspot', 'hotspot'), on('Allow Others to Join', 'settings'), say('hotspot.i1', 'art|key'), say('hotspot.i2', 'pick|wifi'), say('hotspot.i3', 'code', 'hotspot.inote')],
+    iphone: [tap('Personal Hotspot', 'hotspot'), on('Allow Others to Join', 'hotspot'), say('hotspot.i1', 'art|key'), say('hotspot.i2', 'pick|wifi'), say('hotspot.i3', 'code', 'hotspot.inote')],
     google: [say('hotspot.g1', 'swipe|down|hotspot'), say('hotspot.g2', 'pick|wifi'), say('hotspot.g3', 'pick|hotspot', 'hotspot.gnote')],
     samsung: [tap('Connections', 'wifi'), tap('Mobile Hotspot and Tethering', 'hotspot'), on('Mobile Hotspot', 'hotspot'), tap('Mobile Hotspot', 'hotspot'), say('hotspot.s1', 'btn|QR code', 'hotspot.snote')],
     urls: { iphone: ['https://support.apple.com/en-us/111785', 'https://support.apple.com/en-us/119837', 'https://support.apple.com/guide/iphone/iph45447ca6/ios'], google: ['https://support.google.com/android/answer/9059108'], samsung: ['https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf', 'https://www.samsung.com/us/support/answer/ANS10002918'] },
@@ -203,7 +203,7 @@ export const MORE = {
   roaming: {
     tile: 'plane bars',
     iphone: [say('roaming.i1', 'says|plane|k|cash'), tap('Cellular', 'bars'), tap('Cellular Data Options', 'bars'), on('Data Roaming', 'bars'), say('roaming.i2', 'art|cash|w|stop', 'datause.inote')],
-    google: [say('roaming.g1', 'says|plane|k|cash'), tap('Network & internet', 'wifi'), tap('Internet', 'wifi'), say('roaming.g2', 'press|settings|k'), on('Roaming', 'settings', 'roaming.gnote')],
+    google: [say('roaming.g1', 'says|plane|k|cash'), tap('Network & internet', 'wifi'), tap('Internet', 'wifi'), say('roaming.g2', 'press|settings|k'), on('Roaming', 'world', 'roaming.gnote')],
     samsung: [say('roaming.s1', 'says|plane|k|cash'), tap('Connections', 'wifi'), tap('Mobile networks', 'bars'), on('Data roaming', 'bars', 'roaming.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph3dd5f213/ios', 'https://support.apple.com/en-us/120000', 'https://support.apple.com/en-in/120000'], google: ['https://support.google.com/fi/answer/9458407?hl=en&ref_topic=6216160'], samsung: ['https://www.samsung.com/uk/support/mobile-devices/how-do-i-turn-international-data-roaming-on-or-off-on-my-samsung-galaxy-device', 'https://www.samsung.com/us/support/answer/ANS10002546'] },
   },
@@ -233,7 +233,7 @@ export const MORE = {
   },
   photosave: {
     tile: 'photo cloud',
-    iphone: [say('photosave.i1', 'corner|person|l'), tap('iCloud', 'cloud'), tap('Photos', 'photo'), on('Sync this iPhone', 'phone', 'photosave.inote')],
+    iphone: [say('photosave.i1', 'corner|person|l'), tap('iCloud', 'cloud'), tap('Photos', 'photo'), on('Sync this iPhone', 'cloud', 'photosave.inote')],
     google: [open('Google Photos'), say('app.me', 'corner|person'), tap('Photos settings', 'photo'), tap('Backup', 'cloud'), on('Backup', 'cloud')],
     samsung: [open('Google Photos'), say('app.me', 'corner|person'), tap('Photos settings', 'photo'), tap('Backup', 'cloud'), on('Backup', 'cloud')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph961b96c4d/ios'], google: ['https://support.google.com/photos/answer/6193313?hl=en&co=GENIE.Platform%3DAndroid'], samsung: ['https://support.google.com/photos/answer/6193313?co=GENIE.Platform%3DAndroid&hl=en'] },
@@ -283,8 +283,8 @@ export const MORE = {
   appupdate: {
     tile: 'apps again',
     iphone: [open('App Store'), say('app.me', 'corner|person'), tap('App Updates', 'apps'), press('Update All', 'btn|Update All')],
-    google: [open('Play Store'), say('app.me', 'corner|person'), tap('Manage apps & device', 'settings'), press('Update all', 'btn|Update all')],
-    samsung: [open('Play Store'), say('app.me', 'corner|person'), tap('Manage apps & device', 'settings'), tap('See details', 'settings'), press('Update all', 'btn|Update all')],
+    google: [open('Play Store'), say('app.me', 'corner|person'), tap('Manage apps & device', 'apps'), press('Update all', 'btn|Update all')],
+    samsung: [open('Play Store'), say('app.me', 'corner|person'), tap('Manage apps & device', 'apps'), tap('See details', 'settings'), press('Update all', 'btn|Update all')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph98709f167/ios'], google: ['https://support.google.com/googleplay/answer/113412'], samsung: ['https://support.google.com/googleplay/answer/113412?hl=en'] },
   },
   download: {
@@ -313,7 +313,7 @@ export const MORE = {
   },
   dictate: {
     tile: 'mic keys',
-    iphone: [tap('General', 'settings'), tap('Keyboard', 'keys'), on('Enable Dictation', 'settings'), say('dictate.i1', 'press|speech|b'), say('dictate.i2', 'press|mic|g'), say('dictate.i3', 'press|mic|r')],
+    iphone: [tap('General', 'settings'), tap('Keyboard', 'keys'), on('Enable Dictation', 'mic'), say('dictate.i1', 'press|speech|b'), say('dictate.i2', 'press|mic|g'), say('dictate.i3', 'press|mic|r')],
     google: [say('dictate.g1', 'press|speech|b'), say('dictate.g2', 'press|mic|g'), say('dictate.g3', 'says|speech', 'dictate.gnote')],
     samsung: [say('dictate.s1', 'press|keys|b'), say('dictate.s2', 'press|mic|g'), say('dictate.s3', 'press|mic|r', 'dictate.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph2c0651d2/ios'], google: ['https://support.google.com/gboard/answer/2781851?hl=en&co=GENIE.Platform%3DAndroid'], samsung: ['https://www.samsung.com/ae/support/mobile-devices/how-to-find-the-useful-features-of-the-samsung-keyboard-on-your-galaxy-phone', 'https://www.samsung.com/us/support/answer/ANS10001592'] },
@@ -337,7 +337,7 @@ export const MORE = {
   },
   gm_junk: {
     tile: 'junk',
-    all: [open('Gmail'), say('app.lines', 'corner|menu|l'), tap('Manage subscriptions', 'junk'), say('gm_junk.1', 'btn|Unsubscribe'), say('gm_junk.2', 'corner|dots'), tap('Report spam', 'phone', 'gm_junk.note')],
+    all: [open('Gmail'), say('app.lines', 'corner|menu|l'), tap('Manage subscriptions', 'junk'), say('gm_junk.1', 'btn|Unsubscribe'), say('gm_junk.2', 'corner|dots'), tap('Report spam', 'junk', 'gm_junk.note')],
     urls: ['https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DAndroid', 'https://support.google.com/mail/answer/15621070?hl=en&co=GENIE.Platform%3DiOS', 'https://support.google.com/mail/answer/1366858?hl=en&co=GENIE.Platform%3DAndroid', 'https://support.google.com/mail/answer/1366858?hl=en&co=GENIE.Platform%3DiOS'],
   },
   gm_forgot: {
@@ -407,7 +407,7 @@ export const MORE = {
   wa_block: {
     tile: 'person stop',
     iphone: [open('WhatsApp'), say('app.chat', 'pick|person|g'), say('wa_block.i1', 'corner|person'), say('wa_block.i2', 'btn|Block'), say('wa_block.i3', 'btn|Block', 'wa_block.inote')],
-    android: [open('WhatsApp'), say('app.chat', 'pick|person|g'), say('app.dots', 'corner|dots'), tap('More', 'settings'), press('Block', 'btn|Block'), say('wa_block.i3', 'btn|Block', 'wa_block.inote')],
+    android: [open('WhatsApp'), say('app.chat', 'pick|person|g'), say('app.dots', 'corner|dots'), tap('More', 'menu'), press('Block', 'btn|Block'), say('wa_block.i3', 'btn|Block', 'wa_block.inote')],
     urls: ['https://faq.whatsapp.com/1142481766359885?cms_platform=android', 'https://faq.whatsapp.com/1142481766359885?cms_platform=iphone'],
   },
   wa_group: {
@@ -454,21 +454,21 @@ export const MORE = {
   finger: {
     tile: 'finger',
     iphone: [tap('Face ID & Passcode', 'finger'), tap('Set up Face ID', 'finger'), say('finger.i1', 'cam|face', 'finger.inote')],
-    google: [tap('Security & privacy', 'lock'), tap('Device unlock', 'lock'), tap('Fingerprint', 'settings'), say('finger.g1', 'press|finger|b', 'finger.gnote')],
-    samsung: [tap('Security and privacy', 'lock'), tap('Screen lock and biometrics', 'lock'), tap('Fingerprints', 'settings'), say('finger.s1', 'press|finger|b', 'finger.snote')],
+    google: [tap('Security & privacy', 'lock'), tap('Device unlock', 'lock'), tap('Fingerprint', 'finger'), say('finger.g1', 'press|finger|b', 'finger.gnote')],
+    samsung: [tap('Security and privacy', 'lock'), tap('Screen lock and biometrics', 'lock'), tap('Fingerprints', 'finger'), say('finger.s1', 'press|finger|b', 'finger.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph6d162927a/ios', 'https://support.apple.com/guide/iphone/iph672384a0b/ios'], google: ['https://support.google.com/pixelphone/answer/6285273'], samsung: ['https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf', 'https://www.samsung.com/us/support/answer/ANS10001613'] },
   },
   findset: {
     tile: 'phone pin',
-    iphone: [say('photosave.i1', 'corner|person|l'), tap('Find My', 'pin'), tap('Find My iPhone', 'phone'), on('Find My iPhone', 'phone'), on('Send Last Location', 'pin')],
-    google: [tap('Security & privacy', 'lock'), tap('Lost device protection', 'pin'), tap('Find Hub', 'pin'), on('Allow device to be located', 'settings', 'findset.gnote')],
-    samsung: [tap('Security and privacy', 'lock'), tap('Lost device protection', 'pin'), on('Allow this phone to be found', 'phone'), on('Send last location', 'pin'), on('Offline finding', 'pin', 'findset.snote')],
+    iphone: [say('photosave.i1', 'corner|person|l'), tap('Find My', 'pin'), tap('Find My iPhone', 'pin'), on('Find My iPhone', 'pin'), on('Send Last Location', 'pin')],
+    google: [tap('Security & privacy', 'lock'), tap('Lost device protection', 'pin'), tap('Find Hub', 'pin'), on('Allow device to be located', 'pin', 'findset.gnote')],
+    samsung: [tap('Security and privacy', 'lock'), tap('Lost device protection', 'pin'), on('Allow this phone to be found', 'pin'), on('Send last location', 'pin'), on('Offline finding', 'pin', 'findset.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph9a847efc7/ios'], google: ['https://support.google.com/android/answer/3265955', 'https://support.google.com/accounts/answer/3265955'], samsung: ['https://www.samsung.com/us/support/answer/ANS10003600'] },
   },
   spying: {
     tile: 'eye mic',
-    iphone: [tap('Privacy & Security', 'lock'), tap('Microphone', 'phone'), say('spying.i1', 'pick|mic|r'), say('spying.i2', 'pick|camera|r'), say('spying.i3', 'pick|pin|r', 'spying.inote')],
-    google: [tap('Security & privacy', 'lock'), tap('Privacy', 'hand'), tap('Permission manager', 'settings'), say('spying.g1', 'art|camera|w|mic|w|pin'), say('spying.g2', 'btn|Don\'t allow')],
+    iphone: [tap('Privacy & Security', 'lock'), tap('Microphone', 'mic'), say('spying.i1', 'pick|mic|r'), say('spying.i2', 'pick|camera|r'), say('spying.i3', 'pick|pin|r', 'spying.inote')],
+    google: [tap('Security & privacy', 'lock'), tap('Privacy', 'hand'), tap('Permission manager', 'lock'), say('spying.g1', 'art|camera|w|mic|w|pin'), say('spying.g2', 'btn|Don\'t allow')],
     samsung: [tap('Apps', 'apps'), say('spying.s1', 'corner|dots'), say('spying.s2', 'art|camera|w|mic|w|pin'), say('spying.s3', 'pick|eye'), say('spying.s4', 'btn|Don\'t allow', 'spying.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph168c4bbd5/ios', 'https://support.apple.com/guide/iphone/iph3dd5f9be/ios'], google: ['https://support.google.com/android/answer/9431959', 'https://support.google.com/android/answer/13530434'], samsung: ['https://www.samsung.com/ae/support/mobile-devices/how-to-manage-the-notifications-and-permissions-of-apps-through-settings-on-a-galaxy-phone', 'https://www.samsung.com/us/support/answer/ANS10001912', 'https://www.samsung.com/us/support/answer/ANS10002544'] },
   },

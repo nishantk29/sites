@@ -68,7 +68,7 @@ export function flow(s, lang) {
   for (let i = 1; i < w.length; i++) {
     const a = w[i - 1], b = w[i];
     name += (a.match(/\[\[/g) || []).length - (a.match(/\]\]/g) || []).length;
-    const tied = !name && !b.includes('[[') && !a.includes(']]') && a.length + b.length < 16 && (/^\p{Nd}+$/u.test(a) || (i === w.length - 1 && /^[\p{L}\p{M}]+[.!?]?$/u.test(b)));
+    const tied = !name && !b.includes('[[') && !a.includes(']]') && a.length + b.length < 16 && (/^\p{Nd}+$/u.test(a) || (i > 2 && i === w.length - 1 && /^[\p{L}\p{M}]+[.!?]?$/u.test(b)));
     out += (tied ? '\u00a0' : ' ') + b;
   }
   return out;

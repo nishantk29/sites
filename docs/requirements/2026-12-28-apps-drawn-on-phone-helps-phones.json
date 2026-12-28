@@ -2,7 +2,7 @@
   "rule": "Apps drawn on Phone Help's phones have their real colours and names",
   "source": "owner ask 2026-12-28",
   "scope": "all",
-  "check": null,
-  "status": "gap",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
   "note": ""
 }

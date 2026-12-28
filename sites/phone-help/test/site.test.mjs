@@ -323,3 +323,11 @@ test('the page is drawn before the search, its largest file, is fetched', () => 
 test('nothing jumps: the page keeps its place until it is drawn', () => {
   assert.match(readFileSync(new URL('site.css', pub), 'utf8'), /@media \(scripting:enabled\)\{main:not\(:has\(> :not\(noscript\)\)\)\{min-height:100svh\}\}/);
 });
+
+test('every app a step opens is drawn with its own icon', async () => {
+  const { appIcon } = await import('../public/js/apps.js'), plain = new Set(['DigiLocker', 'Safety', 'Samsung Browser']);
+  for (const [id, fix] of Object.entries(FIXES)) for (const os of ['iphone', 'samsung', 'google']) for (const step of fix[os] || fix.all || []) {
+    const name = step.on?.[0] === 'home' && step.on[1].app?.[2];
+    if (name) assert.equal(!appIcon(name, os), plain.has(name), `${id}, ${os}: ${name}`);
+  }
+});
