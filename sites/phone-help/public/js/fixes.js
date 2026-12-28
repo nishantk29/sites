@@ -279,7 +279,7 @@ export const GROUPS = {
   see: ['text', 'dark', 'sleep', 'bigger', 'nightlight', 'darkmode', 'magnify', 'readme', 'talking', 'captions', 'rotate', 'wallpaper'],
   calls: ['ring', 'speaker', 'ringtone', 'novideo', 'quiet', 'alarm', 'contact', 'block', 'unknown', 'emergencycall', 'sosinfo'],
   fix: ['frozen', 'slow', 'battery', 'charge', 'hot', 'storage', 'update', 'wet', 'badapp', 'missing', 'clock', 'popups'],
-  net: ['wifi', 'data', 'nosim', 'datause', 'hotspot', 'roaming', 'wificall', 'location', 'map_go', 'map_off'],
+  net: ['wifi', 'data', 'nosim', 'datause', 'hotspot', 'roaming', 'esim', 'wificall', 'location', 'map_go', 'map_off'],
   apps: ['photosave', 'photosdel', 'photosback', 'sendphoto', 'screenshot', 'getapp', 'delapp', 'appupdate', 'download', 'yt_find', 'yt_caps'],
   day: ['torch', 'ear', 'language', 'keyboard', 'dictate', 'qr', 'translate', 'newphone', 'appquiet'],
   wa: ['wa_get', 'wa_call', 'wa_voice', 'wa_photo', 'wa_place', 'wa_block', 'wa_group', 'wa_delete', 'wa_move', 'wa_pin', 'wa_linked', 'wa_stolen'],
@@ -299,10 +299,10 @@ export const TOP = ['ring', 'text', 'battery', 'wifi', 'storage', 'frozen', 'sc_
 const makers = { iphone: 'iOS 27', google: 'Android and Pixel help pages', samsung: 'One UI' };
 for (const ids of Object.values(GROUPS)) ids.forEach((id, i) => {
   const m = MORE[id]; if (!m) return;
-  const { urls, android } = m;
+  const { urls, android, on = '2026-12-25' } = m;
   const steps = m.all ? { all: walk(m.all) } : { iphone: walk(m.iphone), google: walk(m.google || android), samsung: walk(m.samsung || android) };
-  const checked = Array.isArray(urls) ? { official: { on: '2026-12-25', urls } } : Object.fromEntries(Object.entries(urls).map(([k, u]) => [k, { version: makers[k], on: '2026-12-25', urls: u }]));
-  FIXES[id] = { hand: i % 4, end: m.end, only: m.only, ...steps, checked };
+  const checked = Array.isArray(urls) ? { official: { on, urls } } : Object.fromEntries(Object.entries(urls).map(([k, u]) => [k, { version: makers[k], on, urls: u }]));
+  FIXES[id] = { hand: i % 4, end: m.end, only: m.only, also: m.also, ...steps, checked };
 });
 export const ASK = { hand: 1 };
 
@@ -323,6 +323,13 @@ export const COUNTRIES = {
   in: { report: '1930', store: { iphone: 'in' } },
   ae: { report: '999', store: { iphone: 'ae' } },
 };
+// Companies that sell an eSIM for a trip, A to Z. What each says about its data and about sharing it, read on its own help pages on 2026-12-28.
+// All three answer in a chat day and night. No prices, which change, and no favourite; none of them pays for its place.
+export const FIRMS = [
+  { name: 'Airalo', url: 'https://www.airalo.com/', says: ['both', 'share', 'help'] },
+  { name: 'Holafly', url: 'https://esim.holafly.com/', says: ['free', 'some', 'help'] },
+  { name: 'Saily', url: 'https://saily.com/', says: ['both', 'share', 'help'] },
+];
 // Where a free email address is made, on the makers' own pages.
 export const MAIL = [{ name: 'Gmail', maker: 'Google', url: 'https://accounts.google.com/signup' }, { name: 'Yahoo Mail', maker: 'Yahoo', url: 'https://login.yahoo.com/account/create' }];
 // Offered in both countries on the makers' own lists, 2026-12-21. Gemini leads on Android because it comes with many of the phones.
