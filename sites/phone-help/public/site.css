@@ -70,7 +70,7 @@
 :root:lang(zh-Hant){--font:"Phone Help","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif}/* Chinese letters are megabytes, and every phone already has them (on Android it is this same Noto Sans) */
 :root{--font:"Phone Help","Phone Help Arabic",system-ui,sans-serif;--font-display:var(--font);--deep:#10161c;--ground:#94d5fb;--sheet:#fff;--words:#10161c;--soft:#2c4353;--go:#10161c;--on-go:#fff;
   --pen:#10161c;--paper:#fff;--pop:#ffd21f;--shell:#10161c;--mark:#d8261c;--good:#0b7a3b;--gold:#e0a526;--trick:#d8261c;--pale:#eef8ff;--thin:#c3d3de;--step:#0b5cad;--on-step:#fff;
-  --si:#10161c;--sp:#fff;--on:#2b7de9;--off:#c3ccd3;--no:#b3201a;--hit:#fff0ae;--tall:1.2}
+  --si:#10161c;--sp:#fff;--on:#2b7de9;--off:#c3ccd3;--no:#b3201a;--hit:#fff0ae;--tall:1.2;--num:44px;--rail:20px;--ear:48px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#10161c;--sheet:#10161c;--words:#eef6fc;--soft:#b3c5d2;--go:#8fd2fb;--on-go:#10161c;--pen:#8fd2fb;--paper:#1c2c39;--pop:#7a5f08;--shell:#8fd2fb;--mark:#ff5a48;--good:#4fc47a;--gold:#c98a1c;--trick:#4d0f0a;--pale:#17212a;--thin:#3a4a57;--step:#8fd2fb;--on-step:#10161c;--si:#eef3f7;--sp:#18222b;--off:#566673;--no:#ff9c94;--hit:#5c4a14}}
 :root[data-theme="dark"]{--ground:#10161c;--sheet:#10161c;--words:#eef6fc;--soft:#b3c5d2;--go:#8fd2fb;--on-go:#10161c;--pen:#8fd2fb;--paper:#1c2c39;--pop:#7a5f08;--shell:#8fd2fb;--mark:#ff5a48;--good:#4fc47a;--gold:#c98a1c;--trick:#4d0f0a;--pale:#17212a;--thin:#3a4a57;--step:#8fd2fb;--on-step:#10161c;--si:#eef3f7;--sp:#18222b;--off:#566673;--no:#ff9c94;--hit:#5c4a14}
 /* Indian scripts, Thai and Arabic stand taller than Latin letters, so their lines need more room. */
@@ -149,13 +149,13 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .answer{background:var(--sheet);min-height:calc(100svh - var(--bar-h));display:flex;flex-direction:column}
 .answer .top{background:var(--ground);padding-block:var(--s4) var(--s3)}.trail{flex:1;padding-block:var(--s5) var(--s7)}.trail ol{list-style:none;margin:0;padding:0}
 .trail li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--s4);padding-block-end:var(--s5);scroll-margin-top:calc(var(--bar-h) + var(--s4))}
-.trail li:not(:last-child)::before{content:"";position:absolute;inset-block:44px 0;inset-inline-start:20px;width:4px;background:var(--thin)}
+.trail li:not(:last-child)::before{content:"";position:absolute;inset-block:var(--num) 0;inset-inline-start:var(--rail);width:4px;background:var(--thin)}
 .trail .done:not(:last-child)::before{background:var(--step)}
 .num{position:relative;box-sizing:border-box;width:44px;height:44px;border-radius:50%;border:3px solid var(--step);background:var(--sheet);color:var(--step);display:grid;place-items:center;font-size:1.375rem;font-weight:800;line-height:1}.num svg{width:26px;height:26px}
 .done .num,.now .num{background:var(--step);color:var(--on-step)}.tip .num{border-color:var(--mark);color:var(--mark)}.tip:is(.now,.done) .num{background:var(--mark);color:var(--on-step)}
-.trail .words{min-width:0;text-wrap:wrap;min-height:44px;padding-block-start:6px}.trail .say{display:inline;font-size:1.25rem;font-weight:450;line-height:var(--body,1.4);letter-spacing:0;text-wrap:wrap}.trail .now .say{font-size:min(1.375rem,max(6.6vw,1.375rem))}.trail .say b{font-weight:750;white-space:normal}
+.trail .words{min-width:0;text-wrap:wrap;min-height:var(--num);padding-block-start:var(--s2)}.trail .say{display:inline;font-size:1.25rem;font-weight:450;line-height:var(--body,1.4);letter-spacing:0;text-wrap:wrap}.trail .now .say{font-size:min(1.375rem,max(6.6vw,1.375rem))}.trail .say b{font-weight:750;white-space:normal}
 .trail .say a{color:inherit;text-decoration:none}.trail li:not(.now) :is(.quiet,.more){display:none}
-.trail .hear{display:inline-grid;width:48px;height:48px;margin:-14px -8px -14px 0;box-shadow:none;border:0;background:none;color:var(--step);vertical-align:middle}.trail .early{padding-inline-end:48px}.trail .early+.hear{margin-inline-start:-48px}.trail .quiet{margin-block-start:var(--s2)}
+.trail .hear{display:inline-grid;width:48px;height:48px;margin:calc(var(--s3) * -1) calc(var(--s2) * -1) calc(var(--s3) * -1) 0;box-shadow:none;border:0;background:none;color:var(--step);vertical-align:middle}.trail .early{padding-inline-end:var(--ear)}.trail .early+.hear{margin-inline-start:calc(var(--ear) * -1)}.trail .quiet{margin-block-start:var(--s2)}
 .trail .stage{flex:none;height:clamp(240px,40svh,340px);margin-block-start:var(--s3);border-radius:var(--r-button)}.trail .stage[hidden]{display:none}
 .bar{position:sticky;inset-block-end:0;z-index:3;background:var(--sheet);border-block-start:1px solid var(--thin);padding-block:var(--s2) max(var(--s2),env(safe-area-inset-bottom))}.bar .moves{margin-block:0;flex-wrap:wrap}.bar .big{min-height:56px;padding-inline:var(--s4);gap:var(--s2);font-size:min(1.1875rem,max(7vw,1.1875rem))}.answer .bar .moves>.big{min-width:max-content}.bar [data-back]{flex:0 1 auto}
 .which :is(.trail,.bar){display:none}
@@ -225,7 +225,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
   .page .stage{min-height:calc(100svh - var(--bar-h));position:sticky;top:var(--bar-h);height:calc(100svh - var(--bar-h))}
   .read{padding:var(--s6)}
 }
-@media (max-height:600px) and (orientation:portrait){.fix:not(.page) .stage{min-height:168px}.side{gap:var(--s1);padding-block:var(--s1) var(--s2)}.say{font-size:min(1.375rem,max(8vw,1.375rem))}.big,.go,.mic,.find input{min-height:58px}.top{padding-block:var(--s1) 0}.top .wrap{gap:var(--s1)}}
+@media (max-height:600px) and (orientation:portrait){.fix:not(.page) .stage{min-height:168px}.side{gap:var(--s1);padding-block:var(--s1) var(--s2)}.say{font-size:min(1.375rem,max(8vw,1.375rem))}.big,.go,.mic,.find input{min-height:58px}.top{padding-block:var(--s1) var(--s2)}.top .wrap{gap:var(--s1)}}
 @media (max-height:520px) and (orientation:landscape){.top h1{font-size:min(2rem,max(8vw,2rem))}.say{font-size:min(1.375rem,max(8vw,1.375rem))}.side{gap:var(--s2);padding-block:var(--s2)}.big{min-height:52px}}
 /* A long step on a short screen: smaller words before a hidden button. */
 @media (max-height:700px) and (orientation:portrait),(max-height:520px) and (orientation:landscape){.much .say,.much h2,:is(:lang(ml),:lang(ta)) .much .say{font-size:1.1875rem}.much .quiet{font-size:1rem;line-height:1.35}.much{gap:var(--s1)}.much .big{min-height:52px}.much .apps a{min-height:44px}}
