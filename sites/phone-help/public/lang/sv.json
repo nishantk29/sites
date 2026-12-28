@@ -1245,6 +1245,8 @@
  "end.open": "Öppna en AI-app",
  "end.lost": "Jag gav ut en kod eller pengar",
  "ask.ready": "Kopiera det här och klistra in det i appen. Ändra orden så att de passar dig.",
+ "cuts.title": "Genvägar i telefonen",
+ "cuts.count": "{n} genvägar",
  "_phone": {
   "all": {
    "Settings": "Inställningar",
