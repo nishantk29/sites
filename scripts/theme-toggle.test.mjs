@@ -139,7 +139,7 @@ const INSPECT = () => {
   const hsl = (rgb) => { const [r, g, b] = rgb.match(/\d+/g).map((v) => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dl = mx - mn;
     if (!dl) return { h: 0, s: 0, l }; const sat = dl / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / dl) % 6 : mx === g ? (b - r) / dl + 2 : (r - g) / dl + 4; return { h: (h * 60 + 360) % 360, s: sat, l }; };
   for (const n of [...names].sort()) { const v = cs.getPropertyValue(n).trim().toLowerCase(); accents[n] = { value: v, ...hsl(toRgb(v || '#000')) }; }
-  const r = b?.getBoundingClientRect();
+  const r = document.querySelector('dialog.prefs[open]') ? window.__row : b?.getBoundingClientRect();
   const fam = document.querySelector('.f-family-link, .nk-family-link'), help = document.querySelector('.f-header-help, .nk-top__icon-link');
   const order = b ? [fam && (fam.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? 'fam<btn' : (fam ? 'fam>btn' : 'nofam'), help && (b.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING) ? 'btn<help' : 'btn>help'] : [];
   const choices = [...document.querySelectorAll('[data-theme-choice]')];
@@ -243,9 +243,13 @@ async function newCtx(browser, opts) {
 }
 // The way a person does it: open the menu, press Settings, pick one.
 async function openSettings(page) {
+  // Phone Help opens Settings as its own screen: once it is up, its choices are on it and the menu is gone.
+  if (await page.locator('dialog.prefs[open]').count()) return;
   const summary = page.locator('[data-theme-settings] > summary').first();
   if (!await summary.isVisible()) await page.locator('[popovertarget]').first().click();
-  if (!await page.locator('[data-theme-settings]').first().evaluate((e) => e.open)) await summary.click();
+  if (await page.locator('[data-theme-settings]').first().evaluate((e) => e.open)) return;
+  await summary.evaluate((e) => { const { width, height } = e.getBoundingClientRect(); window.__row = { width, height }; }); // the row's size, while it can still be seen
+  await summary.click();
 }
 async function choose(page, value) {
   await openSettings(page);
