@@ -1245,6 +1245,8 @@
  "end.open": "Maak ’n KI-app oop",
  "end.lost": "Ek het ’n kode of geld gegee",
  "ask.ready": "Kopieer dit, en plak dit dan in die app. Verander die woorde sodat dit by jou pas.",
+ "cuts.title": "Kortpaaie op die foon",
+ "cuts.count": "{n} kortpaaie",
  "_phone": {
   "all": {
    "Sounds & Haptics": "Sounds & Haptics",
