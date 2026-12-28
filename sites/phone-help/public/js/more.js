@@ -201,11 +201,18 @@ export const MORE = {
     urls: { iphone: ['https://support.apple.com/en-us/111785', 'https://support.apple.com/en-us/119837', 'https://support.apple.com/guide/iphone/iph45447ca6/ios'], google: ['https://support.google.com/android/answer/9059108'], samsung: ['https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf', 'https://www.samsung.com/us/support/answer/ANS10002918'] },
   },
   roaming: {
-    tile: 'plane bars',
+    tile: 'plane bars', also: 'esim',
     iphone: [say('roaming.i1', 'says|plane|k|cash'), tap('Cellular', 'bars'), tap('Cellular Data Options', 'bars'), on('Data Roaming', 'bars'), say('roaming.i2', 'art|cash|w|stop', 'datause.inote')],
     google: [say('roaming.g1', 'says|plane|k|cash'), tap('Network & internet', 'wifi'), tap('Internet', 'wifi'), say('roaming.g2', 'press|settings|k'), on('Roaming', 'world', 'roaming.gnote')],
     samsung: [say('roaming.s1', 'says|plane|k|cash'), tap('Connections', 'wifi'), tap('Mobile networks', 'bars'), on('Data roaming', 'bars', 'roaming.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph3dd5f213/ios', 'https://support.apple.com/en-us/120000', 'https://support.apple.com/en-in/120000'], google: ['https://support.google.com/fi/answer/9458407?hl=en&ref_topic=6216160'], samsung: ['https://www.samsung.com/uk/support/mobile-devices/how-do-i-turn-international-data-roaming-on-or-off-on-my-samsung-galaxy-device', 'https://www.samsung.com/us/support/answer/ANS10002546'] },
+  },
+  esim: {
+    tile: 'sim plane', end: 'know', also: 'roaming',
+    // India had two of these companies taken out of the app stores, so nothing is offered there. `firms` shows the comparison under its step.
+    all: [say('esim.1', 'yes|sim'), say({ in: 'esim.in', none: '' }, 'says|plane|k|sim'), say({ in: '', none: 'esim.2' }, 'dial|*#06#|EID', 'esim.2note'), say({ in: '', none: 'esim.3' }, 'web|eSIM', { ae: 'esim.ae' }, { firms: true }), say({ in: '', none: 'esim.4' }, 'press|down|b'), say({ in: '', none: 'esim.5' }, 'art|sim|w|bars'), say({ in: '', none: 'esim.6' }, 'art|cash|w|stop')],
+    urls: ['https://support.saily.com/hc/en-us/articles/31092295169948', 'https://support.saily.com/hc/en-us/articles/12822169782812', 'https://esim.holafly.com/faq/about-esims/are-there-esims-with-unlimited-data/', 'https://esim.holafly.com/faq/how-to-use-an-esim/share-internet-hotspot-holafly-esim/', 'https://www.airalo.com/m/resources/unlimited-data-plans-fair-use-policy', 'https://tdra.gov.ae/en/faqs', 'https://dot.gov.in/noc-reselling-international-sim-cards'],
+    on: '2026-12-28',
   },
   wificall: {
     tile: 'wifi phone',

@@ -37,11 +37,13 @@ export const thai = (text) => text.replace(GLUE, (w) => JOINED[w]).replace(/(^|\
 const WJ = '\u2060', SMALL = /(?:ကို|မှာ|မှ|တွင်|နဲ့|နှင့်|ဖို့|လို့|ရင်|ပြီး|တဲ့|သော|များ|တွေ|သည့်|သို့|ဆီ|တိုင်း|အတွက်)$/;
 // Browsers also break loan words before the letter that closes a syllable: အ|က်|ပ်, an app. That is always wrong, so every text gets this.
 export const closed = (text) => text.replace(/([\u1000-\u1038\u103a-\u109f])(?=[\u1000-\u1021]\u1037?\u103a)/g, `$1${WJ}`);
+// Of these letters, stacked in the word for a company, browsers cut the stack itself when a joiner follows, so that word gets none inside.
+const STACK = /(ကုမ္ပ)\u2060(?=ဏီ)/g;
 export const burmese = (text) => closed(text.replaceAll(WJ, '').replace(/[\u1000-\u109f]+/g, (run) => {
   const bits = run.replace(/[\u1000-\u102a\u103f](?!\u1037?\u103a|\u1039)/g, (c, i) => (i && run[i - 1] !== '\u1039' ? ' ' : '') + c).split(' '), groups = [[]]; // bits: syllables
   bits.forEach((b, i) => { groups.at(-1).push(b); if (i > 0 && i < bits.length - 2 && groups.at(-1).length > 1 && SMALL.test(groups.at(-1).join(''))) groups.push([]); });
   return groups.map((g) => (g.length < 8 ? g.join(WJ) : [g.slice(0, 2).join(WJ), ...g.slice(2, -3), g.slice(-3).join(WJ)].join(''))).join('');
-}).replace(/(\]\]|[\w)]) (?=(?:ကို|က|မှာ|ထဲ|နဲ့)(?:[ ။၊\u2060]|$))/g, '$1\u00a0').replace(/ (?=[\u1000-\u109f]{1,4}$)/, '\u00a0')); // nothing tiny left for the last line
+}).replace(/(\]\]|[\w)]) (?=(?:ကို|က|မှာ|ထဲ|နဲ့)(?:[ ။၊\u2060]|$))/g, '$1\u00a0').replace(/ (?=[\u1000-\u109f]{1,4}$)/, '\u00a0')).replace(STACK, '$1'); // nothing tiny left for the last line
 
 // Khmer has no spaces between words either. Browsers find most of them, but split these. A space here marks a place where a line may break.
 const KHMER = 'អេមីរ៉ាត|អារ៉ាប់រួម|នរណា|ជំហាន|ស៊ីម|នីមួយ|ព្រីភ្លើង|និយាយ|អាលែហ្ស៊ី|រំញ័រ|ប៊្លូធូស|កំណែ|ហតស្ប៉ត|កោង|បកប្រែ|មុខងារ|ឌូបៃ|អាប៊ូដាប៊ី|ការងារ|ឯកសារ|អនឡាញ|គេហទំព័រ|ទំព័រ|របៀប|ល្ងាច|ចម្លើយ|ខ្មែរ|ក្រុមហ៊ុន|ជជែក|កែលម្អ|កម្មវិធី|ធៀបការ|ឧក្រិដ្ឋកម្ម|ប៉ុស្តិ៍ប៉ូលិស|ពាក្យសម្ងាត់|ទូរសព្ទ|អត្តសញ្ញាណប័ណ្ណ|រុករក|មីក្រូហ្វូន|ប្រតិបត្តិការ|អ៊ីនធឺណិត|អាច យក|អាច បកប្រែ|មក រក|អូស រូប|គេ បិទ|ការងារ ងាយ|ខ្មែរ ងាយ|ល្ងាច ងាយ|មិន ហ៊ាន|សន្ទនា ពិត|អក្សរ ស លើ|អនឡាញ នេះ|ពាក្យ បណ្ដឹង|សម្រាប់ ឯកសារ|លេខ ទូរសព្ទ|អាច បង្កើត|ចង់ បើក|មនុស្ស ពិតៗ|ចែករំលែក|លើក ដំបូង'
@@ -68,7 +70,7 @@ export function flow(s, lang) {
   for (let i = 1; i < w.length; i++) {
     const a = w[i - 1], b = w[i];
     name += (a.match(/\[\[/g) || []).length - (a.match(/\]\]/g) || []).length;
-    const tied = !name && !b.includes('[[') && !a.includes(']]') && a.length + b.length < 16 && (/^\p{Nd}+$/u.test(a) || (i > 2 && i === w.length - 1 && /^[\p{L}\p{M}]+[.!?]?$/u.test(b)));
+    const tied = !name && !b.includes('[[') && !a.includes(']]') && a.length + b.length < 16 && (/^\p{Nd}+$/u.test(a) || (i > 2 && i === w.length - 1 && /^[\p{L}\p{M}]+[.!?।۔؟]?$/u.test(b)));
     out += (tied ? '\u00a0' : ' ') + b;
   }
   return out;

@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { FIXES, TIPS, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL, fits, stepsFor } from '../public/js/fixes.js';
+import { FIXES, FIRMS, TIPS, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL, fits, stepsFor } from '../public/js/fixes.js';
 import { TILES, tile, reach, TALL, WIDE, FLOOR } from '../public/js/tiles.js';
 import { PLACES, countryOf } from '../public/js/countries.js';
 import { SCAM, NETS, WITHOUT } from '../public/js/local.js';
@@ -10,7 +10,7 @@ import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
 import { ICONS, joined, text, wide } from '../public/js/draw.js';
 import { phrases, thai, particle } from '../public/js/phrases.js';
-import { HIDDEN, SCRIPTS, clean, latin, setConcepts, urgent } from '../public/js/search.js';
+import { HIDDEN, NAMED, RISKY, SCRIPTS, byName, clean, decide, loadIndex, rank, latin, setConcepts, urgent } from '../public/js/search.js';
 import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
 
 const pub = new URL('../public/', import.meta.url);
@@ -47,12 +47,33 @@ test('every step has its sentence, and every phone word that has a picture has a
 
 test('every answer is in one subject, in the search, and has a picture', () => {
   assert.deepEqual(Object.values(GROUPS).flat().sort(), Object.keys(FIXES).sort());
-  for (const s of ['latn', ...Object.keys(SCRIPTS), ...langs.filter((l) => l.own).map((l) => l.code)]) assert.deepEqual(json(`data/search-${s}.json`).names.filter((n) => !HIDDEN.includes(n)).sort(), Object.keys(FIXES).sort(), s);
+  for (const s of ['latn', ...Object.keys(SCRIPTS), ...langs.filter((l) => l.own).map((l) => l.code)]) assert.deepEqual(json(`data/search-${s}.json`).names.filter((n) => !HIDDEN.includes(n)).sort(), Object.keys(FIXES).filter((id) => !NAMED[id]).sort(), s);
   for (const id of TOP) assert.ok(FIXES[id], id);
   for (const id of Object.keys(MORE)) assert.match(tile(id, '#fff'), /<path|<g/, id);
   for (const g of Object.keys(GROUPS)) { assert.ok(en[`group.${g}`], g); assert.match(tile(g), /<path/, g); }
   assert.match(tile('ask'), /<path/);
   for (const id of Object.keys(TILES)) assert.ok(FIXES[id] || GROUPS[id] || id === 'ask', id);
+});
+
+test('an answer found by its name comes first in any script, and never hides a warning or a call for help', () => {
+  setConcepts(json('data/concepts.json')); const index = ['latn', ...Object.keys(SCRIPTS)].reduce((into, s) => loadIndex(json(`data/search-${s}.json`), into), undefined);
+  const top = (q) => decide(index, q, undefined, byName(rank(index, q), q));
+  for (const q of ['esim', 'e-SIM for my trip', 'is Saily any good', 'holafly', 'Airalo or Saily', 'eSIM في السفر', 'विदेश में ई-सिम', '여행 이심', 'есим за границей', 'ഇ-സിം', 'ای‌سیم برای سفر', 'என் இ-சிம்']) assert.equal(top(q).intents?.[0] || top(q).intent, 'esim', q);
+  for (const q of ['my sim card is broken', 'simple phone', 'मेरी खोई सिम', 'eşim telefonu düşürdü', 'minha rede e sim o wifi', 'esimene telefon', 'моя и мое сим карта', '이 심 카드']) assert.ok(!(top(q).intents || [top(q).intent]).includes('esim'), q);
+  assert.equal(top('my husband fell and is not breathing, esim').kind, 'danger');
+  assert.ok(top('a man called and asks for the code of my esim').intents.some((id) => RISKY.includes(id)));
+});
+
+test('the eSIM answer names no company in India, says who may sell in the UAE, and says elsewhere that nobody pays to be named', () => {
+  const shown = (c) => stepsFor('esim', 'iphone', c);
+  assert.ok(!shown('in').some((s) => s.firms) && shown('in').some((s) => s.say === 'esim.in'));
+  assert.ok(shown('ae').some((s) => s.firms && s.note === 'esim.ae'));
+  assert.ok(shown('fr').some((s) => s.firms) && !shown('fr').some((s) => s.note === 'esim.ae' || s.say === 'esim.in'));
+  assert.deepEqual(FIRMS.map((f) => f.name), FIRMS.map((f) => f.name).sort());
+  for (const f of FIRMS) { assert.equal(new URL(f.url).search, '', 'a plain address, not one that earns money'); for (const k of f.says) assert.ok(en[`esim.${k}`]); }
+  assert.doesNotMatch(Object.entries(en).filter(([k]) => k.startsWith('esim.')).map(([, v]) => v).join(' '), /best|cheap|\$|€|£/i);
+  assert.equal(FIXES.roaming.also, 'esim');
+  assert.match(readFileSync(new URL('js/app.js', pub), 'utf8'), /dir="ltr"/, 'a code such as *#06# keeps its order in Arabic');
 });
 
 test('a subject and an answer never share an address', () => {
@@ -67,7 +88,7 @@ test('every moving picture can be drawn', () => {
 });
 
 test('each answer says when and where it was checked, on the official pages', () => {
-  const official = /(^|\.)(apple\.com|google\.com|samsung\.com|gov\.in|nic\.in|gov\.ae|org\.in|u\.ae|uaepass\.ae|ubf\.ae|whatsapp\.com|facebook\.com|instagram\.com|openai\.com|claude\.com|microsoft\.com|yahoo\.com|ncsc\.gov\.uk|csa\.gov\.sg)$/;
+  const official = /(^|\.)(apple\.com|google\.com|samsung\.com|gov\.in|nic\.in|gov\.ae|org\.in|u\.ae|uaepass\.ae|ubf\.ae|whatsapp\.com|facebook\.com|instagram\.com|openai\.com|claude\.com|microsoft\.com|yahoo\.com|saily\.com|holafly\.com|airalo\.com|ncsc\.gov\.uk|csa\.gov\.sg)$/;
   for (const [id, f] of Object.entries(FIXES)) for (const c of Object.values(f.checked)) { assert.match(c.on, /^2026-/, id); for (const u of c.urls) assert.match(new URL(u).hostname, official, u); }
 });
 

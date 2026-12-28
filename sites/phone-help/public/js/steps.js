@@ -16,7 +16,7 @@ export const on = (w, ic, note) => ({ kind: 'on', w, ic, note });
 export const off = (w, ic, note) => ({ kind: 'off', w, ic, note });
 export const open = (w, note) => ({ kind: 'open', w, note }); // start an app from the front of the phone
 export const press = (w, scene, note) => ({ kind: 'press', w, scene, note }); // a button with this word on it
-export const say = (key, scene, note) => ({ kind: 'say', key, scene, note }); // anything else, in its own words
+export const say = (key, scene, note, more) => ({ kind: 'say', key, scene, note, more }); // anything else, in its own words
 
 // Apps with their real look are in apps.js. These have a plain tile: no true picture of them yet.
 const LOOKS = [[/safety/i, 'health', '#e3342f'], [/browser/i, 'world', '#2b7de9'], [/digi/i, 'papers', '#6a45d8'], [/smart switch/i, 'swap', '#2b7de9']];
@@ -28,7 +28,7 @@ export function walk(steps) {
   const pageOf = (s) => (s.kind === 'tap' ? list(title, rowOf([s.w, s.ic], deep), deep ? 1 : 2) : page(title, ...(deep ? [null, flip(s.w, s.ic, s.kind === 'off')] : [flip(s.w, s.ic, s.kind === 'off'), null, null])));
   steps.forEach((s, i) => {
     const next = steps[i + 1], more = next && ['tap', 'on', 'off'].includes(next.kind), note = s.note;
-    if (s.kind === 'say') { out.push({ say: s.key, note, ...picture(s.scene) }); return; }
+    if (s.kind === 'say') { out.push({ say: s.key, note, ...s.more, ...picture(s.scene) }); return; }
     if (s.kind === 'press') { out.push({ say: 'do.tap', w: s.w, note, ...picture(s.scene) }); return; }
     if (s.kind === 'open') {
       title = s.w; deep = 0;

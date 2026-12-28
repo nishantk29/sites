@@ -56,6 +56,15 @@ Each added language has its own search file, so adding one never changes how the
 
 Check the steps on the maker's help page first, then add it to `more.js` with the page. Give it a place in `GROUPS`, a name, `ask.q.<id>`, a `tile` (one or two drawings) and example questions in `search/phrases.json`, then run `npm run train`. Never add a step that erases the phone.
 
+An answer whose name is the same word everywhere can be found by that word alone: put it in `NAMED` in `search.js`, and it needs no training.
+
+## Internet abroad with an eSIM
+
+`esim` in `more.js`, and the companies in `FIRMS` in `fixes.js`: Airalo, Holafly and Saily, A to Z, each from its own help pages, read 2026-12-28. No prices, no favourite, and plain addresses that earn nothing. Read those pages again now and then, because plans change.
+
+- India: a seller of foreign SIMs needs a permit from the Department of Telecommunications (dot.gov.in). In January 2024 the Economic Times and MediaNama reported that Airalo and Holafly were taken out of the app stores there on its order; no later report says they are back. So no company is named to buy from, and the answer never shows a way round it.
+- UAE: only licensed companies and their agents may sell SIMs (tdra.gov.ae). The comparison is shown with that rule above it.
+
 ## Countries
 
 - `public/js/countries.js`: every country and territory where people live, with its place, emergency number and the site's languages spoken there, and the clock settings used to guess it. `public/js/world.json`: the shapes on the globe.

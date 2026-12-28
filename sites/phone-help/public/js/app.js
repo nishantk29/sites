@@ -1,4 +1,4 @@
-import { FIXES, TIPS, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL, fits, stepsFor } from './fixes.js';
+import { FIRMS, FIXES, TIPS, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL, fits, stepsFor } from './fixes.js';
 import { play } from './player.js';
 import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
@@ -81,7 +81,7 @@ function mend() {
 const NAME = /\[\[(.+?)\]\](을\(를\)|은\(는\)|이\(가\)|\(이\)라고|\(으\)로)?/g; // in Korean, with the particle after it
 // The picture stays on the line of the first word.
 const withIcon = (name, html) => (name ? html.replace(/^[^ \u200b]*/, (first) => `<span class="keep">${ico(name)}${first}</span>`) : html);
-const rich = (s, g) => head(s).replace(NAME, (_, w, both) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length * (/[가-힣]/.test(v) ? 1.6 : 1) + (WORD_ICONS[raw] ? 2 : 0) > 16 ? 'long' : ''}"><bdi>${withIcon(WORD_ICONS[raw], /[\u3040-\u9fff]/.test(v) ? phrases(esc(v), lang) : kept(esc(v)))}</bdi></b>${g.doubt(raw) ? ` <span class="en" lang="en"><bdi>(${w})</bdi></span>` : ''}${particle(v, both)}`; });
+const rich = (s, g) => head(s).replace(NAME, (_, w, both) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length * (/[가-힣]/.test(v) ? 1.6 : 1) + (WORD_ICONS[raw] ? 2 : 0) > 16 ? 'long' : ''}"><bdi${/\p{L}/u.test(v) ? '' : ' dir="ltr"'}>${withIcon(WORD_ICONS[raw], /[\u3040-\u9fff]/.test(v) ? phrases(esc(v), lang) : kept(esc(v)))}</bdi></b>${g.doubt(raw) ? ` <span class="en" lang="en"><bdi>(${w})</bdi></span>` : ''}${particle(v, both)}`; });
 const spoken = (s, g) => s.replaceAll('\u2060', '').replace(NAME, (_, w, both) => g.say(w) + (g.doubt(w) ? ` (${w})` : '') + particle(g.say(w), both));
 
 // --- Reading aloud ------------------------------------------------------------------------------------------------------------
@@ -185,7 +185,7 @@ async function answer(text, final) {
   if (seek.normalise(text).length < 3) { box.innerHTML = walls(); main.classList.remove('found'); return; }
   if (COYG.test(seek.normalise(text))) { egg(box); return; }
   await loadSearch(text);
-  const all = final ? await scores(text) : seek.rank(index, text), ranked = all.filter((x) => suits(x.intent));
+  const all = final ? await scores(text) : seek.rank(index, text), ranked = seek.byName(all.filter((x) => suits(x.intent)), text);
   if (mine !== turn || !box.isConnected) return; // they typed on, or left, while it was thinking
   // What they ask for is only for another country: say so, offer to change, and still show what fits here.
   const best = all.find((x) => x.intent !== 'danger'), far = best && best.score >= 0.5 && !suits(best.intent) ? `<div class="abroad wrap"><h2>${head(t(`${best.intent}.name`))}</h2>${abroad(best.intent, 'big plain')}</div>` : '';
@@ -222,6 +222,8 @@ const kinds = () => `<div class="kinds">${known ? `<button class="quiet" type="b
 // What comes after the last step: did it work, did you already tell someone, or simply well done.
 const go = (to, key, plain = '', mark = '', extra = '') => `<button class="big ${plain}" type="button" data-go="${to}" ${extra}>${mark}${esc(t(key))}</button>`;
 const mailLinks = () => `<div class="group"><h2>${head(t('mail.make'))}</h2><ul class="apps">${MAIL.map((a) => `<li><a rel="noopener" href="${a.url}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul></div>`;
+// Companies side by side under a step: what each one says, and that none of them pays to be here.
+const firms = () => `<div class="firms"><dl>${FIRMS.map((f) => `<div><dt><a rel="noopener" href="${f.url}"><bdi>${f.name}</bdi></a></dt><dd>${prose(f.says.map((k) => t(`esim.${k}`)).join(/[。]$/.test(t('esim.help')) ? '' : ' '))}</dd></div>`).join('')}</dl><p>${prose(t('esim.paid'))}</p></div>`;
 // Ready words for an AI app. The question goes along to the page with the apps.
 const readyAsk = (id) => `<p class="bubble" dir="auto">${esc(t(`${id}.ask`))}</p>`;
 const LAST = {
@@ -242,10 +244,10 @@ function fix(id, n) {
   if (doing?.id === id && doing.kind === kind && doing.lang === lang && main.contains(doing.box)) { doing.go(n); return; }
   let count = 0;
   let then = false; // of two taps in a row the second begins with "Then", so the steps read as one piece
-  const lines = all.map((step, i) => ({ step, mark: TIPS.has(step.say) ? '!' : (count += 1), say: told1(step, then = !then && step.say === 'do.tap' && all[i - 1]?.say === 'do.tap'), note: step.note ? t(step.note) : '' })), ending = lines.length + 1;
+  const lines = all.map((step, i) => ({ step, mark: TIPS.has(step.say) ? '!' : (count += 1), say: told1(step, then = !then && step.say === 'do.tap' && all[i - 1]?.say === 'do.tap'), note: step.note ? t(step.note) : '', more: step.firms ? firms() : '' })), ending = lines.length + 1;
   lines.push({ mark: YES, say: t(f.told || last.say), note: '' });
   main.innerHTML = `<div class="answer${GROUPS.scams.includes(id) ? ' trick' : ''}${!known && !(f.all && !f.kinds) ? ' which' : ''}"><div class="top topic"><div class="wrap"><h1>${head(t(`${id}.name`))}</h1>${suits(id) ? '' : `<div class="abroad">${abroad(id, 'link')}</div>`}${f.all && !f.kinds ? '' : kinds()}</div></div>
-    <div class="trail wrap"><ol role="list">${lines.map((l, i) => `<li${l.mark === '!' ? ' class="tip"' : ''}><span class="num" aria-hidden="true">${l.mark}</span><div class="words"><h2 class="say"><a href="#${id}-${i + 1}" data-step="${i + 1}">${rich(l.say, g)}</a></h2>${l.note ? `<p class="quiet">${rich(l.note, g)}</p>` : ''}${i + 1 === ending && last.more ? `<div class="more">${last.more(id)}</div>` : ''}</div></li>`).join('')}</ol><div class="stage"></div></div>
+    <div class="trail wrap"><ol role="list">${lines.map((l, i) => `<li${l.mark === '!' ? ' class="tip"' : ''}><span class="num" aria-hidden="true">${l.mark}</span><div class="words"><h2 class="say"><a href="#${id}-${i + 1}" data-step="${i + 1}">${rich(l.say, g)}</a></h2>${l.note ? `<p class="quiet">${rich(l.note, g)}</p>` : ''}${l.more ? `<div class="more">${l.more}</div>` : ''}${i + 1 === ending && (last.more || f.also) ? `<div class="more">${last.more?.(id) || ''}${f.also ? `<a class="link" href="#${f.also}">${esc(t(`${f.also}.name`))}</a>` : ''}</div>` : ''}</div></li>`).join('')}</ol><div class="stage"></div></div>
     <div class="bar"><div class="wrap moves"></div></div></div>`;
   const box = main.querySelector('.answer'), rows = [...box.querySelectorAll('.trail li')], stage = box.querySelector('.stage'), bar = box.querySelector('.moves');
   const ear = document.createElement('button'); ear.type = 'button'; ear.className = 'hear act'; ear.setAttribute('aria-label', t('step.hear')); ear.innerHTML = ico('sound', 26);
