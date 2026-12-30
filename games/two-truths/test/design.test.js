@@ -116,14 +116,14 @@ test('contrast: text 4.5:1 and outlines 3:1 in light and dark, computed from the
   }
 });
 
-test('44px taps, a 3px ink focus ring, and 52px primary', () => {
+test('48px taps, a 3px ink focus ring, and 52px primary', () => {
   assert.match(css, /:focus-visible\{outline:3px solid var\(--f-ink\);outline-offset:3px\}/);
   assert.match(css, /\.choice,\.chip\{[^}]*min-height:var\(--f-tap\)/);
   assert.match(css, /\.field\{[^}]*min-height:var\(--f-btn-h\)/);
   const kit = read('public/family.css');
-  assert.match(kit, /--f-tap:44px/);
+  assert.match(kit, /--f-tap:48px/);
   assert.match(kit, /--f-btn-h:52px/);
-  assert.match(kit, /--f-btn-h-sm:44px/);
+  assert.match(kit, /--f-btn-h-sm:48px/);
   assert.doesNotMatch(css, /--f-(tap|btn-h|btn-h-sm):/);
 });
 

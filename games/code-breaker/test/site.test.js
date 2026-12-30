@@ -91,10 +91,10 @@ test('motion only moves transform and opacity, and reduced motion turns it off',
   assert.ok(!/setTimeout\(/.test(app), 'no screen waits on an animation');
 });
 
-test('phone first: 44px tap targets everywhere, 52px primary, one primary per screen', () => {
+test('phone first: 48px tap targets everywhere, 52px primary, one primary per screen', () => {
   const fam = read('public/family.css');
   assert.match(fam, /--f-btn-h:52px/);
-  assert.match(fam, /--f-tap:44px/);
+  assert.match(fam, /--f-tap:48px/);
   assert.match(css, /\.ro-car\{[^}]*min-height:72px/); // seven cars and six 4px gaps in 328px leave 44px each
   assert.match(css, /\.ro-actions \.f-btn\{min-height:52px\}/);
   assert.match(css, /\.ro-levels \.f-btn\{[^}]*min-height:56px/);

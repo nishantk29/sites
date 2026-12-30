@@ -87,8 +87,8 @@ test('headings are Rubik 900, tight', () => {
   assert.match(css, /\.ro-title\{[^}]*font-weight:900/);
 });
 
-test('every control is at least 44px: header buttons and links, slots, pegs, levels, tray buttons', () => {
-  assert.match(read('public/family.css'), /--f-btn-h-sm:44px/);
+test('every control is at least 48px: header buttons and links, slots, pegs, levels, tray buttons', () => {
+  assert.match(read('public/family.css'), /--f-btn-h-sm:48px/);
   assert.match(read('public/family.css'), /\.f-header a,\.f-header button\{min-height:var\(--f-tap\);min-width:var\(--f-tap\)/);
   assert.match(read('public/index.html'), /<header class="f-header f-header--game"[\s\S]*class="f-header-help"/);
   assert.match(read('public/family.css'), /\.f-skip\{/);
