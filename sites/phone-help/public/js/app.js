@@ -185,7 +185,6 @@ let regions = {};
 const region = (c, l = lang) => { const own = c in COUNTRIES && (l === lang ? words[`place.${c}`] : english[`place.${c}`]); if (own) return own; try { return (regions[l] ||= new Intl.DisplayNames([l, 'en'], { type: 'region', style: 'short' })).of(c.toUpperCase()); } catch { return c.toUpperCase(); } };
 const placeName = () => `${L().name}${country ? ` · ${region(country)}` : ''}`;
 function home() {
-  const can = window.SpeechRecognition || window.webkitSpeechRecognition;
   main.innerHTML = `<div class="top"><div class="wrap"><div class="ways"><button class="place" type="button" data-go="place">${GLOBE}<span>${esc(placeName())}</span></button><button class="simple" type="button" data-simple-switch aria-pressed="${simple()}"><span class="track" aria-hidden="true"></span><span>${esc(t('simple.mode'))}</span></button></div>
     <h1>${head(t('search.label'))}</h1>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
@@ -202,13 +201,9 @@ function home() {
   q.addEventListener('input', () => { vis(); clearTimeout(timer); timer = setTimeout(() => answer(q.value, false), 350); });
   clear.addEventListener('click', () => { q.value = ''; vis(); answer('', false); q.focus(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); q.blur(); answer(q.value, true); });
-  mic.addEventListener('click', () => {
-    if (!can) { say(mic, t('search.novoice')); q.focus(); return; }
-    const r = new can(); r.lang = L().voice; r.interimResults = true; mic.classList.add('on'); say(mic, t('search.listening'));
-    r.onresult = (e) => { q.value = [...e.results].map((x) => x[0].transcript).join(' '); if (e.results[e.results.length - 1].isFinal) { vis(); main.querySelector('.told')?.remove(); answer(q.value, true); } };
-    r.onerror = () => { say(mic, t('search.novoice')); }; r.onend = () => mic.classList.remove('on');
-    try { r.start(); } catch { mic.classList.remove('on'); }
-  });
+  // Speaking lives in speak.js, asked for once the page is drawn, so that it is there before the first tap.
+  const mouth = import('./speak.js').then((m) => { m.quiet(); return m.speaking({ mic, q, lang, voice: L().voice, t, say: (text) => { say(mic, text); return main.querySelector('.told'); }, done: (text) => { q.value = text; vis(); main.querySelector('.told')?.remove(); answer(text, true); } }); });
+  mouth.then((tap) => mic.addEventListener('click', tap)).catch(() => mic.addEventListener('click', () => { say(mic, t('search.novoice')); q.focus(); }));
   loadSearch().catch(() => { /* offline: tried again when they ask */ });
 }
 // Latin letters first, then the writing of the visitor's language or of the question, each fetched once. A language marked "own" in

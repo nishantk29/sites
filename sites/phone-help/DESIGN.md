@@ -59,3 +59,4 @@ Shortcuts are the same phone and the same hands, each drawn whole so it is clear
 - The page draws first and fetches the search after. While someone types, the question moves to the top, so that the first answer shows above the phone's keyboard.
 - Buttons and the search box have the family's one corner (`--r-button`).
 - Simple mode (owner, 2026-12-30) is off until someone turns it on, and one tap either way: a switch at the top of the front page and a row in Settings. It makes everything bigger, writes words beside the picture buttons, rests the pictures until asked, and holds the subjects behind "Show more". Remembered on the device (`localStorage.simple`).
+- The listening pack is offered under the search box, never in a window over the page, and only after the phone's own listening has failed. The sentence says the size; the button only says Download.

@@ -23,7 +23,8 @@ const holes = (s) => (s.match(/\{\w+\}|\[\[.+?\]\]/g) || []).sort();
 test('every language has every sentence, with the same blanks and the same phone words', () => {
   for (const { code } of langs) {
     const own = json(`lang/${code}.json`);
-    for (const key of Object.keys(en).filter((k) => !k.startsWith('_') && !k.startsWith('cuts.'))) {
+    // The words of the listening packs differ by language: voice.test.mjs.
+    for (const key of Object.keys(en).filter((k) => !k.startsWith('_') && !k.startsWith('cuts.') && !k.startsWith('spoken.'))) {
       assert.ok(own[key]?.trim(), `${code} has no ${key}`);
       assert.deepEqual(holes(own[key]), holes(en[key]), `${code} ${key} has different blanks`);
     }
