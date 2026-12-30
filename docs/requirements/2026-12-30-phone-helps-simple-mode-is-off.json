@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help's simple mode is off until chosen and easy to switch from the front page and from Settings",
+  "source": "owner ask 2026-12-30",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
