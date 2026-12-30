@@ -29,7 +29,7 @@ test('the page lists every site once, in file order, with only the shared script
   assert.deepEqual(links, sites.map((s) => `https://${s.address ?? s.host}.hatethespurs.com/`));
   assert.deepEqual(sections().map((m) => m[1]), sites.map((s) => s.host));
   // Besides the light/dark script and the footer egg: pick.js, and the small loader that fetches the 3D scene.
-  assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>|<script type="module" src="\/ds\/js\/egg\.js"><\/script>|<script src="\/pick\.js" defer><\/script>|<script type="module" src="\/stage\.js"><\/script>/g, ''), /<script/);
+  assert.doesNotMatch(html.replace(/<!-- nk-theme[\s\S]*?<!-- \/nk-theme -->|<script>\(function\(\)\{var d=document[\s\S]*?<\/script>|<script type="module" src="\/ds\/js\/egg\.js"><\/script>|<script type="module" src="\/ds\/js\/lines\.js"><\/script>|<script src="\/pick\.js" defer><\/script>|<script type="module" src="\/stage\.js"><\/script>/g, ''), /<script/);
   assert.equal((html.match(/<h1/g) || []).length, 1);
 });
 

@@ -21,6 +21,7 @@ for (const dir of JSON.parse(await readFile(path.join(ds, 'package.json'), 'utf8
 // The hidden 'coyg' egg (the shared footer loads /ds/js/egg.js). Copied at build time, never pasted into the source tree.
 await mkdir(path.join(out, 'ds', 'js'), { recursive: true });
 await cp(path.resolve(root, '../../packages/game-kit/egg.js'), path.join(out, 'ds', 'js', 'egg.js'));
+await cp(path.resolve(root, '../../packages/nk-design-system/js/lines.js'), path.join(out, 'ds', 'js', 'lines.js'));
 
 const result = await build({
   absWorkingDir: root,

@@ -3,7 +3,7 @@
 //   then the page comes from that one. A finished build takes over at once and never reloads an open window.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of public/ (scripts/sw-version.mjs), so it changes whenever a file does.
-const VERSION = 'e0751d0ca8';
+const VERSION = 'a0b4fd28c2';
 const PREFIX = 'mafia-night-';
 const CACHE = PREFIX + VERSION;
 

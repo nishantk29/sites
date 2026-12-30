@@ -35,22 +35,6 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',later)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-theme-choice],[data-text-choice]');if(!b)return;
 if(b.hasAttribute('data-text-choice')){var z=okz(b.getAttribute('data-text-choice'));size(z);keep('text',z);sync();return}
 var n=ok(b.getAttribute('data-theme-choice'));if(n){d.setAttribute('data-theme',n);save(n)}else forget();sync()});
-})();
-(function(){var S='p,li,dd,dt,figcaption,summary,blockquote,legend,caption,h1,h2,h3,h4',done=[],seen=0,t;
-function top(n,i){var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var c=r.getClientRects()[0];return c&&c.top+c.height/2}
-function join(el){var w=document.createTreeWalker(el,4),a=[],n,i,j,after,low,high;while(n=w.nextNode())a.push(n);
-for(j=a.length-1;j>=0;j--){n=a[j];for(i=n.data.length-1;i>=0;i--){if(!/[ \n\t\r]/.test(n.data[i])){after=[n,i];continue}if(!after)continue;
-var k=i;while(k>=0&&/[ \n\t\r]/.test(n.data[k]))k--;if(k<0)return;
-if(/pre|nowrap/.test(getComputedStyle(n.parentNode).whiteSpace))return;
-low=top(after[0],after[1]);high=top(n,k);
-if(low&&high&&low-high>8){done.push([n,n.data]);n.data=n.data.slice(0,k+1)+'\u00a0'+n.data.slice(i+1)}return}}}
-function run(){var w=innerWidth,i;if(w!==seen){seen=w;for(i=done.length;i--;)done[i][0].data=done[i][1];done=[]}
-var a=document.querySelectorAll(S);for(i=0;i<a.length;i++)if(!a[i].querySelector(S+',div,ul,ol,table,br')&&!a[i].isContentEditable)join(a[i]);
-if(o)o.takeRecords()}
-function soon(){clearTimeout(t);t=setTimeout(run,60)}var o;
-document.addEventListener('DOMContentLoaded',function(){run();if(document.fonts)document.fonts.ready.then(soon);
-o=new MutationObserver(soon);o.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','open','class']})});
-addEventListener('load',soon);addEventListener('resize',soon);document.addEventListener('toggle',soon,true);
 })();</script><!-- /nk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manchester City: the history, from Maine Road</title>
@@ -120,6 +104,6 @@ addEventListener('load',soon);addEventListener('resize',soon);document.addEventL
 <section class="band band--next"><div class="wrap-in"><h2>One League Cup ahead</h2><p>Only Liverpool have won the League Cup more often than City.</p><a class="nk-btn nk-btn--primary" href="/liverpool/">The Liverpool story</a></div></section>
 <section class="sources wrap-in"><h2>Sources</h2><ul><li><a href="https://www.mancity.com/club/manchester-city-history" rel="noopener">Manchester City: honours and history</a></li><li><a href="https://www.premierleague.com/en/news/4592046/what-is-the-history-behind-every-premier-league-clubs-name2" rel="noopener">Premier League: the history of each club’s name</a></li><li><a href="https://www.mancity.com/news/first-team/first-team-news/2019/april/city-fa-cup-first-win-1904" rel="noopener">Manchester City: the 1904 FA Cup</a></li><li><a href="https://www.mancity.com/features/1934" rel="noopener">Manchester City: the record crowd of 1934</a></li><li><a href="https://en.wikipedia.org/wiki/History_of_Manchester_City_F.C." rel="noopener">Wikipedia: history of Manchester City</a></li><li><a href="https://nationalfootballmuseum.com/stories/fa-cup-trautmann" rel="noopener">National Football Museum: Trautmann’s final</a></li><li><a href="https://www.mancity.com/club/honours/team" rel="noopener">Manchester City: team honours</a></li><li><a href="https://www.mancity.com/news/first-team/first-team-news/2016/february/city-at-wembley-7-famous-wins-1999-play-off-final" rel="noopener">Manchester City: the 1999 play-off final</a></li><li><a href="https://www.theguardian.com/football/2019/may/29/paul-dickov-manchester-city-1999-play-off-final-gillingham" rel="noopener">The Guardian: Dickov and the 1999 play-off</a></li><li><a href="https://www.mancity.com/news/mens/pep-guardiola-manchester-city-stats-records-63915079" rel="noopener">Manchester City: Guardiola’s records</a></li><li><a href="https://www.mancity.com/news/mens/league-cup-victories-city-history-63909545" rel="noopener">Manchester City: nine League Cups</a></li><li><a href="https://www.premierleague.com/en/news/4787008/independent-commissions-full-decision-on-manchester-city-6-december-2026" rel="noopener">Premier League: the commission’s full decision</a></li><li><a href="https://www.bbc.co.uk/sport/football/articles/cwlyyn435g1xo" rel="noopener">BBC: City’s appeal hearing ends</a></li><li><a href="https://www.mancitycore.com/who-is-man-city-manager-enzo-maresca" rel="noopener">Manchester City Core: Enzo Maresca</a></li></ul><p>Checked in December 2026. This is a supporter’s site, not connected with any club or league.</p></section>
 </main>
-<!-- nk-footer {"credits":"clubs"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#clubs">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><script type="module" src="/ds/js/egg.js"></script><script type="module" src="/ds/js/top.js"></script><!-- /nk-footer -->
+<!-- nk-footer {"credits":"clubs"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#clubs">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer><script type="module" src="/ds/js/egg.js"></script><script type="module" src="/ds/js/lines.js"></script><script type="module" src="/ds/js/top.js"></script><!-- /nk-footer -->
 </body>
 </html>

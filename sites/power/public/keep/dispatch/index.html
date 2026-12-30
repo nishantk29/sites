@@ -35,22 +35,6 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',later)}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-theme-choice],[data-text-choice]');if(!b)return;
 if(b.hasAttribute('data-text-choice')){var z=okz(b.getAttribute('data-text-choice'));size(z);keep('text',z);sync();return}
 var n=ok(b.getAttribute('data-theme-choice'));if(n){d.setAttribute('data-theme',n);save(n)}else forget();sync()});
-})();
-(function(){var S='p,li,dd,dt,figcaption,summary,blockquote,legend,caption,h1,h2,h3,h4',done=[],seen=0,t;
-function top(n,i){var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var c=r.getClientRects()[0];return c&&c.top+c.height/2}
-function join(el){var w=document.createTreeWalker(el,4),a=[],n,i,j,after,low,high;while(n=w.nextNode())a.push(n);
-for(j=a.length-1;j>=0;j--){n=a[j];for(i=n.data.length-1;i>=0;i--){if(!/[ \n\t\r]/.test(n.data[i])){after=[n,i];continue}if(!after)continue;
-var k=i;while(k>=0&&/[ \n\t\r]/.test(n.data[k]))k--;if(k<0)return;
-if(/pre|nowrap/.test(getComputedStyle(n.parentNode).whiteSpace))return;
-low=top(after[0],after[1]);high=top(n,k);
-if(low&&high&&low-high>8){done.push([n,n.data]);n.data=n.data.slice(0,k+1)+'\u00a0'+n.data.slice(i+1)}return}}}
-function run(){var w=innerWidth,i;if(w!==seen){seen=w;for(i=done.length;i--;)done[i][0].data=done[i][1];done=[]}
-var a=document.querySelectorAll(S);for(i=0;i<a.length;i++)if(!a[i].querySelector(S+',div,ul,ol,table,br')&&!a[i].isContentEditable)join(a[i]);
-if(o)o.takeRecords()}
-function soon(){clearTimeout(t);t=setTimeout(run,60)}var o;
-document.addEventListener('DOMContentLoaded',function(){run();if(document.fonts)document.fonts.ready.then(soon);
-o=new MutationObserver(soon);o.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','open','class']})});
-addEventListener('load',soon);addEventListener('resize',soon);document.addEventListener('toggle',soon,true);
 })();</script><!-- /nk-theme -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Which plants run when - Power</title>
@@ -90,6 +74,6 @@ addEventListener('load',soon);addEventListener('resize',soon);document.addEventL
 <a class="next" href="/cost/compare/" data-part="pay"><span class="next__k">Next part</span><span class="next__t">Paying for it</span></a>
 </main>
 </div>
-<!-- nk-footer {"credits":"power","note":"<a href=\"/settings/\">Settings</a>"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#power">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><p class="nk-foot__note"><a href="/settings/">Settings</a></p></div></footer><script type="module" src="/ds/js/egg.js"></script><script type="module" src="/ds/js/top.js"></script><!-- /nk-footer -->
+<!-- nk-footer {"credits":"power","note":"<a href=\"/settings/\">Settings</a>"} --><footer class="nk-foot"><div class="nk-foot__in"><a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#power">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a><p class="nk-foot__note"><a href="/settings/">Settings</a></p></div></footer><script type="module" src="/ds/js/egg.js"></script><script type="module" src="/ds/js/lines.js"></script><script type="module" src="/ds/js/top.js"></script><!-- /nk-footer -->
 </body>
 </html>
