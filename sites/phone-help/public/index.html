@@ -36,6 +36,7 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 if(b.hasAttribute('data-text-choice')){var z=okz(b.getAttribute('data-text-choice'));size(z);keep('text',z);sync();return}
 var n=ok(b.getAttribute('data-theme-choice'));if(n){d.setAttribute('data-theme',n);save(n)}else forget();sync()});
 })();</script><!-- /nk-theme -->
+<script src="/js/simple.js"></script>
 <meta name="meaning" content="/api/meaning">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phone Help</title>
@@ -49,6 +50,7 @@ var n=ok(b.getAttribute('data-theme-choice'));if(n){d.setAttribute('data-theme',
 <link rel="stylesheet" href="/ds/css/chrome.css">
 <link rel="stylesheet" href="/picker.css">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/simple.css">
 <link rel="modulepreload" href="/js/app.js">
 <link rel="modulepreload" href="/js/countries.js">
 <link rel="modulepreload" href="/js/draw.js">

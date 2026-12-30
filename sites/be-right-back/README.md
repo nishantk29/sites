@@ -21,3 +21,15 @@ Test: `npm test`.
 ## Hidden stickers
 
 `public/finds.js` holds 13 stickers (8 hidden in 2004, 5 in 2009). Each is earned by doing something people did then, and `My stickers` on either computer lists what was found, with a dated, sourced line, and a hint for the rest. One of them is for Arsenal's unbeaten season. Found stickers are kept in `localStorage` (`brb-finds`) and nowhere else. 2004 lines come from `facts.js`.
+
+## The 2009 Mac
+
+`public/mac09.js`: graphite windows, a glass dock with a dot under what is open, a Finder with Cover Flow (album covers are painted here, not copied), drives on the desktop and a Spotlight search.
+
+## 2014 and 2019
+
+`public/modern.js`: the Windows 8.1 Start screen with tiles that turn over, Launchpad and the Today panel on the 2014 Mac, Windows 10 Start, search and Action Center, and the Music app and Screen Time on the 2019 Mac.
+
+## Browsers
+
+`public/web.js`: every computer has a browser whose tabs are pages drawn the way sites looked that year, with our own words and no logos. Each links to the real archived page on the Wayback Machine, which opens outside, so a tab is never blank.

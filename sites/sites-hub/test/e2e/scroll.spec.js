@@ -198,3 +198,29 @@ test('nothing moves when the button and the 3D scene arrive', async ({ page }) =
     expect(before.map((y, i) => Math.abs(after[i] - y)).filter((by) => by > 1), `${width}x${height}`).toEqual([]);
   }
 });
+
+// The list may be taller than the screen (a small phone, large text, more sites). Every name must still be reachable by an
+// ordinary swipe, stay put, and open its site: the snapping once threw the page back to the top (2026-12-30).
+for (const [width, height, rows, text] of [[390, 664, SITES.length], [390, 664, SITES.length, 'large'], [430, 739, SITES.length], [360, 560, SITES.length], [390, 664, 20]]) {
+  test(`every name can be reached and tapped at ${width}x${height} with ${rows} in the list${text ? `, ${text} text` : ''}`, async ({ page, hasTouch }) => {
+    test.setTimeout(120_000);
+    await page.route('https://*.hatethespurs.com/**', (route) => route.fulfill({ contentType: 'text/html', body: 'there' }));
+    await page.setViewportSize({ width, height });
+    if (text) await page.addInitScript((t) => localStorage.setItem('text', t), text);
+    for (let i = 0; i < rows; i++) {
+      await page.goto(`${ORIGIN}/`);
+      await rest(page);
+      // more sites than there are yet: copies of the last row
+      await page.evaluate((n) => { const list = document.querySelector('.index'); while (list.children.length < n) list.append(list.lastElementChild.cloneNode(true)); }, rows);
+      const row = page.locator('.jump').nth(i);
+      const whole = () => row.evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight + 1; });
+      for (let tries = 0; tries < 6 && !(await whole()); tries++) { await swipe(page, hasTouch, 150, 60); await rest(page); }
+      expect(await whole(), `row ${i + 1} stays on the screen`).toBe(true);
+      const to = await row.evaluate((e) => e.href);
+      // the copies have no link of their own from pick.js, so only the real rows are followed
+      if (i >= SITES.length) continue;
+      await (hasTouch ? row.tap() : row.click());
+      await expect(page).toHaveURL(to);
+    }
+  });
+}

@@ -61,7 +61,7 @@ function flappy() {
   };
   c.addEventListener('pointerdown', flap);
   c.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'ArrowUp') flap(e); });
-  const made = appWindow('flap', 'Flappy Duck', 'duck', '', 340, el('div', { className: 'stage' }, c), score);
+  const made = appWindow('flap', 'Flappy Duck', 'duck', 'flappy', 340, el('div', { className: 'stage' }, c), score);
   if (!made) return;
   draw();
   every(() => {
@@ -147,7 +147,7 @@ const help2014 = () => helpWindow('help14', '2014', [
 
 COMPUTERS[2014] = {
   clock: '9:15 AM', date: 'Thu 11 Dec', foot: 'first job, 2014',
-  apps: () => [['wa', 'WhatsApp', whatsapp], ['vine', 'Vine', vine], ['camera', os === 'mac' ? 'Photo Booth' : 'Camera', selfie], ['duck', 'Flappy Duck', flappy],
+  apps: () => [['globe', os === 'mac' ? 'Safari' : 'Chrome', () => browse(2014, os === 'mac' ? 'Safari' : 'Chrome')], ['wa', 'WhatsApp', whatsapp], ['vine', 'Vine', vine], ['camera', os === 'mac' ? 'Photo Booth' : 'Camera', selfie], ['duck', 'Flappy Duck', flappy],
     ['grid', '2048', game2048], ['stream', 'Spotify', stream], ['mail', 'Gmail', mail2014], ['folder', 'Photos', photos2014], ['tube', 'YouTube', youtube], ['help', 'About 2014', help2014]],
   start() {
     whatsapp();

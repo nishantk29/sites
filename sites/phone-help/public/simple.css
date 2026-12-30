@@ -1,0 +1,44 @@
+/* Simple mode (the switch on the front page and in Settings): bigger, words beside the picture buttons, pictures at rest
+   until asked to play, and six questions before anything else. */
+:root[data-simple]{font-size:118.75%}
+:root[data-simple][data-text="large"]{font-size:125%}
+:root[data-simple][data-text="largest"]{font-size:134.375%}
+:root[data-simple] .nk-nav-btn__word{font-size:min(1rem,4.6vw)} /* the menu word stays inside the bar */
+
+/* The switch: a track and a knob, so on and off are told apart without colour. */
+.ways{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s4)}
+.simple{display:inline-flex;align-items:center;gap:var(--s2);min-height:48px;padding:0;border:0;background:none;font-weight:700;cursor:pointer}
+.simple .track{box-sizing:border-box;display:inline-flex;flex:none;width:52px;height:30px;align-items:center;padding:0 var(--s1);border:3px solid var(--words);border-radius:var(--r-button)}
+.simple .track::before{content:"";width:16px;height:16px;border-radius:var(--r-button);background:var(--words)}
+.simple[aria-pressed="true"] .track{justify-content:flex-end;background:var(--words)}
+.simple[aria-pressed="true"] .track::before{background:var(--ground)}
+
+/* Front page: the question, the search, then six problems. The rest waits behind "Show more". */
+:root[data-simple] .top .hero{display:none}
+:root[data-simple] .top:not(.topic) .wrap{grid-template-columns:minmax(0,40rem)}
+:root[data-simple] #found:has(.set:not(.all) .rest) #subjects{display:none}
+:root[data-simple] .row{min-height:104px}
+:root[data-simple] .row .art{width:88px;height:76px}
+:root[data-simple] .cut .stage{width:104px;height:auto}
+:root[data-simple] .rest{display:flex;justify-content:center;width:100%;margin-block-start:var(--s4);min-height:48px;border:3px solid var(--words);border-radius:var(--r-button);text-decoration:none}
+:root[data-simple] .all .rest{display:none}
+
+/* Larger letters, ordinary buttons (owner, 2026-12-30: "Simple mode buttons are too big"): 48px, the shared tap size. */
+:root[data-simple] .bar.moves .big{min-height:48px;padding:var(--s1) var(--s4)}
+
+/* A picture button says what it does. The words are its own label, so they are in the visitor's language. */
+:root[data-simple] :is(.mic,.hear,.film)::after{content:attr(aria-label)}
+:root[data-simple] :is(.mic,.hear,.film){display:flex;align-items:center;justify-content:center;gap:var(--s2);width:auto;height:auto;min-height:48px;padding:var(--s1) var(--s4);border-radius:var(--r-button);font-size:1.0625rem;font-weight:800}
+:root[data-simple] .find .field{flex-basis:100%}
+:root[data-simple] .mic{flex:0 0 auto}
+:root[data-simple] .mic[style*="none"]{display:none}
+:root[data-simple] .trail .hear{display:flex;width:fit-content;margin:var(--s3) 0 0;border:3px solid var(--step)}
+:root[data-simple] .trail .early{padding-inline-end:0}
+/* Its words make it wide, so it stands under the picture and never over the thing to tap. */
+:root[data-simple] .stage:has(.film){box-sizing:border-box;padding-block-end:var(--s8)}
+:root[data-simple] .trail:not(.one) .stage{height:clamp(180px,calc(100svh - 462px),320px)} /* bigger words, so the picture takes what is left and Next stays on the first screen */
+@media (max-height:600px) and (orientation:portrait){
+  :root[data-simple]{font-size:100%} /* a phone this short has no room for larger letters in the steps; the words, rows and buttons stay */
+  :root[data-simple] .trail:not(.one) .stage{height:150px;min-height:0}
+}
+:root[data-simple] .stage .film{inset:auto 0 var(--s1) 0;width:fit-content;margin-inline:auto;min-height:48px}

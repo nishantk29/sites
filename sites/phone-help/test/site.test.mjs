@@ -439,3 +439,14 @@ test('no word of the shared bar, its Settings screen or the footer stays in Engl
     assert.ok(app.includes(`'${key[word]}'`), `the page never writes ${key[word]}`);
   }
 });
+
+test('simple mode is off until chosen, and can be switched from the front page and from Settings (owner, 2026-12-30)', () => {
+  const read = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), 'utf8');
+  const head = read('js/simple.js'), app = read('js/app.js');
+  const run = (saved) => { let on = false; new Function('localStorage', 'document', head)({ getItem: () => saved }, { documentElement: { setAttribute: () => { on = true; } } }); return on; };
+  assert.equal(run(null), false);
+  assert.equal(run('0'), false);
+  assert.equal(run('1'), true);
+  assert.match(app, /class="simple" type="button" data-simple-switch/);
+  assert.match(app, /nk-settings__choice" data-simple-switch/);
+});

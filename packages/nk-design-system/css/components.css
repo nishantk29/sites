@@ -17,7 +17,7 @@
 .nk-footer__sig { color: var(--ink); font-size: var(--fs-body); font-weight: var(--w-heavy); }
 .nk-footer__sig a { color: var(--ink); }
 .nk-footer__links { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); list-style: none; margin: 0; padding: 0; }
-.nk-footer__links a { color: var(--ink-2); font-size: var(--fs-sub); display: inline-flex; min-height: 32px; align-items: center; }
+.nk-footer__links a { color: var(--ink-2); font-size: var(--fs-sub); display: inline-flex; min-height: 48px; align-items: center; }
 .nk-footer__fine { border-top: 1px solid var(--rule); padding-top: var(--s5); margin-top: var(--s3); }
 
 /* Buttons: three looks only. Filled primary (one per view), a soft-tint secondary, and the red-tint danger.
@@ -49,7 +49,7 @@
 .nk-field-row input::placeholder { color: var(--ink-3); }
 .nk-field-row:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
 .nk-field-row input:focus-visible { outline: none; }
-.nk-field-row .nk-btn { height: 40px; min-height: 40px; padding: 0 var(--s4); }
+.nk-field-row .nk-btn { height: 48px; min-height: 48px; padding: 0 var(--s4); }
 
 /* Section header. */
 .nk-head { display: grid; gap: var(--s3); margin-bottom: var(--s6); }

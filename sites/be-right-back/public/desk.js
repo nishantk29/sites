@@ -147,7 +147,7 @@ function front(id) {
 }
 // The Mac dock shows which programs have a window open.
 function markDock() {
-  const names = { finder: 'Finder', chat: 'iChat', music: 'iTunes', web: 'Safari', hotmail: 'Hotmail', pics: 'iPhoto' };
+  const names = { finder: 'Finder', chat: 'iChat', music: 'iTunes', web: 'Safari', safari09: 'Safari', hotmail: 'Hotmail', pics: 'iPhoto', finder09: 'Finder', fb: 'Facebook', farm: 'FarmTown', yt: 'YouTube', bbm: 'BBM', itunes: 'iTunes', mail: 'Gmail' };
   document.querySelectorAll('#dock button').forEach((b) => b.classList.toggle('running', [...open.keys()].some((id) => names[id] === b.title)));
 }
 // Whatever was underneath comes forward.
@@ -373,24 +373,23 @@ function browser() {
   $('.book', home).append(el('form', { onsubmit: (e) => { e.preventDefault(); if (!input.value.trim()) return; $('.entries', home).append(el('p', {}, el('b', {}, 'me: '), input.value.trim())); input.value = ''; signedIn(); } },
     input, el('button', { type: 'submit', className: 'btn' }, 'Sign the guestbook')));
   const status = el('div', { className: 'status' }, 'Opening page...');
-  const page = el('div', { className: 'pane page', tabIndex: 0, 'aria-label': 'Web page' });
+  if (open.has('web')) { front('web'); return; }
+  const tabs = browsing(2004, ['Sam’s page', 'www.sams-corner.example', 'sams', () => [home]]);
   const win = makeWindow('web', 'SaM’s CoRnEr - Internet', 'web',
-    (W, H) => (phone() ? [6, 40, W - 12, H - 46] : [W / 2 - 140, 40, Math.min(520, W / 2 + 120), H - 70]), '',
+    (W, H) => (phone() ? [6, 40, W - 12, H - 46] : [W / 2 - 140, 40, Math.min(560, W / 2 + 120), H - 70]), 'netwin old',
     menubar('File', 'Edit', 'View', 'Favourites', 'Help'),
-    toolbar(),
-    el('div', { className: 'address' }, 'Address', el('span', {}, 'http://www.sams-corner.example/index.html')),
-    page, status);
+    toolbar(), tabs.strip, tabs.address, tabs.body, status);
   if (!win) return;
   document.body.classList.add('busy');
   (async () => {
     await wait(calm ? 100 : 900);
-    page.append(home);
     status.textContent = '1 item remaining...';
     document.body.classList.remove('busy');
     await wait(1400);
     status.textContent = 'Done';
     await wait(3500);
-    if (open.has('web')) popup();
+    // The pop-up belongs to Sam's page, the sort of page that had them.
+    if (open.has('web') && home.isConnected) popup();
   })();
 }
 
@@ -425,9 +424,12 @@ const help = () => makeWindow('help', 'Help: what happened in 2004', 'help',
 /* ---------- Desktop, start menu, log on ---------- */
 const APPS = [['chat', 'Messenger', messenger], ['web', 'Internet', browser], ['music', 'My Music', () => player(false)], ['folder', 'My Pictures', pictures], ['help', 'Help 2004', help], ['bin', 'Recycle Bin', bin]];
 const COMPUTERS = {};
+// A drawing with a gradient needs its own names each time it is used: a copy in a hidden list would otherwise take them.
+let drawn = 0;
+const own = (art) => { drawn += 1; return art.replace(/id="(\w+)"/g, `id="$1-${drawn}"`).replace(/url\(#(\w+)\)/g, `url(#$1-${drawn})`); };
 const appButton = ([icon, name, fn]) => {
   const b = el('button', { type: 'button', onclick: () => { click(); $('#startmenu').hidden = true; $('#start').setAttribute('aria-expanded', 'false'); fn(); } });
-  b.innerHTML = ICON[icon];
+  b.innerHTML = own(ICON[icon]);
   b.append(el('span', {}, name));
   return b;
 };
