@@ -147,7 +147,7 @@ function front(id) {
 }
 // The Mac dock shows which programs have a window open.
 function markDock() {
-  const names = { finder: 'Finder', chat: 'iChat', music: 'iTunes', web: 'Safari', hotmail: 'Hotmail', pics: 'iPhoto' };
+  const names = { finder: 'Finder', chat: 'iChat', music: 'iTunes', web: 'Safari', hotmail: 'Hotmail', pics: 'iPhoto', finder09: 'Finder', fb: 'Facebook', farm: 'FarmTown', yt: 'YouTube', bbm: 'BBM', itunes: 'iTunes', mail: 'Gmail' };
   document.querySelectorAll('#dock button').forEach((b) => b.classList.toggle('running', [...open.keys()].some((id) => names[id] === b.title)));
 }
 // Whatever was underneath comes forward.
@@ -425,9 +425,12 @@ const help = () => makeWindow('help', 'Help: what happened in 2004', 'help',
 /* ---------- Desktop, start menu, log on ---------- */
 const APPS = [['chat', 'Messenger', messenger], ['web', 'Internet', browser], ['music', 'My Music', () => player(false)], ['folder', 'My Pictures', pictures], ['help', 'Help 2004', help], ['bin', 'Recycle Bin', bin]];
 const COMPUTERS = {};
+// A drawing with a gradient needs its own names each time it is used: a copy in a hidden list would otherwise take them.
+let drawn = 0;
+const own = (art) => { drawn += 1; return art.replace(/id="(\w+)"/g, `id="$1-${drawn}"`).replace(/url\(#(\w+)\)/g, `url(#$1-${drawn})`); };
 const appButton = ([icon, name, fn]) => {
   const b = el('button', { type: 'button', onclick: () => { click(); $('#startmenu').hidden = true; $('#start').setAttribute('aria-expanded', 'false'); fn(); } });
-  b.innerHTML = ICON[icon];
+  b.innerHTML = own(ICON[icon]);
   b.append(el('span', {}, name));
   return b;
 };
