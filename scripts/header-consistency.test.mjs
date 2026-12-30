@@ -3,7 +3,7 @@
 //   - the bar is exactly as tall (48px on a phone, 60px on a laptop: owner, 2026-12-26) and has one menu button, 44px square,
 //     the same distance from the right edge
 //   - the logo is the same 32px tile at the same left and top
-//   - the menu holds Home, the family link (Game Night or All sites), the light/dark button, then help (How to play or Help)
+//   - the menu holds Home, the family link (Game Night or All sites), Settings, then help (How to play or Help)
 // Only colour and font may differ between apps. The markup itself is held by scripts/foundation-check.mjs (header must equal the
 // shared render), so this test proves what the eye sees: a site whose own CSS or markup drifts fails here by name.
 // Env: PW_DIR (folder with playwright installed), HEADER_DYNAMIC=0 skips the three Worker sites, HEADER_ONLY=games/hub,sites/power.
@@ -39,7 +39,9 @@ async function measure(page, openMenu) {
   await page.waitForTimeout(250);
   // The shared language picker (scripts/i18n/picker.mjs) puts one row at the very end of the menu, after help. It is checked by itself.
   m.language = await page.evaluate(() => { const all = [...document.querySelectorAll('[popover]:popover-open a, [popover]:popover-open button')]; return all.flatMap((el, i) => (el.matches('.lang-row') ? [all.length - 1 - i] : [])); });
-  m.items = await page.evaluate(() => [...document.querySelectorAll('[popover]:popover-open a, [popover]:popover-open button')].filter((el) => !el.matches('.lang-row'))
+  m.items = await page.evaluate(() => [...document.querySelectorAll('[popover]:popover-open a, [popover]:popover-open button')]
+    // Only what is on screen: the choices on the closed Settings screen sit inside the menu's markup but are not in the menu.
+    .filter((el) => !el.matches('.lang-row') && el.checkVisibility())
     .map((el) => (el.textContent.trim() || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ')));
   return m;
 }
@@ -90,8 +92,8 @@ function same(app, w, m, ref) {
       else assert.deepEqual({ w: m.button.w, h: m.button.h, right: m.button.right, y: m.button.y }, { w: ref.button.w, h: ref.button.h, right: ref.button.right, y: ref.button.y }, `${NOTE(app.id, w)}: the menu button is not where the family's is`);
       assert.deepEqual({ x: m.logo.x, y: m.logo.y, w: m.logo.w, h: m.logo.h }, { x: ref.logo.x, y: ref.logo.y, w: ref.logo.w, h: ref.logo.h }, `${NOTE(app.id, w)}: the logo is not where the family's is`);
       assert.deepEqual([m.height, m.word ? BAR[w][1] : m.button.w], BAR[w], `${NOTE(app.id, w)}: the bar and button are not ${BAR[w]}`);
-      // Home first, help last, and between them only the family link, light/dark, a Settings link and Phone Help's privacy page. A site that keeps light/dark on
-      // its Settings page (Power, Reelmap) has no button; the front page has no family link above itself.
+      // Home first, help last, and between them only the family link, Settings and Phone Help's privacy page. The front page
+      // has no family link above itself.
       const mid = m.items.slice(1, -1);
       assert.equal(m.items[0], 'Home', `${NOTE(app.id, w)}: the menu starts with ${JSON.stringify(m.items[0])}, not Home`);
       assert.match(m.items.at(-1), /^(How to play|Help)$/, `${NOTE(app.id, w)}: the menu ends with ${JSON.stringify(m.items.at(-1))}, not help`);
