@@ -110,6 +110,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 /* The chosen text size, on top of the device's own: every size here is in rem. */
 /* Simple mode, off until chosen in Settings (owner, 2026-12-26 and 2026-12-30): larger letters and nothing moving. */
 :root[data-simple]{font-size:118.75%}
+@media (max-height:600px){:root[data-simple]{font-size:103.125%}} /* a very short phone: the first button must stay on its first screen */
 :root[data-text="large"]{font-size:112.5%}
 :root[data-text="largest"]{font-size:125%}
 :root[data-simple][data-text]{font-size:125%}
