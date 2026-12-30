@@ -119,6 +119,9 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .mic{width:64px}.go{padding-inline:var(--s5);flex-grow:1}
 .mic.on{animation:listen 1.2s ease-in-out 8}
 @keyframes listen{50%{transform:scale(1.08)}}
+/* What the microphone says lies over what is below it, so that nothing moves when it opens. */
+.over{position:relative;height:0;z-index:2}.spoken:empty{display:none}.spoken{position:absolute;inset:0 0 auto;padding:0 var(--margin) var(--s5);background:var(--ground);border-block-end:3px solid var(--words);font-size:1.125rem;line-height:1.4}.spoken p{max-width:34rem}.seek .spoken{border:0;padding-inline:0;padding-block-start:var(--s3)}
+.getting{display:flex;align-items:center;gap:var(--s4);max-width:34rem;margin-block-start:var(--s3)}.getting progress{flex:1;min-width:0;height:var(--s3);accent-color:var(--go)}.getting .big{flex:none;height:52px;min-height:52px;padding:0 var(--s4);font-size:1.1875rem}
 .quiet{font-size:1rem;line-height:1.45;color:var(--soft)}.quiet a{text-decoration:underline;text-underline-offset:4px}
 .tell{font-size:1.25rem;line-height:1.4;font-weight:700}
 

@@ -8,6 +8,7 @@ import { SCAM, NETS, WITHOUT } from './local.js';
 import { globe } from './globe.js';
 import { CUTS, QUICK, SHELVES, SWITCH, apart, cutsFor, named, wordsFor } from './shortcuts.js';
 import { flow, phrases, thai, burmese, closed, khmer, lao, particle } from './phrases.js';
+import { quiet, speaking } from './speak.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
@@ -185,13 +186,12 @@ let regions = {};
 const region = (c, l = lang) => { const own = c in COUNTRIES && (l === lang ? words[`place.${c}`] : english[`place.${c}`]); if (own) return own; try { return (regions[l] ||= new Intl.DisplayNames([l, 'en'], { type: 'region', style: 'short' })).of(c.toUpperCase()); } catch { return c.toUpperCase(); } };
 const placeName = () => `${L().name}${country ? ` · ${region(country)}` : ''}`;
 function home() {
-  const can = window.SpeechRecognition || window.webkitSpeechRecognition;
   main.innerHTML = `<div class="top"><div class="wrap"><div class="ways"><button class="place" type="button" data-go="place">${GLOBE}<span>${esc(placeName())}</span></button><button class="simple" type="button" data-simple-switch aria-pressed="${simple()}"><span class="track" aria-hidden="true"></span><span>${esc(t('simple.mode'))}</span></button></div>
     <h1>${head(t('search.label'))}</h1>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
       <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
-      <p class="quiet">${prose(t('search.note'))}${t('privacy.title').length > 14 ? ' ' : '&nbsp;'}<a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p></div>
-    ${innerWidth < 740 ? '' : '<div class="stage hero"></div>'}</div></div><div id="found" aria-live="polite">${walls()}</div>${lang === 'en' ? '' : `<div class="after">${translated('wrap')}</div>`}`;
+      <p class="quiet">${prose(t('search.note'))}${t('privacy.title').length > 14 ? ' ' : '&nbsp;'}<a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p>${innerWidth < 740 ? '' : '<div class="over"><div class="spoken" role="status"></div></div>'}</div>
+    ${innerWidth < 740 ? '' : '<div class="stage hero"></div>'}</div></div>${innerWidth < 740 ? '<div class="over"><div class="spoken" role="status"></div></div>' : ''}<div id="found" aria-live="polite">${walls()}</div>${lang === 'en' ? '' : `<div class="after">${translated('wrap')}</div>`}`;
   // The words on this phone are too small, and a finger makes them big: what the whole site is for, in one picture.
   // On a phone the first problems are worth more than the picture.
   const hero = main.querySelector('.hero');
@@ -202,13 +202,7 @@ function home() {
   q.addEventListener('input', () => { vis(); clearTimeout(timer); timer = setTimeout(() => answer(q.value, false), 350); });
   clear.addEventListener('click', () => { q.value = ''; vis(); answer('', false); q.focus(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); q.blur(); answer(q.value, true); });
-  mic.addEventListener('click', () => {
-    if (!can) { say(mic, t('search.novoice')); q.focus(); return; }
-    const r = new can(); r.lang = L().voice; r.interimResults = true; mic.classList.add('on'); say(mic, t('search.listening'));
-    r.onresult = (e) => { q.value = [...e.results].map((x) => x[0].transcript).join(' '); if (e.results[e.results.length - 1].isFinal) { vis(); main.querySelector('.told')?.remove(); answer(q.value, true); } };
-    r.onerror = () => { say(mic, t('search.novoice')); }; r.onend = () => mic.classList.remove('on');
-    try { r.start(); } catch { mic.classList.remove('on'); }
-  });
+  quiet(); speaking({ mic, q, lang, voice: L().voice, t, panel: main.querySelector('.spoken'), done: (text) => { q.value = text; vis(); answer(text, true); } });
   loadSearch().catch(() => { /* offline: tried again when they ask */ });
 }
 // Latin letters first, then the writing of the visitor's language or of the question, each fetched once. A language marked "own" in

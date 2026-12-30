@@ -1,0 +1,3 @@
+# Listening packs: fetched when the site is released (tools/voice-packs.mjs), over a gigabyte, never committed.
+public/voice/*.bin
+public/voice/*.wasm

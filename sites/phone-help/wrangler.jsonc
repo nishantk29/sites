@@ -10,6 +10,9 @@
     "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page"
   },
+  // The listening packs, over a gigabyte, are fetched before a release and never committed (tools/voice-packs.mjs). VOICE_PACKS=ar
+  // takes one pack and VOICE_PACKS=none takes none, for a quick local run.
+  "build": { "command": "node tools/voice-packs.mjs" },
   // Matching by meaning (src/meaning.js), on the free allowance the whole account shares.
   "ai": { "binding": "AI" },
   // The daily stop and the list of cleaned questions (src/asked.js, db/schema.sql).

@@ -1,0 +1,3 @@
+The listening packs and the program that runs them are TinyASR, https://github.com/dkaraush/tinyasr, under the Apache License 2.0 (LICENSE.txt here). They are used unchanged; each pack is only cut into pieces.
+TinyASR's models were trained mainly on YODAS v3 (ESPnet, CC BY 3.0), https://huggingface.co/datasets/espnet/yodas3.
+speech.bin is Silero VAD, https://github.com/snakers4/silero-vad, under the MIT License.
