@@ -201,7 +201,7 @@ body:has(.cs) .f-playbar,body:has(.cs) .layout{--f-on-field:#FFFFFF}
 .cs-rest{display:grid;gap:var(--f-s4);align-content:start;padding-block:var(--f-s4)}
 .cs-pick{display:grid;gap:var(--f-s1);justify-items:center}
 .cs-pick h2{margin:0;font-size:var(--f-fs-xl);line-height:1.1}
-.cs-pick p{margin:0;max-width:40ch;text-wrap:balance}
+.cs-pick p{margin:0;max-width:40ch;}
 .cs-pick .cs-small{font-size:var(--f-fs-sm);color:var(--f-muted)}
 .cs-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
 .cs-callout{background:none;padding:0;color:var(--f-ink)}

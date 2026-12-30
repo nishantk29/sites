@@ -44,7 +44,7 @@ body.f-std{--f-band:#14163A}
 .ar-tile__go::after{content:"";position:absolute;inset:0;border-radius:var(--f-r-card)}
 .ar-tile__go:focus-visible{outline:0}
 .ar-tile__go:focus-visible::after{outline:3px solid var(--f-ink);outline-offset:4px}
-.ar-tile__tag{text-wrap:balance;margin:0;font-size:var(--f-fs-sm);line-height:1.35;color:var(--f-muted)}
+.ar-tile__tag{margin:0;font-size:var(--f-fs-sm);line-height:1.35;color:var(--f-muted)}
 @media (hover:hover){.ar-tile:hover .ar-tile__pic{transform:translateY(-4px)}.ar-tile:hover .ar-tile__go{text-decoration:underline;text-underline-offset:.2em}}
 .ar-tile:active .ar-tile__pic{transform:scale(.98)}
 @media (prefers-reduced-motion:reduce){.ar-tile__pic{transition:none}.ar-tile:hover .ar-tile__pic,.ar-tile:active .ar-tile__pic{transform:none}}

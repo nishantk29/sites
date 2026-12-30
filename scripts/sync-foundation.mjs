@@ -7,6 +7,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { fillTokens } from '../packages/foundation/tokens.mjs';
 import { fillComponents } from '../packages/foundation/components.mjs';
+import { LINES_FILE } from '../packages/foundation/lines.mjs';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -15,6 +16,7 @@ export const TARGETS = [
   ['packages/game-kit/family.css', (css) => fillComponents(fillTokens(css, 'f-', '--f-ink'), 'f-')],
   ['packages/nk-design-system/css/tokens.css', (css) => fillTokens(css, 'nk-', '--ink')],
   ['packages/nk-design-system/css/chrome.css', (css) => fillComponents(css, 'nk-')],
+  ['packages/nk-design-system/js/lines.js', () => LINES_FILE],
 ];
 
 export function plan(root = ROOT) {

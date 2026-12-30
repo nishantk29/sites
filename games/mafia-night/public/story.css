@@ -50,7 +50,7 @@
 .st-rail .st-card + .st-line.is-next{margin-top:var(--f-s2)}
 .st-rail .st-card + .st-line.is-next::before{content:"";position:absolute;left:0;right:0;top:calc(-1 * var(--f-s3));border-top:1px solid var(--f-line)}
 .st-kicker{margin:0 0 var(--f-s2);color:var(--f-accent);font:600 1.0625rem/1.2 var(--f-ui-font)}
-.st-say{margin:0 0 var(--f-s4);font-family:var(--f-display-font);font-weight:400;font-size:clamp(1.65rem,8.2vw,2.25rem);line-height:1.12;letter-spacing:.01em;color:var(--f-ink);text-transform:none;text-wrap:balance}
+.st-say{margin:0 0 var(--f-s4);font-family:var(--f-display-font);font-weight:400;font-size:clamp(1.65rem,8.2vw,2.25rem);line-height:1.12;letter-spacing:.01em;color:var(--f-ink);text-transform:none;}
 .st-say b{font:inherit;font-weight:400}
 .st-todo{margin:0 0 var(--f-s2);font-size:1.0625rem;color:var(--f-ink)}
 .st-dead,.st-then{margin:0 0 var(--f-s3);font-size:1rem;color:var(--f-muted)}
