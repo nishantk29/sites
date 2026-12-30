@@ -20,19 +20,21 @@
 :root[data-simple] .row{min-height:104px}
 :root[data-simple] .row .art{width:88px;height:76px}
 :root[data-simple] .cut .stage{width:104px;height:auto}
-:root[data-simple] .rest{display:flex;justify-content:center;width:100%;margin-block-start:var(--s4);min-height:76px;border:3px solid var(--words);border-radius:var(--r-button);text-decoration:none}
+:root[data-simple] .rest{display:flex;justify-content:center;width:100%;margin-block-start:var(--s4);min-height:48px;border:3px solid var(--words);border-radius:var(--r-button);text-decoration:none}
 :root[data-simple] .all .rest{display:none}
-:root[data-simple] .big{min-height:76px}
-:root[data-simple] .kinds button{min-height:56px}
+
+/* Larger letters, ordinary buttons (owner, 2026-12-30: "Simple mode buttons are too big"): 48px, the shared tap size. */
+:root[data-simple] .bar.moves .big{min-height:48px;padding:var(--s1) var(--s4)}
 
 /* A picture button says what it does. The words are its own label, so they are in the visitor's language. */
 :root[data-simple] :is(.mic,.hear,.film)::after{content:attr(aria-label)}
-:root[data-simple] :is(.mic,.hear,.film){display:flex;align-items:center;justify-content:center;gap:var(--s2);width:auto;height:auto;min-height:64px;padding:var(--s2) var(--s4);border-radius:var(--r-button);font-size:1.0625rem;font-weight:800}
-:root[data-simple] .mic{flex:1 1 100%}
+:root[data-simple] :is(.mic,.hear,.film){display:flex;align-items:center;justify-content:center;gap:var(--s2);width:auto;height:auto;min-height:48px;padding:var(--s1) var(--s4);border-radius:var(--r-button);font-size:1.0625rem;font-weight:800}
+:root[data-simple] .find .field{flex-basis:100%}
+:root[data-simple] .mic{flex:0 0 auto}
 :root[data-simple] .mic[style*="none"]{display:none}
 :root[data-simple] .trail .hear{display:flex;width:fit-content;margin:var(--s3) 0 0;border:3px solid var(--step)}
 :root[data-simple] .trail .early{padding-inline-end:0}
 /* Its words make it wide, so it stands under the picture and never over the thing to tap. */
 :root[data-simple] .stage:has(.film){box-sizing:border-box;padding-block-end:var(--s8)}
-:root[data-simple] .trail:not(.one) .stage{height:clamp(200px,30svh,300px)} /* bigger words and buttons, so a shorter picture keeps Next on the first screen */
-:root[data-simple] .stage .film{inset:auto 0 var(--s1) 0;width:fit-content;margin-inline:auto;min-height:52px;font-size:1rem}
+:root[data-simple] .trail:not(.one) .stage{height:clamp(220px,34svh,320px)} /* bigger words and buttons, so a shorter picture keeps Next on the first screen */
+:root[data-simple] .stage .film{inset:auto 0 var(--s1) 0;width:fit-content;margin-inline:auto;min-height:48px}
