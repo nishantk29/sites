@@ -1,7 +1,7 @@
 // Layout check: node scripts/layout-check.mjs --out DIR URL [URL...]
 // Opens each page at a small iPhone and a large iPhone (Safari's bars showing), an iPad and a laptop, in WebKit and
 // Chromium, light and dark. It saves pictures and lists what a script can see: sideways scroll, text cut off or
-// overlapping, awkward line breaks, edges that nearly line up, sideways scroll with larger text, controls off screen or too small, and the next button not reachable without scrolling.
+// overlapping, awkward line breaks, lines that stop early, edges that nearly line up, sideways scroll with larger text, controls off screen or too small, and the next button not reachable without scrolling.
 // A clean report is not a pass: a person still opens every sheet-*.jpg and judges spacing, balance and whether text
 // sits beside the picture it explains.
 //
@@ -148,8 +148,12 @@ function measure({ phone }) {
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       for (const m of n.textContent.matchAll(/[^ \t\n\r]+/g)) {
         const range = document.createRange(); range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
-        const q = range.getClientRects()[0];
-        if (q && q.width > 1) set.push({ word: m[0], y: q.top + q.height / 2 });
+        const rects = [...range.getClientRects()], first = rects[0];
+        const mid = (r) => r.top + r.height / 2;
+        // Latin inside Arabic ("Line.") comes as two boxes on one row, so take both; a box on another row is a hyphen break.
+        const row = rects.filter((r) => Math.abs(mid(r) - mid(first)) < 8), tail = rects.find((r) => !row.includes(r));
+        const q = first && { top: first.top, height: first.height, width: row.reduce((sum, r) => sum + r.width, 0), left: Math.min(...row.map((r) => r.left)), right: Math.max(...row.map((r) => r.right)) };
+        if (q && q.width > 1) set.push({ word: m[0], glued: m.index === 0 && set.length > 0 && !/[ \n\t\r]$/.test(set.at(-1).text), text: n.textContent.slice(0, m.index + m[0].length), y: q.top + q.height / 2, l: q.left, r: q.right, whole: !tail, tail, tied: getComputedStyle(n.parentElement).whiteSpace === 'nowrap' });
       }
     }
     const lines = [];
@@ -157,6 +161,26 @@ function measure({ phone }) {
     if (lines.length < 2) continue;
     if (set.length >= 3 && lines.at(-1).length === 1 && !lines.at(-1)[0].word.includes('\u00a0') && !/[\u3040-\u9fff]/.test(lines.at(-1)[0].word))  // a run of Chinese or Japanese is a phrase, not a word
       found.push(['one word on the last line', `${name(el)} ("${lines.at(-1)[0].word}")`]);
+    // Words fill the line and break only when the next one will not fit (owner, 2026-12-28). Safari's
+    // text-wrap: pretty and balance even out a whole paragraph and stop lines far short of the edge.
+    if (prose && !el.querySelector('br, img, svg, button, input')) {
+      const s = getComputedStyle(el);
+      const width = el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+      for (let i = 1; i < lines.length; i++) {
+        const next = lines[i][0];
+        if (!next.whole || next.tied || /[\u3040-\u9fff]/.test(next.word)) continue;
+        const end = lines[i - 1].at(-1); // words of different sizes on one row are not two lines
+        if (s.direction === 'rtl' ? next.r <= end.l + 2 : next.l >= end.r - 2) continue;
+        if (end.tail) continue; // the line broke inside that word, at its hyphen
+        const carried = lines[i - 2]?.at(-1).tail; // the second half of a word broken at its hyphen starts this line
+        const row = carried ? [...lines[i - 1], { l: carried.left, r: carried.right }] : lines[i - 1];
+        const used = Math.max(...row.map((w) => w.r)) - Math.min(...row.map((w) => w.l));
+        let need = next.r - next.l + parseFloat(s.fontSize) * 0.3;
+        for (const w of lines[i].slice(1)) { if (!w.glued) break; need += w.r - w.l; } // "<abbr>ISO</abbr>s" is one word
+        const spare = width - used - need;
+        if (spare > width * 0.08) { found.push(['line stops early', `${name(el)} ("${next.word}" would have fitted)`]); break; }
+      }
+    }
     if (heading && lines.slice(0, -1).some((l) => l.length === 1 && l[0].word.length <= 3)) found.push(['odd heading break', name(el)]);
     for (let i = 1; i < lines.length; i++) {
       const before = lines[i - 1].at(-1).word, after = lines[i][0].word;

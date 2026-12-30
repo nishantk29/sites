@@ -35,8 +35,6 @@
 
 /* the endings: lines of strong type, no boxes */
 .wd-lines{--wd-gap:.5em;--wd-pad:.2em;display:grid;gap:var(--wd-gap);margin:0;padding:0;list-style:none;font-weight:800;line-height:1.12;letter-spacing:-.015em}
-.wd-lines p{text-wrap:balance}
-.wd-lines.is-signed p{text-wrap:pretty}
 .wd-lines li{animation:fr-in var(--f-dur-slow) var(--f-ease) calc(var(--i) * 180ms) both}
 .wd-result{display:grid;gap:calc(var(--f-s1) * 7)}
 .wd-lines.is-signed{font-weight:700}
@@ -47,10 +45,7 @@
 .wd-votes{font-size:22px;font-weight:400;letter-spacing:0;font-variant-numeric:tabular-nums}
 [data-size="20"] .wd-by,[data-size="20"] .wd-votes{font-size:20px}
 .wd-lines .is-best{font-weight:800}
-.wd-lines .is-best .wd-text{background:var(--g);color:var(--g-ink);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 var(--wd-pad);margin-left:calc(var(--wd-pad) * -1)}
-
-/* the best ending finishes the sentence */
-.wd-win p,.wd-best p{text-wrap:balance}
+.wd-lines .is-best .wd-text{background:var(--g);color:var(--g-ink);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 var(--wd-pad);margin-left:calc(var(--wd-pad) * -1)}/* the best ending finishes the sentence */
 .wd-win{display:grid;gap:var(--f-s5);animation:fr-in var(--f-dur-slow) var(--f-ease) calc(var(--i) * 80ms) both}
 .wd-win__line{display:grid;gap:calc(var(--f-s1) * 3.5)}
 .wd-win__opener{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
@@ -70,10 +65,8 @@
 .wd-form input,.wd-form .f-btn{box-sizing:border-box;width:100%}
 .wd-form .fr-lede{margin-top:var(--f-s2)}
 .wd-count{justify-self:end;font-size:var(--f-fs-small);font-variant-numeric:tabular-nums}
-.wd-results p{text-wrap:pretty}
-.wd-results .is-best p,.fr-phone .wd-opener{text-wrap:balance}
 .fr-phone .wd-opener{font-size:var(--f-fs-lead);font-weight:700;line-height:1.2;letter-spacing:-.01em}
-.wd-yours{font-size:var(--f-fs-h1);font-weight:800;line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere;text-wrap:balance}
+.wd-yours{font-size:var(--f-fs-h1);font-weight:800;line-height:1.05;letter-spacing:-.03em;overflow-wrap:anywhere;}
 
 .wd-voting{gap:var(--f-s2)}
 .wd-status{font-size:var(--f-fs-body)}

@@ -9,7 +9,8 @@
 //   page shows it, so one screenshot says where a start stopped. Nothing is sent anywhere.
 const WAIT = 2000, KEY = 'gk:start', AGAIN = 'gk:again';
 
-const words = (t) => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, 140);
+const tidy = (t) => String(t ?? '').replace(/\s+/g, ' ').trim();
+const words = (t) => tidy(t).slice(0, 140);
 
 // One line for the credits page. Pure, so node can test it.
 export function startLine(rec) {
@@ -27,7 +28,8 @@ export function watchStart(win = globalThis, wait = WAIT) {
   const write = (store, key, v) => { try { if (v) win[store].setItem(key, JSON.stringify(v)); else win[store].removeItem(key); return true; } catch { return false; } };
   const home = () => doc.querySelector('.f-home__actions');
   // Everything a start can change: the screen, a sheet over it, the address, a message on the page, a field asking for a name.
-  const look = () => [home()?.closest('.f-home')?.textContent ?? '', doc.querySelectorAll('.f-home [aria-busy=true], .f-home :disabled').length, doc.querySelectorAll('dialog[open]').length, win.location.href, doc.activeElement?.tagName === 'INPUT'].join('|');
+  // Spaces are evened out: lines.js swaps one for a no-break space, which must not pass for a new screen.
+  const look = () => [tidy(home()?.closest('.f-home')?.textContent), doc.querySelectorAll('.f-home [aria-busy=true], .f-home :disabled').length, doc.querySelectorAll('dialog[open]').length, win.location.href, doc.activeElement?.tagName === 'INPUT'].join('|');
   // Plain words and a button, on whatever screen is up. No second reload by itself, so it can't go round in circles.
   const sorry = () => {
     if (doc.getElementById('gk-stuck')) return;

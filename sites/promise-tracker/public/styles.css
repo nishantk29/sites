@@ -28,7 +28,6 @@ body.rc { --page-bottom: 0px; }
 .rc-404 { padding-block: var(--s7); }
 .rc-wall { display: block; width: 100%; height: auto; }
 .rc-caption { font-size: var(--fs-sub); color: var(--ink-2); }
-body.rc h1, body.rc h2, body.rc p, body.rc dd { text-wrap: pretty; }
 .rc-wall__shine { fill: var(--band-ink); opacity: .28; }
 .rc-wall [data-s="kept"] .rc-wall__face { fill: var(--b-kept); }
 .rc-wall [data-s="kept"] .rc-wall__lip { fill: var(--l-kept); }

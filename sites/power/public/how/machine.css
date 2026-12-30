@@ -45,9 +45,9 @@
 .gt-step:first-child{border-top:0}
 .gt-step:last-child{min-height:44svh}
 .gt-step__n{font-size:var(--fs-sub);color:var(--ink-2);font-variant-numeric:tabular-nums}
-.gt-title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);text-wrap:balance}
+.gt-title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);}
 .gt-step h2{font-size:var(--fs-title2);line-height:var(--lh-title1)}
-.gt-step p:not(.gt-step__n){font-family:var(--font);font-size:var(--fs-lead);line-height:1.6;color:var(--ink);max-width:34rem;text-wrap:pretty}
+.gt-step p:not(.gt-step__n){font-family:var(--font);font-size:var(--fs-lead);line-height:1.6;color:var(--ink);max-width:34rem;}
 .gt-step p.gt-hint{font-family:var(--font);font-size:var(--fs-sub);color:var(--ink-2)}
 .gt-step p.gt-watch{font-weight:500}
 /* A word to tap: the padding makes it a full touch target and the equal negative margin keeps the lines where they were. */

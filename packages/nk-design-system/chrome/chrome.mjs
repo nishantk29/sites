@@ -77,7 +77,8 @@ const BLOCK = /<!-- nk-(header|footer|notfound|theme) (\{[\s\S]*?\}) -->[\s\S]*?
 // footer stays the one shared markup; every page that renders the footer loads it.
 // With it goes the top bar's scrolling (js/top.js): the same pages need both.
 // A page whose bar does not stick (the front page) takes the egg alone.
-export const EGG_TAG = '<script type="module" src="/ds/js/egg.js"></script>';
+// lines.js (packages/foundation/lines.mjs) goes with it on every page: it keeps a last word from standing alone.
+export const EGG_TAG = '<script type="module" src="/ds/js/egg.js"></script><script type="module" src="/ds/js/lines.js"></script>';
 export const EGG_SCRIPT = `${EGG_TAG}<script type="module" src="/ds/js/top.js"></script>`;
 const RENDER = { header, footer: (a) => footer(a) + EGG_SCRIPT, notfound: (a) => notFound(a), theme: () => THEME_HEAD };
 

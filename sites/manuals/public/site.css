@@ -37,7 +37,7 @@
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body{font-synthesis:weight style}
-h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
+h1,h2,h3{font-family:var(--font-display);}
 /* Neither face draws all of Vietnamese or Hausa, so those pages keep the device's own fonts rather than mix two. */
 :root:lang(vi),:root:lang(ha){--font:var(--system);--font-display:var(--system)}
 
@@ -279,7 +279,4 @@ main p a{text-decoration-line:underline}
   .how__steps > li[id^=step]{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s4);align-items:center}
   .how__dates{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){.how__replay{display:none}.how__mark{transition:none}}
-
-/* Lines break evenly, so no single word is left alone under a heading or a product's name. */
-h1, h2, h3, .row__name, .types__name, .brands__name { text-wrap: balance; }
+@media (prefers-reduced-motion:reduce){.how__replay{display:none}.how__mark{transition:none}}/* Lines break evenly, so no single word is left alone under a heading or a product's name. */

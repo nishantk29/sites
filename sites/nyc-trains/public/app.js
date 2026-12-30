@@ -557,6 +557,20 @@ function selectStation(id) {
   refreshDetail();
 }
 function deselectStation() { detail.id = null; detail.seq++; renderDetail(); mapApi?.refresh(); }
+// An open station is a step of its own in the history, so Back closes it instead of leaving the site.
+// The entry under it is marked, which tells Back apart from a tab change.
+function pickStation(id) {
+  if (history.state?.pick) history.replaceState({ pick: id }, '');
+  else { history.replaceState({ unpicked: true }, ''); history.pushState({ pick: id }, ''); }
+  selectStation(id);
+}
+function closeStation() {
+  deselectStation();
+  if (history.state?.pick) history.back();
+}
+window.addEventListener('popstate', (e) => {
+  if (e.state?.pick) { selectStation(e.state.pick); mapApi?.refresh(); } else if (e.state?.unpicked && detail.id) deselectStation();
+});
 
 // ---------- tabs: Your stops, Stations and Map ----------
 // The hash names the tab (#stops, #stations, #map) and the last tab is remembered on this phone.
@@ -609,7 +623,7 @@ const mapCtx = {
   saved: (id) => state.stops.includes(id),
   selected: () => detail.id,
   here: () => state.here,
-  select: (id) => (id ? selectStation(id) : deselectStation()),
+  select: (id) => (id ? pickStation(id) : closeStation()),
   card: (html) => { detail.card = html; if (!detail.id) renderDetail(); },
   docksChanged: () => dockCards.refresh(),
   locate: async () => { const r = await locate(); browse.rebuild(); render(); refresh(); return r; },
@@ -664,7 +678,7 @@ function wire() {
   $('map-detail').addEventListener('click', (e) => {
     if (toggleExpand(e)) renderDetail();
     else if (e.target.closest('[data-detail-toggle]')) { if (e.target.closest('[aria-disabled="true"]')) return; toggleStop(detail.id); }
-    else if (e.target.closest('[data-detail-close]')) deselectStation();
+    else if (e.target.closest('[data-detail-close]')) closeStation();
     else if (detail.id && e.target.closest('[data-trip-from]')) {
       const st = state.stations.get(detail.id);
       setTripFrom(e.target.closest('[data-trip-from]').dataset.tripFrom === 'set' && st ? { lat: st.lat, lon: st.lon, name: st.name } : null);

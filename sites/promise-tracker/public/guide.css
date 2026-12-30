@@ -5,7 +5,7 @@ body.up .nk-top { position: sticky; }
 body.up .nk-foot { margin-top: 0; }
 body.up .rc-text { padding-bottom: var(--s7); }
 body.up main { margin-bottom: 0; }
-body.up h1, body.up h2, body.up h3, body.up .nk-top__name { font-family: var(--font-display); font-weight: var(--w-serif); margin: 0; text-wrap: balance; }
+body.up h1, body.up h2, body.up h3, body.up .nk-top__name { font-family: var(--font-display); font-weight: var(--w-serif); margin: 0; }
 body.up h1 { font-size: var(--fs-display); line-height: .96; letter-spacing: -.01em; }
 body.up h2 { font-size: var(--fs-title1); line-height: 1.04; letter-spacing: -.005em; }
 body.up h3 { font-size: var(--fs-title2); line-height: 1.08; letter-spacing: 0; }
@@ -13,10 +13,7 @@ body.up .nk-textpage h2 { font-size: var(--fs-title2); }
 body.up .nk-notfound__list { padding: 0; }
 body.up :focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 .up-wrap { width: min(var(--maxw), 100% - 2 * var(--margin)); margin-inline: auto; }
-.up-lead { font-size: var(--fs-lead); line-height: 1.45; }
-/* Headings break into even lines and paragraphs never end on a single word, where the browser can do it. */
-body.up :is(h1, h2, h3), body.up :is(.up-links, .up-plans, .up-parts, .up-questions) a { text-wrap: balance; }
-body.up :is(p, li) { text-wrap: pretty; }
+.up-lead { font-size: var(--fs-lead); line-height: 1.45; }/* Headings break into even lines and paragraphs never end on a single word, where the browser can do it. */
 .up-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
 .up-cite { font-size: var(--fs-sub); }
 body.up .up-cite a { position: relative; display: inline-block; padding: 0 var(--s1); text-underline-offset: 3px; }
@@ -79,7 +76,7 @@ body.up .up-more a { display: inline-flex; align-items: center; min-height: var(
 .up-compass { background: var(--deep); color: var(--deep-ink); padding: var(--s7) 0; }
 .up-compass[hidden] { display: none; }
 .up-compass .up-wrap { display: flex; align-items: center; gap: var(--s5); }
-.up-compass p { margin: 0; max-width: 34em; font-size: var(--fs-lead); line-height: 1.45; text-wrap: pretty; }
+.up-compass p { margin: 0; max-width: 34em; font-size: var(--fs-lead); line-height: 1.45; }
 .up-compass.is-north { background: #a50c12; color: #fff; }
 body.up .up-compass a { color: inherit; display: inline-flex; align-items: center; min-height: var(--tap); }
 .up-north svg { display: block; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.3, .7, .2, 1); }
@@ -90,7 +87,7 @@ body.up .up-compass a { color: inherit; display: inline-flex; align-items: cente
 .up-reach .up-wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s7); }
 .up-reach p { margin: var(--s3) 0 0; max-width: 24em; }
 .up-plans { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); align-content: start; }
-body.up .up-plans a { text-wrap: balance; display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-title3); line-height: 1.35; padding-block: var(--s2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; color: inherit; }
+body.up .up-plans a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-title3); line-height: 1.35; padding-block: var(--s2); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; color: inherit; }
 body.up .up-plans a:hover { text-decoration-thickness: 3px; }
 
 /* A page's own river runs from top to bottom, with the words on its banks. */

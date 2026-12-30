@@ -5,7 +5,11 @@
 // right, credits and the maker in the footer, so games and sites read as one family.
 
 import { GAMES_URL, SITES_URL, FAMILY, esc, homeIcon, helpIcon, feedbackLink, feedbackIcon, allIcon, menu as navMenu, searchField, notFoundMain } from '../foundation/components.mjs';
-import { themeSettings, THEME_HEAD } from '../foundation/theme.mjs';
+import { themeSettings, THEME_HEAD as THEME } from '../foundation/theme.mjs';
+import { LINES_SCRIPT } from '../foundation/lines.mjs';
+
+// The head of every game page: the theme choice, then the script that keeps a last word from standing alone.
+const THEME_HEAD = `${THEME}<script>${LINES_SCRIPT}</script>`;
 
 export { GAMES_URL, SITES_URL, THEME_HEAD };
 

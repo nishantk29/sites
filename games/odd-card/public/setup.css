@@ -8,7 +8,7 @@ body.v2{--bg:var(--f-bg);--ink:var(--f-ink);--tint:var(--dim);--tint2:var(--dim)
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .su{max-width:min(36rem,var(--page-max));margin:0 auto;display:flex;flex-direction:column;font-size:var(--f-fs-body);line-height:1.45;font-weight:400}
 .su h1,.su h2{font-weight:700;letter-spacing:0;margin:0}
-.su .disp{font-family:var(--f-display-font);font-weight:700;line-height:1.08;text-wrap:balance}
+.su .disp{font-family:var(--f-display-font);font-weight:700;line-height:1.08;}
 /* step dots: the progress line at the top of the content (no header bar) */
 .su .prog{display:flex;align-items:center;gap:var(--f-s3);padding:max(var(--f-s3),env(safe-area-inset-top)) calc(var(--f-s4) + var(--inset-r)) 0 calc(var(--f-s4) + var(--inset-l));min-height:var(--f-btn-h)}
 .su .prog ol{display:flex;gap:0;list-style:none;padding:0;margin:0}
