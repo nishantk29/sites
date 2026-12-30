@@ -35,7 +35,6 @@
   ],
   "pending": {
     "games/clue-board": [
-      "js: back-stack",
       "js: host-menu",
       "js: save-resume",
       "public/styles.css: control-height",
