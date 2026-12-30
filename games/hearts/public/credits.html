@@ -42,13 +42,13 @@ var n=ok(b.getAttribute('data-theme-choice'));if(n){d.setAttribute('data-theme',
 })();</script><script>(function(){var S='p,li,dd,dt,figcaption,summary,blockquote,legend,caption,h1,h2,h3,h4',done=[],seen=0,t;
 function top(n,i){var r=document.createRange();r.setStart(n,i);r.setEnd(n,i+1);var c=r.getClientRects()[0];return c&&c.top+c.height/2}
 function join(el){var w=document.createTreeWalker(el,4),a=[],n,i,j,after,low,high;while(n=w.nextNode())a.push(n);
-for(j=a.length-1;j>=0;j--){n=a[j];for(i=n.data.length-1;i>=0;i--){if(!/[ \n\t\r]/.test(n.data[i])){after=[n,i];continue}if(!after)continue;
+for(j=a.length-1;j>=0;j--){n=a[j];for(i=n.data.length-1;i>=0;i--){if(!/[ \n\t\r]/.test(n.data[i])){if(n.data[i]==='\u00a0')return;after=[n,i];continue}if(!after)continue;
 var k=i;while(k>=0&&/[ \n\t\r]/.test(n.data[k]))k--;if(k<0)return;
 if(/pre|nowrap/.test(getComputedStyle(n.parentNode).whiteSpace))return;
 low=top(after[0],after[1]);high=top(n,k);
 if(low&&high&&low-high>8){done.push([n,n.data]);n.data=n.data.slice(0,k+1)+'\u00a0'+n.data.slice(i+1)}return}}}
 function run(){var w=innerWidth,i;if(w!==seen){seen=w;for(i=done.length;i--;)done[i][0].data=done[i][1];done=[]}
-var a=document.querySelectorAll(S);for(i=0;i<a.length;i++)if(!a[i].querySelector(S+',div,ul,ol,table,br')&&!a[i].isContentEditable)join(a[i]);
+var a=document.querySelectorAll(S+',span');for(i=0;i<a.length;i++)if((a[i].tagName!=='SPAN'||getComputedStyle(a[i]).display==='block')&&!a[i].querySelector(S+',div,ul,ol,table,br')&&!a[i].isContentEditable)join(a[i]);
 if(o)o.takeRecords()}
 function soon(){clearTimeout(t);t=setTimeout(run,60)}var o;
 document.addEventListener('DOMContentLoaded',function(){run();if(document.fonts)document.fonts.ready.then(soon);
