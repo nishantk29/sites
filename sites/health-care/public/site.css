@@ -90,7 +90,7 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em;}/* short labels 
 .hc-scene-stethoscope .hc-art,.hc-scene-padlock .hc-art{width:min(48%,13rem)}
 .hc-scene:nth-child(even) .hc-art{justify-self:end}
 .hc-scene strong{color:var(--bar-2);font-variant-numeric:tabular-nums}
-.hc .hc-aside{color:var(--ink-3);font-size:var(--fs-sub)}
+.hc .hc-aside{color:var(--ink-3)}
 .hc-on{display:grid;justify-items:start}
 .hc-on a{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:700}
 .hc-on a+a{margin-top:var(--s3)}
