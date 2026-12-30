@@ -37,6 +37,12 @@ export const allIcon = gridIcon;
 // The browser's popover does the opening, Escape and click-away, so there is no script. items: the rows' HTML, in order.
 export const menu = ({ p, items, word = false }) => `<button type="button" class="${p}nav-btn" popovertarget="${p}nav" aria-label="Site menu" title="Menu">${word ? `<span class="${p}nav-btn__word">Menu</span>` : ''}${svg(`${p}nav-btn__icon`, '<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>`
   + `<nav class="${p}nav" id="${p}nav" popover aria-label="Site menu">${items.join('')}</nav>`;
+// Feedback (owner ask, 2026-12-30): every menu and footer links to the one page that takes a note
+// (sites/sites-hub/src/feedback.js). The policy lets that page see which page the person came from, so nobody has to say.
+export const FEEDBACK_URL = `${SITES_URL}feedback/`;
+export const feedbackLink = (cls, inner = 'Feedback') => `<a class="${cls}" href="${FEEDBACK_URL}" referrerpolicy="no-referrer-when-downgrade">${inner}</a>`;
+export const feedbackIcon = (cls) => svg(cls, '<path d="M4.5 5.5h15v10.5H11L6.5 19.5V16h-2z"/>');
+
 export const searchIcon = (cls) => svg(cls, '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>');
 
 // The family home link's visible label. Its accessible name is the label itself, so what you see is what is announced.

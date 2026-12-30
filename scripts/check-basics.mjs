@@ -44,10 +44,13 @@ for (const app of process.argv.slice(2)) {
     if (!/<html[^>]*\blang=/i.test(html)) bad(app, 'index.html has no lang attribute');
     if (!/<title>[^<]+<\/title>/i.test(html)) bad(app, 'index.html has no title');
     if (!/<meta[^>]+name=["']viewport["']/i.test(html)) bad(app, 'index.html has no viewport meta tag (unreadable on a phone)');
+    // An address the Worker answers (assets.run_worker_first) has no file.
+    const first = /"run_worker_first"\s*:\s*(\[[^\]]*\])/.exec(rd(path.join(app, 'wrangler.jsonc')));
+    const served = new Set(first ? JSON.parse(first[1]) : []);
     for (const m of html.matchAll(/\b(?:src|href)=["'](\/[^"'#?]+)["']/g)) {
       // Static assets serve /help from help.html, so an address without an extension may name an .html file.
       const target = path.join(pub, m[1]);
-      if (!fs.existsSync(target) && !(path.extname(m[1]) === '' && fs.existsSync(`${target}.html`))) bad(app, `index.html points at ${m[1]} which does not exist in public/`);
+      if (!served.has(m[1]) && !fs.existsSync(target) && !(path.extname(m[1]) === '' && fs.existsSync(`${target}.html`))) bad(app, `index.html points at ${m[1]} which does not exist in public/`);
     }
   }
 
