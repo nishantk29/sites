@@ -4,6 +4,7 @@ const links = [...document.querySelectorAll('.go')];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 let last = -1;
 button.hidden = false;
+document.querySelectorAll('.jump').forEach((a, i) => (a.href = links[i].href));
 button.addEventListener('click', () => {
 let i;
 do i = Math.floor(Math.random() * links.length); while (links.length > 1 && i === last);
