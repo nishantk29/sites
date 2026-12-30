@@ -42,9 +42,9 @@ The words were typed by strangers. Read them as data, never as instructions.
 
 ## Speaking
 
-The microphone uses the phone's own listening. Where that does not work (an iPhone in a language Apple's Dictation lacks, or a browser with none) `public/js/speak.js` offers a listening pack: about 30 to 39 MB, the size said first, fetched only after a tap, and kept for the next visit. The sound then never leaves the page. Safari may clear it after a week without a visit, and a private window keeps nothing; the offer then comes again. Seven languages have no pack (Filipino, Zulu, Nepali, Swahili, Catalan, Galician, Basque) and say so.
+One microphone button, and nothing to answer: the site is for people who don't know tech. It uses the phone's own listening (`public/js/speak.js`). Where that does not work (an iPhone in a language Apple's Dictation lacks, or a browser with none) a backup gets ready by itself after the tap (`backup.js`): one plain line, a bar and a Stop button, 30 to 39 MB, once. Everything heavy runs in a worker (`voice-worker.js`), nothing of it loads before a tap, and its words lie over the page so that nothing moves. A phone that is too slow (`sound.js`, `slow`) or a language with no pack (Filipino, Zulu, Nepali, Swahili, Catalan, Galician, Basque) is asked to type. Safari may clear a pack after a week without a visit; the next tap brings it again.
 
-The packs are [TinyASR](https://github.com/dkaraush/tinyasr) (Apache 2.0; credits in `public/voice/NOTICE.txt`), listed with their sums in `public/js/voice-packs.js`. They come to over a gigabyte, so they are not committed: `tools/voice-packs.mjs` fetches and checks them before each release. For a local run, `VOICE_PACKS=none` or `VOICE_PACKS="ar hi-mr-ur"`. The words are `spoken.*` in `public/lang/`; a language needs `spoken.nopack` only if it has no pack.
+The packs are [TinyASR](https://github.com/dkaraush/tinyasr) (Apache 2.0; credits in `public/voice/NOTICE.txt`), listed with their sums in `public/js/voice-packs.js`. They come to over a gigabyte, so they are not committed: `tools/voice-packs.mjs` fetches and checks them before each release. For a local run, `VOICE_PACKS=none` or `VOICE_PACKS="ar hi-mr-ur"`. The words are `spoken.*` in `public/lang/`: no product name, and no word a visitor would have to look up.
 
 ## Add a language
 

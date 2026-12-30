@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { COMMIT, ENGINE, megabytes, packOf, PACKS, PIECE, pieces } from '../public/js/voice-packs.js';
-import { finished, thin } from '../public/js/voice.js';
+import { finished, slow, SLOW, thin } from '../public/js/sound.js';
 import { next, phoneCan } from '../public/js/speak.js';
 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'), json = (p) => JSON.parse(read(p));
@@ -17,15 +17,30 @@ test('every language has one pack, or is one of the seven that have none', () =>
   for (const l of NONE) assert.equal(packOf(l), undefined);
 });
 
-test('the offer says the size, and a language without a pack says so, each in its own words', () => {
+test('nothing is asked of the visitor: one plain line while it gets ready, a way to stop, and typing where it cannot work', () => {
   for (const code of langs) {
-    const own = json(`public/lang/${code}.json`), need = packOf(code) ? ['offer', 'get', 'stopped', 'ready', 'think', 'none', 'mic'] : ['nopack', 'none', 'mic'];
-    for (const k of need) { assert.ok(own[`spoken.${k}`]?.trim(), `${code} ${k}`); if (code !== 'en') assert.notEqual(own[`spoken.${k}`], en[`spoken.${k}`], `${code} ${k}`); }
-    if (!packOf(code)) continue;
-    assert.match(own['spoken.offer'], /\{n\}/, code);
-    assert.ok(own['spoken.stopped'].includes(own['spoken.get']), `${code}: "try again" names the button as it is written`);
-    assert.ok(megabytes(code) >= 25 && megabytes(code) <= 45, code);
+    const own = json(`public/lang/${code}.json`), need = ['none', 'mic', 'type', ...(packOf(code) ? ['prep', 'stop', 'stopped', 'ready', 'think'] : [])];
+    for (const k of need) { assert.ok(own[`spoken.${k}`]?.trim(), `${code} ${k}`); if (code !== 'en' && k !== 'stop') assert.notEqual(own[`spoken.${k}`], en[`spoken.${k}`], `${code} ${k}`); }
+    if (packOf(code)) { assert.match(own['spoken.prep'], /\{n\}/, code); assert.ok(megabytes(code) >= 25 && megabytes(code) <= 45, code); assert.doesNotMatch(own['spoken.prep'], /\?|？|؟/, code); }
+    for (const k of need) assert.doesNotMatch(own[`spoken.${k}`], /tinyasr|offline|download|\bpack\b|\bmodel\b/i, `${code} ${k}`);
   }
+});
+
+test('nothing of the backup is fetched before the microphone is tapped', () => {
+  const need = new Set(), go = (f) => { if (need.has(f)) return; need.add(f); for (const [, m] of read(`public/js/${f}`).matchAll(/^import [^;]*?'\.\/([\w-]+\.js)'/gm)) go(m); };
+  go('app.js'); assert.ok(need.has('speak.js'));
+  for (const f of ['backup.js', 'voice.js', 'voice-packs.js', 'sound.js', 'voice-worker.js']) assert.ok(!need.has(f), f);
+  assert.match(read('public/js/speak.js'), /import\('\.\/backup\.js'\)/);
+});
+
+test('a phone that is too slow is told to type before anything large is fetched', () => {
+  const clock = (ms) => { let n = 0; return () => { n += ms / 1; return n; }; };
+  assert.equal(slow(clock(SLOW / 2)), false); assert.equal(slow(clock(SLOW * 2)), true);
+  const worker = read('public/js/voice-worker.js'); assert.ok(worker.indexOf('slow()') < worker.indexOf('await load(m.lang)'));
+});
+
+test('what the microphone says lies over the page, so nothing moves', () => {
+  assert.match(read('public/site.css'), /\.over\{position:relative;height:0/); assert.match(read('public/site.css'), /\.spoken\{position:absolute/);
 });
 
 test('the phone listens by itself wherever it can', () => {
@@ -35,11 +50,11 @@ test('the phone listens by itself wherever it can', () => {
   assert.equal(phoneCan('hi', { apple: true, own: false }), false);
 });
 
-test('a pack is offered when the phone cannot listen, not when nobody spoke or the microphone is off', () => {
-  for (const e of ['network', 'service-not-allowed', 'language-not-supported']) assert.equal(next(e, 1), 'pack', e);
+test('the backup is used when the phone cannot listen, not when nobody spoke or the microphone is off', () => {
+  for (const e of ['network', 'service-not-allowed', 'language-not-supported']) assert.equal(next(e, 1), 'backup', e);
   for (const e of ['not-allowed', 'audio-capture']) assert.equal(next(e, 1), 'mic', e);
   assert.equal(next('no-speech', 3), 'none'); assert.equal(next(undefined, 1), 'none');
-  assert.equal(next(undefined, 2), 'pack', 'ended twice without a word or a reason: it does not work here');
+  assert.equal(next(undefined, 2), 'backup', 'ended twice without a word or a reason: it does not work here');
   assert.equal(next('aborted', 5), '');
 });
 

@@ -8,6 +8,7 @@ import { SCAM, NETS, WITHOUT } from './local.js';
 import { globe } from './globe.js';
 import { CUTS, QUICK, SHELVES, SWITCH, apart, cutsFor, named, wordsFor } from './shortcuts.js';
 import { flow, phrases, thai, burmese, closed, khmer, lao, particle } from './phrases.js';
+import { quiet, speaking } from './speak.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
@@ -189,8 +190,8 @@ function home() {
     <h1>${head(t('search.label'))}</h1>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
       <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
-      <p class="quiet">${prose(t('search.note'))}${t('privacy.title').length > 14 ? ' ' : '&nbsp;'}<a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p></div>
-    ${innerWidth < 740 ? '' : '<div class="stage hero"></div>'}</div></div><div id="found" aria-live="polite">${walls()}</div>${lang === 'en' ? '' : `<div class="after">${translated('wrap')}</div>`}`;
+      <p class="quiet">${prose(t('search.note'))}${t('privacy.title').length > 14 ? ' ' : '&nbsp;'}<a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p>${innerWidth < 740 ? '' : '<div class="over"><div class="spoken" role="status"></div></div>'}</div>
+    ${innerWidth < 740 ? '' : '<div class="stage hero"></div>'}</div></div>${innerWidth < 740 ? '<div class="over"><div class="spoken" role="status"></div></div>' : ''}<div id="found" aria-live="polite">${walls()}</div>${lang === 'en' ? '' : `<div class="after">${translated('wrap')}</div>`}`;
   // The words on this phone are too small, and a finger makes them big: what the whole site is for, in one picture.
   // On a phone the first problems are worth more than the picture.
   const hero = main.querySelector('.hero');
@@ -201,9 +202,7 @@ function home() {
   q.addEventListener('input', () => { vis(); clearTimeout(timer); timer = setTimeout(() => answer(q.value, false), 350); });
   clear.addEventListener('click', () => { q.value = ''; vis(); answer('', false); q.focus(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); q.blur(); answer(q.value, true); });
-  // Speaking lives in speak.js, asked for once the page is drawn, so that it is there before the first tap.
-  const mouth = import('./speak.js').then((m) => { m.quiet(); return m.speaking({ mic, q, lang, voice: L().voice, t, say: (text) => { say(mic, text); return main.querySelector('.told'); }, done: (text) => { q.value = text; vis(); main.querySelector('.told')?.remove(); answer(text, true); } }); });
-  mouth.then((tap) => mic.addEventListener('click', tap)).catch(() => mic.addEventListener('click', () => { say(mic, t('search.novoice')); q.focus(); }));
+  quiet(); speaking({ mic, q, lang, voice: L().voice, t, panel: main.querySelector('.spoken'), done: (text) => { q.value = text; vis(); answer(text, true); } });
   loadSearch().catch(() => { /* offline: tried again when they ask */ });
 }
 // Latin letters first, then the writing of the visitor's language or of the question, each fetched once. A language marked "own" in
