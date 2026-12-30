@@ -1,0 +1,8 @@
+{
+  "rule": "Be Right Back has a log-on sound on each of its computers.",
+  "source": "owner ask 2026-12-30",
+  "scope": "all",
+  "check": "sites/be-right-back/test/pages.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
