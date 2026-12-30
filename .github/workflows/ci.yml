@@ -213,6 +213,9 @@ jobs:
       - name: Light/dark button, accents kept and header wrap (Chromium, static apps; before the long smoke run)
         if: ${{ steps.part.outputs.list != '' && startsWith(matrix.part, '0/') }}
         run: PW_DIR="$RUNNER_TEMP/pw" THEME_DYNAMIC=0 node --test scripts/theme-toggle.test.mjs
+      - name: One header and menu on every app (Chromium, static apps)
+        if: ${{ steps.part.outputs.list != '' && startsWith(matrix.part, '0/') }}
+        run: PW_DIR="$RUNNER_TEMP/pw" HEADER_DYNAMIC=0 node --test scripts/header-consistency.test.mjs
       - name: Browser smoke, design guide and accessibility
         if: ${{ steps.part.outputs.list != '' }}
         env:
