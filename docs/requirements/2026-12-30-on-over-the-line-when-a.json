@@ -1,0 +1,8 @@
+{
+  "rule": "On Over the Line, when a claim can't be checked, the examples to try come first and are on a phone's first screen.",
+  "source": "owner ask 2026-12-30",
+  "scope": "over-the-line",
+  "check": "sites/over-the-line/test/rows.test.js",
+  "status": "enforced",
+  "note": ""
+}

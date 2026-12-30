@@ -1,0 +1,8 @@
+{
+  "rule": "On Top Rung, Back returns to the screen before and never leaves the game; mid-game it asks first.",
+  "source": "owner ask 2026-12-30",
+  "scope": "games/clue-board",
+  "check": "games/clue-board/test/e2e/back.e2e.mjs",
+  "status": "manual",
+  "note": ""
+}
