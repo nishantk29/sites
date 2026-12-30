@@ -167,7 +167,7 @@ function cut(id) {
   const all = Object.keys(SHELVES).flatMap((s) => cutsFor(kind, s)), g = cutGlass(), key = cutKey(id), how = t(key), note = [has(`${key}.note`) && t(`${key}.note`), has(`${key}.${country}`) && t(`${key}.${country}`), switchNote(id, g)].filter(Boolean).join(' '), name = t(`cut.${id}.name`), next = all[(all.indexOf(id) + 1) % all.length], turnon = CUTS[id][kind].turnon;
   main.innerHTML = `<div class="answer"><div class="top topic"><div class="wrap"><h1>${head(name)}</h1></div></div>
     <div class="trail one wrap"><div class="words now"><p class="say">${rich(how, g)}</p><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 26)}</button>${note ? `<p class="quiet">${rich(note, g)}</p>` : ''}${turnon ? `<a class="link" href="#${turnon}">${esc(t('cuts.how'))}</a>` : ''}</div><div class="stage"></div></div>
-    <div class="bar"><div class="wrap moves"><button class="big plain" type="button" data-back>${PREV}${esc(t('step.back'))}</button><button class="big" type="button" data-go="cut-${next}">${esc(t('cuts.next'))}${NEXT}</button></div></div></div>`;
+    <div class="bar moves wrap"><button class="big plain" type="button" data-back>${PREV}${esc(t('step.back'))}</button><button class="big" type="button" data-go="cut-${next}">${esc(t('cuts.next'))}${NEXT}</button></div></div>`;
   const stage = main.querySelector('.stage'), b = document.createElement('button'); b.type = 'button'; b.className = `film act${g.rtl ? ' left' : ''}`;
   const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
   main.querySelector('[data-back]').addEventListener('click', () => { if (visited.length > 1) history.back(); else location.replace('#shortcuts'); });
@@ -315,7 +315,8 @@ const LAST = {
   try: { say: 'end.know', moves: () => go('', 'end.more', 'plain') + go('ask', 'end.try') },
 };
 // An answer is one line of steps, each with its number. The one being done is open: its picture, and a button that reads it.
-// Back and Next stay at the bottom of the screen. Back does what the phone's own Back does: a step, then the list.
+// Back and Next stand under the open step, in the page itself: a bar held to the bottom of the screen has floated up over the steps
+// in Safari on an iPhone. Back does what the phone's own Back does: a step, then the list.
 let doing = null;
 const visited = []; // the places in this visit, so that Back can go where the person came from
 function fix(id, n) {
@@ -326,14 +327,13 @@ function fix(id, n) {
   const lines = all.map((step, i) => ({ step, mark: TIPS.has(step.say) ? '!' : (count += 1), say: told1(step, then = !then && step.say === 'do.tap' && all[i - 1]?.say === 'do.tap'), note: step.note ? t(step.note) : '', more: step.firms ? firms() : '' })), ending = lines.length + 1;
   lines.push({ mark: YES, say: t(f.told || last.say), note: '' });
   main.innerHTML = `<div class="answer${GROUPS.scams.includes(id) ? ' trick' : ''}${!known && !(f.all && !f.kinds) ? ' which' : ''}"><div class="top topic"><div class="wrap"><h1>${head(t(`${id}.name`))}</h1>${suits(id) ? '' : `<div class="abroad">${abroad(id, 'link')}</div>`}${f.all && !f.kinds ? '' : kinds()}</div></div>
-    <div class="trail wrap"><ol role="list">${lines.map((l, i) => `<li${l.mark === '!' ? ' class="tip"' : ''}><span class="num" aria-hidden="true">${l.mark}</span><div class="words"><h2 class="say"><a href="#${id}-${i + 1}" data-step="${i + 1}">${rich(l.say, g)}</a></h2>${l.note ? `<p class="quiet">${rich(l.note, g)}</p>` : ''}${l.more ? `<div class="more">${l.more}</div>` : ''}${i + 1 === ending && (last.more || f.also) ? `<div class="more">${last.more?.(id) || ''}${f.also ? `<a class="link" href="#${f.also}">${esc(t(`${f.also}.name`))}</a>` : ''}</div>` : ''}</div></li>`).join('')}</ol><div class="stage"></div></div>
-    <div class="bar"><div class="wrap moves"></div></div></div>`;
-  const box = main.querySelector('.answer'), rows = [...box.querySelectorAll('.trail li')], stage = box.querySelector('.stage'), bar = box.querySelector('.moves');
+    <div class="trail wrap"><ol role="list">${lines.map((l, i) => `<li${l.mark === '!' ? ' class="tip"' : ''}><span class="num" aria-hidden="true">${l.mark}</span><div class="words"><h2 class="say"><a href="#${id}-${i + 1}" data-step="${i + 1}">${rich(l.say, g)}</a></h2>${l.note ? `<p class="quiet">${rich(l.note, g)}</p>` : ''}${l.more ? `<div class="more">${l.more}</div>` : ''}${i + 1 === ending && (last.more || f.also) ? `<div class="more">${last.more?.(id) || ''}${f.also ? `<a class="link" href="#${f.also}">${esc(t(`${f.also}.name`))}</a>` : ''}</div>` : ''}</div></li>`).join('')}</ol><div class="stage"></div></div></div>`;
+  const box = main.querySelector('.answer'), rows = [...box.querySelectorAll('.trail li')], stage = box.querySelector('.stage'), bar = document.createElement('div'); bar.className = 'bar moves';
   const ear = document.createElement('button'); ear.type = 'button'; ear.className = 'hear act'; ear.setAttribute('aria-label', t('step.hear')); ear.innerHTML = ico('sound', 26);
   ear.addEventListener('click', () => { const l = lines[doing.at - 1]; hear(ear, [l.say, l.note].filter(Boolean).map((w) => spoken(w, g)).join(' ')); });
   const wide = matchMedia('(min-width:900px),(min-width:600px) and (orientation:landscape)');
   // On a phone the picture stands under the words of its step; with room, beside them all.
-  const settle = () => { if (wide.matches) box.querySelector('.trail').append(stage); else rows[Math.min(doing.at, lines.length - 1) - 1].querySelector('.words').append(stage); };
+  const settle = () => { if (wide.matches) box.querySelector('.trail').append(stage); else rows[Math.min(doing.at, lines.length - 1) - 1].querySelector('.words').append(stage); rows[doing.at - 1].querySelector('.words').append(bar); };
   doing = { id, kind, lang, box, at: 0, settle, go(to, still1 = false) {
     const from = rows[to - 1].getBoundingClientRect().top; synth?.cancel(); film?.stop(); this.at = to;
     rows.forEach((li, i) => { li.classList.toggle('now', i + 1 === to); li.classList.toggle('done', i + 1 < to); if (i + 1 === to) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });

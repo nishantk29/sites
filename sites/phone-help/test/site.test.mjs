@@ -7,6 +7,7 @@ import { TILES, tile, reach, TALL, WIDE, FLOOR } from '../public/js/tiles.js';
 import { PLACES, countryOf } from '../public/js/countries.js';
 import { SCAM, NETS, WITHOUT } from '../public/js/local.js';
 import { MORE } from '../public/js/more.js';
+import { sideways } from '../public/js/globe.js';
 import { show } from '../public/js/shows.js';
 import { ICONS, joined, text, wide } from '../public/js/draw.js';
 import { phrases, thai, particle } from '../public/js/phrases.js';
@@ -414,4 +415,15 @@ test('a menu name in another language never loses half a pair of quotation marks
   for (const { code } of langs) for (const [k, names] of Object.entries(json(`lang/${code}.json`)._phone || {})) if (k !== 'unsure') for (const v of Object.values(names)) {
     assert.ok(count(v, '"') % 2 === 0 && count(v, '«') === count(v, '»') && count(v, '(') === count(v, ')'), `${code} ${k}: ${v}`);
   }
+});
+
+test('nothing is held to the bottom of the screen: on an iPhone such a bar floated up over the steps', () => {
+  const css = readFileSync(new URL('site.css', pub), 'utf8');
+  for (const [rule] of css.matchAll(/[^{}]*\{[^{}]*position:(?:sticky|fixed)[^{}]*\}/g)) assert.doesNotMatch(rule, /[{;](?:bottom|inset|inset-block|inset-block-end):/, rule.trim().slice(0, 80));
+});
+
+test('a finger on the globe scrolls the page unless it goes clearly sideways', () => {
+  for (const [dx, dy] of [[0, -9], [0, 9], [8, 8], [-8, 7], [9, -8]]) assert.equal(sideways(dx, dy), false, `${dx} ${dy}`);
+  for (const [dx, dy] of [[9, 0], [-9, 2], [12, -6]]) assert.equal(sideways(dx, dy), true, `${dx} ${dy}`);
+  assert.doesNotMatch(readFileSync(new URL('site.css', pub), 'utf8'), /#globe\{[^}]*touch-action:(?:none|pan)/);
 });

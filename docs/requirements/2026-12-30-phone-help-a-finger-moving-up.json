@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help: a finger moving up or down scrolls the page also when it starts on the globe; the globe stays",
+  "source": "owner ask 2026-12-30",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
