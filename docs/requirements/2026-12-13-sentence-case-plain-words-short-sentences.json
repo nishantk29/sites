@@ -1,6 +1,6 @@
 {
   "id": "R-046",
-  "rule": "Sentence case, plain words, short sentences, verb-first button labels",
+  "rule": "Sentence case, plain words, sentences that flow, verb-first button labels",
   "source": "docs/voice.md",
   "scope": "all",
   "check": null,

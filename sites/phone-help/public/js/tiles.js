@@ -9,7 +9,7 @@ export const TILES = {
   battery: 'battery', charge: 'plug bolt', storage: 'full', slow: 'snail', wifi: 'wifi cross', data: 'bars cross', hot: 'phone heat', sleep: 'moon zed', torch: 'torch', ear: 'ear note',
   language: 'speech world', update: 'phone down', block: 'dial stop', lost: 'phone question', link: 'link hook', details: 'card lock', password: 'key', vpn: 'shield world', email: 'mail', ai: 'robot chat', talk: 'mic sound',
   // Subjects
-  see: 'eye', calls: 'bell', fix: 'crash', net: 'map', apps: 'photo', day: 'torch', wa: 'speech', safe: 'lock', scams: 'mask', mail: 'mail', aiapps: 'robot',
+  cuts: 'swipe', see: 'eye', calls: 'bell', fix: 'crash', net: 'map', apps: 'photo', day: 'torch', wa: 'speech', safe: 'lock', scams: 'mask', mail: 'mail', aiapps: 'robot',
 };
 // The second object, the trouble itself, is filled yellow. So are a few that stand alone.
 const YELLOW = ['bell', 'torch', 'lock', 'key', 'battery', 'full', 'crash'];

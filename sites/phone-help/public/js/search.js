@@ -284,6 +284,14 @@ function risky(text) {
   const has = new Set(ideasIn(normalise(text).split(' ').map(roman)));
   return ['cheat', 'link', 'secret'].some((x) => has.has(x)) || (has.has('ask') && !has.has('wifi') && ['bank', 'card', 'code'].some((x) => has.has(x)));
 }
+// Answers found by their own name in the question and not learned from examples: the word is the same in every language.
+// A question that sounds like a trick, such as someone asking for the code of an eSIM, still shows the warnings beside it.
+export const NAMED = { esim: /\bi?esim(?!er|en)|\be sim cards?\b|\bsail[iy]\b|hola ?fl[iy]|\baira?lo\b|이심|e심|イーシム|อีซิม|(^| )([еэ]сим|ইসিম|[ईइ]सिम|[ઈઇ]સિમ|ഇസിം|இசிம்|ఇసిమ్|ಇಸಿಮ್|ਈਸਿਮ|ଇସିମ|(اي|ا|ئي)س[يى]?م)/ };
+export function byName(ranked, text) {
+  // Written e-SIM or eSIM. In Turkish "eşim" is a husband or wife.
+  const t = normalise(String(text).replace(/[-‐‑–\u200c\u200d]/g, '').replace(/eş/gi, ' ')), found = Object.keys(NAMED).filter((id) => NAMED[id].test(t));
+  return found.length && ranked[0]?.intent !== 'danger' ? [...found.map((intent) => ({ intent, score: 0.6 })), ...ranked.map((x) => ({ ...x, score: x.score * 0.4 }))] : ranked;
+}
 // Pairs that people ask about in the same words: Wi-Fi or mobile data, an AI app or talking to one.
 const TWINS = { wifi: 'data', data: 'wifi', ai: 'talk', talk: 'ai', dark: 'nightlight' };
 export const LIMITS = { sure: 0.65, offer: 0.02, risk: 0.03, twin: 0.03 };

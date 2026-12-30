@@ -2,13 +2,13 @@
 
 How every page, game and site in this repo should read. One copy, used by every agent. If a rule here is wrong, fix it here in a PR.
 
-The short version: write the way a friend explains a game at the table. Warm, plain, short. Say what to do, then stop.
+The short version: write the way a friend who knows the subject explains it. Warm, plain and easy to read. Say it, then stop.
 
 ## The voice
 
 - **Talk to the player.** Use "you" for the person holding the phone and "the next player" or a name for anyone else. Not "the user" or "one".
 - **Plain words.** "Pick", not "select". "Start", not "initiate". "Lose a life", not "a life is deducted". If a ten-year-old at the table would ask what a word means, use a different word.
-- **Short sentences.** One idea each. Most should be under 20 words. A page of rules should fit on a phone screen without scrolling more than once.
+- **Sentences that flow.** Join facts that belong together and vary the length. A run of clipped sentences reads as machine-written. If a long sentence is hard to follow, split it. When two versions work, take the easier one. A page of rules should fit on a phone screen without scrolling more than once.
 - **Active voice.** Say who does it. "The referee taps **Good word**", not "Good word is tapped".
 - **Warm, not cute.** A little personality is fine on a home page or a win screen. Rules, errors and anything about money, data or deleting stay straight. No jokes in an error.
 - **Sound like a person.** Read it out loud. If you wouldn't say it at a table, rewrite it.
@@ -56,7 +56,9 @@ Check the rules against the game itself (the engine and a real playthrough), not
 - Times in 12-hour form with am/pm and, on sites with live data, the time zone: "7:42 pm ET".
 - Money with the symbol and no trailing zeros for whole amounts: "$40", "$12.50".
 
-## Capitals and punctuation
+## Capitals, bold and punctuation
+
+- **Bold is for headings and the thing to tap**, such as a button's name in a How to play step. Don't bold for emphasis.
 
 - **Sentence case everywhere**: headings, buttons, labels, tabs, menus. Capitalize only the first word and proper names. "How to play", not "How To Play".
 - **Never all caps**, in the text or by CSS (`text-transform: uppercase`). Not for labels, badges or emphasis.
@@ -72,7 +74,10 @@ These read as filler or as machine-written. Cut them.
 
 - Openers and fluff: "Welcome to…", "Get ready to…", "Simply…", "Just…", "Easily…", "Seamlessly…", "It's that simple."
 - Marketing words: "streamline", "empower", "supercharge", "elevate", "unlock", "immersive", "ultimate", "world-class", "cutting-edge", "next-level", "game-changer", "experience" as a verb or as a vague noun.
-- Rhythm tricks: "Not X. Y.", "No X. Just Y.", lists of three for the sake of three, a short punchline sentence at the end of every section.
+- Rhythm tricks: "Not X. Y.", "No X. Just Y.", lists of three for the sake of three, a clever line that closes a paragraph or card.
+- Slogans and labels in front of a sentence ("The idea: …"). Say the thing.
+- Pages describing themselves: how a picture moves, "in plain words", "open one to read more". Keep the facts, sources and safety notices.
+- Technical details such as which company runs a search. They go on the privacy page.
 - Calling something "theater".
 - Hedges and padding: "Please note that", "In order to", "It's important to", "feel free to", "at this time".
 - Labels above headings (eyebrows and kickers), numbered section labels, and headings that are full sentences at display size.

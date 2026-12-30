@@ -181,7 +181,7 @@ export function home({ entries, brands, library = null, types = new Map() }) {
   ${ink('hero', 'hero__art', 640, 400)}
   <div class="hero__words">
   <h1>Find the manual</h1>
-  <p class="hero__lead">Type a brand or model. You get the maker's own PDF, saved with a name you can find later.</p>
+  <p class="hero__lead">Type a brand or model to get the maker's own PDF manual, saved under a name you can find later.</p>
   ${searchForm({ names, focus: true })}
   <p class="hero__count">${library ? `${sizeWords(library, entries, brands)}.` : `${entries.length} models from ${brands.length} brands.`}</p>
   </div>
@@ -197,7 +197,7 @@ export function home({ entries, brands, library = null, types = new Map() }) {
 <section class="block how-home" aria-labelledby="how-h">
   <a class="how-home__art" href="/how/${HOW[0].slug}" aria-label="${howTitle(HOW[0])}"><svg viewBox="${HOW[0].view}" aria-hidden="true" focusable="false"><use href="/art/${HOW[0].art}.svg#ink"/></svg></a>
   <div><h2 id="how-h">How does it work?</h2>
-  <p>Watch a machine come apart, with every part explained in plain words.</p>
+  <p>Watch a machine come apart and see what each part does.</p>
   <ul class="links">${HOW.slice(0, 5).map((h) => `<li><a href="/how/${h.slug}">${h.title}</a></li>`).join('')}</ul>
   <p class="how-link"><a href="/how">See them all</a></p></div>
 </section>

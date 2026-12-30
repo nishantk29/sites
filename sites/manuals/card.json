@@ -1,6 +1,6 @@
 {
   "name": "Manuals",
-  "desc": "Type a brand or model. You get the maker's own PDF, saved with a name you can find later.",
+  "desc": "Type a brand or model to get the maker's own PDF manual, saved under a name you can find later.",
   "descFrom": "src/render.js",
   "css": "public/site.css",
   "colours": {

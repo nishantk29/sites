@@ -77,7 +77,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-nav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + var(--control-h) + var(--s4)) max(var(--margin),calc((100% - var(--maxw)) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * var(--margin));max-height:calc(100dvh - var(--control-h) - var(--s4) - var(--s4));overflow-y:auto;margin:0;padding:var(--s2);
   border:var(--line) solid color-mix(in srgb,var(--ink) 20%,var(--bg));border-radius:var(--r-control);background:var(--bg);color:var(--ink)}
 .nk-nav:popover-open{display:grid;gap:var(--s1)}
-.nk-nav[popover] > a,.nk-settings > summary,.nk-settings button{display:flex;align-items:center;justify-content:flex-start;gap:var(--s3);box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:var(--control-h);margin:0;padding:0 var(--s3);
+.nk-nav[popover] > a,.nk-settings button{display:flex;align-items:center;justify-content:flex-start;gap:var(--s3);box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:var(--control-h);margin:0;padding:0 var(--s3);
   border-radius:var(--r-control);color:inherit;font:inherit;font-size:var(--nk-fs-body);font-weight:var(--nk-w-bold);line-height:1.2;text-align:left;text-decoration:none}
 .nk-nav .nk-nav__game{display:grid;gap:var(--s1);margin-bottom:var(--s1);padding-bottom:var(--s2);border-bottom:var(--line) solid color-mix(in srgb,var(--ink) 20%,var(--bg))}
 .nk-nav .nk-nav__item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;width:100%;min-height:var(--control-h);margin:0;padding:var(--s2) var(--s3);border:0;border-radius:var(--r-control);background:none;color:inherit;
@@ -90,16 +90,23 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-nav > a:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .nk-nav svg{flex:none;width:24px;height:24px}
 .nk-nav .nk-family-link__label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-/* Settings (packages/foundation/theme.mjs): Automatic, Light and Dark under one row, the chosen one dotted. */
-.nk-settings > summary{list-style:none;cursor:pointer}
-.nk-settings > summary::-webkit-details-marker{display:none}
-.nk-settings button{border:0;background:none;cursor:pointer;font-weight:var(--nk-w-regular);-webkit-appearance:none;appearance:none}
-.nk-settings button::before{content:"";flex:none;width:var(--s5);text-align:center}
-.nk-settings button[aria-pressed="true"]{font-weight:var(--nk-w-bold)}
-.nk-settings button[aria-pressed="true"]::before{content:"\2713"}
-.nk-settings > summary:hover,.nk-settings button:hover{background:color-mix(in srgb, var(--ink) 7%, var(--bg))}
-.nk-settings > summary:focus-visible,.nk-settings button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
-.nk-settings__label{display:block;padding:var(--s3) var(--s3) 0;font-size:var(--nk-fs-small);font-weight:var(--nk-w-bold)}
+/* Settings (packages/foundation/theme.mjs): one row in the menu that opens a full screen; the chosen row is ticked. */
+.nk-settings button{border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.nk-settings__row::after{content:"\203A";margin-inline-start:auto;font-size:var(--nk-fs-h3);line-height:1}
+[dir="rtl"] .nk-settings__row::after{content:"\2039"}
+.nk-prefs{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0 0 env(safe-area-inset-bottom);border:0;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);text-align:start}
+.nk-prefs__bar{position:sticky;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s2);padding:env(safe-area-inset-top) var(--margin) 0;border-bottom:var(--line) solid color-mix(in srgb,var(--ink) 20%,var(--bg));background:var(--bg)}
+.nk-prefs__bar strong{font-size:var(--nk-fs-h3)}
+.nk-settings .nk-prefs__back{justify-self:start;width:auto;gap:var(--s1);padding:0 var(--s2) 0 0}
+.nk-prefs__back::before{content:"\2039";font-size:var(--nk-fs-h2);line-height:1}
+[dir="rtl"] .nk-prefs__back::before{content:"\203A"}
+.nk-prefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:var(--s2) var(--margin) var(--s5)}
+.nk-settings .nk-settings__choice{justify-content:space-between;border-bottom:var(--line) solid color-mix(in srgb,var(--ink) 20%,var(--bg));border-radius:0;font-weight:var(--nk-w-regular)}
+.nk-settings .nk-settings__choice[aria-pressed="true"]{font-weight:var(--nk-w-bold)}
+.nk-settings__choice[aria-pressed="true"]::after{content:"\2713"}
+.nk-settings button:hover{background:color-mix(in srgb, var(--ink) 7%, var(--bg))}
+.nk-settings button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.nk-settings__label{display:block;padding:var(--s5) var(--s3) var(--s2);font-size:var(--nk-fs-small);font-weight:var(--nk-w-bold)}
 /* The chosen text size, on top of the device's own: every size here is in rem. */
 :root[data-text="large"]{font-size:112.5%}
 :root[data-text="largest"]{font-size:125%}

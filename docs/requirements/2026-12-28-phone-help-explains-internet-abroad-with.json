@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help explains internet abroad with an eSIM, with Saily and Holafly compared plainly, not sponsored",
+  "source": "owner ask 2026-12-28",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

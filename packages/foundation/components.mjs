@@ -122,7 +122,7 @@ const TEMPLATE = `
 .$pnav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + $control-h + $s4) max($margin,calc((100% - $maxw) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * $margin);max-height:calc(100dvh - $control-h - $s4 - $s4);overflow-y:auto;margin:0;padding:$s2;
   border:$border-w solid color-mix(in srgb,$ink 20%,$bg);border-radius:$radius;background:$bg;color:$ink}
 .$pnav:popover-open{display:grid;gap:$s1}
-.$pnav[popover] > a,.$psettings > summary,.$psettings button{display:flex;align-items:center;justify-content:flex-start;gap:$s3;box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:$control-h;margin:0;padding:0 $s3;
+.$pnav[popover] > a,.$psettings button{display:flex;align-items:center;justify-content:flex-start;gap:$s3;box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:$control-h;margin:0;padding:0 $s3;
   border-radius:$radius;color:inherit;font:inherit;font-size:$fs-body;font-weight:$w-bold;line-height:1.2;text-align:left;text-decoration:none}
 .$pnav .$pnav__game{display:grid;gap:$s1;margin-bottom:$s1;padding-bottom:$s2;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg)}
 .$pnav .$pnav__item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;width:100%;min-height:$control-h;margin:0;padding:$s2 $s3;border:0;border-radius:$radius;background:none;color:inherit;
@@ -135,16 +135,23 @@ const TEMPLATE = `
 .$pnav > a:focus-visible{outline:3px solid $ink;outline-offset:-3px}
 .$pnav svg{flex:none;width:24px;height:24px}
 .$pnav .$pfamily-link__label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-/* Settings (packages/foundation/theme.mjs): Automatic, Light and Dark under one row, the chosen one dotted. */
-.$psettings > summary{list-style:none;cursor:pointer}
-.$psettings > summary::-webkit-details-marker{display:none}
-.$psettings button{border:0;background:none;cursor:pointer;font-weight:$w-regular;-webkit-appearance:none;appearance:none}
-.$psettings button::before{content:"";flex:none;width:$s5;text-align:center}
-.$psettings button[aria-pressed="true"]{font-weight:$w-bold}
-.$psettings button[aria-pressed="true"]::before{content:"\\2713"}
-.$psettings > summary:hover,.$psettings button:hover{background:$wash}
-.$psettings > summary:focus-visible,.$psettings button:focus-visible{outline:3px solid $ink;outline-offset:-3px}
-.$psettings__label{display:block;padding:$s3 $s3 0;font-size:$fs-small;font-weight:$w-bold}
+/* Settings (packages/foundation/theme.mjs): one row in the menu that opens a full screen; the chosen row is ticked. */
+.$psettings button{border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.$psettings__row::after{content:"\\203A";margin-inline-start:auto;font-size:$fs-h3;line-height:1}
+[dir="rtl"] .$psettings__row::after{content:"\\2039"}
+.$pprefs{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0 0 env(safe-area-inset-bottom);border:0;overflow:auto;overscroll-behavior:contain;background:$bg;color:$ink;text-align:start}
+.$pprefs__bar{position:sticky;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:$s2;padding:env(safe-area-inset-top) $margin 0;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg);background:$bg}
+.$pprefs__bar strong{font-size:$fs-h3}
+.$psettings .$pprefs__back{justify-self:start;width:auto;gap:$s1;padding:0 $s2 0 0}
+.$pprefs__back::before{content:"\\2039";font-size:$fs-h2;line-height:1}
+[dir="rtl"] .$pprefs__back::before{content:"\\203A"}
+.$pprefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:$s2 $margin $s5}
+.$psettings .$psettings__choice{justify-content:space-between;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg);border-radius:0;font-weight:$w-regular}
+.$psettings .$psettings__choice[aria-pressed="true"]{font-weight:$w-bold}
+.$psettings__choice[aria-pressed="true"]::after{content:"\\2713"}
+.$psettings button:hover{background:$wash}
+.$psettings button:focus-visible{outline:3px solid $ink;outline-offset:-3px}
+.$psettings__label{display:block;padding:$s5 $s3 $s2;font-size:$fs-small;font-weight:$w-bold}
 /* The chosen text size, on top of the device's own: every size here is in rem. */
 :root[data-text="large"]{font-size:112.5%}
 :root[data-text="largest"]{font-size:125%}

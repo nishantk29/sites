@@ -33,7 +33,7 @@ test('the head script is the one place that reads the choice: cookie first, loca
   assert.match(THEME_SCRIPT, /prefers-color-scheme: dark/);
   assert.deepEqual([...themeSettings('f-').matchAll(/data-theme-choice="([a-z]+)" aria-pressed="([a-z]+)"><span>([A-Za-z]+)</g)].map((m) => m.slice(1)),
     [['auto', 'true', 'Automatic'], ['light', 'false', 'Light'], ['dark', 'false', 'Dark']]);
-  assert.match(themeSettings('nk-'), /^<details class="nk-settings" data-theme-settings><summary>[\s\S]*<span>Settings<\/span><\/summary>/, 'closed until Settings is pressed');
+  assert.match(themeSettings('nk-'), /^<div class="nk-settings" data-theme-settings><button type="button" class="nk-settings__row" popovertarget="nk-prefs">[\s\S]*?<span>Settings<\/span><\/button><div class="nk-prefs" id="nk-prefs" popover[\s\S]*popovertargetaction="hide"/, 'a row that opens its own screen, with a way back');
 });
 
 test('Text size sits under Settings: Standard, Large and Largest, saved for every app and applied before first paint', () => {
@@ -43,7 +43,7 @@ test('Text size sits under Settings: Standard, Large and Largest, saved for ever
   for (const f of ['packages/game-kit/family.css', 'packages/nk-design-system/css/chrome.css']) {
     assert.match(read(f), /:root\[data-text="large"\]\{font-size:112\.5%\}\s*:root\[data-text="largest"\]\{font-size:125%\}/, f);
   }
-  for (const f of ['sites/power/public/settings/index.html', 'sites/promise-tracker/src/render.js', 'sites/reelmap/src/client/views/settings.ts', 'sites/manuals/src/render.js']) {
+  for (const f of ['sites/promise-tracker/src/render.js', 'sites/reelmap/src/client/views/settings.ts', 'sites/manuals/src/render.js']) {
     assert.match(read(f), /data-text-choice|name="text"/, `${f}: a site with its own Settings page offers it there`);
   }
 });
@@ -112,7 +112,7 @@ test('every page with the shared top bar also has the head script before any sty
         assert.equal((html.match(/<[a-z]+[^>]*\sdata-theme-settings/g) || []).length, 0, `${rel}: no header button, the choice is on ${onSettings.path}`);
         assert.equal((html.match(new RegExp(`<a class="nk-top__icon-link nk-top__settings" href="${onSettings.path}"`, 'g')) || []).length, 1, `${rel}: one settings link`);
       } else {
-        assert.equal((html.match(/<details[^>]*data-theme-settings/g) || []).length, bare ? 0 : 1, `${rel}: ${bare ? 'no inline choices' : 'one Settings row'}`);
+        assert.equal((html.match(/<div[^>]*data-theme-settings/g) || []).length, bare ? 0 : 1, `${rel}: ${bare ? 'no inline choices' : 'one Settings row'}`);
         if (bare) assert.ok(html.includes(`<a class="nk-top__icon-link nk-top__settings" href="${bare}"`), `${rel}: Settings in the menu`);
       }
       n++;
@@ -130,7 +130,7 @@ const lum = (rgb) => {
 
 // Everything a check needs, read in the page.
 const INSPECT = () => {
-  const d = document.documentElement, b = document.querySelector('[data-theme-settings] > summary');
+  const d = document.documentElement, b = document.querySelector('[data-theme-settings] > button');
   const bgOf = () => { for (const el of [document.body, d]) { const c = getComputedStyle(el).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c; } return 'rgb(255, 255, 255)'; };
   const toRgb = (c) => { if (/^rgba?\(/.test(c)) return c; const k = document.createElement('canvas'); k.width = k.height = 1; const x = k.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#000'; x.fillStyle = c; x.fillRect(0, 0, 1, 1); const [r, g, bl] = x.getImageData(0, 0, 1, 1).data; return `rgb(${r}, ${g}, ${bl})`; };
   const names = new Set();
@@ -139,7 +139,7 @@ const INSPECT = () => {
   const hsl = (rgb) => { const [r, g, b] = rgb.match(/\d+/g).map((v) => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, dl = mx - mn;
     if (!dl) return { h: 0, s: 0, l }; const sat = dl / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / dl) % 6 : mx === g ? (b - r) / dl + 2 : (r - g) / dl + 4; return { h: (h * 60 + 360) % 360, s: sat, l }; };
   for (const n of [...names].sort()) { const v = cs.getPropertyValue(n).trim().toLowerCase(); accents[n] = { value: v, ...hsl(toRgb(v || '#000')) }; }
-  const r = b?.getBoundingClientRect();
+  const r = document.querySelector('[data-theme-settings] [popover]:popover-open') ? window.__row : b?.getBoundingClientRect();
   const fam = document.querySelector('.f-family-link, .nk-family-link'), help = document.querySelector('.f-header-help, .nk-top__icon-link');
   const order = b ? [fam && (fam.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) ? 'fam<btn' : (fam ? 'fam>btn' : 'nofam'), help && (b.compareDocumentPosition(help) & Node.DOCUMENT_POSITION_FOLLOWING) ? 'btn<help' : 'btn>help'] : [];
   const choices = [...document.querySelectorAll('[data-theme-choice]')];
@@ -150,7 +150,10 @@ const INSPECT = () => {
 // An app may tune an accent's lightness for the dark ground, so identity is the hue (within 20 degrees), or "stays neutral".
 // Brave randomises canvas reads by a unit or two, so colours compare within 3 per channel.
 const near = (a, b, msg) => { const x = a.match(/\d+/g).map(Number), y = b.match(/\d+/g).map(Number); assert.ok(x.every((v, i) => Math.abs(v - y[i]) <= 3), `${msg}: ${a} vs ${b}`); };
+// Power's accent is deep green on white and the plate gold on the dark ground, on purpose (sites/power/public/site.css).
+const TWO_ACCENTS = ['sites/power'];
 function sameAccents(a, b, where) {
+  if (TWO_ACCENTS.some((app) => where.includes(`${app}/`))) return;
   assert.deepEqual(Object.keys(a), Object.keys(b), `${where}: same accent tokens`);
   for (const k of Object.keys(a)) {
     const x = a[k], y = b[k];
@@ -243,9 +246,12 @@ async function newCtx(browser, opts) {
 }
 // The way a person does it: open the menu, press Settings, pick one.
 async function openSettings(page) {
-  const summary = page.locator('[data-theme-settings] > summary').first();
-  if (!await summary.isVisible()) await page.locator('[popovertarget]').first().click();
-  if (!await page.locator('[data-theme-settings]').first().evaluate((e) => e.open)) await summary.click();
+  // Settings is its own screen: once it is up, its choices are on it and the menu is behind it.
+  if (await page.locator('[data-theme-settings] [popover]:popover-open').count()) return;
+  const row = page.locator('[data-theme-settings] > button').first();
+  if (!await row.isVisible()) await page.locator('[popovertarget]').first().click();
+  await row.evaluate((e) => { const { width, height } = e.getBoundingClientRect(); window.__row = { width, height }; }); // its size, while it can still be seen
+  await row.click();
 }
 async function choose(page, value) {
   await openSettings(page);

@@ -57,7 +57,7 @@ test('the landing page has a key sources note with https links', () => {
 });
 
 // [section the page is in, whether the page is that section's first page]
-const PAGES = { 'index.html': ['/', true], 'how/index.html': ['/how/', true], 'tech/index.html': ['/how/', false], 'grid/index.html': ['/grid/', true], 'grid/wires/index.html': ['/grid/', false], 'grid/connect/index.html': ['/grid/', false], 'keep/index.html': ['/keep/', true], 'keep/dispatch/index.html': ['/keep/', false], 'cost/invest/index.html': ['/cost/compare/', false], 'run/index.html': ['/run/', true], 'run/together/index.html': ['/run/', false], 'cost/compare/index.html': ['/cost/compare/', true], 'cost/index.html': ['/cost/compare/', false], 'help/index.html': [null], 'settings/index.html': [null] };
+const PAGES = { 'index.html': ['/', true], 'how/index.html': ['/how/', true], 'tech/index.html': ['/how/', false], 'grid/index.html': ['/grid/', true], 'grid/wires/index.html': ['/grid/', false], 'grid/connect/index.html': ['/grid/', false], 'keep/index.html': ['/keep/', true], 'keep/dispatch/index.html': ['/keep/', false], 'cost/invest/index.html': ['/cost/compare/', false], 'run/index.html': ['/run/', true], 'run/together/index.html': ['/run/', false], 'cost/compare/index.html': ['/cost/compare/', true], 'cost/index.html': ['/cost/compare/', false], 'help/index.html': [null] };
 test('every page carries the same section links, marking the part it is in', () => {
   for (const [file, [section, first]] of Object.entries(PAGES)) {
     const page = read(file);
@@ -112,14 +112,14 @@ test('the scope statement is the same on the home page, in its description, on t
   assert.ok(!/sells? for\.|source for every number/.test(home + read('../README.md')), 'no promise of price data the site does not have');
 });
 
-test('the manual light or dark choice is on the settings page, and no page has a header theme button', () => {
-  const st = read('settings/index.html');
-  assert.deepEqual([...st.matchAll(/<input type="radio" name="theme" value="([a-z]+)"/g)].map((m) => m[1]), ['auto', 'light', 'dark']);
-  assert.match(st, /<script type="module" src="\/js\/settings\.js"><\/script>/);
+test('Settings opens the shared screen from the menu, and the old settings address still arrives', () => {
   for (const f of walk('.').filter((x) => x.endsWith('.html'))) {
-    assert.ok(!/<button[^>]*data-theme-toggle/.test(read(f)), `${f} has a theme button`);
-    if (f !== '404.html') assert.match(read(f), /href="\/settings\/"/, `${f} links to Settings`);
+    const page = read(f);
+    assert.ok(!/<button[^>]*data-theme-toggle/.test(page), `${f} has a theme button`);
+    assert.ok(!page.includes('href="/settings/"'), `${f} still links to the old Settings page`);
+    if (page.includes('class="nk-top"')) assert.match(page, /data-theme-settings/, `${f} has Settings in its menu`);
   }
+  assert.match(read('_redirects'), /^\/settings\/ \/ 302$/m);
 });
 
 test('no em dashes in the new or changed pages', () => {
@@ -128,7 +128,7 @@ test('no em dashes in the new or changed pages', () => {
 });
 
 test('no page carries an inline style attribute, which the content policy would refuse', () => {
-  const pages = ['index.html', 'cost/index.html', 'help/index.html', 'settings/index.html', 'how/index.html', '404.html',
+  const pages = ['index.html', 'cost/index.html', 'help/index.html', 'how/index.html', '404.html',
     ...fs.readdirSync(path.join(PUBLIC, 'how'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `how/${d.name}/index.html`)];
   for (const p of pages) assert.equal((read(p).match(/\sstyle="/g) || []).length, 0, `${p} has an inline style attribute`);
 });
