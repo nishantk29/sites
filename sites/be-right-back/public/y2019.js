@@ -17,15 +17,7 @@ function groupchat() {
 }
 
 /* ---------- A browser with too many tabs ---------- */
-function tabs() {
-  const news = [['Twitter', '#Chandrayaan2 · Endgame spoilers · ok boomer'], ['YouTube', 'recommended: 10 hours of rain sounds'], ['Netflix', 'Sacred Games S2 · Stranger Things 3'], ['Amazon', 'your cart misses you: air fryer'], ['Docs', 'final_FINAL_v7 - last edit 3 months ago'], ['Recipe', 'banana bread (saved for later)']];
-  const body = el('div', { className: 'pane scroll tabbody', tabIndex: 0, 'aria-live': 'polite' });
-  const strip = el('div', { className: 'strip' });
-  const show = ([name, text], b) => { body.replaceChildren(el('h3', {}, name), el('p', {}, text)); [...strip.children].forEach((x) => x.setAttribute('aria-pressed', String(x === b))); };
-  news.forEach((n) => { const b = button(n[0], () => show(n, b), 'tab'); strip.append(b); });
-  appWindow('tabs', 'Chrome - 47 tabs', 'globe', 'darkwin', 620, strip, body, el('div', { className: 'status' }, 'This page is using significant memory.'));
-  if (strip.isConnected) show(news[0], strip.firstChild);
-}
+const tabs = () => browse(2019, 'Chrome - 47 tabs');
 
 /* ---------- Short videos, one after another ---------- */
 const CLIPS = [['@dance.with.omar', 'doing the #hillbillies walk in the office 🤠', '#2d1b4e', '1.2M'], ['@mei.cooks', 'dalgona coming soon (not yet, its still 2019)', '#4e2d1b', '88K'], ['@catvibes', 'billu vs cucumber', '#1b4e3a', '4.5M']];
