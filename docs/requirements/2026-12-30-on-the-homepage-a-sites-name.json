@@ -1,0 +1,8 @@
+{
+  "rule": "On the homepage, a site's name in the first list opens that site.",
+  "source": "owner ask 2026-12-30",
+  "scope": "sites/sites-hub",
+  "check": "sites/sites-hub/test/e2e/scroll.spec.js",
+  "status": "manual",
+  "note": ""
+}
