@@ -165,6 +165,13 @@ export function isOwnChrome(el) {
   return false;
 }
 
+// A site with "screens" in site-identity.json draws old computer screens in those stylesheets (owner ask): the type scale,
+// 15px minimum and control height do not apply to them. Everything else on the site is checked as usual.
+export const periodScreens = (app, root = ROOT) => {
+  const f = join(root, 'scripts/site-identity.json');
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).sites?.[app]?.screens || [] : [];
+};
+
 export function chromeMarkup(file, text, app = '', own = false) {
   if (!/\.(html|js|mjs|ts)$/.test(file)) return 0;
   let n = 0;
@@ -242,7 +249,8 @@ export function scanFoundation(app, root = ROOT) {
       if (KIT_COPY.test(note.replace(/^public\//, ''))) continue;
       const text = readFileSync(f, 'utf8');
       if (d === 'public' && /\.js$/.test(f)) js.push({ rel, text });
-      const counts = { ...fontSizes(note, text), ...controls(note, text), 'chrome-markup': (d === 'public' || note.endsWith('.html')) ? chromeMarkup(note, text, app, ownChrome(app, root)) : 0 };
+      const screen = periodScreens(app, root).includes(note);
+      const counts = { ...(screen ? {} : { ...fontSizes(note, text), ...controls(note, text) }), 'chrome-markup': (d === 'public' || note.endsWith('.html')) ? chromeMarkup(note, text, app, ownChrome(app, root)) : 0 };
       for (const [rule, n] of Object.entries(counts)) if (n > 0) out.push({ app, rule, note });
     }
   }
