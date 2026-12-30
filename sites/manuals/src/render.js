@@ -1,9 +1,9 @@
 // Server-rendered pages. Plain HTML: search is a GET form, every download is a link, and the theme is a cookie the
-// Worker reads, so nothing here needs a script. The one it has only moves the drawings.
+// Worker reads. Changing it takes the shared head script, under Settings in the menu; the other one only moves the drawings.
 import { TYPE_LABEL, manualFilename, formatBytes, languageName, splitTitleLanguages } from './lib/names.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { HOW, howFor, howIndex, howPage, howTitle } from './how.js';
-import { header, footer, notFound as siteNotFound, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
+import { header, footer, notFound as siteNotFound, THEME_HEAD, EGG_SCRIPT } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 
 const SITE = 'Manuals';
 // The page ground in each theme (site.css --bg), for the browser's own bars.
@@ -17,7 +17,7 @@ const ARROW = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusabl
 const CHEVRON = '<svg class="icon row__go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg>';
 const MAGNIFIER = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
 
-// theme: 'light' or 'dark' when the visitor picked one on the Settings page, else null and the page follows the device.
+// theme: 'light' or 'dark' when the visitor picked one under Settings, else null and the page follows the device.
 // A picked theme also picks the icon, so a dark page on a light device still gets the dark-ground logo.
 function head(theme) {
   const icon = theme === 'dark' ? '/favicon-dark.svg' : '/favicon.svg';
@@ -30,10 +30,10 @@ function head(theme) {
   return { icon, icons, colors };
 }
 
-// The family's one-row top bar: the name and one menu. Light or dark is a page here, not a button, so no script is needed.
+// The family's one-row top bar: the name and one menu, with the shared Settings screen in it.
 // Away from the front page a search row sits under it, in the same band.
 function top({ current, q = '', front = false }) {
-  const bar = header({ name: SITE, help: { href: '/help' }, current, theme: false, settings: { href: '/settings', label: 'Settings' }, menu: true });
+  const bar = header({ name: SITE, help: { href: '/help' }, current, menu: true });
   return front ? bar : `${bar}\n<div class="finder">${searchForm({ q, compact: true })}</div>`;
 }
 
@@ -44,6 +44,7 @@ export function page({ title, description, body, noindex = false, current = '', 
 <html lang="en"${theme ? ` data-theme="${theme}"` : ''}>
 <head>
 <meta charset="utf-8">
+${THEME_HEAD}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -369,47 +370,13 @@ export function brandsPage({ brands, letter = '' }) {
   return { title: `${letter ? `Brands: ${name}` : 'All brands'} | ${SITE}`, description: 'Every brand, by first letter.', body, current: letter ? '' : '/brands' };
 }
 
-const TEXT_SIZES = [['standard', 'Standard'], ['large', 'Large'], ['largest', 'Largest']];
-
-const THEMES = [
-  ['auto', 'Automatic', 'Follows your device'],
-  ['light', 'Light', ''],
-  ['dark', 'Dark', ''],
-];
-
-// theme: the saved choice ('light', 'dark' or null for automatic). saved: true right after a save.
-export function settings({ theme = null, text = null, saved = false } = {}) {
-  const sizes = TEXT_SIZES.map(([value, label]) => `<label class="choice"><input type="radio" name="text" value="${value}"${value === (text ?? 'standard') ? ' checked' : ''}><span class="choice__label">${label}</span></label>`).join('\n      ');
-  const picked = theme ?? 'auto';
-  const options = THEMES.map(([value, label, hint]) => `<label class="choice"><input type="radio" name="theme" value="${value}"${value === picked ? ' checked' : ''}><span class="choice__label">${label}</span>${hint ? `<span class="choice__hint">${hint}</span>` : ''}</label>`).join('\n      ');
-  const body = `<section class="top">
-  <h1>Settings</h1>
-</section>
-<section class="block">
-  <form class="settings" action="/settings" method="post">
-    <fieldset class="choices">
-      <legend>Light or dark</legend>
-      ${options}
-    </fieldset>
-    <fieldset class="choices">
-      <legend>Text size</legend>
-      ${sizes}
-    </fieldset>
-    <button class="nk-btn nk-btn--primary" type="submit">Save</button>
-    ${saved ? '<p class="sub" role="status">Saved.</p>' : ''}
-  </form>
-  <p class="sub">Your choice is kept in a cookie for a year. The other hatethespurs sites use the same one.</p>
-</section>`;
-  return { title: `Settings | ${SITE}`, description: 'Choose light or dark, or follow your device.', body, noindex: true, current: '/settings' };
-}
-
 export function help() {
   const qa = [
     ['Find a manual', 'Type the brand or the model number in the search box, like <em>DDJ-FLX4</em> or <em>Sonos</em>. Or pick a brand from the list on the home page. Each model has a page with its manuals and guides.'],
     ['Download or view', '<strong>Download PDF</strong> saves the file under a clear name, like <em>Pioneer DJ DDJ-FLX4 - User manual (EN).pdf</em>. <strong>View</strong> opens the same file in your browser.'],
     ['Where the files come from', "Every file is the maker's own, fetched from the maker's site when you ask for it. We don't keep a library of PDFs. Cloudflare, which runs this site, may hold a copy for up to a day so the next download is quick. If the maker's server turns us away, you get the maker's own link instead."],
     ["My model isn't here", 'The catalog is put together by hand, so it has gaps. When a search finds nothing, the results page points to other places to look.'],
-    ['Light or dark', 'The site follows your device. To pick one yourself, go to <a href="/settings">Settings</a>.'],
+    ['Light or dark', 'The site follows your device. To pick one yourself, open the menu and pick Settings.'],
   ];
   const body = `<main id="main" class="nk-textpage">
   <h1>Help and FAQ</h1>

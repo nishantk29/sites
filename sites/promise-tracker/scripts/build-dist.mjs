@@ -12,7 +12,7 @@ const app = join(import.meta.dirname, '..'), dist = join(app, 'dist');
 rmSync(dist, { recursive: true, force: true });
 cpSync(join(app, 'public'), dist, { recursive: true });
 
-const pages = ['/', '/about/', '/credits/', '/settings/',
+const pages = ['/', '/about/', '/credits/',
   ...Object.keys(guide.partPages).map((id) => `/government/${id}/`), ...Object.keys(guide.policyPages).map((id) => `/policies/${id}/`)];
 for (const page of pages) {
   const { body } = guideRoute(guide, page);
@@ -21,5 +21,5 @@ for (const page of pages) {
 }
 writeFileSync(join(dist, '404.html'), renderNotFound(GUIDE_SITE));
 writeFileSync(join(dist, '_redirects'), ['# Built by scripts/build-dist.mjs.',
-  ...['/methodology', '/about-the-score', '/help'].flatMap((p) => [p, `${p}/`]).map((p) => `${p} ${guideRoute(guide, p).to} 302`)].join('\n') + '\n');
+  ...['/methodology', '/about-the-score', '/help', '/settings'].flatMap((p) => [p, `${p}/`]).map((p) => `${p} ${guideRoute(guide, p).to} 302`)].join('\n') + '\n');
 console.log(`dist: ${pages.length} pages`);

@@ -115,23 +115,6 @@ try {
           await page.locator('#find-q').fill('');
           assert(JSON.stringify(await counts()) === JSON.stringify(before), 'counts did not come back');
         });
-        await check(`Settings: Dark, Light and Automatic work, with no header button (${tag})`, async () => {
-          await page.goto(BASE + '/settings/', { waitUntil: 'networkidle' });
-          assert((await page.locator('[data-theme-toggle]').count()) === 0, 'header has a theme button');
-          const state = () => page.evaluate(() => ({ t: document.documentElement.getAttribute('data-theme'), c: document.querySelector('[data-appearance]:checked')?.value, bg: getComputedStyle(document.body).backgroundColor }));
-          const lum = (bg) => bg.match(/\d+/g).slice(0, 3).map(Number).reduce((a, b) => a + b, 0);
-          assert((await state()).c === 'auto', 'Automatic is not selected at first');
-          await page.locator('[data-appearance][value="dark"]').check(); await page.waitForTimeout(300);
-          let s = await state(); assert(s.t === 'dark' && lum(s.bg) < 120, `Dark: ${JSON.stringify(s)}`);
-          await page.goto(BASE + '/', { waitUntil: 'networkidle' });
-          s = await state(); assert(s.t === 'dark' && lum(s.bg) < 120, `Dark on the next page: ${JSON.stringify(s)}`);
-          await page.goto(BASE + '/settings/', { waitUntil: 'networkidle' });
-          await page.locator('[data-appearance][value="light"]').check(); await page.waitForTimeout(300);
-          s = await state(); assert(s.t === 'light' && lum(s.bg) > 660, `Light: ${JSON.stringify(s)}`);
-          await Promise.all([page.waitForNavigation({ waitUntil: 'load' }), page.locator('[data-appearance][value="auto"]').check()]);
-          s = await state(); assert(s.t === null && s.c === 'auto', `Automatic: ${JSON.stringify(s)}`);
-          assert(colorScheme === 'dark' ? lum(s.bg) < 120 : lum(s.bg) > 660, `Automatic follows the device: ${s.bg}`);
-        });
       }
       await context.close();
     }

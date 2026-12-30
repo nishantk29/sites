@@ -152,7 +152,7 @@ ${styles.map((h) => `<link rel="stylesheet" href="${h}">`).join('')}
 </head>
 <body class="${bodyClass}">
 <a class="skip" href="#main">Skip to content</a>
-${siteHeader({ name, help, current, theme: false, menu: true, settings: { href: '/settings/', label: 'Settings' } })}
+${siteHeader({ name, help, current, menu: true })}
 <main id="main" tabindex="-1">
 ${body}
 </main>
@@ -538,35 +538,6 @@ ${closed.length ? `
   <h2 id="about">Who runs this</h2>
   <p>This is an independent project. It is not affiliated with any government, campaign or party. <a href="/credits/">Photo and type credits</a></p>`);
   return layout({ title: `How items are checked | ${SITE_NAME}`, description: 'What is shown on Policy Receipts, the rule behind each item, which items a program rechecks, which are set by AI, and how the score is worked out.', body, current: '/methodology/', canonical: `${SITE_ORIGIN}/methodology/` });
-}
-
-// ---------- settings ----------
-
-/** site: the name, styles and help link of the site this page belongs to (the guide passes its own). */
-export function renderSettings(site = {}) {
-  const name = site.name || SITE_NAME;
-  const opt = (value, label, hint) => `<label class="rc-choice"><input type="radio" name="appearance" value="${value}"${value === 'auto' ? ' checked' : ''} data-appearance><span class="rc-choice__text"><span class="rc-choice__label">${label}</span><span class="rc-choice__hint">${hint}</span></span></label>`;
-  const size = (value, label, hint) => `<label class="rc-choice"><input type="radio" name="text" data-text-choice="${value}"${value === 'standard' ? ' checked' : ''}><span class="rc-choice__text"><span class="rc-choice__label">${label}</span><span class="rc-choice__hint">${hint}</span></span></label>`;
-  const body = textPage(`<h1>Settings</h1>
-  <p class="nk-textpage__lede">Two settings, kept on this device.</p>
-  <h2 id="appearance">Appearance</h2>
-  <form class="rc-choices" data-appearance-form>
-    <fieldset><legend class="visually-hidden">Appearance</legend>
-    ${opt('auto', 'Automatic', 'Follows your device.')}
-    ${opt('light', 'Light', 'Always light.')}
-    ${opt('dark', 'Dark', 'Always dark.')}
-    </fieldset>
-  </form>
-  <h2 id="text-size">Text size</h2>
-  <form class="rc-choices">
-    <fieldset><legend class="visually-hidden">Text size</legend>
-    ${size('standard', 'Standard', 'The size your device uses.')}
-    ${size('large', 'Large', 'A little bigger.')}
-    ${size('largest', 'Largest', 'Bigger still.')}
-    </fieldset>
-  </form>
-  <p class="rc-fine" data-appearance-note>Changing this needs JavaScript. Without it the site follows your device.</p>`);
-  return layout({ ...site, title: `Settings | ${name}`, description: `Choose light, dark or automatic appearance for ${name}.`, body: (site.nav || '') + body, current: '/settings/', canonical: `${SITE_ORIGIN}/settings/` });
 }
 
 // ---------- credits ----------

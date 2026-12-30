@@ -41,11 +41,11 @@ const TITLES: Record<Route['name'], string> = {
   search: 'Search results · Reelmap',
   title: 'Reelmap',
   about: 'How it works · Reelmap',
-  settings: 'Settings · Reelmap',
+  settings: 'My services and VPN · Reelmap',
   notfound: 'Page not found · Reelmap',
 };
 
-const CURRENT: Partial<Record<Route['name'], string>> = { about: '/about', settings: '/settings' };
+const CURRENT: Partial<Record<Route['name'], string>> = { about: '/about' };
 
 let firstRender = true;
 function render(): void {

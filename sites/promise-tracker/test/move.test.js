@@ -7,7 +7,7 @@ import guide from '../src/generated/guide.js';
 const NEW = 'https://cityhall.hatethespurs.com';
 const OLD = ['https://receipts.hatethespurs.com', 'https://promises.hatethespurs.com'];
 const get = (url, mode = 'navigate') => worker.fetch(new Request(url, { headers: { 'sec-fetch-mode': mode } }), {});
-const PAGES = ['/', '/about/', '/credits/', '/settings/',
+const PAGES = ['/', '/about/', '/credits/',
   ...guide.parts.map((p) => `/government/${p.id}/`), ...guide.policies.map((p) => `/policies/${p.id}/`)];
 
 describe('old links', () => {
