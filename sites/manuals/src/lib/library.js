@@ -29,7 +29,7 @@ export async function findInLibrary(db, q) {
   const { brand, keys } = parseQuery(q);
   for (const key of keys) {
     // Everything starting with the number typed: '{' sorts just after 'z'.
-    const { results } = await db.prepare("SELECT brand, model, kind, title, source, url FROM docs WHERE model_key >= ?1 AND model_key < ?2 AND (?3 = '' OR brand_slug = ?3) ORDER BY model_key, kind LIMIT ?4")
+    const { results } = await db.prepare("SELECT brand, model, kind, title, source, url FROM docs WHERE model_key >= ?1 AND model_key < ?2 AND (?3 = '' OR brand_slug = ?3) ORDER BY model_key, id LIMIT ?4")
       .bind(key, `${key}{`, brand, LIMIT).all();
     if (results.length) return results;
   }
@@ -43,7 +43,7 @@ export async function findNear(db, q) {
   for (const key of keys) {
     for (let cut = 1; cut <= 3 && key.length - cut >= 3; cut += 1) {
       const part = key.slice(0, key.length - cut);
-      const { results } = await db.prepare("SELECT brand, model, kind, title, source, url FROM docs WHERE model_key >= ?1 AND model_key < ?2 AND (?3 = '' OR brand_slug = ?3) ORDER BY model_key, kind LIMIT ?4")
+      const { results } = await db.prepare("SELECT brand, model, kind, title, source, url FROM docs WHERE model_key >= ?1 AND model_key < ?2 AND (?3 = '' OR brand_slug = ?3) ORDER BY model_key, id LIMIT ?4")
         .bind(part, `${part}{`, brand, LIMIT).all();
       if (results.length) return { rows: results, tried: part.toUpperCase() };
     }

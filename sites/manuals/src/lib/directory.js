@@ -27,20 +27,33 @@ let kept = null;
 const GENERAL = 'kitchen-appliances';
 const EMPTY = { total: 0, brands: [], byGroup: new Map(), byKind: new Map(), brandKinds: new Map() };
 
+// The three small stats tables, as plain rows. Kept at the edge for an hour, shared by every worker copy in the
+// data centre: a cold copy otherwise reads about 3,000 rows, and many copies start cold under a crawler.
+async function statsRows(db, fresh) {
+  const cache = fresh ? null : globalThis.caches?.default;
+  const at = new Request('https://manuals-cache.invalid/directory');
+  const hit = await cache?.match(at).catch(() => null);
+  if (hit) return hit.json();
+  const [b, t, k] = await Promise.all([
+    db.prepare('SELECT brand AS name, brand_slug AS slug, n FROM brand_stats ORDER BY brand COLLATE NOCASE').all(),
+    db.prepare('SELECT type, brand_slug AS slug, n FROM type_stats').all(),
+    // Not there yet on a database from before the kinds: the group pages then show no kinds.
+    db.prepare('SELECT type, device, brand_slug AS slug, n FROM device_stats').all().catch(() => ({ results: [] })),
+  ]);
+  const rows = { b: b.results, t: t.results, k: k.results };
+  try { await cache?.put(at, new Response(JSON.stringify(rows), { headers: { 'cache-control': 'public, max-age=3600' } })); } catch {}
+  return rows;
+}
+
 // { total, brands: [{ slug, name, n }], byGroup: Map(group slug -> Map(brand slug -> n)) }, or EMPTY when there is no library.
 export async function libraryDirectory(db, { now = Date.now(), fresh = false } = {}) {
   if (!db) return EMPTY;
   if (!fresh && kept && now - kept.at < TTL_MS && kept.db === db) return kept.value;
   try {
-    const [b, t, k] = await Promise.all([
-      db.prepare('SELECT brand AS name, brand_slug AS slug, n FROM brand_stats ORDER BY brand COLLATE NOCASE').all(),
-      db.prepare('SELECT type, brand_slug AS slug, n FROM type_stats').all(),
-      // Not there yet on a database from before the kinds: the group pages then show no kinds.
-      db.prepare('SELECT type, device, brand_slug AS slug, n FROM device_stats').all().catch(() => ({ results: [] })),
-    ]);
+    const { b, t, k } = await statsRows(db, fresh);
     // group slug -> kind slug ('' = not sorted into a kind) -> brand slug -> n; and brand slug -> [{ group, device, n }]
     const byKind = new Map(), brandKinds = new Map();
-    for (const r of k.results) {
+    for (const r of k) {
       const g = groupForLibraryType(r.type);
       const kinds = byKind.get(g) ?? new Map();
       const brands = kinds.get(r.device) ?? new Map();
@@ -52,13 +65,13 @@ export async function libraryDirectory(db, { now = Date.now(), fresh = false } =
       brandKinds.set(r.slug, mine);
     }
     const byGroup = new Map();
-    for (const r of t.results) {
+    for (const r of t) {
       const g = groupForLibraryType(r.type);
       if (!byGroup.has(g)) byGroup.set(g, new Map());
       const m = byGroup.get(g);
       m.set(r.slug, (m.get(r.slug) ?? 0) + r.n);
     }
-    const value = { total: b.results.reduce((sum, x) => sum + x.n, 0), brands: b.results, byGroup, byKind, brandKinds };
+    const value = { total: b.reduce((sum, x) => sum + x.n, 0), brands: b, byGroup, byKind, brandKinds };
     kept = { at: now, db, value };
     return value;
   } catch {
