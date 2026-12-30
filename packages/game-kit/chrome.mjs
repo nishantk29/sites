@@ -4,7 +4,7 @@
 // The pattern is the sites' chrome (packages/nk-design-system/chrome/chrome.mjs): brand on the left, the family link on the
 // right, credits and the maker in the footer, so games and sites read as one family.
 
-import { GAMES_URL, SITES_URL, FAMILY, esc, homeIcon, helpIcon, allIcon, menu as navMenu, searchField, notFoundMain } from '../foundation/components.mjs';
+import { GAMES_URL, SITES_URL, FAMILY, esc, homeIcon, helpIcon, feedbackLink, feedbackIcon, allIcon, menu as navMenu, searchField, notFoundMain } from '../foundation/components.mjs';
 import { themeSettings, THEME_HEAD as THEME } from '../foundation/theme.mjs';
 import { LINES_SCRIPT } from '../foundation/lines.mjs';
 
@@ -29,8 +29,9 @@ export function header({ name, family = true, menu = true }) {
   const famIcon = menu ? allIcon('f-family-link__icon') : GN_ICON;
   const famLink = family ? `<a class="f-header-gn f-family-link" href="${fam.href}" title="${family === 'sites' ? 'All Hate the Spurs sites' : 'All the games on Game Night'}">${famIcon}<span class="f-family-link__label">${fam.label}</span></a>` : '';
   const help = `<a class="f-header-help" href="/help" aria-label="How to play and FAQ" title="How to play and FAQ">${HELP_ICON}${menu ? '<span>How to play</span>' : ''}</a>`;
+  const note = feedbackLink('f-header-help f-feedback', `${feedbackIcon('f-nav__icon')}<span>Feedback</span>`);
   const rest = menu
-    ? navMenu({ p: 'f-', items: [`<a class="f-nav__home" href="/">${homeIcon('f-nav__icon')}<span>Home</span></a>`, famLink, themeSettings('f-'), help] })
+    ? navMenu({ p: 'f-', items: [`<a class="f-nav__home" href="/">${homeIcon('f-nav__icon')}<span>Home</span></a>`, famLink, themeSettings('f-'), note, help] })
     : famLink + themeSettings('f-') + help;
   return `<header class="f-header f-header--game"><div class="f-header__in">`
     + `<a class="f-header-home" href="/"><span class="f-header-title">${esc(name)}</span></a>`
@@ -44,6 +45,7 @@ export function header({ name, family = true, menu = true }) {
 export function footer({ note = '', sites = false } = {}) {
   return `<footer class="f-footer f-footer--game"><link rel="stylesheet" href="/signature.css"><div class="f-footer__in">`
     + `<a class="f-footer-credits" href="/credits">Credits</a>`
+    + feedbackLink('f-footer-credits f-feedback')
     + `<a class="f-footer-made" href="${SITES_URL}">Made by hatethespurs</a>`
     + (sites ? `<a class="f-footer-credits f-footer-sites" href="${SITES_URL}">All sites</a>` : '')
     + (note ? `<p class="f-footer-note">${esc(note)}</p>` : '')
