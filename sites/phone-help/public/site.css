@@ -179,8 +179,8 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .trick .stage{background:var(--trick);--ground:var(--trick);--mark:#ffd21f;--good:#ffd21f}
 .glass{--pen:var(--si);--paper:var(--sp);--ground:var(--sp);--mark:#d8261c;--good:#0b7a3b}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.film{position:absolute;z-index:2;inset-block-start:var(--s2);inset-inline-end:var(--s2);width:56px;height:56px;border:0;border-radius:50%;background:#10161c;color:#fff;cursor:pointer;display:grid;place-items:center}
-.film.left{inset-inline-end:auto;left:var(--s2)}.film:not(.left){inset-inline-end:auto;right:var(--s2)}
+.film{position:absolute;z-index:2;inset-block-start:var(--s2);inset-inline-end:var(--s1);width:48px;height:48px;border:0;border-radius:50%;background:#10161c;color:#fff;cursor:pointer;display:grid;place-items:center}
+.film.left{inset-inline-end:auto;left:var(--s1)}.film:not(.left){inset-inline-end:auto;right:var(--s1)}.film.below{inset-block:auto var(--s2)}/* its strip beside the phone: LANE in js/player.js */
 .film:focus-visible{outline-color:#fff;box-shadow:0 0 0 8px #10161c}
 .side{flex:none;padding:var(--s2) var(--margin) max(var(--s4),env(safe-area-inset-bottom));display:grid;gap:var(--s2);background:var(--sheet)}
 .count{display:flex;flex-wrap:wrap;gap:0 var(--s4);font-size:1.0625rem;font-weight:600;color:var(--soft)}.count span{color:var(--words)}
