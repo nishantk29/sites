@@ -85,9 +85,9 @@ function mend() {
 }
 // [[Word]] becomes the word as printed on that phone, with its small picture. A name no maker's page confirmed (unsure) has the English one beside it.
 const NAME = /\[\[(.+?)\]\](을\(를\)|은\(는\)|이\(가\)|\(이\)라고|\(으\)로)?/g; // in Korean, with the particle after it
-// The picture stays on the line of the first word.
+// The picture stays on the line of the first word. A web address goes to the next line after a slash, not inside a word.
 const withIcon = (name, html) => (name ? html.replace(/^[^ \u200b]*/, (first) => `<span class="keep">${ico(name)}${first}</span>`) : html);
-const rich = (s, g) => head(s).replace(NAME, (_, w, both) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length * (/[가-힣]/.test(v) ? 1.6 : 1) + (WORD_ICONS[raw] ? 2 : 0) > 16 ? 'long' : ''}"><bdi${/\p{L}/u.test(v) ? '' : ' dir="ltr"'}>${withIcon(WORD_ICONS[raw], /[\u3040-\u9fff]/.test(v) ? phrases(esc(v), lang) : kept(esc(v)))}</bdi></b>${g.doubt(raw) ? ` <span class="en" lang="en"><bdi>(${w})</bdi></span>` : ''}${particle(v, both)}`; });
+const rich = (s, g) => head(s).replace(NAME, (_, w, both) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length * (/[가-힣]/.test(v) ? 1.6 : 1) + (WORD_ICONS[raw] ? 2 : 0) > 16 ? 'long' : ''}"><bdi${/\p{L}/u.test(v) ? '' : ' dir="ltr"'}>${withIcon(WORD_ICONS[raw], /[\u3040-\u9fff]/.test(v) ? phrases(esc(v), lang) : /^\S+\.\S+\/\S+$/.test(v) ? esc(v).replace(/\//g, '/<wbr>') : kept(esc(v)))}</bdi></b>${g.doubt(raw) ? ` <span class="en" lang="en"><bdi>(${w})</bdi></span>` : ''}${particle(v, both)}`; });
 const spoken = (s, g) => s.replaceAll('\u2060', '').replace(NAME, (_, w, both) => g.say(w) + (g.doubt(w) ? ` (${w})` : '') + particle(g.say(w), both));
 
 // --- Reading aloud ------------------------------------------------------------------------------------------------------------

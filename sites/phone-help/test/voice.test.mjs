@@ -80,3 +80,11 @@ test('sound is thinned to 16,000 a second, and the end of speech is heard', () =
   const silent = run(times(200, still)); assert.ok(silent > 7.9 && silent < 8.3, String(silent));
   assert.ok(run(times(200, loud)) < 15.3);
 });
+
+test('no sentence uses a word that only a technical person knows, in any language (owner, 2026-12-30)', () => {
+  for (const code of langs) {
+    const own = json(`public/lang/${code}.json`);
+    for (const k of ['search.novoice', 'spoken.mic', 'gm_full.i1', 'gm_forgot.2', 'wa_get.1', 'phone.other']) assert.doesNotMatch(own[k], /browser|brauzer|браузер|ब्राउज़र|cloudflare|android/i, `${code} ${k}`);
+  }
+  for (const [k, s] of Object.entries(en)) if (!k.startsWith('_')) assert.doesNotMatch(s, /\b(browser|URL|toggle|device is|speech recognition|AI model)\b/i, k);
+});
