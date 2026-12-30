@@ -65,7 +65,6 @@
   "template": {
     "kind": "game",
     "pending": [
-      "js: back-stack",
       "js: host-menu",
       "js: save-resume",
       "public/styles.css: control-height",
