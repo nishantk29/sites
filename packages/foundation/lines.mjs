@@ -8,9 +8,10 @@ for(j=a.length-1;j>=0;j--){n=a[j];for(i=n.data.length-1;i>=0;i--){if(!/[ \n\t\r]
 var k=i;while(k>=0&&/[ \n\t\r]/.test(n.data[k]))k--;if(k<0)return;
 if(/pre|nowrap/.test(getComputedStyle(n.parentNode).whiteSpace))return;
 low=top(after[0],after[1]);high=top(n,k);
-if(low&&high&&low-high>8){done.push([n,n.data]);n.data=n.data.slice(0,k+1)+'\u00a0'+n.data.slice(i+1)}return}}}
+if(low&&high&&low-high>8){var was=n.data,spill,wide=el.getBoundingClientRect().width;spill=el.scrollWidth;n.data=was.slice(0,k+1)+'\u00a0'+was.slice(i+1);
+if(el.getBoundingClientRect().width>wide+1||el.scrollWidth>spill+1)n.data=was;else done.push([n,was])}return}}}
 function run(){var w=innerWidth,i;if(w!==seen){seen=w;for(i=done.length;i--;)done[i][0].data=done[i][1];done=[]}
-var a=document.querySelectorAll(S+',span');for(i=0;i<a.length;i++)if((a[i].tagName!=='SPAN'||getComputedStyle(a[i]).display==='block')&&!a[i].querySelector(S+',div,ul,ol,table,br')&&!a[i].isContentEditable)join(a[i]);
+var a=document.querySelectorAll(S+',span,button,td,th');for(i=0;i<a.length;i++)if((a[i].tagName!=='SPAN'||getComputedStyle(a[i]).display==='block')&&!a[i].querySelector(S+',div,ul,ol,table,br')&&!a[i].isContentEditable)join(a[i]);
 if(o)o.takeRecords()}
 function soon(){clearTimeout(t);t=setTimeout(run,60)}var o;
 document.addEventListener('DOMContentLoaded',function(){run();if(document.fonts)document.fonts.ready.then(soon);

@@ -167,6 +167,7 @@ function measure({ phone }) {
         if (!next.whole || next.tied || /[\u3040-\u9fff]/.test(next.word)) continue;
         const end = lines[i - 1].at(-1); // words of different sizes on one row are not two lines
         if (s.direction === 'rtl' ? next.r <= end.l + 2 : next.l >= end.r - 2) continue;
+        if (end.tail) continue; // the line broke inside that word, at its hyphen
         const carried = lines[i - 2]?.at(-1).tail; // the second half of a word broken at its hyphen starts this line
         const row = carried ? [...lines[i - 1], { l: carried.left, r: carried.right }] : lines[i - 1];
         const used = Math.max(...row.map((w) => w.r)) - Math.min(...row.map((w) => w.l));
