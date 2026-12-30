@@ -1,4 +1,4 @@
-// A globe to choose a country on: drag to turn it, tap a country to pick it. It is an extra. The list of countries beside it does the same
+// A globe to choose a country on: drag sideways to turn it, tap a country to pick it. It is an extra. The list of countries beside it does the same
 // for a keyboard, a screen reader or a phone that can't draw it. Shapes: Natural Earth (public domain), simplified, in world.json.
 import { PLACES } from './countries.js';
 
@@ -15,6 +15,7 @@ async function shapes() {
 }
 const inside = (r, x, y) => { let on = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) on = !on; return on; };
 const gap = (a, b) => ((b - a + 540) % 360) - 180;
+export const sideways = (dx, dy) => Math.abs(dx) > 1.5 * Math.abs(dy); // within about 34 degrees of level
 const ease = (v) => (v < 0.5 ? 4 * v ** 3 : 1 - (-2 * v + 2) ** 3 / 2);
 
 export async function globe(canvas, { chosen, pick, still = false }) {
@@ -72,21 +73,31 @@ export async function globe(canvas, { chosen, pick, still = false }) {
     near = 26; for (const { id, rings } of list) if (PLACES[id]) for (const { ball: b } of rings) for (let i = 0; i < b.length; i += 3) { const [a, c, d] = project(b, i, m); if (d > 0) { const w = Math.hypot((a - x) * S, (c - y) * S); if (w < near) { near = w; best = id; } } }
     return best;
   }
-  let down = null;
-  canvas.addEventListener('pointerdown', (e) => { cancelAnimationFrame(raf); down = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, far: 0, v: 0, t: e.timeStamp }; canvas.setPointerCapture(e.pointerId); });
+  // A finger going up or down, or slanting, scrolls the page as anywhere else, also when it starts on the globe. Only a finger going
+  // clearly sideways turns it. That is settled on the first move, the one moment Safari still asks the page.
+  let down = null, rolled = -1e4;
+  const onScroll = () => { rolled = performance.now(); };
+  addEventListener('scroll', onScroll, { passive: true });
+  canvas.addEventListener('touchmove', (e) => {
+    if (!down || e.touches.length > 1) return;
+    const { clientX: x, clientY: y } = e.touches[0];
+    if (down.turn === undefined && (x !== down.x0 || y !== down.y0)) { down.turn = sideways(x - down.x0, y - down.y0); down.x = x; down.y = y; }
+    if (down.turn && e.cancelable) e.preventDefault();
+  }, { passive: false });
+  canvas.addEventListener('pointerdown', (e) => { cancelAnimationFrame(raf); down = { stops: performance.now() - rolled < 120, turn: e.pointerType === 'touch' ? undefined : true, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, far: 0, v: 0, t: e.timeStamp }; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', (e) => {
-    if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y, k = 57.3 / (R * at.k); down.far = Math.max(down.far, Math.hypot(e.clientX - down.x0, e.clientY - down.y0)); if (down.far < 6) return;
+    if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y, k = 57.3 / (R * at.k); down.far = Math.max(down.far, Math.hypot(e.clientX - down.x0, e.clientY - down.y0)); if (down.far < 6 || !down.turn) return;
     if (at.k > 1.3) at.k += (1.3 - at.k) * 0.08; // turning it steps back, so that nobody is lost at sea
     at.lon -= dx * k; at.lat = Math.max(-80, Math.min(80, at.lat + dy * k)); down.v = (-dx * k) / Math.max(8, e.timeStamp - down.t); down.x = e.clientX; down.y = e.clientY; down.t = e.timeStamp; draw();
   });
   canvas.addEventListener('pointerup', (e) => {
-    if (!down) return; const { far, v, t } = down; down = null;
-    if (far < 6) { const b = canvas.getBoundingClientRect(), c = under(e.clientX - b.left, e.clientY - b.top); if (c) pick(c); return; }
-    if (still || e.timeStamp - t > 80) return;
+    if (!down) return; const { far, v, t, turn, stops } = down; down = null;
+    if (far < 6) { if (stops) return; /* that touch only stopped the page */ const b = canvas.getBoundingClientRect(), c = under(e.clientX - b.left, e.clientY - b.top); if (c) pick(c); return; }
+    if (!turn || still || e.timeStamp - t > 80) return;
     let s = Math.max(-0.4, Math.min(0.4, v)), last = performance.now();
     raf = requestAnimationFrame(function roll(now) { at.lon += s * (now - last); s *= 0.94 ** ((now - last) / 16); last = now; draw(); if (Math.abs(s) > 0.004 && canvas.isConnected) raf = requestAnimationFrame(roll); });
   });
   canvas.addEventListener('pointercancel', () => { down = null; });
   const watch = new ResizeObserver(measure); watch.observe(canvas); measure();
-  return { show(c) { chosen = c; const [lat, lon] = PLACES[c]; go({ lat, lon, k: close(c) }); }, look() { look(); draw(); }, under, stop() { cancelAnimationFrame(raf); watch.disconnect(); } };
+  return { show(c) { chosen = c; const [lat, lon] = PLACES[c]; go({ lat, lon, k: close(c) }); }, look() { look(); draw(); }, under, stop() { cancelAnimationFrame(raf); watch.disconnect(); removeEventListener('scroll', onScroll); } };
 }
