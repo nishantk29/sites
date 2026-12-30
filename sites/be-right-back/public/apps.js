@@ -92,7 +92,7 @@ function orkut() {
     el('h3', {}, 'Scrapbook'), scraps,
     el('form', { onsubmit: (e) => { e.preventDefault(); if (!input.value.trim()) return; scraps.prepend(scrap('me', input.value.trim())); input.value = ''; signedIn(); } }, input, el('button', { type: 'submit', className: 'btn' }, 'post scrap')),
     el('h3', {}, 'My communities'),
-    el('ul', {}, ...['I hate waking up early (2,41,338)', 'Ronaldinho fan club (9,02,115)', 'I love my mom (but not her forwards)', 'Expat kids of Dubai (1,204)', 'Arsenal - The Invincibles (38,000)', 'I sleep in class'].map((n) => el('li', {}, n))),
+    el('ul', {}, ...['I hate waking up early (2,41,338)', 'Ronaldinho fan club (9,02,115)', 'I love my mom (but not her forwards)', 'Expat kids of Dubai (1,204)', 'Arsenal - The Invincibles (38,000)', 'I sleep in class'].map((name) => el('li', {}, name.startsWith('Arsenal') ? el('button', { type: 'button', className: 'link', onclick: invincibles }, name) : name))),
     el('p', { className: 'bad' }, 'Bad, bad server. No donut for you.'));
   webWindow('orkut', 'orkut - home', 'http://www.orkut.com', 'people', '', page);
 }
@@ -122,7 +122,7 @@ function limewire() {
         if (!open.has('lime')) { clearInterval(tick); return; }
         done = Math.min(kb * (bad ? 1 : 0.99), done + speed * 3);
         bar.value = done;
-        if (bad && done >= kb) { clearInterval(tick); state.textContent = 'Complete. Oh no.'; buzz(); toast('Norton AntiVirus', 'Virus detected in the family computer. Who did this?', 'tip'); return; }
+        if (bad && done >= kb) { clearInterval(tick); state.textContent = 'Complete. Oh no.'; found('virus'); buzz(); toast('Norton AntiVirus', 'Virus detected in the family computer. Who did this?', 'tip'); return; }
         const secs = Math.round((kb - done) / speed);
         if (done >= kb * 0.99) { clearInterval(tick); state.textContent = 'Stuck at 99%. Need more sources.'; return; }
         state.textContent = `${speed} KB/s · ${secs > 60 ? `${Math.ceil(secs / 60)} min` : `${secs} sec`} left`;
@@ -206,7 +206,7 @@ function snake() {
     if (body.some(([x, y]) => x === head[0] && y === head[1])) { clearInterval(timer); timer = 0; buzz(); score.textContent = `Game over! Score: ${points}`; return; }
     body.unshift(head);
     if (head[0] === food[0] && head[1] === food[1]) {
-      points += 9; note(88, 0, 0.06, 'square', 0.05); score.textContent = `Score: ${points}`;
+      points += 9; if (points >= 45) found('snake'); note(88, 0, 0.06, 'square', 0.05); score.textContent = `Score: ${points}`;
       do food = [Math.random() * 20 | 0, Math.random() * 15 | 0]; while (body.some(([x, y]) => x === food[0] && y === food[1]));
     } else body.pop();
     draw();
@@ -229,10 +229,16 @@ function snake() {
 }
 
 /* ---------- Cheat codes, in Notepad ---------- */
-const cheats = () => makeWindow('cheats', 'cheats.txt - Notepad', 'note',
+const cheats = () => {
+  const win = makeWindow('cheats', 'cheats.txt - Notepad', 'note',
   (W) => (phone() ? [16, 110, W - 32] : [200, 120, 360]), '',
   menubar('File', 'Edit', 'Format', 'View', 'Help'),
   el('pre', { className: 'pane txt', tabIndex: 0 }, 'GTA VICE CITY (pc) - type while playing\n\nASPIRINE           = health\nPRECIOUSPROTECTION = armour\nLEAVEMEALONE       = cops forget u\nPANZER             = TANK!!!\n\nDO NOT SAVE AFTER (omar did)\n\ntom says press L1 L2 for flying cars.\ntom lies.'));
+  // The note at the very bottom is only for people who scroll that far.
+  const text = win && $('pre', win.node);
+  text?.addEventListener('scroll', () => { if (text.scrollTop + text.clientHeight >= text.scrollHeight - 4) found('ringtone'); });
+  if (win) later(() => { if (open.has('cheats') && text.scrollHeight <= text.clientHeight + 4) found('ringtone'); }, 4000);
+};
 
 const APPS_2004 = [
   ['chat', 'Messenger', messenger], ['mail', 'Hotmail', hotmail], ['people', 'Orkut', orkut], ['web', 'Internet', browser],
