@@ -415,3 +415,8 @@ test('a menu name in another language never loses half a pair of quotation marks
     assert.ok(count(v, '"') % 2 === 0 && count(v, '«') === count(v, '»') && count(v, '(') === count(v, ')'), `${code} ${k}: ${v}`);
   }
 });
+
+test('nothing is held to the bottom of the screen: on an iPhone such a bar floated up over the steps', () => {
+  const css = readFileSync(new URL('site.css', pub), 'utf8');
+  for (const [rule] of css.matchAll(/[^{}]*\{[^{}]*position:(?:sticky|fixed)[^{}]*\}/g)) assert.doesNotMatch(rule, /[{;](?:bottom|inset|inset-block|inset-block-end):/, rule.trim().slice(0, 80));
+});

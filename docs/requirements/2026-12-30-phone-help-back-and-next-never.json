@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help: Back and Next never cover the steps; nothing is held to the bottom of the screen",
+  "source": "owner ask 2026-12-30",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
