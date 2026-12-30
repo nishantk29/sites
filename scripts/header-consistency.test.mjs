@@ -3,7 +3,7 @@
 //   - the bar is exactly as tall (48px on a phone, 60px on a laptop: owner, 2026-12-26) and has one menu button, 48px square,
 //     the same distance from the right edge
 //   - the logo is the same 32px tile at the same left and top
-//   - the menu holds Home, the family link (Game Night or All sites), Settings, then help (How to play or Help)
+//   - the menu holds Home, the family link (Game Night or All sites), Settings, Feedback, then help (How to play or Help)
 // Only colour and font may differ between apps. The markup itself is held by scripts/foundation-check.mjs (header must equal the
 // shared render), so this test proves what the eye sees: a site whose own CSS or markup drifts fails here by name.
 // Env: PW_DIR (folder with playwright installed), HEADER_DYNAMIC=0 skips the three Worker sites, HEADER_ONLY=games/hub,sites/power.
@@ -92,14 +92,15 @@ function same(app, w, m, ref) {
       else assert.deepEqual({ w: m.button.w, h: m.button.h, right: m.button.right, y: m.button.y }, { w: ref.button.w, h: ref.button.h, right: ref.button.right, y: ref.button.y }, `${NOTE(app.id, w)}: the menu button is not where the family's is`);
       assert.deepEqual({ x: m.logo.x, y: m.logo.y, w: m.logo.w, h: m.logo.h }, { x: ref.logo.x, y: ref.logo.y, w: ref.logo.w, h: ref.logo.h }, `${NOTE(app.id, w)}: the logo is not where the family's is`);
       assert.deepEqual([m.height, m.word ? BAR[w][1] : m.button.w], BAR[w], `${NOTE(app.id, w)}: the bar and button are not ${BAR[w]}`);
-      // Home first, help last, and between them only the family link, Settings and Phone Help's privacy page. The front page
+      // Home first, help last, and between them only the family link, Settings, Feedback and Phone Help's privacy page. The front page
       // has no family link above itself.
       const mid = m.items.slice(1, -1);
       assert.equal(m.items[0], 'Home', `${NOTE(app.id, w)}: the menu starts with ${JSON.stringify(m.items[0])}, not Home`);
       assert.match(m.items.at(-1), /^(How to play|Help)$/, `${NOTE(app.id, w)}: the menu ends with ${JSON.stringify(m.items.at(-1))}, not help`);
+      assert.ok(mid.includes('Feedback'), `${NOTE(app.id, w)}: the menu has no Feedback row`);
       assert.ok(!m.language.length || (m.language.length === 1 && m.language[0] === 0), `${NOTE(app.id, w)}: the language row is not the one last thing in the menu`);
-      assert.ok(mid.length >= 1 && mid.length <= 3, `${NOTE(app.id, w)}: the menu lists ${JSON.stringify(m.items)}`);
-      for (const it of mid) assert.match(it, /^(Game Night|All sites|Settings|Privacy|Light or dark|Switch to (dark|light) mode|)$/, `${NOTE(app.id, w)}: unexpected menu item ${JSON.stringify(it)}`);
+      assert.ok(mid.length >= 1 && mid.length <= 4, `${NOTE(app.id, w)}: the menu lists ${JSON.stringify(m.items)}`);
+      for (const it of mid) assert.match(it, /^(Game Night|All sites|Settings|Privacy|Feedback|Light or dark|Switch to (dark|light) mode|)$/, `${NOTE(app.id, w)}: unexpected menu item ${JSON.stringify(it)}`);
     }
   }
 }
