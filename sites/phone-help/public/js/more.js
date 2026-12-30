@@ -92,7 +92,7 @@ export const MORE = {
     tile: 'quiet bell',
     iphone: [tap('Focus', 'moon'), tap('Do Not Disturb', 'moon'), tap('Add Schedule', 'clock'), say('quiet.i1', 'art|moon|w|clock', 'quiet.inote')],
     google: [say('quiet.g1', 'btn|Do Not Disturb'), tap('Modes', 'moon'), tap('Bedtime', 'moon'), tap('Set up Bedtime', 'moon'), say('quiet.g2', 'btn|Bedtime routine'), say('quiet.g3', 'btn|Done', 'quiet.gnote')],
-    samsung: [tap('Notifications', 'bell'), tap('Do not disturb', 'moon'), tap('Add schedule', 'clock'), say('quiet.s1', 'btn|Save', 'quiet.snote')],
+    samsung: [tap('Notifications', 'bell'), tap('Do not disturb', 'moon'), tap('Add schedule', 'clock', 'newphone.gnote'), say('quiet.s1', 'btn|Save', 'quiet.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph5c3f5b77b/ios', 'https://support.apple.com/guide/iphone/iphd6288a67f/ios', 'https://support.apple.com/guide/iphone/iph2909d3a74/ios'], google: ['https://support.google.com/android/answer/9069335'], samsung: ['https://www.samsung.com/us/support/answer/ANS10002889', 'https://www.samsung.com/us/support/answer/ANS10002549'] },
   },
   appquiet: {
@@ -455,14 +455,14 @@ export const MORE = {
     tile: 'pad lock',
     iphone: [tap('Face ID & Passcode', 'finger'), tap('Turn Passcode On', 'lock'), say('setpin.i1', 'code', 'setpin.inote')],
     google: [tap('Security', 'lock'), tap('Screen lock', 'lock'), say('setpin.g1', 'code'), say('setpin.g2', 'code', 'setpin.gnote')],
-    samsung: [tap('Lock screen and AOD', 'lock'), tap('Screen lock and biometrics', 'lock'), tap('PIN', 'lock'), say('setpin.s1', 'code', 'setpin.snote')],
+    samsung: [tap('Lock screen and AOD', 'lock'), tap('Screen lock and biometrics', 'lock', 'newphone.gnote'), tap('PIN', 'lock'), say('setpin.s1', 'code', 'setpin.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph14a867ae/ios'], google: ['https://support.google.com/android/answer/9079129', 'https://support.google.com/pixelphone/answer/6285273'], samsung: ['https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf', 'https://www.samsung.com/us/support/answer/ANS10001343'] },
   },
   finger: {
     tile: 'finger',
     iphone: [tap('Face ID & Passcode', 'finger'), tap('Set up Face ID', 'finger'), say('finger.i1', 'cam|face', 'finger.inote')],
     google: [tap('Security & privacy', 'lock'), tap('Device unlock', 'lock'), tap('Fingerprint', 'finger'), say('finger.g1', 'press|finger|b', 'finger.gnote')],
-    samsung: [tap('Security and privacy', 'lock'), tap('Screen lock and biometrics', 'lock'), tap('Fingerprints', 'finger'), say('finger.s1', 'press|finger|b', 'finger.snote')],
+    samsung: [tap('Security and privacy', 'lock'), tap('Screen lock and biometrics', 'lock', 'newphone.gnote'), tap('Fingerprints', 'finger'), say('finger.s1', 'press|finger|b', 'finger.snote')],
     urls: { iphone: ['https://support.apple.com/guide/iphone/iph6d162927a/ios', 'https://support.apple.com/guide/iphone/iph672384a0b/ios'], google: ['https://support.google.com/pixelphone/answer/6285273'], samsung: ['https://downloadcenter.samsung.com/content/UM/202610/20261023142444558/SM-F966B_F956B_F946B_F76X_F741B_F731B_UG_EU_17_Eng_Rev.1.0_260922.pdf', 'https://www.samsung.com/us/support/answer/ANS10001613'] },
   },
   findset: {
