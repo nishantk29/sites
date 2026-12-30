@@ -441,11 +441,12 @@ function lands() {
   sheet.addEventListener('toggle', (e) => { if (e.newState === 'closed') { find.value = ''; only(); } });
   sheet.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); sheet.hidePopover(); settle(a.dataset.country); });
 }
+const day = (on, month) => new Date(`${on}T12:00`).toLocaleDateString(L().code, { day: 'numeric', month, year: 'numeric' });
 function about() {
   const who = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android', gemini: 'Gemini', yahoo: 'Yahoo', uk: 'NCSC (UK)', sg: 'CSA (Singapore)' };
-  const one = (id) => `<div class="group"><h3>${esc(t(`${id}.name`))}</h3><ul class="checked">${Object.entries(FIXES[id].checked).map(([k, c]) => `<li>${k === 'official' ? '' : `<strong><bdi>${esc(who[k] || t(`place.${k}`))}</bdi></strong>`}${c.version ? ` <bdi>${esc(c.version)}</bdi>` : ''} ${c.urls.map((u) => `<a href="${esc(u)}" rel="noopener"><bdi>${esc(new URL(u).hostname.replace(/^www\./, ''))}</bdi></a>`).join(' &nbsp; ')}</li>`).join('')}</ul></div>`;
+  const one = (id) => `<div class="group"><h3>${esc(t(`${id}.name`))}</h3><ul class="checked">${Object.entries(FIXES[id].checked).map(([k, c]) => `<li>${k === 'official' ? '' : `<strong><bdi>${esc(who[k] || t(`place.${k}`))}</bdi></strong>`}${c.version ? ` <bdi>${esc(c.version)}</bdi>` : ''} ${c.urls.map((u) => `<a href="${esc(u)}" rel="noopener"><bdi>${esc(new URL(u).hostname.replace(/^www\./, ''))}</bdi></a>`).join(' &nbsp; ')}<small>${esc(day(c.on, 'short'))}</small></li>`).join('')}</ul></div>`;
   const src = Object.entries(GROUPS).map(([g, ids]) => `<details class="sources"><summary>${esc(t(`group.${g}`))}</summary>${ids.filter((id) => FIXES[id]).map(one).join('')}</details>`);
-  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${head(t('help.title'))}</h1><p>${prose(t('help.free'))}</p><p>${prose(t('help.checked', { date: new Date('2026-12-30T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${translated()}${src.join('')}</div>`;
+  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${head(t('help.title'))}</h1><p>${prose(t('help.free'))}</p><p>${prose(t('help.checked', { date: day('2026-12-25', 'long') }))}</p>${translated()}${src.join('')}</div>`;
 }
 
 function privacy() { main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${head(t('privacy.title'))}</h1><p>${prose(t('search.note'))}</p><p>${prose(t('privacy.text'))}</p>${translated()}</div>`; }

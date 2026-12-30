@@ -308,7 +308,7 @@ for (const ids of Object.values(GROUPS)) ids.forEach((id, i) => {
 const APPS_AGAIN = ['map_go', 'map_off', 'yt_find', 'yt_caps', 'translate', 'gm_attach', 'gm_junk', 'gm_who', 'wa_get', 'wa_call', 'wa_photo', 'wa_place', 'wa_block', 'wa_group', 'wa_delete', 'wa_move', 'wa_pin', 'wa_linked', 'wa_stolen', 'sc_kids', 'ai_train'];
 const NO_MENUS = ['charge', 'heat', 'lost', 'wet']; // nothing in Settings to read again
 for (const [id, f] of Object.entries(FIXES)) for (const [k, c] of Object.entries(f.checked)) {
-  const again = f.iphone && f.google && !APPS_AGAIN.includes(id) && !NO_MENUS.includes(id) && !f.end ? k === 'iphone' || k === 'google' || k === 'samsung' : k === 'official' && APPS_AGAIN.includes(id);
+  const again = f.iphone && f.google && !APPS_AGAIN.includes(id) && !NO_MENUS.includes(id) && (id !== 'newphone' || k === 'samsung') && !f.end ? k === 'iphone' || k === 'google' || k === 'samsung' : k === 'official' && APPS_AGAIN.includes(id);
   if (again) c.on = k === 'samsung' ? '2026-12-30' : '2026-12-28';
 }
 export const ASK = { hand: 1 };
