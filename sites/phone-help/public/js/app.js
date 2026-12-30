@@ -175,7 +175,7 @@ function cut(id) {
   const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
   main.querySelector('[data-back]').addEventListener('click', () => { if (visited.length > 1) history.back(); else location.replace('#shortcuts'); });
   main.querySelector('.hear').addEventListener('click', (e) => hear(e.currentTarget, [name, how, note].filter(Boolean).map((s) => spoken(s, g)).join('. ').replace(/([.?!।])\. /g, '$1 ')));
-  import('./moves.js').then(({ run }) => { if (!stage.isConnected) return; film = run(stage, CUTS[id][kind], cutLook(id), g, { still: still.matches, onstate: face }); b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); face(film.running ? 'playing' : 'rest'); }).catch(() => {});
+  import('./moves.js').then(({ run }) => { if (!stage.isConnected) return; film = run(stage, CUTS[id][kind], cutLook(id), g, { still: still.matches, onstate: face }); b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); stage.classList.add('plays'); film.fit(); face(film.running ? 'playing' : 'rest'); }).catch(() => {});
 }
 
 // --- Pages -----------------------------------------------------------------------------------------------------------------------
@@ -355,11 +355,11 @@ function fix(id, n) {
   if (n > 1) { const land = () => main.contains(box) && rows[n - 1].scrollIntoView(); land(); document.fonts.ready.then(() => requestAnimationFrame(land)); }
 }
 function roll(stage, step, look, g, end = false) {
-  const b = document.createElement('button'); b.type = 'button'; b.className = `film act${g.rtl ? ' left' : ''}`;
+  const b = document.createElement('button'); b.type = 'button'; b.className = `film act${g.rtl ? ' left' : ''}`; stage.classList.toggle('plays', !end); b.classList.toggle('below', !!step.on[1].below); // below: the top corner of this picture is taken
   const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
-  film = play(stage, step, look, g, { still: still.matches || end, onstate: face });
+  film = play(stage, step, look, end ? g : { ...g, lane: g.rtl ? 'left' : 'right' }, { still: still.matches || end, onstate: face });
   if (end) { film.seek(film.dur); return; }
-  b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); face(film.running ? 'playing' : 'rest');
+  b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); stage.classList.add('plays'); film.fit(); face(film.running ? 'playing' : 'rest');
 }
 const callBtn = (n, cls = '') => `<a class="big ${cls}" href="tel:${encodeURIComponent(n.replace(/[ -]/g, ''))}">${ico('phone', 30)}<bdi>${esc(t('scam.call', { number: n }))}</bdi></a>`;
 const here = () => (COUNTRIES[country] ? [country] : []);
