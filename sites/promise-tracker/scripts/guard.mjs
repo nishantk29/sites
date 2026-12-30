@@ -100,7 +100,7 @@ for (const f of files) {
     if (!strict) return;
     if (LOCAL_PATH.test(ln)) fail(f, n, 'machine-local path', 'Use a repo-relative path.');
     if (isData(f)) return;
-    if (shipped(f) && !/\.(css)$/.test(f)) for (const re of DARK_TOGGLE) if (re.test(ln)) { fail(f, n, 'light/dark toggle', 'The light/dark choice lives on /settings/ only (renderSettings); no other switch.'); break; }
+    if (shipped(f) && !/\.(css)$/.test(f)) for (const re of DARK_TOGGLE) if (re.test(ln)) { fail(f, n, 'light/dark toggle', 'The light/dark choice lives on the shared Settings screen in the menu; no other switch.'); break; }
     for (const w of ln.match(/[A-Za-z][A-Za-z]+/g) ?? []) {
       if (NAME.has(h(w.toLowerCase()))) fail(f, n, 'owner real name', 'Use "Hate the Spurs".');
       else if (BOTS.has(h(w))) fail(f, n, 'internal helper name', 'Say "the maintainer" or drop it.');

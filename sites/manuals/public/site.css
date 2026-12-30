@@ -187,11 +187,6 @@ h1,h2,h3{font-family:var(--font-display);}
 .empty p{margin:0}
 
 /* Settings: three choices and Save. */
-.settings{display:grid;gap:var(--s4);justify-items:start;max-width:28rem}
-.choices{width:100%;margin:0;padding:0;border:0;min-width:0}
-.choices legend{padding:0;margin-bottom:var(--s2);font-size:var(--fs-lead);font-weight:var(--w-strong)}
-.choice{display:flex;align-items:center;gap:var(--s3);min-height:var(--control-h);cursor:pointer}
-.choice input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ink)}
 .choice__hint{margin-left:auto;color:var(--ink-3);font-size:var(--fs-sub)}
 
 .nk-textpage .nk-notfound__list{padding:0}

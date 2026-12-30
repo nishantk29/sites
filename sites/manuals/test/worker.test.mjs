@@ -1,4 +1,5 @@
 // Runs the Worker in-process with a fake network. No real requests leave the test.
+import { THEME_SCRIPT_HASH } from '../../../packages/foundation/theme-hash.mjs';
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import catalog from '../src/generated/catalog.js';
@@ -206,16 +207,16 @@ test('rekordbox is filed under its maker, and its old links redirect there', asy
 
 const themed = (path, cookie, init = {}) => get(path, { ...init, headers: { ...(cookie ? { cookie } : {}), ...(init.headers ?? {}) } });
 
-test('no theme button and no inline script: with no choice the page follows the device', async () => {
-  for (const path of ['/', '/search?q=x', `/m/${entry.brandSlug}/${entry.modelSlug}`, '/help', '/settings', '/missing']) {
+test('no theme button: with no choice the page follows the device, and Settings is the shared screen', async () => {
+  for (const path of ['/', '/search?q=x', `/m/${entry.brandSlug}/${entry.modelSlug}`, '/help', '/missing']) {
     const res = await get(path);
     const text = await res.text();
     assert.doesNotMatch(text, /data-theme-toggle/, `${path}: no header button`);
-    assert.doesNotMatch(text, /<script>/, `${path}: no inline script`);
     assert.match(text, /<html lang="en">/, `${path}: nothing forced`);
     assert.match(text, /<meta name="color-scheme" content="light dark">/);
-    assert.match(text, /href="\/settings"/, `${path}: Settings is linked`);
-    assert.doesNotMatch(res.headers.get('content-security-policy'), /sha256-/, 'no script hash to keep in step');
+    assert.match(text, /data-theme-settings/, `${path}: Settings is in the menu`);
+    assert.doesNotMatch(text, /href="\/settings/, `${path}: no settings page of its own`);
+    assert.ok(res.headers.get('content-security-policy').includes(THEME_SCRIPT_HASH), `${path}: the head script may run`);
     assert.match(res.headers.get('vary') ?? '', /cookie/i, `${path}: pages vary by the theme cookie`);
   }
 });
@@ -231,31 +232,10 @@ test('a saved choice is read from the cookie and set on <html> by the server, wi
   assert.match(await (await themed('/', 'theme=blue')).text(), /<html lang="en">/, 'anything else is ignored');
 });
 
-test('Settings: three choices, the saved one checked, and Save sets or clears the family cookie', async () => {
-  const fresh = await (await get('/settings')).text();
-  assert.match(fresh, /<form class="settings" action="\/settings" method="post">/);
-  assert.match(fresh, /value="auto" checked/);
-  for (const label of ['Automatic', 'Light', 'Dark']) assert.match(fresh, new RegExp(`<span class="choice__label">${label}</span>`));
-  assert.match(await (await themed('/settings', 'theme=dark')).text(), /value="dark" checked/);
-
-  const post = (theme) => get('/settings', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: `theme=${theme}` });
-  const dark = await post('dark');
-  assert.equal(dark.status, 303);
-  assert.equal(dark.headers.get('location'), '/settings?saved=1');
-  assert.equal(dark.headers.get('set-cookie'), 'theme=dark; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
-  assert.equal((await post('light')).headers.get('set-cookie'), 'theme=light; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
-  assert.equal((await post('auto')).headers.get('set-cookie'), 'theme=; Path=/; Max-Age=0; SameSite=Lax; Secure');
-  const local = await worker.fetch(new Request('http://localhost/settings', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'theme=dark' }), env);
-  assert.equal(local.headers.get('set-cookie'), 'theme=dark; Path=/; Max-Age=31536000; SameSite=Lax', 'a local run (wrangler.jsonc dev.host) gets a cookie localhost keeps');
-  assert.equal((await post('blue')).status, 400);
-  assert.equal((await get('/settings', { method: 'POST' })).status, 400);
-  assert.match(await (await get('/settings?saved=1')).text(), /role="status">Saved\.</);
-
-  // on the live host the cookie is the one every hatethespurs site shares
-  const live = await worker.fetch(new Request('https://manuals.hatethespurs.com/settings', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'theme=dark' }), env);
-  assert.equal(live.headers.get('set-cookie'), 'theme=dark; Domain=.hatethespurs.com; Path=/; Max-Age=31536000; SameSite=Lax; Secure');
-  const clear = await worker.fetch(new Request('https://manuals.hatethespurs.com/settings', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'theme=auto' }), env);
-  assert.equal(clear.headers.get('set-cookie'), 'theme=; Domain=.hatethespurs.com; Path=/; Max-Age=0; SameSite=Lax; Secure');
+test('the old settings address goes to the front page', async () => {
+  const res = await get('/settings');
+  assert.equal(res.status, 303);
+  assert.equal(res.headers.get('location'), '/');
 });
 
 test('the help page says a file may be cached for a day, and does not claim nothing is stored', async () => {
@@ -327,7 +307,7 @@ test('user text is escaped', async () => {
 });
 
 test('pages have no em dash, no NaN and no all-caps styling; every page has a security header set', async () => {
-  for (const path of ['/', '/brands', `/b/${entry.brandSlug}`, `/m/${entry.brandSlug}/${entry.modelSlug}`, '/search?q=x', '/settings', '/help', '/missing']) {
+  for (const path of ['/', '/brands', `/b/${entry.brandSlug}`, `/m/${entry.brandSlug}/${entry.modelSlug}`, '/search?q=x', '/help', '/missing']) {
     const res = await get(path);
     const text = await res.text();
     assert.doesNotMatch(text.replace(/<[^>]+>/g, ' '), /—|NaN|undefined|\[object Object\]/, path);
