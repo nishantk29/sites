@@ -156,10 +156,15 @@ function measure({ phone }) {
         if (q && q.width > 1) set.push({ word: m[0], glued: m.index === 0 && set.length > 0 && !/[ \n\t\r]$/.test(set.at(-1).text), text: n.textContent.slice(0, m.index + m[0].length), y: q.top + q.height / 2, l: q.left, r: q.right, whole: !tail, tail, tied: getComputedStyle(n.parentElement).whiteSpace === 'nowrap' });
       }
     }
+    // A column too narrow for a word cuts it in two ("Explain/ed"); a hyphen or a slash is a proper place to break.
+    const cut = set.find((w) => w.tail && /^[A-Za-z’'\u00a0]{4,}[.,:;!?]?$/.test(w.word));
+    if (cut) found.push(['word broken in the middle', `${name(el)} ("${cut.word.replace(/\u00a0/g, ' ')}")`]);
     const lines = [];
     for (const w of set) { if (lines.length && Math.abs(w.y - lines.at(-1)[0].y) < 8) lines.at(-1).push(w); else lines.push([w]); }
     if (lines.length < 2) continue;
-    if (set.length >= 3 && lines.at(-1).length === 1 && !lines.at(-1)[0].word.includes('\u00a0') && !/[\u3040-\u9fff]/.test(lines.at(-1)[0].word))  // a run of Chinese or Japanese is a phrase, not a word
+    // A column too narrow for the last two words together cannot do better than leave one behind.
+    const pair = set.length > 1 && set.at(-2).r - set.at(-2).l + set.at(-1).r - set.at(-1).l + parseFloat(getComputedStyle(el).fontSize) * 0.25 > el.clientWidth;
+    if (!pair && set.length >= 3 && lines.at(-1).length === 1 && !lines.at(-1)[0].word.includes('\u00a0') && !/[\u3040-\u9fff]/.test(lines.at(-1)[0].word))  // a run of Chinese or Japanese is a phrase, not a word
       found.push(['one word on the last line', `${name(el)} ("${lines.at(-1)[0].word}")`]);
     // Words fill the line and break only when the next one will not fit (owner, 2026-12-28). Safari's
     // text-wrap: pretty and balance even out a whole paragraph and stop lines far short of the edge.
