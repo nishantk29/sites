@@ -501,7 +501,7 @@
 .f-nav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + var(--f-btn-h) + var(--f-s4)) max(var(--f-margin),calc((100% - var(--f-maxw)) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * var(--f-margin));max-height:calc(100dvh - var(--f-btn-h) - var(--f-s4) - var(--f-s4));overflow-y:auto;margin:0;padding:var(--f-s2);
   border:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg));border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
 .f-nav:popover-open{display:grid;gap:var(--f-s1)}
-.f-nav[popover] > a,.f-settings > summary,.f-settings button{display:flex;align-items:center;justify-content:flex-start;gap:var(--f-s3);box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:var(--f-btn-h);margin:0;padding:0 var(--f-s3);
+.f-nav[popover] > a,.f-settings button{display:flex;align-items:center;justify-content:flex-start;gap:var(--f-s3);box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:var(--f-btn-h);margin:0;padding:0 var(--f-s3);
   border-radius:var(--f-r-inset);color:inherit;font:inherit;font-size:var(--f-fs-body);font-weight:var(--f-w-bold);line-height:1.2;text-align:left;text-decoration:none}
 .f-nav .f-nav__game{display:grid;gap:var(--f-s1);margin-bottom:var(--f-s1);padding-bottom:var(--f-s2);border-bottom:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg))}
 .f-nav .f-nav__item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;width:100%;min-height:var(--f-btn-h);margin:0;padding:var(--f-s2) var(--f-s3);border:0;border-radius:var(--f-r-inset);background:none;color:inherit;
@@ -514,16 +514,22 @@
 .f-nav > a:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
 .f-nav svg{flex:none;width:24px;height:24px}
 .f-nav .f-family-link__label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-/* Settings (packages/foundation/theme.mjs): Automatic, Light and Dark under one row, the chosen one dotted. */
-.f-settings > summary{list-style:none;cursor:pointer}
-.f-settings > summary::-webkit-details-marker{display:none}
-.f-settings button{border:0;background:none;cursor:pointer;font-weight:var(--f-w-regular);-webkit-appearance:none;appearance:none}
-.f-settings button::before{content:"";flex:none;width:var(--f-s5);text-align:center}
-.f-settings button[aria-pressed="true"]{font-weight:var(--f-w-bold)}
-.f-settings button[aria-pressed="true"]::before{content:"\2713"}
-.f-settings > summary:hover,.f-settings button:hover{background:var(--f-wash)}
-.f-settings > summary:focus-visible,.f-settings button:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
-.f-settings__label{display:block;padding:var(--f-s3) var(--f-s3) 0;font-size:var(--f-fs-small);font-weight:var(--f-w-bold)}
+/* Settings (packages/foundation/theme.mjs): one row in the menu that opens a full screen; the chosen row is ticked. */
+.f-settings button{border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.f-settings__row::after{content:"\203A";margin-inline-start:auto;font-size:var(--f-fs-h3);line-height:1}
+[dir="rtl"] .f-settings__row::after{content:"\2039"}
+.f-prefs{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0 0 env(safe-area-inset-bottom);border:0;overflow:auto;overscroll-behavior:contain;background:var(--f-bg);color:var(--f-ink);text-align:start}
+.f-prefs__bar{position:sticky;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--f-s2);padding:env(safe-area-inset-top) var(--f-margin) 0;border-bottom:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg));background:var(--f-bg)}
+.f-prefs__bar strong{font-size:var(--f-fs-h3)}
+.f-settings .f-prefs__back{justify-self:start;width:auto;gap:var(--f-s1);padding:0 var(--f-s2) 0 0}
+[dir="rtl"] .f-prefs__back svg{transform:scaleX(-1)}
+.f-prefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:var(--f-s2) var(--f-margin) var(--f-s6)}
+.f-settings .f-settings__choice{justify-content:space-between;border-bottom:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg));border-radius:0;font-weight:var(--f-w-regular)}
+.f-settings .f-settings__choice[aria-pressed="true"]{font-weight:var(--f-w-bold)}
+.f-settings__choice[aria-pressed="true"]::after{content:"\2713"}
+.f-settings button:hover{background:var(--f-wash)}
+.f-settings button:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
+.f-settings__label{display:block;padding:var(--f-s5) var(--f-s3) var(--f-s2);font-size:var(--f-fs-small);font-weight:var(--f-w-bold)}
 /* The chosen text size, on top of the device's own: every size here is in rem. */
 :root[data-text="large"]{font-size:112.5%}
 :root[data-text="largest"]{font-size:125%}
