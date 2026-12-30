@@ -148,8 +148,12 @@ function measure({ phone }) {
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       for (const m of n.textContent.matchAll(/[^ \t\n\r]+/g)) {
         const range = document.createRange(); range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
-        const q = range.getClientRects()[0];
-        if (q && q.width > 1) set.push({ word: m[0], glued: m.index === 0 && set.length > 0 && !/[ \n\t\r]$/.test(set.at(-1).text), text: n.textContent.slice(0, m.index + m[0].length), y: q.top + q.height / 2, l: q.left, r: q.right, whole: range.getClientRects().length === 1, tail: range.getClientRects()[1], tied: getComputedStyle(n.parentElement).whiteSpace === 'nowrap' });
+        const rects = [...range.getClientRects()], first = rects[0];
+        const mid = (r) => r.top + r.height / 2;
+        // Latin inside Arabic ("Line.") comes as two boxes on one row, so take both; a box on another row is a hyphen break.
+        const row = rects.filter((r) => Math.abs(mid(r) - mid(first)) < 8), tail = rects.find((r) => !row.includes(r));
+        const q = first && { top: first.top, height: first.height, width: row.reduce((sum, r) => sum + r.width, 0), left: Math.min(...row.map((r) => r.left)), right: Math.max(...row.map((r) => r.right)) };
+        if (q && q.width > 1) set.push({ word: m[0], glued: m.index === 0 && set.length > 0 && !/[ \n\t\r]$/.test(set.at(-1).text), text: n.textContent.slice(0, m.index + m[0].length), y: q.top + q.height / 2, l: q.left, r: q.right, whole: !tail, tail, tied: getComputedStyle(n.parentElement).whiteSpace === 'nowrap' });
       }
     }
     const lines = [];
