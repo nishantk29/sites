@@ -168,7 +168,7 @@ function cut(id) {
   main.innerHTML = `<div class="answer"><div class="top topic"><div class="wrap"><h1>${head(name)}</h1></div></div>
     <div class="trail one wrap"><div class="words now"><p class="say">${rich(how, g)}</p><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 26)}</button>${note ? `<p class="quiet">${rich(note, g)}</p>` : ''}${turnon ? `<a class="link" href="#${turnon}">${esc(t('cuts.how'))}</a>` : ''}</div><div class="stage"></div></div>
     <div class="bar"><div class="wrap moves"><button class="big plain" type="button" data-back>${PREV}${esc(t('step.back'))}</button><button class="big" type="button" data-go="cut-${next}">${esc(t('cuts.next'))}${NEXT}</button></div></div></div>`;
-  const stage = main.querySelector('.stage'), b = document.createElement('button'); b.type = 'button'; b.className = 'film act';
+  const stage = main.querySelector('.stage'), b = document.createElement('button'); b.type = 'button'; b.className = `film act${g.rtl ? ' left' : ''}`;
   const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
   main.querySelector('[data-back]').addEventListener('click', () => { if (visited.length > 1) history.back(); else location.replace('#shortcuts'); });
   main.querySelector('.hear').addEventListener('click', (e) => hear(e.currentTarget, [name, how, note].filter(Boolean).map((s) => spoken(s, g)).join('. ').replace(/([.?!।])\. /g, '$1 ')));
@@ -359,7 +359,7 @@ function fix(id, n) {
   if (n > 1) { const land = () => main.contains(box) && rows[n - 1].scrollIntoView(); land(); document.fonts.ready.then(() => requestAnimationFrame(land)); }
 }
 function roll(stage, step, look, g, end = false) {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'film act';
+  const b = document.createElement('button'); b.type = 'button'; b.className = `film act${g.rtl ? ' left' : ''}`;
   const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
   film = play(stage, step, look, g, { still: still.matches || end, onstate: face });
   if (end) { film.seek(film.dur); return; }
