@@ -101,7 +101,7 @@ function switchOn() {
   $('#dock').replaceChildren(...APPS.map((a) => { const b = appButton(a); b.title = a[1]; return b; }));
   $('#appname').textContent = 'Finder';
   $('#clock').textContent = machine.clock;
-  $('#macclock').textContent = `${machine.date}  ${machine.clock}`;
+  $('#macclock').textContent = phone() ? machine.clock : `${machine.date}  ${machine.clock}`;
   $('#title').textContent = `A family computer, ${nameOf()}`;
   paintWall();
   if (year === 2004) startupSound(); else if (os === 'mac') [[53, 0], [60, 0], [65, 0], [69, 0]].forEach(([n]) => note(n, 0, 1.8, 'triangle', 0.07)); else [[67, 0], [72, 0.14], [79, 0.3]].forEach(([n, t]) => note(n, t, 0.9, 'sine', 0.1));

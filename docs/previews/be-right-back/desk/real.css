@@ -159,3 +159,24 @@ body.y2009.win #startmenu[hidden] { display: none; }
 body.y2009.win #startmenu .right button { color: #fff; min-height: 40px; font-size: 14px; border-radius: 3px; }
 body.y2009.win #startmenu .right button:hover { background: rgba(255,255,255,.2); }
 body.y2009.win #startmenu .down { margin-top: auto; border: 1px solid rgba(255,255,255,.4); justify-content: center; }
+body.y2009.win #startmenu { overflow: visible !important; margin-top: 40px; }
+@media (max-width: 699px) {
+  /* One row of dock, as a dock is, that slides sideways. */
+  body.mac #dock { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; width: calc(100vw - 8px); }
+  body.mac #dock button { flex: none; width: 52px; }
+  body.mac #dock button:last-child { margin-left: 4px; }
+  .drives { display: none; }
+  body.mac #macbar { gap: 10px; }
+  body.mac #macbar span:nth-of-type(n+3):not(.right) { display: none !important; }
+}
+/* Wider tap areas for the small round and square window buttons on phones. */
+@media (max-width: 699px) {
+  body.y2004.mac .bar { gap: 18px; padding-left: 12px; }
+  body.y2004.mac .win .bar button, body.y2004.mac .win .bar .max { width: 18px; height: 18px; }
+  body.y2004.mac .bar button::after { inset: -15px -9px; }
+  body.y2004.mac .bar h2 { padding-right: 70px; }
+  body.y2004.win .bar button::after { inset: -13px -9px; }
+  .deck > button, .deck > button:nth-child(2) { width: 40px; height: 40px; }
+  .deck > button::after { inset: -4px; }
+  .deck { gap: 8px; }
+}

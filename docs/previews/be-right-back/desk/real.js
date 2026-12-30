@@ -25,7 +25,7 @@ function finder() {
   });
   const grid = el('div', { className: 'pane icons', tabIndex: 0 }, ...items.map(([, name, fn]) => { const b = el('button', { type: 'button', onclick: fn }); b.innerHTML = AQUA.finder; b.append(el('span', {}, name)); return b; }));
   makeWindow('finder', 'Me', 'folder',
-    (W) => (phone() ? [6, 14, W - 12, 360] : [Math.max(60, W / 2 - 420), 70, 560, 360]), 'metal finder',
+    (W) => (phone() ? [6, 14, W - 12, 360] : [Math.max(20, W / 2 - 580), 90, 560, 360]), 'metal finder',
     el('div', { className: 'ftools', 'aria-hidden': 'true' }, el('span', { className: 'seg' }, el('i', {}, '◀'), el('i', {}, '▶')), el('span', { className: 'seg' }, el('i', { className: 'on' }, '▦'), el('i', {}, '≡'), el('i', {}, '▥')), el('span', { className: 'seg' }, el('i', {}, '⚙▾')), el('span', { className: 'find' }, '⌕')),
     el('div', { className: 'fbody' }, el('ul', { className: 'side' }, ...side), grid),
     el('div', { className: 'status' }, `${items.length} items, 4.45 GB available`));
@@ -95,7 +95,7 @@ COMPUTERS[2004] = {
 function startMenu7() {
   const left = el('div', { className: 'left' }, ...APPS.slice(0, 9).map(appButton),
     el('div', { className: 'all', 'aria-hidden': 'true' }, '▸ All Programs'),
-    el('input', { type: 'search', placeholder: 'Search programs and files', 'aria-label': 'Search programs and files', oninput: (e) => { const q = e.target.value.toLowerCase(); left.querySelectorAll('button').forEach((b) => { b.hidden = !b.textContent.toLowerCase().includes(q); }); } }));
+    el('input', { type: 'search', placeholder: 'Search programs', 'aria-label': 'Search programs and files', oninput: (e) => { const q = e.target.value.toLowerCase(); left.querySelectorAll('button').forEach((b) => { b.hidden = !b.textContent.toLowerCase().includes(q); }); } }));
   const link = (name, fn) => el('button', { type: 'button', onclick: () => { $('#startmenu').hidden = true; fn(); } }, name);
   const pic = el('canvas', { 'aria-hidden': 'true' }); avatar(pic, 'me');
   const right = el('div', { className: 'right' }, pic, link('Me', photos2009), link('Documents', help2009), link('Pictures', photos2009), link('Music', itunes), link('Games', farm), link('Computer', photos2009), el('button', { type: 'button', className: 'down', onclick: shutDown }, 'Shut down ▸'));
@@ -103,6 +103,7 @@ function startMenu7() {
 }
 
 COMPUTERS[2009] = {
+  ...COMPUTERS[2009],
   win: {
     desktop() {
       startMenu7();

@@ -194,7 +194,6 @@ const help2009 = () => helpWindow('help9', '2009', [
 ]);
 
 COMPUTERS[2009] = {
-  ...COMPUTERS[2009],
   clock: '9:41 PM', date: 'Fri 20 Nov', foot: 'college applications, 2009',
   apps: () => [['fb', 'Facebook', facebook], ['farm', 'FarmTown', farm], ['tube', 'YouTube', youtube], ['bbm', 'BBM', bbm],
     ['ipod', 'iTunes', itunes], ['mail', 'Gmail', mail2009], ['folder', os === 'mac' ? 'iPhoto' : 'Photos', photos2009],
