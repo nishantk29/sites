@@ -1,0 +1,8 @@
+{
+  "rule": "On NYC Trains, Back closes an open station instead of leaving the site.",
+  "source": "owner ask 2026-12-30",
+  "scope": "sites/nyc-trains",
+  "check": "sites/nyc-trains/test/e2e/live-map.spec.js",
+  "status": "manual",
+  "note": ""
+}

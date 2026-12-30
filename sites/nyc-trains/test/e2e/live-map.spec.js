@@ -190,3 +190,20 @@ test('ride along keeps the camera on one train and lets go when the person drags
   await page.evaluate(() => document.getElementById('net-map').map.fire('movestart', { originalEvent: { type: 'touchmove' } }));
   await expect(ride).toHaveAttribute('aria-pressed', 'false');
 });
+
+test('Back closes an open station instead of leaving the site', async ({ page }) => {
+  await page.goto('/#map');
+  await ready(page);
+  await page.locator('#map-search').fill('grand cen');
+  await page.getByRole('button', { name: /Grand Central-42 St/ }).or(page.getByRole('option', { name: /Grand Central-42 St/ })).first().click();
+  await expect(page.getByTestId('detail-card')).toBeVisible();
+  await page.goBack();
+  await expect(page.getByTestId('detail-card')).toHaveCount(0);
+  await expect(page).toHaveURL(/\/#map$/);
+  // Closing it with its button takes the step back too, so Back does not have to be pressed twice.
+  await page.locator('#map-search').fill('grand cen');
+  await page.getByRole('button', { name: /Grand Central-42 St/ }).or(page.getByRole('option', { name: /Grand Central-42 St/ })).first().click();
+  await page.locator('[data-detail-close]').click();
+  await expect(page.getByTestId('detail-card')).toHaveCount(0);
+  expect(await page.evaluate(() => history.state?.pick ?? null)).toBe(null);
+});
