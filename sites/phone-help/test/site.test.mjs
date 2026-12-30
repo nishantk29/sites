@@ -430,7 +430,7 @@ test('a finger on the globe scrolls the page unless it goes clearly sideways', (
 
 test('no word of the shared bar, its Settings screen or the footer stays in English on a page in another language', () => {
   const page = readFileSync(new URL('index.html', pub), 'utf8'), app = readFileSync(new URL('js/app.js', pub), 'utf8');
-  const key = { 'Skip to content': 'nav.skip', Menu: 'nav.menu', Home: 'nav.home', 'All sites': 'nav.sites', Settings: 'nav.settings', Back: 'step.back', 'Light or dark': 'prefs.mode', Automatic: 'prefs.auto', Light: 'prefs.light', Dark: 'prefs.dark', 'Text size': 'prefs.size', Standard: 'prefs.standard', Large: 'prefs.large', Largest: 'prefs.largest', Feedback: 'nav.feedback', Help: 'help.title', Credits: 'nav.credits' };
+  const key = { 'Skip to content': 'nav.skip', Menu: 'nav.menu', Home: 'nav.home', 'All sites': 'nav.sites', Settings: 'nav.settings', Back: 'step.back', 'Light or dark': 'prefs.mode', Automatic: 'prefs.auto', Light: 'prefs.light', Dark: 'prefs.dark', 'Text size': 'prefs.size', Standard: 'prefs.standard', Large: 'prefs.large', Largest: 'prefs.largest', 'Simple mode': 'simple.mode', Feedback: 'nav.feedback', Help: 'help.title', Credits: 'nav.credits' };
   const names = ['Phone Help', 'Made by hatethespurs'];
   const shared = page.match(/<a class="skip".*?<\/a>/s)[0] + page.match(/<header class="nk-top".*?<\/header>/s)[0] + page.match(/<footer.*?<\/footer>/s)[0];
   for (const word of new Set([...shared.matchAll(/>([^<>]+)</g)].map((m) => m[1].trim()).filter(Boolean))) {
@@ -441,12 +441,7 @@ test('no word of the shared bar, its Settings screen or the footer stays in Engl
 });
 
 test('simple mode is off until chosen, and can be switched from the front page and from Settings (owner, 2026-12-30)', () => {
-  const read = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), 'utf8');
-  const head = read('js/simple.js'), app = read('js/app.js');
-  const run = (saved) => { let on = false; new Function('localStorage', 'document', head)({ getItem: () => saved }, { documentElement: { setAttribute: () => { on = true; } } }); return on; };
-  assert.equal(run(null), false);
-  assert.equal(run('0'), false);
-  assert.equal(run('1'), true);
-  assert.match(app, /class="simple" type="button" data-simple-switch/);
-  assert.match(app, /nk-settings__choice" data-simple-switch/);
+  const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8'), page = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.match(app, /class="simple" type="button" data-simple-switch/); // the front page
+  assert.match(page, /nk-settings__choice" data-simple-switch aria-pressed="false"/); // Settings, off until chosen; the shared head script saves it (scripts/theme-toggle.test.mjs)
 });

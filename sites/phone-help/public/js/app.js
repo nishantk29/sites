@@ -470,15 +470,15 @@ function show() {
 }
 // --- Simple mode ------------------------------------------------------------------------------------------------------------------
 // Off until someone turns it on, and one tap either way: on the front page, and in Settings from anywhere.
-document.querySelector('.nk-prefs__list')?.insertAdjacentHTML('beforeend', `<div><button type="button" class="nk-settings__choice" data-simple-switch aria-pressed="${simple()}"><span class="nk-simple-label">Simple mode</span></button></div>`);
 document.addEventListener('click', (e) => {
   const b = e.target.closest?.('[data-simple-switch]'); if (!b) return;
-  const on = !simple(), onPage = main.contains(b);
-  root.toggleAttribute('data-simple', on); store.set('simple', on ? '1' : '0');
-  document.querySelectorAll('[data-simple-switch]').forEach((x) => x.setAttribute('aria-pressed', on));
+  const onPage = main.contains(b); // the shared head script has already flipped and saved it
   doing = null; first = true; show(); // drawn again where it stands, with the pictures moving or at rest
   if (onPage) main.querySelector('[data-simple-switch]')?.focus({ preventScroll: true });
 });
+
+// The first version saved '1' here; the shared switch takes it over once.
+try { if (localStorage.getItem('simple') === '1') { localStorage.removeItem('simple'); if (!simple()) document.querySelector('.nk-settings__choice[data-simple-switch]')?.click(); } } catch {}
 
 // Six questions are enough to read at once. The others open below them, and the first of those is read next.
 main.addEventListener('click', (e) => { const b = e.target.closest('[data-rest]'); if (!b) return; const set = b.closest('.set'); set.classList.add('all'); set.querySelectorAll('.row')[6]?.focus({ preventScroll: true }); });
@@ -509,7 +509,7 @@ const shaped = (w, code) => (SHAPE[code] ? JSON.parse(SHAPE[code](JSON.stringify
 
 // The shared bar, its Settings screen and the footer are written in English: their words follow the page.
 const SHARED = { '.skip': 'nav.skip', '.nk-nav-btn__word': 'nav.menu', '.nk-nav__home span': 'nav.home', '.nk-nav .nk-feedback span': 'nav.feedback', '.nk-foot .nk-feedback': 'nav.feedback', '.nk-nav a[href="#about"] span': 'help.title', '.nk-nav a[href="#privacy"] span': 'privacy.title',
-  '.nk-nav .nk-family-link__label': 'nav.sites', '.nk-foot__credit-link:not(.nk-feedback)': 'nav.credits', '.nk-settings__row span': 'nav.settings', '.nk-prefs__bar strong': 'nav.settings', '.nk-prefs__back': 'step.back', '.nk-simple-label': 'simple.mode',
+  '.nk-nav .nk-family-link__label': 'nav.sites', '.nk-foot__credit-link:not(.nk-feedback)': 'nav.credits', '.nk-settings__row span': 'nav.settings', '.nk-prefs__bar strong': 'nav.settings', '.nk-prefs__back': 'step.back', '[data-simple-switch].nk-settings__choice span': 'simple.mode',
   '[data-theme-choice=auto] span': 'prefs.auto', '[data-theme-choice=light] span': 'prefs.light', '[data-theme-choice=dark] span': 'prefs.dark',
   '[data-text-choice=standard] span': 'prefs.standard', '[data-text-choice=large] span': 'prefs.large', '[data-text-choice=largest] span': 'prefs.largest' };
 function shared() {
