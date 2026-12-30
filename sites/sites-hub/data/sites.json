@@ -48,5 +48,9 @@
     "host": "overtheline",
     "dir": "sites/over-the-line",
     "fact": "English football only. The answer is yes, no or it depends"
+  },
+  {
+    "host": "berightback",
+    "dir": "sites/be-right-back"
   }
 ]

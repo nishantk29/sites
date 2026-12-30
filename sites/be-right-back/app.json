@@ -1,0 +1,62 @@
+{
+  "host": {
+    "canonical": "berightback.hatethespurs.com",
+    "old": []
+  },
+  "credits": {
+    "title": "Be Right Back",
+    "attribution": "All drawings, wallpapers, icons and sounds were made for this site. Names of songs, films, programs and services are plain facts about the time, and this site has no link to any of them.",
+    "inspiredBy": [],
+    "reusedCode": [
+      {
+        "name": "DejaVu Sans Condensed (typeface)",
+        "licence": "DejaVu Fonts Licence",
+        "url": "https://dejavu-fonts.github.io/License.html",
+        "files": [
+          "public/fonts/ui.woff2",
+          "public/fonts/ui-bold.woff2",
+          "public/fonts/LICENSE-dejavu.txt"
+        ]
+      },
+      {
+        "name": "Fira Sans (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/mozilla/Fira",
+        "files": [
+          "public/fonts/mac-400.woff2",
+          "public/fonts/mac-700.woff2",
+          "public/fonts/LICENSE-firasans.txt"
+        ]
+      },
+      {
+        "name": "Open Sans (typeface)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/googlefonts/opensans",
+        "files": [
+          "public/fonts/win7-400.woff2",
+          "public/fonts/win7-600.woff2",
+          "public/fonts/LICENSE-opensans.txt"
+        ]
+      },
+      {
+        "name": "Geist (typeface, via the nk design system)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/vercel/geist-font",
+        "files": [
+          "public/ds/fonts/geist-var.woff2",
+          "public/ds/fonts/geist-OFL.txt"
+        ]
+      },
+      {
+        "name": "Instrument Serif (footer sign-off, via the nk design system)",
+        "licence": "SIL Open Font License 1.1",
+        "url": "https://github.com/Instrument/instrument-serif",
+        "files": [
+          "public/ds/fonts/instrument-serif-400.woff2",
+          "public/ds/fonts/instrument-serif-OFL.txt"
+        ]
+      }
+    ],
+    "note": "A time capsule made for fun. Not connected with any company, program or artist it names, and no logos are copied."
+  }
+}

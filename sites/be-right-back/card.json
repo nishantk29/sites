@@ -1,0 +1,16 @@
+{
+  "name": "Be Right Back",
+  "desc": "Log on to a family computer from 2004 to 2019.",
+  "descFrom": "public/index.html",
+  "css": "public/site.css",
+  "colours": {
+    "tint": "--card-tint",
+    "ink": "--card-ink",
+    "mark": "--card-mark"
+  },
+  "art": {
+    "still": "public/art/card.webp",
+    "list": "public/art/list.webp",
+    "alt": "A desktop with a chat window"
+  }
+}
