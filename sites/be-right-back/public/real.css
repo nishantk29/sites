@@ -159,7 +159,7 @@ body.y2009.win #startmenu .down { margin-top: auto; border: 1px solid rgba(255,2
 body.y2009.win #startmenu { overflow: visible !important; margin-top: 40px; }
 @media (max-width: 699px) {
   /* One row of dock, as a dock is, that slides sideways. */
-  body.mac #dock { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; width: calc(100vw - 8px); }
+  body.mac #dock { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; touch-action: pan-x; width: calc(100vw - 8px); }
   body.mac #dock button { flex: none; width: 52px; }
   body.mac #dock button:last-child { margin-left: 4px; }
   .drives { display: none; }
@@ -338,3 +338,96 @@ body.y2014.win #startmenu .tiles button.tile { min-height: 104px; flex-direction
 body.y2014.win #startmenu .tiles button.tile svg, body.y2019.win #startmenu .tiles button.tile svg { width: 40px; height: 40px; }
 @media (min-width: 900px) { body.y2014.win #startmenu .tiles button.tile { min-height: 150px; } body.y2014.win #startmenu .tiles button.tile svg { width: 56px; height: 56px; } }
 body.y2019.win #startmenu .tiles button.tile { min-height: 92px; flex-direction: column; justify-content: center; }
+
+/* ---------- The browser on every computer ---------- */
+.netwin .strip { display: flex; flex: none; gap: 2px; overflow-x: auto; padding: 4px 4px 0; scrollbar-width: none; background: #dfe1e6; }
+.netwin .strip button { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 6px 6px 0 0; background: #c5c8d0; color: #111; font: inherit; font-size: 0.8125rem; }
+.netwin .strip button[aria-selected="true"] { background: #fff; font-weight: 700; }
+.netwin .address { flex: none; color: #111; }
+.netwin .address span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.webpage { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; background: #fff; color: #111; }
+body.y2019 .netwin .strip { background: #202124; }
+body.y2019 .netwin .strip button { background: #35363a; color: #eee; }
+body.y2019 .netwin .strip button[aria-selected="true"] { background: #55565b; }
+.site { padding: 12px 14px; min-height: 100%; font-size: 0.875rem; }
+.site.sams { padding: 0; }
+.site h3 { margin: 8px 0 4px; }
+.site .bigname { margin: 0 0 10px; font-size: 1.75rem; font-weight: 700; }
+.site form { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.site form input { width: min(360px, 100%); min-height: 44px; padding: 0 10px; border: 1px solid #777; font: inherit; }
+.site form span { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.site .btn { min-height: 44px; }
+.results b { color: #1a0dab; }
+.results p { margin: 2px 0 10px; }
+.feed { list-style: none; margin: 0; padding: 0; }
+.feed li { padding: 10px 0; border-bottom: 1px solid #ddd; }
+.feed p { margin: 3px 0 6px; }
+.vote { min-height: 44px; margin-right: 6px; padding: 0 12px; border: 1px solid #999; border-radius: 4px; background: #f3f3f3; color: #111; font: inherit; font-size: 0.8125rem; }
+.vote[aria-pressed="true"] { background: #1a56b0; border-color: #1a56b0; color: #fff; }
+.archive { margin: 20px 0 0; padding-top: 10px; border-top: 1px dashed #999; font-size: 0.8125rem; }
+.site .archive a { display: inline-block; min-height: 44px; line-height: 44px; color: #0645ad; }
+@media (max-width: 499px) { .site .archive a { line-height: 1.4; padding: 10px 0; } }
+
+.site.engine, .site.ask { text-align: center; }
+.engine .bigname { font-family: Georgia, serif; font-size: 2.75rem; color: #1a3f9e; margin-top: 12px; }
+.engine .results, .ask .results { text-align: left; margin-top: 14px; }
+.ask { background: #fdf3d8; }
+.ask .bigname { color: #7a1f1f; font-family: Georgia, serif; }
+.portal .bigname { color: #7b0099; font-family: Georgia, serif; }
+.portal .links { padding: 6px; background: #dbe7fb; color: #00339a; }
+.pets { background: #fff6b8; text-align: center; }
+.pets .pet { width: 120px; height: 100px; margin: 8px auto; display: grid; place-items: center; border-radius: 48% 52% 45% 55%; background: #6fc04a; font-size: 1.5rem; }
+.news .bigname { background: #990000; color: #fff; padding: 8px 10px; font-size: 1.25rem; margin: -12px -14px 4px; }
+.news .feed b { color: #990000; font-size: 0.75rem; }
+.tweets { background: #c0deed; }
+.tweets .bigname { color: #0a4f70; }
+.tweets .feed { background: #fff; padding: 0 10px; border-radius: 6px; }
+.fml .bigname { color: #1c5c9c; }
+.fml .feed li { background: #eef5ff; padding: 10px; margin-bottom: 8px; }
+.wiki { font-family: Georgia, serif; }
+.omegle .bigname { color: #a85400; }
+.omegle .results { border: 1px solid #aaa; padding: 8px; max-height: 220px; overflow: auto; margin-bottom: 8px; }
+.omegle .results b { color: #a81f1f; }
+.buzz .bigname { color: #c4001a; }
+.reddit { background: #dae8f7; }
+.reddit .feed { background: #fff; padding: 0 10px; }
+.gag { background: #111; color: #eee; }
+.gag .vote { color: #111; }
+.gag .archive a, .flix .archive a, .tube .archive a { color: #8ab4f8; }
+.tube { background: #181818; color: #eee; }
+.tube .bigname { color: #ff5a52; }
+.tube .feed li { border-color: #333; }
+.flix { background: #141414; color: #eee; }
+.flix .bigname { color: #ff4a4f; letter-spacing: .08em; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; }
+.shelf div { aspect-ratio: 3 / 4; display: flex; align-items: flex-end; padding: 8px; background: linear-gradient(160deg, #5b1a2e, #14213d); font-weight: 700; }
+.shop .bigname { background: #232f3e; color: #fff; padding: 8px 10px; margin: -12px -14px 8px; font-size: 1.25rem; }
+.docs { background: #e8eaed; }
+.sheet-of-paper { background: #fff; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+
+/* The Finder's side list is made of buttons. */
+.side li { padding: 0; }
+.side li button { display: flex; align-items: center; gap: 4px; width: 100%; min-height: 34px; padding: 3px 4px; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.side li.head { padding: 8px 4px 2px; }
+@media (max-width: 699px) { .side li button { min-height: 44px; } }
+.flow { touch-action: pan-y; }
+
+/* Flappy Duck fills its window. */
+.flappy .stage { flex: 1; min-height: 0; background: #70c5ce; }
+.flappy .video.tall { width: 100%; height: 100%; object-fit: contain; background: #70c5ce; }
+
+/* 2019 Windows: the whole list of programs shows where there is room, and shades its edge where there is not. */
+body.y2019.win #startmenu { height: min(620px, calc(100% - 48px)); }
+.all10 { scrollbar-width: thin; scrollbar-color: #888 transparent; background: linear-gradient(#1c1e22 30%, rgba(28,30,34,0)) top / 100% 30px no-repeat local, linear-gradient(rgba(28,30,34,0), #1c1e22 70%) bottom / 100% 30px no-repeat local, linear-gradient(rgba(255,255,255,.28), transparent) top / 100% 10px no-repeat scroll, linear-gradient(transparent, rgba(255,255,255,.28)) bottom / 100% 12px no-repeat scroll; }
+
+/* 2009 Windows with little height, as on a phone held sideways: the whole menu scrolls. */
+@media (max-height: 520px) {
+  body.y2009.win #startmenu { overflow-y: auto !important; margin-top: 0; max-height: calc(100% - 50px); }
+  #startmenu .right canvas { margin: 0 0 6px; }
+}
+body .netwin .webpage .site form { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+body .netwin .webpage .site form input { flex: none; }
+body .netwin .webpage .archive a { color: #0645ad; }
+body .netwin .webpage .gag .archive a, body .netwin .webpage .flix .archive a, body .netwin .webpage .tube .archive a { color: #8ab4f8; }
+body.y2019 .netwin .address { background: #35363a; color: #eee; }
+.netwin .address span { color: #111; }
