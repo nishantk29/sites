@@ -32,6 +32,8 @@ test('fonts: kit variables and generics pass, named faces and @font-face are cau
   assert.equal(C.ownFont('styles.css', 'h1{font-family:var(--f-display-font),system-ui,sans-serif}'), 0);
   assert.equal(C.ownFont('styles.css', 'h1{font-family:"Alegreya",serif}'), 1);
   assert.ok(C.ownFont('styles.css', '@font-face{font-family:X;src:url(a.woff2)}') >= 1);
+  assert.equal(C.ownFont('styles.css', '@font-face{font-family:"Title stand-in";src:local("Arial");size-adjust:90%}'), 0);
+  assert.ok(C.ownFont('styles.css', '@font-face{font-family:"Title stand-in";src:url(a.woff2);size-adjust:90%}') >= 1, 'a stand-in ships no file');
   assert.equal(C.ownFont('index.html', '<link href="https://fonts.googleapis.com/css2?family=X" rel="stylesheet">'), 1);
 });
 
@@ -53,7 +55,7 @@ test('compareKnown reports new, changed and fixed violations', () => {
 test('exceptions file has the schema, and exceptions cover only their app and rule', () => {
   const file = JSON.parse(readFileSync(join(C.ROOT, 'scripts/design-standard-exceptions.json'), 'utf8'));
   assert.ok(file.schema && typeof file.schema.app === 'string' && typeof file.schema.rule === 'string' && typeof file.schema.reason === 'string');
-  assert.deepEqual(file.exceptions.map((e) => `${e.app}:${e.rule}`), ['games/four-groups:small-text', 'sites/power:own-font', 'sites/power:forbidden-root-var']);
+  assert.deepEqual(file.exceptions.map((e) => `${e.app}:${e.rule}`), ['games/four-groups:small-text', 'sites/power:own-font', 'sites/power:forbidden-root-var', 'sites/be-right-back:site-spacing']);
   const v = [{ app: 'games/a', rule: 'own-font', note: 'x.css', count: 1 }, { app: 'games/b', rule: 'own-font', note: 'x.css', count: 1 }];
   assert.deepEqual(C.applyExceptions(v, [{ app: 'games/a', rule: 'own-font', reason: 'r' }]), [v[1]]);
 });

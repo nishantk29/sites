@@ -69,7 +69,10 @@ function body() {
   const words = opt.football < 3 ? a.terms.filter(has) : [];
   if (words.length && (opt.football === 1 || opt.detail > 2)) band('', make('div', 'stack', make('h2', '', 'Football words, explained'), make('div', 'words', ...words.map(term))));
   const more = make('ul', 'rows', ...a.tries.map((t) => make('li', '', Object.assign(make('a', '', t), { href: link(t) }))));
-  bands.push(make('section', 'line line--claims', make('i', 'paint'), make('h2', '', 'Check another claim'), more, make('i', 'corner')));
+  // nothing to read yet, so the examples come first, up beside "Can't check that yet", with the tip under them
+  const lost = a.verdict === 'unsure';
+  bands[lost ? 'unshift' : 'push'](make('section', 'line line--claims', make('i', 'paint'), make('h2', '', lost ? 'Try one of these' : 'Check another claim'), more, ...(lost && !charts.length && facts.length ? [notes] : []), make('i', 'corner')));
+  if (lost && !charts.length && facts.length) bands.splice(1, 1);
   rows(more, ask);
   $('#body').replaceChildren(...bands);
 }

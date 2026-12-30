@@ -1,0 +1,8 @@
+{
+  "rule": "Buttons still fit with their words written twice over, as a long translation would be",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/layout-check.mjs",
+  "status": "enforced",
+  "note": ""
+}

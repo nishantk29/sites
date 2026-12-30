@@ -45,7 +45,7 @@ On phones the panes stack. From 60rem wide, and on a phone held sideways, they s
 
 ## Exceptions
 
-- A chosen option (crowd, level, current level) is filled with ink, not the accent, so the accent stays on one button.
+- A chosen option (crowd, level, current level) takes the accent with an ink outline, the look every game shares. Solid ink is only for the main button.
 - The lavender cards keep ink text in dark mode (the on-accent colour does not change), with the outline in the paper ink.
 
 ## Rooms

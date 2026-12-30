@@ -20,6 +20,7 @@ export const SITES = [
   { name: 'Health Care', url: 'https://health.hatethespurs.com/' },
   { name: 'Battles', url: 'https://battles.hatethespurs.com/' },
   { name: 'Over the Line', url: 'https://overtheline.hatethespurs.com/' },
+  { name: 'Be Right Back', url: 'https://berightback.hatethespurs.com/' },
   { name: 'Game Night', url: GAMES_URL },
 ];
 
@@ -36,6 +37,12 @@ export const allIcon = gridIcon;
 // The browser's popover does the opening, Escape and click-away, so there is no script. items: the rows' HTML, in order.
 export const menu = ({ p, items, word = false }) => `<button type="button" class="${p}nav-btn" popovertarget="${p}nav" aria-label="Site menu" title="Menu">${word ? `<span class="${p}nav-btn__word">Menu</span>` : ''}${svg(`${p}nav-btn__icon`, '<path d="M4 7h16M4 12h16M4 17h16"/>')}</button>`
   + `<nav class="${p}nav" id="${p}nav" popover aria-label="Site menu">${items.join('')}</nav>`;
+// Feedback (owner ask, 2026-12-30): every menu and footer links to the one page that takes a note
+// (sites/sites-hub/src/feedback.js). The policy lets that page see which page the person came from, so nobody has to say.
+export const FEEDBACK_URL = `${SITES_URL}feedback/`;
+export const feedbackLink = (cls, inner = 'Feedback') => `<a class="${cls}" href="${FEEDBACK_URL}" referrerpolicy="no-referrer-when-downgrade">${inner}</a>`;
+export const feedbackIcon = (cls) => svg(cls, '<path d="M4.5 5.5h15v10.5H11L6.5 19.5V16h-2z"/>');
+
 export const searchIcon = (cls) => svg(cls, '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>');
 
 // The family home link's visible label. Its accessible name is the label itself, so what you see is what is announced.
@@ -122,7 +129,7 @@ const TEMPLATE = `
 .$pnav[popover]{position:fixed;inset:calc(env(safe-area-inset-top) + $control-h + $s4) max($margin,calc((100% - $maxw) / 2)) auto auto;box-sizing:border-box;width:min(18rem,100vw - 2 * $margin);max-height:calc(100dvh - $control-h - $s4 - $s4);overflow-y:auto;margin:0;padding:$s2;
   border:$border-w solid color-mix(in srgb,$ink 20%,$bg);border-radius:$radius;background:$bg;color:$ink}
 .$pnav:popover-open{display:grid;gap:$s1}
-.$pnav[popover] > a,.$psettings > summary,.$psettings button{display:flex;align-items:center;justify-content:flex-start;gap:$s3;box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:$control-h;margin:0;padding:0 $s3;
+.$pnav[popover] > a,.$psettings button{display:flex;align-items:center;justify-content:flex-start;gap:$s3;box-sizing:border-box;width:100%;max-width:none;height:auto;min-height:$control-h;margin:0;padding:0 $s3;
   border-radius:$radius;color:inherit;font:inherit;font-size:$fs-body;font-weight:$w-bold;line-height:1.2;text-align:left;text-decoration:none}
 .$pnav .$pnav__game{display:grid;gap:$s1;margin-bottom:$s1;padding-bottom:$s2;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg)}
 .$pnav .$pnav__item{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;box-sizing:border-box;width:100%;min-height:$control-h;margin:0;padding:$s2 $s3;border:0;border-radius:$radius;background:none;color:inherit;
@@ -135,16 +142,23 @@ const TEMPLATE = `
 .$pnav > a:focus-visible{outline:3px solid $ink;outline-offset:-3px}
 .$pnav svg{flex:none;width:24px;height:24px}
 .$pnav .$pfamily-link__label{position:static;width:auto;height:auto;overflow:visible;clip:auto}
-/* Settings (packages/foundation/theme.mjs): Automatic, Light and Dark under one row, the chosen one dotted. */
-.$psettings > summary{list-style:none;cursor:pointer}
-.$psettings > summary::-webkit-details-marker{display:none}
-.$psettings button{border:0;background:none;cursor:pointer;font-weight:$w-regular;-webkit-appearance:none;appearance:none}
-.$psettings button::before{content:"";flex:none;width:$s5;text-align:center}
-.$psettings button[aria-pressed="true"]{font-weight:$w-bold}
-.$psettings button[aria-pressed="true"]::before{content:"\\2713"}
-.$psettings > summary:hover,.$psettings button:hover{background:$wash}
-.$psettings > summary:focus-visible,.$psettings button:focus-visible{outline:3px solid $ink;outline-offset:-3px}
-.$psettings__label{display:block;padding:$s3 $s3 0;font-size:$fs-small;font-weight:$w-bold}
+/* Settings (packages/foundation/theme.mjs): one row in the menu that opens a full screen; the chosen row is ticked. */
+.$psettings button{border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+.$psettings__row::after{content:"\\203A";margin-inline-start:auto;font-size:$fs-h3;line-height:1}
+[dir="rtl"] .$psettings__row::after{content:"\\2039"}
+.$pprefs{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0 0 env(safe-area-inset-bottom);border:0;overflow:auto;overscroll-behavior:contain;background:$bg;color:$ink;text-align:start}
+.$pprefs__bar{position:sticky;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:$s2;padding:env(safe-area-inset-top) $margin 0;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg);background:$bg}
+.$pprefs__bar strong{font-size:$fs-h3}
+.$psettings .$pprefs__back{justify-self:start;width:auto;gap:$s1;padding:0 $s2 0 0}
+.$pprefs__back::before{content:"\\2039";font-size:$fs-h2;line-height:1}
+[dir="rtl"] .$pprefs__back::before{content:"\\203A"}
+.$pprefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:$s2 $margin $s5}
+.$psettings .$psettings__choice{justify-content:space-between;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg);border-radius:0;font-weight:$w-regular}
+.$psettings .$psettings__choice[aria-pressed="true"]{font-weight:$w-bold}
+.$psettings__choice[aria-pressed="true"]::after{content:"\\2713"}
+.$psettings button:hover{background:$wash}
+.$psettings button:focus-visible{outline:3px solid $ink;outline-offset:-3px}
+.$psettings__label{display:block;padding:$s5 $s3 $s2;font-size:$fs-small;font-weight:$w-bold}
 /* The chosen text size, on top of the device's own: every size here is in rem. */
 :root[data-text="large"]{font-size:112.5%}
 :root[data-text="largest"]{font-size:125%}
@@ -183,7 +197,7 @@ const TEMPLATE = `
 .$ptextpage__section > *{margin:0}
 .$ptextpage p,.$ptextpage li{font-size:$fs-body;line-height:$lh-body}
 .$ptextpage ul,.$ptextpage ol{display:grid;gap:$s2;margin:0;padding:0 0 0 $s5}
-/* links in lists (credits, sources) are tap targets: 44px tall, the text after them stays on the baseline */
+/* links in lists (credits, sources) are tap targets: 48px tall, the text after them stays on the baseline */
 .$ptextpage li > a{display:inline-flex;align-items:center;min-height:$tap}
 .$pcallout{box-sizing:border-box;padding:$s4;border-radius:$radius;background:$wash;font-size:$fs-body;line-height:$lh-body}
 

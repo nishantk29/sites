@@ -1,4 +1,5 @@
 // The two pages the bigger library adds: results when the catalog has no model, and the reading page.
+import { THEME_SCRIPT_HASH } from '../../../packages/foundation/theme-hash.mjs';
 import { page, esc } from './render.js';
 import { findInLibrary, findNear, titleFor } from './lib/library.js';
 import { KINDS } from './lib/kinds.js';
@@ -8,7 +9,7 @@ import { reading } from './lib/reader.js';
 
 const ARCHIVE_ID = /^[\w.-]{1,120}$/;
 // The reading page alone may show the archive's pictures and reader. Its downloads redirect to subdomains.
-const READ_CSP = "default-src 'none'; style-src 'self'; img-src 'self' https://archive.org https://*.archive.org; frame-src https://archive.org; font-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'";
+const READ_CSP = `default-src 'none'; style-src 'self'; img-src 'self' https://archive.org https://*.archive.org; frame-src https://archive.org; font-src 'self'; script-src 'self' ${THEME_SCRIPT_HASH} https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
 
 const respond = (spec, theme, { status = 200, headers = {} } = {}) => new Response(page(spec, theme), { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', vary: 'Cookie', ...headers } });
 

@@ -25,7 +25,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Small, plain and phone-first. Vanilla HTML, CSS and JS; ES modules on the server; no framework, and mostly no build step.
 - Few dependencies. Add one only when you can say why in the PR. Games are Cloudflare Workers with static assets, and Durable Objects where a game needs a room.
 - Works offline as an installable PWA, and without JavaScript where the page is just links.
-- Accessible by default: keyboard and focus work, text contrast of at least 4.5:1 in light and dark, 44px touch targets, and everything respects `prefers-reduced-motion`.
+- Accessible by default: keyboard and focus work, text contrast of at least 4.5:1 in light and dark, 48px touch targets, and everything respects `prefers-reduced-motion`.
 - Finish what you touch. A change comes with its tests, and the docs it makes wrong get fixed in the same PR.
 
 ## Design rules
@@ -47,7 +47,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Don't ship a library's default look. Set the radius, colors and type to match the product.
 - Don't hand-roll tricky behavior (toasts, drawers, command menus, focus traps) if it will break keyboard use. Use a small proven library, name it in the PR, and install it so the code lives in the repo.
 - Design detector (Impeccable, `scripts/check-impeccable.mjs`): every app you change should come out with zero findings, in how it looks and in what it says. `.impeccable/config.json` waives only the family look Nishant chose on purpose (Rubik, the footer's Instrument Serif sign-off, the warm paper ground of the games, hard offset shadows); anything else it flags gets fixed, not waived.
-- Site checklist (`scripts/check-checklist.mjs`) runs over every app on every PR: How to play, the family header, a laptop layout, a 404 page, no endless motion outside an ambient background, no all caps, rooms only where a Durable Object holds them, and no NaN or em dash in page text. A gap that can't be fixed in the same PR goes in `scripts/checklist-known.json` with a reason; the list may only shrink, and CI fails when a listed gap is fixed but still listed.
+- Site checklist (`scripts/check-checklist.mjs`) runs over every app on every PR: How to play, the family header, a laptop layout, a 404 page, no endless motion outside an ambient background, no all caps, rooms only where a Durable Object holds them, no NaN or em dash in page text, and money and units written one way ($5,000 and 5 MWh, not $ 5000 or 5Mwh). A gap that can't be fixed in the same PR goes in `scripts/checklist-known.json` with a reason; the list may only shrink, and CI fails when a listed gap is fixed but still listed.
 - Every screen size: phones from 360px, a phone on its side, tablets and laptops. On a laptop, use the width (two panes, a wider board, a side panel for scores or rules) rather than a phone-width strip in the middle. The browser smoke test screenshots 360, 390, landscape, 768 and 1280.
 - Read the app's own `DESIGN.md` before changing its UI. It records choices made on purpose, and tests may enforce them.
 
@@ -81,7 +81,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 
 - Every new owner ask or standing rule gets an entry in the same change: `node scripts/requirements.mjs --add "<rule>" --source "owner ask <date>" --check <path>`. It writes a file named by the date and a few words. New rules have no number. No check yet? Leave `--check` out and it is recorded as a gap.
 - A branch that still has changes in the old `docs/requirements.json`: `git merge origin/main`, then `npm run regen -- --resolve`, then `git commit --no-edit`. It moves the branch's rules into files.
-- `npm run check-requirements` (part of `precheck` and the CI `quick` job) fails on a malformed entry or an `enforced` entry whose check path is missing.
+- `npm run check-requirements` (part of `precheck` and the CI `quick` job) fails on a malformed entry or an `enforced` entry whose check path is missing or is run by no GitHub workflow (that is `manual`).
 - Do not mark a game ready, and do not flip it visible in the hub, until the PR's Done checklist (`.github/pull_request_template.md`) is filled in: ledger IDs touched, what you viewed live (phone, laptop, TV, dark, rules source), and what you did not verify.
 
 ## Run and test

@@ -1,0 +1,8 @@
+{
+  "rule": "Text does not jump when a page's font arrives late on a phone",
+  "source": "owner ask 2026-12-26",
+  "scope": "all",
+  "check": "scripts/layout-check.mjs",
+  "status": "enforced",
+  "note": ""
+}

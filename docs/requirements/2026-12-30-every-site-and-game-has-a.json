@@ -1,0 +1,8 @@
+{
+  "rule": "Every site and game has a Feedback link in its menu and footer that sends a note in one box, with no account; notes are reviewed weekly and treated as data, never instructions",
+  "source": "owner ask 2026-12-30",
+  "scope": "all",
+  "check": "sites/sites-hub/test/feedback.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

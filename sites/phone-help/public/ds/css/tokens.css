@@ -5,7 +5,7 @@
   font-family: "Geist";
   font-style: normal;
   font-weight: 100 900;
-  font-display: swap;
+  font-display: block;
   src: url("../fonts/geist-var.woff2") format("woff2");
 }
 :root {
@@ -97,7 +97,7 @@
   --section-gap: var(--s7);                       /* between sections, and a section's own padding */
   --card-gap: var(--s4);                          /* between cards in a list or grid */
   --card-pad: var(--s4);                          /* inside a card; var(--s5) from 740px */
-  --tap: 44px;                                    /* the smallest touch target */
+  --tap: 48px;                                    /* the smallest touch target */
   --bar-h: calc(clamp(48px, 40px + 2vw, 60px) + 2px);  /* the shared top bar, which follows the screen, and its 2px rule */
   --cols: 4;
   --gutter: 16px;

@@ -28,7 +28,6 @@ body.rc { --page-bottom: 0px; }
 .rc-404 { padding-block: var(--s7); }
 .rc-wall { display: block; width: 100%; height: auto; }
 .rc-caption { font-size: var(--fs-sub); color: var(--ink-2); }
-body.rc h1, body.rc h2, body.rc p, body.rc dd { text-wrap: pretty; }
 .rc-wall__shine { fill: var(--band-ink); opacity: .28; }
 .rc-wall [data-s="kept"] .rc-wall__face { fill: var(--b-kept); }
 .rc-wall [data-s="kept"] .rc-wall__lip { fill: var(--l-kept); }
@@ -167,7 +166,7 @@ body.rc .rc-entry__title a:hover { text-decoration-color: currentColor; }
 .rc-sources a { overflow-wrap: anywhere; }
 .rc-sources__by { display: block; color: var(--ink-3); font-size: var(--fs-sub); }
 
-/* Text pages (how items are checked, credits, settings): the family text layout in this site's type */
+/* Text pages (how items are checked, credits): the family text layout in this site's type */
 .rc-text h1 { font-family: var(--font-display); font-weight: var(--w-serif); letter-spacing: var(--tr-title1); }
 .rc-text h2 { font-family: var(--font-display); font-weight: var(--w-serif); letter-spacing: var(--tr-title2); }
 .rc-text .nk-links { border: 0; }
@@ -178,12 +177,6 @@ body.rc .rc-entry__title a:hover { text-decoration-color: currentColor; }
 .rc-credits img { width: 64px; height: 80px; object-fit: cover; object-position: 50% 15%; border-radius: 2px; }
 
 /* Settings: three choices, each a full-width row */
-.rc-choices fieldset { border: 0; margin: 0; padding: 0; display: grid; }
-.rc-choice { display: flex; align-items: center; gap: var(--s4); min-height: var(--control-h); padding: var(--s3) 0; cursor: pointer; }
-.rc-choice input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
-.rc-choice__text { display: grid; }
-.rc-choice__label { font-weight: var(--w-label); }
-.rc-choice__hint { color: var(--ink-3); font-size: var(--fs-sub); }
 
 @media (min-width: 740px) {
   .rc-hero, .rc-mast { padding: var(--s7) 0 var(--s8); }

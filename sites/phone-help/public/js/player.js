@@ -1,6 +1,6 @@
 // Plays one step: a clock, a hand and a screen. frame(t) draws any moment, so the same code gives the film, the pause, the
 // still picture for reduced motion, and a recording.
-import { W, H, screens, phone, hand, cardFront, cardBack, icon, BUTTONS } from './draw.js';
+import { W, H, screens, phone, hand, cardFront, cardBack, icon, BUTTONS, SWITCH } from './draw.js';
 import { show } from './shows.js';
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
@@ -22,7 +22,7 @@ function moment(keys, t) {
 
 // step: from fixes.js. look: the fix (whose hand it is). ctx: { os, rtl, uiRtl, say, sample }.
 export function scene(stage, step, look, ctx) {
-  const name = step.on[0], args = step.on[1].show ? show(step.on[1].show) : step.on[1];
+  const name = step.on[0], args = step.on[1].show ? show(step.on[1].show, ctx.os) : step.on[1];
   const s = screens[name](ctx, args);
   const next = step.to && screens[step.to[0]](ctx, step.to[1]);
   const friend = step.then === 'rings' && screens.call(ctx, { friend: true });
@@ -71,7 +71,7 @@ export function scene(stage, step, look, ctx) {
     switch: () => { const p = s.at.switch; return { dur: 3300, pose: 1500, y: 190, frame(t) {
       const [x, y] = t < 1900 ? inFrom(t, p.x, p.y) : outTo(t, p.x, p.y, 1900, 2700);
       place(x, y, -36, seg(t, 1300, 1450) - seg(t, 1600, 1750)); ring(p, t - 1420);
-      const v = seg(t, 1450, 1750); set('knob', 'cx', mix(p.from, p.to, v)); set('track', 'fill', (v > 0.5) !== p.on ? 'var(--on)' : 'var(--off)');
+      const v = seg(t, 1450, 1750); set('knob', 'cx', mix(p.from, p.to, v)); set('track', 'fill', (v > 0.5) !== p.on ? SWITCH[ctx.os] : 'var(--off)');
     } }; },
     choose: () => { const want = step.pick || 0, was = args.parts[0].pick, p = s.at[`choice${want}`]; return { dur: 3300, pose: 1500, y: 200, frame(t) {
       const [x, y] = t < 1900 ? inFrom(t, p.x, p.y) : outTo(t, p.x, p.y, 1900, 2700);

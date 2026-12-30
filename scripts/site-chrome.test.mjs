@@ -20,8 +20,8 @@ test('the default top bar is the one family header: icon and name on the left, o
   assert.equal(items[0], 'Home');
   assert.equal(items[1], 'All sites');
   assert.equal(items.at(-1), 'Help');
-  assert.deepEqual(items.slice(2, -1), ['Automatic', 'Light', 'Dark', 'Standard', 'Large', 'Largest'], 'light or dark, then text size, sit between All sites and Help');
-  assert.match(html, /data-theme-settings[\s\S]*data-theme-choice="auto"[\s\S]*data-theme-choice="light"[\s\S]*data-theme-choice="dark"/, 'light/dark is behind Settings in the menu');
+  assert.deepEqual(items.slice(2, -1), ['Settings', 'Back', 'Automatic', 'Light', 'Dark', 'Standard', 'Large', 'Largest', 'Feedback'], 'the Settings row and its screen (a way back, light or dark, text size), then Feedback, sit between All sites and Help');
+  assert.match(html, /data-theme-settings[\s\S]*data-theme-choice="auto"[\s\S]*data-theme-choice="light"[\s\S]*data-theme-choice="dark"/, 'light/dark is on the Settings screen');
 });
 
 // The bar without the menu (header({ menu: false })) is kept only so old markup still re-renders; nothing ships it.
@@ -42,13 +42,10 @@ test('the plain top bar: the app icon and name (its home) on the left, then the 
   assert.doesNotMatch(header({ name: 'Hub', help: H, family: 'none', menu: false }), /nk-family-link/);
 });
 
-test('a site that keeps light/dark on its own settings page gets a settings link where the Settings row would be', () => {
-  const html = header({ name: 'Reelmap', help: H, settings: { href: '/settings', label: 'Settings' } });
-  assert.doesNotMatch(html, /data-theme-settings/);
-  assert.match(html, /<a class="nk-top__icon-link nk-top__settings" href="\/settings" aria-label="Settings" title="Settings">/);
-  assert.ok(html.indexOf('nk-top__settings') < html.indexOf('href="/help"'), 'settings sits before help, where the button sits');
-  assert.match(header({ name: 'Reelmap', help: H, settings: { href: '/settings' }, current: '/settings' }), /nk-top__settings" href="\/settings"[^>]*aria-current="page"/);
-  assert.match(header({ name: 'X', help: H }), /data-theme-settings/, 'every other site keeps the inline Settings row');
+test('no site can swap the shared Settings screen for a page of its own (owner, 2026-12-28)', () => {
+  const html = header({ name: 'Reelmap', help: H, settings: { href: '/settings' }, theme: false });
+  assert.match(html, /data-theme-settings/);
+  assert.doesNotMatch(html, /nk-top__settings|href="\/settings/);
 });
 
 test('games get the Game Night link, drawn like the sites\' one, and a How to play help link', () => {

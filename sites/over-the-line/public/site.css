@@ -23,9 +23,6 @@
   --glass:var(--far);--glass-line:var(--far);--nk-ground:var(--day);--nk-ground-ink:var(--pen);--accent:var(--ball);--accent-ink:var(--on-ball);--link:var(--pen)}
 /* on the grass everything is chalk */
 .nk-top,.nk-foot,.line,.tune,.band{--ink:var(--chalk);--ink-2:var(--chalk-2);--ink-3:var(--chalk-3);--hairline:var(--chalk);--link:var(--chalk);--nk-ground-ink:var(--chalk);color:var(--ink)}
-
-p,li,figcaption{text-wrap:pretty}
-h1,h2,h3{text-wrap:balance}
 h1,h2,h3,.verdict{font-family:var(--font-display);font-weight:850;line-height:1.02}
 .nk-top,.nk-foot{background:var(--far);--bg:var(--far);box-shadow:none}
 .nk-foot .nk-foot__made{font-family:var(--font-display);font-weight:700}
@@ -52,7 +49,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .top__say{position:relative;display:grid;gap:var(--s4);align-content:start;padding:var(--s6) var(--side) var(--s7);pointer-events:none}
 .top__say>*{pointer-events:auto;justify-self:start;max-width:100%}
 .top__say h1{font-size:var(--fs-display);text-wrap:balance}
-.top__say .lead{color:var(--ink-2);text-wrap:pretty}
+.top__say .lead{color:var(--ink-2);}
 .top__say .ask{width:min(100%,40rem)}
 @media (min-width:900px){.top__say>*{max-width:calc(var(--at) - var(--side) - var(--paint))}}
 @media (max-width:899px){.top__say{padding-block:var(--s5) calc(var(--s8) + var(--s4));gap:var(--s3)}.top__say .lead{font-size:var(--fs-body)}.answer .top__say{padding-bottom:var(--s7)}}
@@ -61,6 +58,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .line--claims{padding-block:0 calc(var(--s7) + var(--paint)*3);overflow:clip}
 .line--claims>h2{position:relative;margin-left:var(--side);width:calc(var(--at) - var(--paint)/2 - var(--side) - var(--s3))}
 .line--claims>h2{padding:var(--s7) 0 var(--s4)}
+.line--claims>.stack{position:relative;margin:var(--s5) 0 0 var(--side);width:calc(var(--at) - var(--paint)/2 - var(--side) - var(--s3))}
 /* the key: three balls where a yes, an it depends and a no lie */
 .rule{list-style:none;margin:0;padding:0 0 var(--s6)}
 .rule li{--d:36px;position:relative;display:grid;gap:var(--s1);padding:var(--s3) calc(100cqw - var(--at) + var(--paint)/2 + var(--s3)) var(--s3) var(--side)}
@@ -87,11 +85,11 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .rows li:nth-child(even)::before{opacity:0}
 .rows li>*{position:relative;justify-self:start;grid-column:1/-1}
 .rows .claim{grid-column:1}.rows .ball{grid-column:2;grid-row:1}
-.claim,.rows li>a:first-child{text-wrap:balance;min-height:var(--tap);padding:0;border:0;background:none;text-align:left;font-family:var(--font-display);font-weight:750;font-size:var(--fs-lead);line-height:1.2;cursor:pointer}
+.claim,.rows li>a:first-child{min-height:var(--tap);padding:0;border:0;background:none;text-align:left;font-family:var(--font-display);font-weight:750;font-size:var(--fs-lead);line-height:1.2;cursor:pointer}
 .claim::after{content:"";position:absolute;inset:calc(-1*var(--s4)) calc(-1*var(--s3)) calc(-1*var(--s7)) calc(-1*var(--side))}
 .ball{width:var(--d);height:var(--d);border-radius:50%;box-shadow:5px 7px 9px rgba(3,20,10,.5);pointer-events:none;z-index:2}
 .said-short:empty{display:none}
-.said-short{line-height:1.45;text-wrap:balance;color:var(--ink-2)}
+.said-short{line-height:1.45;color:var(--ink-2)}
 .said-short b{color:var(--ink);font-family:var(--font-display);font-weight:850;font-size:var(--fs-title3)}
 .why{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;text-decoration-color:var(--ball)}
 .why[hidden]{display:none}
@@ -113,7 +111,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .top__say .verdict{font-size:var(--fs-score);font-stretch:125%;font-weight:900;line-height:.95;margin-top:var(--s4);outline:0}
 .top__say .verdict[data-v="depends"]{font-stretch:88%}
 .top__say .verdict[data-v="unsure"]{font-size:var(--fs-display);line-height:1}
-.top__say .say{font-size:var(--fs-title3);line-height:1.35;text-wrap:balance;max-width:30em}
+.top__say .say{font-size:var(--fs-title3);line-height:1.35;max-width:30em}
 .read{color:var(--ink-3);flex:1 0 100%}
 .based-on{color:var(--ink-2)}
 .based-on .plain{display:inline;padding-block:var(--s3)}
@@ -135,6 +133,13 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .tune fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4);min-width:0}
 /* no answer, so nothing to tune */
 .top:has(.verdict[data-v="unsure"])+.tune{display:none}
+/* and no ball to watch: on a phone the pitch is short and the examples are on the first screen */
+@media (max-width:899px){
+.answer .top:has(.verdict[data-v="unsure"]){grid-template-rows:auto var(--paint)}
+.answer .top:has(.verdict[data-v="unsure"]) .top__say{padding-bottom:var(--s3)}
+.answer .top:has(.verdict[data-v="unsure"]) .cam{visibility:hidden}
+.answer .top:has(.verdict[data-v="unsure"])~#body .line--claims>h2{padding-top:var(--s4)}
+}
 .tune legend{padding:0;color:var(--ink-3)}
 .tune label{position:relative;display:inline-flex;align-items:center;min-height:var(--tap);cursor:pointer}
 .tune input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -154,7 +159,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 
 /* charts */
 .fig{margin:0;display:grid;gap:var(--s3);min-width:0;grid-template-columns:minmax(0,1fr)}
-.fig__t{font-family:var(--font-display);font-weight:750;font-size:var(--fs-title3);line-height:1.15;text-wrap:balance}
+.fig__t{font-family:var(--font-display);font-weight:750;font-size:var(--fs-title3);line-height:1.15;}
 .fig__s{min-width:0;touch-action:pan-y}
 .fig__s svg{overflow:visible;max-width:none}
 .fig__s[role="slider"]{cursor:crosshair}

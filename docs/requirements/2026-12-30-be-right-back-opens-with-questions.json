@@ -1,0 +1,8 @@
+{
+  "rule": "Be Right Back opens with questions to answer, then a teleport, then the computer, never a year or computer picker",
+  "source": "owner ask 2026-12-30",
+  "scope": "all",
+  "check": "sites/be-right-back/test/pages.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

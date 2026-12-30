@@ -87,8 +87,8 @@ test('headings are Rubik 900, tight', () => {
   assert.match(css, /\.ro-title\{[^}]*font-weight:900/);
 });
 
-test('every control is at least 44px: header buttons and links, slots, pegs, levels, tray buttons', () => {
-  assert.match(read('public/family.css'), /--f-btn-h-sm:44px/);
+test('every control is at least 48px: header buttons and links, slots, pegs, levels, tray buttons', () => {
+  assert.match(read('public/family.css'), /--f-btn-h-sm:48px/);
   assert.match(read('public/family.css'), /\.f-header a,\.f-header button\{min-height:var\(--f-tap\);min-width:var\(--f-tap\)/);
   assert.match(read('public/index.html'), /<header class="f-header f-header--game"[\s\S]*class="f-header-help"/);
   assert.match(read('public/family.css'), /\.f-skip\{/);
@@ -102,6 +102,8 @@ test('public/ ships only what is used: no stale font, no theme assets', () => {
 
 test('the chosen level is marked by more than colour', () => {
   assert.match(read('public/js/app.js'), /'aria-pressed': l === game\.level \? 'true' : 'false'/);
-  assert.match(css, /\.ro-levels \.f-btn\[aria-pressed="true"\]\{background:var\(--f-ink\);color:var\(--f-bg\)/);
+  // the kit's chosen look: the accent and an ink outline, which no other button has
+  assert.match(read('public/family.css'), /\.f-std \.f-btn:is\(\[aria-pressed="true"\][^{]*\{background:var\(--f-accent\);border-color:var\(--f-ink\);color:var\(--f-on-accent\)/);
+  assert.doesNotMatch(css, /\.ro-levels \.f-btn\[aria-pressed="true"\]/);
   assert.ok(!/Mastermind/.test(read('public/js/engine.js') + read('public/help.html')));
 });

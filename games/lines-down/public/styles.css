@@ -3,7 +3,7 @@
 :root{
   --f-accent:#F2A541;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Chewy","Rubik",system-ui,sans-serif;
+  --f-display-font:"Chewy","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#F1EAF3;
   --f-ink:#241B33;
   color-scheme:light;
@@ -64,9 +64,9 @@ html:has(.ld-play){overflow:hidden;overscroll-behavior:none}
 .ld-icon{display:block;width:26px;height:26px}
 .ld-title{position:absolute;left:50%;top:calc(80px + env(safe-area-inset-top));transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100% - 2 * var(--f-s3));padding:var(--f-s4) var(--f-s5);border-radius:var(--f-r-card);background:var(--plate);text-align:center;pointer-events:none;transition:opacity var(--f-dur-slow) var(--f-ease)}
 .ld-title h1{margin:0;font-size:var(--f-fs-h1);line-height:1;letter-spacing:-.035em;text-wrap:balance}
-.ld-title p{margin:var(--f-s2) auto 0;max-width:32ch;font-size:var(--f-fs-body);line-height:1.35;text-wrap:balance}
+.ld-title p{margin:var(--f-s2) auto 0;max-width:32ch;font-size:var(--f-fs-body);line-height:1.35;}
 .ld-title[data-gone]{opacity:0}
-.ld-sign{position:absolute;left:50%;bottom:calc(var(--f-s6) + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--f-s4));box-sizing:border-box;margin:0;padding:var(--f-s3) var(--f-s4);border-radius:var(--f-r-field);background:var(--plate);font-size:var(--f-fs-body);font-weight:var(--f-w-bold);line-height:1.3;text-align:center;text-wrap:balance;pointer-events:none;opacity:0;transition:opacity var(--f-dur-fast) var(--f-ease)}
+.ld-sign{position:absolute;left:50%;bottom:calc(var(--f-s6) + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--f-s4));box-sizing:border-box;margin:0;padding:var(--f-s3) var(--f-s4);border-radius:var(--f-r-field);background:var(--plate);font-size:var(--f-fs-body);font-weight:var(--f-w-bold);line-height:1.3;text-align:center;pointer-events:none;opacity:0;transition:opacity var(--f-dur-fast) var(--f-ease)}
 .ld-sign[data-on]{opacity:1;transition-delay:var(--f-dur-med)}
 .ld-play[data-card] :is(.ld-sign,.ld-title,.ld-pad,.ld-pause){visibility:hidden}
 
@@ -110,4 +110,5 @@ html:has(.ld-play){overflow:hidden;overscroll-behavior:none}
 @media (prefers-reduced-motion:reduce){.ld-title,.ld-sign,.ld-stop img,.ld-switch i,.ld-switch i::after{transition:none}.ld-stop:not(:disabled):hover img{transform:none}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Chewy";src:url("/fonts/chewy.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Chewy";src:url("/fonts/chewy.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:80.3%;ascent-override:122%;descent-override:38%;line-gap-override:0%}

@@ -4,6 +4,7 @@
 
 import { brush } from './pen.js';
 import { DRAWINGS } from './drawings.js';
+import { appIcon } from './apps.js';
 
 export const W = 276, H = 596;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -42,7 +43,7 @@ export const icon = (name, x, y, size, color = 'currentColor') => `<svg x="${x}"
 // Arabic, Hebrew, Burmese, Khmer and the Indian scripts go in as ordinary page text: Safari's engine sets SVG text letter by letter and jumbles
 // them (Kannada worst of all).
 export const joined = (s) => /[\u0590-\u06ff\u0900-\u0dff\u0e80-\u0eff\u1000-\u109f\u1780-\u17ff]/.test(s);
-export const wide = (s) => [...s].reduce((n, c) => n + (c > '\u2e7f' ? 1 : (c >= '\u10d0' && c <= '\u10ff') || (c >= '\u0531' && c <= '\u0587') ? 0.66 : 0.56), 0); // about how many letters' height a word takes across
+export const wide = (s) => [...s].reduce((n, c) => n + (c > '\u2e7f' ? 1 : (c >= '\u10d0' && c <= '\u10ff') || (c >= '\u0531' && c <= '\u0587') ? 0.66 : (c >= '\u0b80' && c <= '\u0bff') || (c >= '\u0d00' && c <= '\u0d7f') ? 0.72 : 0.56), 0); // about how many letters' height a word takes across
 const lines = (s, max) => { // cut into two or three lines, as even as the words allow
   const n = Math.min(3, Math.ceil((wide(s) * 13) / max));
   for (let room = wide(s) / n; ; room += 0.5) {
@@ -63,7 +64,9 @@ export const text = (s, x, y, size, { weight = 600, fill = 'var(--si)', anchor =
   }
   if (rtl || joined(s)) {
     const w = max || 220, left = anchor === 'middle' ? x - w / 2 : rtl ? x - w : x;
-    return `<foreignObject x="${left}" y="${y - z * 1.25}" width="${w}" height="${z * 1.9}"><div xmlns="http://www.w3.org/1999/xhtml" dir="${rtl || /[\u0590-\u06ff]/.test(s) ? 'rtl' : 'ltr'}" style="font-size:${z.toFixed(1)}px;line-height:1.8;font-weight:${weight};color:${fill};${halo ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}white-space:nowrap;text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;
+    const rows = max && s.includes(' ') ? Math.min(3, Math.ceil((wide(s) * 13) / max)) : 1, z2 = rows > 1 ? Math.min(15, size) : z; // too long even at the smallest size: more lines
+    const [top, high, set] = rows > 1 ? [y - size * 0.35 - (rows * z2 * 1.35) / 2, rows * z2 * 1.35 + 4, 'line-height:1.35;white-space:normal;text-wrap:pretty;'] : [y - z * 1.25, z * 1.9, 'line-height:1.8;white-space:nowrap;'];
+    return `<foreignObject x="${left}" y="${top}" width="${w}" height="${high}"><div xmlns="http://www.w3.org/1999/xhtml" dir="${rtl || /[\u0590-\u06ff]/.test(s) ? 'rtl' : 'ltr'}" style="font-size:${z2.toFixed(1)}px;${set}font-weight:${weight};color:${fill};${halo ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;
   }
   return `<text x="${x}" y="${y}" font-size="${z.toFixed(1)}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
 };
@@ -73,6 +76,7 @@ const label = (ctx, s, x, y, size, o = {}) => text(s, ctx.rtl ? W - x : x, y, si
 
 const status = (ctx, light) => `<g fill="${light ? '#fff' : 'var(--si)'}" opacity=".85"><rect x="222" y="18" width="24" height="11" rx="3.5" fill="none" stroke="${light ? '#fff' : 'var(--si)'}" stroke-width="1.6"/><rect x="224.5" y="20.5" width="14" height="6" rx="1.5"/><rect x="247.5" y="21.5" width="2" height="4" rx="1"/></g>`;
 
+export const SWITCH = { iphone: '#34c759', samsung: '#2f7cf6', google: 'var(--on)' }; // a switch that is on
 const TILE = { iphone: 9, samsung: 13, google: 18 };
 const tile = (ctx, name, x, y, s, color) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${(TILE[ctx.os] * s) / 36}" fill="${color}"/>${icon(name, x + s * 0.17, y + s * 0.17, s * 0.66, '#fff')}`;
 
@@ -86,10 +90,10 @@ const page = (body) => `<rect width="${W}" height="${H}" fill="var(--sp)"/>${bod
 export const screens = {
   home(ctx, { mark = 'settings', app } = {}) {
     const id = `w${++uid}`, cell = (i) => [mx(ctx, 26 + (i % 3) * 82, 60), 92 + Math.floor(i / 3) * 104];
-    const apps = [['phone', '#1fa463'], ['chat', '#2b7de9'], ['photo', '#c2418f'], ['clock', '#10161c'], ['settings', '#6d7480'], ['sun', '#e88a1a']];
-    if (app) { apps[4] = app; mark = app[0]; if (mark !== 'settings') apps.forEach((a, i) => { if (i !== 4 && a[0] === mark) apps[i] = ['settings', '#6d7480']; }); }
-    const [gx, gy] = cell(Math.max(0, apps.findIndex(([n]) => n === mark)));
-    return { svg: wallpaper(id) + status(ctx, true) + apps.map(([n, c], i) => { const [x, y] = cell(i); return `<g>${tile(ctx, n, x, y, 60, c)}${n === mark ? '' : `<rect x="${x + 12}" y="${y + 69}" width="36" height="7" rx="3.5" fill="#fff" opacity=".6"/>`}</g>`; }).join('')
+    const apps = ['phone', 'messages', 'photos', 'clock', 'settings', 'weather'];
+    if (app) { mark = app[2]; if (mark !== 'Settings') { const twin = apps.findIndex((n) => appIcon(n, ctx.os) === appIcon(mark, ctx.os)); if (twin >= 0) apps[twin] = 'settings'; } apps[4] = mark; }
+    const [gx, gy] = cell(Math.max(0, apps.indexOf(mark)));
+    return { svg: wallpaper(id) + status(ctx, true) + apps.map((n, i) => { const [x, y] = cell(i), icon1 = appIcon(n, ctx.os); return `<g>${icon1 ? `<g transform="translate(${x + 30} ${y + 30})">${icon1}</g>` : tile(ctx, app[0], x, y, 60, app[1])}${n === mark ? '' : `<rect x="${x + 12}" y="${y + 69}" width="36" height="7" rx="3.5" fill="#fff" opacity=".6"/>`}</g>`; }).join('')
       + (mark ? text(ctx.say(app?.[2] || { phone: 'Phone' }[mark] || 'Settings'), gx + 30, gy + 80, 16, { anchor: 'middle', fill: '#fff', weight: 700, rtl: ctx.rtl, max: 92, halo: true }).replace('<text ', '<text stroke="#1c2440" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ') : ''), at: { settings: { x: gx + 46, y: gy + 38, ring: [gx + 30, gy + 40, 54, 62] }, app: { x: gx + 46, y: gy + 38, ring: [gx + 30, gy + 40, 54, 62] } } };
   },
   // rows: ['Label', icon, colour] or null for a row that doesn't matter here (drawn as a quiet bar).
@@ -99,7 +103,7 @@ export const screens = {
       const y = 104 + i * 64;
       if (!r) return `<rect x="${mx(ctx, 20, 36)}" y="${y}" width="36" height="36" rx="${TILE[ctx.os]}" fill="var(--si)" opacity=".13"/>${bar(ctx, 70, y + 13, 86 + ((i * 47) % 60), 10)}`;
       at.row = { x: ctx.rtl ? 34 : 250, y: y + 34, ring: [138, y + 18, 134, 40] };
-      return `<rect data-hit x="8" y="${y - 12}" width="${W - 16}" height="60" rx="14" fill="var(--hit)" opacity="0"/>${r[1] ? tile(ctx, r[1], mx(ctx, 20, 36), y, 36, r[2]) : ''}${r[0] === ' ' ? bar(ctx, 70, y + 11, 118, 14, 0.5) : label(ctx, ctx.say(r[0]), r[1] ? 70 : 24, y + 25, 19, { max: r[1] ? 180 : 226 })}`;
+      return `<rect data-hit x="8" y="${y - 12}" width="${W - 16}" height="60" rx="14" fill="var(--hit)" opacity="0"/>${r[1] ? `<g>${appIcon(r[0], ctx.os) ? `<g transform="translate(${mx(ctx, 20, 36) + 18} ${y + 18}) scale(.6)">${appIcon(r[0], ctx.os)}</g>` : tile(ctx, r[1], mx(ctx, 20, 36), y, 36, r[2])}</g>` : ''}${r[0] === ' ' ? bar(ctx, 70, y + 11, 118, 14, 0.5) : label(ctx, ctx.say(r[0]), r[1] ? 70 : 24, y + 25, 19, { max: r[1] ? 180 : 226 })}`;
     }).join('');
     return { svg: page(status(ctx) + (title === ' ' ? bar(ctx, 20, 60, 120, 18, 0.5) : label(ctx, ctx.say(title), 20, 78, 26, { weight: 750, max: 196 })) + body), at };
   },
@@ -127,7 +131,7 @@ export const screens = {
       if (!p) { svg += bar(ctx, 20, y + 6, 150, 10) + bar(ctx, 20, y + 26, 96, 8, 0.1); y += 62; continue; }
       if (p.switch) {
         const x = mx(ctx, 204, 54);
-        svg += `<g>${p.icon ? icon(p.icon, mx(ctx, 20, 26), y + 4, 26, 'var(--si)') : ''}${label(ctx, ctx.say(p.switch), p.icon ? 56 : 20, y + 25, 19, { max: 130 })}<rect data-track x="${x}" y="${y + 1}" width="54" height="32" rx="16" fill="${p.on ? 'var(--on)' : 'var(--off)'}"/><circle data-knob cx="${x + (p.on !== ctx.rtl ? 38 : 16)}" cy="${y + 17}" r="13" fill="#fff"/></g>`;
+        svg += `<g>${p.icon ? icon(p.icon, mx(ctx, 20, 26), y + 4, 26, 'var(--si)') : ''}${label(ctx, ctx.say(p.switch), p.icon ? 56 : 20, y + 25, 19, { max: 130 })}<rect data-track x="${x}" y="${y + 1}" width="54" height="32" rx="16" fill="${p.on ? SWITCH[ctx.os] : 'var(--off)'}"/><circle data-knob cx="${x + (p.on !== ctx.rtl ? 38 : 16)}" cy="${y + 17}" r="13" fill="#fff"/></g>`;
         at.switch = { on: !!p.on, x: x + 27, y: y + 20, ring: [x + 27, y + 17, 46, 34], from: x + (p.on !== ctx.rtl ? 38 : 16), to: x + (p.on !== ctx.rtl ? 16 : 38) }; y += 76;
       }
       if (p.slider) {

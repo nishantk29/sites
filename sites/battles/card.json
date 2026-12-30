@@ -1,6 +1,6 @@
 {
   "name": "Battles",
-  "desc": "Ten famous fights, and the move that won each one.",
+  "desc": "How ten famous battles were won.",
   "descFrom": "public/index.html",
   "css": "public/css/home.css",
   "colours": {

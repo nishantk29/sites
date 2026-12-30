@@ -24,7 +24,7 @@ const URL_ = `http://127.0.0.1:${srv.address().port}/`;
 // Touches a control where it stands. Fails when it is missing, off the screen or covered; nothing is scrolled to.
 async function tap(page, label, within = 'body') {
   const at = await page.evaluate(({ label, within }) => {
-    const el = [...document.querySelectorAll(`${within} button, ${within} a`)].find((e) => e.checkVisibility() && (e.getAttribute('aria-label') === label || e.innerText.trim().startsWith(label)));
+    const el = [...document.querySelectorAll(`${within} button, ${within} a`)].find((e) => e.checkVisibility() && (e.getAttribute('aria-label') === label || e.innerText.replace(/\s+/g, ' ').trim().startsWith(label)));
     if (!el) return { why: 'missing' };
     const r = el.getBoundingClientRect();
     const x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -35,7 +35,8 @@ async function tap(page, label, within = 'body') {
   await page.touchscreen.tap(at.x, at.y);
   await page.waitForTimeout(350);
 }
-const title = (page) => page.evaluate(() => document.querySelector('#app h1')?.innerText ?? '');
+// lines.js may keep two words together with a no-break space: to a reader that is a space.
+const title = (page) => page.evaluate(() => (document.querySelector('#app h1')?.innerText ?? '').replace(/\s+/g, ' '));
 const savedAt = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('gk:property-deal:save') || 'null')?.state.game ?? null);
 const dealt = (page) => page.evaluate(() => !!document.querySelector('.pd-table, .pd-curtain'));
 const start = async (page) => { await tap(page, 'Play the computer'); assert.ok(await dealt(page), 'one tap deals the cards'); };

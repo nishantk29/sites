@@ -53,7 +53,7 @@ h1,h2,h3{font-weight:900;letter-spacing:-.025em}
   transition:transform var(--f-release) var(--f-ease)}
 .tile-pick,.knight.can-pick{transition:transform var(--f-release) var(--f-ease)}
 .seg{border:0;border-radius:var(--f-r-inset)}
-.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-ink);color:var(--f-bg)}
+.seg button[aria-pressed="true"],.seg button[aria-selected="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .mini{border:0}
 .search,.code-input,.chat-form input{min-height:52px;border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink)}
 .search:focus,.code-input:focus{border-color:var(--f-ink)}

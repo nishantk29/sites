@@ -34,7 +34,7 @@ page({
   <p class="opening__watch" data-opening><strong>Watch for</strong> the gully in front of the blue line. The red divisions have to cross it, and they do not cross together.</p>
   <p class="lesson__why" id="why">Sucre stood on a small plain with a slope and a gully in front of the royal army. They had to come to him.</p>
   <div class="lesson__end" id="end" hidden>
-    <p>The idea: stand on good ground, and let the enemy come at you in pieces.</p>
+    <p class="lesson__idea">Stand on good ground, and let the enemy come at you in pieces.</p>
     <p class="lesson__where">The same idea as <a href="/gettysburg/">Gettysburg</a>, 1863: make the enemy cross hard ground to reach you.</p>
     <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the royal army arrive in pieces again</button>
   </div>

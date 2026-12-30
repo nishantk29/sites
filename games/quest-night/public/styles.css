@@ -8,7 +8,7 @@
 :root{
   --f-accent:#E0AE52;
   --f-on-accent:#1B1410;
-  --f-display-font:"Medievalsharp","Rubik",system-ui,sans-serif;
+  --f-display-font:"Medievalsharp","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#17317E;
   --f-ink:#FFFFFF;
   color-scheme:dark;
@@ -49,11 +49,10 @@ body{margin:0;min-height:100dvh;background:var(--f-bg);color:var(--f-ink);
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer}
 img,svg{max-width:100%}
-h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.12;text-wrap:balance}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.12;}
 h1,h2{font-family:var(--f-display-font)}
 h3,h4{font-family:var(--f-ui-font);font-size:var(--f-fs-lg)}
 p{margin:0}
-p,li{text-wrap:pretty}
 ul,ol{margin:0;padding:0}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 b,strong{font-weight:700}
@@ -538,7 +537,7 @@ body.f-std{--f-band:#17317E}
 /* The front page leads with the game's own picture on the band, with nothing boxed round it. */
 .f-std .home .home-hero .f-hero{--f-ink:#F1F9F5;--f-bg:var(--f-band);color:#F1F9F5;background:var(--f-band);border:0;border-radius:0;box-shadow:0 0 0 100vmax var(--f-band);clip-path:inset(0 -100vmax);justify-items:center;text-align:center}
 .f-std .home .home-hero .f-hero::before{content:"";display:block;width:100%;max-width:34rem;aspect-ratio:6 / 5;justify-self:center;margin:0 auto;background:url(/art/table.webp) center / contain no-repeat}
-.f-std .home .home-actions,.f-std .home .home-paths .f-box,.f-std .home-links > *{background:none;border:0;box-shadow:none;padding-inline:0}
+.f-std .home .home-actions,.f-std .home .home-paths .f-box{background:none;border:0;box-shadow:none;padding-inline:0}
 .f-std .home .home-hero .home-brand{display:none}
 .f-std .home .home-hero .f-hero *:not(.hq-list *){color:#F1F9F5}
 .f-std main.home{padding-top:0}
@@ -573,4 +572,5 @@ body.f-std{--f-band:#17317E}
   .stage>.sticky-act>button{min-width:0;white-space:normal}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Medievalsharp";src:url("/fonts/medievalsharp.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Medievalsharp";src:url("/fonts/medievalsharp.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:94.8%;ascent-override:91.2%;descent-override:27.9%;line-gap-override:0%}

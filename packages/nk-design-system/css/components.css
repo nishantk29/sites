@@ -7,9 +7,9 @@
 .nk-nav__brand::before { content: ""; width: 12px; height: 12px; border-radius: 2px; background: var(--accent); border: 2px solid var(--ink); flex: none; }
 .nk-nav__brand:hover { text-decoration: none; }
 .nk-nav__links { display: flex; gap: var(--s6); list-style: none; margin: 0; padding: 0; }
-.nk-nav__links a { color: var(--ink-2); font-size: var(--fs-sub); display: inline-flex; align-items: center; min-height: 44px; }
+.nk-nav__links a { color: var(--ink-2); font-size: var(--fs-sub); display: inline-flex; align-items: center; min-height: 48px; }
 .nk-nav__links a[aria-current="page"] { color: var(--ink); font-weight: var(--w-medium); }
-.nk-nav__theme { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--ink-2); font-size: var(--fs-sub); cursor: pointer; padding: 0 var(--s1); }
+.nk-nav__theme { min-width: 48px; min-height: 48px; border: 0; background: none; color: var(--ink-2); font-size: var(--fs-sub); cursor: pointer; padding: 0 var(--s1); }
 
 /* Signature footer, same on every site. Generous padding: not cramped. */
 .nk-footer { border-top: var(--line) solid var(--hairline); color: var(--ink-3); font-size: var(--fs-foot); padding: var(--s8) 0; }
@@ -17,14 +17,14 @@
 .nk-footer__sig { color: var(--ink); font-size: var(--fs-body); font-weight: var(--w-heavy); }
 .nk-footer__sig a { color: var(--ink); }
 .nk-footer__links { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s6); list-style: none; margin: 0; padding: 0; }
-.nk-footer__links a { color: var(--ink-2); font-size: var(--fs-sub); display: inline-flex; min-height: 32px; align-items: center; }
+.nk-footer__links a { color: var(--ink-2); font-size: var(--fs-sub); display: inline-flex; min-height: 48px; align-items: center; }
 .nk-footer__fine { border-top: 1px solid var(--rule); padding-top: var(--s5); margin-top: var(--s3); }
 
 /* Buttons: three looks only. Filled primary (one per view), a soft-tint secondary, and the red-tint danger.
    The shared control: 52px tall, 20px corners, no outline, no resting shadow (cards keep theirs). Press sinks. */
-.nk-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); height: var(--control-h); min-height: var(--control-h); padding: 0 var(--s5);
-  border-radius: var(--r-button); border: var(--line) solid var(--hairline); font-size: var(--fs-callout); font-weight: var(--nk-w-bold); cursor: pointer; white-space: nowrap;
-  box-shadow: none; }
+.nk-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: var(--control-h); max-width: 100%; flex-shrink: 0; padding: var(--s2) var(--s5);
+  border-radius: var(--r-button); border: var(--line) solid var(--hairline); font-size: var(--fs-callout); font-weight: var(--nk-w-bold); cursor: pointer; line-height: 1.2; text-align: center;
+  box-shadow: none; } /* a long label (a translation, large text) wraps inside the screen instead of running off it */
 .nk-btn--primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .nk-btn--secondary { background: color-mix(in srgb, var(--ink) 12%, transparent); color: var(--ink); border-color: transparent; }
 .nk-btn--danger { background: color-mix(in srgb, var(--st-broken-text) 12%, transparent); color: var(--st-broken-text); border-color: transparent; }
@@ -49,7 +49,7 @@
 .nk-field-row input::placeholder { color: var(--ink-3); }
 .nk-field-row:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
 .nk-field-row input:focus-visible { outline: none; }
-.nk-field-row .nk-btn { height: 40px; min-height: 40px; padding: 0 var(--s4); }
+.nk-field-row .nk-btn { height: 48px; min-height: 48px; padding: 0 var(--s4); }
 
 /* Section header. */
 .nk-head { display: grid; gap: var(--s3); margin-bottom: var(--s6); }
@@ -106,7 +106,7 @@
 
 /* Pager. */
 .nk-pager { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
-.nk-pager a, .nk-pager button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 var(--s3); border-radius: var(--r-control); border: var(--line) solid var(--hairline); background: var(--surface); color: var(--ink); font-size: var(--fs-sub); cursor: pointer; }
+.nk-pager a, .nk-pager button { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 var(--s3); border-radius: var(--r-control); border: var(--line) solid var(--hairline); background: var(--surface); color: var(--ink); font-size: var(--fs-sub); cursor: pointer; }
 .nk-pager [aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .nk-pager [disabled], .nk-pager [aria-disabled="true"] { opacity: 0.4; cursor: default; pointer-events: none; }
 
@@ -117,16 +117,16 @@
 
 /* Carousel controls (daily home). No autoplay in the system. Dots have a 44px target. */
 .nk-cz-ctrl { display: flex; align-items: center; gap: var(--s3); }
-.nk-cz-arrow { width: 44px; height: 44px; border-radius: var(--r-control); border: var(--line) solid var(--hairline); background: var(--fill); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.nk-cz-arrow { width: 48px; height: 48px; border-radius: var(--r-control); border: var(--line) solid var(--hairline); background: var(--fill); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
 .nk-cz-arrow[disabled] { opacity: 0.4; cursor: default; }
 .nk-cz-arrow svg { width: 18px; height: 18px; }
 .nk-cz-dots { display: flex; gap: var(--s1); align-items: center; list-style: none; margin: 0; padding: 0; }
-.nk-cz-dots button { width: 44px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer; position: relative; }
+.nk-cz-dots button { width: 48px; height: 48px; border: 0; padding: 0; background: transparent; cursor: pointer; position: relative; }
 .nk-cz-dots button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 8px; background: var(--st-none); transform: translate(-50%, -50%); transition: width var(--dur-ui) var(--ease); }
 .nk-cz-dots button[aria-current="true"]::before { width: 28px; background: var(--ink); }
 
 /* Disclosure. */
-.nk-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; color: var(--link); font-size: var(--fs-sub); }
+.nk-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; color: var(--link); font-size: var(--fs-sub); }
 .nk-more > summary::-webkit-details-marker { display: none; }
 .nk-more > summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform var(--dur-ui) var(--ease); }
 .nk-more[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }

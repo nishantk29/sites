@@ -3,6 +3,10 @@
    and narrow, like film credits) for page headings and poster titles. The sign's own letters are Big Shoulders. It loads after the shared design system (/ds) and re-values its
    tokens. Spacing and type sizes stay on the shared scale. */
 
+/* Until a font arrives its words take the same room in Arial, so nothing moves (scripts/font-standin.mjs prints these). */
+@font-face{font-family:"Text stand-in";font-weight:400 500;src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:108%;ascent-override:73.6%;descent-override:24.5%;line-gap-override:0%}
+@font-face{font-family:"Text stand-in";font-weight:600 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:107%;ascent-override:74.3%;descent-override:24.8%;line-gap-override:0%}
+@font-face{font-family:"Title stand-in";font-weight:400 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:60.9%;ascent-override:173.2%;descent-override:46%;line-gap-override:0%}
 @font-face {
   font-family: 'Josefin Sans';
   src: url('/fonts/josefin-sans-var.woff2') format('woff2');
@@ -39,8 +43,8 @@
 
 /* ---------- tokens: light ---------- */
 :root {
-  --font: 'Josefin Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
-  --font-display: 'Stint Ultra Condensed', 'Avenir Next Condensed', 'Arial Narrow', var(--font);
+  --font: 'Josefin Sans', 'Text stand-in', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-display: 'Stint Ultra Condensed', 'Title stand-in', 'Avenir Next Condensed', 'Arial Narrow', var(--font);
   --bg: #ffffff;
   --bg-alt: #f0f5f5;
   --tint: #dbeaea;
@@ -1817,7 +1821,7 @@ body:has(.settings, .nk-textpage) {
   }
 }
 
-/* ---------- laptop: Settings and How it works use the width in two columns (like the other sites' text pages) ---------- */
+/* ---------- laptop: My services and How it works use the width in two columns (like the other sites' text pages) ---------- */
 @media (min-width: 64rem) {
   .settings {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1827,15 +1831,7 @@ body:has(.settings, .nk-textpage) {
   .settings > * {
     max-width: none;
   }
-  .settings > :nth-child(1),
-  .settings > :nth-child(2) {
-    grid-column: 1;
-  }
   .settings > :nth-child(3) {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .settings > :nth-child(4) {
     grid-column: 1 / -1;
   }
   .nk-textpage {
@@ -1852,7 +1848,7 @@ body:has(.settings, .nk-textpage) {
   .nk-textpage > :last-child {
     grid-column: 1 / -1;
   }
-}
+}/* Lines break evenly, so no single word is left alone under a heading or a service's name. */
 
-/* Lines break evenly, so no single word is left alone under a heading or a service's name. */
-h1, h2, h3, .tile-name, .tile-note, .card-name, .alt-name { text-wrap: balance; }
+/* The footer link to services and VPN is the only way there besides the menu pages, so it gets a full tap height. */
+.nk-foot .nk-foot__note a[href="/settings"] { display: inline-flex; align-items: center; min-height: 44px; }

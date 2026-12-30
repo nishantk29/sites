@@ -2,7 +2,7 @@
 :root{
   --f-accent:#1FA2E1;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Young Serif","Rubik",system-ui,sans-serif;
+  --f-display-font:"Young Serif","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#E6F4FB;
   --f-ink:#07283C;
   color-scheme:light;
@@ -77,7 +77,7 @@ body.f-std{--f-band:#123C54}
 
 /* the letters */
 .wl-pad{box-sizing:border-box;display:grid;gap:var(--f-s2);align-content:center;width:100%;max-width:32rem;margin-inline:auto;padding:var(--f-s2) var(--f-margin)}
-.wl-status{font-size:17px;font-weight:700;margin:0;min-height:1.4em;text-align:center;text-wrap:balance}
+.wl-status{font-size:17px;font-weight:700;margin:0;min-height:1.4em;text-align:center;}
 .wl-keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--f-s1)}
 .wl-key{height:52px;padding:0;font:700 20px/1 var(--f-ui-font);color:var(--f-ink);background:color-mix(in srgb,var(--f-ink) 12%,transparent);border:0;border-radius:var(--f-r-card);cursor:pointer;touch-action:manipulation}
 .wl-key:active{background:var(--f-ink);color:var(--f-bg)}
@@ -122,4 +122,5 @@ body.f-std{--f-band:#123C54}
 html[data-fx="off"] .wl-play *{animation:none!important;transition:none!important}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Young Serif";src:url("/fonts/young-serif.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Young Serif";src:url("/fonts/young-serif.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:104.2%;ascent-override:100.3%;descent-override:35%;line-gap-override:0%}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { compare, keyOf, knownFile, pagesFor, liveArgs, liveHost, withoutResting } from './layout-ci.mjs';
+import { RTL, compare, keyOf, knownFile, pagesFor, liveArgs, liveHost, withoutResting } from './layout-ci.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 
@@ -46,4 +46,9 @@ test('a resting Manuals library is not counted as a fault, any other answer is',
   const found = [{ key: '/ | script error | /manuals.hatethespurs.com/count.json due to access control checks.' }, { key: '/ | page scrolls sideways | N px' }];
   assert.equal(withoutResting(found, 503).length, 1);
   assert.equal(withoutResting(found, 200).length, 2);
+});
+
+test('every app with an Arabic translation has an Arabic page in the layout check', () => {
+  for (const app of Object.keys(RTL)) assert.ok(pagesFor(app).some((p) => /\/ar(\/|$)|lang=ar/.test(p)), app);
+  assert.deepEqual(pagesFor('games/hub', {}), ['/', '/help', '/ar/']);
 });

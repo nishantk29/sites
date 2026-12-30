@@ -3,7 +3,7 @@
 :root{
   --f-accent:#8B9CF5;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Oleo Script","Rubik",system-ui,sans-serif;
+  --f-display-font:"Oleo Script","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#E8EDFF;
   --f-ink:#111A47;
   color-scheme:light;
@@ -32,7 +32,6 @@ body.f-std{--f-band:#16225E}
 .sp-btn{min-height:52px;min-width:44px;border:2px solid transparent;border-radius:var(--f-r-card);font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none;background:color-mix(in srgb,var(--f-ink) 14%,transparent);color:var(--f-ink)}
 .sp-btn.f-btn--primary{background:var(--f-ink);color:var(--f-bg);border-color:var(--f-ink)}
 .sp-btn:hover,.sp-btn:active{border-color:var(--f-ink)}
-.sp-btn[aria-pressed="true"],.sp-btn[aria-pressed="true"]:hover{background:var(--f-ink);color:var(--f-bg)}
 .sp-btn.f-btn:disabled,.sp-btn.f-btn--primary:disabled,.sp-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:2px dashed color-mix(in srgb,var(--f-ink) 55%,transparent);opacity:1;cursor:not-allowed;box-shadow:none}
 .sp-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
 .sp-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
@@ -180,4 +179,5 @@ body.f-std{--ft-cloth:#2C3C93;--ft-mark:url("data:image/svg+xml,%3Csvg xmlns='ht
 }
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Oleo Script";src:url("/fonts/oleo-script.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Oleo Script";src:url("/fonts/oleo-script.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:84.1%;ascent-override:119.5%;descent-override:45.2%;line-gap-override:0%}

@@ -144,7 +144,7 @@ function fieldSheet(id) {
   };
   const row = (f) => {
     const v = fields(state.events, id)[f.k] ?? 0;
-    if (f.check !== undefined) return h('div', { class: 'tt-field' }, h('span', { class: 'tt-field__label' }, f.label), btn(v ? 'Yes' : 'No', () => record({ p: id, k: f.k, v: v ? 0 : 1 }), v ? 'primary' : 'secondary', { 'aria-pressed': String(!!v), 'aria-label': f.label, 'data-k': f.k }));
+    if (f.check !== undefined) return h('div', { class: 'tt-field' }, h('span', { class: 'tt-field__label' }, f.label), btn(v ? 'Yes' : 'No', () => record({ p: id, k: f.k, v: v ? 0 : 1 }), 'secondary', { 'aria-pressed': String(!!v), 'aria-label': f.label, 'data-k': f.k }));
     const input = h('input', { class: 'tt-input tt-num', type: 'text', inputmode: 'numeric', value: v, 'aria-label': f.label, 'data-k': f.k, autocomplete: 'off', onchange: (e) => { const x = e.target.value.trim() === '' ? 0 : points(e.target.value); if (x === null) e.target.value = v; else set(f, x); }, onfocus: (e) => e.target.select() });
     return h('div', { class: 'tt-field' }, h('span', { class: 'tt-field__label' }, f.label),
       h('span', { class: 'tt-step' }, btn('−', () => set(f, v - 1), 'secondary', { 'aria-label': `One less: ${f.label}` }), input, btn('+', () => set(f, v + 1), 'secondary', { 'aria-label': `One more: ${f.label}` })));
@@ -408,7 +408,7 @@ function firstScreen() {
 
 // ---------- the page ----------
 function tabs() {
-  return h('nav', { class: 'tt-tabs', 'aria-label': 'Tools' }, TOOLS.map(([key, label]) => btn(label, () => go(key), screen === key ? 'primary' : 'secondary', { 'aria-current': screen === key ? 'page' : null })));
+  return h('nav', { class: 'tt-tabs', 'aria-label': 'Tools' }, TOOLS.map(([key, label]) => btn(label, () => go(key), 'secondary', { 'aria-current': screen === key ? 'page' : null })));
 }
 
 function home() {

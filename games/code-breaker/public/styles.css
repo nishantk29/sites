@@ -4,7 +4,7 @@
 :root{
   --f-accent:#FFC20E;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Stardos Stencil","Rubik",system-ui,sans-serif;
+  --f-display-font:"Stardos Stencil","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#EDEFF5;
   --f-ink:#151A2E;
   --f-line:#151A2E;
@@ -33,7 +33,7 @@ b{font-weight:700}
 [tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
 .eyebrow{font-size:var(--f-fs-xs);font-weight:700}
 .muted,.note{color:var(--muted);font-size:var(--f-fs-sm)}
-.lede{font-size:var(--f-fs-md);line-height:1.5;text-wrap:pretty}
+.lede{font-size:var(--f-fs-md);line-height:1.5;}
 
 /* buttons: the three family looks with the hub's 3px ink outline and 4px corners; the filled primary is gold */
 .f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
@@ -87,7 +87,7 @@ button.ro-car{cursor:pointer;touch-action:manipulation}
 .ro-car.is-pinned{cursor:default}
 .ro-car.is-pinned .ro-name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 @media (hover:hover){button.ro-car:not(.is-picked):not(.is-pinned):hover .ro-art{transform:translateY(-4px)}}
-.ro-status{margin:0;font-size:17px;font-weight:700;line-height:1.35;min-height:2.7em;padding:var(--f-s2) var(--f-margin);display:grid;place-items:center;text-align:center;text-wrap:balance}
+.ro-status{margin:0;font-size:17px;font-weight:700;line-height:1.35;min-height:2.7em;padding:var(--f-s2) var(--f-margin);display:grid;place-items:center;text-align:center;}
 
 /* under the scene: what you press, then what came back */
 .ro-layout{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding-top:var(--f-s4);display:grid;gap:var(--f-s6);grid-template-columns:minmax(0,1fr)}
@@ -102,7 +102,6 @@ button.ro-car{cursor:pointer;touch-action:manipulation}
 .ro-levels .f-btn{display:grid;gap:0;justify-items:center;min-height:56px;padding:var(--f-s2)}
 .ro-levels b{font-size:15px}
 .ro-levels span{font-weight:400;font-size:15px}
-.f-std .ro-levels .f-btn[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg);text-decoration:none}
 
 /* sent trains: newest first, cars in the same order as the train above so they can be compared by eye */
 .ro-log{min-width:0;font-size:17px}
@@ -162,7 +161,8 @@ button.ro-car{cursor:pointer;touch-action:manipulation}
 html[data-fx="off"] *{animation:none!important;transition:none!important}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Stardos Stencil";src:url("/fonts/stardos-stencil.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Stardos Stencil";src:url("/fonts/stardos-stencil.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:96.9%;ascent-override:100.6%;descent-override:41.8%;line-gap-override:0%}
 
 /* The front page on a phone: the train is long and low, so its picture gets the page's width and only the height it fills. */
 @media (max-width:40rem) and (orientation:portrait){

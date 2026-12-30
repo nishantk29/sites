@@ -45,14 +45,15 @@
 .gt-step:first-child{border-top:0}
 .gt-step:last-child{min-height:44svh}
 .gt-step__n{font-size:var(--fs-sub);color:var(--ink-2);font-variant-numeric:tabular-nums}
-.gt-title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);text-wrap:balance}
+.gt-title{font-size:var(--fs-title1);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);}
 .gt-step h2{font-size:var(--fs-title2);line-height:var(--lh-title1)}
-.gt-step p:not(.gt-step__n){font-family:var(--font);font-size:var(--fs-lead);line-height:1.6;color:var(--ink);max-width:34rem;text-wrap:pretty}
+.gt-step p:not(.gt-step__n){font-family:var(--font);font-size:var(--fs-lead);line-height:1.6;color:var(--ink);max-width:34rem;}
 .gt-step p.gt-hint{font-family:var(--font);font-size:var(--fs-sub);color:var(--ink-2)}
 .gt-step p.gt-watch{font-weight:500}
 /* A word to tap: the padding makes it a full touch target and the equal negative margin keeps the lines where they were. */
 .gt-term{display:inline-block;font:inherit;color:var(--ink);background:none;border:0;border-radius:0;padding:var(--s2) var(--s1);margin:calc(-1*var(--s2)) calc(-1*var(--s1));min-width:var(--tap);cursor:pointer;text-decoration:underline dotted 1px var(--ink-2);text-underline-offset:.3em}
 .gt-nb{white-space:nowrap}
+.gt-term{white-space:normal;max-width:100%;text-align:start}
 .gt-term:hover,.gt-term:focus-visible{text-decoration:underline solid 2px var(--c-variable)}
 
 /* A wide screen, or a phone on its side: the picture fills the window under the top bar and the story runs down its

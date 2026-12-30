@@ -1,0 +1,12 @@
+/* The feedback page (src/feedback.js). */
+.fb { display: grid; gap: var(--s3); }
+.fb p { margin: 0; }
+.fb__ask { font-weight: 700; }
+.fb textarea { box-sizing: border-box; width: 100%; min-height: 10rem; padding: var(--s3); border: var(--line) solid var(--ink); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font: inherit; line-height: 1.5; resize: vertical; }
+.fb textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.fb__note { color: var(--ink-3); font-size: var(--nk-fs-small); }
+.fb__error { color: var(--ink); font-weight: 700; }
+.fb__hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fb__row { display: flex; flex-wrap: wrap; gap: var(--s3); }
+/* A short phone: keep Send on the first screen in the languages with longer words. */
+@media (max-height: 44rem) { .fb textarea { height: 6rem; min-height: 6rem; } }

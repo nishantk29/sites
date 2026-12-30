@@ -46,8 +46,8 @@ const SECRETS = [
   [/\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}/, 'JWT'],
   [/\b(api[_-]?key|secret|token|password)["']?\s*[:=]\s*["'][A-Za-z0-9_\-]{24,}["']/i, 'hard-coded credential'],
 ];
-// Theme is automatic (prefers-color-scheme). The one manual choice is on the Settings page (src/client/views/settings.ts,
-// owner 2026-12-21); a Light/Dark switch anywhere else, the header included, keeps getting re-added.
+// Theme is automatic (prefers-color-scheme). The one manual choice is the shared Settings screen in the menu;
+// a Light/Dark switch anywhere else, the header included, keeps getting re-added.
 const DARK_TOGGLE = [
   />\s*Dark(\s+mode)?\s*</,
   /\b(value|data-theme|data-set-theme)\s*=\s*["']dark["']/i,
@@ -92,7 +92,7 @@ for (const f of files) {
   let text = readFileSync(f, 'utf8');
   for (const a of allow) text = text.split(a).join(' ');
   // The one shared light/dark button and its head script (packages/foundation/theme.mjs) are the family's, not a switch of the site's own.
-  text = text.replace(/<!-- (gk|nk)-theme[\s\S]*?<!-- \/\1-theme -->/g, ' ').replace(/<script>\(function\(\)\{var d=document\.documentElement,K='theme'[\s\S]*?<\/script>/g, ' ').replace(/<button[^>]*data-theme-toggle[\s\S]*?<\/button>/g, ' ');
+  text = text.replace(/<!-- (gk|nk)-theme[\s\S]*?<!-- \/\1-theme -->/g, ' ').replace(/<script>\(function\(\)\{var d=document\.documentElement,K='theme'[\s\S]*?<\/script>/g, ' ').replace(/<button[^>]*data-theme-toggle[\s\S]*?<\/button>/g, ' ').replace(/<div class="nk-settings" data-theme-settings>[\s\S]*?(?=<a class="nk-top__icon-link")/g, ' ');
   const lines = text.split('\n');
   lines.forEach((ln, i) => {
     const n = i + 1;
@@ -100,7 +100,7 @@ for (const f of files) {
     if (!strict) return;
     if (LOCAL_PATH.test(ln)) fail(f, n, 'machine-local path', 'Use a repo-relative path.');
     if (isData(f)) return;
-    if (shipped(f) && !/\.(css)$/.test(f)) for (const re of DARK_TOGGLE) if (re.test(ln)) { fail(f, n, 'light/dark toggle', 'The light/dark choice lives on the Settings page only (src/client/views/settings.ts); no switch anywhere else.'); break; }
+    if (shipped(f) && !/\.(css)$/.test(f)) for (const re of DARK_TOGGLE) if (re.test(ln)) { fail(f, n, 'light/dark toggle', 'The light/dark choice lives on the shared Settings screen in the menu; no switch anywhere else.'); break; }
     for (const w of ln.match(/[A-Za-z][A-Za-z]+/g) ?? []) {
       if (NAME.has(h(w.toLowerCase()))) fail(f, n, 'owner real name', 'Use "Hate the Spurs".');
       else if (BOTS.has(h(w))) fail(f, n, 'internal helper name', 'Say "the maintainer" or drop it.');

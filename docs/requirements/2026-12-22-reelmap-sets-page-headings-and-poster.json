@@ -4,6 +4,6 @@
   "source": "owner ask 2026-12-22",
   "scope": "sites/reelmap",
   "check": "sites/reelmap/e2e/app.spec.ts",
-  "status": "enforced",
-  "note": "The check is Reelmap's own browser suite (npm run test:e2e in sites/reelmap), run by hand; CI does not run it."
+  "status": "manual",
+  "note": "The check is Reelmap's own browser suite (npm run test:e2e in sites/reelmap), run by hand; CI does not run it. No workflow runs this check (2026-12-27)."
 }

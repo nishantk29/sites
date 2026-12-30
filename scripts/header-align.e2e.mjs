@@ -1,14 +1,14 @@
 // Browser guard for "why is the logo misaligned and inconsistent" (owner ask 2026-12-13; the logo left the top bar on 2026-12-25, so
 // the name's home link is what sits on the edge now): on every app's home, help and credits page,
 // in WebKit at 390, 768, 1280 and 1600 wide, the header, the page content and the footer share ONE left edge and ONE right edge, and
-// the home link is at least a 44px tap target everywhere. Starts each app with `wrangler dev --local`, as scripts/no-resting-shadow.e2e.mjs.
+// the home link is at least a 48px tap target everywhere. Starts each app with `wrangler dev --local`, as scripts/no-resting-shadow.e2e.mjs.
 //   node scripts/header-align.e2e.mjs [games/two-truths sites/reelmap ...]     default: every app
 // Fails (exit 1) when, by more than 1px:
 //   - the header's home link left (the name), the footer's "Credits" left, or the content's leftmost edge differs from the header container's left
 //     (a site may put its own link before "Credits" in that row, as Manuals does with Settings: then that link must sit on the edge)
 //   - the header's last icon (help), the footer's "Made by hatethespurs" right, or the content's rightmost edge differs from its right
 //     (a text page is one reading column: only its left edge and "never wider than the container" are checked)
-//   - the home link is under 44px tall
+//   - the home link is under 48px tall
 //   - a game's header name is not in that game's own title face, or its size or weight differs between games
 // The left/right edges must also be the same container in every app at one width (so the hub, a game and a site line up).
 // Env: PW_DIR (folder with playwright installed), SHOTS=/dir (a screenshot per page), ALIGN_TOL (px, default 1), SHARD=i/n.
@@ -51,7 +51,7 @@ export function measure() {
   const first = row.map(rect).sort((a, b) => a.l - b.l)[0];
   const made = q('.f-footer-made, .nk-foot__made');
   return {
-    hin: rect(q('.f-header__in, .nk-top__in')), home: rect(home), help: rect(icons[icons.length - 1]?.matches('.nk-nav-btn, .f-nav-btn') ? icons[icons.length - 1].querySelector('path') : icons[icons.length - 1]), // the menu: its drawn lines end on the margin, its 44px box may reach past fin: rect(q('.f-footer__in, .nk-foot__in')), cred: cr, footFirst: first, made: rect(made),
+    hin: rect(q('.f-header__in, .nk-top__in')), home: rect(home), help: rect(icons[icons.length - 1]?.matches('.nk-nav-btn, .f-nav-btn') ? icons[icons.length - 1].querySelector('path') : icons[icons.length - 1]), // the menu: its drawn lines end on the margin, its 48px box may reach past fin: rect(q('.f-footer__in, .nk-foot__in')), cred: cr, footFirst: first, made: rect(made),
     content: main ? { l: minL, r: maxR } : null, textPage: !!q('.f-textpage, .nk-textpage, .f-page--left'), vw,
     titleSize: ts && `${ts.fontSize} ${ts.fontWeight}`,
     titleFace: ts && ts.fontFamily.split(',')[0].replace(/["']/g, '').trim(),
@@ -77,8 +77,8 @@ export function problems(m, tol = TOL, { family = true } = {}) {
     if (m.content.r > R + tol) out.push(`content right ${m.content.r} runs past ${R}`);
     else if (!m.textPage && off(m.content.r, R)) out.push(`content right ${m.content.r} is not ${R}`);
   }
-  // The name is the way home: a 44px tap target on every app.
-  if (m.home.h < 43.5) out.push(`the home link is ${m.home.h}px tall, under the 44px tap target`);
+  // The name is the way home: a 48px tap target on every app.
+  if (m.home.h < 47.5) out.push(`the home link is ${m.home.h}px tall, under the 48px tap target`);
   return out;
 }
 

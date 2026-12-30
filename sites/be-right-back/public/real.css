@@ -1,0 +1,340 @@
+@font-face { font-family: Seg; src: url(fonts/win7-400.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Seg; font-weight: 600 700; src: url(fonts/win7-600.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Lucy; src: url(fonts/mac-400.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Lucy; font-weight: 600 700; src: url(fonts/mac-700.woff2) format('woff2'); font-display: block; }
+
+.win:where(:not(body)) .bar .max { display: none; }
+.win:where(:not(body)).full { left: 0 !important; width: 100% !important; top: var(--top, 0) !important; height: calc(100% - 48px) !important; max-height: none !important; }
+
+/* 2004 Windows keeps the look it had: slim title bars and a slim taskbar, with wide tap areas. */
+@media (max-width: 699px) {
+  body.y2004.win .bar { height: 31px; gap: 14px; }
+  body.y2004.win .bar h2 { font-size: 0.8125rem; }
+  body.y2004.win .bar button { width: 23px; height: 23px; }
+  body.y2004.win .bar button::after { inset: -12px -7px; }
+  body.y2004.win .bar .x { margin-left: 4px; }
+  body.y2004.win #taskbar { height: calc(42px + env(safe-area-inset-bottom)); }
+}
+
+/* ================= 2004 Mac ================= */
+body.y2004.mac { font-family: 'Lucida Grande', Lucy, sans-serif; }
+body.y2004.mac #welcome { background: linear-gradient(#2b62ad, #0b2a63); }
+body.y2004.mac #welcome .band { display: none; }
+body.y2004.mac #welcome .mid { margin: auto; flex: none; width: min(340px, 92vw); gap: 0; background: url(tiles/t7.svg); border-radius: 9px; box-shadow: 0 20px 50px rgba(0,0,0,.6); overflow: hidden; color: #000; padding-bottom: 16px; }
+body.y2004.mac .hello { width: 100%; font: 700 0.9375rem/1 Lucy, sans-serif; text-align: center; padding: 12px; margin-bottom: 14px; text-shadow: none; border-bottom: 1px solid #aaa; background: linear-gradient(#eee, #cfcfcf); }
+body.y2004.mac #login { width: calc(100% - 28px); background: #3875d7; border: 0; border-radius: 4px; }
+body.y2004.mac #macbar { height: 24px; font-size: 0.875rem; gap: 14px; background: url(tiles/t8.svg); border-bottom: 1px solid #777; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+body.y2004.mac #macbar b { width: 14px; height: 14px; flex: none; border-radius: 50%; font-size: 0; background: radial-gradient(circle at 50% 25%, #dff0ff, #3d8ae8 55%, #12427f); }
+body.y2004.mac #appname { font-weight: 700; }
+@media (max-width: 699px) {
+  body.y2004.mac #macbar { height: 44px; }
+  body.y2004.mac #macbar span:not(.right):not(#appname) { display: inline; }
+  body.y2004.mac #macbar span:nth-of-type(n+4):not(.right) { display: none; }
+  body.y2004.mac #macbar .travel, body.y2004.mac .mmute { min-height: 44px; }
+}
+body.y2004.mac #macclock { font-size: 0.8125rem; }
+
+/* Plain windows: pinstripes. Finder and iTunes: brushed metal. */
+body.y2004.mac .win:where(:not(body)), body.y2004.mac .win:where(:not(body)):not(.top) { background: url(tiles/t9.svg); border: 0; border-radius: 8px 8px 0 0; box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 16px 36px rgba(0,0,0,.55); }
+body.y2004.mac .bar, body.y2004.mac .win:where(:not(body)):not(.top) .bar { height: 26px; margin: 0; background: url(tiles/t10.svg), linear-gradient(#f2f2f2, #cdcdcd); border-bottom: 1px solid #8e8e8e; color: #000; font-weight: 400; font-size: 0.875rem; }
+body.y2004.mac .win:where(:not(body)).metal, body.y2004.mac .win:where(:not(body)).metal:not(.top) { background: url(tiles/t11.svg), linear-gradient(#cfcfcf, #a9a9a9 40%, #b9b9b9); border-radius: 9px; }
+body.y2004.mac .win:where(:not(body)).metal .bar, body.y2004.mac .win:where(:not(body)).metal:not(.top) .bar { background: none; border: 0; }
+body.y2004.mac .win:where(:not(body)):not(.top) .bar h2 { color: #777; }
+body.y2004.mac .bar h2 { padding-right: 62px; }
+body.y2004.mac .win:where(:not(body)) .bar button, body.y2004.mac .win:where(:not(body)) .bar .max { display: block; width: 14px; height: 14px; font-size: 0; border: 1px solid rgba(0,0,0,.45); box-shadow: inset 0 1px 2px rgba(0,0,0,.35); position: relative; margin: 0; }
+body.y2004.mac .bar button::before { content: ''; position: absolute; left: 3px; right: 3px; top: 1px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.75); }
+body.y2004.mac .bar .x { order: -3; background: #e4453a; }
+body.y2004.mac .bar .min { order: -2; background: #f3b02c; }
+body.y2004.mac .bar .max { order: -1; background: #62b23c; }
+@media (max-width: 699px) {
+  body.y2004.mac .bar { height: 34px; gap: 9px; padding-left: 9px; }
+  body.y2004.mac .bar button::after { inset: -14px -5px; }
+}
+
+/* Finder */
+.ftools { display: flex; gap: 8px; align-items: center; padding: 0 10px 8px; flex: none; }
+.seg { display: flex; border: 1px solid #666; border-radius: 6px; overflow: hidden; background: linear-gradient(#fff, #d8d8d8 50%, #c4c4c4 51%, #eee); }
+.seg i { font-style: normal; font-size: 0.75rem; padding: 3px 7px; border-right: 1px solid #999; }
+.seg i.on { background: linear-gradient(#bfe0ff, #5a9fe8); }
+.find { flex: 1; min-width: 40px; background: #fff; border: 1px solid #777; border-radius: 12px; padding: 1px 8px; font-size: 0.875rem; }
+.fbody { display: flex; gap: 7px; padding: 0 8px; flex: 1; min-height: 0; }
+.side { list-style: none; width: 116px; flex: none; background: #fff; border: 1px solid #777; overflow: auto; font-size: 0.8125rem; }
+.side li { display: flex; align-items: center; gap: 4px; padding: 5px 4px; white-space: nowrap; overflow: hidden; }
+.side li.on { background: #3875d7; color: #fff; }
+.side svg { width: 22px; height: 22px; flex: none; }
+.pane.icons { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); align-content: start; padding: 8px 2px; border-color: #777; }
+.pane.icons button, .drives button { display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 0; min-height: 72px; font-size: 0.75rem; }
+.pane.icons svg, .drives svg { width: 46px; height: 46px; }
+body.y2004.mac .finder .status { text-align: center; border: 0; color: #111; }
+.drives { position: absolute; top: 34px; right: 6px; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.drives button { width: 86px; color: #fff; text-shadow: 0 1px 3px #000; }
+@media (max-width: 699px) { .drives { top: 418px; } body.y2004.mac .find { min-width: 30px; } }
+
+/* iTunes */
+.deck { display: flex; gap: 6px; align-items: center; padding: 2px 10px 8px; flex: none; }
+.deck > button { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 1px solid #555; background: linear-gradient(#fff, #bbb); font-size: 0.5625rem; position: relative; }
+.deck > button:nth-child(2) { width: 38px; height: 38px; font-size: 0.8125rem; }
+.deck > button::after { content: ''; position: absolute; inset: -7px -3px; }
+.lcd04 { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; background: linear-gradient(#e8ecd2, #cdd3b0); border: 1px solid #666; border-radius: 8px; padding: 3px 8px; font-size: 0.75rem; }
+.lcd04 progress { width: 100%; height: 6px; accent-color: #444; }
+.libs { display: flex; gap: 2px; padding: 0 8px; font-size: 0.75rem; flex: none; }
+.libs span { padding: 3px 8px; background: #dfe3ea; border: 1px solid #888; border-bottom: 0; }
+.libs .on { background: #3875d7; color: #fff; }
+.cols, .tracks button { display: grid; grid-template-columns: 1.4fr 44px 1fr; gap: 6px; }
+.cols { margin: 0 8px; padding: 2px 8px; font-size: 0.75rem; background: linear-gradient(#fff, #ddd); border: 1px solid #888; flex: none; }
+.tracks { list-style: none; margin: 0 8px; flex: 1; }
+.tracks button { width: 100%; min-height: 44px; align-items: center; text-align: left; padding: 0 8px; border: 0; background: none; font-size: 0.875rem; }
+.tracks li:nth-child(even) { background: #edf3fe; }
+.tracks button[aria-current="true"] { background: #3875d7; color: #fff; }
+body.y2004.mac .itunes .status { text-align: center; border: 0; color: #111; }
+
+/* iChat: speech balloons with pictures */
+body.y2004.mac .chat .tools, body.y2004.mac .chat .to, body.y2004.mac .chat .pics, body.y2004.mac .log .who { display: none; }
+body.y2004.mac .chat .row { padding: 0; }
+body.y2004.mac .chat .row .pane { border: 0; border-radius: 0; display: flex; flex-direction: column; gap: 10px; padding: 12px 8px; }
+body.y2004.mac .log .said { position: relative; align-self: flex-start; margin: 0 0 0 46px; padding: 8px 14px; border-radius: 18px; max-width: 76%; background: linear-gradient(#fff, #d9d9d9 30%, #cfcfcf 75%, #ececec); box-shadow: 0 1px 4px rgba(0,0,0,.35); font-size: 1rem; }
+body.y2004.mac .log .said.mine { align-self: flex-end; margin: 0 46px 0 0; background: linear-gradient(#e4f2ff, #9fccff 30%, #86bdfb 75%, #c4e2ff); }
+body.y2004.mac .log .said::before { content: ''; position: absolute; left: -44px; bottom: -2px; width: 34px; height: 34px; background: var(--them) center / cover; border: 1px solid #777; border-radius: 3px; image-rendering: pixelated; }
+body.y2004.mac .log .said.mine::before { left: auto; right: -44px; background-image: var(--me); }
+
+/* The dock: a clear striped shelf, triangles under what is running */
+body.y2004.mac #dock { bottom: 0; border-radius: 0; gap: 0; padding: 4px 6px 8px; background: url(tiles/t12.svg); border: 1px solid rgba(255,255,255,.6); border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.y2004.mac #dock button { position: relative; }
+body.y2004.mac #dock button.running::after { content: ''; position: absolute; bottom: -7px; left: 50%; margin-left: -4px; border: 4px solid transparent; border-bottom-color: #000; }
+body.y2004.mac #dock button:last-child { border-left: 2px solid rgba(255,255,255,.6); margin-left: 4px; }
+
+/* ================= 2009 Windows ================= */
+body.y2009.win { font-family: 'Segoe UI', Seg, sans-serif; }
+body.y2009.win #welcome { background: radial-gradient(ellipse at 50% 46%, #7fd0f5 0, #2489cf 30%, #0b4f96 65%, #06315f); }
+body.y2009.win #welcome .band { display: none; }
+body.y2009.win .hello { display: none; }
+body.y2009.win #login { flex-direction: column; background: none; border: 0; text-align: center; gap: 10px; }
+body.y2009.win #login canvas { width: 118px; height: 118px; border: 8px solid rgba(255,255,255,.55); border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 0 24px rgba(255,255,255,.7); }
+body.y2009.win #login b { font-size: 1.5rem; font-weight: 400; text-shadow: 0 1px 4px #000; }
+
+body.y2009.win .win:where(:not(body)), body.y2009.win .win:where(:not(body)):not(.top) { background: linear-gradient(120deg, rgba(255,255,255,.55), rgba(255,255,255,0) 30%), rgba(160,200,240,.66); border: 0; padding: 0 7px 7px; border-radius: 8px 8px 6px 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.75), 0 10px 30px rgba(0,0,0,.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body.y2009.win .bar, body.y2009.win .win:where(:not(body)):not(.top) .bar { height: 30px; margin: 0 -7px; padding: 0 6px 0 9px; gap: 0; align-items: center; background: none; font-weight: 400; font-size: 0.8125rem; }
+body.y2009.win .win:where(:not(body)) > :not(.bar) { outline: 1px solid rgba(0,0,0,.45); }
+body.y2009.win .bar h2 { margin-left: 6px; }
+body.y2009.win .win:where(:not(body)) .bar button, body.y2009.win .win:where(:not(body)) .bar .max { display: block; align-self: flex-start; width: 29px; height: 20px; border: 1px solid rgba(0,0,0,.55); border-top: 0; border-radius: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); background: linear-gradient(#dce9f7, #a9c2df 45%, #7f9cc2 50%, #a7c4e4); color: #fff; font: 700 0.8125rem/1 Seg, sans-serif; text-shadow: 0 0 2px #000, 0 0 1px #000; margin: 0; }
+body.y2009.win .bar .min { border-radius: 0 0 0 5px !important; }
+body.y2009.win .win:where(:not(body)) .bar .x { width: 46px; border-radius: 0 0 5px 0; background: linear-gradient(#f0b4a8, #d9705c 45%, #b83820 50%, #d9684a); }
+@media (max-width: 699px) {
+  body.y2009.win .bar, body.y2009.win .win:where(:not(body)):not(.top) .bar { height: 38px; }
+  body.y2009.win .win:where(:not(body)) .bar button, body.y2009.win .win:where(:not(body)) .bar .max { width: 40px; height: 28px; }
+  body.y2009.win .win:where(:not(body)) .bar .x { width: 56px; }
+  body.y2009.win .bar button::after { inset: -2px 0 -18px; }
+}
+
+body.y2009.win #taskbar { height: calc(48px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.1) 40%, transparent 41%), rgba(32,78,130,.78); gap: 2px; }
+body.y2009.win #start { width: 46px; height: 46px; margin: 0 4px; align-self: center; background: radial-gradient(circle at 50% 22%, #cdefff, #3b9ae0 35%, #0c4f92 65%, #031c38); box-shadow: 0 0 0 1px #0a2140, 0 2px 8px rgba(0,0,0,.5); }
+body.y2009.win #start i { display: block; width: 18px; height: 18px; box-shadow: none; background: radial-gradient(circle at 35% 30%, #fff, #9fd4ff 45%, #2463b8); border-radius: 50%; }
+.pins { display: flex; align-items: center; gap: 2px; flex: none; }
+.pins button { width: 48px; height: 44px; background: none; border: 1px solid transparent; border-radius: 3px; }
+.pins svg { width: 32px; height: 32px; }
+body.y2009.win #tasks button { border: 1px solid rgba(255,255,255,.55); border-radius: 3px; background: linear-gradient(rgba(255,255,255,.45), rgba(255,255,255,.14) 50%, rgba(255,255,255,.06) 51%, rgba(180,230,255,.35)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.flags { display: flex; gap: 4px; }
+.flags svg { width: 15px; height: 15px; }
+body.y2009.win #tray { display: grid; grid-template-columns: auto auto auto auto; grid-template-rows: 1fr 1fr; align-content: center; column-gap: 6px; padding-right: 0; }
+body.y2009.win #tray .flags { grid-row: 1 / 3; align-self: center; }
+body.y2009.win #tray #mute { grid-row: 1 / 3; grid-column: 2; width: 24px; }
+body.y2009.win #tray .travel { grid-column: 3; grid-row: 1 / 3; min-width: 48px; height: 46px; }
+body.y2009.win #clock { grid-column: 4; grid-row: 1; align-self: end; text-align: center; padding-right: 14px; }
+body.y2009.win #tray .date { grid-column: 4; grid-row: 2; text-align: center; font-size: 0.75rem; padding-right: 14px; }
+.peek { position: absolute; right: 0; top: 0; bottom: 0; width: 9px; border-left: 1px solid rgba(255,255,255,.55); background: rgba(255,255,255,.18); }
+@media (max-width: 699px) { .pins button { width: 40px; } .pins button:nth-child(3) { display: none; } .flags { display: none; } body.y2009.win #tasks button { flex-basis: 44px; min-width: 40px; } }
+
+body.y2009.win #startmenu { display: grid; grid-template-columns: 1.35fr 1fr; width: min(420px, 98vw); bottom: calc(48px + env(safe-area-inset-bottom)); left: 0; padding: 7px; gap: 7px; background: rgba(40,75,110,.86); border: 1px solid rgba(0,0,0,.7); border-radius: 6px 6px 0 0; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+body.y2009.win #startmenu[hidden] { display: none; }
+#startmenu .left { background: #fff; border-radius: 3px; padding: 4px; display: flex; flex-direction: column; min-width: 0; }
+#startmenu .left button { min-height: 40px; font-size: 0.875rem; border-radius: 3px; }
+#startmenu .left button:hover { background: #cfe8fb; color: #000; }
+#startmenu .all { border-top: 1px solid #ddd; padding: 8px 6px; font-size: 0.8125rem; margin-top: 4px; }
+#startmenu input { width: 100%; min-height: 40px; font-size: 1rem; border: 1px solid #9bb; border-radius: 3px; padding: 0 6px; }
+#startmenu .right { display: flex; flex-direction: column; color: #fff; }
+#startmenu .right canvas { width: 56px; height: 56px; align-self: center; margin: -30px 0 6px; border: 4px solid #dbe9f7; border-radius: 6px; image-rendering: pixelated; }
+body.y2009.win #startmenu .right button { color: #fff; min-height: 40px; font-size: 0.875rem; border-radius: 3px; }
+body.y2009.win #startmenu .right button:hover { background: rgba(255,255,255,.2); }
+body.y2009.win #startmenu .down { margin-top: auto; border: 1px solid rgba(255,255,255,.4); justify-content: center; }
+body.y2009.win #startmenu { overflow: visible !important; margin-top: 40px; }
+@media (max-width: 699px) {
+  /* One row of dock, as a dock is, that slides sideways. */
+  body.mac #dock { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; width: calc(100vw - 8px); }
+  body.mac #dock button { flex: none; width: 52px; }
+  body.mac #dock button:last-child { margin-left: 4px; }
+  .drives { display: none; }
+  body.mac #macbar { gap: 10px; }
+  body.mac #macbar span:nth-of-type(n+3):not(.right) { display: none !important; }
+}
+/* Wider tap areas for the small round and square window buttons on phones. */
+@media (max-width: 699px) {
+  body.y2004.mac .bar { gap: 18px; padding-left: 12px; }
+  body.y2004.mac .win:where(:not(body)) .bar button, body.y2004.mac .win:where(:not(body)) .bar .max { width: 18px; height: 18px; }
+  body.y2004.mac .bar button::after { inset: -15px -9px; }
+  body.y2004.mac .bar h2 { padding-right: 70px; }
+  body.y2004.win .bar button::after { inset: -13px -9px; }
+  .deck > button, .deck > button:nth-child(2) { width: 40px; height: 40px; }
+  .deck > button::after { inset: -4px; }
+  .deck { gap: 8px; }
+}
+/* Back to the questions: a quiet link under each system's own log-on. */
+#again { display: flex; justify-content: center; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); background: rgba(0,0,0,.45); }
+#redo { min-height: 44px; border: 0; background: none; color: #fff; text-decoration: underline; font-size: 0.875rem; padding: 0 12px; }
+body.y2004.mac #again { margin-top: auto; }
+/* On a narrow 2009 taskbar the date gives way, so Log off and the sound button keep their room. */
+@media (max-width: 499px) { body.y2009.win #tray { display: flex; align-items: center; gap: 2px; padding-right: 6px; } body.y2009.win #clock { align-self: center; padding-right: 0; } body.y2009.win #tray .date, body.y2009.win #tray .peek { display: none; } }
+
+/* ================= 2009 Mac ================= */
+body.y2009.mac { font-family: 'Lucida Grande', Lucy, sans-serif; }
+body.y2009.mac #welcome .band { display: none; }
+body.y2009.mac #welcome .mid { margin: auto; flex: none; width: min(340px, 92vw); gap: 0; background: #e8e8e8; border-radius: 6px; box-shadow: 0 20px 50px rgba(0,0,0,.6); overflow: hidden; color: #000; padding-bottom: 16px; }
+body.y2009.mac .hello { width: 100%; font: 700 0.9375rem/1 Lucy, sans-serif; text-align: center; padding: 10px; margin-bottom: 14px; text-shadow: 0 1px #fff; border-bottom: 1px solid #888; background: linear-gradient(#e8e8e8, #c2c2c2); }
+body.y2009.mac #login { width: calc(100% - 28px); background: #3875d7; border: 0; border-radius: 4px; }
+body.y2009.mac #macbar { height: 24px; font-size: 0.875rem; gap: 14px; background: linear-gradient(rgba(255,255,255,.96), rgba(214,214,214,.92)); border-bottom: 1px solid #555; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+body.y2009.mac #appname { font-weight: 700; }
+.spotbtn { display: flex; align-items: center; justify-content: center; width: 30px; border: 0; background: none; color: #222; }
+.spotbtn svg { width: 15px; height: 15px; }
+@media (max-width: 699px) {
+  body.y2009.mac #macbar { height: 44px; }
+  body.y2009.mac #macbar .travel, body.y2009.mac .mmute, body.y2009.mac .spotbtn { min-height: 44px; min-width: 44px; }
+}
+
+/* Windows: a graphite bar and three glass lights. */
+body.y2009.mac .bar, body.y2009.mac .win:where(:not(body)):not(.top) .bar { height: 26px; font-size: 0.875rem; font-weight: 400; }
+body.y2009.mac .bar h2 { padding-right: 62px; }
+body.y2009.mac .win:where(:not(body)) .bar button, body.y2009.mac .win:where(:not(body)) .bar .max { display: block; width: 14px; height: 14px; font-size: 0; margin: 0; position: relative; border: 1px solid rgba(0,0,0,.4); box-shadow: inset 0 1px 2px rgba(0,0,0,.3); }
+body.y2009.mac .bar button::before { content: ''; position: absolute; left: 3px; right: 3px; top: 1px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.7); }
+body.y2009.mac .bar .x { order: -3; background: #ea5148; }
+body.y2009.mac .bar .min { order: -2; background: #f4b32f; }
+body.y2009.mac .bar .max { order: -1; background: #66b93f; }
+@media (max-width: 699px) {
+  body.y2009.mac .bar, body.y2009.mac .win:where(:not(body)):not(.top) .bar { height: 34px; gap: 9px; padding-left: 9px; }
+  body.y2009.mac .bar button::after { inset: -14px -5px; }
+}
+
+/* The dock: icons standing on a sheet of glass, with their reflections and a light under what is open. */
+body.y2009.mac #dock { background: none; border: 0; border-radius: 0; padding: 0 16px; isolation: isolate; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.y2009.mac #dock::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 24px; z-index: -1; background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,.46)); box-shadow: inset 0 -3px 0 rgba(235,240,255,.75); clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%); }
+body.y2009.mac #dock button { position: relative; -webkit-box-reflect: below -8px linear-gradient(transparent 68%, rgba(255,255,255,.28)); transition: transform .12s ease; }
+@media (hover: hover) { body.y2009.mac #dock button:hover { transform: scale(1.35) translateY(-6px); z-index: 1; } }
+@media (prefers-reduced-motion: reduce) { body.y2009.mac #dock button { transition: none; } body.y2009.mac #dock button:hover { transform: none; } }
+body.y2009.mac #dock button.running::after { content: ''; position: absolute; left: 50%; bottom: -3px; width: 8px; height: 5px; margin-left: -4px; border-radius: 50%; background: #dff1ff; border: 1px solid #6fc2ff; }
+
+/* Finder with Cover Flow. */
+body.y2009.mac .side { width: 130px; background: #dde3ea; border: 0; border-right: 1px solid #999; }
+.side li.head { font-size: 0.75rem; font-weight: 700; color: #54606e; padding: 8px 4px 2px; }
+body.y2009.mac .side li.on { background: #5b7fb0; }
+.finder9 .fbody { gap: 0; padding: 0; border-top: 1px solid #999; }
+.fmain { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.coverflow { flex: none; background: linear-gradient(#000 62%, #2a2a2e); color: #fff; overflow: hidden; }
+.flow { position: relative; height: 138px; perspective: 500px; }
+.flow button { position: absolute; left: 50%; top: 10px; width: 104px; height: 104px; margin-left: -52px; padding: 0; border: 1px solid rgba(255,255,255,.3); background: #000; transition: transform .25s ease; -webkit-box-reflect: below 1px linear-gradient(transparent 70%, rgba(255,255,255,.3)); }
+.flow button svg { display: block; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) { .flow button { transition: none; } }
+.flowbar { display: flex; align-items: center; gap: 6px; padding: 2px 8px 6px; }
+.flowbar p { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 0.8125rem; margin: 0; }
+.flowbar > button { width: 44px; height: 44px; border: 0; background: none; color: #fff; }
+.flowbar a { color: #9fd0ff; min-height: 24px; }
+.files { list-style: none; flex: 1; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; }
+.files li:nth-child(even) { background: #eef3fb; }
+.files button { display: flex; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; align-items: center; padding: 0 10px; border: 0; background: none; font-size: 0.8125rem; text-align: left; color: #111; }
+.finder9 .find { max-width: 180px; margin-left: auto; }
+body.y2009.mac .finder9 .status { text-align: center; }
+@media (max-width: 699px) { body.y2009.mac .side { display: none; } body.y2009.mac .drives { top: 500px; } }
+
+/* Spotlight */
+.spot input { margin: 6px; width: calc(100% - 12px); min-height: 40px; border-radius: 20px; border: 1px solid #777; padding: 0 14px; font: inherit; }
+.hits { list-style: none; margin: 0; padding: 0 0 6px; overflow: auto; max-height: 320px; }
+.hits button { display: flex; gap: 8px; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; color: #111; text-align: left; }
+.hits button:hover, .hits button:focus-visible { background: #3875d7; color: #fff; }
+.hits svg { width: 24px; height: 24px; flex: none; }
+.files li { width: 100%; }
+.files { display: block; }
+.files li button { width: 100%; }
+/* The row of icons slides on a narrow screen, so the shelf is painted on the row itself. */
+@media (max-width: 699px) { body.y2009.mac #dock::before { display: none; } body.y2009.mac #dock { background: linear-gradient(transparent 62%, rgba(255,255,255,.2) 62%, rgba(255,255,255,.46)); padding: 0 6px; } }
+
+/* ================= 2014 and 2019 ================= */
+.barbtn { min-width: 32px; border: 0; background: none; color: inherit; font-size: 0.875rem; }
+#taskbar .barbtn { color: #fff; }
+@media (max-width: 699px) { .barbtn { min-width: 44px; min-height: 44px; } }
+
+.drawer { position: absolute; top: var(--top, 0); right: 0; bottom: 48px; z-index: 73; width: min(320px, 92vw); overflow: auto; padding: 8px 12px 16px; display: flex; flex-direction: column; gap: 8px; animation: slidein .25s ease both; }
+.drawer .shut { align-self: flex-end; flex: none; width: 44px; height: 44px; border: 0; background: none; color: inherit; font-size: 1rem; }
+.drawer section { border-radius: 8px; padding: 10px 12px; }
+.drawer h3 { margin: 0 0 4px; font-size: 0.875rem; }
+.drawer p { margin: 2px 0; font-size: 0.8125rem; }
+@keyframes slidein { from { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .drawer { animation: none; } }
+body.mac .drawer { top: 24px; bottom: 80px; border-radius: 0 0 0 8px; }
+@media (max-width: 699px) { body.mac .drawer { top: 44px; } }
+body.y2014.mac .drawer { background: rgba(240,238,242,.92); color: #222; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+body.y2014.mac .drawer section { background: rgba(255,255,255,.7); }
+body.y2019.mac .drawer { background: rgba(30,30,34,.94); color: #eee; }
+body.y2019.mac .drawer section, body.y2019.win .drawer section { background: #3a3a40; }
+body.y2019.win .drawer { background: #1f1f1f; color: #fff; border-left: 1px solid #444; }
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; }
+.quick button { min-height: 52px; border: 0; background: #3a3a40; color: #fff; font-size: 0.75rem; text-align: left; padding: 6px 8px; }
+.quick button[aria-pressed="true"] { background: #0067c0; }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 92px; margin-top: 6px; }
+.bars i { flex: 1; background: #6cb4ff; border-radius: 2px; }
+
+/* Yosemite: see-through sidebar colours and a flat shelf. */
+body.y2014.mac #macbar { background: rgba(248,246,248,.82); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.launch { position: absolute; inset: 0; z-index: 78; overflow: auto; padding: 56px 16px 24px; background: rgba(40,30,60,.62); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.launch ul { list-style: none; margin: 0 auto; padding: 0; max-width: 720px; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 18px 8px; }
+.launch li button { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 6px; border: 0; background: none; color: #fff; font-size: 0.8125rem; text-shadow: 0 1px 3px #000; }
+.launch li svg { width: 64px; height: 64px; }
+.launch > .shut { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.2); color: #fff; }
+
+/* Catalina's Music app. */
+.music19 .pane { background: #1e1e20; color: #eee; border: 0; padding: 10px 14px; }
+.music19 h3 { margin: 8px 0 4px; }
+.mixes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mixes div { aspect-ratio: 1; border-radius: 8px; display: flex; align-items: flex-end; padding: 8px; color: #fff; font-weight: 700; font-size: 0.8125rem; }
+.music19 a { color: #ff7a93; }
+
+/* Windows 8.1: the Start screen takes the whole display, in coloured tiles that turn over. */
+body.y2014.win #startmenu { position: absolute; inset: 0 0 48px; width: auto; height: auto; max-width: none; max-height: none; transform: none; z-index: 74; overflow: auto; padding: 16px; background: #2d1a6b; color: #fff; border: 0; border-radius: 0; box-shadow: none; flex-direction: column; gap: 14px; }
+body.y2014.win #startmenu:not([hidden]) { display: flex; }
+body.y2014.win #startmenu header { display: flex; align-items: center; gap: 12px; background: none; color: #fff; padding: 0; }
+body.y2014.win #startmenu header b { font-size: 2rem; font-weight: 200; margin-right: auto; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); grid-auto-flow: dense; gap: 8px; max-width: 900px; }
+.tiles button.tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 104px; border: 0; border-radius: 0; color: #fff; padding: 6px; text-align: center; overflow: hidden; }
+.tiles button.wide { grid-column: span 2; }
+.tiles button.tile svg { width: 40px; height: 40px; }
+.tiles button.tile > span { position: static; width: auto; height: auto; clip-path: none; font-size: 0.75rem; }
+.live { display: grid; justify-items: center; font-size: 0.75rem; }
+.live i { grid-area: 1 / 1; font-style: normal; animation: turn 8s ease 3; }
+.live i + i { opacity: 0; animation-delay: -4s; }
+@keyframes turn { 0%, 42% { opacity: 1; transform: none; } 50%, 92% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .live i { animation: none; } .live i + i { display: none; } }
+body.y2014.win #startmenu .off, body.y2019.win #startmenu .off { min-height: 44px; padding: 0 14px; border: 1px solid rgba(255,255,255,.5); background: none; color: #fff; }
+
+/* Windows 10: a list beside tiles, a search box and the Action Center. */
+body.y2019.win #startmenu { left: 0; right: auto; bottom: 48px; width: min(600px, 100vw); height: min(460px, calc(100% - 48px)); max-height: none; padding: 8px; background: rgba(28,30,34,.97); color: #fff; border: 1px solid #444; border-radius: 0; gap: 12px; overflow: auto; flex-direction: row; }
+body.y2019.win #startmenu:not([hidden]) { display: flex; }
+.col { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.col + .col { flex: 1; }
+.col h3 { margin: 4px 0 8px; font-size: 0.8125rem; }
+.all10 { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; width: 170px; }
+.all10 button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; border: 0; background: none; color: #fff; text-align: left; font-size: 0.8125rem; }
+.all10 svg { width: 24px; height: 24px; flex: none; }
+.tiles.ten { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 4px; }
+.tiles.ten button.tile { min-height: 92px; background: #0067c0; }
+@media (max-width: 499px) { .all10 { width: 140px; } }
+.search10 { align-self: center; width: 220px; height: 34px; border: 0; padding: 0 10px; background: #f3f3f3; color: #111; font: inherit; font-size: 0.8125rem; }
+@media (max-width: 899px) { .search10 { display: none; } }
+body.y2014.win #startmenu .off, body.y2019.win #startmenu .off { width: auto; flex: none; justify-content: center; }
+body.y2019.win #startmenu .off { align-self: flex-start; }
+body.y2019.win #startmenu .tiles button.tile { background: #0067c0; }
+@media (min-width: 900px) {
+  body.y2014.win #startmenu { padding: 40px 64px; gap: 24px; }
+  body.y2014.win .tiles { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); max-width: 1000px; }
+  body.y2014.win #startmenu .tiles button.tile { min-height: 150px; }
+  body.y2014.win #startmenu .tiles button.tile svg { width: 56px; height: 56px; }
+}
+body.y2014.win #startmenu .tiles button.tile { min-height: 104px; flex-direction: column; justify-content: center; }
+body.y2014.win #startmenu .tiles button.tile svg, body.y2019.win #startmenu .tiles button.tile svg { width: 40px; height: 40px; }
+@media (min-width: 900px) { body.y2014.win #startmenu .tiles button.tile { min-height: 150px; } body.y2014.win #startmenu .tiles button.tile svg { width: 56px; height: 56px; } }
+body.y2019.win #startmenu .tiles button.tile { min-height: 92px; flex-direction: column; justify-content: center; }

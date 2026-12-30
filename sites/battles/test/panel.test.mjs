@@ -68,7 +68,7 @@ test('every table has a name on each of its header cells, and a link in the read
     assert.doesNotMatch(page, /<th[^>]*><\/th>/, `${slug}: an empty header cell tells a screen reader nothing`);
   }
   assert.match(read('../public/site.css'), /\.prose a \{[^}]*text-decoration: underline/);
-  assert.match(read('../public/css/home.css'), /\.chips \.nk-btn \{[^}]*min-width: 44px/, 'every filter word is as wide as a finger');
+  assert.match(read('../public/css/home.css'), /\.chips \.nk-btn \{[^}]*min-width: 48px/, 'every filter word is as wide as a finger');
 });
 
 test('Red Cliffs opens lit enough to see, and shows each fleet from its own deck within the first step', async () => {

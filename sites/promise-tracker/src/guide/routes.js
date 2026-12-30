@@ -1,7 +1,6 @@
-import { renderSettings } from '../render.js';
-import { GUIDE_SITE, renderAbout, renderGuideCredits, renderHome, renderPart, renderPolicy } from './render.js';
+import { renderAbout, renderGuideCredits, renderHome, renderPart, renderPolicy } from './render.js';
 
-const TEXT_PAGES = { '/about': renderAbout, '/credits': renderGuideCredits, '/settings': () => renderSettings(GUIDE_SITE) };
+const TEXT_PAGES = { '/about': renderAbout, '/credits': renderGuideCredits };
 
 /** { body } for a guide page, { to } for an address that moved, or null to let the app carry on. */
 export function guideRoute(guide, path) {
@@ -14,6 +13,8 @@ export function guideRoute(guide, path) {
     if (!body) return null;
     return m[3] ? { body } : { to: `${path}/` };
   }
+  // Settings is a screen inside the menu now.
+  if (bare === '/settings') return { to: '/' };
   if (bare === '/methodology' || bare === '/about-the-score' || bare === '/help') return { to: '/about/' };
   // The promise tracker's addresses lead to the policy that covers the same promise.
   const old = /^\/[a-z-]+(?:\/([A-Za-z0-9-]+))?\/?$/.exec(path);

@@ -3,7 +3,7 @@
 :root{
   --f-accent:#2DC08D;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Berkshire Swash","Rubik",system-ui,sans-serif;
+  --f-display-font:"Berkshire Swash","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#DCEBE2;
   --f-ink:#0E3527;
   color-scheme:light;
@@ -29,7 +29,6 @@
 .gr-btn{min-height:52px;min-width:44px;border:2px solid transparent;border-radius:var(--f-r-card);font:inherit;font-size:17px;font-weight:700;padding:0 var(--f-s4);cursor:pointer;box-shadow:none;background:color-mix(in srgb,var(--f-ink) 14%,transparent);color:var(--f-ink)}
 .gr-btn.f-btn--primary{background:var(--f-ink);color:var(--f-bg);border-color:var(--f-ink)}
 .gr-btn:hover,.gr-btn:active{border-color:var(--f-ink)}
-.gr-btn[aria-pressed="true"],.gr-btn[aria-pressed="true"]:hover{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-accent)}
 .gr-btn.f-btn:disabled,.gr-btn.f-btn--primary:disabled,.gr-btn.f-btn--secondary:disabled{background:transparent;color:var(--f-ink);border:2px dashed color-mix(in srgb,var(--f-ink) 55%,transparent);opacity:1;cursor:not-allowed;box-shadow:none}
 .gr-h1{margin:0;font-size:28px;line-height:1.15;font-weight:700}
 .gr-h2{margin:0;font-size:20px;line-height:1.2;font-weight:700}
@@ -155,7 +154,6 @@
 
 /* At the table every action looks like something to press, so second actions keep a quiet fill, not the underlined words of a game's front page. */
 .f-std .gr-btn.f-btn--secondary:not([aria-pressed="true"]){background:color-mix(in srgb,var(--f-ink) 14%,transparent);text-decoration:none}
-.f-std .gr-btn[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);text-decoration:none}
 .f-std .gr-btn.f-btn:disabled{background:transparent}
 
 /* the cloth of the table and the mark woven into it (felt.css) */
@@ -171,4 +169,5 @@ body.f-std{--ft-mark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
 @media (max-height:36rem){.screen.gr-setup{gap:var(--f-s2)}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Berkshire Swash";src:url("/fonts/berkshire-swash.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Berkshire Swash";src:url("/fonts/berkshire-swash.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:90.2%;ascent-override:108.6%;descent-override:28.8%;line-gap-override:0%}

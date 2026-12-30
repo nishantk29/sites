@@ -9,8 +9,8 @@
   --f-accent:oklch(80% 0.125 82);
   --f-on-accent:oklch(24% 0.04 262);
   --f-line:oklch(24% 0.012 70 / .5);
-  --f-display-font:"Almendra","Rubik",system-ui,sans-serif;
-  --f-ui-font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display-font:"Almendra","Title stand-in","Rubik",system-ui,sans-serif;
+  --f-ui-font:"Rubik","Text stand-in",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-danger:oklch(50% 0.18 25);
   --tint:oklch(42% 0.030 262); --tint2:oklch(48% 0.030 262);
   --hair:rgba(36,30,24,.14); --hair2:rgba(36,30,24,.36);
@@ -80,7 +80,7 @@ h1,h2,h3,th,b,strong{font-weight:700} li{list-style:none}
 .i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .i.f{fill:currentColor;stroke:none}
 .i.sm{width:16px;height:16px}
-.disp{font-family:var(--disp);font-weight:700;line-height:1.1;text-wrap:balance;letter-spacing:-.01em}
+.disp{font-family:var(--disp);font-weight:700;line-height:1.1;letter-spacing:-.01em}
 .tint{color:var(--tint)} .tint2{color:var(--tint2)}
 .xs{font-size:var(--f-fs-sm);font-weight:400;line-height:1.35} .sm{font-size:var(--f-fs-sm)} .lg{font-size:var(--f-fs-lead);font-weight:700;line-height:1.25}
 .num{font-variant-numeric:tabular-nums}
@@ -200,7 +200,6 @@ h1,h2,h3,th,b,strong{font-weight:700} li{list-style:none}
 }
 /* The same left and right edges as the shared top bar and the purse below. */
 @media (min-width:48rem){.bar,.seats,.dock{width:100%;--edge:max(var(--f-s6),calc((100vw - var(--f-frame)) / 2 + var(--f-s4)));--pad-l:max(var(--edge),env(safe-area-inset-left));--pad-r:max(var(--edge),env(safe-area-inset-right))}}
-p{text-wrap:pretty}
 
 /* credits footer (home only): one line, Credits as a link that opens the note. Nothing else is listed here. */
 .credits{display:grid;gap:var(--s1);margin-top:auto;padding-top:var(--s4);border-top:1px solid var(--hair);font-size:var(--f-fs-sm);color:var(--tint)}
@@ -329,4 +328,5 @@ body.f-std{--f-band:#222C45}
 @media (max-height:40rem){.sheet{gap:var(--s2);padding-top:var(--s4)}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Almendra";src:url("/fonts/almendra.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Almendra";src:url("/fonts/almendra.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:91.2%;ascent-override:104.2%;descent-override:37.8%;line-gap-override:0%}

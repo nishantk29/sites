@@ -23,8 +23,8 @@ test('the kit is linked first and the game sets the five hooks on :root', () => 
   assert.ok(html.indexOf('href="/family.css"') < html.indexOf('href="/styles.css"'));
   for (const k of ['--f-accent', '--f-on-accent', '--f-display-font', '--f-bg', '--f-ink']) assert.ok(light[k], k);
   assert.equal(light['--f-accent'], MINE);
-  assert.match(light['--f-display-font'], /^"Metamorphous","Rubik"/);
-  assert.deepEqual([...CSS.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Metamorphous'], 'the kit owns Rubik; the game adds its title face only');
+  assert.match(light['--f-display-font'], /^"Metamorphous","Title stand-in","Rubik"/);
+  assert.deepEqual([...CSS.matchAll(/@font-face\{font-family:"([^"]+)"/g)].map((m) => m[1]), ['Metamorphous', 'Title stand-in'], 'the kit owns Rubik; the game adds its title face only');
   assert.match(html, /<link rel="preload" href="\/fonts\/rubik-var\.woff2" as="font"/);
 });
 
@@ -90,14 +90,14 @@ test('buttons: only the three family looks', () => {
   assert.doesNotMatch(src, /\bf-btn--(ghost|link|pill|text|tertiary)\b/);
 });
 
-test('touch targets: buttons, inputs, selects, summaries and vote rows are at least 44px', () => {
+test('touch targets: buttons, inputs, selects, summaries and vote rows are at least 48px', () => {
   assert.match(CSS, /input,select,textarea\{min-height:52px/);
   assert.match(CSS, /select\{min-height:52px/);
   assert.match(CSS, /\.tools summary\{min-height:var\(--f-tap\)/);
   assert.match(CSS, /\.vote\{[^}]*min-height:3\.5rem/);
   assert.match(CSS, /\.shape\{[^}]*min-height:var\(--f-btn-h\)/);
-  assert.match(read('family.css'), /--f-tap:44px/);
-  assert.match(read('family.css'), /--f-btn-h-sm:44px/);
+  assert.match(read('family.css'), /--f-tap:48px/);
+  assert.match(read('family.css'), /--f-btn-h-sm:48px/);
 });
 
 test('drawing is touch first and every sticker can be placed from the keyboard', () => {

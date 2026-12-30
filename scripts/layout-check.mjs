@@ -1,7 +1,7 @@
 // Layout check: node scripts/layout-check.mjs --out DIR URL [URL...]
 // Opens each page at a small iPhone and a large iPhone (Safari's bars showing), an iPad and a laptop, in WebKit and
 // Chromium, light and dark. It saves pictures and lists what a script can see: sideways scroll, text cut off or
-// overlapping, awkward line breaks, edges that nearly line up, sideways scroll with larger text, controls off screen or too small, and the next button not reachable without scrolling.
+// overlapping, awkward line breaks, lines that stop early, edges that nearly line up, sideways scroll with larger text, controls off screen or too small, and the next button not reachable without scrolling.
 // A clean report is not a pass: a person still opens every sheet-*.jpg and judges spacing, balance and whether text
 // sits beside the picture it explains.
 //
@@ -134,6 +134,8 @@ function measure({ phone }) {
     if (!seen(el) || getComputedStyle(el).display === 'inline') continue;
     const words = (el.textContent || '').trim().split(/[ \t\n\r]+/); // a no-break space keeps two words one
     if (words.length < 2) continue;
+    // Words set inside a decorative drawing are part of the picture, and which frame is on screen changes from run to run.
+    if (el.closest('svg[aria-hidden="true"]')) continue;
     const heading = /^H[1-6]$/.test(el.tagName);
     const prose = /^(P|LI|DD|FIGCAPTION|BLOCKQUOTE)$/.test(el.tagName);
     const short = !prose && !heading && words.length <= 9 && !el.querySelector('br, svg, img');
@@ -146,15 +148,44 @@ function measure({ phone }) {
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
       for (const m of n.textContent.matchAll(/[^ \t\n\r]+/g)) {
         const range = document.createRange(); range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
-        const q = range.getClientRects()[0];
-        if (q && q.width > 1) set.push({ word: m[0], y: q.top + q.height / 2 });
+        const rects = [...range.getClientRects()], first = rects[0];
+        const mid = (r) => r.top + r.height / 2;
+        // Latin inside Arabic ("Line.") comes as two boxes on one row, so take both; a box on another row is a hyphen break.
+        const row = rects.filter((r) => Math.abs(mid(r) - mid(first)) < 8), tail = rects.find((r) => !row.includes(r));
+        const q = first && { top: first.top, height: first.height, width: row.reduce((sum, r) => sum + r.width, 0), left: Math.min(...row.map((r) => r.left)), right: Math.max(...row.map((r) => r.right)) };
+        if (q && q.width > 1) set.push({ word: m[0], glued: m.index === 0 && set.length > 0 && !/[ \n\t\r]$/.test(set.at(-1).text), text: n.textContent.slice(0, m.index + m[0].length), y: q.top + q.height / 2, l: q.left, r: q.right, whole: !tail, tail, tied: getComputedStyle(n.parentElement).whiteSpace === 'nowrap' });
       }
     }
+    // A column too narrow for a word cuts it in two ("Explain/ed"); a hyphen or a slash is a proper place to break.
+    const cut = set.find((w) => w.tail && /^[A-Za-z’'\u00a0]{4,}[.,:;!?]?$/.test(w.word));
+    if (cut) found.push(['word broken in the middle', `${name(el)} ("${cut.word.replace(/\u00a0/g, ' ')}")`]);
     const lines = [];
     for (const w of set) { if (lines.length && Math.abs(w.y - lines.at(-1)[0].y) < 8) lines.at(-1).push(w); else lines.push([w]); }
     if (lines.length < 2) continue;
-    if (set.length >= 3 && lines.at(-1).length === 1 && !lines.at(-1)[0].word.includes('\u00a0') && !/[\u3040-\u9fff]/.test(lines.at(-1)[0].word))  // a run of Chinese or Japanese is a phrase, not a word
+    // A column too narrow for the last two words together cannot do better than leave one behind.
+    const pair = set.length > 1 && set.at(-2).r - set.at(-2).l + set.at(-1).r - set.at(-1).l + parseFloat(getComputedStyle(el).fontSize) * 0.25 > el.clientWidth;
+    if (!pair && set.length >= 3 && lines.at(-1).length === 1 && !lines.at(-1)[0].word.includes('\u00a0') && !/[\u3040-\u9fff]/.test(lines.at(-1)[0].word))  // a run of Chinese or Japanese is a phrase, not a word
       found.push(['one word on the last line', `${name(el)} ("${lines.at(-1)[0].word}")`]);
+    // Words fill the line and break only when the next one will not fit (owner, 2026-12-28). Safari's
+    // text-wrap: pretty and balance even out a whole paragraph and stop lines far short of the edge.
+    if (prose && !el.querySelector('br, img, svg, button, input')) {
+      const s = getComputedStyle(el);
+      const width = el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+      for (let i = 1; i < lines.length; i++) {
+        const next = lines[i][0];
+        if (!next.whole || next.tied || /[\u3040-\u9fff]/.test(next.word)) continue;
+        const end = lines[i - 1].at(-1); // words of different sizes on one row are not two lines
+        if (s.direction === 'rtl' ? next.r <= end.l + 2 : next.l >= end.r - 2) continue;
+        if (end.tail) continue; // the line broke inside that word, at its hyphen
+        const carried = lines[i - 2]?.at(-1).tail; // the second half of a word broken at its hyphen starts this line
+        const row = carried ? [...lines[i - 1], { l: carried.left, r: carried.right }] : lines[i - 1];
+        const used = Math.max(...row.map((w) => w.r)) - Math.min(...row.map((w) => w.l));
+        let need = next.r - next.l + parseFloat(s.fontSize) * 0.3;
+        for (const w of lines[i].slice(1)) { if (!w.glued) break; need += w.r - w.l; } // "<abbr>ISO</abbr>s" is one word
+        const spare = width - used - need;
+        if (spare > width * 0.08) { found.push(['line stops early', `${name(el)} ("${next.word}" would have fitted)`]); break; }
+      }
+    }
     if (heading && lines.slice(0, -1).some((l) => l.length === 1 && l[0].word.length <= 3)) found.push(['odd heading break', name(el)]);
     for (let i = 1; i < lines.length; i++) {
       const before = lines[i - 1].at(-1).word, after = lines[i][0].word;
@@ -190,6 +221,54 @@ function measure({ phone }) {
   }
   window.scrollTo(sx, sy);
   return found;
+}
+
+// Every button's words written twice over, as a long translation would be: it must still fit. Restored afterwards.
+function longLabels() {
+  const vw = document.documentElement.clientWidth;
+  const found = [], changed = [];
+  const controls = [...document.querySelectorAll('button, summary, [role=button], a[class*="btn"], a[class*="button"]')]
+    .filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 2 && e.innerText.trim() && !e.closest('svg'));
+  const before = document.documentElement.scrollWidth;
+  const names = controls.map((e) => `${e.tagName.toLowerCase()} "${e.innerText.trim().replace(/\s+/g, ' ').slice(0, 40)}"`);
+  for (const el of controls) {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) if (n.textContent.trim()) { changed.push([n, n.textContent]); n.textContent = `${n.textContent.trim()} ${n.textContent.trim()}`; }
+  }
+  // The words themselves, measured: a button's invisible wider tap area (::after), or a name kept for
+  // screen readers in a 1px box, is not a spill.
+  const spills = (el, box) => {
+    const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+      if (node.parentElement !== el && node.parentElement.offsetWidth <= 1) continue;
+      const words = document.createRange(); words.selectNodeContents(node);
+      if ([...words.getClientRects()].some((w) => w.width > 0 && (w.right > box.right + 2 || w.left < box.left - 2 || w.bottom > box.bottom + 2 || w.top < box.top - 2))) return true;
+    }
+    return false;
+  };
+  controls.forEach((el, i) => {
+    const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+    let boxed = false;
+    for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).overflowX !== 'visible') boxed = true;
+    if (!boxed && r.right > vw + 1) found.push(['long label', `${names[i]} runs off the screen`]);
+    else if (/hidden|clip/.test(s.overflowX) && el.scrollWidth > el.clientWidth + 1) found.push(['long label', `${names[i]} is cut off`]);
+    else if (s.display !== 'inline' && spills(el, r)) found.push(['long label', `${names[i]} spills out of its button`]);
+  });
+  if (document.documentElement.scrollWidth > Math.max(before, vw) + 1) found.push(['long label', 'the page scrolls sideways']);
+  for (const [n, text] of changed) n.textContent = text;
+  return found;
+}
+
+// How far the page jumped when its own fonts arrived: the layout shifts Chromium recorded around that moment.
+async function fontShift() {
+  const fonts = performance.getEntriesByType('resource').filter((e) => /\.(woff2?|ttf|otf)(\?|$)/.test(e.name));
+  if (!fonts.length) return 0;
+  const shifts = await new Promise((done) => {
+    const seen = [];
+    new PerformanceObserver((list) => seen.push(...list.getEntries())).observe({ type: 'layout-shift', buffered: true });
+    setTimeout(() => done(seen), 100);
+  });
+  return shifts.filter((s) => fonts.some((f) => s.startTime >= f.responseEnd - 20 && s.startTime <= f.responseEnd + 300)).reduce((sum, s) => sum + s.value, 0);
 }
 
 // The tallest band of the screen, as a share of its height, with no words, picture or control in it.
@@ -244,6 +323,8 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
   const ctx = await browsers[engine].newContext({ viewport: { width: z.width, height: z.height }, colorScheme: scheme, hasTouch: z.phone, deviceScaleFactor: z.scale || 1, serviceWorkers: 'block', ...(z.phone && engine === 'webkit' ? { isMobile: true } : {}) });
   if (noLive) await ctx.route((u) => u.pathname.startsWith('/api/') || !/^(localhost|127\.0\.0\.1)$/.test(u.hostname), (r) => r.abort());
   if (engine === 'webkit' && url.startsWith('http:')) await ctx.route('**/*', allowHttp);
+  // A font that arrives late, as on a phone's connection, so a page that jumps when it lands is seen to.
+  if (engine === 'chromium' && z.phone) await ctx.route(/\.(woff2?|ttf|otf)(\?|$)/, async (r) => { await new Promise((done) => setTimeout(done, 700)); await r.fallback().catch(() => {}); });
   const page = await ctx.newPage();
   // Every other check measures the styled page, so a page that lost a stylesheet of its own must say so.
   const noStyle = (req) => { if (req.resourceType() === 'stylesheet' && new URL(req.url()).hostname === new URL(url).hostname) add(url, 'stylesheet did not load', new URL(req.url()).pathname, where); };
@@ -255,6 +336,7 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
     if (res && res.status() >= 400 && !/404/.test(url)) add(url, 'did not load', `answered ${res.status()}`, where);
     await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => {});
     await page.waitForTimeout(800);
+    if (/\/ar(\/|$)|[?&]lang=ar\b/.test(url) && await page.evaluate(() => document.documentElement.dir) !== 'rtl') add(url, 'not right to left', 'an Arabic page without dir="rtl"', where);
     const first = `${id}.jpg`;
     await page.screenshot({ path: path.join(out, first), type: 'jpeg', quality: 70 });
     if (mainSel) {
@@ -267,6 +349,10 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
     const full = `${id}--full.jpg`;
     await page.screenshot({ path: path.join(out, full), type: 'jpeg', quality: 60, fullPage: true, ...(tall > 16000 ? { clip: { x: 0, y: 0, width: z.width, height: 16000 } } : {}) });
     for (const [kind, what] of await page.evaluate(measure, { phone: z.phone })) add(url, kind, what, where);
+    if (z.phone) {
+      if (engine === 'chromium' && await page.evaluate(fontShift) > 0.05) add(url, 'text moves when a font loads', 'the page jumps as its font arrives', where);
+      for (const [kind, what] of await page.evaluate(longLabels)) add(url, kind, what, where);
+    }
     if (size === 'se') { // a phone with its text set large must still not scroll sideways
       const style = await page.addStyleTag({ content: 'html { font-size: 150% !important }' });
       await page.waitForTimeout(300);

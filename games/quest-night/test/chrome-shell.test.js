@@ -36,5 +36,5 @@ test('the home screen carries no rules: the How to play section is gone, the lin
   const app = fs.readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
   const home = app.slice(app.indexOf('function home('), app.indexOf('function rulesPage('));
   assert.doesNotMatch(home, /how-sec|class="f-rules how"|Pick\.|Quest\.<\/b>/);
-  assert.match(home, /<span class="f-row__main">How to play<\/span>/);
+  assert.match(home, /<a class="f-btn f-btn--secondary" href="#\/rules">How to play<\/a>/);
 });

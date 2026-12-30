@@ -1,0 +1,8 @@
+{
+  "rule": "Every shared control is a tap area of at least 48 by 48 pixels and no shared note to read is under 17 pixels; playing cards in a hand are the one exception",
+  "source": "owner ask 2026-12-28",
+  "scope": "all",
+  "check": "scripts/shared-sizes.test.mjs",
+  "status": "enforced",
+  "note": "Covers the shared stylesheets. A page's own styles are not yet measured."
+}

@@ -6,7 +6,7 @@
 :root{
   --f-accent:#A77BF0;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Patrick Hand","Rubik",system-ui,sans-serif;
+  --f-display-font:"Patrick Hand","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#EFE9F9;
   --f-ink:#1D0A38;
   --f-line:#1D0A38;
@@ -79,22 +79,21 @@ h1:focus,h2:focus{outline:none}
 .choice legend{padding:0;margin-bottom:var(--f-s2);font-weight:700;color:var(--f-ink)}
 .choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr));gap:var(--f-s2)}
 .opt{position:relative;cursor:pointer}
+.f-std main .choices .opt.f-btn{border:var(--f-border) solid transparent}
 .opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 /* A chosen option is filled with ink, not the accent, so the accent stays on the one primary button. */
-.opt:has(input:checked),[aria-pressed="true"].f-btn--secondary{background:var(--f-ink);color:var(--f-bg)}
+.opt:has(input:checked),[aria-pressed="true"].f-btn--secondary{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink)}
 .opt:has(input:focus-visible){outline:3px solid var(--f-ink);outline-offset:3px}
 
 .field{display:grid;gap:var(--f-s2);font-size:var(--f-fs-sm);font-weight:700}
 .field .note{font-weight:400}
-.who.f-more{border:0}
-.who.f-more > *{padding-inline:0}
 .who[open]{display:grid;gap:var(--f-s4)}
 .field-input{width:100%;min-height:var(--f-btn-h);padding:var(--f-s3) var(--f-s4);border:2px solid color-mix(in srgb,var(--f-ink) 60%,transparent);border-radius:var(--f-r-inset);background:var(--f-bg);color:var(--f-ink);font:500 var(--f-fs-md)/1.3 var(--f-ui-font);-webkit-appearance:none;appearance:none}
 textarea.field-input{resize:vertical}
 .field-input:focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 
 /* A chosen option must stay readable inside the table look, which tints every secondary button in play. */
-.f-std main .choices .opt.f-btn:has(input:checked){background:var(--f-ink);color:var(--f-bg)}
+.f-std main .choices .opt.f-btn:has(input:checked){background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink);text-decoration:none}
 
 /* Play screen: the question is the standout. */
 .levels{display:flex;gap:var(--f-s1);margin-bottom:var(--f-s3)}
@@ -109,7 +108,7 @@ textarea.field-input{resize:vertical}
 /* The question is sized to the card, not the window, so it never balloons on a laptop. The cap keeps the longest
    word in the bank (13 letters) on one line, so words wrap whole instead of breaking mid-word. On a short screen
    (a phone on its side) the height caps it too. */
-.question{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);line-height:1.08;letter-spacing:-.03em;text-wrap:pretty;overflow-wrap:break-word;hyphens:none;max-width:24ch}
+.question{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);line-height:1.08;letter-spacing:-.03em;overflow-wrap:break-word;hyphens:none;max-width:24ch}
 .question[data-size="short"]{font-size:var(--f-fs-2xl);line-height:1.02}
 .question.enter{animation:card-in var(--f-dur-fast) var(--f-ease) both}
 @keyframes card-in{from{opacity:0;transform:translateX(var(--f-s5))}to{opacity:1;transform:none}}
@@ -190,4 +189,5 @@ textarea.field-input{resize:vertical}
 body.f-std{--f-band:#2E194D}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Patrick Hand";src:url("/fonts/patrick-hand.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Patrick Hand";src:url("/fonts/patrick-hand.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:74.1%;ascent-override:140.3%;descent-override:41.8%;line-gap-override:0%}

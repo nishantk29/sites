@@ -156,7 +156,8 @@ function paintPoster() {
   pic.width = Math.round(w * dpr); pic.height = Math.round(tall * dpr);
   const s = Math.max(w / W, tall / H), c = pic.getContext('2d'), room = H - tall / s, peek = run.mod.meta.peek || {};
   c.setTransform(s * dpr, 0, 0, s * dpr, (w - W * s) / 2 * dpr, -Math.min(room, Math.max(0, peek.focus ? peek.focus(g) - tall / s / 2 : room * (peek.at ?? 0))) * s * dpr);
-  g.draw(c);
+  // Cropped to fit the card, so the board leaves out its own words ("Level 1", "Tap to launch"): they would be cut in half.
+  g.still = true; g.draw(c); g.still = false;
 }
 const poster = () => h('canvas', { class: 'ar-poster', 'aria-hidden': 'true' });
 function takePeek() {

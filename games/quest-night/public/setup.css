@@ -201,7 +201,7 @@ body:has(.cs) .f-playbar,body:has(.cs) .layout{--f-on-field:#FFFFFF}
 .cs-rest{display:grid;gap:var(--f-s4);align-content:start;padding-block:var(--f-s4)}
 .cs-pick{display:grid;gap:var(--f-s1);justify-items:center}
 .cs-pick h2{margin:0;font-size:var(--f-fs-xl);line-height:1.1}
-.cs-pick p{margin:0;max-width:40ch;text-wrap:balance}
+.cs-pick p{margin:0;max-width:40ch;}
 .cs-pick .cs-small{font-size:var(--f-fs-sm);color:var(--f-muted)}
 .cs-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
 .cs-callout{background:none;padding:0;color:var(--f-ink)}
@@ -221,7 +221,7 @@ body:has(.cs) .f-playbar,body:has(.cs) .layout{--f-on-field:#FFFFFF}
 /* the room code on the field: the code, a white QR, the link */
 .f-std .cs-lead .rm-code{background:none;border:0;box-shadow:none;padding:0;color:#FFFFFF;width:min(100%,24rem)}
 .f-std .cs-lead .rm-code *{color:#FFFFFF}
-.f-std .cs-lead .rm-code .f-btn.f-btn--secondary{color:#FFFFFF;background:rgba(255,255,255,.16);text-decoration:none}
+.f-std .cs-lead .rm-code .f-btn.f-btn--secondary:not([aria-pressed="true"]){color:#FFFFFF;background:rgba(255,255,255,.16);text-decoration:none}
 html[data-phase="lobby"] .cs-lead .rm-qr{width:min(100%,9rem);border:0;border-radius:var(--f-r-inset)}
 html[data-phase="lobby"] .cs-rest .rm-player{background:none;padding-inline:0;border-bottom:var(--f-line-w,1px) solid color-mix(in srgb,var(--f-ink) 22%,transparent)}
 html[data-phase="lobby"] .cs-rest .rm-players{gap:0}

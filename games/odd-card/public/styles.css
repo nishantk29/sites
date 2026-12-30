@@ -5,7 +5,7 @@
   /* the five per-site hooks (game-kit README). Light is the default; dark follows the phone (blocks below). */
   --f-accent:#0E7C7B;           /* the primary: fills only, never text (3.7:1 on black) */
   --f-on-accent:#F0FCFA;
-  --f-display-font:"Ribeye","Rubik",system-ui,sans-serif;
+  --f-display-font:"Ribeye","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#E4F5F3;
   --f-ink:#05292A;
   --f-line:rgba(17,17,20,.5);   /* outlines of secondary buttons: 3:1 or better on the page */
@@ -58,7 +58,7 @@ body:has(.play) .f-footer--game{margin-top:0}
 .stage{position:relative;display:grid;gap:var(--s3);animation:popin .18s cubic-bezier(.2,.8,.2,1) both}
 @keyframes popin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .eyebrow{display:block;font-weight:600;font-size:var(--f-fs-small)}
-.big,.mid{font-weight:800;letter-spacing:-.03em;line-height:1.02;overflow-wrap:anywhere;text-wrap:balance}
+.big,.mid{font-weight:800;letter-spacing:-.03em;line-height:1.02;overflow-wrap:anywhere;}
 .big{font-size:clamp(34px,10.5vw,60px)}
 .mid{font-size:clamp(28px,8vw,44px)}
 .eyebrow + .big{margin-top:calc(-1 * var(--s2))}
@@ -426,4 +426,5 @@ body.f-std{--f-band:#0A4A49}
 .f-settings .f-sheet__head + p{margin:0 0 var(--f-s4)}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Ribeye";src:url("/fonts/ribeye.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Ribeye";src:url("/fonts/ribeye.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:108.7%;ascent-override:95.7%;descent-override:29.9%;line-gap-override:0%}

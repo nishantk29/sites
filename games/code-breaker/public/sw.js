@@ -3,7 +3,7 @@
 //   then the page comes from that one. A finished build takes over at once and never reloads an open window.
 // - /api/* and /ws/* never touch the cache.
 // VERSION is a content hash of every precached file, so it changes whenever a file does.
-const VERSION = 'a07189f5f2';
+const VERSION = 'b5f062304f';
 const PREFIX = 'code-breaker-';
 const CACHE = PREFIX + VERSION;
 

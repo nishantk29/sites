@@ -2,7 +2,7 @@
 :root{
   --f-accent:#F0654A;
   --f-on-accent:#1B1A17;
-  --f-display-font:"Sometype Mono","Rubik",system-ui,sans-serif;
+  --f-display-font:"Sometype Mono","Title stand-in","Rubik",system-ui,sans-serif;
   --f-bg:#FBE4DE;
   --f-ink:#3D120A;
   color-scheme:light;
@@ -28,7 +28,7 @@ body.f-std{--f-band:#3A0F08}
 .tt-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--f-s2)}
 .tt-btn{min-height:52px;min-width:44px;padding:0 var(--f-s3);white-space:normal}
 .tt-tabs .tt-btn{padding:0 var(--f-s1)}
-.f-std .tt-tabs .f-btn--secondary,.f-std .tt-sheet .f-btn--secondary:not(:disabled):not([aria-pressed="true"]){text-decoration:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
+.f-std .tt-tabs .f-btn--secondary:not([aria-current]),.f-std .tt-sheet .f-btn--secondary:not(:disabled):not([aria-pressed="true"]){text-decoration:none;background:color-mix(in srgb,var(--f-ink) 12%,transparent)}
 .tt-side,.tt-main{display:grid;gap:var(--f-s3);align-content:start;min-width:0}
 .tt-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--f-s2)}
 .tt-label{display:grid;gap:var(--f-s2);font-size:var(--f-fs-small)}
@@ -161,4 +161,5 @@ body.f-std{--f-band:#3A0F08}
 @keyframes tt-land{from{transform:scale(.4)}to{transform:scale(1)}}
 
 /* The game's own title face; everything else is the kit's Rubik. */
-@font-face{font-family:"Sometype Mono";src:url("/fonts/sometype-mono.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+@font-face{font-family:"Sometype Mono";src:url("/fonts/sometype-mono.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:block;}
+@font-face{font-family:"Title stand-in";font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold");size-adjust:119.4%;ascent-override:77.5%;descent-override:23%;line-gap-override:0%}

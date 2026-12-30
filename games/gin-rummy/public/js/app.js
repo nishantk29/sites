@@ -127,7 +127,7 @@ function paintLevels(box) {
   box.replaceChildren(
     h('p', { class: 'f-text gr-level__label', id: 'level-label' }, 'Computer level'),
     h('div', { class: 'gr-level__row', role: 'group', 'aria-labelledby': 'level-label' },
-      ...LEVELS.map((l) => btn(LEVEL_NAMES[l], () => { saveLevel(GAME_KEY, l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, l === now ? 'primary' : 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
+      ...LEVELS.map((l) => btn(LEVEL_NAMES[l], () => { saveLevel(GAME_KEY, l); paintLevels(box); box.querySelector(`[data-level="${l}"]`)?.focus(); }, 'secondary', { 'aria-pressed': String(l === now), 'data-level': l }))));
 }
 const levelBox = () => { const box = h('div', { class: 'gr-level' }); paintLevels(box); return box; };
 
@@ -161,7 +161,9 @@ const screens = {
     const note = h('p', { class: 'f-text gr-note' });
     const modeRow = h('div', { class: 'gr-modes', role: 'group', 'aria-label': 'Who is playing' });
     const inputs = [];
+    const levels = levelBox();
     const paint = () => {
+      levels.hidden = MODES[mode].humans.every(Boolean); // only people are playing: no computer to set
       modeRow.replaceChildren(...Object.entries(MODES).map(([key, m]) => btn(m.label, () => { mode = key; paint(); }, 'secondary', { 'aria-pressed': String(mode === key) })));
       note.textContent = MODES[mode].note;
       names.replaceChildren();
@@ -185,7 +187,7 @@ const screens = {
       h('h1', { class: 'gr-h1' }, 'Set up the game'),
       h('p', { class: 'f-text' }, last ? 'Set up as last time. Change anything, or deal.' : `Ten cards each. First to ${TARGET} points wins the game.`),
       modeRow, note, names,
-      levelBox(),
+      levels,
       h('div', { class: 'ft-pin' }, btn('Deal the cards', deal)));
   },
 

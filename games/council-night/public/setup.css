@@ -8,7 +8,7 @@ html[data-gs] .layout .col-main{color:var(--f-ink)}
 .gs h1,.gs h2,.gs p,.gs ul,.gs ol{margin:0}
 .gs ul,.gs ol{list-style:none;padding:0}
 :where(.gs) button{font:inherit;color:inherit}
-.gs-disp,.gs-h{font-family:var(--f-display-font);font-weight:800;text-transform:none;letter-spacing:.01em;line-height:1.05;text-wrap:balance}
+.gs-disp,.gs-h{font-family:var(--f-display-font);font-weight:800;text-transform:none;letter-spacing:.01em;line-height:1.05;}
 .gs-h{font-size:clamp(1.9rem,8.4vw,2.4rem);outline:none}
 .gs-sub{color:var(--f-muted);margin-top:calc(-1 * var(--f-s2))}
 .gs-grp{font-size:1rem;font-weight:600;color:var(--f-muted);margin-bottom:var(--f-s2)}
@@ -69,7 +69,7 @@ html[data-gs] .layout .col-main{color:var(--f-ink)}
 /* seating */
 .gs-opts{display:grid;gap:var(--f-s2)}
 .gs-opt{display:flex;align-items:center;gap:var(--f-s3);min-height:72px;padding:var(--f-s3);margin-inline:calc(-1 * var(--f-s3));border:0;border-radius:var(--f-r-inset);background:none;text-align:left;cursor:pointer}
-.gs-opt.on{background:var(--f-wash);box-shadow:inset 0 0 0 3px var(--f-ink)}
+.gs-opt.on{background:var(--f-wash);border-color:var(--f-ink)}
 .gs-ot{flex:1;display:grid;gap:2px} .gs-ot span{font-size:.9375rem;color:var(--f-muted)}
 .gs-oico{width:44px;height:44px;display:grid;place-items:center;color:var(--f-muted)} .gs-oico .ui-ico{width:26px;height:26px}
 .gs-opt.on .gs-oico{color:var(--f-ink)}
@@ -79,7 +79,7 @@ html[data-gs] .layout .col-main{color:var(--f-ink)}
 .gs-piece{display:flex;align-items:center;justify-content:space-between;gap:var(--f-s3);min-height:52px}
 .gs-seg{display:inline-flex;border:0;border-radius:var(--f-r-inset);overflow:hidden}
 .gs-seg button{min-height:44px;min-width:44px;padding:0 var(--f-s3);border:0;background:none;cursor:pointer;color:var(--f-ink);font-weight:600}
-.gs-seg button[aria-pressed="true"]{background:var(--f-ink);color:var(--f-bg);font-weight:700}
+.gs-seg button[aria-pressed="true"]{background:var(--f-accent);color:var(--f-on-accent);border-color:var(--f-ink);font-weight:700}
 
 /* deal */
 .gs-sums{display:grid}
