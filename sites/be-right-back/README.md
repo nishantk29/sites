@@ -25,3 +25,7 @@ Test: `npm test`.
 ## The 2009 Mac
 
 `public/mac09.js`: graphite windows, a glass dock with a dot under what is open, a Finder with Cover Flow (album covers are painted here, not copied), drives on the desktop and a Spotlight search.
+
+## 2014 and 2019
+
+`public/modern.js`: the Windows 8.1 Start screen with tiles that turn over, Launchpad and the Today panel on the 2014 Mac, Windows 10 Start, search and Action Center, and the Music app and Screen Time on the 2019 Mac.
