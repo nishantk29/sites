@@ -40,7 +40,7 @@ main.np-play{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows
 .np-key .np-shape{width:22px;height:22px}
 .np-key span.is-next{background:var(--np-path)}
 .np-key span.is-next .np-shape{color:var(--np-on)}
-.np-status{margin:0;font-size:17px;line-height:1.25;font-weight:700;color:var(--f-ink);text-wrap:balance}
+.np-status{margin:0;font-size:17px;line-height:1.25;font-weight:700;color:var(--f-ink);}
 .np-end{margin:0;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .is-solved .np-now{grid-template-columns:minmax(0,1fr);gap:0}
 

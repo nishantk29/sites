@@ -72,7 +72,7 @@ const watchOrder = () => {
   };
 };
 // What a player would call "something happened": another page, other words, a sheet, or the page moved.
-const look = () => `${location.href} ${scrollY} ${document.querySelectorAll('dialog[open]').length} ${document.querySelector('main')?.innerText ?? ''}`;
+const look = () => `${location.href} ${scrollY} ${document.querySelectorAll('dialog[open]').length} ${(document.querySelector('main')?.innerText ?? '').replace(/\s+/g, ' ')}`;
 
 const games = fs.readdirSync(path.join(ROOT, 'games')).map((g) => `games/${g}`).filter((g) => fs.existsSync(path.join(ROOT, g, 'public/index.html')));
 const asked = process.argv.slice(2).map((a) => a.replace(/\/$/, ''));

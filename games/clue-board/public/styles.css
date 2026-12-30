@@ -140,7 +140,7 @@ div.tile{cursor:default}
 .is-landing .tr-pawn{visibility:hidden}
 @keyframes tr-rise{from{opacity:0;transform:translateY(16px)}}
 .clue-meta{margin:0;font-weight:700;font-size:var(--f-fs-sm);color:var(--muted)}
-.clue-text{margin:0;font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
+.clue-text{margin:0;font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-.02em;overflow-wrap:break-word}
 .clue-answer{margin:0;font-weight:900;font-size:28px;line-height:1.15;letter-spacing:-.02em;color:var(--tr-lamp);animation:tr-rise .28s var(--f-ease) 1 backwards}
 .label{display:block;margin:0;font-size:var(--f-fs-sm);font-weight:700;letter-spacing:0}
 .clue-answer .label{color:var(--muted)}

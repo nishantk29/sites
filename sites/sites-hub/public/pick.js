@@ -10,8 +10,8 @@ do i = Math.floor(Math.random() * links.length); while (links.length > 1 && i ==
 last = i;
 const link = links[i], site = sites[i], said = (part) => site.querySelector(part).textContent;
 out.textContent = `${out.dataset.label.replace('{0}', said('.site__name'))} ${said('.site__desc')}`;
-site.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
-link.focus({ preventScroll: true });
+site.scrollIntoView({block: 'start', behavior: calm.matches ? 'auto' : 'smooth'});
+link.focus({preventScroll: true});
 });
 const sites = [...document.querySelectorAll('.site')];
 const where = document.querySelector('.where');
@@ -23,7 +23,7 @@ const i = Math.max(0, sites.findLastIndex((s) => s.getBoundingClientRect().top <
 ticks.forEach((t, n) => (n === i ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
 where.className = `where jump--${sites[i].id}`;
 count.textContent = `${i + 1} of ${sites.length}`;
-}, { rootMargin: `-${line}% 0px ${line - 100}% 0px` });
+}, {rootMargin: `-${line}% 0px ${line - 100}% 0px`});
 for (const s of sites) seen.observe(s);
 const fact = document.querySelector('#manuals .site__fact');
-if (location.hostname === 'sites.hatethespurs.com') fetch('https://manuals.hatethespurs.com/count.json').then((r) => r.json()).then((c) => { fact.textContent = c.words; }).catch(() => {});
+if (location.hostname === 'sites.hatethespurs.com') fetch('https://manuals.hatethespurs.com/count.json').then((r) => r.json()).then((c) => {fact.textContent = c.words}).catch(() => {});
