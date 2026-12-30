@@ -51,7 +51,7 @@
   --f-r-sm:var(--f-r-field); --f-r-md:var(--f-r-field); --f-r-lg:var(--f-r-card);
 
   /* sizes */
-  --f-btn-h:52px; --f-btn-h-sm:44px; --f-tap:44px; --f-header-h:clamp(48px, 40px + 2vw, 60px); /* follows the screen, as the sites' bar does (owner, 2026-12-26) */ --f-foot-h:48px;
+  --f-btn-h:52px; --f-btn-h-sm:48px; --f-tap:48px; --f-header-h:clamp(48px, 40px + 2vw, 60px); /* follows the screen, as the sites' bar does (owner, 2026-12-26) */ --f-foot-h:48px;
 
   /* motion (2026-10-29): presses are snappy and nothing runs over 400ms.
      Durations are written as seen (no scale knob); reduced motion turns movement off.
@@ -207,7 +207,7 @@
   .f-wrap{padding-block:var(--f-s3)}
 }
 
-/* ---- footer: links always have a 44px tap area ---- */
+/* ---- footer: links always have a 48px tap area ---- */
 .f-footer{display:grid;gap:var(--f-s3);justify-items:start;padding:var(--f-s5) max(var(--f-s4),env(safe-area-inset-left)) var(--f-s6);
   border-top:1px solid rgba(255,255,255,.1);background:var(--f-bg);color:var(--f-ink);font:400 var(--f-fs-sm)/1.4 var(--f-ui-font)}
 .f-footer a{display:inline-flex;align-items:center;min-height:var(--f-tap);color:inherit;text-underline-offset:3px}
@@ -225,7 +225,7 @@
 .f-std [hidden]{display:none!important}
 .f-std :focus-visible{outline:3px solid var(--f-ink);outline-offset:3px}
 .f-sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.f-skip{position:absolute;left:var(--f-s2);top:-4rem;z-index:100;padding:var(--f-s3) var(--f-s4);background:var(--f-bg);color:var(--f-ink);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset)}
+.f-skip{min-height:var(--f-tap);box-sizing:border-box;position:absolute;left:var(--f-s2);top:-4rem;z-index:100;padding:var(--f-s3) var(--f-s4);background:var(--f-bg);color:var(--f-ink);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset)}
 .f-skip:focus{top:var(--f-s2)}
 
 /* type: one scale; headings 900 with tight tracking, body 400, labels 700. Sentence case, never all caps. */
@@ -317,7 +317,7 @@
 .f-sheet__title{font:700 var(--f-fs-h3)/1.15 var(--f-display-font);letter-spacing:-.02em;margin:0}
 .f-sheet__close{min-width:var(--f-btn-h);min-height:var(--f-btn-h);border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:transparent;color:var(--f-ink);font:700 var(--f-fs-md)/1 var(--f-ui-font);cursor:pointer}
 
-/* list rows: one outlined list, a 1px divider between rows, 44px minimum row, the press highlight from the motion tokens. */
+/* list rows: one outlined list, a 1px divider between rows, 48px minimum row, the press highlight from the motion tokens. */
 .f-list{list-style:none;margin:0;padding:0;border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);background:var(--f-bg)}
 .f-row{display:flex;align-items:center;gap:var(--f-s3);min-height:var(--f-btn-h);padding:var(--f-s2) var(--f-s4);color:inherit;text-decoration:none;font-size:var(--f-fs-md);font-weight:700}
 .f-list > li + li{border-top:1px solid var(--f-ink)}
@@ -368,7 +368,7 @@
 /* top bar: the game's name on the left (to its home), Game Night and Help icons on the right. 56px, 2px ink rule. */
 .f-header--game{display:block;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .f-header__in{display:flex;align-items:center;gap:var(--f-s1);min-height:var(--f-header-h)}
-.f-header--game .f-header-home{display:inline-flex;align-items:center;min-height:44px;min-width:44px;margin-right:auto;padding-right:0}
+.f-header--game .f-header-home{display:inline-flex;align-items:center;min-height:48px;min-width:48px;margin-right:auto;padding-right:0}
 .f-header--game .f-header-title{min-width:0;font:700 var(--f-fs-body)/1.15 var(--f-display-font);letter-spacing:-.01em;white-space:normal;overflow-wrap:break-word;}
 /* one size for every game and the hub: 15px (the scale's smallest) below 440px, so no word breaks at 360px; 17px from 440px */
 @media (max-width:27.49rem){.f-header--game .f-header-title{font-size:var(--f-fs-small)}}
@@ -384,8 +384,8 @@
 .f-header-icon{width:24px;height:24px}
 
 /* a page with the kit footer fills the screen: see the page shell in the foundation block at the end of this file */
-/* footer: credits on the left, "Made by hatethespurs" on the right in Instrument Serif. Both are 44px tall links. */
-.f-footer--game{display:block;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)} /* one row: the two 44px links are the height */
+/* footer: credits on the left, "Made by hatethespurs" on the right in Instrument Serif. Both are 48px tall links. */
+.f-footer--game{display:block;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)} /* one row: the two 48px links are the height */
 .f-std .f-footer--game{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 .f-footer--game .f-footer__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--f-s2) var(--f-s5)}
 .f-footer-credits{font-size:var(--f-fs-sm);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
@@ -411,7 +411,7 @@
 .f-home__actions{display:grid;gap:var(--f-card-gap);min-width:0}
 .f-home__action{display:grid;gap:var(--f-s2);min-width:0}
 .f-home__action > .f-btn{width:100%;min-height:var(--f-btn-h);margin-right:0}
-.f-home__note{margin:0;font-size:var(--f-fs-sm);line-height:1.4;color:var(--f-muted);}
+.f-home__note{margin:0;font-size:var(--f-fs-body);line-height:1.4;color:var(--f-muted);}
 /* richer home (owner ask 2026-12-21: "the main pages look too boring"): a larger emblem drawing in the hero, short fact
    chips (square display labels, never pills or controls), a three-step "How a round goes" strip and a Continue card that
    shows the saved game. All optional; a game that passes none of them looks as before. */
@@ -569,7 +569,7 @@
 .f-textpage__section > *{margin:0}
 .f-textpage p,.f-textpage li{font-size:var(--f-fs-body);line-height:var(--f-lh-body)}
 .f-textpage ul,.f-textpage ol{display:grid;gap:var(--f-s2);margin:0;padding:0 0 0 var(--f-s5)}
-/* links in lists (credits, sources) are tap targets: 44px tall, the text after them stays on the baseline */
+/* links in lists (credits, sources) are tap targets: 48px tall, the text after them stays on the baseline */
 .f-textpage li > a{display:inline-flex;align-items:center;min-height:var(--f-tap)}
 .f-callout{box-sizing:border-box;padding:var(--f-s4);border-radius:var(--f-r-inset);background:var(--f-wash);font-size:var(--f-fs-body);line-height:var(--f-lh-body)}
 
@@ -608,7 +608,7 @@
 /* more contrast: secondary text goes to full ink */
 @media (prefers-contrast: more) { :root, .f-std { --f-muted: var(--f-ink); } }
 
-/* The bar's menu button is a 44px target whose drawn lines end where the page does, as on the sites. */
+/* The bar's menu button is a 48px target whose drawn lines end where the page does, as on the sites. */
 .f-header__in .f-nav-btn{width:var(--f-tap);height:var(--f-tap);margin-right:calc((var(--f-s5) - var(--f-tap)) / 2 - var(--f-s1))}
 .f-header__in .f-nav[popover]{top:calc(env(safe-area-inset-top) + var(--f-header-h) + var(--f-s1))}/* No paragraph or list line ends on one word. */
 /* A link on a text page takes the text's colour, stays on its line, and has its tap room as padding. */

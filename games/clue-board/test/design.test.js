@@ -80,13 +80,13 @@ test('buttons: only the three family looks, and sentence-case labels', () => {
   for (const l of looks) assert.ok(['primary', 'secondary', 'danger'].includes(l) || l === '${look}', l);
   assert.doesNotMatch(src, /\bf-btn--(ghost|link|pill|text|tertiary)\b/);
 });
-test('touch targets: tiles, buttons, inputs and summaries are at least 44px', () => {
+test('touch targets: tiles, buttons, inputs and summaries are at least 48px', () => {
   assert.match(CSS, /\.tile\{[^}]*min-height:var\(--f-tap\)/);
   assert.match(CSS, /input,select,textarea\{min-height:52px/);
   assert.match(CSS, /select\{[^}]*min-height:var\(--f-tap\)/);
   assert.match(CSS, /\.tools summary\{min-height:var\(--f-tap\)/);
   assert.match(CSS, /\.buzz\{min-height:min\(40svh,20rem\)/);
-  assert.match(read('family.css'), /--f-tap:44px/);
+  assert.match(read('family.css'), /--f-tap:48px/);
 });
 test('phone-first board: five tiles per row on phones, six columns from 48rem, tile text never clipped', () => {
   assert.match(CSS, /\.tiles\{display:grid;grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);

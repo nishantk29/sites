@@ -8,7 +8,7 @@ One design for every Game Night game and every site. The source of truth is this
 
 Nishant, 2026-12-21: "We dont need every site to have the same design language cause it looks weird" and "And might be an impediment". So the rules split in two, and `scripts/design-scope.json` is the one list that says which apps get the second half (today: every folder under `games/`).
 
-- **Quality floors, every app (games and sites):** accessibility (44px taps, a visible focus ring, 4.5:1 contrast, axe A/AA), light and dark both work and follow the system, no sideways scroll or clipping from 320 to 1920 wide, no console errors or 404s, the Lighthouse budgets, offline where the app says it works offline, and the header, content and footer sharing one left and one right edge *within* each app (`scripts/header-align.e2e.mjs`, per page). A header light/dark button is not a floor.
+- **Quality floors, every app (games and sites):** accessibility (48px taps, a visible focus ring, 4.5:1 contrast, axe A/AA), light and dark both work and follow the system, no sideways scroll or clipping from 320 to 1920 wide, no console errors or 404s, the Lighthouse budgets, offline where the app says it works offline, and the header, content and footer sharing one left and one right edge *within* each app (`scripts/header-align.e2e.mjs`, per page). A header light/dark button is not a floor.
 - **Sameness, the Game Night family only (`games/*`):** one container edge shared by every game, a title face per game over one reading face, the warm paper ground, Rubik and the 2px ink outline on buttons, and no resting shadow (`scripts/no-resting-shadow.test.mjs` and `.e2e.mjs`). Sites are exempt from these and may each have their own look.
 
 Checks that moved to sameness-only: the cross-app container comparison in `header-align.e2e.mjs` (the 32x32 logo check is gone with the logo), both no-resting-shadow guards, the smoke test's Rubik, paper-ground, ink-outline and resting-shadow findings, and the own-font and forbidden-root-var rules (a site may ship its own fonts; loading them from Google stays banned). Not yet split (still apply to sites): the shared site top bar and footer (`site-chrome.test.mjs`, the Sites rules in `design-standard-check.mjs`) and the foundation type scale for the sites in `scripts/sites-template.json`; loosening those is a follow-up.
@@ -66,7 +66,7 @@ The games use the sites' spacing contract (`packages/nk-design-system/css/tokens
 | `--f-section-gap` | `--section-gap` | 48px: between sections, and between the home screen's two columns |
 | `--f-card-gap` | `--card-gap` | 16px: between cards and groups in a column |
 | `--f-card-pad` | `--card-pad` | 16px inside a card or the hero, 24px from 740px |
-| `--f-tap` | `--tap` | 44px |
+| `--f-tap` | `--tap` | 48px |
 | `--f-bar-h` | `--bar-h` | the top bar (48 to 60px, following the screen) and its 2px rule |
 
 The 4px scale `--f-s1` to `--f-s7` matches `--s1` to `--s7`. Spacing is always one of these tokens. In a template game, a raw `margin`, `padding` or `gap` length fails the checker (`raw-spacing`).
@@ -289,7 +289,7 @@ One standard for every room game, drawn by `packages/rooms/public/rooms/views.js
 ## Accessibility floor
 
 - Text contrast at least 4.5:1 in light and dark.
-- Touch targets at least 44px.
+- Touch targets at least 48px (playing cards in a hand may be narrower).
 - Visible focus on every control; keyboard works for everything; a skip link.
 - Everything respects `prefers-reduced-motion`.
 - Works at 360px, a phone on its side, 768px and 1280px.

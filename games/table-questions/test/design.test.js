@@ -104,10 +104,10 @@ test('text contrast is at least 4.5:1 in light and dark; outlines 3:1', () => {
   }
 });
 
-test('44px taps, 52px primary, visible focus ring', () => {
+test('48px taps, 52px primary, visible focus ring', () => {
   const kit = read('public/family.css');
   assert.match(kit, /--f-btn-h:52px/);
-  assert.match(kit, /--f-btn-h-sm:44px/);
+  assert.match(kit, /--f-btn-h-sm:48px/);
   assert.match(css, /\.f-btn:focus-visible\{outline:3px solid var\(--f-ink\);outline-offset:3px\}/);
   assert.match(css, /\.field-input:focus-visible\{outline:3px solid var\(--f-ink\)/);
   assert.match(css, /\.opt:has\(input:focus-visible\)\{outline:3px solid var\(--f-ink\)/);
