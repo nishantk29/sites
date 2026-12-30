@@ -1458,7 +1458,7 @@
       "Night Light": "الإضاءة الليلية",
       "Dark theme": "المظهر الداكن",
       "Magnification": "التكبير",
-      "Magnification shortcut": "اختصار ميزة \"التكبير",
+      "Magnification shortcut": "اختصار ميزة \"التكبير\"",
       "Select to Speak": "سماع الاختيار",
       "Select to Speak shortcut": "اختصار خدمة \"سماع الاختيار\"",
       "Play": "Play",
@@ -1578,7 +1578,7 @@
       "Home screen": "الشاشة الرئيسية",
       "Media": "الوسائط",
       "Mute all sounds": "كتم كل الأصوات",
-      "Do not disturb": "وضع \"عدم الإزعاج",
+      "Do not disturb": "وضع \"عدم الإزعاج\"",
       "Add schedule": "إضافة جدول",
       "Calls and messages": "المكالمات والرسائل",
       "Add alarm": "إضافة منبه",
@@ -1641,7 +1641,7 @@
     },
     "google": {
       "Accessibility": "تسهيل الاستخدام",
-      "Do Not Disturb": "وضع \"عدم الإزعاج",
+      "Do Not Disturb": "وضع \"عدم الإزعاج\"",
       "Location": "الموقع الجغرافي"
     },
     "samsung": {
