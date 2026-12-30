@@ -188,7 +188,7 @@ function home() {
     <h1>${head(t('search.label'))}</h1>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
       <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
-      <p class="quiet">${prose(t('search.note'))}&nbsp;<a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p></div>
+      <p class="quiet">${prose(t('search.note'))}${t('privacy.title').length > 14 ? ' ' : '&nbsp;'}<a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p></div>
     ${innerWidth < 740 ? '' : '<div class="stage hero"></div>'}</div></div><div id="found" aria-live="polite">${walls()}</div>${lang === 'en' ? '' : `<div class="after">${translated('wrap')}</div>`}`;
   // The words on this phone are too small, and a finger makes them big: what the whole site is for, in one picture.
   // On a phone the first problems are worth more than the picture.
@@ -493,13 +493,25 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) film?
 const SHAPE = { my: closed, km: khmer, lo: lao, ka: (s) => s.replace(/-(?=[ა-ჰ])/g, '-\u2060') };
 const shaped = (w, code) => (SHAPE[code] ? JSON.parse(SHAPE[code](JSON.stringify(w))) : w);
 
+// The shared bar, its Settings screen and the footer are written in English: their words follow the page.
+const SHARED = { '.skip': 'nav.skip', '.nk-nav-btn__word': 'nav.menu', '.nk-nav__home span': 'nav.home', '.nk-nav .nk-feedback span': 'nav.feedback', '.nk-foot .nk-feedback': 'nav.feedback', '.nk-nav a[href="#about"] span': 'help.title', '.nk-nav a[href="#privacy"] span': 'privacy.title',
+  '.nk-nav .nk-family-link__label': 'nav.sites', '.nk-foot__credit-link:not(.nk-feedback)': 'nav.credits', '.nk-settings__row span': 'nav.settings', '.nk-prefs__bar strong': 'nav.settings', '.nk-prefs__back': 'step.back',
+  '[data-theme-choice=auto] span': 'prefs.auto', '[data-theme-choice=light] span': 'prefs.light', '[data-theme-choice=dark] span': 'prefs.dark',
+  '[data-text-choice=standard] span': 'prefs.standard', '[data-text-choice=large] span': 'prefs.large', '[data-text-choice=largest] span': 'prefs.largest' };
+function shared() {
+  for (const [where, key] of Object.entries(SHARED)) { const e = document.querySelector(where); if (e) { e.dataset.en ??= e.textContent; e.textContent = lang === 'en' && !where.includes('privacy') ? e.dataset.en : t(key); } }
+  // Each group's heading is also the name a screen reader says for the group.
+  for (const [choice, key] of [['theme', 'prefs.mode'], ['text', 'prefs.size']]) {
+    const g = document.querySelector(`[data-${choice}-choice]`)?.closest('[role=group]'); if (g) g.ariaLabel = g.querySelector('.nk-settings__label').textContent = t(key);
+  }
+  const prefs = document.querySelector('.nk-prefs'), nav = document.querySelector('.nk-nav'), sites = document.querySelector('.nk-nav .nk-family-link');
+  if (prefs) prefs.ariaLabel = t('nav.settings'); if (nav) nav.ariaLabel = t('nav.menu'); if (sites) sites.title = t('nav.sites');
+}
 async function speak(code) {
   lang = langs.some((l) => l.code === code) ? code : 'en';
   words = lang === 'en' ? english : shaped(await json(`lang/${lang}.json`).catch(() => ({})), lang);
   root.lang = lang; root.dir = L().dir;
-  // The shared bar is written in English: its own words follow the page.
-  const bar = { '.nk-nav-btn__word': 'nav.menu', '.nk-nav__home span': 'nav.home', '.nk-nav .nk-feedback span': 'nav.feedback', '.nk-foot .nk-feedback': 'nav.feedback', '.nk-prefs__back': 'step.back', '.nk-nav a[href="#about"] span': 'help.title', '.nk-nav a[href="#privacy"] span': 'privacy.title' };
-  for (const [where, key] of Object.entries(bar)) { const e = document.querySelector(where); if (e) { e.dataset.en ??= e.textContent; e.textContent = lang === 'en' && !where.includes('privacy') ? e.dataset.en : t(key); } }
+  shared();
   // The feedback form is on another address, so the link says which language to show it in.
   document.querySelectorAll('a.nk-feedback').forEach((a) => { a.href = `${a.href.split('?')[0]}?lang=${lang}`; });
   const menu = document.querySelector('.nk-nav-btn'), about = document.querySelector('.nk-nav a[href="#about"]');
