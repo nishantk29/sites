@@ -137,7 +137,7 @@ body .nk-foot .nk-foot__credit-link { color: #cbb59c; }
 .theatre .lesson__try .nk-btn, .theatre .lesson__end .nk-btn { font-size: 0.9375rem; color: #ffd27c; padding-inline: 0; text-align: left; justify-content: flex-start; }
 .theatre .lesson__try .nk-btn { flex: 1 1 0; min-width: 0; height: auto; min-height: 52px; padding-inline: var(--s2); white-space: normal; line-height: 1.2; }
 .theatre .lesson__try .nk-btn[aria-pressed="true"] { background: var(--gold); color: #07050a; text-decoration: none; padding-inline: var(--s3); }
-.lesson__more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 0.9375rem; color: #e8d5bb; text-decoration: underline; text-underline-offset: 4px; width: max-content; }
+.lesson__more summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; font-size: 0.9375rem; color: #e8d5bb; text-decoration: underline; text-underline-offset: 4px; width: max-content; }
 .theatre .chapter #text { min-height: 0; font-size: 1.0625rem; }
 
 /* A laptop, or a phone on its side: the picture on the left, pinned and as tall as the screen; the panel in a column on the right.

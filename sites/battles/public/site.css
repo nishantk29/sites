@@ -134,7 +134,7 @@ th, td { text-align: left; padding: var(--s2); border-bottom: 1px solid var(--ru
 .line li { display: grid; grid-template-columns: 5.5em 1fr; gap: 0 var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
 .line__year { grid-row: span 2; font-family: var(--battle-font, Alegreya, serif); }
 .line__name, .line li a { font-size: 1.25rem; }
-.line li a { color: var(--link); min-height: 44px; display: inline-flex; align-items: center; }
+.line li a { color: var(--link); min-height: 48px; display: inline-flex; align-items: center; }
 .line__place { color: var(--ink-3); }
 /* The kind of picture drops to its own line whole, rather than splitting in the middle of a word. */
 .line__art { display: inline-block; }
