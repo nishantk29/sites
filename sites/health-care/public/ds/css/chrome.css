@@ -104,6 +104,8 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-settings .nk-settings__choice{justify-content:space-between;border-bottom:var(--line) solid color-mix(in srgb,var(--ink) 20%,var(--bg));border-radius:0;font-weight:var(--nk-w-regular)}
 .nk-settings .nk-settings__choice[aria-pressed="true"]{font-weight:var(--nk-w-bold)}
 .nk-settings__choice[aria-pressed="true"]::after{content:"\2713"}
+.nk-settings > .nk-settings__choice{justify-content:flex-start;gap:var(--s3);padding-inline-start:calc(var(--s5) + var(--s5));border:0;border-radius:var(--r-control);font-weight:var(--nk-w-bold)}
+.nk-settings > [aria-pressed="true"]::after{margin-inline-start:auto}
 .nk-settings button:hover{background:color-mix(in srgb, var(--ink) 7%, var(--bg))}
 .nk-settings button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 .nk-settings__label{display:block;padding:var(--s5) var(--s3) var(--s2);font-size:var(--nk-fs-small);font-weight:var(--nk-w-bold)}

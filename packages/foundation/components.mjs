@@ -156,6 +156,8 @@ const TEMPLATE = `
 .$psettings .$psettings__choice{justify-content:space-between;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg);border-radius:0;font-weight:$w-regular}
 .$psettings .$psettings__choice[aria-pressed="true"]{font-weight:$w-bold}
 .$psettings__choice[aria-pressed="true"]::after{content:"\\2713"}
+.$psettings > .$psettings__choice{justify-content:flex-start;gap:$s3;padding-inline-start:calc($s5 + $s5);border:0;border-radius:$radius;font-weight:$w-bold}
+.$psettings > [aria-pressed="true"]::after{margin-inline-start:auto}
 .$psettings button:hover{background:$wash}
 .$psettings button:focus-visible{outline:3px solid $ink;outline-offset:-3px}
 .$psettings__label{display:block;padding:$s5 $s3 $s2;font-size:$fs-small;font-weight:$w-bold}

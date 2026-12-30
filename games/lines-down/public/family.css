@@ -528,6 +528,8 @@
 .f-settings .f-settings__choice{justify-content:space-between;border-bottom:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg));border-radius:0;font-weight:var(--f-w-regular)}
 .f-settings .f-settings__choice[aria-pressed="true"]{font-weight:var(--f-w-bold)}
 .f-settings__choice[aria-pressed="true"]::after{content:"\2713"}
+.f-settings > .f-settings__choice{justify-content:flex-start;gap:var(--f-s3);padding-inline-start:calc(var(--f-s5) + var(--f-s5));border:0;border-radius:var(--f-r-inset);font-weight:var(--f-w-bold)}
+.f-settings > [aria-pressed="true"]::after{margin-inline-start:auto}
 .f-settings button:hover{background:var(--f-wash)}
 .f-settings button:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
 .f-settings__label{display:block;padding:var(--f-s5) var(--f-s3) var(--f-s2);font-size:var(--f-fs-small);font-weight:var(--f-w-bold)}

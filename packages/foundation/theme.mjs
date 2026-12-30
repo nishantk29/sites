@@ -75,5 +75,7 @@ export const themeSettings = (p) => `<div class="${p}settings" data-theme-settin
   + `<div class="${p}prefs" id="${p}prefs" popover role="dialog" aria-label="Settings"><div class="${p}prefs__bar"><button type="button" class="${p}prefs__back" popovertarget="${p}prefs" popovertargetaction="hide">Back</button><strong>Settings</strong></div><div class="${p}prefs__list">`
   + choices(p, 'Light or dark', 'theme', [['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']])
   + choices(p, 'Text size', 'text', [['standard', 'Standard'], ['large', 'Large'], ['largest', 'Largest']])
+  + `</div></div>`
+  // In the menu itself, under Settings: two taps to switch, from any page.
   + `<button type="button" class="${p}settings__choice" data-simple-switch aria-pressed="false"><span>Simple mode</span></button>`
-  + `</div></div></div>`;
+  + `</div>`;
