@@ -43,7 +43,7 @@ export const icon = (name, x, y, size, color = 'currentColor') => `<svg x="${x}"
 // Arabic, Hebrew, Burmese, Khmer and the Indian scripts go in as ordinary page text: Safari's engine sets SVG text letter by letter and jumbles
 // them (Kannada worst of all).
 export const joined = (s) => /[\u0590-\u06ff\u0900-\u0dff\u0e80-\u0eff\u1000-\u109f\u1780-\u17ff]/.test(s);
-export const wide = (s) => [...s].reduce((n, c) => n + (c > '\u2e7f' ? 1 : (c >= '\u10d0' && c <= '\u10ff') || (c >= '\u0531' && c <= '\u0587') ? 0.66 : 0.56), 0); // about how many letters' height a word takes across
+export const wide = (s) => [...s].reduce((n, c) => n + (c > '\u2e7f' ? 1 : (c >= '\u10d0' && c <= '\u10ff') || (c >= '\u0531' && c <= '\u0587') ? 0.66 : (c >= '\u0b80' && c <= '\u0bff') || (c >= '\u0d00' && c <= '\u0d7f') ? 0.72 : 0.56), 0); // about how many letters' height a word takes across
 const lines = (s, max) => { // cut into two or three lines, as even as the words allow
   const n = Math.min(3, Math.ceil((wide(s) * 13) / max));
   for (let room = wide(s) / n; ; room += 0.5) {
@@ -64,7 +64,9 @@ export const text = (s, x, y, size, { weight = 600, fill = 'var(--si)', anchor =
   }
   if (rtl || joined(s)) {
     const w = max || 220, left = anchor === 'middle' ? x - w / 2 : rtl ? x - w : x;
-    return `<foreignObject x="${left}" y="${y - z * 1.25}" width="${w}" height="${z * 1.9}"><div xmlns="http://www.w3.org/1999/xhtml" dir="${rtl || /[\u0590-\u06ff]/.test(s) ? 'rtl' : 'ltr'}" style="font-size:${z.toFixed(1)}px;line-height:1.8;font-weight:${weight};color:${fill};${halo ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}white-space:nowrap;text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;
+    const rows = max && s.includes(' ') ? Math.min(3, Math.ceil((wide(s) * 13) / max)) : 1, z2 = rows > 1 ? Math.min(15, size) : z; // too long even at the smallest size: more lines
+    const [top, high, set] = rows > 1 ? [y - size * 0.35 - (rows * z2 * 1.35) / 2, rows * z2 * 1.35 + 4, 'line-height:1.35;white-space:normal;text-wrap:pretty;'] : [y - z * 1.25, z * 1.9, 'line-height:1.8;white-space:nowrap;'];
+    return `<foreignObject x="${left}" y="${top}" width="${w}" height="${high}"><div xmlns="http://www.w3.org/1999/xhtml" dir="${rtl || /[\u0590-\u06ff]/.test(s) ? 'rtl' : 'ltr'}" style="font-size:${z2.toFixed(1)}px;${set}font-weight:${weight};color:${fill};${halo ? 'text-shadow:0 0 4px #1c2440,0 0 2px #1c2440;' : ''}text-align:${anchor === 'middle' ? 'center' : rtl ? 'right' : 'left'}">${esc(s)}</div></foreignObject>`;
   }
   return `<text x="${x}" y="${y}" font-size="${z.toFixed(1)}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(s)}</text>`;
 };

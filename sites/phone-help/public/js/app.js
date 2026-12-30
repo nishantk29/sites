@@ -42,9 +42,11 @@ const t = (key, vars = {}) => (words[key] ?? english[key] ?? key).replace(/\{(\w
 const told1 = (s, then) => t(then ? 'do.then' : s.say, { w: s.w?.[kind] || s.w });
 const wordsOn = (fix) => [...new Set(['Settings', ...(FIXES[fix]?.[kind] ? stepsFor(fix, kind, country) : []).flatMap((s) => [...told1(s).matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]))])];
 const BURMESE = /[\u1000-\u109f]/, kept = (s) => (BURMESE.test(s) ? burmese(s) : s);
+// In these languages many phones are kept in English, so the English name always stands beside the local one.
+const BOTH = ['hi', 'ar', 'bn', 'gu', 'ml', 'ta', 'ur', 'fil', 'kn', 'te', 'mr', 'pa', 'or', 'as', 'ne', 'si'];
 function glass(fix) {
   const own = words._phone ? { ...words._phone.all, ...words._phone[kind] } : LABELS[kind]?.[lang], ok = own && wordsOn(fix).every((w) => own[w]);
-  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: kept(t('end.good')), doubt: (w) => ok && own[w] !== w && !!words._phone?.unsure?.[kind]?.includes(w), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
+  return { os: kind, rtl: !!ok && L().dir === 'rtl', uiRtl: L().dir === 'rtl', say: (w) => (w === '{lang}' ? L().name : (ok && own[w]) || w), sample: kept(t('end.good')), doubt: (w) => ok && own[w] !== w && (BOTH.includes(lang) || !!words._phone?.unsure?.[kind]?.includes(w)), prompt: words[`${fix}.ask`] || english[`${fix}.ask`] || '', big: ['ml', 'ta'].includes(lang) ? 26 : 32 };
 }
 // Where a line may break in languages without spaces, and no number split in two.
 const tie = (html) => (/[\u3040-\u9fff]/.test(html) ? html.split(/(\[\[.+?\]\]|&\w+;)/).map((x, i) => (i % 2 ? x : phrases(x, lang) + (/[\p{L}\p{N}、。]$/u.test(x) ? '\u200b' : ''))).join('') : /[\u0e01-\u0e5b]/.test(html) ? thai(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : BURMESE.test(html) ? kept(html.replace(/(\d) (?=\S)/g, '$1\u00a0')) : html.replace(/(\d) (?=\d)/g, '$1\u00a0')); // Chinese and Japanese have no spaces: phrases.js. Thai has them only between phrases, and the browser knows its words; Burmese the same, but there the browser needs help
@@ -166,7 +168,7 @@ function cut(id) {
   main.innerHTML = `<div class="answer"><div class="top topic"><div class="wrap"><h1>${head(name)}</h1></div></div>
     <div class="trail one wrap"><div class="words now"><p class="say">${rich(how, g)}</p><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 26)}</button>${note ? `<p class="quiet">${rich(note, g)}</p>` : ''}${turnon ? `<a class="link" href="#${turnon}">${esc(t('cuts.how'))}</a>` : ''}</div><div class="stage"></div></div>
     <div class="bar"><div class="wrap moves"><button class="big plain" type="button" data-back>${PREV}${esc(t('step.back'))}</button><button class="big" type="button" data-go="cut-${next}">${esc(t('cuts.next'))}${NEXT}</button></div></div></div>`;
-  const stage = main.querySelector('.stage'), b = document.createElement('button'); b.type = 'button'; b.className = 'film act';
+  const stage = main.querySelector('.stage'), b = document.createElement('button'); b.type = 'button'; b.className = `film act${g.rtl ? ' left' : ''}`;
   const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
   main.querySelector('[data-back]').addEventListener('click', () => { if (visited.length > 1) history.back(); else location.replace('#shortcuts'); });
   main.querySelector('.hear').addEventListener('click', (e) => hear(e.currentTarget, [name, how, note].filter(Boolean).map((s) => spoken(s, g)).join('. ').replace(/([.?!।])\. /g, '$1 ')));
@@ -357,7 +359,7 @@ function fix(id, n) {
   if (n > 1) { const land = () => main.contains(box) && rows[n - 1].scrollIntoView(); land(); document.fonts.ready.then(() => requestAnimationFrame(land)); }
 }
 function roll(stage, step, look, g, end = false) {
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'film act';
+  const b = document.createElement('button'); b.type = 'button'; b.className = `film act${g.rtl ? ' left' : ''}`;
   const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
   film = play(stage, step, look, g, { still: still.matches || end, onstate: face });
   if (end) { film.seek(film.dur); return; }
@@ -439,11 +441,12 @@ function lands() {
   sheet.addEventListener('toggle', (e) => { if (e.newState === 'closed') { find.value = ''; only(); } });
   sheet.addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); sheet.hidePopover(); settle(a.dataset.country); });
 }
+const day = (on, month) => new Date(`${on}T12:00`).toLocaleDateString(L().code, { day: 'numeric', month, year: 'numeric' });
 function about() {
   const who = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android', gemini: 'Gemini', yahoo: 'Yahoo', uk: 'NCSC (UK)', sg: 'CSA (Singapore)' };
-  const one = (id) => `<div class="group"><h3>${esc(t(`${id}.name`))}</h3><ul class="checked">${Object.entries(FIXES[id].checked).map(([k, c]) => `<li>${k === 'official' ? '' : `<strong><bdi>${esc(who[k] || t(`place.${k}`))}</bdi></strong>`}${c.version ? ` <bdi>${esc(c.version)}</bdi>` : ''} ${c.urls.map((u) => `<a href="${esc(u)}" rel="noopener"><bdi>${esc(new URL(u).hostname.replace(/^www\./, ''))}</bdi></a>`).join(' &nbsp; ')}</li>`).join('')}</ul></div>`;
+  const one = (id) => `<div class="group"><h3>${esc(t(`${id}.name`))}</h3><ul class="checked">${Object.entries(FIXES[id].checked).map(([k, c]) => `<li>${k === 'official' ? '' : `<strong><bdi>${esc(who[k] || t(`place.${k}`))}</bdi></strong>`}${c.version ? ` <bdi>${esc(c.version)}</bdi>` : ''} ${c.urls.map((u) => `<a href="${esc(u)}" rel="noopener"><bdi>${esc(new URL(u).hostname.replace(/^www\./, ''))}</bdi></a>`).join(' &nbsp; ')}<small>${esc(day(c.on, 'short'))}</small></li>`).join('')}</ul></div>`;
   const src = Object.entries(GROUPS).map(([g, ids]) => `<details class="sources"><summary>${esc(t(`group.${g}`))}</summary>${ids.filter((id) => FIXES[id]).map(one).join('')}</details>`);
-  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${head(t('help.title'))}</h1><p>${prose(t('help.free'))}</p><p>${prose(t('help.checked', { date: new Date('2026-12-25T12:00').toLocaleDateString(L().code, { day: 'numeric', month: 'long', year: 'numeric' }) }))}</p>${translated()}${src.join('')}</div>`;
+  main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${head(t('help.title'))}</h1><p>${prose(t('help.free'))}</p><p>${prose(t('help.checked', { date: day('2026-12-25', 'long') }))}</p>${translated()}${src.join('')}</div>`;
 }
 
 function privacy() { main.innerHTML = `<div class="read column wrap nk-textpage"><h1>${head(t('privacy.title'))}</h1><p>${prose(t('search.note'))}</p><p>${prose(t('privacy.text'))}</p>${translated()}</div>`; }
