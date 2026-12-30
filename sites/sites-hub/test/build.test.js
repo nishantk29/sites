@@ -167,3 +167,7 @@ test('the stage floor is as long as the row of sites, so the last ones keep thei
   assert.match(scene, /PlaneGeometry\(GAP \* \(sections\.length \+ 4\), 30\)/);
   assert.match(scene, /floor\.position\.x = GAP \* \(sections\.length - 1\) \/ 2/);
 });
+
+test('a list taller than the screen can be scrolled to its end: the first screen is a snap point at its bottom too', () => {
+  assert.match(fs.readFileSync('public/site.css', 'utf8'), /\.home \.intro\{[^}]*scroll-snap-align:end/);
+});
