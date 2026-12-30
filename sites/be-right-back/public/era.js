@@ -72,8 +72,6 @@ function paintWall() {
 const nameOf = () => `${year} ${os === 'mac' ? 'Mac' : 'Windows'}`;
 function chooser() {
   document.body.className = `y${year} ${os}`;
-  $('#years').replaceChildren(...YEARS.map((y) => el('button', { type: 'button', 'aria-pressed': String(y === year), onclick: () => { year = y; chooser(); } }, String(y))));
-  $('#systems').replaceChildren(...[['win', 'Windows'], ['mac', 'Mac']].map(([id, label]) => el('button', { type: 'button', 'aria-pressed': String(id === os), onclick: () => { os = id; chooser(); } }, label)));
   $('.hello').textContent = year === 2004 && os === 'win' ? 'welcome' : String(year);
   $('.band.foot').textContent = `Family ${os === 'mac' ? 'Mac' : 'computer'} · ${COMPUTERS[year].foot}`;
   $('#login small').textContent = 'Tap to log on';
@@ -109,17 +107,16 @@ function switchOn() {
   machine[os]?.desktop?.();
 }
 
-// One way back to the time machine, in the taskbar and in the Mac menu bar.
-function travel(id) {
-  return el('button', { type: 'button', className: 'travel', id, onclick: shutDown }, '');
+// Logging off goes back to the log-on screen, where the questions can be answered again.
+function leave(id) {
+  return el('button', { type: 'button', className: 'travel', id, onclick: shutDown }, 'Log off');
 }
-$('#tray').prepend(travel('travel'));
-$('#macbar').append(el('span', { className: 'right' }, travel('mactravel'), mute2(), el('time', { id: 'macclock' })));
+$('#tray').prepend(leave('travel'));
+$('#macbar').append(el('span', { className: 'right' }, leave('mactravel'), mute2(), el('time', { id: 'macclock' })));
 function mute2() {
   return el('button', { type: 'button', className: 'mmute', 'aria-label': 'Mute sound', onclick: () => $('#mute').click() }, '🔊');
 }
 $('#mute').addEventListener('click', () => { $('.mmute').textContent = muted ? '🔇' : '🔊'; });
-const relabel = () => document.querySelectorAll('.travel').forEach((b) => { b.textContent = `${year} ▾`; b.setAttribute('aria-label', `${nameOf()}. Change year or computer`); });
 
 avatar($('#face'), 'me');
 $('#login').addEventListener('click', async () => {
@@ -131,13 +128,18 @@ $('#login').addEventListener('click', async () => {
   await wait(calm ? 100 : 900);
   document.body.classList.remove('busy');
   if (mine !== epoch) return;
-  relabel();
   switchOn();
 });
 let resize = 0;
 addEventListener('resize', () => { clearTimeout(resize); resize = setTimeout(() => { if (!$('#desk').hidden) paintWall(); }, 200); });
-// A link can open straight on one computer, for example #2009-mac.
-const [hashYear, hashOs] = location.hash.slice(1).split('-');
-if (COMPUTERS[hashYear]) year = +hashYear;
-if (hashOs === 'mac') os = 'mac';
-chooser();
+$('#redo').addEventListener('click', () => { click(); quiz(); });
+// A link can open straight on one computer (#2009-mac), and a visitor who has answered before goes back to theirs.
+let kept = '';
+try { kept = localStorage.getItem('brb-computer') || ''; } catch { /* no storage: ask */ }
+const [wantYear, wantOs] = (location.hash.slice(1) || kept).split('-');
+if (COMPUTERS[wantYear]) {
+  year = +wantYear;
+  if (wantOs === 'mac') os = 'mac';
+  $('#welcome').hidden = false;
+  chooser();
+} else quiz();

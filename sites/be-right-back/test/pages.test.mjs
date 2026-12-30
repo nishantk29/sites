@@ -39,3 +39,11 @@ test('pictures painted in the page are allowed by the security policy', () => {
   const imgSrc = /img-src ([^;]*)/.exec(readFileSync(new URL('_headers', dir), 'utf8'))[1];
   if (paints) assert.ok(imgSrc.split(' ').includes('data:'), `img-src ${imgSrc}`);
 });
+
+// The owner asked for questions, not a picker: no answer may name the year it stands for.
+test('the questions never name a year', () => {
+  const words = [...read('opening.js').matchAll(/\['([^'\n]+)', (?:20\d\d|'(?:win|mac)')\]/g)].map((m) => m[1]);
+  assert.equal(words.length, 14);
+  for (const label of words) assert.doesNotMatch(label, /20\d\d|Windows|\bMac\b/, label);
+  assert.doesNotMatch(read('index.html'), /id="years"|id="systems"/);
+});

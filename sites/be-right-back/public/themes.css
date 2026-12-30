@@ -1,7 +1,4 @@
 /* The time machine: pick a year and a system on the log-on screen. */
-#years, #systems { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
-#years button, #systems button { min-height: 44px; min-width: 66px; padding: 0 12px; border: 1px solid rgba(255,255,255,.6); border-radius: 8px; background: rgba(0,0,0,.18); color: #fff; font-size: 1rem; }
-#years button[aria-pressed="true"], #systems button[aria-pressed="true"] { background: #fff; color: #10234f; font-weight: 700; }
 .travel { border: 0; background: none; color: inherit; min-height: 40px; padding: 0 6px; font-weight: 700; white-space: nowrap; }
 #macbar, #dock { display: none; }
 .scroll { flex: 1; margin: 0 2px; }
@@ -178,7 +175,7 @@ body.y2019 .toast, body.y2019 .toast.tip { background: #2d2d30; color: #fff; bor
   .bubbles, .log, .fb article, .help p, .hm p, .gm p, .ok p, .songs li { font-size: 1rem; }
   .status, .toolbar, #icons button { font-size: 0.75rem; }
   .help h3 { font-size: 1rem; }
-  .btn, .seeds .btn, .keys button, .list button, .link, .tab, .mail, #years button, #systems button, .chat .tools button, .pad button, .songs a, .share a, .swatches button { min-height: 48px; }
+  .btn, .seeds .btn, .keys button, .list button, .link, .tab, .mail, .chat .tools button, .pad button, .songs a, .share a, .swatches button { min-height: 48px; }
   .share a { display: flex; align-items: center; }
   .link, .btn { min-width: 48px; }
   .plot { min-height: 48px; }
