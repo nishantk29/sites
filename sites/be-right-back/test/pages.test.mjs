@@ -31,3 +31,19 @@ test('each of the eight computers has its own log-on tune', () => {
   assert.equal(tunes.length, 8);
   assert.equal(new Set(tunes.map((t) => t[2])).size, 8);
 });
+
+// The computers paint some pictures on a canvas and use them as backgrounds; the policy has to let them show.
+test('pictures painted in the page are allowed by the security policy', () => {
+  const dir = new URL('../public/', import.meta.url);
+  const paints = readdirSync(dir).filter((f) => f.endsWith('.js')).some((f) => readFileSync(new URL(f, dir), 'utf8').includes('toDataURL'));
+  const imgSrc = /img-src ([^;]*)/.exec(readFileSync(new URL('_headers', dir), 'utf8'))[1];
+  if (paints) assert.ok(imgSrc.split(' ').includes('data:'), `img-src ${imgSrc}`);
+});
+
+// The owner asked for questions, not a picker: no answer may name the year it stands for.
+test('the questions never name a year', () => {
+  const words = [...read('opening.js').matchAll(/\['([^'\n]+)', (?:20\d\d|'(?:win|mac)')\]/g)].map((m) => m[1]);
+  assert.equal(words.length, 14);
+  for (const label of words) assert.doesNotMatch(label, /20\d\d|Windows|\bMac\b/, label);
+  assert.doesNotMatch(read('index.html'), /id="years"|id="systems"/);
+});

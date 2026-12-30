@@ -90,14 +90,14 @@ test('buttons: only the three family looks', () => {
   assert.doesNotMatch(src, /\bf-btn--(ghost|link|pill|text|tertiary)\b/);
 });
 
-test('touch targets: buttons, inputs, selects, summaries and vote rows are at least 44px', () => {
+test('touch targets: buttons, inputs, selects, summaries and vote rows are at least 48px', () => {
   assert.match(CSS, /input,select,textarea\{min-height:52px/);
   assert.match(CSS, /select\{min-height:52px/);
   assert.match(CSS, /\.tools summary\{min-height:var\(--f-tap\)/);
   assert.match(CSS, /\.vote\{[^}]*min-height:3\.5rem/);
   assert.match(CSS, /\.shape\{[^}]*min-height:var\(--f-btn-h\)/);
-  assert.match(read('family.css'), /--f-tap:44px/);
-  assert.match(read('family.css'), /--f-btn-h-sm:44px/);
+  assert.match(read('family.css'), /--f-tap:48px/);
+  assert.match(read('family.css'), /--f-btn-h-sm:48px/);
 });
 
 test('drawing is touch first and every sticker can be placed from the keyboard', () => {

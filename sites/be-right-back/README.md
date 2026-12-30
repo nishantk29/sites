@@ -2,10 +2,11 @@
 
 A time capsule you can use, at berightback.hatethespurs.com: one family computer in 2004, 2009, 2014 and 2019, on Windows or Mac.
 
-Plain HTML, CSS and JavaScript in `public/`, with no build step and no Worker. `public/index.html#2009-mac` opens straight on one computer.
+Plain HTML, CSS and JavaScript in `public/`, with no build step and no Worker. A visitor’s answers are kept in their own browser, so they go straight back to their computer. `public/index.html#2009-mac` opens straight on one computer.
 
 | File | What is in it |
 | --- | --- |
+| `opening.js` | The four questions that choose a year and a system, and the jump back |
 | `era.js` | The years, the log-on screen, switching between computers |
 | `desk.js` | Windows, sounds (each computer has its own log-on tune), 2004 programs |
 | `apps.js` | More of 2004 |

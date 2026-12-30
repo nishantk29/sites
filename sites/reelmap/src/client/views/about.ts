@@ -30,7 +30,7 @@ const tips = () =>
       h('li', null, 'After you switch your VPN, fully close the streaming app and open it again. It only checks your country when it starts.'),
       h('li', null, 'Some services block VPNs or forbid them in their terms. Read the terms of the services you use.'),
       h('li', null, 'A web page has no way to switch your VPN, so you do that step yourself. On an iPhone, iPad or Mac you can set up a shortcut that does it in one tap.'),
-      h('li', null, 'Your services and VPN are saved in this browser. Change them in ', h('a', { href: '/settings' }, 'Settings'), '.'),
+      h('li', null, 'Your services and VPN are saved in this browser. Change them in ', h('a', { href: '/settings' }, 'My services and VPN'), '.'),
     ),
   );
 

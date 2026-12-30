@@ -105,13 +105,11 @@ test('chrome rule: only the shared top bar and footer, byte for byte', () => {
   for (const el of [gh, gf, sh, sf, games.header({ name: 'Hub', family: false }), sites.header({ name: 'Hub', help: { href: '/help/' }, family: 'none' }), games.footer({ note: 'Icons by Lucide.' })]) {
     assert.equal(isSharedChrome(el), true, el.slice(0, 80));
   }
-  // the settings link in place of the inline Settings row is accepted by name (Reelmap), and for no other app
-  const withSettings = sites.header({ name: 'Reelmap', help: { href: '/about', label: 'How it works and FAQ' }, settings: { href: '/settings', label: 'Settings' } });
-  assert.equal(isSharedChrome(withSettings, 'sites/reelmap'), true);
-  assert.equal(isSharedChrome(withSettings, 'sites/battles'), false);
-  assert.equal(isSharedChrome(withSettings), false);
-  assert.equal(chromeMarkup('index.html', `<body>${withSettings}</body>`, 'sites/reelmap'), 0);
-  assert.equal(chromeMarkup('index.html', `<body>${withSettings}</body>`, 'sites/battles'), 1);
+  // a settings link in place of the Settings row is nobody's to use
+  const own = sh.replace(/<div class="nk-settings"[\s\S]*?(?=<a class="nk-top__icon-link")/, '<a class="nk-top__icon-link nk-top__settings" href="/settings">Settings</a>');
+  assert.notEqual(own, sh);
+  assert.equal(isSharedChrome(own, 'sites/reelmap'), false);
+  assert.equal(chromeMarkup('index.html', `<body>${own}</body>`, 'sites/reelmap'), 1);
   assert.equal(isSharedChrome(gh.replace('Game Night</span>', 'All games</span>')), false);
   assert.equal(isSharedChrome('<header class="bar"><a href="/">All games</a></header>'), false);
   assert.equal(chromeMarkup('index.html', `<body>${gh}<main></main>${gf}</body>`), 0);
@@ -151,7 +149,7 @@ test('the top bar reads the same on games and sites: house icon and a visible fa
   assert.match(CHROME, /\.nk-top__brand \{[^}]*font-size: var\(--nk-fs-body\); font-weight: var\(--nk-w-bold\)/);
 });
 
-test('the footer is one compact row on both families: no vertical padding (the two 44px links are the height), Credits and Made by, an optional 15px note', () => {
+test('the footer is one compact row on both families: no vertical padding (the two 48px links are the height), Credits and Made by, an optional 15px note', () => {
   assert.match(KIT, /\.f-footer--game\{display:block;padding:0 env\(safe-area-inset-right\) env\(safe-area-inset-bottom\)/);
   assert.match(CHROME, /\.nk-foot \{ border-top: var\(--line\) solid var\(--ink\); padding: 0 0 env\(safe-area-inset-bottom\)/);
   assert.match(KIT, /\.f-footer-note\{flex:1 0 100%;margin:0;font-size:var\(--f-fs-small\)/);

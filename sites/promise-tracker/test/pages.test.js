@@ -27,7 +27,7 @@ const byHand = shown.items.find((i) => i.basis === 'hand' && i.status === 'stall
 const promises = shown.items.filter((i) => i.section !== 'action');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
-const PAGES = ['/', '/zohran-mamdani/', `/zohran-mamdani/${first.id}/`, `/zohran-mamdani/${byHand.id}/`, '/zohran-mamdani/end-tax-lien-sale/', '/methodology/', '/settings/', '/credits/'];
+const PAGES = ['/', '/zohran-mamdani/', `/zohran-mamdani/${first.id}/`, `/zohran-mamdani/${byHand.id}/`, '/zohran-mamdani/end-tax-lien-sale/', '/methodology/', '/credits/'];
 
 describe('what is shown (owner decision 2026-12-21)', () => {
   it('shows a person only with a shown item: the current mayor, not the seven on file; past mayors were dropped', () => {
@@ -248,16 +248,17 @@ describe('pages', () => {
   it('old addresses still land: the score page and /help go to how items are checked', async () => {
     expect((await get('/about-the-score/')).location).toMatch(/\/methodology\/#score$/);
     expect((await get('/help')).location).toMatch(/\/methodology\/$/);
-    expect((await get('/settings')).location).toMatch(/\/settings\/$/);
+    for (const old of ['/settings']) expect((await get(old)).location, old).toMatch(/\.[a-z]+\/$/);
     expect((await get('/zohran-mamdani')).location).toMatch(/\/zohran-mamdani\/$/);
   });
 
-  it('the header has no light or dark button; the choice is on Settings, with Automatic first', async () => {
-    for (const path of PAGES) expect((await get(path)).html, path).not.toMatch(/<button[^>]*data-theme-toggle/);
-    const { html } = await get('/settings/');
-    expect([...html.matchAll(/name="appearance" value="(\w+)"/g)].map((m) => m[1])).toEqual(['auto', 'light', 'dark']);
-    expect(html).toMatch(/value="auto" checked/);
-    for (const path of PAGES) expect((await get(path)).html, path).toContain('href="/settings/"');
+  it('the header has no light or dark button; Settings is the shared screen in the menu', async () => {
+    for (const path of PAGES) {
+      const { html } = await get(path);
+      expect(html, path).not.toMatch(/<button[^>]*data-theme-toggle/);
+      expect(html, path).toContain('data-theme-settings');
+      expect(html, path).not.toContain('href="/settings');
+    }
   });
 
   it('loads this site’s own type and no third-party font or script host', async () => {

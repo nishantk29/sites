@@ -190,18 +190,17 @@ test('the menu opens How Reelmap works and Settings', async ({ page }) => {
   await expect(page.locator('.nk-top').getByRole('button')).toHaveCount(1);
   await expect(page.locator('.nk-top .nk-top__in > a')).toHaveCount(1);
   await openMenu(page);
-  await expect(page.locator('.nk-nav a')).toHaveText(['Home', 'All sites', 'Settings', 'Help']);
+  await expect(page.locator('.nk-nav a')).toHaveText(['Home', 'All sites', 'Help']);
+  await expect(page.locator('.nk-nav').getByRole('button', { name: 'Settings' })).toBeVisible();
   await page.locator('.nk-nav a[href="/about"]').click();
   await expect(page).toHaveURL(/\/about$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('How Reelmap works');
   await expect(page.getByRole('heading', { level: 2, name: 'Three steps' })).toBeVisible();
   await expect(page.locator('.nk-nav a[href="/about"]')).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('link', { name: 'Search for a show' })).toHaveAttribute('href', '/');
-  await openMenu(page);
-  await page.locator('.nk-nav a[href="/settings"]').click();
+  await page.locator('.nk-foot a[href="/settings"]').click();
   await expect(page).toHaveURL(/\/settings$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings');
-  await expect(page.locator('.nk-nav a[href="/settings"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('My services and VPN');
   await expect(page.locator('.nk-nav a[href="/about"]')).not.toHaveAttribute('aria-current', 'page');
 });
 
@@ -261,7 +260,7 @@ test('on a phone no choice sits alone beside a hole, and frames and fields end w
     const last = [...set.children].at(-1)!.getBoundingClientRect(), box = set.getBoundingClientRect();
     return Math.round(box.right - last.right);
   }));
-  expect(rights).toEqual([0, 0]);
+  expect(rights).toEqual([0]);
   await page.goto('/');
   await page.locator('.cards .poster').first().waitFor();
   const gap = await page.evaluate(() => {
@@ -478,7 +477,7 @@ test.describe('settings', () => {
   const GROUND = { light: 'rgb(219, 234, 234)', dark: 'rgb(13, 37, 41)' } as const;
   const ground = (page: Page) => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
 
-  test('no header switch: the page follows the device until you choose on Settings', async ({ page }) => {
+  test('no header switch: the page follows the device until you choose in Settings', async ({ page }) => {
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto('/');
@@ -490,33 +489,28 @@ test.describe('settings', () => {
     }
   });
 
-  test('Appearance: Dark and Light stick across pages and reloads; Automatic hands back to the device', async ({ page }) => {
+  test('Settings in the menu: Dark and Light stick across pages and reloads; Automatic hands back to the device', async ({ page }) => {
     await page.emulateMedia({ colorScheme: 'light' });
-    await page.goto('/settings');
-    const options = page.getByTestId('theme-options');
-    await expect(options.getByRole('radio', { name: /Automatic/ })).toBeChecked();
-    await options.getByRole('radio', { name: 'Dark' }).check({ force: true });
-    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-    expect(await ground(page)).toBe(GROUND.dark);
-    expect(await page.evaluate(() => document.cookie)).toContain('theme=dark');
+    const pick = async (name: string) => {
+      await openMenu(page);
+      await page.locator('[data-theme-settings] > button').click();
+      await page.locator(`[data-theme-choice="${name.toLowerCase().replace('automatic', 'auto')}"]`).click();
+      await page.locator('.nk-prefs__back').click();
+      await page.keyboard.press('Escape'); // and the menu
+      await expect(page.locator('.nk-nav')).toBeHidden();
+    };
     await page.goto('/');
+    await pick('Dark');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     expect(await ground(page)).toBe(GROUND.dark);
-
-    await page.emulateMedia({ colorScheme: 'dark' });
-    await page.goto('/settings');
-    await expect(options.getByRole('radio', { name: 'Dark' })).toBeChecked();
-    await options.getByRole('radio', { name: 'Light' }).check({ force: true });
-    expect(await ground(page)).toBe(GROUND.light);
     await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await pick('Light');
     expect(await ground(page)).toBe(GROUND.light);
-
-    await options.getByRole('radio', { name: /Automatic/ }).check({ force: true });
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await pick('Automatic');
     await expect(page.locator('html')).not.toHaveAttribute('data-theme');
     expect(await ground(page)).toBe(GROUND.dark);
-    expect(await page.evaluate(() => [document.cookie.includes('theme='), localStorage.getItem('theme')])).toEqual([false, null]);
-    await page.reload();
-    await expect(page.locator('html')).not.toHaveAttribute('data-theme');
   });
 
   test('My services and My VPN can be changed and are remembered', async ({ page }) => {
@@ -725,11 +719,11 @@ test.describe('settling and wide screens', () => {
     }
   });
 
-  test('a laptop uses the width: Settings and How it works are in two columns, a phone keeps one', async ({ page }) => {
+  test('a laptop uses the width: My services and How it works are in two columns, a phone keeps one', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/settings');
     const left = await page.locator('.settings > :nth-child(1)').boundingBox();
-    const right = await page.locator('.settings > :nth-child(3)').boundingBox();
+    const right = await page.locator('.settings > :nth-child(2)').boundingBox();
     expect(right!.x).toBeGreaterThan(left!.x + left!.width);
     await page.goto('/about');
     const a = await page.locator('.nk-textpage > :nth-child(1)').boundingBox();

@@ -1,6 +1,6 @@
 // One header everywhere (owner ask 2026-12-23: "look at all the websites. The header should be consistent"). Opens the home page of
 // every app, game and site, in Chromium at phone and laptop width, and compares its top bar with Gin Rummy's, the reference:
-//   - the bar is exactly as tall (48px on a phone, 60px on a laptop: owner, 2026-12-26) and has one menu button, 44px square,
+//   - the bar is exactly as tall (48px on a phone, 60px on a laptop: owner, 2026-12-26) and has one menu button, 48px square,
 //     the same distance from the right edge
 //   - the logo is the same 32px tile at the same left and top
 //   - the menu holds Home, the family link (Game Night or All sites), Settings, then help (How to play or Help)
@@ -23,7 +23,7 @@ test.after(async () => { await browser?.close(); apps.forEach((a) => a.stop()); 
 const SIZES = [[390, 844, 'phone'], [1280, 800, 'laptop']];
 const REFERENCE = 'games/gin-rummy';
 // [bar height, button size] by width.
-const BAR = { 390: [48, 44], 1280: [60, 44] };
+const BAR = { 390: [48, 48], 1280: [60, 48] };
 
 // Runs in the page: the bar's geometry and what the open menu lists, in order.
 async function measure(page, openMenu) {
