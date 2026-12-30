@@ -1,8 +1,0 @@
-{
-  "rule": "Phone Help: the microphone button uses the phone's own listening; only where that does not work is a listening pack offered, with its size said before it is fetched, and a language without a pack says so",
-  "source": "owner ask 2026-12-30",
-  "scope": "all",
-  "check": "sites/phone-help/test/voice.test.mjs",
-  "status": "enforced",
-  "note": ""
-}
