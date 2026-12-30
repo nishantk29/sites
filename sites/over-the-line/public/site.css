@@ -58,6 +58,7 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .line--claims{padding-block:0 calc(var(--s7) + var(--paint)*3);overflow:clip}
 .line--claims>h2{position:relative;margin-left:var(--side);width:calc(var(--at) - var(--paint)/2 - var(--side) - var(--s3))}
 .line--claims>h2{padding:var(--s7) 0 var(--s4)}
+.line--claims>.stack{position:relative;margin:var(--s5) 0 0 var(--side);width:calc(var(--at) - var(--paint)/2 - var(--side) - var(--s3))}
 /* the key: three balls where a yes, an it depends and a no lie */
 .rule{list-style:none;margin:0;padding:0 0 var(--s6)}
 .rule li{--d:36px;position:relative;display:grid;gap:var(--s1);padding:var(--s3) calc(100cqw - var(--at) + var(--paint)/2 + var(--s3)) var(--s3) var(--side)}
@@ -132,6 +133,13 @@ body:has(>.nk-foot)>:has(+.nk-foot){margin-bottom:0}
 .tune fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s4);min-width:0}
 /* no answer, so nothing to tune */
 .top:has(.verdict[data-v="unsure"])+.tune{display:none}
+/* and no ball to watch: on a phone the pitch is short and the examples are on the first screen */
+@media (max-width:899px){
+.answer .top:has(.verdict[data-v="unsure"]){grid-template-rows:auto var(--paint)}
+.answer .top:has(.verdict[data-v="unsure"]) .top__say{padding-bottom:var(--s3)}
+.answer .top:has(.verdict[data-v="unsure"]) .cam{visibility:hidden}
+.answer .top:has(.verdict[data-v="unsure"])~#body .line--claims>h2{padding-top:var(--s4)}
+}
 .tune legend{padding:0;color:var(--ink-3)}
 .tune label{position:relative;display:inline-flex;align-items:center;min-height:var(--tap);cursor:pointer}
 .tune input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
