@@ -1,0 +1,8 @@
+{
+  "rule": "Be Right Back: every computer's browser opens to pages from its year, never a blank or one-line tab",
+  "source": "owner ask 2026-12-30",
+  "scope": "all",
+  "check": "sites/be-right-back/test/pages.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -39,14 +39,22 @@ function coverFlow() {
     hear.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${title} ${artist}`)}`;
   }
   go(at);
+  let from = null;
+  stage.addEventListener('touchstart', (e) => { from = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    const moved = from === null ? 0 : e.changedTouches[0].clientX - from;
+    from = null;
+    if (Math.abs(moved) > 30) { e.preventDefault(); go(at - Math.sign(moved) * Math.max(1, Math.round(Math.abs(moved) / 60))); }
+  });
   const step = (label, aria, n) => el('button', { type: 'button', 'aria-label': aria, onclick: () => go(at + n) }, label);
   return el('div', { className: 'coverflow' }, stage, el('div', { className: 'flowbar' }, step('◀', 'Previous cover', -1), el('p', {}, name, by, hear), step('▶', 'Next cover', 1)));
 }
 
 function finder09() {
-  const side = [['DEVICES', [['drive', 'Macintosh HD'], ['ipod', 'Sam’s iPod']]], ['PLACES', [['finder', 'me'], ['itunes', 'Music']]], ['SEARCH FOR', [['glass', 'Today'], ['glass', 'All Movies']]]];
-  const list = el('ul', { className: 'side' }, ...side.flatMap(([head, rows]) => [el('li', { className: 'head' }, head), ...rows.map(([icon, name]) => {
-    const li = el('li', { className: name === 'Music' ? 'on' : '' }); li.innerHTML = own(GEL[icon]); li.append(name); return li;
+  const side = [['DEVICES', [['drive', 'Macintosh HD', help2009], ['ipod', 'Sam’s iPod', itunes]]], ['PLACES', [['finder', 'me', photos2009], ['itunes', 'Music', itunes]]], ['SEARCH FOR', [['glass', 'Today', mail2009], ['glass', 'All Movies', youtube]]]];
+  const list = el('ul', { className: 'side' }, ...side.flatMap(([head, rows]) => [el('li', { className: 'head' }, head), ...rows.map(([icon, name, fn]) => {
+    const b = el('button', { type: 'button', onclick: () => { click(); fn(); } }); b.innerHTML = own(GEL[icon]); b.append(name);
+    return el('li', { className: name === 'Music' ? 'on' : '' }, b);
   })]));
   const files = [['Photos from the farewell', photos2009], ['College essay FINAL (3)', help2009], ['iTunes', itunes]];
   const rows = el('ul', { className: 'pane files', tabIndex: 0, 'aria-label': 'Files' }, ...files.map(([name, fn]) => el('li', {}, el('button', { type: 'button', onclick: fn }, el('span', {}, name), el('span', { className: 'when' }, 'Today, 9:12 PM')))));
@@ -73,7 +81,7 @@ COMPUTERS[2009] = {
   mac: {
     apps() {
       const keep = COMPUTERS[2009].apps().map(([icon, name, fn]) => (icon === 'ipod' ? ['ipod', 'iTunes', fn] : [icon, name, fn]));
-      return [['finder09', 'Finder', finder09], ['safari09', 'Safari', youtube], ...keep, ['trash09', 'Trash', bin]];
+      return [['finder09', 'Finder', finder09], ...keep.filter(([i]) => i === 'web').map(([, name, fn]) => ['safari09', name, fn]), ...keep.filter(([i]) => i !== 'web'), ['trash09', 'Trash', bin]];
     },
     start() {
       finder09();

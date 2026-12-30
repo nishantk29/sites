@@ -56,3 +56,13 @@ test('every hidden sticker can be earned, and only listed ones', () => {
   const earned = new Set([...code.matchAll(/\bfound\('(\w+)'\)/g)].map((m) => m[1]));
   assert.deepEqual([...earned].sort(), [...listed].sort());
 });
+
+test('every computer has a browser whose tabs all hold a page', () => {
+  const web = readFileSync(new URL('../public/web.js', import.meta.url), 'utf8');
+  for (const year of [2004, 2009, 2014, 2019]) {
+    const block = web.split(`\n  ${year}: [`)[1].split('\n  ],')[0];
+    assert.ok((block.match(/^ {4}\['/gm) || []).length >= 4, `${year} has pages`);
+  }
+  const uses = { 2004: 'desk.js', 2009: 'y2009.js', 2014: 'y2014.js', 2019: 'y2019.js' };
+  for (const [year, file] of Object.entries(uses)) assert.match(readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8'), new RegExp(`brows(e|ing)\\(${year}`));
+});

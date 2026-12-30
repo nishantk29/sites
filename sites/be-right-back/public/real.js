@@ -20,8 +20,9 @@ const aqua = (key, inner) => { ICON[key] = AQUA[inner]; };
 
 function finder() {
   const items = [['folder', 'Pictures', pictures], ['folder', 'Music', () => itunes04(false)], ['folder', 'Documents', cheats], ['folder', 'Movies', limewire], ['folder', 'Sites', browser], ['folder', 'Public', bin]];
-  const side = [['drive', 'Family HD'], ['disc', 'SUMMER MIX'], ['finder', 'Me'], ['compass', 'Network'], ['iphoto', 'Pictures'], ['itunes', 'Music']].map(([icon, name]) => {
-    const li = el('li', {}); li.innerHTML = AQUA[icon]; li.append(name); if (name === 'Me') li.className = 'on'; return li;
+  const side = [['drive', 'Family HD', help], ['disc', 'SUMMER MIX', mymusic], ['finder', 'Me', pictures], ['compass', 'Network', browser], ['iphoto', 'Pictures', pictures], ['itunes', 'Music', () => itunes04(false)]].map(([icon, name, fn]) => {
+    const b = el('button', { type: 'button', onclick: () => { click(); fn(); } }); b.innerHTML = own(AQUA[icon]); b.append(name);
+    return el('li', { className: name === 'Me' ? 'on' : '' }, b);
   });
   const grid = el('div', { className: 'pane icons', tabIndex: 0 }, ...items.map(([, name, fn]) => { const b = el('button', { type: 'button', onclick: fn }); b.innerHTML = AQUA.finder; b.append(el('span', {}, name)); return b; }));
   makeWindow('finder', 'Me', 'folder',
@@ -107,7 +108,7 @@ COMPUTERS[2009] = {
   win: {
     desktop() {
       startMenu7();
-      const pins = el('div', { className: 'extra pins' }, ...[['web7', 'Internet', youtube], ['dir7', 'Explorer', photos2009], ['wmp7', 'Media Player', itunes]].map(([icon, name, fn]) => {
+      const pins = el('div', { className: 'extra pins' }, ...[['web7', 'Internet', () => browse(2009, 'Internet')], ['dir7', 'Explorer', photos2009], ['wmp7', 'Media Player', itunes]].map(([icon, name, fn]) => {
         const b = el('button', { type: 'button', 'aria-label': name, onclick: fn }); b.innerHTML = ICON7[icon]; return b;
       }));
       $('#taskbar').insertBefore(pins, $('#tasks'));

@@ -59,7 +59,7 @@ function facebook() {
     post('Chloe', '2 minutes ago', 'is finally done with final exams!!! ✈️ Barcelona here i come', 14),
     post('Sam', '1 hour ago', 'added 47 photos to the album "farewell party!!! (dont judge)"', 6, el('div', { className: 'album' }, photo('cake', ''), photo('fireworks', ''), photo('beach', ''))),
     post('Omar', '3 hours ago', 'just took the first ride on the Dubai Metro. no driver. NO DRIVER.', 32),
-    post('Diego', 'yesterday', 'is watching Avatar in 3D for the 4th time', 21),
+    post('Diego', 'yesterday', 'is watching 2012 for the 3rd time', 21),
     el('article', {}, el('p', {}, el('b', {}, 'Mei'), ' poked you.'), button('Poke back', (e) => { found('poke'); e.target.textContent = 'You poked Mei. This never ends.'; e.target.disabled = true; click(); }, 'link')),
     el('article', {}, el('p', {}, el('b', {}, 'Omar'), ' needs a fence post for his farm.'), button('Open FarmTown', farm, 'link')));
   appWindow('fb', 'Facebook', 'fb', '', 520, feed);
@@ -195,7 +195,7 @@ const help2009 = () => helpWindow('help9', '2009', [
 
 COMPUTERS[2009] = {
   clock: '9:41 PM', date: 'Fri 20 Nov', foot: 'college applications, 2009',
-  apps: () => [['fb', 'Facebook', facebook], ['farm', 'FarmTown', farm], ['tube', 'YouTube', youtube], ['bbm', 'BBM', bbm],
+  apps: () => [['web', os === 'mac' ? 'Safari' : 'Internet', () => browse(2009, os === 'mac' ? 'Safari' : 'Internet')], ['fb', 'Facebook', facebook], ['farm', 'FarmTown', farm], ['tube', 'YouTube', youtube], ['bbm', 'BBM', bbm],
     ['ipod', 'iTunes', itunes], ['mail', 'Gmail', mail2009], ['folder', os === 'mac' ? 'iPhoto' : 'Photos', photos2009],
     ['paint', os === 'mac' ? 'Paintbrush' : 'Paint', paint], ['help', 'About 2009', help2009]],
   start() {

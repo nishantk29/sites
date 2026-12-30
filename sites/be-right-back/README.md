@@ -29,3 +29,7 @@ Test: `npm test`.
 ## 2014 and 2019
 
 `public/modern.js`: the Windows 8.1 Start screen with tiles that turn over, Launchpad and the Today panel on the 2014 Mac, Windows 10 Start, search and Action Center, and the Music app and Screen Time on the 2019 Mac.
+
+## Browsers
+
+`public/web.js`: every computer has a browser whose tabs are pages drawn the way sites looked that year, with our own words and no logos. Each links to the real archived page on the Wayback Machine, which opens outside, so a tab is never blank.
