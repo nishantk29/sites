@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help uses only words that someone who knows nothing about technology understands, in every language: no browser, device, URL or toggle, and company names only where a visitor must know who gets their question (the privacy page). Names seen on the phone itself, such as Settings and Wi-Fi, stay",
+  "source": "owner ask 2026-12-30",
+  "scope": "all",
+  "check": "sites/phone-help/test/voice.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
