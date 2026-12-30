@@ -1,0 +1,18 @@
+# Be Right Back
+
+A time capsule you can use, at berightback.hatethespurs.com: one family computer in 2004, 2009, 2014 and 2019, on Windows or Mac.
+
+Plain HTML, CSS and JavaScript in `public/`, with no build step and no Worker. `public/index.html#2009-mac` opens straight on one computer.
+
+| File | What is in it |
+| --- | --- |
+| `era.js` | The years, the log-on screen, switching between computers |
+| `desk.js` | Windows, sounds (each computer has its own log-on tune), 2004 programs |
+| `apps.js` | More of 2004 |
+| `y2009.js`, `y2014.js`, `y2019.js` | The later years |
+| `real.js`, `real.css` | The 2004 Mac and 2009 Windows frames |
+| `facts.js` | The facts each year's help window shows, with sources |
+
+Every drawing and sound is made for this site. Names of programs, songs and companies are plain text; no logos are copied.
+
+Test: `npm test`.
