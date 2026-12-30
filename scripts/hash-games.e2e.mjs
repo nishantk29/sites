@@ -74,7 +74,7 @@ async function run(game, base, [w, h]) {
     assert.equal(await page.locator('[data-theme-settings]').count(), 1, 'one Settings row');
     assert.equal(await page.locator('.page-bar, .dim-switch').count(), 0, 'no separate bar or Low light word button');
     await page.locator('[popovertarget]').first().click();
-    await page.locator('[data-theme-settings] > summary').click();
+    await page.locator('[data-theme-settings] > button').click();
     const dark = page.locator('[data-theme-choice="dark"]');
     const box = await dark.boundingBox(); assert.ok(box.width >= 44 && box.height >= 44, `tap size ${box.width}x${box.height}`);
     await dark.click(); assert.equal(await dark.getAttribute('aria-pressed'), 'true');
