@@ -270,7 +270,7 @@ function messenger() {
     menubar('File', 'Edit', 'Actions', 'Tools', 'Help'),
     el('div', { className: 'tools' },
       tool('invite', 'Invite', () => toast('Invite', 'Everyone else is offline. It is dinner time at theirs.')),
-      tool('nudge', 'Nudge', () => { const n = open.get('chat').node; add(el('span', { className: 'nudge' }, 'You have just sent a nudge.')); buzz(); n.classList.remove('shake'); void n.offsetWidth; n.classList.add('shake'); }),
+      tool('nudge', 'Nudge', () => { found('nudge'); const n = open.get('chat').node; add(el('span', { className: 'nudge' }, 'You have just sent a nudge.')); buzz(); n.classList.remove('shake'); void n.offsetWidth; n.classList.add('shake'); }),
       tool('smile', 'Wink', () => say('me', ':)')),
     ),
     el('div', { className: 'to' }, 'To: ~*Sam*~ (exams r over!!) ♫ Night Bus'),
@@ -353,7 +353,7 @@ function popup() {
   const body = el('div', { className: 'body' });
   body.append(el('b', { className: 'blink' }, 'CONGRATULATIONS!!!'), el('b', {}, 'You are the 1,000,000th visitor!'),
     el('p', {}, 'Claim your FREE ringtone pack now.'),
-    el('button', { type: 'button', className: 'btn', onclick: () => { close('pop'); buzz(); toast('Good job', 'That would have given the family computer a virus.', 'tip'); } }, 'CLAIM NOW'));
+    el('button', { type: 'button', className: 'btn', onclick: () => { close('pop'); found('popup'); buzz(); toast('Good job', 'That would have given the family computer a virus.', 'tip'); } }, 'CLAIM NOW'));
   makeWindow('pop', 'You have WON!', 'web', (W, H) => (phone() ? [30, H / 2 - 120, W - 60] : [W / 2 - 40, H / 2 - 110, 300]), 'pop', body);
   signedIn();
 }
@@ -416,7 +416,7 @@ const folder = (id, title, ...items) => makeWindow(id, title, id === 'bin' ? 'bi
 const pictures = () => folder('pics', 'My Pictures', ...[['beach', 'DSC00012.jpg', "18/07/04"], ['cake', 'bday!!.jpg', "02/03/04"], ['cat', 'billu_sleeping.jpg', "11/09/04"], ['fireworks', 'DSC00047.jpg', "31/12/04"]]
   .map(([kind, name, stamp]) => el('figure', {}, photo(kind, stamp), el('figcaption', {}, name))));
 const bin = () => folder('bin', 'Recycle Bin', ...['homework_FINAL.doc', 'homework_FINAL_v2.doc', 'song.mp3.exe', 'do not open.txt']
-  .map((name) => el('figure', {}, el('figcaption', {}, name))));
+  .map((name) => el('figure', {}, el('figcaption', {}, name === 'do not open.txt' ? el('button', { type: 'button', className: 'link', onclick: () => { toast('do not open.txt', 'u opened it. of course u did. -your sister', 'tip'); found('secret'); } }, name) : name))));
 const help = () => makeWindow('help', 'Help: what happened in 2004', 'help',
   (W, H) => (phone() ? [6, 50, W - 12, H - 60] : [140, 30, 480, H - 60]), '',
   el('div', { className: 'pane help', tabIndex: 0 }, el('p', {}, 'Names of real services, games and songs are here because they were part of 2004. This page is not made by or connected with any of them. The people, mail and messages are invented, and every drawing and tune is our own.'), ...window.FACTS.flatMap(([, date, , title, text, source, url]) => [

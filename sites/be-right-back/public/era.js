@@ -92,7 +92,7 @@ function shutDown() {
 }
 function switchOn() {
   const machine = COMPUTERS[year];
-  APPS.splice(0, APPS.length, ...(machine[os]?.apps || machine.apps)());
+  APPS.splice(0, APPS.length, ['star', 'My stickers', openStickers], ...(machine[os]?.apps || machine.apps)());
   $('#welcome').hidden = true;
   $('#desk').hidden = false;
   shelf();
