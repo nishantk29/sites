@@ -37,7 +37,7 @@
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body{font-synthesis:weight style}
-h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
+h1,h2,h3{font-family:var(--font-display);}
 /* Neither face draws all of Vietnamese or Hausa, so those pages keep the device's own fonts rather than mix two. */
 :root:lang(vi),:root:lang(ha){--font:var(--system);--font-display:var(--system)}
 
@@ -99,7 +99,8 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
 .art{aspect-ratio:4/3}
 
 /* Device types: the objects in open space, named underneath. */
-.types{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s6) var(--s4)}
+.types{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr));gap:var(--s6) var(--s4)}
+@media (max-width:39.99rem){.types .art{max-width:13rem}}
 @media (min-width:40rem){.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:64rem){.types{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s7) var(--s5)}}
 .types a{display:grid;justify-items:center;gap:var(--s1);text-align:center;color:var(--ink);text-decoration:none}
@@ -187,11 +188,6 @@ h1,h2,h3{font-family:var(--font-display);text-wrap:balance}
 .empty p{margin:0}
 
 /* Settings: three choices and Save. */
-.settings{display:grid;gap:var(--s4);justify-items:start;max-width:28rem}
-.choices{width:100%;margin:0;padding:0;border:0;min-width:0}
-.choices legend{padding:0;margin-bottom:var(--s2);font-size:var(--fs-lead);font-weight:var(--w-strong)}
-.choice{display:flex;align-items:center;gap:var(--s3);min-height:var(--control-h);cursor:pointer}
-.choice input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ink)}
 .choice__hint{margin-left:auto;color:var(--ink-3);font-size:var(--fs-sub)}
 
 .nk-textpage .nk-notfound__list{padding:0}
@@ -279,7 +275,4 @@ main p a{text-decoration-line:underline}
   .how__steps > li[id^=step]{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s4);align-items:center}
   .how__dates{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){.how__replay{display:none}.how__mark{transition:none}}
-
-/* Lines break evenly, so no single word is left alone under a heading or a product's name. */
-h1, h2, h3, .row__name, .types__name, .brands__name { text-wrap: balance; }
+@media (prefers-reduced-motion:reduce){.how__replay{display:none}.how__mark{transition:none}}/* Lines break evenly, so no single word is left alone under a heading or a product's name. */

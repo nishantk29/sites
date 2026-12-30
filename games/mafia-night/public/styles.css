@@ -35,11 +35,10 @@ body{margin:0;min-height:100dvh;background:var(--f-bg);color:var(--f-ink);
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 button{cursor:pointer}
 img,svg{max-width:100%}
-h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.12;text-wrap:balance}
+h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.12;}
 h1,h2{font-family:var(--f-display-font)}
 h3,h4{font-family:var(--f-ui-font);font-size:var(--f-fs-lg)}
 p{margin:0}
-p,li{text-wrap:pretty}
 ul,ol{margin:0;padding:0}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
 b,strong{font-weight:700}
@@ -1185,7 +1184,7 @@ html[data-fx="off"] .coin-after.is-waiting,html[data-fx="off"] .coin-label.is-wa
    Transforms and opacity only. Every effect is off with prefers-reduced-motion or html[data-fx="off"].
    ====================================================================================== */
 /* the noir display face: the logo and h1/h2-level headers only; body, UI, the role card and names keep Rubik */
-.wordmark,h1,h2,.phase-title,.block-title,.sheet-title,.guide-title,.balance-title{font-family:var(--f-display-font);font-weight:400;letter-spacing:.012em;text-wrap:balance}
+.wordmark,h1,h2,.phase-title,.block-title,.sheet-title,.guide-title,.balance-title{font-family:var(--f-display-font);font-weight:400;letter-spacing:.012em;}
 .rcard-name,.fx-pop-name,.room-code,.code-show-code{font-family:var(--f-display-font);font-weight:800;letter-spacing:-.005em}
 
 /* step transitions: View Transitions where available, the same slide in plain CSS elsewhere */

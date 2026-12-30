@@ -45,7 +45,7 @@ export function renderSetup(main: HTMLElement, done: () => void): void {
           h('h2', { id: 'setup-vpn-h', class: 'section-h' }, 'Which VPN do you use?'),
           vpnPicker(null, (id) => (vpn = id)),
         ),
-        h('p', { class: 'small' }, 'Your answers stay in this browser. Change them any time in ', h('a', { href: '/settings' }, 'Settings'), '.'),
+        h('p', { class: 'small' }, 'Your answers stay in this browser. Change them any time in ', h('a', { href: '/settings' }, 'My services and VPN'), '.'),
       ),
       h(
         'div',

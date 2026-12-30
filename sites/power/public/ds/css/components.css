@@ -7,9 +7,9 @@
 .nk-nav__brand::before { content: ""; width: 12px; height: 12px; border-radius: 2px; background: var(--accent); border: 2px solid var(--ink); flex: none; }
 .nk-nav__brand:hover { text-decoration: none; }
 .nk-nav__links { display: flex; gap: var(--s6); list-style: none; margin: 0; padding: 0; }
-.nk-nav__links a { color: var(--ink-2); font-size: var(--fs-sub); display: inline-flex; align-items: center; min-height: 44px; }
+.nk-nav__links a { color: var(--ink-2); font-size: var(--fs-sub); display: inline-flex; align-items: center; min-height: 48px; }
 .nk-nav__links a[aria-current="page"] { color: var(--ink); font-weight: var(--w-medium); }
-.nk-nav__theme { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--ink-2); font-size: var(--fs-sub); cursor: pointer; padding: 0 var(--s1); }
+.nk-nav__theme { min-width: 48px; min-height: 48px; border: 0; background: none; color: var(--ink-2); font-size: var(--fs-sub); cursor: pointer; padding: 0 var(--s1); }
 
 /* Signature footer, same on every site. Generous padding: not cramped. */
 .nk-footer { border-top: var(--line) solid var(--hairline); color: var(--ink-3); font-size: var(--fs-foot); padding: var(--s8) 0; }
@@ -106,7 +106,7 @@
 
 /* Pager. */
 .nk-pager { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
-.nk-pager a, .nk-pager button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 var(--s3); border-radius: var(--r-control); border: var(--line) solid var(--hairline); background: var(--surface); color: var(--ink); font-size: var(--fs-sub); cursor: pointer; }
+.nk-pager a, .nk-pager button { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 var(--s3); border-radius: var(--r-control); border: var(--line) solid var(--hairline); background: var(--surface); color: var(--ink); font-size: var(--fs-sub); cursor: pointer; }
 .nk-pager [aria-current="page"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .nk-pager [disabled], .nk-pager [aria-disabled="true"] { opacity: 0.4; cursor: default; pointer-events: none; }
 
@@ -117,16 +117,16 @@
 
 /* Carousel controls (daily home). No autoplay in the system. Dots have a 44px target. */
 .nk-cz-ctrl { display: flex; align-items: center; gap: var(--s3); }
-.nk-cz-arrow { width: 44px; height: 44px; border-radius: var(--r-control); border: var(--line) solid var(--hairline); background: var(--fill); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.nk-cz-arrow { width: 48px; height: 48px; border-radius: var(--r-control); border: var(--line) solid var(--hairline); background: var(--fill); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
 .nk-cz-arrow[disabled] { opacity: 0.4; cursor: default; }
 .nk-cz-arrow svg { width: 18px; height: 18px; }
 .nk-cz-dots { display: flex; gap: var(--s1); align-items: center; list-style: none; margin: 0; padding: 0; }
-.nk-cz-dots button { width: 44px; height: 44px; border: 0; padding: 0; background: transparent; cursor: pointer; position: relative; }
+.nk-cz-dots button { width: 48px; height: 48px; border: 0; padding: 0; background: transparent; cursor: pointer; position: relative; }
 .nk-cz-dots button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; border-radius: 8px; background: var(--st-none); transform: translate(-50%, -50%); transition: width var(--dur-ui) var(--ease); }
 .nk-cz-dots button[aria-current="true"]::before { width: 28px; background: var(--ink); }
 
 /* Disclosure. */
-.nk-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; color: var(--link); font-size: var(--fs-sub); }
+.nk-more > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; color: var(--link); font-size: var(--fs-sub); }
 .nk-more > summary::-webkit-details-marker { display: none; }
 .nk-more > summary::after { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform var(--dur-ui) var(--ease); }
 .nk-more[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }

@@ -41,3 +41,8 @@ test('the front page says how to read the ball, what the answers are based on an
   assert.match(html, /This site’s own program plays the rest of the season 10,000 times/);
   assert.match(read('method/index.html'), /id="simulations"[\s\S]*written for it by Claude/);
 });
+
+test('a claim that cannot be checked shows the examples first, with no ball to scroll past on a phone', () => {
+  assert.match(read('js/app.js'), /bands\[lost \? 'unshift' : 'push'\]/);
+  assert.match(read('site.css'), /\.answer \.top:has\(\.verdict\[data-v="unsure"\]\) \.cam\{visibility:hidden\}/);
+});

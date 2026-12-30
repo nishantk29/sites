@@ -8,7 +8,7 @@ One design for every Game Night game and every site. The source of truth is this
 
 Nishant, 2026-12-21: "We dont need every site to have the same design language cause it looks weird" and "And might be an impediment". So the rules split in two, and `scripts/design-scope.json` is the one list that says which apps get the second half (today: every folder under `games/`).
 
-- **Quality floors, every app (games and sites):** accessibility (44px taps, a visible focus ring, 4.5:1 contrast, axe A/AA), light and dark both work and follow the system, no sideways scroll or clipping from 320 to 1920 wide, no console errors or 404s, the Lighthouse budgets, offline where the app says it works offline, and the header, content and footer sharing one left and one right edge *within* each app (`scripts/header-align.e2e.mjs`, per page). A header light/dark button is not a floor.
+- **Quality floors, every app (games and sites):** accessibility (48px taps, a visible focus ring, 4.5:1 contrast, axe A/AA), light and dark both work and follow the system, no sideways scroll or clipping from 320 to 1920 wide, no console errors or 404s, the Lighthouse budgets, offline where the app says it works offline, and the header, content and footer sharing one left and one right edge *within* each app (`scripts/header-align.e2e.mjs`, per page). A header light/dark button is not a floor.
 - **Sameness, the Game Night family only (`games/*`):** one container edge shared by every game, a title face per game over one reading face, the warm paper ground, Rubik and the 2px ink outline on buttons, and no resting shadow (`scripts/no-resting-shadow.test.mjs` and `.e2e.mjs`). Sites are exempt from these and may each have their own look.
 
 Checks that moved to sameness-only: the cross-app container comparison in `header-align.e2e.mjs` (the 32x32 logo check is gone with the logo), both no-resting-shadow guards, the smoke test's Rubik, paper-ground, ink-outline and resting-shadow findings, and the own-font and forbidden-root-var rules (a site may ship its own fonts; loading them from Google stays banned). Not yet split (still apply to sites): the shared site top bar and footer (`site-chrome.test.mjs`, the Sites rules in `design-standard-check.mjs`) and the foundation type scale for the sites in `scripts/sites-template.json`; loosening those is a follow-up.
@@ -66,7 +66,7 @@ The games use the sites' spacing contract (`packages/nk-design-system/css/tokens
 | `--f-section-gap` | `--section-gap` | 48px: between sections, and between the home screen's two columns |
 | `--f-card-gap` | `--card-gap` | 16px: between cards and groups in a column |
 | `--f-card-pad` | `--card-pad` | 16px inside a card or the hero, 24px from 740px |
-| `--f-tap` | `--tap` | 44px |
+| `--f-tap` | `--tap` | 48px |
 | `--f-bar-h` | `--bar-h` | the top bar (48 to 60px, following the screen) and its 2px rule |
 
 The 4px scale `--f-s1` to `--f-s7` matches `--s1` to `--s7`. Spacing is always one of these tokens. In a template game, a raw `margin`, `padding` or `gap` length fails the checker (`raw-spacing`).
@@ -101,9 +101,9 @@ Every page of every site (`sites/*`) uses the same top bar and footer from `pack
 - **Top bar** (`header({ name, icon, home, help, family, current })`), to Nishant's spec of 2026-12-10: on the left the app's own icon and name, linking to its home. On the right two icons only: the family mark (the Hate the Spurs sites mark, to sites.hatethespurs.com; on games the Game Night mark, `family: 'games'`) and help, which opens the app's FAQ and instructions (How to play on games). Each icon has an accessible name, a 44px target and the 3px focus ring. A row that follows the screen, 48px on a phone to 60px on a laptop, 2px ink rule, sticky; on sites it slides away going down and returns going up. No site links, buttons or dropdowns in the bar: a site's own actions (Add stop, My services) and pages (Brands, People) sit in the page.
 - **Footer** (`footer({ credits, note })`): on the left **Credits** (the app's anchor on sites.hatethespurs.com/credits/, built from `docs/credits.json`); on the right **Made by hatethespurs**, linking to sites.hatethespurs.com, set in Instrument Serif 400 (SIL OFL, bundled in the design system's `fonts/`; the only use of a second face). One row at every width (Credits left, the sign-off right), about 47px with its rule, spanning the container like the top bar. A long attribution or disclaimer note moves to the app's Credits page; a short one may stay as one 15px line under the row.
 - **Use it.** Server and build code import the two functions. Static pages hold `<!-- nk-header {json} --><!-- /nk-header -->` and `<!-- nk-footer {json} --><!-- /nk-footer -->`; `npm run sync-ds` fills them and copies `chrome.css` (and the rest of the system) into each site's `public/ds/`. `scripts/site-chrome.test.mjs` fails when a copy or a block drifts, and the `site-chrome` rule in `scripts/design-standard-check.mjs` fails a site page without them or with its own `<header>` or `<footer>`.
-- **A site with its own look (`scripts/site-identity.json`, owner direction 2026-12-21).** Sites do not have to share one design language; sameness is a rule inside Game Night only. A site listed there may name its own typefaces (`fonts`, self-hosted with their licence texts and credited in its `app.json`) and may move the light or dark choice to a settings page (`themeOn`). For such a site `header({ theme: false })` leaves the sun/moon button out of the top bar, the settings page holds three radios (`name="theme"`, values `auto`, `light`, `dark`) that write the same cookie, and `scripts/theme-toggle.test.mjs` checks that page instead of the button. Type sizes, spacing tokens, 52px controls, contrast and the shared top bar and footer still apply. Power is the first site listed; its palette and type are in `sites/power/public/site.css`, with the matching entries in `scripts/design-standard-exceptions.json`.
+- **A site with its own look (`scripts/site-identity.json`, owner direction 2026-12-21).** Sites do not have to share one design language; sameness is a rule inside Game Night only. A site listed there may name its own typefaces (`fonts`, self-hosted with their licence texts and credited in its `app.json`) Type sizes, spacing tokens, 52px controls, contrast and the shared top bar and footer still apply. Power is the first site listed; its palette and type are in `sites/power/public/site.css`, with the matching entries in `scripts/design-standard-exceptions.json`.
 
-- **A site's own chrome (2026-12-22).** A site listed with `"chrome": "own"` in `scripts/site-identity.json` draws its own top bar and footer, so sites need not look alike. It keeps the two elements and their classes (`header.nk-top`, `footer.nk-foot`), the theme button (or, with `"themeOn"`, a link to that settings page), the help link, the Credits link and the "Made by hatethespurs" link. `scripts/foundation-check.mjs` checks those. Add a site only on an owner ask.
+- **A site's own chrome (2026-12-22).** A site listed with `"chrome": "own"` in `scripts/site-identity.json` draws its own top bar and footer, so sites need not look alike. It keeps the two elements and their classes (`header.nk-top`, `footer.nk-foot`), the Settings row, the help link, the Credits link and the "Made by hatethespurs" link. `scripts/foundation-check.mjs` checks those. Add a site only on an owner ask.
 
 ## A design page per site
 
@@ -117,7 +117,7 @@ Every site's header is one solid bar in the site's own colour with its name in i
 
 Every game and site follows the system setting (`prefers-color-scheme`) until the visitor picks Light or Dark under Settings. Source: `packages/foundation/theme.mjs`.
 
-- **Where the choice is (owner, 2026-12-26).** No switch on the page and none in the top bar. Every menu has a "Settings" row. On most apps it opens its own screen with a Back button, holding light or dark and the text size (52px rows, a tick on the chosen one). Nothing unfolds inside the menu (owner, 2026-12-28). A site with a Settings page of its own (City Hall Explained, Manuals, Reelmap) links to it instead. Do not add a second control.
+- **Where the choice is (owner, 2026-12-26).** No switch on the page and none in the top bar. Every menu has a "Settings" row. On most apps it opens its own screen with a Back button, holding light or dark and the text size (52px rows, a tick on the chosen one). Nothing unfolds inside the menu (owner, 2026-12-28). No site has a Settings page of its own (owner, 2026-12-28); Reelmap keeps services and VPN on a page named for them. Do not add a second control.
 - **Automatic.** The default. It forgets any saved choice, so the app follows the device again. Light and Dark are kept even when they match the device today.
 - **Browser bar.** `<meta name="theme-color">` takes the top bar's own background, on load, on a pick and on a live device change.
 - **Choice.** Light or Dark is kept in one cookie for every app on `*.hatethespurs.com` (`theme=light|dark`, `Domain=.hatethespurs.com; Path=/; Max-Age=31536000; SameSite=Lax`, nothing personal), with `localStorage` as the fallback. Browsers shorten script-set cookies (Brave to about six months, Safari sooner); the page asks for a year. Navigation, service-worker updates and deploys never reset it: nothing server-side or cached holds it.
@@ -131,7 +131,6 @@ Every game and site follows the system setting (`prefers-color-scheme`) until th
 Owner ask, 2026-12-26. Under Settings, beside light and dark: Standard, Large (112.5%) and Largest (125%), on top of the device's own size. Source: `packages/foundation/theme.mjs`.
 
 - The choice is one `text` cookie shared by every app, with `localStorage` as the fallback, applied before first paint as `<html data-text="large|largest">`. Manuals' Worker writes it on the server.
-- Sites with their own Settings page (City Hall Explained, Manuals, Reelmap) offer it there.
 - Size type in rem or a token, never px, or it will not grow. `scripts/theme-toggle.test.mjs` checks the sites' stylesheets.
 - At Largest nothing may scroll sideways on a 360px phone. Buttons may wrap to two lines.
 
@@ -289,7 +288,7 @@ One standard for every room game, drawn by `packages/rooms/public/rooms/views.js
 ## Accessibility floor
 
 - Text contrast at least 4.5:1 in light and dark.
-- Touch targets at least 44px.
+- Touch targets at least 48px (playing cards in a hand may be narrower).
 - Visible focus on every control; keyboard works for everything; a skip link.
 - Everything respects `prefers-reduced-motion`.
 - Works at 360px, a phone on its side, 768px and 1280px.

@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { notFound, THEME_HEAD, EGG_TAG } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { themeSettings } from '../../../packages/foundation/theme.mjs';
-import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
+import { helpIcon, feedbackIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
 import { cardsCss, loadSites, placeArt, stripe } from './cards.mjs';
 // Which sites, and in what order, from data/sites.json; their words, colours, lettering and art from each site's own card.json.
@@ -68,17 +68,18 @@ const top = ({ h1 = false, current = '' } = {}) => {
   const rows = [
     `<a class="nk-nav__home" href="/">${homeIcon('nk-nav__icon')}<span>Home</span></a>`,
     themeSettings('nk-'),
+    `<a class="nk-top__icon-link" href="/feedback/">${feedbackIcon('nk-nav__icon').replace(' width="24" height="24"', '')}<span>Feedback</span></a>`,
     `<a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"${current === '/help/' ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}<span>Help</span></a>`,
   ];
   return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}${menu({ p: 'nk-', items: rows })}</div></header>`;
 };
-const foot = (extra = '') => `<footer class="nk-foot"><div class="nk-foot__in">${extra}<a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer>` + EGG_TAG;
+const foot = (extra = '') => `<footer class="nk-foot"><div class="nk-foot__in">${extra}<a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a><a class="nk-foot__credit-link" href="/feedback/">Feedback</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer>` + EGG_TAG;
 const FOOT = foot();
 // The home page alone says where the name comes from.
 // "COYG" drawn by hand on a 100-unit cap height, so there is no font to load. Each letter is one centre line, stroked three times
 // for the three lines of Art Deco lettering (site.css .why).
 const arc = (cx, cy, r, from, to) => {
-  const at = (deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)].map((v) => +v.toFixed(2));
+  const at = (deg) => [cx + r * Math.cos(deg * Math.PI / 180), cy + r * Math.sin(deg * Math.PI / 180)].map((v) => +v.toFixed(1));
   return `M${at(from)}A${r} ${r} 0 ${(to - from + 360) % 360 > 180 ? 1 : 0} 1 ${at(to)}`;
 };
 const COYG = [arc(50, 50, 42, 40, 320), 'M162 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84z', 'M226 4L262 42L298 4M262 42V100', `${arc(374, 50, 42, 0, 318)}M416 50H378`].join('');
@@ -112,41 +113,40 @@ const ART = {
   manuals: 'An instruction booklet on a stand, open at an exploded drawing of a speaker.',
   gamenight: 'Three cards standing in a fan, with two dice, two pawns and two coins in front of them.',
 };
+// The front page has a weight budget (test/build.test.js). focusable="false" only ever mattered to Internet Explorer, and the
+// top bar's icons take their size and round strokes from the stylesheets (site.css .nk-top svg) instead of on each one.
+const slim = (html) => [' focusable="false"', ' width="24" height="24"', ' stroke-linecap="round" stroke-linejoin="round"'].reduce((h, a) => h.replaceAll(a, ''), html);
 const section = (s, i) => {
   const f = fact(s);
   // data-art says what the site's own art comes with: a dark picture, a moving one, or neither. The stage finds them beside the picture.
   const own = shows(s), art = own ? ` data-art="${[own.dark && 'dark', own.motion && 'moves'].filter(Boolean).join(' ')}"` : '';
   return `<section class="site site--${s.host}" id="${s.host}" aria-labelledby="${s.host}-name"${s.thing ? ` data-thing="${s.thing}"` : ''}${art}>
-${still(s, 'site__art', own ? s.art.alt : ART[s.host] || '')}${i ? ' loading="lazy"' : ''}>
-<div class="site__words">
-<h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
+${still(s, 'site__art', own ? s.art.alt : ART[s.host] || '')}${i ? ' loading="lazy"' : ''}><div class="site__words"><h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
 <p class="site__desc">${esc(glue(s.desc))}</p>
 ${f ? `<p class="site__fact">${esc(glue(f))}</p>\n` : ''}<a class="go" href="${url(s)}">Open ${esc(s.name)}</a>
 </div>
 </section>`;
 };
 // The first screen lists every site at once, each a band of its own colour with its picture, so the count is plain before any scrolling.
-const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][sites.length] ?? String(sites.length);
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'][sites.length] ?? String(sites.length);
 const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.host}">${still(s, 'jump__art', '')}><span>${esc(s.name)}</span></a></li>`);
 // Stays at the foot of the screen while the sites pass: which one you are on, and a way to any of them.
 const ticks = sites.map((s) => `<li><a class="tick tick--${s.host}" href="#${s.host}" aria-label="${esc(s.name)}" title="${esc(s.name)}"></a></li>`);
 
-fs.writeFileSync('public/index.html', `${head({ title: 'Hate the Spurs', description: `Small websites I built: ${list}.`, extra: '<script type="module" src="/stage.js"></script>\n' })}
+fs.writeFileSync('public/index.html', slim(`${head({ title: 'Hate the Spurs', description: `Small websites I built: ${list}.`, extra: '<script type="module" src="/stage.js"></script>\n' })}
 <body class="home">
 <a class="skip" href="#sites">Skip to the sites</a>
 ${top({ h1: true })}
 <main id="main">
 <div class="intro">
-  <p class="intro__line">${COUNT} small websites I built. <a href="https://clubs.hatethespurs.com/arsenal/spurs/">Why hate the Spurs?</a></p>
-  <ol class="index">
-${jumps.join('\n')}
-  </ol>
-  <div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status" data-label="How about {0}?"></p></div>
+<p class="intro__line">${COUNT} small websites I built. <a href="https://clubs.hatethespurs.com/arsenal/spurs/">Why hate the Spurs?</a></p>
+<ol class="index">${jumps.join('')}</ol>
+<div class="pick"><button class="nk-btn nk-btn--primary pick__go" id="pick" type="button" hidden>Pick one for me</button><p class="pick__out" id="pick-out" role="status" data-label="How about {0}?"></p></div>
 </div>
 <div class="walk" id="sites">
 <div class="walk__stage" aria-hidden="true"><canvas id="stage"></canvas></div>
 <div class="walk__sites">
-${sites.map(section).join('\n')}
+${sites.map(section).join('')}
 </div>
 <nav class="where" aria-label="Sites">
 <ol>${ticks.join('')}</ol>
@@ -158,7 +158,7 @@ ${foot(WHY)}
 <script src="/pick.js" defer></script>
 </body>
 </html>
-`);
+`));
 fs.writeFileSync('public/404.html', `${head({ title: 'Page not found - Hate the Spurs' })}
 <body>
 <a class="skip" href="#main">Skip to content</a>

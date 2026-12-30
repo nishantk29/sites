@@ -1,9 +1,9 @@
 {
   "id": "R-110",
-  "rule": "Manuals follows the device for light and dark; the choice (Automatic, Light, Dark) is on its Settings page, not a header button",
-  "source": "owner ask 2026-12-21",
+  "rule": "Manuals follows the device for light and dark; the choice (Automatic, Light, Dark) is under Settings in the menu, on the same screen as the other sites, not a header button",
+  "source": "owner ask 2026-12-21; same screen everywhere, owner ask 2026-12-28",
   "scope": "all",
-  "check": "sites/manuals/test/worker.test.mjs",
+  "check": "scripts/theme-toggle.test.mjs",
   "status": "enforced",
   "note": ""
 }

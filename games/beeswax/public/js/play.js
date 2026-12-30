@@ -6,7 +6,7 @@
 //   resumeAction() the "Resume game" action for the home screen (homeHtml's primary slot) when a saved game exists
 //   backStack()   in-game screens and open sheets add history entries, so Back goes to the previous screen or closes the
 //                 sheet instead of leaving the game
-//   guardLeave()  the top bar's home and Game Night links ask first while a game is in progress
+//   guardLeave()  the home, Game Night and Feedback links ask first while a game is in progress
 //   mountMenu()   the Host menu: one Menu button in the same place on every in-game screen, opening a sheet with only the
 //                 items that fit the game (menuItems())
 //   confirmSheet() the one confirm step, a kit sheet (<dialog>, so focus and Escape are the browser's own)
@@ -208,9 +208,9 @@ export function guardLeave({ inProgress = () => false, isHost = () => false, goH
     ? confirm({ title: 'End the game for everyone?', body: 'Everyone playing is taken out of the game. This can’t be undone.', ok: 'End game', cancel: 'Resume', danger: true })
     : confirm({ title: 'Leave this game?', body: saves ? 'Your game is saved. Open it again to pick up where you left off.' : 'You will lose this game if you leave.', ok: 'Leave', cancel: 'Resume' }));
   doc.addEventListener('click', async (e) => {
-    const a = e.target.closest?.('.f-header-home, .f-header-gn, .f-nav__home');
+    const a = e.target.closest?.('.f-header-home, .f-header-gn, .f-nav__home, .f-feedback');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
-    const logo = !a.classList.contains('f-header-gn');
+    const logo = !a.classList.contains('f-header-gn') && !a.classList.contains('f-feedback');
     const playing = inProgress();
     if (!logo && !playing) return; // the Game Night link is a plain link when nothing is in progress
     e.preventDefault();

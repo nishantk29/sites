@@ -1,7 +1,7 @@
 // Computed-style and bounding-box checks on the live pages: run `npm run dev` (port 8788), then `npm run e2e`.
 import { test, expect } from '@playwright/test';
 
-const PAGES = ['/', '/brands', '/brands/s', '/t/audio', '/b/pioneer-dj', '/b/apple', '/m/apple/airpods-pro-3', '/m/pioneer-dj/ddj-flx4', '/search?q=pioneer', '/search?q=zzqxkvj', '/settings', '/help', '/nope'];
+const PAGES = ['/', '/brands', '/brands/s', '/t/audio', '/b/pioneer-dj', '/b/apple', '/m/apple/airpods-pro-3', '/m/pioneer-dj/ddj-flx4', '/search?q=pioneer', '/search?q=zzqxkvj', '/help', '/nope'];
 
 async function audit(page) {
   return page.evaluate(() => {
@@ -73,30 +73,6 @@ test('typing a model in full goes straight to its page', async ({ page }) => {
   await page.locator('input[type="search"]').fill('ddj flx4');
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/m\/pioneer-dj\/ddj-flx4$/);
-});
-
-test('Settings: Dark, Light and Automatic each take effect and stick; there is no theme button in the header', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('[data-theme-toggle]')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Site menu' }).click();
-  await page.getByRole('link', { name: 'Light or dark' }).click();
-  await expect(page.getByRole('heading', { name: 'Settings' })).toBeVisible();
-  await page.waitForLoadState('load');
-  const ground = () => page.evaluate(() => { for (const el of [document.body, document.documentElement]) { const c = getComputedStyle(el).backgroundColor; if (c !== 'rgba(0, 0, 0, 0)') return c; } return ''; });
-  const save = async (label) => { await page.getByRole('radio', { name: label }).check(); await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Save' }).click()]); await expect(page.getByRole('status')).toHaveText('Saved.'); };
-  const system = await ground();
-  await save('Dark');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  expect(await ground()).toBe('rgb(26, 21, 0)');
-  await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.goto('/settings');
-  await expect(page.getByRole('radio', { name: 'Dark' })).toBeChecked();
-  await save('Light');
-  expect(await ground()).toBe('rgb(255, 243, 196)');
-  await save('Automatic');
-  expect(await page.locator('html').getAttribute('data-theme')).toBeNull();
-  expect(await ground()).toBe(system);
 });
 
 test('model page: support link names the product, the arrow stays on the text line', async ({ page }) => {

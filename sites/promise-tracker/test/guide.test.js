@@ -66,8 +66,8 @@ describe('city guide', () => {
     expect((await get('/policies/nothing/')).status).toBe(404);
   });
 
-  it('wears one name everywhere, including the settings, credits and missing pages', async () => {
-    for (const path of ['/', '/about/', '/credits/', '/settings/', '/nothing/', '/policies/jails/']) {
+  it('wears one name everywhere, including the credits and missing pages', async () => {
+    for (const path of ['/', '/about/', '/credits/', '/nothing/', '/policies/jails/']) {
       const text = await (await get(path)).text();
       expect(text, path).toContain('<span class="nk-top__name">City Hall Explained</span>');
       expect(text, path).toContain('href="/upstream.css"');
@@ -144,8 +144,8 @@ describe('the front page answers in plain words', () => {
     expect(phone).toMatch(/h1 \{ font-size: var\(--fs-title1\)/);
     expect(phone).toMatch(/h2 \{ font-size: var\(--fs-title2\)/);
   });
-  it('has the menu on settings and the not-found page too', async () => {
-    for (const path of ['/settings/', '/nothing-here/']) expect(await (await get(path)).text(), path).toContain('class="up-nav"');
+  it('has the menu on the the not-found page too', async () => {
+    for (const path of ['/nothing-here/']) expect(await (await get(path)).text(), path).toContain('class="up-nav"');
   });
   it('has the same menu on every page, marked where you are', async () => {
     for (const [path, label] of [['/policies/jails/', 'Promises'], ['/government/budget/', 'Money'], ['/government/schools/', 'Who runs it'], ['/government/laws-and-rules/', 'Laws']]) {

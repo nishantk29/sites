@@ -108,7 +108,7 @@ textarea.field-input{resize:vertical}
 /* The question is sized to the card, not the window, so it never balloons on a laptop. The cap keeps the longest
    word in the bank (13 letters) on one line, so words wrap whole instead of breaking mid-word. On a short screen
    (a phone on its side) the height caps it too. */
-.question{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);line-height:1.08;letter-spacing:-.03em;text-wrap:pretty;overflow-wrap:break-word;hyphens:none;max-width:24ch}
+.question{margin:0;font-family:var(--f-display-font);font-weight:900;font-size:var(--f-fs-xl);line-height:1.08;letter-spacing:-.03em;overflow-wrap:break-word;hyphens:none;max-width:24ch}
 .question[data-size="short"]{font-size:var(--f-fs-2xl);line-height:1.02}
 .question.enter{animation:card-in var(--f-dur-fast) var(--f-ease) both}
 @keyframes card-in{from{opacity:0;transform:translateX(var(--f-s5))}to{opacity:1;transform:none}}

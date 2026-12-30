@@ -1,6 +1,6 @@
 // Request handling, built from a list of politicians so tests can supply
 // their own registry. src/worker.js wires in the generated registry.
-import { renderCredits, renderIndex, renderItemPage, renderMethodology, renderNotFound, renderPerson, renderSettings } from './render.js';
+import { renderCredits, renderIndex, renderItemPage, renderMethodology, renderNotFound, renderPerson } from './render.js';
 import { publicPeople } from './visible.js';
 import { handleReview } from './review.js';
 import { runJob } from './job.js';
@@ -30,8 +30,8 @@ export function createApp(politicians, { checks = { items: {} }, guide = null, t
   const overlayIds = politicians.map((p) => p.id);
   const notFound = () => html(renderNotFound(guide ? GUIDE_SITE : {}), 404);
   const redirect = (to, url) => Response.redirect(new URL(to, url).toString(), 301);
-  const PAGES = { '/methodology': renderMethodology, '/credits': renderCredits, '/settings': renderSettings };
-  const MOVED = { '/about-the-score': '/methodology/#score', '/about-the-score/': '/methodology/#score', '/help': '/methodology/', '/help/': '/methodology/' };
+  const PAGES = { '/methodology': renderMethodology, '/credits': renderCredits };
+  const MOVED = { '/about-the-score': '/methodology/#score', '/about-the-score/': '/methodology/#score', '/help': '/methodology/', '/help/': '/methodology/', '/settings': '/', '/settings/': '/' };
 
   async function fetch(request, env = {}) {
     const url = new URL(request.url);

@@ -28,7 +28,7 @@ export function sites(root = ROOT) {
 }
 
 // The top bar and footer need these in every site, whether or not the site held them before.
-const CHROME_FILES = ['css/chrome.css', 'js/top.js', 'fonts/instrument-serif-400.woff2', 'fonts/instrument-serif-OFL.txt'];
+const CHROME_FILES = ['css/chrome.css', 'js/top.js', 'js/lines.js', 'fonts/instrument-serif-400.woff2', 'fonts/instrument-serif-OFL.txt'];
 
 // Returns [{ file, want }] for every file that differs from what the sync would write.
 export function plan(root = ROOT) {

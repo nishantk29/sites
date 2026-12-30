@@ -132,11 +132,11 @@ for (const [mode, t] of [['light', light], ['dark', dark]]) {
   });
 }
 
-test('44px taps, 52px primary, visible 3px ink focus ring', () => {
+test('48px taps, 52px primary, visible 3px ink focus ring', () => {
   const k = read('public/family.css');
   assert.match(k, /--f-btn-h:52px/);
-  assert.match(k, /--f-btn-h-sm:44px/);
-  assert.match(k, /--f-tap:44px/);
+  assert.match(k, /--f-btn-h-sm:48px/);
+  assert.match(k, /--f-tap:48px/);
   assert.match(css, /\.field\{[^}]*min-height:var\(--f-btn-h\)/);
   assert.match(css, /\.pad \.f-btn\{[^}]*min-height:var\(--f-btn-h\)/);
   assert.match(css, /\.check-row\{[^}]*min-height:var\(--f-tap\)/);

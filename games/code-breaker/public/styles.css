@@ -33,7 +33,7 @@ b{font-weight:700}
 [tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none}
 .eyebrow{font-size:var(--f-fs-xs);font-weight:700}
 .muted,.note{color:var(--muted);font-size:var(--f-fs-sm)}
-.lede{font-size:var(--f-fs-md);line-height:1.5;text-wrap:pretty}
+.lede{font-size:var(--f-fs-md);line-height:1.5;}
 
 /* buttons: the three family looks with the hub's 3px ink outline and 4px corners; the filled primary is gold */
 .f-btn{border-width:3px;border-radius:var(--f-r-inset);font-weight:700}
@@ -87,7 +87,7 @@ button.ro-car{cursor:pointer;touch-action:manipulation}
 .ro-car.is-pinned{cursor:default}
 .ro-car.is-pinned .ro-name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 @media (hover:hover){button.ro-car:not(.is-picked):not(.is-pinned):hover .ro-art{transform:translateY(-4px)}}
-.ro-status{margin:0;font-size:17px;font-weight:700;line-height:1.35;min-height:2.7em;padding:var(--f-s2) var(--f-margin);display:grid;place-items:center;text-align:center;text-wrap:balance}
+.ro-status{margin:0;font-size:17px;font-weight:700;line-height:1.35;min-height:2.7em;padding:var(--f-s2) var(--f-margin);display:grid;place-items:center;text-align:center;}
 
 /* under the scene: what you press, then what came back */
 .ro-layout{box-sizing:border-box;width:min(var(--f-maxw),100% - 2 * var(--f-margin));margin:0 auto;padding-top:var(--f-s4);display:grid;gap:var(--f-s6);grid-template-columns:minmax(0,1fr)}

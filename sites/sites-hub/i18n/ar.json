@@ -61,6 +61,7 @@
  "Open Over the Line": "افتح Over the Line",
  "Sites": "المواقع",
  "10 sites": "10 مواقع",
+ "Feedback": "ملاحظات",
  "Credits": "الإسناد",
  "Made by hatethespurs": "من صنع hatethespurs",
  "Help and FAQ - Hate the Spurs": "المساعدة والأسئلة - Hate the Spurs",
@@ -100,5 +101,13 @@
  "Text size": "حجم النص",
  "Standard": "عادي",
  "Large": "كبير",
- "Largest": "الأكبر"
+ "Largest": "الأكبر",
+ "Small websites I built: City Hall Explained, NYC Trains, Reelmap, Phone Help, Manuals, Power, Health Care, Game Night, Battles, Over the Line and Be Right Back.": "مواقع صغيرة بنيتها: شرح دار البلدية، قطارات NYC، Reelmap، مساعدة الهاتف، الأدلة، الكهرباء، الرعاية الصحية، Game Night، المعارك، Over the Line، وBe Right Back.",
+ "A list of the small websites I made: City Hall Explained, NYC Trains, Reelmap, Phone Help, Manuals, Power, Health Care, Game Night, Battles, Over the Line and Be Right Back. Each one opens on its own address. Party games are on <0>Game Night</0>.": "قائمة بالمواقع الصغيرة التي صنعتها: شرح دار البلدية، قطارات NYC، Reelmap، مساعدة الهاتف، الأدلة، الكهرباء، الرعاية الصحية، Game Night، المعارك، Over the Line، وBe Right Back. يُفتح كل منها على عنوانه الخاص. ألعاب الحفلات موجودة على <0>Game Night</0>.",
+ "Eleven small websites I built. <0>Why hate the Spurs?</0>": "أحد عشر موقعًا صغيرًا بنيتها. <0>لماذا نكره السبيرز؟</0>",
+ "Be Right Back": "Be Right Back",
+ "A desktop with a chat window": "سطح مكتب فيه نافذة دردشة",
+ "Log on to a family computer from 2004 to 2019.": "سجّل الدخول إلى حاسوب عائلي من 2004 إلى 2019.",
+ "Open Be Right Back": "افتح Be Right Back",
+ "11 sites": "11 مواقع"
 }

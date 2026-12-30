@@ -126,11 +126,6 @@ export function controls(file, text) {
 const unesc = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const attr = (html, re) => { const m = re.exec(html); return m ? unesc(m[1]) : undefined; };
 
-// The one app whose top bar may carry a settings link where the sun/moon button would be (owner, 2026-12-21: Reelmap follows the
-// device and keeps the manual light/dark choice on its Settings page). Every other app's header must still be exactly the
-// default one, button included. Add an app here only on an owner decision.
-const SETTINGS_LINK_APPS = new Set(['sites/reelmap']);
-
 // Re-renders a header or footer from the arguments it shows; shared markup is exactly what chrome.mjs writes for them.
 export function isSharedChrome(el, app = '') {
   try {
@@ -146,12 +141,8 @@ export function isSharedChrome(el, app = '') {
       const help = { href: attr(el, /<a class="nk-top__icon-link" href="([^"]*)"/), label: attr(el, /<a class="nk-top__icon-link" href="[^"]*" aria-label="([^"]*)"/) };
       const home = attr(el, /<a class="nk-top__brand" href="([^"]*)"/);
       const current = /nk-top__brand" href="[^"]*" aria-current/.test(el) ? home : /aria-current="page">/.test(el) ? help.href : '';
-      // an app in SETTINGS_LINK_APPS links to its settings page where the button would be (chrome.mjs, header({ settings }));
-      // a site listed with "themeOn" in site-identity.json renders the bar with no button at all (theme: false)
-      const sHref = !SETTINGS_LINK_APPS.has(app) ? undefined : attr(el, /<a class="nk-top__icon-link nk-top__settings" href="([^"]*)"/);
-      const settings = sHref ? { href: sHref, label: attr(el, /<a class="nk-top__icon-link nk-top__settings" href="[^"]*" aria-label="([^"]*)"/) } : null;
-      const args = { name: attr(el, /<span class="nk-top__name">([^<]*)<\/span>/), home, help, current, settings,
-        family: fam === sites.SITES_URL ? 'sites' : fam === sites.GAMES_URL ? 'games' : 'none', theme: el.includes('data-theme-settings'), menu: el.includes('popovertarget="nk-nav"') };
+      const args = { name: attr(el, /<span class="nk-top__name">([^<]*)<\/span>/), home, help, current,
+        family: fam === sites.SITES_URL ? 'sites' : fam === sites.GAMES_URL ? 'games' : 'none', menu: el.includes('popovertarget="nk-nav"') };
       return sites.header(args) === el;
     }
     if (el.startsWith('<footer class="nk-foot">')) {
@@ -173,6 +164,13 @@ export function isOwnChrome(el) {
   if (el.startsWith('<footer class="nk-foot">')) return /\/credits\/#[a-z-]+"[^>]*>Credits</.test(el) && el.includes('>Made by hatethespurs<');
   return false;
 }
+
+// A site with "screens" in site-identity.json draws old computer screens in those stylesheets (owner ask): the type scale,
+// 15px minimum and control height do not apply to them. Everything else on the site is checked as usual.
+export const periodScreens = (app, root = ROOT) => {
+  const f = join(root, 'scripts/site-identity.json');
+  return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')).sites?.[app]?.screens || [] : [];
+};
 
 export function chromeMarkup(file, text, app = '', own = false) {
   if (!/\.(html|js|mjs|ts)$/.test(file)) return 0;
@@ -251,7 +249,8 @@ export function scanFoundation(app, root = ROOT) {
       if (KIT_COPY.test(note.replace(/^public\//, ''))) continue;
       const text = readFileSync(f, 'utf8');
       if (d === 'public' && /\.js$/.test(f)) js.push({ rel, text });
-      const counts = { ...fontSizes(note, text), ...controls(note, text), 'chrome-markup': (d === 'public' || note.endsWith('.html')) ? chromeMarkup(note, text, app, ownChrome(app, root)) : 0 };
+      const screen = periodScreens(app, root).includes(note);
+      const counts = { ...(screen ? {} : { ...fontSizes(note, text), ...controls(note, text) }), 'chrome-markup': (d === 'public' || note.endsWith('.html')) ? chromeMarkup(note, text, app, ownChrome(app, root)) : 0 };
       for (const [rule, n] of Object.entries(counts)) if (n > 0) out.push({ app, rule, note });
     }
   }

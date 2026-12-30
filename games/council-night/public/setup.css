@@ -8,7 +8,7 @@ html[data-gs] .layout .col-main{color:var(--f-ink)}
 .gs h1,.gs h2,.gs p,.gs ul,.gs ol{margin:0}
 .gs ul,.gs ol{list-style:none;padding:0}
 :where(.gs) button{font:inherit;color:inherit}
-.gs-disp,.gs-h{font-family:var(--f-display-font);font-weight:800;text-transform:none;letter-spacing:.01em;line-height:1.05;text-wrap:balance}
+.gs-disp,.gs-h{font-family:var(--f-display-font);font-weight:800;text-transform:none;letter-spacing:.01em;line-height:1.05;}
 .gs-h{font-size:clamp(1.9rem,8.4vw,2.4rem);outline:none}
 .gs-sub{color:var(--f-muted);margin-top:calc(-1 * var(--f-s2))}
 .gs-grp{font-size:1rem;font-weight:600;color:var(--f-muted);margin-bottom:var(--f-s2)}
