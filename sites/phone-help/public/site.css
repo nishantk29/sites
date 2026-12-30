@@ -253,7 +253,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .where h1{font-size:min(clamp(1.875rem,7.4vw,2.875rem),max(9.25vw,1.875rem));line-height:var(--tall);font-weight:800;letter-spacing:-.02em}
 .where h2{font-size:min(1.375rem,max(8vw,1.375rem));line-height:var(--tall);font-weight:800;margin-block-end:var(--s2)}
 .where .names{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.625rem),1fr))}
-#globe{width:min(100%,46svh,440px);aspect-ratio:1;justify-self:center;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none}#globe:active{cursor:grabbing}
+#globe{width:min(100%,46svh,440px);aspect-ratio:1;justify-self:center;cursor:grab;touch-action:manipulation;-webkit-user-select:none;user-select:none}#globe:active{cursor:grabbing}
 .pick{width:100%;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) var(--s4);border:3px solid var(--words);border-radius:8px;background:var(--sheet);color:var(--words);font:inherit;font-size:min(1.375rem,max(8vw,1.375rem));font-weight:750;text-align:start;cursor:pointer}.pick svg{flex:none}
 .pick+.quiet{margin-block-start:var(--s2)}
 .where .sos{max-width:none}.where .group{min-width:0}.where .help .moves{flex-direction:column;align-items:stretch;gap:var(--s1)}.where .help .link{align-self:flex-start}.where .help .link:first-child{margin-block-start:calc(var(--s3) * -1)}:is(:lang(ta),:lang(ml)) .where h2{font-size:1.25rem}.known{font-size:1.25rem;line-height:1.5;font-weight:700}.known bdi{white-space:nowrap}
