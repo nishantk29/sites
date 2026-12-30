@@ -181,3 +181,5 @@ body.y2009.win #startmenu { overflow: visible !important; margin-top: 40px; }
 #again { display: flex; justify-content: center; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); background: rgba(0,0,0,.45); }
 #redo { min-height: 44px; border: 0; background: none; color: #fff; text-decoration: underline; font-size: 0.875rem; padding: 0 12px; }
 body.y2004.mac #again { margin-top: auto; }
+/* On a narrow 2009 taskbar the date gives way, so Log off and the sound button keep their room. */
+@media (max-width: 499px) { body.y2009.win #tray { display: flex; align-items: center; gap: 2px; padding-right: 6px; } body.y2009.win #clock { align-self: center; padding-right: 0; } body.y2009.win #tray .date, body.y2009.win #tray .peek { display: none; } }

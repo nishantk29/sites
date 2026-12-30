@@ -60,7 +60,7 @@ function facebook() {
     post('Sam', '1 hour ago', 'added 47 photos to the album "farewell party!!! (dont judge)"', 6, el('div', { className: 'album' }, photo('cake', ''), photo('fireworks', ''), photo('beach', ''))),
     post('Omar', '3 hours ago', 'just took the first ride on the Dubai Metro. no driver. NO DRIVER.', 32),
     post('Diego', 'yesterday', 'is watching Avatar in 3D for the 4th time', 21),
-    el('article', {}, el('p', {}, el('b', {}, 'Mei'), ' poked you.'), button('Poke back', (e) => { e.target.textContent = 'You poked Mei. This never ends.'; e.target.disabled = true; click(); }, 'link')),
+    el('article', {}, el('p', {}, el('b', {}, 'Mei'), ' poked you.'), button('Poke back', (e) => { found('poke'); e.target.textContent = 'You poked Mei. This never ends.'; e.target.disabled = true; click(); }, 'link')),
     el('article', {}, el('p', {}, el('b', {}, 'Omar'), ' needs a fence post for his farm.'), button('Open FarmTown', farm, 'link')));
   appWindow('fb', 'Facebook', 'fb', '', 520, feed);
 }
@@ -79,7 +79,7 @@ function farm() {
         if (coins < 5) { toast('FarmTown', 'Not enough coins. Ask your friends!'); return; }
         pay(-5); state = { sign, worth }; plot.textContent = '🌱'; plot.setAttribute('aria-label', `${name} growing`); click();
         later(() => { if (state) { state.ripe = true; plot.textContent = sign; plot.setAttribute('aria-label', `${name} ready to harvest`); } }, secs * 1000);
-      } else if (state.ripe) { pay(state.worth); state = null; plot.textContent = ''; plot.setAttribute('aria-label', 'Empty plot'); signedIn(); }
+      } else if (state.ripe) { pay(state.worth); found('harvest'); state = null; plot.textContent = ''; plot.setAttribute('aria-label', 'Empty plot'); signedIn(); }
     }, 'plot');
     plot.setAttribute('aria-label', 'Empty plot');
     return plot;
@@ -118,7 +118,7 @@ function youtube() {
   every(() => {
     if (!open.has('yt')) return false;
     if (buffering > 0) buffering -= 1;
-    else if (playing) { t += 1; bar.value = (bar.value + 1) % 100; if (t % 4 === 0 && !muted) note([72, 76, 79, 84][(t / 4) % 4], 0, 0.2, 'square', 0.03); if (t % 45 === 20) buffering = 16; }
+    else if (playing) { t += 1; if (t === 30) found('keyboardcat'); bar.value = (bar.value + 1) % 100; if (t % 4 === 0 && !muted) note([72, 76, 79, 84][(t / 4) % 4], 0, 0.2, 'square', 0.03); if (t % 45 === 20) buffering = 16; }
     frame();
     return true;
   }, 160);
@@ -132,7 +132,7 @@ function bbm() {
     ['did u see the news about michael jackson', [['yeah cant believe it', 'been playing thriller all day'], ['my status says RIP', 'saw it. everyones does']]],
   ]);
   const win = appWindow('bbm', 'BlackBerry Messenger - Sam', 'bbm', 'bbmwin', 360,
-    el('div', { className: 'bar2' }, el('span', {}, el('b', {}, 'Sam'), ' ~ "stuck in traffic" 🔴'), button('PING!!!', () => { buzz(); const w = open.get('bbm').node; w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); log.append(el('p', { className: 'ping' }, 'PING!!!')); log.scrollTop = log.scrollHeight; })),
+    el('div', { className: 'bar2' }, el('span', {}, el('b', {}, 'Sam'), ' ~ "stuck in traffic" 🔴'), button('PING!!!', () => { found('ping'); buzz(); const w = open.get('bbm').node; w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake'); log.append(el('p', { className: 'ping' }, 'PING!!!')); log.scrollTop = log.scrollHeight; })),
     log, replies);
   return win;
 }
@@ -148,7 +148,7 @@ function itunes() {
       if (!open.has('itunes')) return false;
       bar.value += 4; state.textContent = `Copying song ${Math.ceil(bar.value * 2.14)} of 214. Do not disconnect.`;
       if (bar.value < 100) return true;
-      state.textContent = 'iPod sync is complete. OK to disconnect.'; signedIn(); return false;
+      found('synced'); state.textContent = 'iPod sync is complete. OK to disconnect.'; signedIn(); return false;
     }, 250);
   });
   appWindow('itunes', 'iTunes', 'music', '', 480,

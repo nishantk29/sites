@@ -47,3 +47,12 @@ test('the questions never name a year', () => {
   for (const label of words) assert.doesNotMatch(label, /20\d\d|Windows|\bMac\b/, label);
   assert.doesNotMatch(read('index.html'), /id="years"|id="systems"/);
 });
+
+test('every hidden sticker can be earned, and only listed ones', () => {
+  const finds = readFileSync(new URL('../public/finds.js', import.meta.url), 'utf8');
+  const listed = [...finds.matchAll(/^ {2}\['(\w+)', 20\d\d,/gm)].map((m) => m[1]);
+  assert.equal(listed.length, 13);
+  const code = ['finds.js', 'desk.js', 'apps.js', 'y2009.js'].map((f) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8')).join('\n');
+  const earned = new Set([...code.matchAll(/\bfound\('(\w+)'\)/g)].map((m) => m[1]));
+  assert.deepEqual([...earned].sort(), [...listed].sort());
+});
