@@ -1,7 +1,8 @@
 // The feedback page (src/feedback.js): what it keeps, what it refuses, and that it never runs or trusts what was typed.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { feedback, ours, language, DAILY, MAX } from '../src/feedback.js';
+import { readFileSync } from 'node:fs';
+import { feedback, ours, language, DAILY, MAX, RTL } from '../src/feedback.js';
 import { THEME_SCRIPT_HASH } from '../../../packages/foundation/theme-hash.mjs';
 
 const HERE = 'https://sites.hatethespurs.com';
@@ -73,4 +74,16 @@ test('the same note twice in a day is kept once', async () => {
 test('the policy allows exactly the shared light and dark script', async () => {
   const res = await feedback(new Request(`${HERE}/feedback/`), {});
   assert.ok(res.headers.get('content-security-policy').includes(`script-src ${THEME_SCRIPT_HASH} `));
+});
+
+test('the form speaks every language Phone Help offers, and the two agree on the word for Feedback', () => {
+  const at = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8'));
+  const words = at('../src/feedback-words.json'), keys = Object.keys(words.en);
+  for (const { code, dir } of at('../../phone-help/public/lang/languages.json')) {
+    assert.deepEqual(Object.keys(words[code] || {}), keys, code);
+    assert.equal(at(`../../phone-help/public/lang/${code}.json`)['nav.feedback'], words[code].link, code);
+    assert.equal(language(code), code, code);
+    assert.equal(RTL.includes(code), dir === 'rtl', `${code} reads the wrong way`);
+  }
+  for (const [tag, code] of [['zh-TW', 'zh-Hant'], ['zh-CN', 'zh-Hans'], ['nb-NO', 'no'], ['iw', 'he']]) assert.equal(language(tag), code, tag);
 });
