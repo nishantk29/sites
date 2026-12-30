@@ -67,10 +67,9 @@ const GEAR = '<path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"/><circle 
 const choices = (p, label, kind, options) => `<div role="group" aria-label="${label}"><span class="${p}settings__label" aria-hidden="true">${label}</span>`
   + options.map(([v, word], i) => `<button type="button" class="${p}settings__choice" data-${kind}-choice="${v}" aria-pressed="${i === 0}"><span>${word}</span></button>`).join('')
   + '</div>';
-const BACK = '<path d="M15 5l-7 7 7 7"/>';
 const icon = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 export const themeSettings = (p) => `<div class="${p}settings" data-theme-settings><button type="button" class="${p}settings__row" popovertarget="${p}prefs">${icon(GEAR)}<span>Settings</span></button>`
-  + `<div class="${p}prefs" id="${p}prefs" popover role="dialog" aria-label="Settings"><div class="${p}prefs__bar"><button type="button" class="${p}prefs__back" popovertarget="${p}prefs" popovertargetaction="hide">${icon(BACK)}<span>Back</span></button><strong>Settings</strong></div><div class="${p}prefs__list">`
+  + `<div class="${p}prefs" id="${p}prefs" popover role="dialog" aria-label="Settings"><div class="${p}prefs__bar"><button type="button" class="${p}prefs__back" popovertarget="${p}prefs" popovertargetaction="hide">Back</button><strong>Settings</strong></div><div class="${p}prefs__list">`
   + choices(p, 'Light or dark', 'theme', [['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']])
   + choices(p, 'Text size', 'text', [['standard', 'Standard'], ['large', 'Large'], ['largest', 'Largest']])
   + `</div></div></div>`;

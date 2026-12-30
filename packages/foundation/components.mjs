@@ -143,7 +143,8 @@ const TEMPLATE = `
 .$pprefs__bar{position:sticky;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:$s2;padding:env(safe-area-inset-top) $margin 0;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg);background:$bg}
 .$pprefs__bar strong{font-size:$fs-h3}
 .$psettings .$pprefs__back{justify-self:start;width:auto;gap:$s1;padding:0 $s2 0 0}
-[dir="rtl"] .$pprefs__back svg{transform:scaleX(-1)}
+.$pprefs__back::before{content:"\\2039";font-size:$fs-h2;line-height:1}
+[dir="rtl"] .$pprefs__back::before{content:"\\203A"}
 .$pprefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:$s2 $margin $s5}
 .$psettings .$psettings__choice{justify-content:space-between;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg);border-radius:0;font-weight:$w-regular}
 .$psettings .$psettings__choice[aria-pressed="true"]{font-weight:$w-bold}

@@ -1,4 +1,4 @@
-/* Sites hub (scripts/site-identity.json). Fonts are SIL OFL 1.1. */
+/* Fonts are SIL OFL 1.1. */
 @font-face{font-family:"Shrikhand";font-style:normal;font-weight:400;size-adjust:88%;font-display:block;src:url("/fonts/shrikhand-400.woff2") format("woff2")}
 @font-face{font-family:"Gabarito";font-style:normal;font-weight:400 900;font-display:block;src:url("/fonts/gabarito-var.woff2") format("woff2")}
 :root{--font:"Gabarito",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
@@ -7,7 +7,7 @@
 h1,h2,.nk-textpage h1,.nk-textpage h2{font-weight:var(--w-regular)}
 h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 
-/* Each site's colours and lettering come from the site itself: cards.css. */
+/* Site colours and lettering: cards.css. */
 :root{--bg:#ffffff;--bg-alt:#eef0f4;--surface:#ffffff;--ink:#0d0f13;--ink-2:#2a2e36;--ink-3:#474d58;--rule:#d5d9e0;--link:#0d0f13;--stage-dark:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1}}
 :root[data-theme="dark"]{--bg:#0c0e12;--bg-alt:#171a20;--surface:#12151a;--ink:#f2f4f8;--ink-2:#d0d5de;--ink-3:#a9b0bc;--rule:#2b303a;--link:#f2f4f8;--stage-dark:1}
@@ -61,7 +61,7 @@ h3,h4{font-family:var(--font);font-weight:var(--w-strong)}
 .pick__out{margin:0;max-width:52ch;color:var(--ink-2)}
 .pick__out:empty{display:none}
 
-/* One swipe, wheel turn or page key settles on the next screen; none can be skipped. */
+/* One swipe or page key, one screen. */
 :root{--top-h:56px;--where-h:calc(var(--control-h) + env(safe-area-inset-bottom,0px));--foot-h:10.25rem}
 html:has(body.home){scroll-snap-type:y mandatory}
 .home .nk-top,.site{scroll-snap-align:start}
@@ -91,7 +91,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .tick::before{content:"";width:1.5rem;height:4px;background:var(--ink-3)}
 .tick[aria-current]::before{width:2.25rem;height:12px;background:var(--mark)}
 .where__count{margin:0;width:5em;text-align:end;height:1.5em;line-height:1.5;contain:strict;font-variant-numeric:tabular-nums;white-space:nowrap}
-/* A phone: the count above the marks, which run edge to edge; their tap targets overlap a little. */
+/* Phone: tap targets overlap a little. */
 @media (max-width:39.99rem) and (orientation:portrait){
   :root{--where-h:calc(var(--control-h) + var(--s5) + env(safe-area-inset-bottom,0px))}
   .where{flex-direction:column-reverse;align-items:start;gap:0}
@@ -113,7 +113,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .has-stage #stage:active{cursor:grabbing}
 .has-stage .walk__sites{position:relative;pointer-events:none}
 .has-stage .site__art{display:none}
-/* Held upright: the picture has its own solid band, and its margin gives --up back to the foot. */
+/* Upright: its margin gives --up back to the foot. */
 @media (max-width:59.99rem) and (orientation:portrait){
   .walk{--room:18.5rem;--stage-h:max(5rem,calc(100svh - var(--where-h) - max(var(--room),var(--words,0px))));--up:var(--foot-h);--under:var(--s4)}
   .site{align-content:start;gap:var(--under);padding-top:0}
@@ -162,7 +162,7 @@ html:has(body.home){scroll-snap-type:y mandatory}
 .nk-foot__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s3) var(--s5);width:min(var(--maxw),100% - 2 * var(--margin));margin-inline:auto;padding:var(--s7) 0}
 .nk-foot__in::before{content:"";flex:0 0 100%;height:3px;background:0 0 / 100% 100%}
 .nk-foot a{color:inherit}
-/* COYG under the colour line, in room taken from the padding so the foot is no taller. */
+/* COYG: room taken from the padding. */
 .why{flex:0 0 100%;display:flex;justify-content:center;margin:0}
 .why svg{display:block;height:3.625rem;max-width:100%}
 .why svg{fill:none;stroke:#fff4f6;stroke-width:18}

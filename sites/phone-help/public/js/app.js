@@ -495,7 +495,7 @@ async function speak(code) {
   words = lang === 'en' ? english : shaped(await json(`lang/${lang}.json`).catch(() => ({})), lang);
   root.lang = lang; root.dir = L().dir;
   // The shared bar is written in English: its own words follow the page.
-  const bar = { '.nk-nav-btn__word': 'nav.menu', '.nk-nav__home span': 'nav.home', '.nk-prefs__back span': 'step.back', '.nk-nav a[href="#about"] span': 'help.title', '.nk-nav a[href="#privacy"] span': 'privacy.title' };
+  const bar = { '.nk-nav-btn__word': 'nav.menu', '.nk-nav__home span': 'nav.home', '.nk-prefs__back': 'step.back', '.nk-nav a[href="#about"] span': 'help.title', '.nk-nav a[href="#privacy"] span': 'privacy.title' };
   for (const [where, key] of Object.entries(bar)) { const e = document.querySelector(where); if (e) { e.dataset.en ??= e.textContent; e.textContent = lang === 'en' && !where.includes('privacy') ? e.dataset.en : t(key); } }
   const menu = document.querySelector('.nk-nav-btn'), about = document.querySelector('.nk-nav a[href="#about"]');
   if (menu) menu.ariaLabel = menu.title = t('nav.menu'); if (about) about.ariaLabel = about.title = t('help.title');

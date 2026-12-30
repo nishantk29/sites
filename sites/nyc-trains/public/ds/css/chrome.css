@@ -98,7 +98,8 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-prefs__bar{position:sticky;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--s2);padding:env(safe-area-inset-top) var(--margin) 0;border-bottom:var(--line) solid color-mix(in srgb,var(--ink) 20%,var(--bg));background:var(--bg)}
 .nk-prefs__bar strong{font-size:var(--nk-fs-h3)}
 .nk-settings .nk-prefs__back{justify-self:start;width:auto;gap:var(--s1);padding:0 var(--s2) 0 0}
-[dir="rtl"] .nk-prefs__back svg{transform:scaleX(-1)}
+.nk-prefs__back::before{content:"\2039";font-size:var(--nk-fs-h2);line-height:1}
+[dir="rtl"] .nk-prefs__back::before{content:"\203A"}
 .nk-prefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:var(--s2) var(--margin) var(--s5)}
 .nk-settings .nk-settings__choice{justify-content:space-between;border-bottom:var(--line) solid color-mix(in srgb,var(--ink) 20%,var(--bg));border-radius:0;font-weight:var(--nk-w-regular)}
 .nk-settings .nk-settings__choice[aria-pressed="true"]{font-weight:var(--nk-w-bold)}
