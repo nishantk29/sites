@@ -63,6 +63,25 @@ for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
     await context.close();
     srv.close();
   }
+  // Phone Help in simple mode: Next under the first step, on the same small iPhone and on an ordinary one.
+  if (!asked.length || asked.includes('sites/phone-help')) {
+    const srv = await serve(path.join(ROOT, 'sites/phone-help/public'));
+    for (const [width, height] of [[375, 548], [390, 664]]) {
+      const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile' });
+      await context.addInitScript(() => localStorage.setItem('simple', '1'));
+      const page = await context.newPage();
+      await page.goto(`http://127.0.0.1:${srv.address().port}/#ring`);
+      await page.waitForSelector('.bar.moves .big', { state: 'attached', timeout: 10000 });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(600);
+      const bottom = await page.evaluate(() => Math.round([...document.querySelectorAll('.bar.moves .big')].find((e) => e.checkVisibility()).getBoundingClientRect().bottom));
+      const why = bottom > height + 1 ? `Next ends at ${bottom}px, the screen at ${height}px` : '';
+      console.log(`${why ? 'FAIL ' : 'ok   '} ${engine} sites/phone-help simple mode ${width}x${height}${why && ': ' + why}`);
+      if (why) failed++;
+      await context.close();
+    }
+    srv.close();
+  }
   await browser.close();
 }
 process.exit(failed ? 1 : 0);
