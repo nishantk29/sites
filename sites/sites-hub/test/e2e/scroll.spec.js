@@ -100,10 +100,13 @@ test('the page keys move one screen, down to the foot and back up', async ({ pag
   await walk(page, (way) => page.keyboard.press(way > 0 ? 'PageDown' : 'PageUp'));
 });
 
-test('the first screen names all the sites, and each name goes to its site', async ({ page }) => {
-  await expect(page.locator('.intro__line')).toContainText(/^Ten small websites/);
+test('the first screen names all the sites, and each name opens its site', async ({ page }) => {
+  await expect(page.locator('.intro__line')).toContainText(/^Eleven small websites/);
   for (const s of SITES) await expect(page.locator('.jump', { hasText: s.name })).toBeInViewport({ ratio: 1 });
-  await page.locator('.jump', { hasText: 'Power' }).click();
+  // A name opens the site itself, the same place its screen's own button goes. The dots are the way to a site's screen.
+  const at = (els) => els.map((e) => e.host + e.pathname);
+  expect(await page.locator('.jump').evaluateAll(at)).toEqual(await page.locator('.site .go').evaluateAll(at));
+  await page.locator('.tick[aria-label="Power"]').click();
   await rest(page);
   await expect(page.locator('.where__count')).toHaveText(`6 of ${SITES.length}`);
 });
