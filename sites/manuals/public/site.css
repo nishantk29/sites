@@ -100,6 +100,7 @@ h1,h2,h3{font-family:var(--font-display);}
 
 /* Device types: the objects in open space, named underneath. */
 .types{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9rem),1fr));gap:var(--s6) var(--s4)}
+@media (max-width:39.99rem){.types .art{max-width:13rem}}
 @media (min-width:40rem){.types{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:64rem){.types{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s7) var(--s5)}}
 .types a{display:grid;justify-items:center;gap:var(--s1);text-align:center;color:var(--ink);text-decoration:none}
