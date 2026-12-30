@@ -162,13 +162,13 @@ const TEMPLATE = `
 .$psettings button:focus-visible{outline:3px solid $ink;outline-offset:-3px}
 .$psettings__label{display:block;padding:$s5 $s3 $s2;font-size:$fs-small;font-weight:$w-bold}
 /* The chosen text size, on top of the device's own: every size here is in rem. */
-/* Simple mode, off until chosen in Settings (owner, 2026-12-26 and 2026-12-30): larger letters and nothing moving. */
+/* Simple mode, off until chosen in Settings (owner, 2026-12-26 and 2026-12-30): larger letters and a still background. */
 :root[data-simple]{font-size:118.75%}
 @media (max-height:600px){:root[data-simple]{font-size:103.125%}} /* a very short phone: the first button must stay on its first screen */
 :root[data-text="large"]{font-size:112.5%}
 :root[data-text="largest"]{font-size:125%}
 :root[data-simple][data-text]{font-size:125%}
-:root[data-simple] *,:root[data-simple] *::before,:root[data-simple] *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+:root[data-simple] .bg-scene,:root[data-simple] .bg-scene *{animation:none!important} /* only the background decoration stops: what a game or lesson moves stays */
 :root[data-simple] .$pbtn{white-space:normal}
 /* Bigger text may need two lines in a button rather than run off a narrow phone. */
 :root[data-text] .$pbtn{white-space:normal}

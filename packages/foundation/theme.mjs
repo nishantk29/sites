@@ -6,7 +6,7 @@
 //      choice again. The browser bar takes the top bar's own colour. It also owns the three
 //      choices: one delegated click handler, the aria state, <meta name="theme-color"> and the dark favicon / logo variants.
 //   2. themeSettings(prefix): the "Settings" row in the menu, holding light or dark, the text size and simple mode
-//      (off until chosen: larger letters and no moving decoration).
+//      (off until chosen: larger letters and still backgrounds).
 //   3. Its CSS, in packages/foundation/components.mjs (rendered into family.css and chrome.css).
 // The choice only swaps ground, ink and surface tokens. Each app's accent colours are untouched by it.
 // Pages carry the script as <!-- gk-theme {} --><script>…</script><!-- /gk-theme --> (games) or nk-theme (sites);
