@@ -1,0 +1,8 @@
+{
+  "rule": "The feedback form reads in every language Phone Help offers, right to left where that language is, and Phone Help passes its chosen language to it",
+  "source": "owner ask 2026-12-25 (Phone Help in as many languages as possible)",
+  "scope": "all",
+  "check": "sites/sites-hub/test/feedback.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
