@@ -117,7 +117,7 @@ Every site's header is one solid bar in the site's own colour with its name in i
 
 Every game and site follows the system setting (`prefers-color-scheme`) until the visitor picks Light or Dark under Settings. Source: `packages/foundation/theme.mjs`.
 
-- **Where the choice is (owner, 2026-12-26).** No switch on the page and none in the top bar. Every menu has a "Settings" row. On most apps it opens in place to Automatic, Light and Dark (52px rows, a tick on the chosen one). A site with a Settings page of its own (City Hall Explained, Manuals, Power, Reelmap) links to it instead. Do not add a second control.
+- **Where the choice is (owner, 2026-12-26).** No switch on the page and none in the top bar. Every menu has a "Settings" row. On most apps it opens its own screen with a Back button, holding light or dark and the text size (52px rows, a tick on the chosen one). Nothing unfolds inside the menu (owner, 2026-12-28). A site with a Settings page of its own (City Hall Explained, Manuals, Reelmap) links to it instead. Do not add a second control.
 - **Automatic.** The default. It forgets any saved choice, so the app follows the device again. Light and Dark are kept even when they match the device today.
 - **Browser bar.** `<meta name="theme-color">` takes the top bar's own background, on load, on a pick and on a live device change.
 - **Choice.** Light or Dark is kept in one cookie for every app on `*.hatethespurs.com` (`theme=light|dark`, `Domain=.hatethespurs.com; Path=/; Max-Age=31536000; SameSite=Lax`, nothing personal), with `localStorage` as the fallback. Browsers shorten script-set cookies (Brave to about six months, Safari sooner); the page asks for a year. Navigation, service-worker updates and deploys never reset it: nothing server-side or cached holds it.
@@ -131,7 +131,7 @@ Every game and site follows the system setting (`prefers-color-scheme`) until th
 Owner ask, 2026-12-26. Under Settings, beside light and dark: Standard, Large (112.5%) and Largest (125%), on top of the device's own size. Source: `packages/foundation/theme.mjs`.
 
 - The choice is one `text` cookie shared by every app, with `localStorage` as the fallback, applied before first paint as `<html data-text="large|largest">`. Manuals' Worker writes it on the server.
-- Sites with their own Settings page (City Hall Explained, Manuals, Power, Reelmap) offer it there.
+- Sites with their own Settings page (City Hall Explained, Manuals, Reelmap) offer it there.
 - Size type in rem or a token, never px, or it will not grow. `scripts/theme-toggle.test.mjs` checks the sites' stylesheets.
 - At Largest nothing may scroll sideways on a 360px phone. Buttons may wrap to two lines.
 
