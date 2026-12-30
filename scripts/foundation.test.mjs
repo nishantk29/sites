@@ -151,7 +151,7 @@ test('the top bar reads the same on games and sites: house icon and a visible fa
   assert.match(CHROME, /\.nk-top__brand \{[^}]*font-size: var\(--nk-fs-body\); font-weight: var\(--nk-w-bold\)/);
 });
 
-test('the footer is one compact row on both families: no vertical padding (the two 44px links are the height), Credits and Made by, an optional 15px note', () => {
+test('the footer is one compact row on both families: no vertical padding (the two 48px links are the height), Credits and Made by, an optional 15px note', () => {
   assert.match(KIT, /\.f-footer--game\{display:block;padding:0 env\(safe-area-inset-right\) env\(safe-area-inset-bottom\)/);
   assert.match(CHROME, /\.nk-foot \{ border-top: var\(--line\) solid var\(--ink\); padding: 0 0 env\(safe-area-inset-bottom\)/);
   assert.match(KIT, /\.f-footer-note\{flex:1 0 100%;margin:0;font-size:var\(--f-fs-small\)/);

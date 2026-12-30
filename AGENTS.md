@@ -25,7 +25,7 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Small, plain and phone-first. Vanilla HTML, CSS and JS; ES modules on the server; no framework, and mostly no build step.
 - Few dependencies. Add one only when you can say why in the PR. Games are Cloudflare Workers with static assets, and Durable Objects where a game needs a room.
 - Works offline as an installable PWA, and without JavaScript where the page is just links.
-- Accessible by default: keyboard and focus work, text contrast of at least 4.5:1 in light and dark, 44px touch targets, and everything respects `prefers-reduced-motion`.
+- Accessible by default: keyboard and focus work, text contrast of at least 4.5:1 in light and dark, 48px touch targets, and everything respects `prefers-reduced-motion`.
 - Finish what you touch. A change comes with its tests, and the docs it makes wrong get fixed in the same PR.
 
 ## Design rules
