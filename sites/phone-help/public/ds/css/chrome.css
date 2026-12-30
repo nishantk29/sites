@@ -99,7 +99,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:var(--page-bottom)}
 .nk-prefs__bar strong{font-size:var(--nk-fs-h3)}
 .nk-settings .nk-prefs__back{justify-self:start;width:auto;gap:var(--s1);padding:0 var(--s2) 0 0}
 [dir="rtl"] .nk-prefs__back svg{transform:scaleX(-1)}
-.nk-prefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:var(--s2) var(--margin) var(--nk-s6)}
+.nk-prefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:var(--s2) var(--margin) var(--s5)}
 .nk-settings .nk-settings__choice{justify-content:space-between;border-bottom:var(--line) solid color-mix(in srgb,var(--ink) 20%,var(--bg));border-radius:0;font-weight:var(--nk-w-regular)}
 .nk-settings .nk-settings__choice[aria-pressed="true"]{font-weight:var(--nk-w-bold)}
 .nk-settings__choice[aria-pressed="true"]::after{content:"\2713"}

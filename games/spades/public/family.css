@@ -523,7 +523,7 @@
 .f-prefs__bar strong{font-size:var(--f-fs-h3)}
 .f-settings .f-prefs__back{justify-self:start;width:auto;gap:var(--f-s1);padding:0 var(--f-s2) 0 0}
 [dir="rtl"] .f-prefs__back svg{transform:scaleX(-1)}
-.f-prefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:var(--f-s2) var(--f-margin) var(--f-s6)}
+.f-prefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:var(--f-s2) var(--f-margin) var(--f-s5)}
 .f-settings .f-settings__choice{justify-content:space-between;border-bottom:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg));border-radius:0;font-weight:var(--f-w-regular)}
 .f-settings .f-settings__choice[aria-pressed="true"]{font-weight:var(--f-w-bold)}
 .f-settings__choice[aria-pressed="true"]::after{content:"\2713"}

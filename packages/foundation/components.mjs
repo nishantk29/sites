@@ -144,7 +144,7 @@ const TEMPLATE = `
 .$pprefs__bar strong{font-size:$fs-h3}
 .$psettings .$pprefs__back{justify-self:start;width:auto;gap:$s1;padding:0 $s2 0 0}
 [dir="rtl"] .$pprefs__back svg{transform:scaleX(-1)}
-.$pprefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:$s2 $margin $s6}
+.$pprefs__list{box-sizing:border-box;width:min(32rem,100%);margin-inline:auto;padding:$s2 $margin $s5}
 .$psettings .$psettings__choice{justify-content:space-between;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg);border-radius:0;font-weight:$w-regular}
 .$psettings .$psettings__choice[aria-pressed="true"]{font-weight:$w-bold}
 .$psettings__choice[aria-pressed="true"]::after{content:"\\2713"}
