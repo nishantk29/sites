@@ -7,7 +7,7 @@ import { bring, canHear, hear, ready, words } from './voice.js';
 const APPLE = 'ar ca hr cs da nl en fi fr de el he hi hu id it ja ko ms zh-Hans zh-Hant no pl pt ro ru sk es sv th tr uk vi'.split(' ');
 export const phoneCan = (lang, { apple, own }) => own && (!apple || APPLE.includes(lang));
 // What to do when the phone's own listening ends without words. "none": ask again. "mic": it is not allowed. "pack": it does not work here.
-export const next = (error, silent) => (error === 'aborted' ? '' : error === 'not-allowed' || error === 'audio-capture' ? 'mic' : (error === 'no-speech' || !error) && silent < 2 ? 'none' : 'pack');
+export const next = (error, silent) => (error === 'aborted' ? '' : error === 'not-allowed' || error === 'audio-capture' ? 'mic' : error === 'no-speech' || (!error && silent < 2) ? 'none' : 'pack');
 const isApple = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 let silent = 0, busy;

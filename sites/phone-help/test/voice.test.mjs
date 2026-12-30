@@ -38,8 +38,8 @@ test('the phone listens by itself wherever it can', () => {
 test('a pack is offered when the phone cannot listen, not when nobody spoke or the microphone is off', () => {
   for (const e of ['network', 'service-not-allowed', 'language-not-supported']) assert.equal(next(e, 1), 'pack', e);
   for (const e of ['not-allowed', 'audio-capture']) assert.equal(next(e, 1), 'mic', e);
-  assert.equal(next('no-speech', 1), 'none'); assert.equal(next(undefined, 1), 'none');
-  assert.equal(next(undefined, 2), 'pack', 'silent twice: it does not work here');
+  assert.equal(next('no-speech', 3), 'none'); assert.equal(next(undefined, 1), 'none');
+  assert.equal(next(undefined, 2), 'pack', 'ended twice without a word or a reason: it does not work here');
   assert.equal(next('aborted', 5), '');
 });
 
