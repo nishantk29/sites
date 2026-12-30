@@ -70,7 +70,7 @@ details.sources { margin: var(--s7) 0 0; }
 .learn a.nk-btn { text-decoration: none; }
 
 /* One stop */
-.stop-lines { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s1); margin: 0 0 var(--s4); }
+.stop-lines { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s3); margin: 0 0 var(--s4); }
 .stop-lines > span:last-child { margin-left: var(--s2); font-weight: 700; }
 .stop-lines > b { margin-right: var(--s2); }
 .stop-lines > b + span:last-child { margin-left: 0; }
