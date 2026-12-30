@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import { notFound, THEME_HEAD, EGG_TAG } from '../../../packages/nk-design-system/chrome/chrome.mjs';
 import { themeSettings } from '../../../packages/foundation/theme.mjs';
-import { helpIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
+import { helpIcon, feedbackIcon, homeIcon, menu } from '../../../packages/foundation/components.mjs';
 import { BATTLES } from '../../battles/battles.mjs';
 import { cardsCss, loadSites, placeArt, stripe } from './cards.mjs';
 // Which sites, and in what order, from data/sites.json; their words, colours, lettering and art from each site's own card.json.
@@ -68,11 +68,12 @@ const top = ({ h1 = false, current = '' } = {}) => {
   const rows = [
     `<a class="nk-nav__home" href="/">${homeIcon('nk-nav__icon')}<span>Home</span></a>`,
     themeSettings('nk-'),
+    `<a class="nk-top__icon-link" href="/feedback/">${feedbackIcon('nk-nav__icon').replace(' width="24" height="24"', '')}<span>Feedback</span></a>`,
     `<a class="nk-top__icon-link" href="/help/" aria-label="Help and FAQ" title="Help and FAQ"${current === '/help/' ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}<span>Help</span></a>`,
   ];
   return `<header class="nk-top"><div class="nk-top__in">${h1 ? `<h1 class="mast">${brand}</h1>` : brand}${menu({ p: 'nk-', items: rows })}</div></header>`;
 };
-const foot = (extra = '') => `<footer class="nk-foot"><div class="nk-foot__in">${extra}<a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer>` + EGG_TAG;
+const foot = (extra = '') => `<footer class="nk-foot"><div class="nk-foot__in">${extra}<a class="nk-foot__credit-link" href="https://sites.hatethespurs.com/credits/#sites-hub">Credits</a><a class="nk-foot__credit-link" href="/feedback/">Feedback</a><a class="nk-foot__made" href="https://sites.hatethespurs.com/">Made by hatethespurs</a></div></footer>` + EGG_TAG;
 const FOOT = foot();
 // The home page alone says where the name comes from.
 // "COYG" drawn by hand on a 100-unit cap height, so there is no font to load. Each letter is one centre line, stroked three times

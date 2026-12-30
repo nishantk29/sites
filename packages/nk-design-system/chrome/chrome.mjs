@@ -4,7 +4,7 @@
 // The markup is plain HTML with no site-only dependency, so the game kit can reuse it: pass family: 'games' and a
 // "How to play" help link. Styles live in css/chrome.css and use only tokens.css values.
 
-import { SITES_URL, GAMES_URL, FAMILY as LINKS, esc, homeIcon, allIcon, menu as navMenu, helpIcon, searchField, notFoundMain } from '../../foundation/components.mjs';
+import { SITES_URL, GAMES_URL, FAMILY as LINKS, esc, homeIcon, allIcon, menu as navMenu, helpIcon, feedbackLink, feedbackIcon, searchField, notFoundMain } from '../../foundation/components.mjs';
 import { themeSettings, THEME_HEAD } from '../../foundation/theme.mjs';
 
 export { THEME_HEAD };
@@ -42,8 +42,9 @@ export function header({ name, home = '/', help, family = 'sites', current = '',
     ? `<a class="nk-top__icon-link nk-top__settings" href="${esc(settings.href)}" aria-label="${esc(settings.label || 'Settings')}" title="${esc(settings.label || 'Settings')}"${current === settings.href ? ' aria-current="page"' : ''}>${gearIcon('nk-settings-link__icon')}${menu ? `<span>${esc(settings.label || 'Settings')}</span>` : ''}</a>`
     : theme ? themeSettings('nk-') : '';
   const helpLink = `<a class="nk-top__icon-link" href="${esc(help.href)}" aria-label="${esc(label)}" title="${esc(label)}"${current === help.href ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}${menu ? '<span>Help</span>' : ''}</a>`;
+  const note = feedbackLink('nk-top__icon-link nk-feedback', `${feedbackIcon('nk-nav__icon')}<span>Feedback</span>`);
   const rest = menu
-    ? navMenu({ p: 'nk-', word, items: [`<a class="nk-nav__home" href="${esc(home)}">${homeIcon('nk-nav__icon')}<span>Home</span></a>`, famLink, choice, helpLink] })
+    ? navMenu({ p: 'nk-', word, items: [`<a class="nk-nav__home" href="${esc(home)}">${homeIcon('nk-nav__icon')}<span>Home</span></a>`, famLink, choice, note, helpLink] })
     : famLink + choice + helpLink;
   return `<header class="nk-top"><div class="nk-top__in">`
     + `<a class="nk-top__brand" href="${esc(home)}"${current === home ? ' aria-current="page"' : ''}><span class="nk-top__name">${esc(name)}</span></a>`
@@ -57,6 +58,7 @@ export function header({ name, home = '/', help, family = 'sites', current = '',
 export function footer({ credits, note = '' }) {
   return `<footer class="nk-foot"><div class="nk-foot__in">`
     + `<a class="nk-foot__credit-link" href="${CREDITS_URL}#${esc(credits)}">Credits</a>`
+    + feedbackLink('nk-foot__credit-link nk-feedback')
     + `<a class="nk-foot__made" href="${SITES_URL}">Made by hatethespurs</a>`
     + (note ? `<p class="nk-foot__note">${note}</p>` : '')
     + `</div></footer>`;

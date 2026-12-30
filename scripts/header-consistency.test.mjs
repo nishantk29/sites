@@ -39,7 +39,7 @@ async function measure(page, openMenu) {
   await page.waitForTimeout(250);
   // The shared language picker (scripts/i18n/picker.mjs) puts one row at the very end of the menu, after help. It is checked by itself.
   m.language = await page.evaluate(() => { const all = [...document.querySelectorAll('[popover]:popover-open a, [popover]:popover-open button')]; return all.flatMap((el, i) => (el.matches('.lang-row') ? [all.length - 1 - i] : [])); });
-  m.items = await page.evaluate(() => [...document.querySelectorAll('[popover]:popover-open a, [popover]:popover-open button')].filter((el) => !el.matches('.lang-row'))
+  m.items = await page.evaluate(() => [...document.querySelectorAll('[popover]:popover-open a, [popover]:popover-open button')].filter((el) => !el.matches('.lang-row') && !el.parentElement.closest('[popover]:not(:popover-open)'))
     .map((el) => (el.textContent.trim() || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ')));
   return m;
 }
@@ -90,14 +90,15 @@ function same(app, w, m, ref) {
       else assert.deepEqual({ w: m.button.w, h: m.button.h, right: m.button.right, y: m.button.y }, { w: ref.button.w, h: ref.button.h, right: ref.button.right, y: ref.button.y }, `${NOTE(app.id, w)}: the menu button is not where the family's is`);
       assert.deepEqual({ x: m.logo.x, y: m.logo.y, w: m.logo.w, h: m.logo.h }, { x: ref.logo.x, y: ref.logo.y, w: ref.logo.w, h: ref.logo.h }, `${NOTE(app.id, w)}: the logo is not where the family's is`);
       assert.deepEqual([m.height, m.word ? BAR[w][1] : m.button.w], BAR[w], `${NOTE(app.id, w)}: the bar and button are not ${BAR[w]}`);
-      // Home first, help last, and between them only the family link, light/dark, a Settings link and Phone Help's privacy page. A site that keeps light/dark on
+      // Home first, help last, and between them only the family link, light/dark, a Settings link, Feedback and Phone Help's privacy page. A site that keeps light/dark on
       // its Settings page (Power, Reelmap) has no button; the front page has no family link above itself.
       const mid = m.items.slice(1, -1);
       assert.equal(m.items[0], 'Home', `${NOTE(app.id, w)}: the menu starts with ${JSON.stringify(m.items[0])}, not Home`);
       assert.match(m.items.at(-1), /^(How to play|Help)$/, `${NOTE(app.id, w)}: the menu ends with ${JSON.stringify(m.items.at(-1))}, not help`);
+      assert.ok(mid.includes('Feedback'), `${NOTE(app.id, w)}: the menu has no Feedback row`);
       assert.ok(!m.language.length || (m.language.length === 1 && m.language[0] === 0), `${NOTE(app.id, w)}: the language row is not the one last thing in the menu`);
-      assert.ok(mid.length >= 1 && mid.length <= 3, `${NOTE(app.id, w)}: the menu lists ${JSON.stringify(m.items)}`);
-      for (const it of mid) assert.match(it, /^(Game Night|All sites|Settings|Privacy|Light or dark|Switch to (dark|light) mode|)$/, `${NOTE(app.id, w)}: unexpected menu item ${JSON.stringify(it)}`);
+      assert.ok(mid.length >= 1 && mid.length <= 4, `${NOTE(app.id, w)}: the menu lists ${JSON.stringify(m.items)}`);
+      for (const it of mid) assert.match(it, /^(Game Night|All sites|Settings|Privacy|Feedback|Light or dark|Switch to (dark|light) mode|)$/, `${NOTE(app.id, w)}: unexpected menu item ${JSON.stringify(it)}`);
     }
   }
 }

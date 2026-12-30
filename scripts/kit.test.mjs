@@ -61,7 +61,7 @@ test('the kit home template and chrome render the fixed order', async () => {
   assert.match(top, /<a class="f-header-gn f-family-link" href="https:\/\/gamenight\.hatethespurs\.com\/" title="[^"]+"><svg class="f-family-link__icon"[^>]*>[\s\S]*?<\/svg><span class="f-family-link__label">Game Night<\/span><\/a>/);
   assert.doesNotMatch(header({ name: 'Hub', family: false }), /f-family-link/);
   assert.match(top, /aria-label="How to play and FAQ"/);
-  assert.match(footer(), /href="\/credits">Credits<\/a><a class="f-footer-made" href="https:\/\/sites\.hatethespurs\.com\/">Made by hatethespurs/);
+  assert.match(footer(), /href="\/credits">Credits<\/a><a class="f-footer-credits f-feedback" href="https:\/\/sites\.hatethespurs\.com\/feedback\/" referrerpolicy="no-referrer-when-downgrade">Feedback<\/a><a class="f-footer-made" href="https:\/\/sites\.hatethespurs\.com\/">Made by hatethespurs/);
 });
 
 test('the richer home: emblem, fact chips, round strip and the Continue card (owner ask 2026-12-21)', async () => {
