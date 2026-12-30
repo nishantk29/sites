@@ -427,3 +427,15 @@ test('a finger on the globe scrolls the page unless it goes clearly sideways', (
   for (const [dx, dy] of [[9, 0], [-9, 2], [12, -6]]) assert.equal(sideways(dx, dy), true, `${dx} ${dy}`);
   assert.doesNotMatch(readFileSync(new URL('site.css', pub), 'utf8'), /#globe\{[^}]*touch-action:(?:none|pan)/);
 });
+
+test('no word of the shared bar, its Settings screen or the footer stays in English on a page in another language', () => {
+  const page = readFileSync(new URL('index.html', pub), 'utf8'), app = readFileSync(new URL('js/app.js', pub), 'utf8');
+  const key = { 'Skip to content': 'nav.skip', Menu: 'nav.menu', Home: 'nav.home', 'All sites': 'nav.sites', Settings: 'nav.settings', Back: 'step.back', 'Light or dark': 'prefs.mode', Automatic: 'prefs.auto', Light: 'prefs.light', Dark: 'prefs.dark', 'Text size': 'prefs.size', Standard: 'prefs.standard', Large: 'prefs.large', Largest: 'prefs.largest', Feedback: 'nav.feedback', Help: 'help.title', Credits: 'nav.credits' };
+  const names = ['Phone Help', 'Made by hatethespurs'];
+  const shared = page.match(/<a class="skip".*?<\/a>/s)[0] + page.match(/<header class="nk-top".*?<\/header>/s)[0] + page.match(/<footer.*?<\/footer>/s)[0];
+  for (const word of new Set([...shared.matchAll(/>([^<>]+)</g)].map((m) => m[1].trim()).filter(Boolean))) {
+    if (names.includes(word)) continue;
+    assert.ok(key[word], `"${word}" in the shared bar or footer has no translation here`);
+    assert.ok(app.includes(`'${key[word]}'`), `the page never writes ${key[word]}`);
+  }
+});

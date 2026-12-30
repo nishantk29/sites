@@ -1,0 +1,8 @@
+{
+  "rule": "On a Phone Help page in another language, every word of the shared bar, its Settings screen and the footer is in that language",
+  "source": "owner ask 2026-12-25 (Phone Help in as many languages as possible)",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
