@@ -408,3 +408,10 @@ test('the search finds a shortcut by the words of its name, and leaves other que
   for (const q of ['my phone is lost', 'no sound', 'left my mobile in a taxi']) assert.deepEqual(found(q), [], q);
   assert.deepEqual(apart('phone shortcuts', list.map(([, n]) => n)), ['shortcuts']);
 });
+
+test('a menu name in another language never loses half a pair of quotation marks or brackets', () => {
+  const count = (s, c) => s.split(c).length - 1;
+  for (const { code } of langs) for (const [k, names] of Object.entries(json(`lang/${code}.json`)._phone || {})) if (k !== 'unsure') for (const v of Object.values(names)) {
+    assert.ok(count(v, '"') % 2 === 0 && count(v, '«') === count(v, '»') && count(v, '(') === count(v, ')'), `${code} ${k}: ${v}`);
+  }
+});
