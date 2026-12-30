@@ -437,7 +437,7 @@ function shelf() {
   avatar(user.firstChild, 'me');
   user.firstChild.removeAttribute('id');
   const grid = el('div', { className: 'two' }, ...APPS.map(appButton));
-  const off = el('button', { type: 'button', className: 'off', onclick: () => location.reload() }, 'Log off');
+  const off = el('button', { type: 'button', className: 'off', onclick: () => shutDown() }, 'Log off');
   $('#startmenu').replaceChildren(user, grid, off);
 }
 $('#start').addEventListener('click', () => {
