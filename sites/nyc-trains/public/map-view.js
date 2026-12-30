@@ -194,9 +194,12 @@ export function initMapView(ctx) {
     box.bikes = S.bikes = initBikeLayer({ map: m, onChange: () => { if (S.dock) renderDock(); } });
     if (store.get(BIKES_KEY) === '1') setBikes(true);
     m.addControl(new maplibregl.AttributionControl({ compact: true }), 'bottom-left');
-    // MapLibre opens the compact credit until the first drag; start it closed so it never covers station names (the credit stays one tap away).
+    // The credit shows in full first, then folds to its button after five seconds, or on the first drag (MapLibre) or tap.
+    // OpenStreetMap's attribution guidelines ask for it to be seen without a tap before it may fold.
     const closeCredit = () => { const c = box.querySelector('.maplibregl-ctrl-attrib'); if (c) { c.classList.remove('maplibregl-compact-show'); c.removeAttribute('open'); } };
-    closeCredit(); m.once('idle', closeCredit);
+    const shown = new MutationObserver(() => { if (box.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact-show')) { shown.disconnect(); setTimeout(closeCredit, 5000); } });
+    shown.observe(box, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    m.once('click', closeCredit);
     S.styleDark = theme();
     box.map = m; // lets tests read the camera and project a station to a pixel
     const cv = m.getCanvas();
