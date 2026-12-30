@@ -34,7 +34,7 @@
 .album { display: flex; gap: 4px; margin-top: 6px; }
 .album canvas { width: 31%; image-rendering: pixelated; }
 .field { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px; background: #7ab648; flex: none; }
-.plot { aspect-ratio: 1.4; min-height: 44px; border: 0; border-radius: 6px; background: repeating-linear-gradient(#8a5a2b 0 6px, #74491f 6px 9px); font-size: 1.625rem; }
+.plot { aspect-ratio: 1.4; min-height: 44px; border: 0; border-radius: 6px; background: url(tiles/t3.svg); font-size: 1.625rem; }
 .video { display: block; width: 100%; image-rendering: pixelated; background: #000; }
 .video.square { max-width: 300px; margin: 0 auto; aspect-ratio: 1; }
 .video.tall { width: auto; height: min(300px, 42vh); margin: 0 auto; touch-action: none; }
@@ -56,7 +56,7 @@
 .songs a { white-space: nowrap; padding: 12px 0 12px 8px; }
 .bar2 + progress { margin: 0 8px 6px; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px; width: min(280px, 100%); background: #bbada0; border-radius: 6px; touch-action: none; }
-.board span { aspect-ratio: 1; display: grid; place-items: center; background: #cdc1b4; border-radius: 4px; font: 700 1.25rem Arial, sans-serif; color: #776e65; }
+.board span { aspect-ratio: 1; display: grid; place-items: center; background: #cdc1b4; border-radius: 4px; font: 700 1.25rem UI, sans-serif; color: #776e65; }
 .board .t2 { background: #eee4da; } .board .t4 { background: #ede0c8; }
 .board .t8 { background: #f2b179; color: #fff; } .board .t16 { background: #f59563; color: #fff; }
 .board .t32, .board .t64 { background: #f65e3b; color: #fff; }
@@ -90,9 +90,9 @@ body.mac .bar button::after { inset: -12px -4px; }
 body.mac .menu { display: none; }
 
 /* ---------- 2004 Mac: brushed metal and stripes ---------- */
-body.y2004.mac #macbar { background: repeating-linear-gradient(#fff 0 2px, #ececec 2px 4px); }
-body.y2004.mac .win:where(:not(body)), body.y2004.mac .win:where(:not(body)):not(.top) { background: repeating-linear-gradient(#d9d9d9 0 1px, #c4c4c4 1px 2px); border: 1px solid #555; border-radius: 9px 9px 4px 4px; }
-body.y2004.mac .bar, body.y2004.mac .win:where(:not(body)):not(.top) .bar { margin: 0; background: repeating-linear-gradient(#e2e2e2 0 1px, #c9c9c9 1px 2px); color: #222; text-shadow: 0 1px #fff; border-radius: 9px 9px 0 0; }
+body.y2004.mac #macbar { background: url(tiles/t4.svg); }
+body.y2004.mac .win:where(:not(body)), body.y2004.mac .win:where(:not(body)):not(.top) { background: url(tiles/t5.svg); border: 1px solid #555; border-radius: 9px 9px 4px 4px; }
+body.y2004.mac .bar, body.y2004.mac .win:where(:not(body)):not(.top) .bar { margin: 0; background: url(tiles/t6.svg); color: #222; text-shadow: 0 1px #fff; border-radius: 9px 9px 0 0; }
 body.y2004.mac .btn { border-radius: 16px; background: linear-gradient(#fff, #bcdcff 48%, #7ab6f5 52%, #c4e6ff); border-color: #3a5f8f; }
 body.y2004.mac .toolbar i { background: linear-gradient(#fff, #bbb); color: #333; border: 1px solid #777; }
 body.y2004.mac #toasts .toast, body.y2004.mac #toasts .toast.tip { background: rgba(40,40,40,.82); color: #fff; border-color: #222; }
@@ -110,7 +110,7 @@ body.y2009.win .win:where(:not(body)) > .field { background-color: #7ab648; }
 body.y2009.win .win:where(:not(body)) > .bubbles { background-color: #e9edf2; }
 body.y2009.win .bar button { border-radius: 3px; border-color: rgba(0,0,0,.45); }
 body.y2009.win #taskbar, body.y2014.win #taskbar, body.y2019.win #taskbar { background: rgba(30,60,100,.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid rgba(255,255,255,.35); }
-body.y2009.win #start { padding: 0; width: 42px; height: 40px; margin: 1px 4px; border-radius: 50%; font-size: 0; justify-content: center; background: radial-gradient(circle at 50% 30%, #9fe0ff, #1666b8 60%, #06264d); box-shadow: 0 0 6px #9fe0ff; }
+body.y2009.win #start { padding: 0; width: 42px; height: 40px; margin: 1px 4px; border-radius: 50%; font-size: 0; justify-content: center; background: radial-gradient(circle at 50% 30%, #9fe0ff, #1666b8 60%, #06264d); box-shadow: 0 2px 6px rgba(0,0,0,.5); }
 body.y2009 #tasks button span, body.y2014 #tasks button span, body.y2019 #tasks button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 body.y2009 #tasks button, body.y2014 #tasks button, body.y2019 #tasks button { flex: 0 1 50px; justify-content: center; background: rgba(255,255,255,.14); }
 body.y2009 #tasks button[aria-pressed="true"], body.y2014 #tasks button[aria-pressed="true"], body.y2019 #tasks button[aria-pressed="true"] { background: rgba(255,255,255,.38); box-shadow: none; }

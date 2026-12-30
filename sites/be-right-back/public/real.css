@@ -22,11 +22,11 @@
 body.y2004.mac { font-family: 'Lucida Grande', Lucy, sans-serif; }
 body.y2004.mac #welcome { background: linear-gradient(#2b62ad, #0b2a63); }
 body.y2004.mac #welcome .band { display: none; }
-body.y2004.mac #welcome .mid { margin: auto; flex: none; width: min(340px, 92vw); gap: 0; background: repeating-linear-gradient(#fdfdfd 0 2px, #efefef 2px 4px); border-radius: 9px; box-shadow: 0 20px 50px rgba(0,0,0,.6); overflow: hidden; color: #000; padding-bottom: 16px; }
+body.y2004.mac #welcome .mid { margin: auto; flex: none; width: min(340px, 92vw); gap: 0; background: url(tiles/t7.svg); border-radius: 9px; box-shadow: 0 20px 50px rgba(0,0,0,.6); overflow: hidden; color: #000; padding-bottom: 16px; }
 body.y2004.mac .hello { width: 100%; font: 700 0.9375rem/1 Lucy, sans-serif; text-align: center; padding: 12px; margin-bottom: 14px; text-shadow: none; border-bottom: 1px solid #aaa; background: linear-gradient(#eee, #cfcfcf); }
 body.y2004.mac #login { width: calc(100% - 28px); background: #3875d7; border: 0; border-radius: 4px; }
 body.y2004.mac #picker { margin-top: auto; }
-body.y2004.mac #macbar { height: 24px; font-size: 0.875rem; gap: 14px; background: repeating-linear-gradient(#fff 0 2px, #ebebeb 2px 4px); border-bottom: 1px solid #777; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+body.y2004.mac #macbar { height: 24px; font-size: 0.875rem; gap: 14px; background: url(tiles/t8.svg); border-bottom: 1px solid #777; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
 body.y2004.mac #macbar b { width: 14px; height: 14px; flex: none; border-radius: 50%; font-size: 0; background: radial-gradient(circle at 50% 25%, #dff0ff, #3d8ae8 55%, #12427f); }
 body.y2004.mac #appname { font-weight: 700; }
 @media (max-width: 699px) {
@@ -38,9 +38,9 @@ body.y2004.mac #appname { font-weight: 700; }
 body.y2004.mac #macclock { font-size: 0.8125rem; }
 
 /* Plain windows: pinstripes. Finder and iTunes: brushed metal. */
-body.y2004.mac .win:where(:not(body)), body.y2004.mac .win:where(:not(body)):not(.top) { background: repeating-linear-gradient(#f6f6f6 0 2px, #ececec 2px 4px); border: 0; border-radius: 8px 8px 0 0; box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 16px 36px rgba(0,0,0,.55); }
-body.y2004.mac .bar, body.y2004.mac .win:where(:not(body)):not(.top) .bar { height: 26px; margin: 0; background: repeating-linear-gradient(rgba(255,255,255,.55) 0 2px, transparent 2px 4px), linear-gradient(#f2f2f2, #cdcdcd); border-bottom: 1px solid #8e8e8e; color: #000; font-weight: 400; font-size: 0.875rem; }
-body.y2004.mac .win:where(:not(body)).metal, body.y2004.mac .win:where(:not(body)).metal:not(.top) { background: repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 1px, transparent 1px 3px), linear-gradient(#cfcfcf, #a9a9a9 40%, #b9b9b9); border-radius: 9px; }
+body.y2004.mac .win:where(:not(body)), body.y2004.mac .win:where(:not(body)):not(.top) { background: url(tiles/t9.svg); border: 0; border-radius: 8px 8px 0 0; box-shadow: 0 0 0 1px rgba(0,0,0,.35), 0 16px 36px rgba(0,0,0,.55); }
+body.y2004.mac .bar, body.y2004.mac .win:where(:not(body)):not(.top) .bar { height: 26px; margin: 0; background: url(tiles/t10.svg), linear-gradient(#f2f2f2, #cdcdcd); border-bottom: 1px solid #8e8e8e; color: #000; font-weight: 400; font-size: 0.875rem; }
+body.y2004.mac .win:where(:not(body)).metal, body.y2004.mac .win:where(:not(body)).metal:not(.top) { background: url(tiles/t11.svg), linear-gradient(#cfcfcf, #a9a9a9 40%, #b9b9b9); border-radius: 9px; }
 body.y2004.mac .win:where(:not(body)).metal .bar, body.y2004.mac .win:where(:not(body)).metal:not(.top) .bar { background: none; border: 0; }
 body.y2004.mac .win:where(:not(body)):not(.top) .bar h2 { color: #777; }
 body.y2004.mac .bar h2 { padding-right: 62px; }
@@ -101,7 +101,7 @@ body.y2004.mac .log .said::before { content: ''; position: absolute; left: -44px
 body.y2004.mac .log .said.mine::before { left: auto; right: -44px; background-image: var(--me); }
 
 /* The dock: a clear striped shelf, triangles under what is running */
-body.y2004.mac #dock { bottom: 0; border-radius: 0; gap: 0; padding: 4px 6px 8px; background: repeating-linear-gradient(rgba(255,255,255,.34) 0 2px, rgba(255,255,255,.22) 2px 4px); border: 1px solid rgba(255,255,255,.6); border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.y2004.mac #dock { bottom: 0; border-radius: 0; gap: 0; padding: 4px 6px 8px; background: url(tiles/t12.svg); border: 1px solid rgba(255,255,255,.6); border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 body.y2004.mac #dock button { position: relative; }
 body.y2004.mac #dock button.running::after { content: ''; position: absolute; bottom: -7px; left: 50%; margin-left: -4px; border: 4px solid transparent; border-bottom-color: #000; }
 body.y2004.mac #dock button:last-child { border-left: 2px solid rgba(255,255,255,.6); margin-left: 4px; }
@@ -130,7 +130,7 @@ body.y2009.win .win:where(:not(body)) .bar .x { width: 46px; border-radius: 0 0 
 }
 
 body.y2009.win #taskbar { height: calc(48px + env(safe-area-inset-bottom)); background: linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.1) 40%, transparent 41%), rgba(32,78,130,.78); gap: 2px; }
-body.y2009.win #start { width: 46px; height: 46px; margin: 0 4px; align-self: center; background: radial-gradient(circle at 50% 22%, #cdefff, #3b9ae0 35%, #0c4f92 65%, #031c38); box-shadow: 0 0 0 1px #0a2140, 0 0 8px #7fd4ff; }
+body.y2009.win #start { width: 46px; height: 46px; margin: 0 4px; align-self: center; background: radial-gradient(circle at 50% 22%, #cdefff, #3b9ae0 35%, #0c4f92 65%, #031c38); box-shadow: 0 0 0 1px #0a2140, 0 2px 8px rgba(0,0,0,.5); }
 body.y2009.win #start i { display: block; width: 18px; height: 18px; box-shadow: none; background: radial-gradient(circle at 35% 30%, #fff, #9fd4ff 45%, #2463b8); border-radius: 50%; }
 .pins { display: flex; align-items: center; gap: 2px; flex: none; }
 .pins button { width: 48px; height: 44px; background: none; border: 1px solid transparent; border-radius: 3px; }

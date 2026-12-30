@@ -4,7 +4,7 @@ Object.assign(ICON, {
   wa: flat('#1f9d63', '<path d="M5 7h22v15H15l-7 5v-5H5z" fill="#fff"/><path d="M9 15l3 3 6-7M15 17l1 1 6-7" fill="none" stroke="#2b8fd6" stroke-width="2"/>'),
   vine: flat('#00856a', '<path d="M8 14a8 8 0 0 1 14-4M24 18a8 8 0 0 1-14 4" fill="none" stroke="#fff" stroke-width="3"/><path d="M24 5v7h-7zM8 27v-7h7z" fill="#fff"/>'),
   duck: flat('#4ec0ca', '<circle cx="15" cy="17" r="8" fill="#ffd62e"/><circle cx="18" cy="14" r="3" fill="#fff"/><circle cx="19" cy="14" r="1.4"/><path d="M22 17h7v4h-7z" fill="#f5821f"/><path d="M4 27h24" stroke="#5c9e31" stroke-width="4"/>'),
-  grid: flat('#edc22e', '<text x="16" y="21" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" font-family="Arial">2048</text>'),
+  grid: flat('#edc22e', '<text x="16" y="21" font-size="13" font-weight="700" text-anchor="middle" fill="#fff" font-family="sans-serif">2048</text>'),
   camera: flat('#5b6ee1', '<rect x="5" y="10" width="22" height="15" rx="3" fill="#fff"/><path d="M11 10l2-4h6l2 4" fill="#fff"/><circle cx="16" cy="17.5" r="5" fill="#5b6ee1"/>'),
   stream: flat('#3b2f6b', '<path d="M7 20v-4a9 9 0 0 1 18 0v4" fill="none" stroke="#fff" stroke-width="2.6"/><rect x="5" y="18" width="6" height="9" rx="2" fill="#ffd166"/><rect x="21" y="18" width="6" height="9" rx="2" fill="#ffd166"/>'),
 });
