@@ -113,14 +113,15 @@ const ART = {
   manuals: 'An instruction booklet on a stand, open at an exploded drawing of a speaker.',
   gamenight: 'Three cards standing in a fan, with two dice, two pawns and two coins in front of them.',
 };
+// The front page has a weight budget (test/build.test.js). focusable="false" only ever mattered to Internet Explorer, and the
+// top bar's icons take their size and round strokes from the stylesheets (site.css .nk-top svg) instead of on each one.
+const slim = (html) => [' focusable="false"', ' width="24" height="24"', ' stroke-linecap="round" stroke-linejoin="round"'].reduce((h, a) => h.replaceAll(a, ''), html);
 const section = (s, i) => {
   const f = fact(s);
   // data-art says what the site's own art comes with: a dark picture, a moving one, or neither. The stage finds them beside the picture.
   const own = shows(s), art = own ? ` data-art="${[own.dark && 'dark', own.motion && 'moves'].filter(Boolean).join(' ')}"` : '';
   return `<section class="site site--${s.host}" id="${s.host}" aria-labelledby="${s.host}-name"${s.thing ? ` data-thing="${s.thing}"` : ''}${art}>
-${still(s, 'site__art', own ? s.art.alt : ART[s.host] || '')}${i ? ' loading="lazy"' : ''}>
-<div class="site__words">
-<h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
+${still(s, 'site__art', own ? s.art.alt : ART[s.host] || '')}${i ? ' loading="lazy"' : ''}><div class="site__words"><h2 class="site__name" id="${s.host}-name">${esc(s.name)}</h2>
 <p class="site__desc">${esc(glue(s.desc))}</p>
 ${f ? `<p class="site__fact">${esc(glue(f))}</p>\n` : ''}<a class="go" href="${url(s)}">Open ${esc(s.name)}</a>
 </div>
@@ -132,7 +133,7 @@ const jumps = sites.map((s) => `<li><a class="jump jump--${s.host}" href="#${s.h
 // Stays at the foot of the screen while the sites pass: which one you are on, and a way to any of them.
 const ticks = sites.map((s) => `<li><a class="tick tick--${s.host}" href="#${s.host}" aria-label="${esc(s.name)}" title="${esc(s.name)}"></a></li>`);
 
-fs.writeFileSync('public/index.html', `${head({ title: 'Hate the Spurs', description: `Small websites I built: ${list}.`, extra: '<script type="module" src="/stage.js"></script>\n' })}
+fs.writeFileSync('public/index.html', slim(`${head({ title: 'Hate the Spurs', description: `Small websites I built: ${list}.`, extra: '<script type="module" src="/stage.js"></script>\n' })}
 <body class="home">
 <a class="skip" href="#sites">Skip to the sites</a>
 ${top({ h1: true })}
@@ -157,7 +158,7 @@ ${foot(WHY)}
 <script src="/pick.js" defer></script>
 </body>
 </html>
-`);
+`));
 fs.writeFileSync('public/404.html', `${head({ title: 'Page not found - Hate the Spurs' })}
 <body>
 <a class="skip" href="#main">Skip to content</a>
