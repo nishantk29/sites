@@ -183,3 +183,73 @@ body.y2009.win #startmenu { overflow: visible !important; margin-top: 40px; }
 body.y2004.mac #again { margin-top: auto; }
 /* On a narrow 2009 taskbar the date gives way, so Log off and the sound button keep their room. */
 @media (max-width: 499px) { body.y2009.win #tray { display: flex; align-items: center; gap: 2px; padding-right: 6px; } body.y2009.win #clock { align-self: center; padding-right: 0; } body.y2009.win #tray .date, body.y2009.win #tray .peek { display: none; } }
+
+/* ================= 2009 Mac ================= */
+body.y2009.mac { font-family: 'Lucida Grande', Lucy, sans-serif; }
+body.y2009.mac #welcome .band { display: none; }
+body.y2009.mac #welcome .mid { margin: auto; flex: none; width: min(340px, 92vw); gap: 0; background: #e8e8e8; border-radius: 6px; box-shadow: 0 20px 50px rgba(0,0,0,.6); overflow: hidden; color: #000; padding-bottom: 16px; }
+body.y2009.mac .hello { width: 100%; font: 700 0.9375rem/1 Lucy, sans-serif; text-align: center; padding: 10px; margin-bottom: 14px; text-shadow: 0 1px #fff; border-bottom: 1px solid #888; background: linear-gradient(#e8e8e8, #c2c2c2); }
+body.y2009.mac #login { width: calc(100% - 28px); background: #3875d7; border: 0; border-radius: 4px; }
+body.y2009.mac #macbar { height: 24px; font-size: 0.875rem; gap: 14px; background: linear-gradient(rgba(255,255,255,.96), rgba(214,214,214,.92)); border-bottom: 1px solid #555; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+body.y2009.mac #appname { font-weight: 700; }
+.spotbtn { display: flex; align-items: center; justify-content: center; width: 30px; border: 0; background: none; color: #222; }
+.spotbtn svg { width: 15px; height: 15px; }
+@media (max-width: 699px) {
+  body.y2009.mac #macbar { height: 44px; }
+  body.y2009.mac #macbar .travel, body.y2009.mac .mmute, body.y2009.mac .spotbtn { min-height: 44px; min-width: 44px; }
+}
+
+/* Windows: a graphite bar and three glass lights. */
+body.y2009.mac .bar, body.y2009.mac .win:where(:not(body)):not(.top) .bar { height: 26px; font-size: 0.875rem; font-weight: 400; }
+body.y2009.mac .bar h2 { padding-right: 62px; }
+body.y2009.mac .win:where(:not(body)) .bar button, body.y2009.mac .win:where(:not(body)) .bar .max { display: block; width: 14px; height: 14px; font-size: 0; margin: 0; position: relative; border: 1px solid rgba(0,0,0,.4); box-shadow: inset 0 1px 2px rgba(0,0,0,.3); }
+body.y2009.mac .bar button::before { content: ''; position: absolute; left: 3px; right: 3px; top: 1px; height: 4px; border-radius: 50%; background: rgba(255,255,255,.7); }
+body.y2009.mac .bar .x { order: -3; background: #ea5148; }
+body.y2009.mac .bar .min { order: -2; background: #f4b32f; }
+body.y2009.mac .bar .max { order: -1; background: #66b93f; }
+@media (max-width: 699px) {
+  body.y2009.mac .bar, body.y2009.mac .win:where(:not(body)):not(.top) .bar { height: 34px; gap: 9px; padding-left: 9px; }
+  body.y2009.mac .bar button::after { inset: -14px -5px; }
+}
+
+/* The dock: icons standing on a sheet of glass, with their reflections and a light under what is open. */
+body.y2009.mac #dock { background: none; border: 0; border-radius: 0; padding: 0 16px; isolation: isolate; -webkit-backdrop-filter: none; backdrop-filter: none; }
+body.y2009.mac #dock::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 24px; z-index: -1; background: linear-gradient(rgba(255,255,255,.16), rgba(255,255,255,.46)); box-shadow: inset 0 -3px 0 rgba(235,240,255,.75); clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%); }
+body.y2009.mac #dock button { position: relative; -webkit-box-reflect: below -8px linear-gradient(transparent 68%, rgba(255,255,255,.28)); transition: transform .12s ease; }
+@media (hover: hover) { body.y2009.mac #dock button:hover { transform: scale(1.35) translateY(-6px); z-index: 1; } }
+@media (prefers-reduced-motion: reduce) { body.y2009.mac #dock button { transition: none; } body.y2009.mac #dock button:hover { transform: none; } }
+body.y2009.mac #dock button.running::after { content: ''; position: absolute; left: 50%; bottom: -3px; width: 8px; height: 5px; margin-left: -4px; border-radius: 50%; background: #dff1ff; border: 1px solid #6fc2ff; }
+
+/* Finder with Cover Flow. */
+body.y2009.mac .side { width: 130px; background: #dde3ea; border: 0; border-right: 1px solid #999; }
+.side li.head { font-size: 0.75rem; font-weight: 700; color: #54606e; padding: 8px 4px 2px; }
+body.y2009.mac .side li.on { background: #5b7fb0; }
+.finder9 .fbody { gap: 0; padding: 0; border-top: 1px solid #999; }
+.fmain { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; }
+.coverflow { flex: none; background: linear-gradient(#000 62%, #2a2a2e); color: #fff; overflow: hidden; }
+.flow { position: relative; height: 138px; perspective: 500px; }
+.flow button { position: absolute; left: 50%; top: 10px; width: 104px; height: 104px; margin-left: -52px; padding: 0; border: 1px solid rgba(255,255,255,.3); background: #000; transition: transform .25s ease; -webkit-box-reflect: below 1px linear-gradient(transparent 70%, rgba(255,255,255,.3)); }
+.flow button svg { display: block; width: 100%; height: 100%; }
+@media (prefers-reduced-motion: reduce) { .flow button { transition: none; } }
+.flowbar { display: flex; align-items: center; gap: 6px; padding: 2px 8px 6px; }
+.flowbar p { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 0.8125rem; margin: 0; }
+.flowbar > button { width: 44px; height: 44px; border: 0; background: none; color: #fff; }
+.flowbar a { color: #9fd0ff; min-height: 24px; }
+.files { list-style: none; flex: 1; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; }
+.files li:nth-child(even) { background: #eef3fb; }
+.files button { display: flex; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; align-items: center; padding: 0 10px; border: 0; background: none; font-size: 0.8125rem; text-align: left; color: #111; }
+.finder9 .find { max-width: 180px; margin-left: auto; }
+body.y2009.mac .finder9 .status { text-align: center; }
+@media (max-width: 699px) { body.y2009.mac .side { display: none; } body.y2009.mac .drives { top: 500px; } }
+
+/* Spotlight */
+.spot input { margin: 6px; width: calc(100% - 12px); min-height: 40px; border-radius: 20px; border: 1px solid #777; padding: 0 14px; font: inherit; }
+.hits { list-style: none; margin: 0; padding: 0 0 6px; overflow: auto; max-height: 320px; }
+.hits button { display: flex; gap: 8px; align-items: center; width: 100%; min-height: 44px; padding: 0 12px; border: 0; background: none; font: inherit; color: #111; text-align: left; }
+.hits button:hover, .hits button:focus-visible { background: #3875d7; color: #fff; }
+.hits svg { width: 24px; height: 24px; flex: none; }
+.files li { width: 100%; }
+.files { display: block; }
+.files li button { width: 100%; }
+/* The row of icons slides on a narrow screen, so the shelf is painted on the row itself. */
+@media (max-width: 699px) { body.y2009.mac #dock::before { display: none; } body.y2009.mac #dock { background: linear-gradient(transparent 62%, rgba(255,255,255,.2) 62%, rgba(255,255,255,.46)); padding: 0 6px; } }

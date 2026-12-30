@@ -21,3 +21,7 @@ Test: `npm test`.
 ## Hidden stickers
 
 `public/finds.js` holds 13 stickers (8 hidden in 2004, 5 in 2009). Each is earned by doing something people did then, and `My stickers` on either computer lists what was found, with a dated, sourced line, and a hint for the rest. One of them is for Arsenal's unbeaten season. Found stickers are kept in `localStorage` (`brb-finds`) and nowhere else. 2004 lines come from `facts.js`.
+
+## The 2009 Mac
+
+`public/mac09.js`: graphite windows, a glass dock with a dot under what is open, a Finder with Cover Flow (album covers are painted here, not copied), drives on the desktop and a Spotlight search.
