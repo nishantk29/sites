@@ -1,0 +1,8 @@
+{
+  "rule": "Settings with more than a couple of choices opens as its own screen with a way back, not unfolded inside the menu.",
+  "source": "owner ask 2026-12-28",
+  "scope": "all",
+  "check": "scripts/theme-toggle.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

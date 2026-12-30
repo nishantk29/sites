@@ -7,7 +7,7 @@ const read = (f) => fs.readFileSync(new URL(`../public/${f}`, import.meta.url), 
 
 test('the footer is the kit footer (Credits, Made by hatethespurs); light and dark sit behind Settings in the kit menu, no page-bar row', () => {
   assert.match(read('index.html'), /<a class="f-footer-credits" href="\/credits">Credits<\/a>/);
-  assert.match(read('index.html'), /<details class="f-settings" data-theme-settings>/);
+  assert.match(read('index.html'), /<div class="f-settings" data-theme-settings>/);
   const js = read('js/app.js');
   assert.doesNotMatch(js, /pageBar|dimBtn|data-dim|Low light/);
   assert.doesNotMatch(js, /themeToggle|\/js\/theme\.js/);
