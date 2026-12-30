@@ -39,7 +39,7 @@ const scenario = {};
 const PLATES = { ccgt: ['gas-combined-cycle', 'Combined cycle'], ct: ['gas-simple-cycle', 'Gas peaker'], solar: ['solar', 'Solar'], bess: ['battery', 'Battery'],
   wind_on: ['wind', 'Onshore wind'], wind_off: ['wind-sea', 'Offshore wind'], nuclear: ['nuclear', 'Nuclear'] };
 const plate = (name) => `<picture><source media="(prefers-color-scheme: dark)" srcset="/plates/${name}-dark.webp"><img src="/plates/${name}-light.webp" alt="" decoding="async"></picture>`;
-// a picture added after the page loaded has to follow a light or dark choice made on the settings page
+// a picture added after the page loaded has to follow a light or dark choice made under Settings
 function followChoice(root) {
   const chosen = document.documentElement.getAttribute('data-theme');
   if (chosen) for (const src of root.querySelectorAll('source')) src.media = chosen === 'dark' ? 'all' : 'not all';

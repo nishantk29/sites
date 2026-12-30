@@ -105,7 +105,7 @@ test('chrome rule: only the shared top bar and footer, byte for byte', () => {
   for (const el of [gh, gf, sh, sf, games.header({ name: 'Hub', family: false }), sites.header({ name: 'Hub', help: { href: '/help/' }, family: 'none' }), games.footer({ note: 'Icons by Lucide.' })]) {
     assert.equal(isSharedChrome(el), true, el.slice(0, 80));
   }
-  // the settings link in place of the inline Settings row is accepted by name (Reelmap; Power since 2026-12-26), and for no other app
+  // the settings link in place of the inline Settings row is accepted by name (Reelmap), and for no other app
   const withSettings = sites.header({ name: 'Reelmap', help: { href: '/about', label: 'How it works and FAQ' }, settings: { href: '/settings', label: 'Settings' } });
   assert.equal(isSharedChrome(withSettings, 'sites/reelmap'), true);
   assert.equal(isSharedChrome(withSettings, 'sites/battles'), false);

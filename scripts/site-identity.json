@@ -17,8 +17,7 @@
       "fonts": [
         "Archivo",
         "IBM Plex Sans"
-      ],
-      "themeOn": "/settings/"
+      ]
     },
     "sites/sites-hub": {
       "chrome": "own"

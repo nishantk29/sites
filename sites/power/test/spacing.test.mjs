@@ -69,7 +69,7 @@ for (const w of [320, 390, 768, 1280, 1920]) {
           if (!file.startsWith(PUBLIC) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: '' });
           return route.fulfill({ contentType: TYPES[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
         });
-        for (const [url, ready] of [['/cost/', '#market-table table'], ['/', '#bars .bar'], ['/how/', '.card--how'], ['/settings/', 'input[name=theme]']]) {
+        for (const [url, ready] of [['/cost/', '#market-table table'], ['/', '#bars .bar'], ['/how/', '.card--how']]) {
           await page.goto(`http://power.test${url}`);
           await page.waitForSelector(ready);
           await page.evaluate(() => document.fonts.ready);
