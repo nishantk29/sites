@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { headersFor } from '../../../scripts/static-rules.mjs';
+
+const read = (file) => readFileSync(new URL(`../public/${file}`, import.meta.url), 'utf8');
+const csp = headersFor(fileURLToPath(new URL('../public/', import.meta.url)))['content-security-policy'];
+const PAGES = ['index.html', 'help/index.html', '404.html'];
+const scripts = readdirSync(new URL('../public/', import.meta.url)).filter((f) => f.endsWith('.js'));
+
+test('the only inline script is the one the security policy allows, with no inline styles', () => {
+  for (const file of PAGES) {
+    const html = read(file);
+    for (const [, body] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.ok(csp.includes(createHash('sha256').update(body).digest('base64')), file);
+    assert.doesNotMatch(html, /\sstyle="|\son[a-z]+="/, file);
+  }
+});
+
+test('every file a page asks for is there', () => {
+  for (const file of PAGES) for (const [, path] of read(file).matchAll(/(?:src|href)="\/?([\w./-]+\.(?:js|css|svg|png))"/g)) assert.ok(existsSync(new URL(`../public/${path}`, import.meta.url)), `${file}: ${path}`);
+});
+
+test('nothing asks for a password and nothing is sent anywhere', () => {
+  for (const file of scripts) assert.doesNotMatch(read(file), /type:\s*['"]password|fetch\(|XMLHttpRequest|sendBeacon|WebSocket/, file);
+});
+
+test('each of the eight computers has its own log-on tune', () => {
+  const tunes = [...read('desk.js').matchAll(/^  '(\d{4}-(?:win|mac))': (\[.*\]),$/gm)];
+  assert.equal(tunes.length, 8);
+  assert.equal(new Set(tunes.map((t) => t[2])).size, 8);
+});

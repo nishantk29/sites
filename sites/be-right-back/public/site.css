@@ -1,0 +1,21 @@
+/* The shared top bar, footer and text pages, in the old computer's blue. The computers themselves are in desk.css,
+   themes.css and real.css. */
+.nk-top, .nk-foot { background: #00309c; --bg: #00309c; color: #fff; --ink: #fff; --ink-2: #fff; --ink-3: #fff; --hairline: #fff; --link: #fff; --nk-ground-ink: #fff; border: 0; box-shadow: none; }
+.nk-top .nk-top__name { font-weight: 700; font-style: italic; }
+/* The bar and footer frame the log-on screen; a computer that is switched on takes the whole screen. */
+#welcome { top: calc(48px + env(safe-area-inset-top)); bottom: calc(44px + env(safe-area-inset-bottom)); }
+body:has(#desk:not([hidden])) > :is(.nk-top, .nk-foot) { display: none; }
+#picker .about { margin: 0; color: #fff; font-size: 0.9375rem; text-align: center; }
+.skip { position: fixed; left: -999rem; z-index: 200; background: #fff; color: #00309c; padding: 12px 16px; }
+.skip:focus { left: 8px; top: 8px; }
+/* This site's card on the homepage (card.json). */
+:root { --card-tint: #00309c; --card-ink: #ffffff; --card-mark: #ffd23f; }
+body:has(> .nk-foot) > #desk { margin: 0; }
+#welcome { overflow: hidden auto; }
+/* A short phone: the log-on, the year and the computer all fit on the first screen. */
+@media (max-height: 700px) and (max-width: 699px) {
+  #welcome .band:first-child, #welcome .band.foot { display: none; }
+  #welcome .mid { gap: 12px; }
+  #welcome .hello { font-size: 1.75rem; }
+  #picker .about { display: none; }
+}

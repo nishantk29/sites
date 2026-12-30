@@ -632,6 +632,24 @@ Reused code, fonts and data:
 
 Historical figures are from the ancient and modern sources linked on each battle page. The art and the movements are the site's own work.
 
+## Be Right Back
+
+`sites/be-right-back`
+
+Inspired by:
+
+- None recorded.
+
+Reused code, fonts and data:
+
+- [DejaVu Sans Condensed (typeface)](https://dejavu-fonts.github.io/License.html), DejaVu Fonts Licence. Files: `public/fonts/ui.woff2`, `public/fonts/ui-bold.woff2`, `public/fonts/LICENSE-dejavu.txt`
+- [Fira Sans (typeface)](https://github.com/mozilla/Fira), SIL Open Font License 1.1. Files: `public/fonts/mac-400.woff2`, `public/fonts/mac-700.woff2`, `public/fonts/LICENSE-firasans.txt`
+- [Open Sans (typeface)](https://github.com/googlefonts/opensans), SIL Open Font License 1.1. Files: `public/fonts/win7-400.woff2`, `public/fonts/win7-600.woff2`, `public/fonts/LICENSE-opensans.txt`
+- [Geist (typeface, via the nk design system)](https://github.com/vercel/geist-font), SIL Open Font License 1.1. Files: `public/ds/fonts/geist-var.woff2`, `public/ds/fonts/geist-OFL.txt`
+- [Instrument Serif (footer sign-off, via the nk design system)](https://github.com/Instrument/instrument-serif), SIL Open Font License 1.1. Files: `public/ds/fonts/instrument-serif-400.woff2`, `public/ds/fonts/instrument-serif-OFL.txt`
+
+A time capsule made for fun. Not connected with any company, program or artist it names, and no logos are copied.
+
 ## Football History
 
 `sites/clubs`
