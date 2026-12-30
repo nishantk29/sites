@@ -25,22 +25,13 @@ const FAMILY = {
 // help: { href, label } for the app's FAQ and instructions ("Help and FAQ" on sites, "How to play" on games).
 // family: 'sites' (default), 'games', or 'none' (the sites hub itself, which would link to itself).
 // current: the path of the page shown.
-// settings: { href, label } for a site that keeps the light/dark choice on its own settings page (owner, 2026-12-21:
-// automatic by default, the manual choice on a Settings page, not a header button). The gear link takes the button's place;
-// the page still carries the head script, so a choice made anywhere in the family applies before first paint.
-// theme: false leaves the sun/moon button out with nothing in its place, for a site whose Worker applies the choice
-// itself (Manuals; owner ask 2026-12-21). Every other site keeps the default.
-const GEAR = '<path d="M4 7.5h8.5M17.5 7.5H20M4 16.5h2.5M11.5 16.5H20"/><circle cx="15" cy="7.5" r="2.5"/><circle cx="9" cy="16.5" r="2.5"/>';
-const gearIcon = (cls) => `<svg class="${cls}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${GEAR}</svg>`;
-export function header({ name, home = '/', help, family = 'sites', current = '', settings = null, theme = true, menu = true, word = false }) {
+export function header({ name, home = '/', help, family = 'sites', current = '', menu = true, word = false }) {
   if (!help?.href) throw new Error('the top bar needs a help link to the app\'s FAQ and instructions');
   const fam = family === 'none' ? null : FAMILY[family];
   if (fam === undefined) throw new Error(`unknown family "${family}"`);
   const label = help.label || 'Help and FAQ';
   const famLink = fam ? `<a class="nk-top__family-link nk-family-link" href="${fam.href}" title="${fam.title}">${(menu ? allIcon : homeIcon)('nk-family-link__icon')}<span class="nk-family-link__label">${fam.label}</span></a>` : '';
-  const choice = settings?.href
-    ? `<a class="nk-top__icon-link nk-top__settings" href="${esc(settings.href)}" aria-label="${esc(settings.label || 'Settings')}" title="${esc(settings.label || 'Settings')}"${current === settings.href ? ' aria-current="page"' : ''}>${gearIcon('nk-settings-link__icon')}${menu ? `<span>${esc(settings.label || 'Settings')}</span>` : ''}</a>`
-    : theme ? themeSettings('nk-') : '';
+  const choice = themeSettings('nk-');
   const helpLink = `<a class="nk-top__icon-link" href="${esc(help.href)}" aria-label="${esc(label)}" title="${esc(label)}"${current === help.href ? ' aria-current="page"' : ''}>${helpIcon('nk-help-link__icon')}${menu ? '<span>Help</span>' : ''}</a>`;
   const note = feedbackLink('nk-top__icon-link nk-feedback', `${feedbackIcon('nk-nav__icon')}<span>Feedback</span>`);
   const rest = menu

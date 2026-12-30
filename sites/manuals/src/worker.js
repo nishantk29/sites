@@ -15,7 +15,7 @@ import { kindBySlug, kindOfCategory } from './lib/kinds.js';
 import { libraryDirectory, mergeBrands, typeSummary, kindSummary } from './lib/directory.js';
 import { bestPlace } from './lib/elsewhere.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
-import { themeCookie, THEME_COOKIE, THEME_DOMAIN } from '../../../packages/foundation/theme.mjs';
+import { THEME_SCRIPT_HASH } from '../../../packages/foundation/theme-hash.mjs';
 import { footballPage, isFootball } from './football.js';
 import { inLanguage, WORDS, PAGES } from './i18n.js';
 
@@ -46,7 +46,7 @@ function narrow(hits, params) {
 }
 
 const SECURITY = {
-  'content-security-policy': "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+  'content-security-policy': `default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self' ${THEME_SCRIPT_HASH} https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`,
   'x-content-type-options': 'nosniff',
   'referrer-policy': 'strict-origin-when-cross-origin',
   'permissions-policy': 'camera=(), microphone=(), geolocation=()',
@@ -59,19 +59,10 @@ function secure(res) {
   return out;
 }
 
-// The light/dark choice is the family's `theme` cookie (packages/foundation/theme.mjs). This site has no header button
-// and no inline script: the Worker reads the cookie and writes data-theme on <html>, so there is no flash and no CSP hash.
+// The light/dark choice is the family's `theme` cookie (packages/foundation/theme.mjs), set under Settings in the menu
+// by the shared head script. The Worker reads it too and writes data-theme on <html>.
 function themeOf(request) {
   return /(?:^|;\s*)theme=(light|dark)(?:;|$)/.exec(request.headers.get('cookie') ?? '')?.[1] ?? null;
-}
-
-// The Set-Cookie value for a choice: light or dark for a year, or (automatic) the cookie removed. On the live host it is
-// the cookie every hatethespurs site shares; anywhere else it belongs to that host alone.
-function themeSetCookie(value, url) {
-  const secureFlag = url.protocol === 'https:';
-  if (value === 'light' || value === 'dark') return themeCookie(value, url.hostname, secureFlag);
-  const dom = /(^|\.)hatethespurs\.com$/.test(url.hostname) ? `; Domain=${THEME_DOMAIN}` : '';
-  return `${THEME_COOKIE}=${dom}; Path=/; Max-Age=0; SameSite=Lax${secureFlag ? '; Secure' : ''}`;
 }
 
 // The family's Text size choice is a `text` cookie, shared the same way. "standard" removes it.
@@ -79,11 +70,6 @@ function textOf(request) {
   return /(?:^|;\s*)text=(large|largest)(?:;|$)/.exec(request.headers.get('cookie') ?? '')?.[1] ?? null;
 }
 
-function textSetCookie(value, url) {
-  const dom = /(^|\.)hatethespurs\.com$/.test(url.hostname) ? `; Domain=${THEME_DOMAIN}` : '';
-  const big = value === 'large' || value === 'largest';
-  return `text=${big ? value : ''}${dom}; Path=/; Max-Age=${big ? 31536000 : 0}; SameSite=Lax${url.protocol === 'https:' ? '; Secure' : ''}`;
-}
 
 // One place puts the size on <html>, whichever page it is.
 async function sized(response, text) {
@@ -96,21 +82,6 @@ const MOVED_BRANDS = { rekordbox: 'alphatheta' };
 
 function redirect(location, headers = {}) {
   return secure(new Response(null, { status: 303, headers: { location, 'cache-control': 'no-store', ...headers } }));
-}
-
-async function saveSettings(request, url) {
-  let choice = '', text = null;
-  try {
-    const form = await request.formData();
-    choice = String(form.get('theme') ?? '');
-    text = form.get('text');
-  } catch {
-    // Not a form: fall through to the 400 below.
-  }
-  if (!['auto', 'light', 'dark'].includes(choice)) return new Response('Pick Automatic, Light or Dark.', { status: 400 });
-  const response = redirect('/settings?saved=1', { 'set-cookie': themeSetCookie(choice, url) });
-  if (text !== null) response.headers.append('set-cookie', textSetCookie(text, url));
-  return response;
 }
 
 function segments(pathname) {
@@ -148,7 +119,6 @@ export default {
 
 async function respond(request, env) {
   const url = new URL(request.url);
-  if (request.method === 'POST' && url.pathname === '/settings') return saveSettings(request, url);
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } });
   }
@@ -221,7 +191,8 @@ async function respond(request, env) {
     const how = howBySlug(b);
     return how ? html(pages.how(how, catalog.filter((e) => how.categories.includes(e.category)))) : html(pages.notFound(), 404);
   }
-  if (a === 'settings' && parts.length === 1) return html(pages.settings({ theme, text: textOf(request), saved: url.searchParams.has('saved') }));
+  // Settings is a screen inside the menu now.
+  if (a === 'settings' && parts.length === 1) return redirect('/');
   if (a === 'brands' && parts.length === 1) return html(pages.brandsPage({ brands: everyBrand }));
   if (a === 'brands' && parts.length === 2 && LETTERS.includes(b) && everyBrand.some((x) => letterOf(x.name) === b)) return html(pages.brandsPage({ brands: everyBrand, letter: b }));
   if (a === 't' && (parts.length === 2 || parts.length === 3)) {
