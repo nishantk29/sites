@@ -50,7 +50,7 @@ ${part('nursing', 'Nursing specialties', `<p>Registered nurses can work in areas
 <p>Nurse practitioners can serve as primary care providers in family, pediatric, adult or older-adult care.</p>
 ${src(['BLS on registered nurses', 'https://www.bls.gov/ooh/healthcare/registered-nurses.htm'], ['MedlinePlus on care providers', 'https://medlineplus.gov/ency/article/001933.htm'])}`)}
 
-${part('others', 'The other health professions', `<p class="hc-intro">Doctors, dentists and nurses are only part of the workforce. Open any of the rest.</p>
+${part('others', 'The other health professions', `<p class="hc-intro">Doctors, dentists and nurses are only part of the workforce.</p>
 ${opens([
   ['Physician assistant (PA)', '<p>Bachelor\'s, then a graduate program of about 27 months, and the PANCE exam.</p>'],
   ['Pharmacist', '<p>Doctor of Pharmacy (PharmD). Licensing exams: the NAPLEX, and in most states a pharmacy law exam (MPJE).</p>'],

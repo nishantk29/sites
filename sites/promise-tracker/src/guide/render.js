@@ -172,7 +172,7 @@ export function renderHome(guide) {
   const reachOf = (p) => { const f = furthest(guide, guide.policyPages[p.id]); return f === 'washington' ? f : distance(f) < distance('city') ? 'albany' : 'city'; };
   const body = `<section class="up-hero"><div class="up-wrap up-hero__in">
   <div class="up-ask"><h1>How New York City works</h1>
-    <p>Who decides what, in plain words. What do you want to know?</p></div>
+    <p>Who has the power over what. What do you want to know?</p></div>
   <ul class="up-questions">${QUESTIONS.map(([href, q]) => `<li><a href="${href}">${q}</a></li>`).join('')}</ul>
 </div></section>
 <section class="up-promises" id="promises"><div class="up-wrap up-promises__in">
@@ -191,7 +191,7 @@ export function renderHome(guide) {
   <button class="up-north" type="button" data-north aria-pressed="false" aria-label="North"><svg viewBox="0 0 64 84" aria-hidden="true"><path d="M32 6l13 52-13-9-13 9z" fill="currentColor"/><path d="M25 80V64l14 16V64" fill="none" stroke="currentColor" stroke-width="3.5"/></svg></button>
   <p data-north-says role="status">Which way is north?</p>
 </div></section>`;
-  return page({ title: `${GUIDE_NAME}: who decides what in New York City`, description: 'A guide to who decides what in New York, and what the mayor’s plans would take.', path: '/', body, current: '/' });
+  return page({ title: `${GUIDE_NAME}: who decides what in New York City`, description: 'Who decides what in New York, and what the mayor’s plans would take.', path: '/', body, current: '/' });
 }
 
 const items = (cite, list) => `<ul class="up-list">${list.map((x) => `<li><p>${esc(x.text)}${cite.mark(x.s)}</p></li>`).join('')}</ul>`;

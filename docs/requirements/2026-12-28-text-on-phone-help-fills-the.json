@@ -1,0 +1,8 @@
+{
+  "rule": "Text on Phone Help fills the width before it breaks, with no balanced lines",
+  "source": "owner ask 2026-12-28",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

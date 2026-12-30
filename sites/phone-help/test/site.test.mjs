@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { FIXES, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL } from '../public/js/fixes.js';
+import { FIXES, FIRMS, TIPS, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL, fits, stepsFor } from '../public/js/fixes.js';
 import { TILES, tile, reach, TALL, WIDE, FLOOR } from '../public/js/tiles.js';
 import { PLACES, countryOf } from '../public/js/countries.js';
 import { SCAM, NETS, WITHOUT } from '../public/js/local.js';
@@ -10,7 +10,8 @@ import { MORE } from '../public/js/more.js';
 import { show } from '../public/js/shows.js';
 import { ICONS, joined, text, wide } from '../public/js/draw.js';
 import { phrases, thai, particle } from '../public/js/phrases.js';
-import { HIDDEN, SCRIPTS, clean, latin, setConcepts, urgent } from '../public/js/search.js';
+import { HIDDEN, NAMED, RISKY, SCRIPTS, byName, clean, decide, loadIndex, rank, latin, normalise, setConcepts, urgent } from '../public/js/search.js';
+import { CUTS, QUICK, SHELVES, apart, named, wordsFor } from '../public/js/shortcuts.js';
 import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
 
 const pub = new URL('../public/', import.meta.url);
@@ -21,7 +22,7 @@ const holes = (s) => (s.match(/\{\w+\}|\[\[.+?\]\]/g) || []).sort();
 test('every language has every sentence, with the same blanks and the same phone words', () => {
   for (const { code } of langs) {
     const own = json(`lang/${code}.json`);
-    for (const key of Object.keys(en).filter((k) => !k.startsWith('_'))) {
+    for (const key of Object.keys(en).filter((k) => !k.startsWith('_') && !k.startsWith('cuts.'))) {
       assert.ok(own[key]?.trim(), `${code} has no ${key}`);
       assert.deepEqual(holes(own[key]), holes(en[key]), `${code} ${key} has different blanks`);
     }
@@ -34,7 +35,7 @@ test('no sentence tells anyone to erase the phone, except to warn against it', (
 
 test('every step has its sentence, and every phone word that has a picture has a real one', () => {
   const steps = Object.values(FIXES).flatMap((f) => (f.all ? f.all : ['iphone', 'samsung', 'google'].flatMap((k) => f[k])));
-  for (const s of steps) for (const key of [...(typeof s.say === 'string' ? [s.say] : Object.values(s.say)), ...(s.note ? [s.note] : [])]) assert.ok(en[key], key);
+  for (const s of steps) for (const key of [s.say, s.note].flatMap((w) => (w && typeof w === 'object' ? Object.values(w) : [w])).filter(Boolean)) assert.ok(en[key], key);
   for (const name of Object.values(WORD_ICONS)) assert.ok(ICONS[name], name);
   for (const s of steps) if (/\{w\}/.test(en[typeof s.say === 'string' ? s.say : ''] || '')) assert.ok(s.w, `${s.say} has no word to put in`);
   for (const id of [...Object.keys(FIXES), 'ask']) assert.ok(en[`${id}.name`], id);
@@ -47,16 +48,51 @@ test('every step has its sentence, and every phone word that has a picture has a
 
 test('every answer is in one subject, in the search, and has a picture', () => {
   assert.deepEqual(Object.values(GROUPS).flat().sort(), Object.keys(FIXES).sort());
-  for (const s of ['latn', ...Object.keys(SCRIPTS), ...langs.filter((l) => l.own).map((l) => l.code)]) assert.deepEqual(json(`data/search-${s}.json`).names.filter((n) => !HIDDEN.includes(n)).sort(), Object.keys(FIXES).sort(), s);
+  for (const s of ['latn', ...Object.keys(SCRIPTS), ...langs.filter((l) => l.own).map((l) => l.code)]) assert.deepEqual(json(`data/search-${s}.json`).names.filter((n) => !HIDDEN.includes(n)).sort(), Object.keys(FIXES).filter((id) => !NAMED[id]).sort(), s);
   for (const id of TOP) assert.ok(FIXES[id], id);
   for (const id of Object.keys(MORE)) assert.match(tile(id, '#fff'), /<path|<g/, id);
   for (const g of Object.keys(GROUPS)) { assert.ok(en[`group.${g}`], g); assert.match(tile(g), /<path/, g); }
   assert.match(tile('ask'), /<path/);
-  for (const id of Object.keys(TILES)) assert.ok(FIXES[id] || GROUPS[id] || id === 'ask', id);
+  for (const id of Object.keys(TILES)) assert.ok(FIXES[id] || GROUPS[id] || id === 'ask' || id === 'cuts', id);
+});
+
+test('an answer found by its name comes first in any script, and never hides a warning or a call for help', () => {
+  setConcepts(json('data/concepts.json')); const index = ['latn', ...Object.keys(SCRIPTS)].reduce((into, s) => loadIndex(json(`data/search-${s}.json`), into), undefined);
+  const top = (q) => decide(index, q, undefined, byName(rank(index, q), q));
+  for (const q of ['esim', 'e-SIM for my trip', 'is Saily any good', 'holafly', 'Airalo or Saily', 'eSIM في السفر', 'विदेश में ई-सिम', '여행 이심', 'есим за границей', 'ഇ-സിം', 'ای‌سیم برای سفر', 'என் இ-சிம்']) assert.equal(top(q).intents?.[0] || top(q).intent, 'esim', q);
+  for (const q of ['my sim card is broken', 'simple phone', 'मेरी खोई सिम', 'eşim telefonu düşürdü', 'minha rede e sim o wifi', 'esimene telefon', 'моя и мое сим карта', '이 심 카드']) assert.ok(!(top(q).intents || [top(q).intent]).includes('esim'), q);
+  assert.equal(top('my husband fell and is not breathing, esim').kind, 'danger');
+  assert.ok(top('a man called and asks for the code of my esim').intents.some((id) => RISKY.includes(id)));
+});
+
+test('the eSIM answer names no company in India, says who may sell in the UAE, and says elsewhere that nobody pays to be named', () => {
+  const shown = (c) => stepsFor('esim', 'iphone', c);
+  assert.ok(!shown('in').some((s) => s.firms) && shown('in').some((s) => s.say === 'esim.in'));
+  assert.ok(shown('ae').some((s) => s.firms && s.note === 'esim.ae'));
+  assert.ok(shown('fr').some((s) => s.firms) && !shown('fr').some((s) => s.note === 'esim.ae' || s.say === 'esim.in'));
+  assert.deepEqual(FIRMS.map((f) => f.name), FIRMS.map((f) => f.name).sort());
+  for (const f of FIRMS) { assert.equal(new URL(f.url).search, '', 'a plain address, not one that earns money'); for (const k of f.says) assert.ok(en[`esim.${k}`]); }
+  assert.doesNotMatch(Object.entries(en).filter(([k]) => k.startsWith('esim.')).map(([, v]) => v).join(' '), /best|cheap|\$|€|£/i);
+  assert.equal(FIXES.roaming.also, 'esim');
+  assert.match(readFileSync(new URL('js/app.js', pub), 'utf8'), /dir="ltr"/, 'a code such as *#06# keeps its order in Arabic');
 });
 
 test('a subject and an answer never share an address', () => {
   for (const g of Object.keys(GROUPS)) assert.ok(!FIXES[g], g);
+});
+
+test('Settings is open before a step names something inside it', () => {
+  // Your own name is the first row of Settings, so it can never come before opening Settings. Nor can a row, once some step opens Settings.
+  for (const [id, f] of Object.entries(FIXES)) for (const os of ['iphone', 'google', 'samsung']) {
+    const says = (f[os] || []).map((s) => s.say), name = says.indexOf('photosave.i1'), open = says.indexOf('open.settings');
+    if (name >= 0) assert.equal(open, name - 1, `${id} ${os}`);
+    if (open >= 0) for (const s of f[os].slice(0, open)) assert.ok(!['list', 'controls'].includes(s.on[0]), `${id} ${os}: ${s.say} comes before Settings is open`);
+  }
+  assert.deepEqual(FIXES.findset.iphone.slice(0, 3).map((s) => s.w || s.say), ['open.settings', 'photosave.i1', 'Find My']);
+});
+
+test('the phones Google makes ask for Preview before Apply when the wallpaper changes', () => {
+  assert.match(en['wallpaper.g4'], /\[\[Preview\]\].*\[\[Apply\]\]/);
 });
 
 test('every moving picture can be drawn', () => {
@@ -67,7 +103,7 @@ test('every moving picture can be drawn', () => {
 });
 
 test('each answer says when and where it was checked, on the official pages', () => {
-  const official = /(^|\.)(apple\.com|google\.com|samsung\.com|gov\.in|nic\.in|gov\.ae|org\.in|u\.ae|uaepass\.ae|ubf\.ae|whatsapp\.com|facebook\.com|instagram\.com|openai\.com|claude\.com|microsoft\.com|yahoo\.com|ncsc\.gov\.uk|csa\.gov\.sg)$/;
+  const official = /(^|\.)(apple\.com|google\.com|samsung\.com|gov\.in|nic\.in|gov\.ae|org\.in|u\.ae|uaepass\.ae|ubf\.ae|whatsapp\.com|facebook\.com|instagram\.com|openai\.com|claude\.com|microsoft\.com|yahoo\.com|saily\.com|holafly\.com|airalo\.com|ncsc\.gov\.uk|csa\.gov\.sg)$/;
   for (const [id, f] of Object.entries(FIXES)) for (const c of Object.values(f.checked)) { assert.match(c.on, /^2026-/, id); for (const u of c.urls) assert.match(new URL(u).hostname, official, u); }
 });
 
@@ -113,9 +149,33 @@ test('one script is loaded at a time, so an Arabic page never waits for Malayala
   assert.equal([...css.matchAll(/@font-face/g)].length, [...css.matchAll(/unicode-range/g)].length);
 });
 
-test('the front page and the pages that differ by country say which countries are covered', () => {
-  const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
-  for (const k of ['home.covers', 'covers.here']) { assert.match(en[k], /India and the UAE/, k); assert.ok(app.includes(`t('${k}')`), k); }
+test('a visitor sees nothing that is only for another country: India, the UAE, France, and a country not known yet', () => {
+  const INDIA = /India|UPI|BHIM|DigiLocker|Aadhaar|\b(1930|1915|14416)\b|\.gov\.in|\*401#/, UAE = /UAE|Emirat|eCrime|ecrime|Dubai|Abu Dhabi|BOTIM|\bu\.ae|\b(901|998|999|8002626)\b/;
+  const say = (keys, s) => keys.map((k) => en[k] || '').join(' ').replaceAll('{w}', s?.w && typeof s.w === 'string' ? s.w : '');
+  const here = (country) => Object.keys(FIXES).filter((id) => fits(id, country));
+  for (const [country, not] of [['in', UAE], ['ae', /India|UPI|BHIM|DigiLocker|Aadhaar|\b(1930|1915|14416)\b|\.gov\.in/], ['fr', new RegExp(`${INDIA.source}|${UAE.source}`)], [undefined, new RegExp(`${INDIA.source}|${UAE.source}`)]]) {
+    for (const id of here(country)) for (const os of ['iphone', 'samsung', 'google']) {
+      const steps = stepsFor(id, os, country);
+      assert.ok(steps.length, `${id} has no steps in ${country}`);
+      for (const s of steps) {
+        const words = `${say([`${id}.name`, `${id}.ask`, `ask.q.${id}`, s.say, s.note], s)} ${s.on?.[1]?.show || ''}`;
+        assert.doesNotMatch(words, not, `${id} on ${os} in ${country}`);
+      }
+    }
+    for (const [g, ids] of Object.entries(GROUPS)) assert.ok(ids.some((id) => fits(id, country)), `${g} is empty in ${country}`);
+  }
+  assert.ok(here('in').includes('upi_pay') && !here('ae').includes('upi_pay') && !here('fr').includes('upi_pay') && !here(undefined).includes('upi_pay'));
+  assert.ok(here('ae').includes('uaepass') && !here('in').includes('uaepass'));
+  assert.ok(stepsFor('sc_money', 'iphone', 'fr').some((s) => s.say === 'report.none'), 'a country without its own number still gets the step that says who to tell');
+});
+
+test('the steps are numbered down a line, each with a way back; a warning carries a mark instead of a number', () => {
+  const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8'), css = readFileSync(new URL('site.css', pub), 'utf8');
+  assert.match(app, /bar\.innerHTML = `<button class="big plain" type="button" data-back>/, 'Back is there on every step, the first and the last too');
+  assert.match(css, /\.trail li:not\(:last-child\)::before\{[^}]*position:absolute/);
+  const said = new Set(Object.values(FIXES).flatMap((f) => f.all || ['iphone', 'samsung', 'google'].flatMap((k) => f[k])).flatMap((s) => (typeof s.say === 'string' ? [s.say] : Object.values(s.say))));
+  for (const k of TIPS) assert.ok(said.has(k), k);
+  for (const { code } of langs) { const w = json(`lang/${code}.json`); assert.ok(w['phone.not'].includes('{phone}'), code); assert.notEqual(w['do.then'], w['do.tap'], code); }
 });
 
 test('an added language has its own word for every button a step names, so no answer falls back to English', () => {
@@ -241,12 +301,15 @@ test('everyday talk about the family does not bring up the ambulance page, and r
   setConcepts(json('data/concepts.json'), {});
 });
 
-test('lines end at natural points: little words, numbers and short last words stay with their neighbour', async () => {
+test('lines fill the width: only a number and what it counts, and the last two words, are held together', async () => {
   const { flow } = await import('../public/js/phrases.js'), shown = (s, lang) => flow(s, lang).replaceAll('\u00a0', '_');
-  assert.equal(shown('An AI app is a helper. Go on.', 'en'), 'An_AI app is a_helper. Go_on.');
-  assert.equal(shown('Нажмите на кнопку, 90 дней.', 'ru'), 'Нажмите на_кнопку, 90_дней.');
-  assert.equal(shown('Tap [[Display and touch]] on it now', 'en'), 'Tap [[Display and touch]] on_it now'); // names are looked up as they stand
+  assert.equal(shown('An AI app is a helper. Go on.', 'en'), 'An AI app is a helper. Go_on.');
+  assert.equal(shown('Open the [[Photos]] app and tap the photo', 'en'), 'Open the [[Photos]] app and tap the_photo');
+  assert.equal(shown('Нажмите на кнопку, 90 дней назад.', 'ru'), 'Нажмите на кнопку, 90_дней_назад.');
+  assert.equal(shown('Tap [[Display and touch]] on it now', 'en'), 'Tap [[Display and touch]] on it_now'); // names are looked up as they stand
   assert.equal(shown('Bấm vào ô', 'vi'), 'Bấm vào ô');
+  const css = readFileSync(new URL('site.css', pub), 'utf8');
+  assert.doesNotMatch(css, /text-wrap:balance/, 'balanced lines stop long before the edge');
 });
 
 test('every country has a place on the globe, languages this site speaks, and an emergency number or an honest gap', () => {
@@ -295,8 +358,7 @@ test('in the grid of problems every drawing starts at the edge of its name, stan
   }
   const css = readFileSync(new URL('../public/site.css', import.meta.url), 'utf8'), app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
   assert.match(app, /const pic = .*NEXT/, 'an arrow says that a problem can be tapped');
-  assert.match(css, /\.pic \.art\{height:[^}]*align-items:flex-end/);
-  assert.match(css, /\.tie\{display:inline-block;/, 'Safari does not break the line before words held together unless they are a block of their own: the name ran past its column');
+  assert.match(css, /\.row \.art\{flex:none;width:\d+px;height:\d+px/, 'every drawing has the same small space, so the names start on one line');
 });
 
 // --- Opening fast -------------------------------------------------------------------------------------------------------------------
@@ -311,4 +373,38 @@ test('the page is drawn before the search, its largest file, is fetched', () => 
 });
 test('nothing jumps: the page keeps its place until it is drawn', () => {
   assert.match(readFileSync(new URL('site.css', pub), 'utf8'), /@media \(scripting:enabled\)\{main:not\(:has\(> :not\(noscript\)\)\)\{min-height:100svh\}\}/);
+});
+
+test('every app a step opens is drawn with its own icon', async () => {
+  const { appIcon } = await import('../public/js/apps.js'), plain = new Set(['DigiLocker', 'Safety', 'Samsung Browser']);
+  for (const [id, fix] of Object.entries(FIXES)) for (const os of ['iphone', 'samsung', 'google']) for (const step of fix[os] || fix.all || []) {
+    const name = step.on?.[0] === 'home' && step.on[1].app?.[2];
+    if (name) assert.equal(!appIcon(name, os), plain.has(name), `${id}, ${os}: ${name}`);
+  }
+});
+
+test('a language offers the shortcuts only with every word of them, and every shortcut has its words, its phone and its source', () => {
+  const words = json('lang/cuts/en.json'), kinds = ['iphone', 'google', 'samsung'];
+  for (const { code } of langs) {
+    const own = json(`lang/${code}.json`), file = existsSync(new URL(`lang/cuts/${code}.json`, pub));
+    assert.equal(!!own['cuts.title'] && !!own['cuts.count'], file, `${code}: cuts.title and lang/cuts/${code}.json come together`);
+    if (!file) continue;
+    assert.deepEqual(holes(own['cuts.count']), ['{n}'], code);
+    const w = json(`lang/cuts/${code}.json`);
+    for (const [k, v] of Object.entries(words)) { assert.ok(w[k]?.trim(), `${code} has no ${k}`); assert.deepEqual(holes(w[k]), holes(v), `${code} ${k} has different blanks`); }
+  }
+  assert.deepEqual(Object.values(SHELVES).flat().sort(), Object.keys(CUTS).sort());
+  for (const [id, phones] of Object.entries(CUTS)) for (const [kind, c] of Object.entries(phones)) {
+    assert.ok(kinds.includes(kind), kind); assert.ok(words[`cut.${id}.name`], id); assert.ok(wordsFor(id, kind).some((k) => words[k]), `${id} ${kind} has no words`);
+    assert.match(c.from, /^https:\/\/(support\.apple\.com|support\.google\.com|www\.samsung(photographyacademy)?\.com)\//, `${id} ${kind}`);
+  }
+  for (const [k, v] of Object.entries(words)) assert.equal(/India|UAE/.test(v), /\.(in|ae)$/.test(k), `${k}: words for one country have that country at the end of their key`);
+  for (const id of Object.keys(QUICK)) assert.ok(FIXES[id], id);
+});
+
+test('the search finds a shortcut by the words of its name, and leaves other questions alone', () => {
+  const w = json('lang/cuts/en.json'), list = Object.keys(CUTS).map((id) => [id, normalise(w[`cut.${id}.name`])]), found = (q) => named(normalise(q), list);
+  assert.equal(found('how do i copy and paste')[0], 'copy'); assert.equal(found('turn off phone')[0], 'off');
+  for (const q of ['my phone is lost', 'no sound', 'left my mobile in a taxi']) assert.deepEqual(found(q), [], q);
+  assert.deepEqual(apart('phone shortcuts', list.map(([, n]) => n)), ['shortcuts']);
 });

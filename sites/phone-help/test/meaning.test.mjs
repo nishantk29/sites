@@ -41,8 +41,12 @@ test('matching by meaning stays off until it knows the same problems as the page
   assert.equal(decide(index, q, undefined, blend(rank(index, q), far)).kind, 'danger');
 });
 
-test('the page only sends questions when it is switched on, and then says so', () => {
+test('the page only sends questions when it is switched on; the privacy page says who gets them, and the front page links there', () => {
   const page = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'), app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8');
-  assert.match(app, /FAR \? 'search\.sent' : 'search\.private'/);
+  const en = JSON.parse(readFileSync(new URL('../public/lang/en.json', import.meta.url), 'utf8')), front = app.slice(app.indexOf('function home('), app.indexOf('\n}', app.indexOf('function home(')));
+  assert.match(front, /t\('search\.note'\)[^\n]*href="#privacy"/);
+  assert.match(app, /function privacy\(\)[^\n]*t\('privacy\.text'\)/);
+  assert.match(en['privacy.text'], /Cloudflare.*90 days/);
+  for (const [k, v] of Object.entries(en)) if (k !== 'privacy.text') assert.doesNotMatch(String(v), /Cloudflare/, k); // a name that says nothing to a visitor who only wants help
   if (/name="meaning"/.test(page)) assert.match(page, /name="meaning" content="\/api\/meaning"/);
 });

@@ -14,7 +14,7 @@ ${part('others', 'About twice what similar countries spend', `<p class="hc-intro
 <p>As a share of the economy, that was 17.2% in the US and 11.2% in the others.</p>
 ${src(['Peterson-KFF Health System Tracker', 'https://www.healthsystemtracker.org/chart-collection/health-spending-u-s-compare-countries/'], ['CMS national health spending', 'https://cms.gov/data-research/statistics-trends-and-reports/national-health-expenditure-data/nhe-fact-sheet'], HL)}`)}
 
-${part('cost', 'Why it costs so much', `<p class="hc-intro">Higher prices are the best-supported explanation: the US generally uses less care than its peers, but pays more for it. Open one to read more.</p>
+${part('cost', 'Why it costs so much', `<p class="hc-intro">Higher prices are the best-supported explanation: the US generally uses less care than its peers, but pays more for it.</p>
 ${opens([
   ['Higher prices', '<p>The same kinds of visits, procedures and drugs cost more than in other wealthy countries.</p>'],
   ['Administration', '<p>In 2021 the US spent $925 a person running its health system, against $245 in comparable countries.</p>'],

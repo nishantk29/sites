@@ -23,7 +23,7 @@ const turn = (key, on, w, note) => ({ say: key, w, note, on, do: 'switch' });
 const tell = (id, story, more = {}) => ({ say: id, on: ['story', STORIES[story]], do: 'story', ...more });
 const TIMES = (title) => page(title, { choice: [['30 s', 'clock'], ['2 min', 'clock'], ['5 min', 'clock']], pick: 0 });
 const longer = (title) => ({ say: 'sleep.pick', on: TIMES(title), do: 'choose', pick: 2 });
-const HOME_WIFI = (title) => list(title, row('Home Wi-Fi', 'wifi', '#2b7de9'), 1);
+const HOME_WIFI = (title) => list(title, row('Home Wi-Fi', 'wifi', '#0a7aff'), 1);
 const join = (title) => ({ say: 'wifi.name1', note: 'wifi.pass', on: HOME_WIFI(title), do: 'row', at: 'row' });
 const BUDS = (title) => list(title, row('Earphones', 'ear', '#17162b'), 1);
 const pair = (title) => ({ say: 'ear.pick', on: BUDS(title), do: 'row', at: 'row' });
@@ -32,12 +32,14 @@ const own = (title, note) => ({ say: 'language.pick', note, on: OWN(title), do: 
 const day = '2026-12-24', apple = 'https://support.apple.com/', goog = 'https://support.google.com/', sam = 'https://www.samsung.com/';
 const seen = (iphone, google, samsung) => ({ iphone: { version: 'iOS 27', on: day, urls: iphone.map((u) => apple + u) }, google: { version: 'Android and Pixel help pages', on: day, urls: google.map((u) => goog + u) }, samsung: { version: 'One UI', on: day, urls: samsung.map((u) => sam + u) } });
 
+// Advice and what-ifs that close an answer. They stand in the line of steps with a mark of their own, not a number.
+export const TIPS = new Set(['link.4', 'lost.in5', 'emergencycall.g4', 'badapp.g3', 'popups.g1', 'roaming.i2', 'sc_voice.4', 'sc_voice.5', 'sc_care.4', 'sc_job.5', 'sc_prize.5', 'sc_sim.5', 'sc_shop.5', 'ai_real.5', 'ai_signin.4', 'ai_ask.4', 'ai_medicine.5', 'ai_form.4', 'ai_complain.5', 'ai_school.5', 'ai_check.4', 'ai_phone.4', 'ai_phone.5', 'ai_limit.4', 'ai_private.5']);
 export const FIXES = {
   ring: {
     hand: 0,
     iphone: [
-      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Sounds & Haptics', 'sound', '#e0457b')) },
-      { say: 'ring.i2', on: list('Settings', row('Sounds & Haptics', 'sound', '#e0457b')), do: 'tap', at: 'row', to: iSounds(true) },
+      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Sounds & Haptics', 'sound', '#ff2d55')) },
+      { say: 'ring.i2', on: list('Settings', row('Sounds & Haptics', 'sound', '#ff2d55')), do: 'tap', at: 'row', to: iSounds(true) },
       { say: 'ring.i3', on: iSounds(true), do: 'switch' },
       { say: 'ring.i4', on: iSounds(false), do: 'slide', then: 'rings' },
     ],
@@ -47,8 +49,8 @@ export const FIXES = {
       { say: 'ring.g3', on: ['volume', { stage: 'more' }], do: 'more', then: 'rings' },
     ],
     samsung: [
-      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Sounds and vibration', 'sound', '#7a5af0')) },
-      { say: 'ring.s2', on: list('Settings', row('Sounds and vibration', 'sound', '#7a5af0')), do: 'tap', at: 'row', to: sModes(1) },
+      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Sounds and vibration', 'sound', '#ff2d55')) },
+      { say: 'ring.s2', on: list('Settings', row('Sounds and vibration', 'sound', '#ff2d55')), do: 'tap', at: 'row', to: sModes(1) },
       { say: 'ring.s3', on: sModes(1), do: 'choose' },
       { say: 'ring.s4', on: sVolume, do: 'slide', then: 'rings' },
     ],
@@ -61,21 +63,21 @@ export const FIXES = {
   text: {
     hand: 1,
     iphone: [
-      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Appearance', 'letters', '#2b7de9')) },
-      { say: 'text.i2', note: 'text.i2.note', on: list('Settings', row('Appearance', 'letters', '#2b7de9')), do: 'tap', at: 'row', to: list('Appearance', row('Text Size', 'size', '#5b6172'), 1) },
-      { say: 'text.i3', on: list('Appearance', row('Text Size', 'size', '#5b6172'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Text Size' }] },
+      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Appearance', 'letters', '#0a7aff')) },
+      { say: 'text.i2', note: 'text.i2.note', on: list('Settings', row('Appearance', 'letters', '#0a7aff')), do: 'tap', at: 'row', to: list('Appearance', row('Text Size', 'size', '#0a7aff'), 1) },
+      { say: 'text.i3', on: list('Appearance', row('Text Size', 'size', '#0a7aff'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Text Size' }] },
       { say: 'text.i4', on: ['letters', { title: 'Text Size' }], do: 'grow' },
     ],
     google: [
-      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Display & touch', 'sun', '#e88a1a')) },
-      { say: 'text.g2', note: 'text.g2.note', on: list('Settings', row('Display & touch', 'sun', '#e88a1a')), do: 'tap', at: 'row', to: list('Display & touch', row('Display size and text', 'size', '#5b6172'), 1) },
-      { say: 'text.g3', on: list('Display & touch', row('Display size and text', 'size', '#5b6172'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Font size' }] },
+      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Display & touch', 'sun', '#0a7aff')) },
+      { say: 'text.g2', note: 'text.g2.note', on: list('Settings', row('Display & touch', 'sun', '#0a7aff')), do: 'tap', at: 'row', to: list('Display & touch', row('Display size and text', 'size', '#0a7aff'), 1) },
+      { say: 'text.g3', on: list('Display & touch', row('Display size and text', 'size', '#0a7aff'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Font size' }] },
       { say: 'text.g4', on: ['letters', { title: 'Font size' }], do: 'grow' },
     ],
     samsung: [
-      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Display', 'sun', '#3aa655')) },
-      { say: 'text.s2', on: list('Settings', row('Display', 'sun', '#3aa655')), do: 'tap', at: 'row', to: list('Display', row('Font size and style', 'size', '#5b6172'), 1) },
-      { say: 'text.s3', on: list('Display', row('Font size and style', 'size', '#5b6172'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Font size' }] },
+      { say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: list('Settings', row('Display', 'sun', '#0a7aff')) },
+      { say: 'text.s2', on: list('Settings', row('Display', 'sun', '#0a7aff')), do: 'tap', at: 'row', to: list('Display', row('Font size and style', 'size', '#0a7aff'), 1) },
+      { say: 'text.s3', on: list('Display', row('Font size and style', 'size', '#0a7aff'), 1), do: 'tap', at: 'row', to: ['letters', { title: 'Font size' }] },
       { say: 'text.s4', on: ['letters', { title: 'Font size' }], do: 'grow' },
     ],
     checked: {
@@ -176,11 +178,11 @@ export const FIXES = {
   data: {
     hand: 2,
     iphone: [{ say: 'open.settings', on: S.home, do: 'tap', at: 'settings', to: page('Settings', flip('Airplane Mode', 'plane', true), null, null) }, turn('do.off', page('Settings', flip('Airplane Mode', 'plane', true), null, null), 'Airplane Mode'),
-      { say: 'do.tap', w: 'Mobile Data', note: 'data.i.note', on: list('Settings', row('Mobile Data', 'bars', '#3aa655')), do: 'tap', at: 'row', to: page('Mobile Data', flip('Mobile Data', 'bars', false), null) }, turn('do.on', page('Mobile Data', flip('Mobile Data', 'bars', false), null), 'Mobile Data', 'data.plan')],
+      { say: 'do.tap', w: 'Mobile Data', note: 'data.i.note', on: list('Settings', row('Mobile Data', 'bars', '#34c759')), do: 'tap', at: 'row', to: page('Mobile Data', flip('Mobile Data', 'bars', false), null) }, turn('do.on', page('Mobile Data', flip('Mobile Data', 'bars', false), null), 'Mobile Data', 'data.plan')],
     google: [...menu([['Network & internet', 'wifi']], page('Network & internet', null, flip('Airplane mode', 'plane', true), null)), turn('do.off', page('Network & internet', null, flip('Airplane mode', 'plane', true), null), 'Airplane mode'),
-      { say: 'do.tap', w: 'SIMs', on: list('Network & internet', row('SIMs', 'bars', '#3aa655'), 1), do: 'tap', at: 'row', to: page('SIMs', null, flip('Mobile data', 'bars', false)) }, turn('do.on', page('SIMs', null, flip('Mobile data', 'bars', false)), 'Mobile data', 'data.plan')],
+      { say: 'do.tap', w: 'SIMs', on: list('Network & internet', row('SIMs', 'bars', '#34c759'), 1), do: 'tap', at: 'row', to: page('SIMs', null, flip('Mobile data', 'bars', false)) }, turn('do.on', page('SIMs', null, flip('Mobile data', 'bars', false)), 'Mobile data', 'data.plan')],
     samsung: [...menu([['Connections', 'wifi']], page('Connections', null, flip('Airplane mode', 'plane', true), null)), turn('do.off', page('Connections', null, flip('Airplane mode', 'plane', true), null), 'Airplane mode'),
-      { say: 'do.tap', w: 'Data usage', on: list('Connections', row('Data usage', 'bars', '#3aa655'), 3), do: 'tap', at: 'row', to: page('Data usage', null, flip('Mobile data', 'bars', false)) }, turn('do.on', page('Data usage', null, flip('Mobile data', 'bars', false)), 'Mobile data', 'data.plan')],
+      { say: 'do.tap', w: 'Data usage', on: list('Connections', row('Data usage', 'bars', '#34c759'), 3), do: 'tap', at: 'row', to: page('Data usage', null, flip('Mobile data', 'bars', false)) }, turn('do.on', page('Data usage', null, flip('Mobile data', 'bars', false)), 'Mobile data', 'data.plan')],
     checked: seen(['en-in/109323', 'en-ae/109323'], ['pixelphone/answer/14116080'], ['au/support/mobile-devices/troubleshoot-mobile-data-connection-issues-samsung-galaxy-device']),
   },
   hot: {
@@ -277,7 +279,7 @@ export const GROUPS = {
   see: ['text', 'dark', 'sleep', 'bigger', 'nightlight', 'darkmode', 'magnify', 'readme', 'talking', 'captions', 'rotate', 'wallpaper'],
   calls: ['ring', 'speaker', 'ringtone', 'novideo', 'quiet', 'alarm', 'contact', 'block', 'unknown', 'emergencycall', 'sosinfo'],
   fix: ['frozen', 'slow', 'battery', 'charge', 'hot', 'storage', 'update', 'wet', 'badapp', 'missing', 'clock', 'popups'],
-  net: ['wifi', 'data', 'nosim', 'datause', 'hotspot', 'roaming', 'wificall', 'location', 'map_go', 'map_off'],
+  net: ['wifi', 'data', 'nosim', 'datause', 'hotspot', 'roaming', 'esim', 'wificall', 'location', 'map_go', 'map_off'],
   apps: ['photosave', 'photosdel', 'photosback', 'sendphoto', 'screenshot', 'getapp', 'delapp', 'appupdate', 'download', 'yt_find', 'yt_caps'],
   day: ['torch', 'ear', 'language', 'keyboard', 'dictate', 'qr', 'translate', 'newphone', 'appquiet'],
   wa: ['wa_get', 'wa_call', 'wa_voice', 'wa_photo', 'wa_place', 'wa_block', 'wa_group', 'wa_delete', 'wa_move', 'wa_pin', 'wa_linked', 'wa_stolen'],
@@ -286,17 +288,31 @@ export const GROUPS = {
   mail: ['email', 'gm_forgot', 'gm_junk', 'gm_attach', 'gm_full', 'gm_who', 'upi_pay', 'upi_wrong', 'digilocker', 'uaepass'],
   aiapps: ['ai', 'talk', 'ai_which', 'ai_real', 'ai_signin', 'ai_ask', 'ai_letter', 'ai_translate', 'ai_write', 'ai_health', 'ai_medicine', 'ai_cook', 'ai_english', 'ai_form', 'ai_cv', 'ai_complain', 'ai_school', 'ai_trip', 'ai_scam', 'ai_check', 'ai_camera', 'ai_picture', 'ai_scheme', 'ai_phone', 'ai_slow', 'ai_limit', 'ai_meta', 'ai_private', 'ai_delete', 'ai_train'],
 };
+// What fits a country. An answer marked `only` is for the countries it names, a sentence or a note may differ from one to the next, and
+// `none` is what is said everywhere else. Until the country is known, only what holds everywhere is shown.
+export const fits = (id, country) => !FIXES[id]?.only || FIXES[id].only.split(' ').includes(country);
+const there = (words, country) => (words && typeof words === 'object' ? words[country] ?? words.none : words);
+export const stepsFor = (id, kind, country) => (FIXES[id].all || FIXES[id][kind]).map((s) => ({ ...s, say: there(s.say, country), note: there(s.note, country) })).filter((s) => s.say);
 export const TOP = ['ring', 'text', 'battery', 'wifi', 'storage', 'frozen', 'sc_money', 'scam', 'wa_photo', 'gm_forgot', 'lost', 'ai'];
 
 // The answers in more.js, made into steps.
 const makers = { iphone: 'iOS 27', google: 'Android and Pixel help pages', samsung: 'One UI' };
 for (const ids of Object.values(GROUPS)) ids.forEach((id, i) => {
   const m = MORE[id]; if (!m) return;
-  const { urls, android } = m;
+  const { urls, android, on = '2026-12-25' } = m;
   const steps = m.all ? { all: walk(m.all) } : { iphone: walk(m.iphone), google: walk(m.google || android), samsung: walk(m.samsung || android) };
-  const checked = Array.isArray(urls) ? { official: { on: '2026-12-25', urls } } : Object.fromEntries(Object.entries(urls).map(([k, u]) => [k, { version: makers[k], on: '2026-12-25', urls: u }]));
-  FIXES[id] = { hand: i % 4, end: m.end, only: m.only, ...steps, checked };
+  const checked = Array.isArray(urls) ? { official: { on, urls } } : Object.fromEntries(Object.entries(urls).map(([k, u]) => [k, { version: makers[k], on, urls: u }]));
+  FIXES[id] = { hand: i % 4, end: m.end, only: m.only, also: m.also, ...steps, checked };
 });
+// Every name, its order and its switch read again beside the makers' pages on 2026-12-28. On Samsung only these: the rest still carry their first date.
+const SAMSUNG_AGAIN = ['ring', 'dark', 'frozen', 'battery', 'storage', 'slow', 'wifi', 'data', 'sleep', 'torch', 'ear', 'language', 'update', 'block', 'talking', 'rotate', 'wallpaper', 'ringtone', 'unknown', 'popups', 'nosim', 'datause', 'hotspot', 'roaming', 'wificall',
+  'photosave', 'photosback', 'getapp', 'appupdate', 'download', 'keyboard', 'dictate', 'qr', 'appquiet', 'setpin', 'finger', 'findset', 'spying', 'history'];
+const APPS_AGAIN = ['map_go', 'map_off', 'yt_find', 'yt_caps', 'translate', 'gm_attach', 'gm_junk', 'gm_who', 'wa_get', 'wa_call', 'wa_photo', 'wa_place', 'wa_block', 'wa_group', 'wa_delete', 'wa_move', 'wa_pin', 'wa_linked', 'wa_stolen', 'sc_kids', 'ai_train'];
+const NO_MENUS = ['charge', 'heat', 'lost', 'wet', 'newphone']; // nothing in Settings to read again
+for (const [id, f] of Object.entries(FIXES)) for (const [k, c] of Object.entries(f.checked)) {
+  const again = f.iphone && f.google && !APPS_AGAIN.includes(id) && !NO_MENUS.includes(id) && !f.end ? k === 'iphone' || k === 'google' || (k === 'samsung' && SAMSUNG_AGAIN.includes(id)) : k === 'official' && APPS_AGAIN.includes(id);
+  if (again) c.on = '2026-12-28';
+}
 export const ASK = { hand: 1 };
 
 // The words printed on the phone, only where the maker's own help page shows them in that language. A fix is drawn in a
@@ -316,6 +332,13 @@ export const COUNTRIES = {
   in: { report: '1930', store: { iphone: 'in' } },
   ae: { report: '999', store: { iphone: 'ae' } },
 };
+// Companies that sell an eSIM for a trip, A to Z. What each says about its data and about sharing it, read on its own help pages on 2026-12-28.
+// All three answer in a chat day and night. No prices, which change, and no favourite; none of them pays for its place.
+export const FIRMS = [
+  { name: 'Airalo', url: 'https://www.airalo.com/', says: ['both', 'share', 'help'] },
+  { name: 'Holafly', url: 'https://esim.holafly.com/', says: ['free', 'some', 'help'] },
+  { name: 'Saily', url: 'https://saily.com/', says: ['both', 'share', 'help'] },
+];
 // Where a free email address is made, on the makers' own pages.
 export const MAIL = [{ name: 'Gmail', maker: 'Google', url: 'https://accounts.google.com/signup' }, { name: 'Yahoo Mail', maker: 'Yahoo', url: 'https://login.yahoo.com/account/create' }];
 // Offered in both countries on the makers' own lists, 2026-12-21. Gemini leads on Android because it comes with many of the phones.

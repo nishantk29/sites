@@ -4,7 +4,7 @@ Help with phones, WhatsApp, tricks and AI apps in moving pictures, for people wh
 
 - `public/js/fixes.js`: the first answers, step by step, per kind of phone, with the maker's help page and the date each was checked.
   Steps that only open menus are written by `menu()`. A lesson has one list for every phone (`all`) and says how it ends (`end`). `GROUPS` is the subjects and `TOP` the front page's most asked.
-- `public/js/more.js`: the other answers, in the short forms of `steps.js` (`tap`, `on`, `off`, `open`, `press`, `say`). A step's picture is named in words: `'btn|Settings'` is a button, `'no|cash'` a crossed-out note. `shows.js` lists and draws them, `icons.js` holds the small signs on the drawn phone's screen. `only: 'in'` keeps an answer for India.
+- `public/js/more.js`: the other answers, in the short forms of `steps.js` (`tap`, `on`, `off`, `open`, `press`, `say`). A step's picture is named in words: `'btn|Settings'` is a button, `'no|cash'` a crossed-out note, `'sheet|Messages'` the phone's own share sheet with that app ringed (its icon is in `apps.js`). `shows.js` lists and draws them, `icons.js` holds the small signs on the drawn phone's screen. `only: 'in'` keeps an answer for India.
 - `public/js/pen.js`, `drawings.js`: the pen drawings. Each is a short list of strokes, given as the points the pen passes through, and `brush()` works out the shape of the ink. `tiles.js` says which one or two stand beside each answer in a list.
 - `public/js/draw.js`, `player.js`: the drawn phone and its moving pictures, with the red ring round the thing to touch. `props.js` draws the other things (a plug, a key), `stories.js` moves them. Every drawing is our own SVG. `frame(t)` draws any moment, so reduced motion shows a still.
 - `public/js/search.js` with `public/data/`: the search. It is fetched after the page is drawn. It runs on the page, sends nothing anywhere, and answers with one picture, two to four to choose from, or "no pictures yet".
@@ -55,6 +55,19 @@ Each added language has its own search file, so adding one never changes how the
 ## Add a fix
 
 Check the steps on the maker's help page first, then add it to `more.js` with the page. Give it a place in `GROUPS`, a name, `ask.q.<id>`, a `tile` (one or two drawings) and example questions in `search/phrases.json`, then run `npm run train`. Never add a step that erases the phone.
+
+An answer whose name is the same word everywhere can be found by that word alone: put it in `NAMED` in `search.js`, and it needs no training.
+
+## Internet abroad with an eSIM
+
+`esim` in `more.js`, and the companies in `FIRMS` in `fixes.js`: Airalo, Holafly and Saily, A to Z, each from its own help pages, read 2026-12-28. No prices, no favourite, and plain addresses that earn nothing. Read those pages again now and then, because plans change.
+
+- India: a seller of foreign SIMs needs a permit from the Department of Telecommunications (dot.gov.in). In January 2024 the Economic Times and MediaNama reported that Airalo and Holafly were taken out of the app stores there on its order; no later report says they are back. So no company is named to buy from, and the answer never shows a way round it.
+- UAE: only licensed companies and their agents may sell SIMs (tdra.gov.ae). The comparison is shown with that rule above it.
+
+## Shortcuts
+
+`#shortcuts` lists the quick moves of a finger or a side button, with one page each (`#cut-shot`). `public/js/shortcuts.js` says what each one does on an iPhone, a Samsung and other Androids, with the maker's page it was checked against; `public/js/moves.js` draws it moving. Their words are in `public/lang/cuts/<code>.json`, fetched only when somebody opens the list or searches. A language shows the shortcuts once it has that file and `cuts.title` and `cuts.count` in its own file; the test wants both or neither. In Arabic and Hebrew the corners and swipes are the other way round, as Apple's Arabic guide says, so the words name the corner by what is in it (the battery sign, the clock) and the drawing is mirrored; Persian and Urdu only on Android. Keyboards and numbers are never mirrored. The name of a setting is shown only where it was checked: English, and Android's own words.
 
 ## Countries
 

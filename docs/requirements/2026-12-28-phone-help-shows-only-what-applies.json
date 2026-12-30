@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help shows only what applies in the visitor's country and on their phone; an answer for another country says which one and offers to change",
+  "source": "owner ask 2026-12-28",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

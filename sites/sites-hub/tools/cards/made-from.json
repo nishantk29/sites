@@ -49,12 +49,13 @@
   },
   "phone-help": {
     "files": [
+      "sites/phone-help/public/js/apps.js",
       "sites/phone-help/public/js/draw.js",
       "sites/phone-help/public/js/drawings.js",
       "sites/phone-help/public/js/pen.js",
       "sites/sites-hub/tools/cards/src/kit.js",
       "sites/sites-hub/tools/cards/src/phone-help.js"
     ],
-    "mark": "fab3b860ef1fa3ce"
+    "mark": "c11e1d04e5d30441"
   }
 }

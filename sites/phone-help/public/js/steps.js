@@ -5,28 +5,31 @@ export const row = (label, ic, color) => [label, ic, color];
 export const list = (title, r, at = 2, n = 6) => ['list', { title, rows: Array.from({ length: n }, (_, i) => (i === at ? r : null)) }];
 export const page = (title, ...parts) => ['controls', { title, parts }];
 export const flip = (label, ic, on) => ({ switch: label, on, icon: ic });
-const COLORS = ['#2b7de9', '#3aa655', '#7a5af0', '#e0457b', '#e88a1a'];
-export const rowOf = ([label, ic], i) => row(label, ic, COLORS[(label.length + i) % COLORS.length]);
+// The colour of a row's picture, as the iPhone's own Settings shows it (iOS 26). The other makers' pages show no colours, so they share these.
+const TINTS = { wifi: '#0a7aff', blue: '#0a7aff', sun: '#0a7aff', letters: '#0a7aff', size: '#0a7aff', person: '#0a7aff', lock: '#0a7aff', hand: '#0a7aff', cloud: '#0a7aff', world: '#0a7aff', bars: '#34c759', hotspot: '#34c759', phone: '#34c759', battery: '#34c759', finger: '#34c759', pin: '#34c759', bell: '#ff3b30', siren: '#ff3b30', sound: '#ff2d55', moon: '#5856d6', apps: '#5856d6', photo: '#32ade6', care: '#30b0c7', settings: '#8e8e93', down: '#8e8e93', alarm: '#ff9500', mic: '#ff9500', plane: '#ff9500', bin: '#ff3b30', junk: '#ff3b30' };
+export const tint = (ic) => TINTS[ic] || '#8e8e93';
+export const rowOf = ([label, ic]) => row(label, ic, tint(ic));
 
 // The short forms used in more.js.
 export const tap = (w, ic, note) => ({ kind: 'tap', w, ic, note }); // a row in Settings, or in the app that is open
+export const top = (key, ic, note) => ({ kind: 'tap', key, w: ' ', ic, note }); // the first row of Settings when it carries no fixed word, such as your own name
 export const on = (w, ic, note) => ({ kind: 'on', w, ic, note });
 export const off = (w, ic, note) => ({ kind: 'off', w, ic, note });
 export const open = (w, note) => ({ kind: 'open', w, note }); // start an app from the front of the phone
 export const press = (w, scene, note) => ({ kind: 'press', w, scene, note }); // a button with this word on it
-export const say = (key, scene, note) => ({ kind: 'say', key, scene, note }); // anything else, in its own words
+export const say = (key, scene, note, more) => ({ kind: 'say', key, scene, note, more }); // anything else, in its own words
 
-// Our own small picture for each app. Never the app's real logo.
-const LOOKS = [[/^Settings/, 'settings', '#6d7480'], [/clock/i, 'clock', '#1d1b3a'], [/photos|gallery/i, 'photo', '#c2418f'], [/whatsapp/i, 'chat', '#1fa463'], [/contacts/i, 'person', '#e88a1a'], [/phone/i, 'phone', '#1fa463'], [/mail/i, 'mail', '#e3342f'], [/maps/i, 'pin', '#0e7c5a'], [/youtube/i, 'play', '#e3342f'], [/camera/i, 'camera', '#454a63'], [/health|safety/i, 'health', '#e3342f'], [/files/i, 'files', '#2b7de9'], [/store/i, 'bag', '#2b7de9'], [/translate/i, 'abc', '#2b7de9'], [/chrome|browser/i, 'world', '#2b7de9'], [/bhim/i, 'rupee', '#0e7c5a'], [/digi/i, 'papers', '#6a45d8'], [/smart switch/i, 'swap', '#2b7de9']];
+// Apps with their real look are in apps.js. These have a plain tile: no true picture of them yet.
+const LOOKS = [[/safety/i, 'health', '#e3342f'], [/browser/i, 'world', '#2b7de9'], [/digi/i, 'papers', '#6a45d8'], [/smart switch/i, 'swap', '#2b7de9']];
 const appOf = (name) => { const [, ic, c] = LOOKS.find(([re]) => re.test(name)) || [0, 'apps', '#2b7de9']; return ['home', { app: [ic, c, name] }]; };
 
 // steps: the short forms above. Out come the player's steps: each knows the screen it starts on and the one that follows.
 export function walk(steps) {
   const out = []; let title = null, deep = 0; // title: the page the visitor is on. null: still on the front of the phone
-  const pageOf = (s) => (s.kind === 'tap' ? list(title, rowOf([s.w, s.ic], deep), deep ? 1 : 2) : page(title, ...(deep ? [null, flip(s.w, s.ic, s.kind === 'off')] : [flip(s.w, s.ic, s.kind === 'off'), null, null])));
+  const pageOf = (s) => (s.kind === 'tap' ? list(title, rowOf([s.w, s.ic], deep), s.key || deep ? 1 : 2) : page(title, ...(deep ? [null, flip(s.w, s.ic, s.kind === 'off')] : [flip(s.w, s.ic, s.kind === 'off'), null, null])));
   steps.forEach((s, i) => {
     const next = steps[i + 1], more = next && ['tap', 'on', 'off'].includes(next.kind), note = s.note;
-    if (s.kind === 'say') { out.push({ say: s.key, note, ...picture(s.scene) }); return; }
+    if (s.kind === 'say') { out.push({ say: s.key, note, ...s.more, ...picture(s.scene) }); return; }
     if (s.kind === 'press') { out.push({ say: 'do.tap', w: s.w, note, ...picture(s.scene) }); return; }
     if (s.kind === 'open') {
       title = s.w; deep = 0;
@@ -34,7 +37,7 @@ export function walk(steps) {
     }
     if (title === null) { title = 'Settings'; deep = 0; out.push({ say: 'open.settings', on: ['home', {}], do: 'tap', at: 'settings', to: pageOf(s) }); }
     const here = pageOf(s);
-    if (s.kind === 'tap') { title = s.w; deep += 1; out.push({ say: 'do.tap', w: s.w, note, on: here, do: 'tap', at: 'row', to: more ? pageOf(next) : list(title, null) }); return; }
+    if (s.kind === 'tap') { title = s.w; deep += 1; out.push({ say: s.key || 'do.tap', w: s.key ? undefined : s.w, note, on: here, do: 'tap', at: 'row', to: more ? pageOf(next) : list(title, null) }); return; }
     out.push({ say: s.kind === 'on' ? 'do.on' : 'do.off', w: s.w, note, on: here, do: 'switch' }); deep = Math.max(1, deep);
   });
   return out;

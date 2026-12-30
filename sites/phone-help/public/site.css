@@ -69,10 +69,10 @@
 :root:lang(zh-Hans){--font:"Phone Help","PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
 :root:lang(zh-Hant){--font:"Phone Help","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif}/* Chinese letters are megabytes, and every phone already has them (on Android it is this same Noto Sans) */
 :root{--font:"Phone Help","Phone Help Arabic",system-ui,sans-serif;--font-display:var(--font);--deep:#10161c;--ground:#94d5fb;--sheet:#fff;--words:#10161c;--soft:#2c4353;--go:#10161c;--on-go:#fff;
-  --pen:#10161c;--paper:#fff;--pop:#ffd21f;--shell:#10161c;--mark:#d8261c;--good:#0b7a3b;--gold:#e0a526;--trick:#d8261c;--strip:#10161c;--on-strip:#fff;
-  --si:#10161c;--sp:#fff;--on:#2b7de9;--off:#c3ccd3;--no:#b3201a;--hit:#fff0ae;--tall:1.2}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#10161c;--sheet:#10161c;--words:#eef6fc;--soft:#b3c5d2;--go:#8fd2fb;--on-go:#10161c;--pen:#8fd2fb;--paper:#1c2c39;--pop:#7a5f08;--shell:#8fd2fb;--mark:#ff5a48;--good:#4fc47a;--gold:#c98a1c;--trick:#4d0f0a;--strip:#8fd2fb;--on-strip:#10161c;--si:#eef3f7;--sp:#18222b;--off:#566673;--no:#ff9c94;--hit:#5c4a14}}
-:root[data-theme="dark"]{--ground:#10161c;--sheet:#10161c;--words:#eef6fc;--soft:#b3c5d2;--go:#8fd2fb;--on-go:#10161c;--pen:#8fd2fb;--paper:#1c2c39;--pop:#7a5f08;--shell:#8fd2fb;--mark:#ff5a48;--good:#4fc47a;--gold:#c98a1c;--trick:#4d0f0a;--strip:#8fd2fb;--on-strip:#10161c;--si:#eef3f7;--sp:#18222b;--off:#566673;--no:#ff9c94;--hit:#5c4a14}
+  --pen:#10161c;--paper:#fff;--pop:#ffd21f;--shell:#10161c;--mark:#d8261c;--good:#0b7a3b;--gold:#e0a526;--trick:#d8261c;--pale:#eef8ff;--thin:#c3d3de;--step:#0b5cad;--on-step:#fff;
+  --si:#10161c;--sp:#fff;--on:#2b7de9;--off:#c3ccd3;--no:#b3201a;--hit:#fff0ae;--tall:1.2;--num:44px;--rail:20px;--ear:48px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#10161c;--sheet:#10161c;--words:#eef6fc;--soft:#b3c5d2;--go:#8fd2fb;--on-go:#10161c;--pen:#8fd2fb;--paper:#1c2c39;--pop:#7a5f08;--shell:#8fd2fb;--mark:#ff5a48;--good:#4fc47a;--gold:#c98a1c;--trick:#4d0f0a;--pale:#17212a;--thin:#3a4a57;--step:#8fd2fb;--on-step:#10161c;--si:#eef3f7;--sp:#18222b;--off:#566673;--no:#ff9c94;--hit:#5c4a14}}
+:root[data-theme="dark"]{--ground:#10161c;--sheet:#10161c;--words:#eef6fc;--soft:#b3c5d2;--go:#8fd2fb;--on-go:#10161c;--pen:#8fd2fb;--paper:#1c2c39;--pop:#7a5f08;--shell:#8fd2fb;--mark:#ff5a48;--good:#4fc47a;--gold:#c98a1c;--trick:#4d0f0a;--pale:#17212a;--thin:#3a4a57;--step:#8fd2fb;--on-step:#10161c;--si:#eef3f7;--sp:#18222b;--off:#566673;--no:#ff9c94;--hit:#5c4a14}
 /* Indian scripts, Thai and Arabic stand taller than Latin letters, so their lines need more room. */
 :lang(ar),:lang(hi),:lang(ml),:lang(gu),:lang(ur),:lang(bn),:lang(as),:lang(ta),:lang(mr),:lang(ne),:lang(te),:lang(kn),:lang(pa),:lang(or),:lang(th),:lang(am),:lang(my),:lang(km),:lang(si),:lang(lo),:lang(fa){--tall:1.42}
 :lang(ko){--tall:1.34}:is(:lang(zh),:lang(ja)){--tall:1.34;line-break:strict}
@@ -87,25 +87,25 @@ main{display:block;outline:0}
 /* until the page is drawn it keeps its place, so the footer does not jump down the screen */
 @media (scripting:enabled){main:not(:has(> :not(noscript))){min-height:100svh}}
 button,input,a{font:inherit;color:inherit}
-h1,h2,p{margin:0}p{text-wrap:pretty}
+h1,h2,p{margin:0}:is(h1,h2,h3,p,li,dd,summary){text-wrap:wrap}
 .nk-top,.nk-foot{--bg:var(--deep);--ink:#fff;--ink-2:#fff;--ink-3:#e8e0c4;background:var(--deep);color:#fff}
 .nk-top{box-shadow:none}
 .nk-foot{border:0;margin:0;direction:ltr}
 body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .nk-foot .nk-foot__made{font-family:var(--font);font-weight:700;font-size:1.0625rem;margin-left:auto}
 .nk-foot .lang-foot{margin-inline-end:calc(-1 * var(--s2))}/* its words end on the page's edge */
+@media (max-width:480px){.nk-foot .nk-foot__in{column-gap:var(--s3)}.nk-foot .nk-foot__made{font-size:0.9375rem}.nk-foot .lang-foot{gap:var(--s1);margin-inline:0}}/* one line */
 :focus-visible{outline:4px solid var(--words);outline-offset:3px}
 .wrap{width:min(var(--frame) - 32px,100% - 2 * var(--margin));margin-inline:auto}
 
 /* Front page */
 .top{padding-block:var(--s4) var(--s5)}.top.topic{padding-block-end:var(--s5)}
 .top .wrap{display:grid;gap:var(--s4) var(--s6)}
-.covers{margin-block-start:var(--s2);font-size:1.0625rem;line-height:1.45}
 .top{overflow:hidden}.top .hero,.hero>svg{overflow:visible}.top .hero{height:clamp(216px,30svh,260px);margin-inline:calc(-1 * var(--margin))}
 /* Beside the search when there is room: the phone fills the right half. */
 @media (min-width:740px){.top:not(.topic) .wrap{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-content:center}.top .hero{grid-column:2;grid-row:1 / span 4;height:auto;min-height:min(460px,70svh);margin-inline:0}.found .top .wrap{grid-template-columns:minmax(0,1fr)}}
 .place{justify-self:start;display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0;border:0;background:none;font-weight:700;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.top h1{font-size:min(clamp(1.875rem,8.4vw,3.125rem),max(10.5vw,1.875rem));line-height:var(--tall);font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.top h1{font-size:min(clamp(1.875rem,8.4vw,3.125rem),max(10.5vw,1.875rem));line-height:var(--tall);font-weight:800;letter-spacing:-.02em}
 :is(:lang(ar),:lang(hi),:lang(ml),:lang(gu),:lang(ur),:lang(bn),:lang(as),:lang(ta),:lang(mr),:lang(ne),:lang(te),:lang(kn),:lang(pa),:lang(or),:lang(am),:lang(my),:lang(km),:lang(si),:lang(lo),:lang(ka),:lang(fa),:lang(zh),:lang(ja),:lang(ko)) :is(h1,h2,.say){letter-spacing:0}
 .find{scroll-margin-top:calc(var(--bar-h) + var(--s2));display:flex;flex-wrap:wrap;gap:var(--s2);align-items:stretch}
 .find .field{position:relative;flex:99 1 180px;min-width:0;display:flex}
@@ -119,33 +119,53 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .mic{width:64px}.go{padding-inline:var(--s5);flex-grow:1}
 .mic.on{animation:listen 1.2s ease-in-out 8}
 @keyframes listen{50%{transform:scale(1.08)}}
-.quiet{font-size:1rem;line-height:1.45;color:var(--soft)}
+.quiet{font-size:1rem;line-height:1.45;color:var(--soft)}.quiet a{text-decoration:underline;text-underline-offset:4px}
 .tell{font-size:1.25rem;line-height:1.4;font-weight:700}
 
-/* Lists of problems: drawings straight on the page, with no tile behind them. */
-.set{scroll-margin-top:var(--bar-h)}.set h2{box-sizing:border-box;width:100%;margin:0 0 var(--s5);padding:var(--s3) max(var(--margin),(100% - var(--frame)) / 2 + var(--s4));background:var(--strip);color:var(--on-strip);font-size:min(clamp(1.625rem,6.6vw,2.375rem),max(8.25vw,1.625rem));line-height:var(--tall);font-weight:800;letter-spacing:-.015em;outline:0}
-.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);padding-block-end:var(--s6)}
-.pic,.subject{color:inherit;text-decoration:none}
-.pic{display:flex;flex-direction:column;gap:var(--s3)}
-.pic .art{height:clamp(76px,21vw,104px);display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s1)}.pic .art svg:first-child{min-width:0}
-:is(.pic,.subject) .arrow{width:24px;height:24px}.subject .arrow{margin-inline-start:auto}/* the arrow says: tap here */
-:is(.pic,.subject):active{background:var(--sheet);box-shadow:0 0 0 var(--s2) var(--sheet)}
-.art svg{direction:ltr;display:block;height:100%;width:auto;max-width:100%;overflow:visible}.stage svg{direction:ltr}
-.name{font-size:min(clamp(1.1875rem,5vw,1.4375rem),max(6.25vw,1.1875rem));line-height:var(--tall);font-weight:750;text-wrap:balance;overflow-wrap:break-word;min-width:0}
-.name small{display:block;font-size:1rem;font-weight:500;color:var(--soft)}
-:is(:lang(ml),:lang(ta),:lang(my),:lang(km),:lang(si),:lang(lo),:lang(ka)) .name{font-size:min(clamp(0.9375rem,4.3vw,1.25rem),max(5.38vw,0.9375rem))}/* the longest words */
-.tie{display:inline-block;white-space:nowrap}@media (max-width:420px){:lang(ml) .set h2{font-size:min(1.4375rem,max(8vw,1.4375rem))}}:is(:lang(ml),:lang(ta)) :is(.set h2,.subject) .tie{display:inline;white-space:normal}
-@media (hover:hover){:is(.pic,.subject):hover .name{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}}
-.subjects{display:grid;gap:var(--s4) var(--s6);padding-block-end:var(--s6)}
-.subject{display:flex;align-items:center;gap:var(--s4);min-height:76px}.subject .art{flex:none;width:76px;height:76px}
-/* What a search found: fewer, so larger, the words beside the picture. */
-.wall.few{grid-template-columns:minmax(0,1fr);gap:var(--s4) var(--s7)}.few .pic{flex-direction:row;align-items:center;gap:var(--s5)}.few .art{flex:none;width:clamp(112px,34%,170px);height:clamp(92px,15vh,140px)}.few .name{font-size:min(clamp(1.3125rem,5.8vw,1.875rem),max(7.25vw,1.3125rem))}
-.few .pic{position:relative;padding-inline-end:var(--s6)}.few .arrow{position:absolute;inset-inline-end:0;inset-block:0;margin-block:auto}.few .pic:only-child .art{width:auto}.found .hero{display:none}
+/* Lists of problems: one row each, on white, with a thin line between. Every drawing has the same small space. */
+.set,#found>.wall,.found #found,.found .after{background:var(--sheet)}.after{background:var(--pale)}.found .top{background:var(--ground)}main.found{background:var(--sheet)}.found #found{padding-block:var(--s4)}
+.set{scroll-margin-top:var(--bar-h);padding-block:var(--s6)}#subjects{background:var(--pale)}.set.list{padding-block:var(--s2) var(--s6);min-height:calc(100svh - 240px)}
+.set h2{margin:0 auto var(--s2);width:min(var(--frame) - 32px,100% - 2 * var(--margin));font-size:min(1.5rem,max(7vw,1.5rem));line-height:var(--tall);font-weight:750;letter-spacing:-.01em;outline:0}
+.wall{display:grid;grid-template-columns:minmax(0,1fr);column-gap:var(--s7)}
+.row{display:flex;align-items:center;gap:var(--s4);min-height:76px;padding-block:var(--s2);box-sizing:border-box;border-block-end:1px solid var(--thin);color:inherit;text-decoration:none}
+.row .art{flex:none;width:60px;height:52px;overflow:hidden}
+.row .arrow{width:22px;height:22px;margin-inline-start:auto;color:var(--soft)}
+.row:active{background:var(--ground)}
+.art svg{direction:ltr;display:block;width:100%;height:100%;overflow:visible}.stage svg{direction:ltr}
+.set:not(.all) .wall:has(+ .wrap .rest) .row:nth-child(n+7),.all .rest{display:none}
+.rest{font-size:1.125rem}
+.name{font-size:min(1.25rem,max(6vw,1.25rem));line-height:var(--tall);font-weight:550;overflow-wrap:break-word;min-width:0}
+.name small{display:block;font-size:1rem;font-weight:400;color:var(--soft)}
+:is(:lang(ml),:lang(ta),:lang(my),:lang(km),:lang(si),:lang(lo),:lang(ka)) .name{font-size:1.125rem}/* the longest words */
+@media (max-width:420px){:lang(ml) .set h2{font-size:min(1.4375rem,max(8vw,1.4375rem))}}
+@media (hover:hover){.row:hover .name{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
+/* Shortcuts: a small phone that shows the move, its name, then how. They move only while they are seen. */
+.trail.one{padding-block-start:var(--s3)}.cut{padding-block:var(--s3)}.cut .stage{flex:none;min-height:0;width:104px;aspect-ratio:3/4;border-radius:var(--r-button)}.cut small{margin-block-start:var(--s1);font-size:1.0625rem;line-height:1.4;color:var(--words)}.one .stage{height:clamp(300px,50svh,460px)}.one .link{min-height:48px;font-size:1.125rem}
+/* What a search found: fewer, so a little larger. */
+.few .row{min-height:92px}.few .art{width:76px;height:68px}.few .name{font-size:min(1.375rem,max(6.6vw,1.375rem))}#found>.wall{padding-inline:max(var(--margin),(100% - var(--frame)) / 2 + var(--s4));width:auto}.found .hero{display:none}
 .egg{--ground:#db0007;background:#db0007;color:#fff;--shell:#fff;--pen:#fff}.egg .tell{padding-block:var(--s5) 0}.egg .stage{height:46vh}
 .checked{list-style:none;margin:0;padding:0;display:grid;gap:var(--s1)}.checked a{display:inline-flex;align-items:center;min-height:44px}
 .link{display:inline-flex;align-items:center;min-height:56px;padding:0;border:0;background:none;cursor:pointer;font-weight:800;font-size:1.25rem;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 
+/* An answer: its steps on one line down the side, each with its number. The step being done is open, with its picture. */
+.answer{background:var(--sheet);min-height:calc(100svh - var(--bar-h));display:flex;flex-direction:column}
+.answer .top{background:var(--ground);padding-block:var(--s4) var(--s3)}.trail{flex:1;padding-block:var(--s5) var(--s7)}.trail ol{list-style:none;margin:0;padding:0}
+.trail li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:var(--s4);padding-block-end:var(--s5);scroll-margin-top:calc(var(--bar-h) + var(--s4))}
+.trail li:not(:last-child)::before{content:"";position:absolute;inset-block:var(--num) 0;inset-inline-start:var(--rail);width:4px;background:var(--thin)}
+.trail .done:not(:last-child)::before{background:var(--step)}
+.num{position:relative;box-sizing:border-box;width:44px;height:44px;border-radius:50%;border:3px solid var(--step);background:var(--sheet);color:var(--step);display:grid;place-items:center;font-size:1.375rem;font-weight:800;line-height:1}.num svg{width:26px;height:26px}
+.done .num,.now .num{background:var(--step);color:var(--on-step)}.tip .num{border-color:var(--mark);color:var(--mark)}.tip:is(.now,.done) .num{background:var(--mark);color:var(--on-step)}
+.trail .words{min-width:0;text-wrap:wrap;min-height:var(--num);padding-block-start:var(--s2)}.trail .say{display:inline;font-size:1.25rem;font-weight:450;line-height:var(--body,1.4);letter-spacing:0;text-wrap:wrap}.trail .now .say{font-size:min(1.375rem,max(6.6vw,1.375rem))}.trail .say b{font-weight:750;white-space:normal}
+.trail .say a{color:inherit;text-decoration:none}.trail li:not(.now) :is(.quiet,.more){display:none}
+.trail .hear{display:inline-grid;width:48px;height:48px;margin:calc(var(--s3) * -1) calc(var(--s2) * -1) calc(var(--s3) * -1) 0;box-shadow:none;border:0;background:none;color:var(--step);vertical-align:middle}.trail .early{padding-inline-end:var(--ear)}.trail .early+.hear{margin-inline-start:calc(var(--ear) * -1)}.trail .quiet{margin-block-start:var(--s2)}
+.trail .stage{flex:none;height:clamp(240px,40svh,340px);margin-block-start:var(--s3);border-radius:var(--r-button)}.trail .stage[hidden]{display:none}
+.bar{position:sticky;inset-block-end:0;z-index:3;background:var(--sheet);border-block-start:1px solid var(--thin);padding-block:var(--s2) max(var(--s2),env(safe-area-inset-bottom))}.bar .moves{margin-block:0;flex-wrap:wrap}.bar .big{min-height:56px;padding-inline:var(--s4);gap:var(--s2);font-size:min(1.1875rem,max(7vw,1.1875rem))}.answer .bar .moves>.big{min-width:max-content}.bar [data-back]{flex:0 1 auto}
+.which :is(.trail,.bar){display:none}
+.kinds>.quiet{min-height:44px;padding:0;border:0;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:5px;text-align:start}.kinds>div{display:grid;gap:var(--s2);margin-block-start:var(--s2);max-width:26rem}.kinds>div[hidden]{display:none}.kinds p{font-size:1.25rem;font-weight:700}.kinds{width:100%}.kinds [aria-pressed="true"]{background:var(--go);color:var(--on-go)}
+
 /* A subject's own page: its name, then its answers. */
+.firms{display:grid;gap:var(--s3);margin-block-start:var(--s2)}.firms :is(dl,dd){margin:0}.firms dl{display:grid;gap:var(--s3)}.firms a{display:inline-flex;align-items:center;min-height:48px;font-size:1.25rem;font-weight:800;color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.abroad{display:grid;gap:var(--s2);justify-items:start}.abroad.wrap{padding-block:var(--s3)}.abroad button{text-align:start}.abroad .big{gap:var(--s2)}.abroad svg{flex:none}
 .top.topic .wrap{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2)}.top.topic .link{gap:var(--s2);font-size:1.125rem;min-height:48px}
 .sources summary{min-height:56px;display:flex;align-items:center;font-size:min(1.4375rem,max(8vw,1.4375rem));font-weight:800;cursor:pointer}.sources summary::after{content:"+";margin-inline-start:auto;font-size:min(1.875rem,max(8vw,1.875rem));line-height:1}.sources[open] summary::after{content:"\2212"}
 .sources .group{padding-block:var(--s3)}.sources h3{font-size:1.1875rem;font-weight:700}
@@ -160,15 +180,11 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .film.left{inset-inline-end:auto;left:var(--s2)}.film:not(.left){inset-inline-end:auto;right:var(--s2)}
 .film:focus-visible{outline-color:#fff;box-shadow:0 0 0 8px #10161c}
 .side{flex:none;padding:var(--s2) var(--margin) max(var(--s4),env(safe-area-inset-bottom));display:grid;gap:var(--s2);background:var(--sheet)}
-.kinds{display:flex;flex-wrap:wrap;gap:0 var(--s5)}
-.kinds button{min-height:44px;padding:0;border:0;background:none;cursor:pointer;font-weight:600;font-size:1.0625rem;color:var(--soft);border-block-end:4px solid transparent;border-block-start:4px solid transparent}
-.kinds button[aria-pressed="true"]{color:var(--words);font-weight:800;border-block-end-color:var(--words)}
-@media (max-width:380px){.kinds{column-gap:var(--s4)}}/* three phone names on one line, also in Swahili */
 .count{display:flex;flex-wrap:wrap;gap:0 var(--s4);font-size:1.0625rem;font-weight:600;color:var(--soft)}.count span{color:var(--words)}
 .line.mid{align-items:center}.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s3);align-items:start}
-.say{font-size:min(clamp(1.4375rem,6.1vw,2.125rem),max(7.62vw,1.4375rem));line-height:var(--tall);font-weight:750;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word;min-width:0}
-:is(:lang(ml),:lang(ta)) .say{font-size:min(clamp(1.25rem,5.4vw,2rem),max(6.75vw,1.25rem));line-height:1.36;font-weight:700}
-.say .en,.quiet .en{font-weight:400;overflow-wrap:anywhere}.say b{font-weight:800;white-space:nowrap}.say b.long{white-space:normal;overflow-wrap:anywhere}.whole:is(.say,.name){flex:none;width:min-content}.say.whole,.say.whole *{overflow-wrap:normal}.say b svg,.quiet b svg{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-inline-end:var(--s2)}
+.say{font-size:min(clamp(1.4375rem,6.1vw,2.125rem),max(7.62vw,1.4375rem));line-height:var(--tall);font-weight:750;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0}
+:is(:lang(ml),:lang(ta)) .say{font-size:min(clamp(1.25rem,5.4vw,2rem),max(6.75vw,1.25rem));line-height:1.36}
+.say .en,.quiet .en{font-weight:400;overflow-wrap:anywhere}.say b{font-weight:800;white-space:nowrap}.keep{white-space:nowrap}.say b.long{white-space:normal;overflow-wrap:anywhere}.whole:is(.say,.name){flex:none;width:min-content}.say.whole,.say.whole *{overflow-wrap:normal}.say b svg,.quiet b svg{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-inline-end:var(--s2)}
 .hear{width:56px;height:56px;border:0;border-radius:50%;background:none;box-shadow:inset 0 0 0 3px var(--words);cursor:pointer;display:grid;place-items:center}
 .hear.on{background:var(--go);color:var(--on-go)}
 .moves{display:flex;gap:var(--s2);align-items:stretch}@media (min-height:601px){.side:not(.much) .moves{margin-block-start:var(--s2)}}
@@ -201,9 +217,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .alarm{background:#c4231c;color:#fff}.alarm .big{background:#fff;color:#7d100b}.read.alarm{padding-inline:max(var(--margin),(100% - var(--frame)) / 2 + var(--s4))}.alarm>*{max-width:440px}
 .plain{padding:var(--s5) var(--margin);max-width:40rem}
 
-@media (min-width:640px) and (max-width:999px){.pic .name{font-size:1.25rem}}
-@media (min-width:640px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}.subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.wall.few{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}:is(:lang(ml),:lang(ta)) .wall:not(.few){grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (min-width:1000px){.wall{grid-template-columns:repeat(6,minmax(0,1fr))}.subjects{grid-template-columns:repeat(3,minmax(0,1fr))}.wall.few{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}:is(:lang(ml),:lang(ta)) .wall:not(.few){grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:700px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1000px){.wall:not(.few){grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* On a laptop or a phone on its side, the picture and the words sit side by side. */
 @media (min-width:900px),(min-width:600px) and (orientation:landscape){
   .fix{flex-direction:row;height:calc(100svh - var(--bar-h));min-height:min(330px,calc(100svh - var(--bar-h)))}
@@ -211,10 +225,11 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
   .side{flex:1 1 0;padding:var(--s6);align-content:center;gap:var(--s4);overflow:auto}
   .say{font-size:min(clamp(1.5rem,3vw,2.75rem),max(3.75vw,1.5rem))}:is(:lang(ml),:lang(ta)) .say{font-size:min(clamp(1.25rem,2.4vw,2.125rem),max(3vw,1.25rem))}
   .page{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+  .trail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7);align-items:start}.trail .stage{position:sticky;top:calc(var(--bar-h) + var(--s4));height:max(280px,calc(100svh - var(--bar-h) - 250px));margin:0}.bar .moves{justify-content:flex-end}.bar .big{flex:0 1 auto;min-width:9rem}
   .page .stage{min-height:calc(100svh - var(--bar-h));position:sticky;top:var(--bar-h);height:calc(100svh - var(--bar-h))}
   .read{padding:var(--s6)}
 }
-@media (max-height:600px) and (orientation:portrait){.fix:not(.page) .stage{min-height:168px}.side{gap:var(--s1);padding-block:var(--s1) var(--s2)}.say{font-size:min(1.375rem,max(8vw,1.375rem))}.big,.go,.mic,.find input{min-height:58px}.top{padding-block:var(--s1) 0}.top .wrap{gap:var(--s1)}}
+@media (max-height:600px) and (orientation:portrait){.fix:not(.page) .stage{min-height:168px}.side{gap:var(--s1);padding-block:var(--s1) var(--s2)}.say{font-size:min(1.375rem,max(8vw,1.375rem))}.big,.go,.mic,.find input{min-height:58px}.top{padding-block:var(--s1) var(--s2)}.top .wrap{gap:var(--s1)}}
 @media (max-height:520px) and (orientation:landscape){.top h1{font-size:min(2rem,max(8vw,2rem))}.say{font-size:min(1.375rem,max(8vw,1.375rem))}.side{gap:var(--s2);padding-block:var(--s2)}.big{min-height:52px}}
 /* A long step on a short screen: smaller words before a hidden button. */
 @media (max-height:700px) and (orientation:portrait),(max-height:520px) and (orientation:landscape){.much .say,.much h2,:is(:lang(ml),:lang(ta)) .much .say{font-size:1.1875rem}.much .quiet{font-size:1rem;line-height:1.35}.much{gap:var(--s1)}.much .big{min-height:52px}.much .apps a{min-height:44px}}
@@ -245,6 +260,6 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .sos b>bdi{quotes:none}.sos{list-style:none;margin:0;padding:0;max-width:440px}.sos a{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);min-height:60px;border-block-end:2px solid currentColor;color:inherit;text-decoration:none;font-size:1.25rem;font-weight:700}.sos b{font-size:min(1.625rem,max(8vw,1.625rem));font-weight:800}
 @media (min-width:740px){.where{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--s8);align-items:start}.where h1{grid-column:1/-1}#globe{position:sticky;top:calc(var(--bar-h) + var(--s5));grid-row:2/span 7;width:min(100%,64svh,520px)}}
 /* In the dark, a picture keeps its own field of colour, so that a hand comes in from an edge that can be seen. */
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.fix,.page):not(.trick,.egg)>.stage{--ground:#0f3a5c}}:root[data-theme="dark"] :is(.fix,.page):not(.trick,.egg)>.stage{--ground:#0f3a5c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.fix,.page,.answer):not(.trick,.egg) .stage{--ground:#0f3a5c}}:root[data-theme="dark"] :is(.fix,.page,.answer):not(.trick,.egg) .stage{--ground:#0f3a5c}
 /* Letters are in rem, so they grow with the size a person chose in the browser. Headings grow until a word would no longer fit. */
 .group,.hello,.seek,.top .wrap>*,.warn span{min-width:0}.warn,.known{overflow-wrap:anywhere}.place{text-align:start}.place svg{flex:none}

@@ -5,7 +5,7 @@ import { answer, meaning, refuse, unpack } from './meaning.js';
 import { keep } from './asked.js';
 import learned from './meaning.json' with { type: 'json' };
 import concepts from '../public/data/concepts.json' with { type: 'json' };
-import { setConcepts } from '../public/js/search.js';
+import { NAMED, setConcepts } from '../public/js/search.js';
 import languages from '../public/lang/languages.json' with { type: 'json' };
 
 setConcepts(concepts); // so that a call for help is recognised here too
@@ -13,7 +13,7 @@ const table = unpack(learned), langs = languages.map((l) => l.code);
 async function asked(request, env) {
   const no = await refuse(request, env);
   if (no) return answer(no);
-  try { return answer(await keep(env.DB, await request.json(), { names: table.names, langs }) ? 201 : 200); } catch { return answer(503); }
+  try { return answer(await keep(env.DB, await request.json(), { names: [...table.names, ...Object.keys(NAMED)], langs }) ? 201 : 200); } catch { return answer(503); }
 }
 export default {
   async fetch(request, env) {
