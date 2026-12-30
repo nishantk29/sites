@@ -4,3 +4,4 @@ Disallow: /v/
 # The same lists seen by kind or page: the plain brand page already reaches everything.
 Disallow: /*?*kind=
 Disallow: /*?*after=
+Disallow: /search

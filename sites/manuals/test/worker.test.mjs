@@ -358,3 +358,15 @@ test('a manual page, a download and an explainer never read the library database
   await worker.fetch(new Request(`${base}/`), { ...env, DB });
   assert.ok(reads > 0, 'the front page does');
 });
+
+test('a kind the brand has none of is answered from the stats, without walking the brand', async () => {
+  const docsQueries = [];
+  const rows = (sql) => (/FROM brand_stats/.test(sql) ? [{ name: 'Sony', slug: 'sony', n: 500 }] : /FROM type_stats/.test(sql) ? [{ type: 'Cameras', slug: 'sony', n: 500 }] : /FROM device_stats/.test(sql) ? [{ type: 'Cameras', device: 'cameras', slug: 'sony', n: 500 }] : []);
+  const DB = { prepare: (sql) => ({ all: async () => ({ results: rows(sql) }), bind: (...a) => ({ all: async () => { if (/FROM docs/.test(sql)) docsQueries.push(a); return { results: [] }; }, first: async () => null }) }) };
+  const none = await worker.fetch(new Request(`${base}/b/sony?kind=dishwashers`), { ...env, DB });
+  assert.equal(none.status, 200);
+  assert.equal(docsQueries.length, 0, 'no lookup for a kind with none');
+  await worker.fetch(new Request(`${base}/b/sony?kind=cameras`), { ...env, DB });
+  assert.equal(docsQueries.length, 1, 'a kind it has is looked up, bounded');
+  assert.equal(docsQueries[0].at(-2), 80);
+});

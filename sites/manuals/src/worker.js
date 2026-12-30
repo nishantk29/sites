@@ -227,7 +227,9 @@ async function respond(request, env) {
     const models = catalog.filter((e) => e.brandSlug === b && (!kindInfo || (kindOfCategory(e.category) ?? '') === want));
     const after = String(url.searchParams.get('after') ?? '').slice(0, 200);
     const knownHere = kindInfo ? (lib.brandKinds.get(b) ?? []).filter((r) => r.device === want).reduce((sum, r) => sum + r.n, 0) : 0;
-    const library = mine && env.DB ? await brandDocs(env.DB, b, after, 50, kindInfo ? want : null, knownHere).catch(() => null) : null;
+    // The stats say this brand has none of the kind asked for: nothing to look up (no stats at all keeps the lookup).
+    const noneOfKind = kindInfo && lib.brandKinds.has(b) && knownHere === 0;
+    const library = mine && env.DB ? (noneOfKind ? { rows: [], next: '' } : await brandDocs(env.DB, b, after, 50, kindInfo ? want : null, knownHere).catch(() => null)) : null;
     if (!models.length && !library?.rows.length && !kindInfo) return html(pages.notFound(), 404);
     if (!models.length && !library?.rows.length && !catalog.some((e) => e.brandSlug === b) && !mine) return html(pages.notFound(), 404);
     // The kinds this brand makes: library rows by their stored kind, catalog models by their category.
