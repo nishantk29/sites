@@ -13,7 +13,7 @@ import { loadStarter, pool, editorScreen } from './editor.js';
 import { gameScreen } from './game-ui.js';
 import { COLS, VERSION } from './engine.js';
 import { deal } from './content.js';
-import { guardLeave } from './play.js';
+import { guardLeave, backStack, confirmSheet } from './play.js';
 import { loadFresh, freshLine } from './fresh.js';
 import { roomBar, waitingNote, settingsPanel, hostStep, joinStep, lobbyView, playerRows, MSG } from '../rooms/lobby.js';
 import { codeCard } from '../rooms/views.js';
@@ -321,6 +321,32 @@ function build() {
   }
   return home();
 }
+// Every screen past home is one history step, so Back returns to the screen before instead of leaving the site.
+const stack = backStack({ onBack: () => back() });
+const named = () => S.kind === 'local' && S.screen === 'lobby' && S.localRoom.players.length > 1;
+const playing = () => S.screen === 'play' || (S.kind === 'room' && S.screen === 'lobby') || named();
+let unwinding = false;
+function syncHistory() {
+  if (unwinding) return;
+  if (S.screen !== 'home') { if (stack.depth === 0) stack.push(S.screen); return; }
+  if (stack.depth === 0) return;
+  unwinding = true;
+  stack.reset().then(() => { unwinding = false; syncHistory(); });
+}
+async function back() {
+  if (S.screen === 'how') S.screen = S.back || 'home';
+  else if (S.screen === 'editor') S.screen = S.kind && (S.localRoom || S.st) ? 'lobby' : 'home';
+  else if (playing()) {
+    // A game is not dropped by one press: stay on it unless the player says to leave.
+    stack.push(S.screen);
+    const body = named() ? 'The names you added will be lost.'
+      : S.kind === 'local' ? 'Your game is saved. Open it again to pick up where you left off.' : 'You will lose this game if you leave.';
+    if (await confirmSheet({ title: 'Leave this game?', body, ok: 'Leave', cancel: 'Resume', stack })) leave();
+    return;
+  } else { S.error = ''; S.joinCode = ''; S.screen = 'home'; }
+  render();
+}
+
 let shown = '';
 function render() {
   const snap = snapshot(app); // pieces, players and scores move from where they were
@@ -340,6 +366,7 @@ function render() {
   document.documentElement.toggleAttribute('data-tv', S.kind === 'tv');
   document.documentElement.dataset.pwaQuiet = S.screen === 'play' ? '1' : '';
   device.awake(S.screen === 'play' && S.kind !== null);
+  syncHistory();
 }
 document.addEventListener('cb-redraw', render);
 
