@@ -43,7 +43,7 @@ test('Text size sits under Settings: Standard, Large and Largest, saved for ever
   for (const f of ['packages/game-kit/family.css', 'packages/nk-design-system/css/chrome.css']) {
     assert.match(read(f), /:root\[data-text="large"\]\{font-size:112\.5%\}\s*:root\[data-text="largest"\]\{font-size:125%\}/, f);
   }
-  for (const f of ['sites/power/public/settings/index.html', 'sites/promise-tracker/src/render.js', 'sites/reelmap/src/client/views/settings.ts', 'sites/manuals/src/render.js']) {
+  for (const f of ['sites/promise-tracker/src/render.js', 'sites/reelmap/src/client/views/settings.ts', 'sites/manuals/src/render.js']) {
     assert.match(read(f), /data-text-choice|name="text"/, `${f}: a site with its own Settings page offers it there`);
   }
 });
@@ -150,7 +150,10 @@ const INSPECT = () => {
 // An app may tune an accent's lightness for the dark ground, so identity is the hue (within 20 degrees), or "stays neutral".
 // Brave randomises canvas reads by a unit or two, so colours compare within 3 per channel.
 const near = (a, b, msg) => { const x = a.match(/\d+/g).map(Number), y = b.match(/\d+/g).map(Number); assert.ok(x.every((v, i) => Math.abs(v - y[i]) <= 3), `${msg}: ${a} vs ${b}`); };
+// Power's accent is deep green on white and the plate gold on the dark ground, on purpose (sites/power/public/site.css).
+const TWO_ACCENTS = ['sites/power'];
 function sameAccents(a, b, where) {
+  if (TWO_ACCENTS.some((app) => where.includes(`${app}/`))) return;
   assert.deepEqual(Object.keys(a), Object.keys(b), `${where}: same accent tokens`);
   for (const k of Object.keys(a)) {
     const x = a[k], y = b[k];

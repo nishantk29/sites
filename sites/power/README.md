@@ -16,7 +16,7 @@ The site is planned in five parts, in the order power travels, and every page sa
 - `/how/gas-simple-cycle/` is a live 3D gas turbine (see "The 3D gas turbine" below). The other six plant pages have not been rebuilt this way yet.
 - `/grid/` follows electricity from plant to socket, and `/grid/wires/` covers moving it (voltage, limits, new lines) and `/grid/connect/` how a new plant joins it. Rules sit beside the part of the grid they belong to, and each section ends with its sources and their dates. Current policy there goes stale: reread the linked sources before changing or trusting it (last read 2026-12-24).
 - `/how/` lists the plant types. Each one lives in `public/how/<slug>/` with its own `index.html`, `anim.js` and `anim.css`. The drawings are static SVG made with the anatomy isometric kit (MIT, https://github.com/wheresryan22/anatomy); the scripts only move parts of them, once, and not at all under Reduce Motion.
-- `/settings/` holds the light or dark choice (`public/js/settings.js`). This site has no theme button in its header; `scripts/site-identity.json` at the repo root records that, and the shared theme test checks the settings page instead.
+- Settings (light or dark, text size) is the shared screen in the menu. The old `/settings/` address goes to the home page.
 - `/help/` and `404.html`.
 
 Every page but the plant pages opens with the same row of section links (`.pw-sections`, plus `.pw-steps` inside moving power and paying for it) and ends with Settings, Help and the data file.
@@ -90,4 +90,4 @@ The hand-copied Lazard figures were removed on 2026-12-21. The six markets other
 
 ## Tests
 
-`npm test` runs `test/*.test.mjs`: the formulas against hand-worked examples, the data file (every value has a source and date), the recorded source values, the refresh script against small fixtures, each plant page against the data file, the section links, the scope statement, the settings page, and the calculator layout in WebKit (`test/spacing.test.mjs`, which needs Playwright).
+`npm test` runs `test/*.test.mjs`: the formulas against hand-worked examples, the data file (every value has a source and date), the recorded source values, the refresh script against small fixtures, each plant page against the data file, the section links, the scope statement, the Settings menu row, and the calculator layout in WebKit (`test/spacing.test.mjs`, which needs Playwright).
