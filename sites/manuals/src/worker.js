@@ -12,7 +12,7 @@ import { libraryResults, readPage } from './library-pages.js';
 import { findInLibrary, brandDocs, brandJumps } from './lib/library.js';
 import { kindQuery } from './lib/kind-query.js';
 import { kindBySlug, kindOfCategory } from './lib/kinds.js';
-import { libraryDirectory, mergeBrands, typeSummary, kindSummary } from './lib/directory.js';
+import { EMPTY, libraryDirectory, mergeBrands, typeSummary, kindSummary } from './lib/directory.js';
 import { bestPlace } from './lib/elsewhere.js';
 import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { THEME_SCRIPT_HASH } from '../../../packages/foundation/theme-hash.mjs';
@@ -137,7 +137,8 @@ async function respond(request, env) {
     if (hit) return secure(hit);
   }
   // One directory: the catalog and the library's index, joined (src/lib/directory.js).
-  const lib = await libraryDirectory(env.DB);
+  // Only the pages that list brands, groups or counts need it; a manual, a download, an explainer or an asset does not.
+  const lib = fixed === '/' || ['count.json', 'search', 'brands', 't', 'b'].includes(a) ? await libraryDirectory(env.DB) : EMPTY;
   const everyBrand = mergeBrands(brands, lib);
 
   if (PAGES.includes(fixed)) {
@@ -225,7 +226,8 @@ async function respond(request, env) {
     const kindInfo = asked && (asked === 'other' || kindBySlug(asked)) ? { slug: asked, label: asked === 'other' ? 'Not sorted into a kind yet' : kindBySlug(asked).label } : null;
     const models = catalog.filter((e) => e.brandSlug === b && (!kindInfo || (kindOfCategory(e.category) ?? '') === want));
     const after = String(url.searchParams.get('after') ?? '').slice(0, 200);
-    const library = mine && env.DB ? await brandDocs(env.DB, b, after, 50, kindInfo ? want : null).catch(() => null) : null;
+    const knownHere = kindInfo ? (lib.brandKinds.get(b) ?? []).filter((r) => r.device === want).reduce((sum, r) => sum + r.n, 0) : 0;
+    const library = mine && env.DB ? await brandDocs(env.DB, b, after, 50, kindInfo ? want : null, knownHere).catch(() => null) : null;
     if (!models.length && !library?.rows.length && !kindInfo) return html(pages.notFound(), 404);
     if (!models.length && !library?.rows.length && !catalog.some((e) => e.brandSlug === b) && !mine) return html(pages.notFound(), 404);
     // The kinds this brand makes: library rows by their stored kind, catalog models by their category.
@@ -233,7 +235,8 @@ async function respond(request, env) {
     for (const r of lib.brandKinds.get(b) ?? []) tally.set(r.device, (tally.get(r.device) ?? 0) + r.n);
     for (const e of catalog.filter((x) => x.brandSlug === b)) { const k = kindOfCategory(e.category) ?? ''; tally.set(k, (tally.get(k) ?? 0) + 1); }
     const kinds = [...tally].map(([slug, count]) => ({ slug, count, label: kindBySlug(slug)?.label ?? 'Not sorted into a kind yet' })).sort((x, y) => (x.slug === '') - (y.slug === '') || y.count - x.count);
-    const jumps = mine && env.DB && (kindInfo ? (tally.get(want) ?? 0) : mine.n) > 50 ? await brandJumps(env.DB, b, kindInfo ? want : null).catch(() => []) : [];
+    // Model-line chips count a whole brand's id range, so only the brand-wide page has them (kept a week); a kind page has none.
+    const jumps = mine && env.DB && !kindInfo && mine.n > 50 ? await brandJumps(env.DB, b, null).catch(() => []) : [];
     const shown = kindInfo ? (tally.get(want) ?? 0) : (models.length + (mine?.n ?? 0));
     return html(pages.brandPage({ name: catalog.find((e) => e.brandSlug === b)?.brand ?? mine.name, slug: b, models: after ? [] : models, library: library && { ...library, after }, docs: kindInfo ? Math.max(0, shown - models.length) : (mine?.n ?? 0), kinds, kind: kindInfo, jumps, all: catalog.filter((e) => e.brandSlug === b).length + (mine?.n ?? 0) }));
   }

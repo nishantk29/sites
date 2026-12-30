@@ -347,3 +347,14 @@ test('a kind page links to the explainer for that kind when there is one', async
   const html = await r.text();
   assert.match(html, /href="\/how\/dishwasher"/);
 });
+
+test('a manual page, a download and an explainer never read the library database', async () => {
+  let reads = 0;
+  const DB = { prepare: () => { reads += 1; return { all: async () => ({ results: [] }), bind: () => ({ all: async () => ({ results: [] }), first: async () => null }) }; } };
+  for (const path of ['/m/sony/kdl-40v4100', '/how/dishwasher', '/library/sony', '/nonexistent/path']) {
+    await worker.fetch(new Request(`${base}${path}`), { ...env, DB });
+  }
+  assert.equal(reads, 0, 'these pages do not need the stats tables');
+  await worker.fetch(new Request(`${base}/`), { ...env, DB });
+  assert.ok(reads > 0, 'the front page does');
+});

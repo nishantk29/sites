@@ -25,9 +25,9 @@ let kept = null;
 
 // The catch-all kind of a group goes after the specific ones.
 const GENERAL = 'kitchen-appliances';
-const EMPTY = { total: 0, brands: [], byGroup: new Map(), byKind: new Map(), brandKinds: new Map() };
+export const EMPTY = { total: 0, brands: [], byGroup: new Map(), byKind: new Map(), brandKinds: new Map() };
 
-// The three small stats tables, as plain rows. Kept at the edge for an hour, shared by every worker copy in the
+// The three small stats tables, as plain rows. Kept at the edge for three hours, shared by every worker copy in the
 // data centre: a cold copy otherwise reads about 3,000 rows, and many copies start cold under a crawler.
 async function statsRows(db, fresh) {
   const cache = fresh ? null : globalThis.caches?.default;
@@ -41,7 +41,7 @@ async function statsRows(db, fresh) {
     db.prepare('SELECT type, device, brand_slug AS slug, n FROM device_stats').all().catch(() => ({ results: [] })),
   ]);
   const rows = { b: b.results, t: t.results, k: k.results };
-  try { await cache?.put(at, new Response(JSON.stringify(rows), { headers: { 'cache-control': 'public, max-age=3600' } })); } catch {}
+  try { await cache?.put(at, new Response(JSON.stringify(rows), { headers: { 'cache-control': 'public, max-age=10800' } })); } catch {}
   return rows;
 }
 

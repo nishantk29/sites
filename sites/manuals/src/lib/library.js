@@ -68,14 +68,17 @@ async function kept(key, seconds, run) {
 }
 
 // One brand's manuals, in id order. Ids start with "<brand slug>/", so this is a range on the primary key; "0" sorts just after "/".
-export function brandDocs(db, slug, after = '', limit = 50, device = null) {
-  return kept(`docs|${slug}|${after}|${limit}|${device}`, 3600, () => readBrandDocs(db, slug, after, limit, device));
+// `known` is how many of this kind the stats table says the brand has: a rare kind then stops at its last row instead of
+// walking the brand's whole id range looking for more. A kind list is kept a day, the brand-wide list an hour.
+export function brandDocs(db, slug, after = '', limit = 50, device = null, known = 0) {
+  return kept(`docs|${slug}|${after}|${limit}|${device}`, device === null ? 3600 : 86400, () => readBrandDocs(db, slug, after, limit, device, known));
 }
-async function readBrandDocs(db, slug, after, limit, device) {
+async function readBrandDocs(db, slug, after, limit, device, known) {
   const from = after > `${slug}/` ? after : `${slug}/`;
   // Ids run `brand/model|kind|source`, so one model's documents sit side by side. Read a little past the page so a
   // model is never cut in half, then show one line per model with its other documents under it. Nothing is hidden or deleted.
-  const take = limit + 30;
+  const full = limit + 30;
+  const take = device !== null && known > 0 ? Math.min(full, known) : full;
   const { results } = device === null
     ? await db.prepare('SELECT id, model, kind, title, url FROM docs WHERE id > ?1 AND id < ?2 ORDER BY id LIMIT ?3').bind(from, `${slug}0`, take).all()
     : await db.prepare('SELECT id, model, kind, title, url FROM docs WHERE id > ?1 AND id < ?2 AND COALESCE(device, \'\') = ?4 ORDER BY id LIMIT ?3').bind(from, `${slug}0`, take, device).all();
@@ -85,7 +88,7 @@ async function readBrandDocs(db, slug, after, limit, device) {
     const g = groups[groups.length - 1];
     if (g && g.key === key) g.rows.push(r); else groups.push({ key, rows: [r] });
   }
-  const cut = results.length === take; // the last model may continue past what we read
+  const cut = results.length === full; // the last model may continue past what we read
   const whole = cut && groups.length > 1 ? groups.slice(0, -1) : groups;
   const shown = whole.slice(0, limit);
   const rows = shown.map((g) => {
@@ -104,7 +107,7 @@ export async function brandJumps(db, slug, device = null, now = Date.now()) {
   const key = `${slug}|${device}`;
   const have = jumps.get(key);
   if (have && now - have.at < 10 * 60 * 1000) return have.list;
-  const list = await kept(`jumps|${key}`, 86400, () => readJumps(db, slug, device));
+  const list = await kept(`jumps|${key}`, 604800, () => readJumps(db, slug, device));
   jumps.set(key, { at: now, list });
   return list;
 }
