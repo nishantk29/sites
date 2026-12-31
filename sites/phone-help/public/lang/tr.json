@@ -1267,6 +1267,8 @@
  "end.open": "Yapay zekâ uygulaması aç",
  "end.lost": "Kod veya para verdim",
  "ask.ready": "Bunu kopyalayın, sonra uygulamaya yapıştırın. Sözleri kendinize göre değiştirin.",
+ "words.title": "Bu kelime ne demek?",
+ "words.count": "{n} kelime",
  "cuts.title": "Telefonda kısa yollar",
  "cuts.count": "{n} hızlı yol",
  "_phone": {

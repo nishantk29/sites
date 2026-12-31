@@ -1,0 +1,148 @@
+{
+"also": "Còn gọi là {names}",
+"ask": "là gì, nghĩa là gì, có nghĩa là gì, nghĩa là, la gi",
+"mfa": [
+"MFA",
+"2FA, xác minh hai bước",
+"Bước kiểm tra thứ hai khi bạn đăng nhập. Sau mật khẩu, bạn nhập thêm một mã hoặc bấm Có trên điện thoại.",
+"Hãy bật cho email và ngân hàng của bạn. Kẻ lấy được mật khẩu vẫn không vào được."
+],
+"otp": [
+"OTP",
+"mã dùng một lần, mã xác minh",
+"Một dãy số gửi cho bạn và chỉ dùng được một lần. Nó cho thấy điện thoại đang ở trong tay bạn.",
+"Đừng nói cho ai, kể cả người tự xưng là ngân hàng."
+],
+"passkey": [
+"Passkey",
+"khóa truy cập, mã khóa",
+"Cách đăng nhập bằng khuôn mặt, ngón tay hoặc mã PIN của điện thoại. Không phải nhớ mật khẩu nào.",
+"Đồng ý trên điện thoại của chính bạn. Từ chối trên điện thoại mà người khác cũng dùng."
+],
+"authapp": [
+"Ứng dụng xác thực",
+"Authenticator",
+"Ứng dụng hiện mã mới cứ mỗi nửa phút. Bạn nhập mã đó khi đăng nhập.",
+"Đừng đọc mã cho bất kỳ ai gọi đến."
+],
+"captcha": [
+"CAPTCHA",
+"Tôi không phải là người máy",
+"Một bài thử nhỏ, như bấm vào mọi ảnh có xe buýt. Nó cho thấy bạn là người, không phải máy.",
+"Chỉ bấm vào ảnh. Nếu trang bảo bạn sao chép gì đó hoặc đưa mật khẩu, hãy đóng lại."
+],
+"kyc": [
+"KYC",
+"xác minh danh tính",
+"Việc ngân hàng kiểm tra để biết bạn là ai. Ngân hàng sẽ hỏi giấy tờ tùy thân.",
+"Làm tại ngân hàng hoặc trong ứng dụng của chính ngân hàng. Tin nhắn có đường link báo KYC hết hạn là lừa đảo."
+],
+"phishing": [
+"Phishing",
+"lừa đảo giả mạo",
+"Tin nhắn giả trông như của ngân hàng, bưu điện hoặc cửa hàng. Nó muốn mật khẩu hoặc tiền của bạn.",
+"Đừng bấm vào link. Hãy gọi số in trên thẻ ngân hàng của bạn."
+],
+"malware": [
+"Phần mềm độc hại",
+"malware, vi rút, virus",
+"Ứng dụng hoặc tệp xấu lọt vào điện thoại để ăn cắp hoặc theo dõi bạn.",
+"Chỉ tải ứng dụng từ App Store hoặc Play Store."
+],
+"spam": [
+"Spam",
+"tin rác, thư rác",
+"Tin nhắn, email và cuộc gọi bạn không hề yêu cầu. Nhiều cái là quảng cáo, một số là lừa đảo.",
+"Đừng trả lời. Hãy chặn số đó."
+],
+"apk": [
+"Tệp APK",
+"file APK",
+"Tệp cài ứng dụng vào điện thoại Android mà không qua Play Store.",
+"Nếu ai gửi cho bạn, đừng mở, dù trông giống thiệp cưới hay hóa đơn."
+],
+"vpn": [
+"VPN",
+"",
+"Ứng dụng chuyển mạng của bạn qua một công ty khác. Người khác không thấy bạn mở trang nào, nhưng công ty đó thấy.",
+"Hầu hết mọi người không cần. Hãy cẩn thận với loại miễn phí."
+],
+"browser": [
+"Trình duyệt",
+"browser",
+"Ứng dụng để mở trang web. Trên iPhone là Safari, trên hầu hết điện thoại khác là Chrome.",
+"Để mở một trang web, bấm vào thanh địa chỉ rồi gõ tên trang."
+],
+"cookies": [
+"Cookie",
+"",
+"Ghi chú nhỏ mà trang web lưu trên điện thoại để lần sau nhận ra bạn.",
+"Khi trang hỏi, bạn có thể từ chối. Hầu hết các trang vẫn dùng được."
+],
+"cloud": [
+"Đám mây",
+"cloud, iCloud, Google Drive",
+"Chỗ trên máy tính của một công ty, nơi ảnh và giấy tờ của bạn được lưu qua mạng.",
+"Nếu điện thoại hỏng hoặc mất, những gì bạn lưu ở đó vẫn còn."
+],
+"backup": [
+"Bản sao lưu",
+"sao lưu, backup",
+"Bản thứ hai của những gì có trong điện thoại, để ở một nơi khác.",
+"Hãy làm trước khi đổi máy. Nếu máy hỏng, bạn vẫn lấy lại được ảnh."
+],
+"cache": [
+"Bộ nhớ đệm",
+"cache",
+"Các tệp nhỏ mà ứng dụng giữ lại để mở nhanh hơn.",
+"Bạn có thể xóa khi máy đầy. Ảnh và tin nhắn vẫn còn."
+],
+"esim": [
+"eSIM",
+"",
+"SIM có sẵn bên trong điện thoại. Không phải lắp gì vào.",
+"Nhà mạng cấp cho bạn. Nó thay cho chiếc SIM nhỏ."
+],
+"qr": [
+"Mã QR",
+"QR code",
+"Một ô vuông gồm các chấm nhỏ đen trắng. Khi máy ảnh nhìn vào, một trang hoặc một khoản thanh toán sẽ mở ra.",
+"Bạn quét mã để trả tiền. Để nhận tiền thì không bao giờ cần quét."
+],
+"roaming": [
+"Chuyển vùng",
+"roaming",
+"Dùng điện thoại của bạn ở nước khác, qua một nhà mạng ở đó.",
+"Có thể rất tốn tiền. Hãy hỏi giá nhà mạng trước khi đi."
+],
+"hotspot": [
+"Điểm phát sóng",
+"hotspot, phát wifi",
+"Điện thoại của bạn chia sẻ mạng cho điện thoại khác hoặc máy tính.",
+"Nó dùng hết dữ liệu mạng của bạn. Tắt đi khi xong việc."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Nối điện thoại không cần dây với đồ ở gần, như tai nghe hoặc xe hơi.",
+"Nếu có thứ lạ xin kết nối, hãy từ chối."
+],
+"nfc": [
+"NFC",
+"thanh toán không chạm",
+"Giúp điện thoại trả tiền hoặc đọc thẻ khi để hai thứ sát nhau.",
+"Đừng áp thẻ ngân hàng vào điện thoại vì người gọi bảo vậy."
+],
+"imei": [
+"IMEI",
+"",
+"Một dãy số dài chỉ riêng điện thoại của bạn có, như biển số xe.",
+"Chép lại từ vỏ hộp. Công an và nhà mạng sẽ hỏi số này nếu máy bị mất cắp."
+],
+"reset": [
+"Khôi phục cài đặt gốc",
+"factory reset",
+"Xóa hết mọi thứ trong điện thoại, như máy mới. Ảnh và tin nhắn sẽ mất.",
+"Đừng bao giờ làm vì người gọi bảo vậy. Nếu bạn cho máy đi, hãy lưu ảnh trước."
+]
+}

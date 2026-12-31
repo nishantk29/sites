@@ -1,0 +1,148 @@
+{
+"also": "Também se chama {names}",
+"ask": "o que é, o que são, o que significa, quer dizer, significado",
+"mfa": [
+"MFA",
+"2FA, verificação em duas etapas",
+"Uma segunda verificação quando você entra na sua conta. Depois da senha, você digita um código ou toca em Sim no seu celular.",
+"Ligue no seu e-mail e no seu banco. Assim, quem roubar sua senha não consegue entrar."
+],
+"otp": [
+"OTP",
+"código de uso único, código de verificação",
+"Um número que mandam para você e que só funciona uma vez. Ele mostra que o celular está na sua mão.",
+"Não conte a ninguém, nem a quem diz ser do seu banco."
+],
+"passkey": [
+"Passkey",
+"chave de acesso",
+"Um jeito de entrar com o rosto, o dedo ou o PIN do celular. Não há senha para lembrar.",
+"Aceite no seu próprio celular. Não aceite em um celular que outras pessoas usam."
+],
+"authapp": [
+"App autenticador",
+"Authenticator",
+"Um app que mostra um código novo a cada meio minuto. Você digita esse código para entrar.",
+"Nunca leia o código para alguém que liga para você."
+],
+"captcha": [
+"CAPTCHA",
+"Não sou um robô",
+"Um teste curto, como tocar em todas as fotos com ônibus. Ele mostra que você é uma pessoa e não uma máquina.",
+"Toque só nas fotos. Se a página pedir para copiar algo ou dar uma senha, feche."
+],
+"kyc": [
+"KYC",
+"conheça seu cliente",
+"A verificação que o banco faz para saber quem você é. Ele pede seus documentos.",
+"Faça no banco ou no app do próprio banco. Mensagem com link dizendo que seu KYC venceu é golpe."
+],
+"phishing": [
+"Phishing",
+"",
+"Uma mensagem falsa que parece ser do banco, dos correios ou de uma loja. Ela quer sua senha ou seu dinheiro.",
+"Não toque no link. Ligue para o número impresso no seu cartão do banco."
+],
+"malware": [
+"Malware",
+"vírus",
+"Um app ou arquivo ruim que entra no celular para roubar ou vigiar você.",
+"Baixe apps só da App Store ou da Play Store."
+],
+"spam": [
+"Spam",
+"lixo eletrônico",
+"Mensagens, e-mails e ligações que você não pediu. Muitos são propaganda, e alguns são golpe.",
+"Não responda. Bloqueie o número."
+],
+"apk": [
+"Arquivo APK",
+"",
+"Um arquivo que põe um app no celular Android sem passar pela Play Store.",
+"Se alguém mandar, não abra, mesmo que pareça um convite de casamento ou uma conta."
+],
+"vpn": [
+"VPN",
+"",
+"Um app que passa sua internet por outra empresa. Os outros não veem as páginas que você abre, mas essa empresa vê.",
+"A maioria das pessoas não precisa. Cuidado com as grátis."
+],
+"browser": [
+"Navegador",
+"",
+"O app que abre sites. No iPhone é o Safari. Na maioria dos outros celulares é o Chrome.",
+"Para abrir um site, toque na barra do endereço e digite o nome dele."
+],
+"cookies": [
+"Cookies",
+"",
+"Pequenas anotações que um site guarda no seu celular para reconhecer você na próxima vez.",
+"Quando a página perguntar, você pode dizer não. A maioria funciona do mesmo jeito."
+],
+"cloud": [
+"Nuvem",
+"iCloud, Google Drive",
+"Espaço nos computadores de uma empresa onde suas fotos e papéis ficam guardados pela internet.",
+"Se o celular quebrar ou sumir, o que você guardou lá continua a salvo."
+],
+"backup": [
+"Backup",
+"cópia de segurança",
+"Uma segunda cópia do que está no seu celular, guardada em outro lugar.",
+"Faça antes de trocar de celular. Se ele quebrar, você recupera suas fotos."
+],
+"cache": [
+"Cache",
+"",
+"Arquivos pequenos que um app guarda para abrir mais rápido.",
+"Você pode limpar quando o celular estiver cheio. Suas fotos e mensagens ficam."
+],
+"esim": [
+"eSIM",
+"chip virtual",
+"Um chip que já está dentro do celular. Não é preciso colocar nada.",
+"A sua operadora fornece. Ele fica no lugar do chip pequeno."
+],
+"qr": [
+"QR code",
+"código QR",
+"Um quadrado de pontinhos pretos e brancos. Quando a câmera olha para ele, abre uma página ou um pagamento.",
+"Você escaneia para pagar. Para receber dinheiro nunca é preciso escanear."
+],
+"roaming": [
+"Roaming",
+"",
+"Usar o celular em outro país, por uma operadora de lá.",
+"Pode custar caro. Pergunte o preço à sua operadora antes de viajar."
+],
+"hotspot": [
+"Hotspot",
+"ponto de acesso, rotear internet",
+"Seu celular divide a internet dele com outro celular ou um computador.",
+"Gasta a sua internet. Desligue quando terminar."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Liga o celular sem fio a coisas próximas, como um fone de ouvido ou o carro.",
+"Se algo que você não conhece pedir para conectar, diga não."
+],
+"nfc": [
+"NFC",
+"pagamento por aproximação",
+"Faz o celular pagar ou ler um cartão quando os dois estão bem perto.",
+"Nunca encoste o cartão do banco no celular porque alguém mandou por telefone."
+],
+"imei": [
+"IMEI",
+"",
+"Um número comprido que é só do seu celular, como a placa de um carro.",
+"Anote da caixa. A polícia e a operadora pedem esse número se o celular for roubado."
+],
+"reset": [
+"Restaurar de fábrica",
+"factory reset, formatar",
+"Apaga tudo do celular, como se fosse novo. Suas fotos e mensagens somem.",
+"Nunca faça porque alguém mandou por telefone. Se for dar o celular, salve suas fotos antes."
+]
+}

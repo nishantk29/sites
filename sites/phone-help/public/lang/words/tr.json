@@ -1,0 +1,148 @@
+{
+"also": "Diğer adı: {names}",
+"ask": "nedir, ne demek, ne anlama gelir, anlamı",
+"mfa": [
+"MFA",
+"2FA, iki adımlı doğrulama",
+"Hesabınıza girerken ikinci bir kontrol. Şifreden sonra bir kod da yazarsınız ya da telefonunuzda Evet'e dokunursunuz.",
+"E-postanız ve bankanız için açın. Şifrenizi çalan biri yine de giremez."
+],
+"otp": [
+"OTP",
+"tek kullanımlık şifre, doğrulama kodu",
+"Size gönderilen ve yalnızca bir kez işe yarayan numara. Telefonun elinizde olduğunu gösterir.",
+"Kimseye söylemeyin, bankadan aradığını söylese bile."
+],
+"passkey": [
+"Passkey",
+"geçiş anahtarı",
+"Yüzünüz, parmağınız veya telefonunuzun PIN'i ile giriş yapma yolu. Aklınızda tutacağınız bir şifre yoktur.",
+"Kendi telefonunuzda kabul edin. Başkalarının da kullandığı telefonda kabul etmeyin."
+],
+"authapp": [
+"Kimlik doğrulama uygulaması",
+"Authenticator",
+"Her yarım dakikada yeni bir kod gösteren uygulama. Girişte bu kodu yazarsınız.",
+"Sizi arayan kimseye kodu okumayın."
+],
+"captcha": [
+"CAPTCHA",
+"Ben robot değilim",
+"İçinde otobüs olan her resme dokunmak gibi küçük bir test. Makine değil, insan olduğunuzu gösterir.",
+"Yalnızca resimlere dokunun. Sayfa bir şey kopyalamanızı veya şifre yazmanızı isterse kapatın."
+],
+"kyc": [
+"KYC",
+"kimlik doğrulama, müşterini tanı",
+"Bankanın kim olduğunuzu öğrenmek için yaptığı kontrol. Kimliğinizi ister.",
+"Bankada veya bankanın kendi uygulamasında yapın. KYC süreniz doldu diyen bağlantılı mesaj dolandırıcılıktır."
+],
+"phishing": [
+"Oltalama",
+"Phishing",
+"Bankadan, postadan veya mağazadan gelmiş gibi duran sahte mesaj. Şifrenizi veya paranızı ister.",
+"Bağlantıya dokunmayın. Banka kartınızın üstündeki numarayı arayın."
+],
+"malware": [
+"Kötü amaçlı yazılım",
+"Malware, virüs",
+"Çalmak veya sizi izlemek için telefonunuza giren kötü uygulama ya da dosya.",
+"Uygulamaları yalnızca App Store veya Play Store'dan alın."
+],
+"spam": [
+"Spam",
+"istenmeyen mesaj",
+"İstemediğiniz hâlde gelen mesajlar, e-postalar ve aramalar. Çoğu reklamdır, bazıları dolandırıcılıktır.",
+"Cevap vermeyin. Numarayı engelleyin."
+],
+"apk": [
+"APK dosyası",
+"",
+"Play Store olmadan Android telefona uygulama kuran dosya.",
+"Biri gönderirse açmayın, düğün davetiyesi veya fatura gibi görünse bile."
+],
+"vpn": [
+"VPN",
+"",
+"İnternetinizi başka bir şirketin üzerinden geçiren uygulama. Başkaları açtığınız sayfaları göremez, ama o şirket görür.",
+"Çoğu insanın buna ihtiyacı yoktur. Bedava olanlara dikkat edin."
+],
+"browser": [
+"Tarayıcı",
+"Browser",
+"İnternet sitelerini açan uygulama. iPhone'da Safari, diğer telefonların çoğunda Chrome.",
+"Bir siteyi açmak için adres çubuğuna dokunup adını yazın."
+],
+"cookies": [
+"Çerezler",
+"Cookies",
+"Bir sitenin sizi bir daha tanımak için telefonunuzda sakladığı küçük notlar.",
+"Sayfa sorduğunda hayır diyebilirsiniz. Çoğu sayfa yine çalışır."
+],
+"cloud": [
+"Bulut",
+"Cloud, iCloud, Google Drive",
+"Bir şirketin bilgisayarlarında, fotoğraflarınızın ve belgelerinizin internetle saklandığı yer.",
+"Telefonunuz bozulsa veya kaybolsa da orada sakladıklarınız durur."
+],
+"backup": [
+"Yedek",
+"Backup, yedekleme",
+"Telefonunuzdakilerin başka bir yerde duran ikinci kopyası.",
+"Telefon değiştirmeden önce yapın. Telefon bozulursa fotoğraflarınızı geri alırsınız."
+],
+"cache": [
+"Önbellek",
+"Cache",
+"Bir uygulamanın daha hızlı açılmak için sakladığı küçük dosyalar.",
+"Telefon dolunca silebilirsiniz. Fotoğraflarınız ve mesajlarınız kalır."
+],
+"esim": [
+"eSIM",
+"",
+"Telefonun içinde zaten bulunan SIM. Takılacak bir şey yoktur.",
+"Telefon şirketinizden alırsınız. Küçük kartın yerini tutar."
+],
+"qr": [
+"Karekod",
+"QR kod",
+"Küçük siyah beyaz noktalardan oluşan kare. Kamera ona bakınca bir sayfa veya ödeme açılır.",
+"Ödeme yapmak için okutursunuz. Para almak için hiçbir zaman okutmanız gerekmez."
+],
+"roaming": [
+"Dolaşım",
+"Roaming",
+"Telefonunuzu başka bir ülkede, oradaki bir telefon şirketi üzerinden kullanmak.",
+"Pahalı olabilir. Yola çıkmadan önce telefon şirketinize fiyatını sorun."
+],
+"hotspot": [
+"Hotspot",
+"kişisel erişim noktası",
+"Telefonunuz internetini başka bir telefonla veya bilgisayarla paylaşır.",
+"İnternetinizi harcar. İşiniz bitince kapatın."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Telefonunuzu kulaklık veya araba gibi yakındaki şeylere kablosuz bağlar.",
+"Tanımadığınız bir şey bağlanmak isterse hayır deyin."
+],
+"nfc": [
+"NFC",
+"temassız ödeme",
+"Telefon ile kart ya da cihaz yan yana gelince ödeme yapmayı veya kartı okumayı sağlar.",
+"Arayan biri istedi diye banka kartınızı telefona dokundurmayın."
+],
+"imei": [
+"IMEI",
+"",
+"Araba plakası gibi, yalnızca sizin telefonunuza ait uzun numara.",
+"Kutusundan bakıp yazın. Telefon çalınırsa polis ve telefon şirketi bunu sorar."
+],
+"reset": [
+"Fabrika ayarlarına dönme",
+"Factory reset, sıfırlama",
+"Telefondaki her şeyi siler, yeni gibi olur. Fotoğraflarınız ve mesajlarınız gider.",
+"Arayan biri istedi diye asla yapmayın. Telefonu birine verecekseniz önce fotoğraflarınızı saklayın."
+]
+}

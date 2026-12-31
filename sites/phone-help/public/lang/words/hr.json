@@ -1,0 +1,148 @@
+{
+"also": "Zove se i {names}",
+"ask": "što je, što znači, šta je, značenje, znači",
+"mfa": [
+"MFA",
+"2FA, potvrda u dva koraka",
+"Druga provjera kad se prijavljujete. Nakon lozinke upišete još i kod ili na mobitelu dodirnete Da.",
+"Uključite je za e-poštu i banku. Tko vam ukrade lozinku, svejedno ne može ući."
+],
+"otp": [
+"OTP",
+"jednokratni kod, kod za potvrdu",
+"Broj koji vam pošalju i koji vrijedi samo jednom. Pokazuje da je mobitel u vašoj ruci.",
+"Nemojte ga reći nikome, ni onome tko kaže da zove iz banke."
+],
+"passkey": [
+"Passkey",
+"pristupni ključ",
+"Način prijave licem, prstom ili PIN-om mobitela. Nema lozinke koju treba pamtiti.",
+"Prihvatite na svom mobitelu. Odbijte na mobitelu kojim se služe i drugi."
+],
+"authapp": [
+"Aplikacija za autentifikaciju",
+"Authenticator",
+"Aplikacija koja svakih pola minute pokaže novi kod. Taj kod upišete kad se prijavljujete.",
+"Nikad ne čitajte kod onome tko vas zove."
+],
+"captcha": [
+"CAPTCHA",
+"Nisam robot",
+"Mali test, na primjer dodirnuti sve slike s autobusom. Pokazuje da ste čovjek, a ne stroj.",
+"Dodirujte samo slike. Ako stranica traži da nešto kopirate ili date lozinku, zatvorite je."
+],
+"kyc": [
+"KYC",
+"provjera identiteta",
+"Tako banka provjerava tko ste. Traži vašu osobnu iskaznicu.",
+"Obavite to u banci ili u aplikaciji same banke. Poruka s poveznicom da vam je KYC istekao je prijevara."
+],
+"phishing": [
+"Phishing",
+"krađa podataka",
+"Lažna poruka koja izgleda kao da je iz banke, pošte ili trgovine. Želi vašu lozinku ili novac.",
+"Ne dodirujte poveznicu. Nazovite broj otisnut na bankovnoj kartici."
+],
+"malware": [
+"Zlonamjerni program",
+"Malware, virus",
+"Loša aplikacija ili datoteka koja uđe u mobitel da krade ili vas prati.",
+"Aplikacije uzimajte samo iz App Storea ili Trgovine Play."
+],
+"spam": [
+"Spam",
+"neželjena pošta",
+"Poruke, e-poruke i pozivi koje niste tražili. Mnogi su reklame, a neki prijevare.",
+"Ne odgovarajte. Blokirajte broj."
+],
+"apk": [
+"APK datoteka",
+"",
+"Datoteka koja stavlja aplikaciju na Android mobitel bez Trgovine Play.",
+"Ako vam je netko pošalje, nemojte je otvoriti, čak i kad izgleda kao pozivnica za vjenčanje ili račun."
+],
+"vpn": [
+"VPN",
+"",
+"Aplikacija koja vaš internet vodi preko druge tvrtke. Drugi ne vide što otvarate, ali ta tvrtka vidi.",
+"Većini ljudi ne treba. Pazite s besplatnima."
+],
+"browser": [
+"Preglednik",
+"Browser",
+"Aplikacija koja otvara web-stranice. Na iPhoneu je to Safari, na većini drugih mobitela Chrome.",
+"Za otvaranje stranice dodirnite traku s adresom i upišite njezino ime."
+],
+"cookies": [
+"Kolačići",
+"Cookies",
+"Male bilješke koje stranica ostavi u mobitelu da vas sljedeći put prepozna.",
+"Kad stranica pita za njih, možete odbiti. Većina stranica svejedno radi."
+],
+"cloud": [
+"Oblak",
+"Cloud, iCloud, Google Drive",
+"Mjesto na računalima neke tvrtke gdje se preko interneta čuvaju vaše slike i papiri.",
+"Ako se mobitel pokvari ili izgubi, ono što je tamo ostaje."
+],
+"backup": [
+"Sigurnosna kopija",
+"Backup",
+"Druga kopija onoga što je na mobitelu, na drugom mjestu.",
+"Napravite je prije promjene mobitela. Ako se pokvari, slike ćete dobiti natrag."
+],
+"cache": [
+"Predmemorija",
+"Cache",
+"Male datoteke koje aplikacija čuva da se brže otvori.",
+"Možete je obrisati kad je mobitel pun. Slike i poruke ostaju."
+],
+"esim": [
+"eSIM",
+"",
+"SIM kartica koja je već u mobitelu. Ništa se ne umeće.",
+"Dobijete je od svog operatera. Zamjenjuje malu karticu."
+],
+"qr": [
+"QR kod",
+"",
+"Kvadrat od malih crnih i bijelih točaka. Kad ga kamera pogleda, otvori se stranica ili plaćanje.",
+"Skenirate ga da platite. Da biste dobili novac, nikad ne trebate skenirati."
+],
+"roaming": [
+"Roaming",
+"",
+"Korištenje vašeg mobitela u drugoj zemlji, preko tamošnjeg operatera.",
+"Može biti skupo. Pitajte operatera za cijenu prije puta."
+],
+"hotspot": [
+"Hotspot",
+"žarišna točka, dijeljenje interneta",
+"Vaš mobitel dijeli svoj internet s drugim mobitelom ili računalom.",
+"Troši vaš internet. Isključite kad završite."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Povezuje mobitel bez žice sa stvarima u blizini, kao što su slušalice ili auto.",
+"Ako se želi povezati nešto što ne poznajete, odbijte."
+],
+"nfc": [
+"NFC",
+"beskontaktno plaćanje",
+"S njim mobitel plaća ili čita karticu kad su sasvim blizu.",
+"Nikad ne prislanjajte bankovnu karticu na mobitel jer vam to kaže netko tko zove."
+],
+"imei": [
+"IMEI",
+"",
+"Dug broj koji ima samo vaš mobitel, kao registracija auta.",
+"Prepišite ga s kutije. Policija i operater traže ga ako vam ukradu mobitel."
+],
+"reset": [
+"Vraćanje na tvorničke postavke",
+"Factory reset",
+"Briše sve s mobitela, kao da je nov. Slike i poruke nestaju.",
+"Nikad to ne radite jer vam kaže netko tko zove. Ako mobitel dajete dalje, prvo spremite slike."
+]
+}

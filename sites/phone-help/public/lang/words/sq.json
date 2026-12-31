@@ -1,0 +1,148 @@
+{
+"also": "Quhet edhe {names}",
+"ask": "çfarë është, çka është, cfare eshte, çfarë do të thotë, kuptimi",
+"mfa": [
+"MFA",
+"2FA, verifikim me dy hapa",
+"Një kontroll i dytë kur hyn në llogari. Pas fjalëkalimit shkruan edhe një kod ose prek Po në telefon.",
+"Ndize për emailin dhe bankën. Kush të vjedh fjalëkalimin, prapë nuk hyn dot."
+],
+"otp": [
+"OTP",
+"kod një herë, kod verifikimi",
+"Një numër që të dërgohet dhe vlen vetëm një herë. Tregon se telefoni është në dorën tënde.",
+"Mos ia thuaj askujt, as atij që thotë se telefonon nga banka."
+],
+"passkey": [
+"Passkey",
+"çelës hyrjeje",
+"Një mënyrë për të hyrë me fytyrë, gisht ose PIN-in e telefonit. Nuk ka fjalëkalim për të mbajtur mend.",
+"Pranoje në telefonin tënd. Mos e prano në një telefon që e përdorin edhe të tjerë."
+],
+"authapp": [
+"Aplikacion vërtetimi",
+"Authenticator",
+"Një aplikacion që tregon një kod të ri çdo gjysmë minute. Atë kod e shkruan kur hyn.",
+"Mos ia lexo kurrë kodin dikujt që të telefonon."
+],
+"captcha": [
+"CAPTCHA",
+"Nuk jam robot",
+"Një provë e vogël, për shembull të prekësh të gjitha fotot me autobus. Tregon se je njeri dhe jo makinë.",
+"Prek vetëm fotot. Nëse faqja kërkon të kopjosh diçka ose një fjalëkalim, mbylle."
+],
+"kyc": [
+"KYC",
+"verifikimi i identitetit",
+"Kontrolli që bën banka për të ditur kush je. Kërkon letërnjoftimin.",
+"Bëje në bankë ose në aplikacionin e vetë bankës. Mesazhi me lidhje që thotë se KYC ka skaduar është mashtrim."
+],
+"phishing": [
+"Phishing",
+"peshkim i të dhënave",
+"Një mesazh i rremë që duket sikur vjen nga banka, posta ose një dyqan. Do fjalëkalimin ose paratë e tua.",
+"Mos e prek lidhjen. Telefono numrin e shtypur në kartën e bankës."
+],
+"malware": [
+"Program i dëmshëm",
+"Malware, virus",
+"Një aplikacion ose skedar i keq që hyn në telefon për të vjedhur ose për të të ndjekur.",
+"Merr aplikacione vetëm nga App Store ose Play Store."
+],
+"spam": [
+"Spam",
+"mesazhe të padëshiruara",
+"Mesazhe, emaile dhe telefonata që nuk i ke kërkuar. Shumë janë reklama, disa janë mashtrime.",
+"Mos u përgjigj. Blloko numrin."
+],
+"apk": [
+"Skedar APK",
+"",
+"Një skedar që vendos një aplikacion në telefonin Android pa Play Store.",
+"Nëse ta dërgon dikush, mos e hap, edhe nëse duket si ftesë dasme ose faturë."
+],
+"vpn": [
+"VPN",
+"",
+"Një aplikacion që e kalon internetin tënd nga një kompani tjetër. Të tjerët nuk shohin çfarë hap, por ajo kompani sheh.",
+"Shumica e njerëzve nuk kanë nevojë. Kujdes me ato falas."
+],
+"browser": [
+"Shfletuesi",
+"Browser",
+"Aplikacioni që hap faqet e internetit. Në iPhone është Safari, në shumicën e telefonave të tjerë Chrome.",
+"Për të hapur një faqe, prek shiritin e adresës dhe shkruaj emrin e saj."
+],
+"cookies": [
+"Cookies",
+"biskota",
+"Shënime të vogla që një faqe i lë në telefon për të të njohur herën tjetër.",
+"Kur faqja pyet, mund të thuash jo. Shumica e faqeve punojnë njësoj."
+],
+"cloud": [
+"Reja",
+"Cloud, iCloud, Google Drive",
+"Vend në kompjuterët e një kompanie ku fotot dhe letrat e tua ruhen me internet.",
+"Nëse telefoni prishet ose humbet, ato që ke vënë atje mbeten."
+],
+"backup": [
+"Kopje rezervë",
+"Backup",
+"Një kopje e dytë e asaj që ke në telefon, në një vend tjetër.",
+"Bëje para se të ndërrosh telefonin. Nëse prishet, i merr fotot prapë."
+],
+"cache": [
+"Cache",
+"memorie e përkohshme",
+"Skedarë të vegjël që një aplikacion i mban për t'u hapur më shpejt.",
+"Mund t'i fshish kur telefoni është plot. Fotot dhe mesazhet mbeten."
+],
+"esim": [
+"eSIM",
+"",
+"Një kartë SIM që është tashmë brenda telefonit. Nuk vendos asgjë.",
+"Ta jep kompania jote e telefonit. Zë vendin e kartës së vogël."
+],
+"qr": [
+"Kod QR",
+"",
+"Një katror me pika të vogla bardhë e zi. Kur e sheh kamera, hapet një faqe ose një pagesë.",
+"E skanon për të paguar. Për të marrë para nuk duhet të skanosh kurrë."
+],
+"roaming": [
+"Roaming",
+"",
+"Përdorimi i telefonit tënd në një vend tjetër, me një kompani telefoni atje.",
+"Mund të kushtojë shumë. Pyet kompaninë për çmimin para se të nisesh."
+],
+"hotspot": [
+"Hotspot",
+"ndarje interneti",
+"Telefoni yt e ndan internetin me një telefon tjetër ose një kompjuter.",
+"Harxhon internetin tënd. Fike kur të mbarosh."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"E lidh telefonin pa tel me gjëra afër, si kufjet ose makina.",
+"Nëse kërkon të lidhet diçka që nuk e njeh, thuaj jo."
+],
+"nfc": [
+"NFC",
+"pagesë pa kontakt",
+"Me të telefoni paguan ose lexon një kartë kur janë shumë afër.",
+"Mos e afro kurrë kartën e bankës te telefoni sepse ta thotë dikush që telefonon."
+],
+"imei": [
+"IMEI",
+"",
+"Një numër i gjatë që e ka vetëm telefoni yt, si targa e makinës.",
+"Shkruaje nga kutia. Policia dhe kompania e kërkojnë nëse të vidhet telefoni."
+],
+"reset": [
+"Rivendosje fabrike",
+"Factory reset",
+"Fshin gjithçka nga telefoni, sikur të ishte i ri. Fotot dhe mesazhet humbin.",
+"Mos e bëj kurrë sepse ta thotë dikush që telefonon. Nëse e jep telefonin, ruaji më parë fotot."
+]
+}

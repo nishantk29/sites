@@ -1,0 +1,148 @@
+{
+"also": "Beste izen bat: {names}",
+"ask": "zer da, zer dira, zer esan nahi du, esanahia",
+"mfa": [
+"MFA",
+"2FA, bi urratseko egiaztapena",
+"Bigarren egiaztapena kontuan sartzean. Pasahitzaren ondoren, kode bat idazten duzu edo telefonoan Bai ukitzen duzu.",
+"Piztu posta elektronikorako eta bankurako. Pasahitza lapurtu dizunak ezin izango du sartu."
+],
+"otp": [
+"OTP",
+"erabilera bakarreko kodea, egiaztapen-kodea",
+"Bidaltzen dizuten zenbaki bat, behin bakarrik balio duena. Telefonoa zure eskuan dagoela erakusten du.",
+"Ez esan inori, ezta bankutik deitzen duela dioenari ere."
+],
+"passkey": [
+"Passkey",
+"sarbide-gakoa",
+"Aurpegiarekin, hatzarekin edo telefonoaren PINarekin sartzeko modua. Ez dago gogoratu beharreko pasahitzik.",
+"Onartu zure telefonoan. Ez onartu beste batzuek ere erabiltzen duten telefono batean."
+],
+"authapp": [
+"Autentifikazio-aplikazioa",
+"Authenticator",
+"Minutu-erdiro kode berri bat erakusten duen aplikazioa. Kode hori idazten duzu sartzeko.",
+"Ez irakurri inoiz kodea deitzen dizunari."
+],
+"captcha": [
+"CAPTCHA",
+"Ez naiz robota",
+"Proba txiki bat, adibidez autobusa duten argazki guztiak ukitzea. Pertsona zarela erakusten du, ez makina.",
+"Ukitu argazkiak bakarrik. Orriak zerbait kopiatzeko edo pasahitza emateko eskatzen badu, itxi."
+],
+"kyc": [
+"KYC",
+"nortasunaren egiaztapena",
+"Bankuak nor zaren jakiteko egiten duen egiaztapena. Nortasun-agiria eskatzen du.",
+"Egin bankuan edo bankuaren beraren aplikazioan. KYC iraungi dela dioen esteka duen mezua iruzurra da."
+],
+"phishing": [
+"Phishing",
+"",
+"Bankuarena, postarena edo denda batena dirudien mezu faltsua. Zure pasahitza edo dirua nahi du.",
+"Ez ukitu esteka. Deitu bankuko txartelean inprimatutako zenbakira."
+],
+"malware": [
+"Malwarea",
+"birusa, malware",
+"Telefonoan lapurtzeko edo zu zelatatzeko sartzen den aplikazio edo fitxategi txarra.",
+"Hartu aplikazioak App Store edo Play Store dendatik bakarrik."
+],
+"spam": [
+"Spama",
+"zabor-posta, spam",
+"Eskatu ez dituzun mezuak, posta eta deiak. Asko iragarkiak dira, eta batzuk iruzurrak.",
+"Ez erantzun. Blokeatu zenbakia."
+],
+"apk": [
+"APK fitxategia",
+"",
+"Android telefono batean aplikazio bat jartzen duen fitxategia, Play Store erabili gabe.",
+"Norbaitek bidaltzen badizu, ez ireki, ezkontza-gonbidapena edo faktura dirudien arren."
+],
+"vpn": [
+"VPN",
+"",
+"Zure interneta beste enpresa batetik pasatzen duen aplikazioa. Besteek ez dute ikusten zer irekitzen duzun, baina enpresa horrek bai.",
+"Jende gehienak ez du behar. Kontuz doakoekin."
+],
+"browser": [
+"Nabigatzailea",
+"browser",
+"Webguneak irekitzen dituen aplikazioa. iPhonean Safari da, eta beste telefono gehienetan Chrome.",
+"Webgune bat irekitzeko, ukitu helbidearen barra eta idatzi izena."
+],
+"cookies": [
+"Cookieak",
+"cookies",
+"Webgune batek telefonoan gordetzen dituen ohar txikiak, hurrengoan zu ezagutzeko.",
+"Orriak galdetzen duenean, ezetz esan dezakezu. Gehienek berdin funtzionatzen dute."
+],
+"cloud": [
+"Hodeia",
+"iCloud, Google Drive, cloud",
+"Enpresa baten ordenagailuetako lekua, zure argazkiak eta paperak internetez gordetzeko.",
+"Telefonoa hondatu edo galtzen bada, han gordetakoa salbu dago."
+],
+"backup": [
+"Segurtasun-kopia",
+"backup",
+"Telefonoan dagoenaren bigarren kopia, beste leku batean gordea.",
+"Egin telefonoz aldatu aurretik. Hondatzen bada, argazkiak berreskuratuko dituzu."
+],
+"cache": [
+"Cachea",
+"cache",
+"Aplikazio batek azkarrago irekitzeko gordetzen dituen fitxategi txikiak.",
+"Telefonoa beteta dagoenean ezaba dezakezu. Argazkiak eta mezuak geratzen dira."
+],
+"esim": [
+"eSIM",
+"",
+"Telefonoaren barruan dagoen SIM txartela. Ez da ezer sartu behar.",
+"Zure telefono-konpainiak ematen dizu. Txartel txikiaren ordez doa."
+],
+"qr": [
+"QR kodea",
+"",
+"Puntu txiki zuri-beltzez egindako karratua. Kamerak begiratzean, orri bat edo ordainketa bat irekitzen da.",
+"Ordaintzeko eskaneatzen da. Dirua jasotzeko ez da inoiz eskaneatu behar."
+],
+"roaming": [
+"Ibiltaritza",
+"roaming",
+"Zure telefonoa beste herrialde batean erabiltzea, hango konpainia baten bidez.",
+"Garestia izan daiteke. Galdetu prezioa konpainiari bidaiatu aurretik."
+],
+"hotspot": [
+"Hotspot",
+"wifi-gunea, interneta partekatu",
+"Zure telefonoak bere interneta partekatzen du beste telefono edo ordenagailu batekin.",
+"Zure interneta gastatzen du. Itzali amaitzean."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Telefonoa kablerik gabe lotzen du gertuko gauzekin, hala nola entzungailuekin edo autoarekin.",
+"Ezagutzen ez duzun zerbaitek konektatu nahi badu, esan ezetz."
+],
+"nfc": [
+"NFC",
+"ukipenik gabeko ordainketa",
+"Telefonoak ordaindu edo txartel bat irakur dezake biak oso gertu daudenean.",
+"Ez hurbildu inoiz bankuko txartela telefonora deitzen duen norbaitek esan dizulako."
+],
+"imei": [
+"IMEI",
+"",
+"Zure telefonoak bakarrik duen zenbaki luzea, auto baten matrikula bezala.",
+"Idatzi kaxatik hartuta. Poliziak eta konpainiak eskatzen dute telefonoa lapurtzen badizute."
+],
+"reset": [
+"Fabrikako egoerara itzultzea",
+"factory reset",
+"Telefonoko guztia ezabatzen du, berria balitz bezala. Argazkiak eta mezuak galtzen dira.",
+"Ez egin inoiz deitzen duen norbaitek esan dizulako. Telefonoa ematen baduzu, gorde lehenago argazkiak."
+]
+}

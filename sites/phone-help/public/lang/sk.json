@@ -1267,6 +1267,8 @@
  "end.open": "Otvoriť AI",
  "end.lost": "Niekto má môj kód alebo peniaze",
  "ask.ready": "Skopírujte toto a prilepte to do aplikácie. Slová si upravte podľa seba.",
+ "words.title": "Čo znamená toto slovo?",
+ "words.count": "Slová: {n}",
  "cuts.title": "Skratky v telefóne",
  "cuts.count": "Skratky: {n}",
  "_phone": {

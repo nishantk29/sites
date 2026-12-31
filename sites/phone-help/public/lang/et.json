@@ -1267,6 +1267,8 @@
  "end.open": "Ava AI-rakendus",
  "end.lost": "Andsin koodi või raha",
  "ask.ready": "Kopeerige see ja kleepige rakendusse. Muutke sõnu, et need teile sobiksid.",
+ "words.title": "Mida see sõna tähendab?",
+ "words.count": "{n} sõna",
  "cuts.title": "Telefoni kiirvõtted",
  "cuts.count": "Kiirvõtteid: {n}",
  "_phone": {

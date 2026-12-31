@@ -1267,6 +1267,8 @@
  "end.open": "Öppna en AI-app",
  "end.lost": "Jag gav ut en kod eller pengar",
  "ask.ready": "Kopiera det här och klistra in det i appen. Ändra orden så att de passar dig.",
+ "words.title": "Vad betyder det här ordet?",
+ "words.count": "{n} ord",
  "cuts.title": "Genvägar i telefonen",
  "cuts.count": "{n} genvägar",
  "_phone": {

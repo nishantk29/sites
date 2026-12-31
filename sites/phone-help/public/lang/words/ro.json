@@ -1,0 +1,148 @@
+{
+"also": "I se mai spune {names}",
+"ask": "ce este, ce e, ce înseamnă, ce inseamna, înseamnă, sensul",
+"mfa": [
+"MFA",
+"2FA, verificare în doi pași",
+"O a doua verificare când intrați în cont. După parolă, mai scrieți un cod sau atingeți Da pe telefon.",
+"Porniți-o pentru e-mail și bancă. Cine vă fură parola tot nu poate intra."
+],
+"otp": [
+"OTP",
+"cod de unică folosință, cod de verificare",
+"Un număr pe care îl primiți și care merge o singură dată. Arată că telefonul e în mâna dumneavoastră.",
+"Nu-l spuneți nimănui, nici cuiva care zice că sună de la bancă."
+],
+"passkey": [
+"Passkey",
+"cheie de acces",
+"Un mod de a intra cu fața, degetul sau PIN-ul telefonului. Nu aveți nicio parolă de ținut minte.",
+"Acceptați pe telefonul dumneavoastră. Refuzați pe un telefon folosit și de alții."
+],
+"authapp": [
+"Aplicație de autentificare",
+"Authenticator",
+"O aplicație care arată un cod nou la fiecare jumătate de minut. Scrieți codul când intrați în cont.",
+"Nu citiți niciodată codul cuiva care vă sună."
+],
+"captcha": [
+"CAPTCHA",
+"Nu sunt robot",
+"Un mic test, de exemplu să atingeți toate pozele cu un autobuz. Arată că sunteți om, nu mașină.",
+"Atingeți doar pozele. Dacă pagina vă cere să copiați ceva sau o parolă, închideți-o."
+],
+"kyc": [
+"KYC",
+"verificarea identității",
+"Verificarea prin care banca află cine sunteți. Vă cere buletinul.",
+"Faceți-o la bancă sau în aplicația băncii. Un mesaj cu link care spune că v-a expirat KYC este o înșelătorie."
+],
+"phishing": [
+"Phishing",
+"",
+"Un mesaj fals care pare de la bancă, de la poștă sau de la un magazin. Vrea parola sau banii dumneavoastră.",
+"Nu atingeți linkul. Sunați la numărul tipărit pe cardul bancar."
+],
+"malware": [
+"Malware",
+"virus",
+"O aplicație sau un fișier rău care intră în telefon ca să fure sau să vă spioneze.",
+"Luați aplicații doar din App Store sau Magazin Play."
+],
+"spam": [
+"Spam",
+"",
+"Mesaje, e-mailuri și apeluri pe care nu le-ați cerut. Multe sunt reclame, unele sunt înșelătorii.",
+"Nu răspundeți. Blocați numărul."
+],
+"apk": [
+"Fișier APK",
+"",
+"Un fișier care pune o aplicație pe un telefon Android fără Magazin Play.",
+"Dacă vi-l trimite cineva, nu-l deschideți, chiar dacă pare o invitație de nuntă sau o factură."
+],
+"vpn": [
+"VPN",
+"",
+"O aplicație care trece internetul dumneavoastră printr-o altă firmă. Alții nu văd ce pagini deschideți, dar firma aceea vede.",
+"Cei mai mulți oameni nu au nevoie. Atenție la cele gratuite."
+],
+"browser": [
+"Browser",
+"navigator",
+"Aplicația care deschide site-uri. Pe iPhone este Safari, pe cele mai multe alte telefoane Chrome.",
+"Ca să deschideți un site, atingeți bara cu adresa și scrieți numele lui."
+],
+"cookies": [
+"Cookie-uri",
+"Cookies",
+"Notițe mici pe care un site le lasă în telefon ca să vă recunoască data viitoare.",
+"Când pagina întreabă, puteți refuza. Cele mai multe pagini merg oricum."
+],
+"cloud": [
+"Cloud",
+"nor, iCloud, Google Drive",
+"Loc pe calculatoarele unei firme, unde pozele și actele dumneavoastră se păstrează prin internet.",
+"Dacă telefonul se strică sau se pierde, ce ați pus acolo rămâne."
+],
+"backup": [
+"Copie de rezervă",
+"Backup",
+"A doua copie a ce aveți în telefon, păstrată în alt loc.",
+"Faceți una înainte să schimbați telefonul. Dacă se strică, vă recuperați pozele."
+],
+"cache": [
+"Cache",
+"memorie cache",
+"Fișiere mici pe care o aplicație le păstrează ca să se deschidă mai repede.",
+"Le puteți șterge când telefonul e plin. Pozele și mesajele rămân."
+],
+"esim": [
+"eSIM",
+"",
+"O cartelă SIM care e deja în telefon. Nu trebuie să puneți nimic.",
+"O primiți de la operatorul dumneavoastră. Ține locul cartelei mici."
+],
+"qr": [
+"Cod QR",
+"",
+"Un pătrat din puncte mici albe și negre. Când camera se uită la el, se deschide o pagină sau o plată.",
+"Îl scanați ca să plătiți. Ca să primiți bani nu trebuie niciodată să scanați."
+],
+"roaming": [
+"Roaming",
+"",
+"Folosirea telefonului în altă țară, printr-un operator de acolo.",
+"Poate costa mult. Întrebați operatorul de preț înainte să plecați."
+],
+"hotspot": [
+"Hotspot",
+"partajarea internetului",
+"Telefonul dumneavoastră își împarte internetul cu alt telefon sau cu un calculator.",
+"Vă consumă internetul. Opriți-l când ați terminat."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Leagă telefonul fără fir de lucruri din apropiere, cum ar fi căștile sau mașina.",
+"Dacă ceva necunoscut cere să se conecteze, refuzați."
+],
+"nfc": [
+"NFC",
+"plată fără contact",
+"Face ca telefonul să plătească sau să citească un card când sunt foarte aproape.",
+"Nu lipiți cardul bancar de telefon pentru că vă spune cineva care sună."
+],
+"imei": [
+"IMEI",
+"",
+"Un număr lung pe care îl are doar telefonul dumneavoastră, ca numărul unei mașini.",
+"Notați-l de pe cutie. Poliția și operatorul îl cer dacă telefonul e furat."
+],
+"reset": [
+"Resetare din fabrică",
+"Factory reset",
+"Șterge tot din telefon, ca și cum ar fi nou. Pozele și mesajele dispar.",
+"Nu o faceți niciodată pentru că vă spune cineva care sună. Dacă dați telefonul altcuiva, salvați întâi pozele."
+]
+}

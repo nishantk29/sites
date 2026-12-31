@@ -1,0 +1,148 @@
+{
+"also": "Dipanggil juga {names}",
+"ask": "apa itu, apa maksud, maksudnya, maksud, erti",
+"mfa": [
+"MFA",
+"2FA, pengesahan dua langkah",
+"Semakan kedua semasa anda log masuk. Selepas kata laluan, anda menaip kod atau menekan Ya pada telefon anda.",
+"Hidupkan untuk e-mel dan bank anda. Pencuri yang tahu kata laluan anda tetap tidak boleh masuk."
+],
+"otp": [
+"OTP",
+"kod sekali guna, kod pengesahan",
+"Nombor yang dihantar kepada anda dan boleh digunakan sekali sahaja. Ia menunjukkan telefon ada di tangan anda.",
+"Jangan beritahu sesiapa, walaupun dia kata dia dari bank."
+],
+"passkey": [
+"Passkey",
+"kunci laluan",
+"Cara log masuk dengan muka, jari atau PIN telefon anda. Tiada kata laluan untuk diingat.",
+"Setuju pada telefon anda sendiri. Tolak pada telefon yang orang lain guna juga."
+],
+"authapp": [
+"Aplikasi pengesah",
+"Authenticator",
+"Aplikasi yang menunjukkan kod baharu setiap setengah minit. Anda menaip kod itu semasa log masuk.",
+"Jangan bacakan kod itu kepada orang yang menelefon anda."
+],
+"captcha": [
+"CAPTCHA",
+"Saya bukan robot",
+"Ujian kecil, seperti menekan semua gambar yang ada bas. Ia menunjukkan anda manusia, bukan mesin.",
+"Tekan gambar sahaja. Jika halaman minta anda menyalin sesuatu atau memberi kata laluan, tutup."
+],
+"kyc": [
+"KYC",
+"pengesahan identiti",
+"Semakan bank untuk tahu siapa anda. Bank meminta kad pengenalan anda.",
+"Buat di bank atau dalam aplikasi bank itu sendiri. Mesej berpautan yang kata KYC anda tamat ialah penipuan."
+],
+"phishing": [
+"Phishing",
+"pancingan data",
+"Mesej palsu yang nampak seperti dari bank, pos atau kedai. Ia mahukan kata laluan atau wang anda.",
+"Jangan tekan pautan itu. Telefon nombor yang tercetak pada kad bank anda."
+],
+"malware": [
+"Malware",
+"virus, perisian hasad",
+"Aplikasi atau fail jahat yang masuk ke telefon untuk mencuri atau mengintip anda.",
+"Ambil aplikasi dari App Store atau Play Store sahaja."
+],
+"spam": [
+"Spam",
+"",
+"Mesej, e-mel dan panggilan yang anda tidak minta. Banyak yang iklan, ada yang penipuan.",
+"Jangan jawab. Sekat nombor itu."
+],
+"apk": [
+"Fail APK",
+"",
+"Fail yang memasang aplikasi pada telefon Android tanpa Play Store.",
+"Jika ada orang menghantarnya, jangan buka, walaupun nampak seperti kad kahwin atau bil."
+],
+"vpn": [
+"VPN",
+"",
+"Aplikasi yang menghantar internet anda melalui syarikat lain. Orang lain tidak nampak halaman yang anda buka, tetapi syarikat itu nampak.",
+"Kebanyakan orang tidak perlukannya. Hati-hati dengan yang percuma."
+],
+"browser": [
+"Pelayar",
+"browser",
+"Aplikasi yang membuka laman web. Pada iPhone namanya Safari, pada kebanyakan telefon lain Chrome.",
+"Untuk membuka laman web, tekan bar alamat dan taip namanya."
+],
+"cookies": [
+"Kuki",
+"cookies",
+"Nota kecil yang disimpan laman web pada telefon anda supaya ia kenal anda lain kali.",
+"Apabila halaman bertanya, anda boleh kata tidak. Kebanyakan halaman masih berfungsi."
+],
+"cloud": [
+"Awan",
+"cloud, iCloud, Google Drive",
+"Ruang pada komputer sebuah syarikat untuk menyimpan gambar dan dokumen anda melalui internet.",
+"Jika telefon rosak atau hilang, apa yang anda simpan di situ masih selamat."
+],
+"backup": [
+"Sandaran",
+"backup",
+"Salinan kedua isi telefon anda, disimpan di tempat lain.",
+"Buat sebelum menukar telefon. Jika telefon rosak, gambar anda boleh dikembalikan."
+],
+"cache": [
+"Cache",
+"",
+"Fail kecil yang disimpan aplikasi supaya ia terbuka lebih cepat.",
+"Anda boleh memadamnya apabila telefon penuh. Gambar dan mesej anda kekal."
+],
+"esim": [
+"eSIM",
+"",
+"Kad SIM yang sudah ada di dalam telefon. Tiada apa yang perlu dimasukkan.",
+"Anda mendapatnya dari syarikat telefon. Ia menggantikan kad kecil itu."
+],
+"qr": [
+"Kod QR",
+"QR code",
+"Petak berisi titik kecil hitam dan putih. Apabila kamera melihatnya, halaman atau bayaran terbuka.",
+"Anda mengimbasnya untuk membayar. Untuk menerima wang, anda tidak perlu mengimbas."
+],
+"roaming": [
+"Perayauan",
+"roaming",
+"Menggunakan telefon anda di negara lain melalui syarikat telefon di sana.",
+"Kosnya boleh jadi mahal. Tanya syarikat telefon anda tentang harga sebelum pergi."
+],
+"hotspot": [
+"Hotspot",
+"tethering",
+"Telefon anda berkongsi internetnya dengan telefon lain atau komputer.",
+"Ia menggunakan internet anda. Matikan apabila selesai."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Ia menyambungkan telefon tanpa wayar kepada benda berdekatan, seperti fon telinga atau kereta.",
+"Jika sesuatu yang anda tidak kenal minta disambung, tolak."
+],
+"nfc": [
+"NFC",
+"bayar tanpa sentuh",
+"Ia membolehkan telefon membayar atau membaca kad apabila kedua-duanya dirapatkan.",
+"Jangan rapatkan kad bank ke telefon kerana disuruh pemanggil."
+],
+"imei": [
+"IMEI",
+"",
+"Nombor panjang milik telefon anda sahaja, seperti nombor plat kereta.",
+"Catat dari kotaknya. Polis dan syarikat telefon memintanya jika telefon dicuri."
+],
+"reset": [
+"Tetapan semula kilang",
+"factory reset",
+"Ia memadam semua isi telefon, seperti telefon baharu. Gambar dan mesej anda hilang.",
+"Jangan sekali-kali buat kerana disuruh pemanggil. Jika telefon hendak diberi, simpan gambar anda dahulu."
+]
+}

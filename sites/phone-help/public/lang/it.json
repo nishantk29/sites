@@ -1781,6 +1781,8 @@
    ]
   }
  },
+  "words.title": "Cosa vuol dire questa parola?",
+  "words.count": "{n} parole",
   "cuts.title": "Scorciatoie del telefono",
   "cuts.count": "{n} modi rapidi"
 }

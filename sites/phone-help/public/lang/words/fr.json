@@ -1,0 +1,148 @@
+{
+"also": "On dit aussi : {names}",
+"ask": "c'est quoi, qu'est-ce que, que veut dire, ça veut dire quoi, signifie, définition",
+"mfa": [
+"MFA",
+"2FA, validation en deux étapes",
+"Une deuxième vérification quand vous vous connectez. Après le mot de passe, vous tapez un code ou vous touchez Oui sur votre téléphone.",
+"Activez-la pour votre e-mail et votre banque. Un voleur qui a votre mot de passe ne pourra pas entrer."
+],
+"otp": [
+"OTP",
+"code à usage unique, code de vérification",
+"Un numéro qu'on vous envoie et qui ne marche qu'une fois. Il prouve que votre téléphone est dans votre main.",
+"Ne le dites à personne, même à quelqu'un qui dit être de votre banque."
+],
+"passkey": [
+"Passkey",
+"clé d'accès, clé d'identification",
+"Une façon de se connecter avec le visage, le doigt ou le code du téléphone. Il n'y a pas de mot de passe à retenir.",
+"Acceptez-la sur votre propre téléphone. Refusez-la sur un téléphone que d'autres utilisent."
+],
+"authapp": [
+"Appli d'authentification",
+"Authenticator",
+"Une appli qui montre un nouveau code toutes les trente secondes. Vous tapez ce code pour vous connecter.",
+"Ne lisez jamais ce code à quelqu'un qui vous appelle."
+],
+"captcha": [
+"CAPTCHA",
+"Je ne suis pas un robot",
+"Un petit test, comme toucher toutes les images avec un bus. Il prouve que vous êtes une personne et pas une machine.",
+"Touchez seulement les images. Si la page demande de copier quelque chose ou un mot de passe, fermez-la."
+],
+"kyc": [
+"KYC",
+"vérification d'identité",
+"La vérification que fait la banque pour savoir qui vous êtes. Elle demande vos papiers d'identité.",
+"Faites-la à la banque ou dans l'appli de la banque. Un message avec un lien qui dit que votre KYC a expiré est une arnaque."
+],
+"phishing": [
+"Phishing",
+"hameçonnage",
+"Un faux message qui semble venir de votre banque, de la poste ou d'un magasin. Il veut votre mot de passe ou votre argent.",
+"Ne touchez pas le lien. Appelez le numéro imprimé sur votre carte bancaire."
+],
+"malware": [
+"Logiciel malveillant",
+"malware, virus",
+"Une mauvaise appli ou un fichier qui entre dans votre téléphone pour vous voler ou vous surveiller.",
+"Prenez vos applis seulement dans l'App Store ou le Play Store."
+],
+"spam": [
+"Spam",
+"indésirable",
+"Des messages, des e-mails et des appels que vous n'avez pas demandés. Beaucoup sont des pubs, certains sont des arnaques.",
+"Ne répondez pas. Bloquez le numéro."
+],
+"apk": [
+"Fichier APK",
+"",
+"Un fichier qui met une appli sur un téléphone Android sans passer par le Play Store.",
+"Si quelqu'un vous en envoie un, ne l'ouvrez pas, même s'il ressemble à un faire-part ou à une facture."
+],
+"vpn": [
+"VPN",
+"",
+"Une appli qui fait passer votre internet par une autre entreprise. Les autres ne voient pas les pages que vous ouvrez, mais cette entreprise les voit.",
+"La plupart des gens n'en ont pas besoin. Méfiez-vous des gratuits."
+],
+"browser": [
+"Navigateur",
+"",
+"L'appli qui ouvre les sites web. Sur un iPhone, c'est Safari. Sur la plupart des autres, c'est Chrome.",
+"Pour ouvrir un site, touchez la barre d'adresse et tapez son nom."
+],
+"cookies": [
+"Cookies",
+"",
+"De petites notes qu'un site garde dans votre téléphone pour vous reconnaître la prochaine fois.",
+"Quand une page vous pose la question, vous pouvez refuser. La plupart des pages marchent quand même."
+],
+"cloud": [
+"Cloud",
+"nuage, iCloud, Google Drive",
+"De la place sur les ordinateurs d'une entreprise, où vos photos et papiers sont gardés par internet.",
+"Si votre téléphone est cassé ou perdu, ce que vous y avez mis est toujours là."
+],
+"backup": [
+"Sauvegarde",
+"backup",
+"Une deuxième copie de ce qu'il y a dans votre téléphone, gardée ailleurs.",
+"Faites-en une avant de changer de téléphone. S'il casse, vous retrouverez vos photos."
+],
+"cache": [
+"Cache",
+"",
+"De petits fichiers qu'une appli garde pour s'ouvrir plus vite.",
+"Vous pouvez le vider quand le téléphone est plein. Vos photos et messages restent."
+],
+"esim": [
+"eSIM",
+"",
+"Une carte SIM qui est déjà dans le téléphone. Il n'y a rien à mettre dedans.",
+"C'est votre opérateur qui vous la donne. Elle remplace la petite carte."
+],
+"qr": [
+"Code QR",
+"QR code",
+"Un carré de petits points noirs et blancs. Quand l'appareil photo le regarde, une page ou un paiement s'ouvre.",
+"On en scanne un pour payer. On n'a jamais besoin d'en scanner un pour recevoir de l'argent."
+],
+"roaming": [
+"Itinérance",
+"roaming",
+"Utiliser votre téléphone dans un autre pays, par un opérateur de là-bas.",
+"Cela peut coûter cher. Demandez le prix à votre opérateur avant de partir."
+],
+"hotspot": [
+"Partage de connexion",
+"hotspot, point d'accès",
+"Votre téléphone partage son internet avec un autre téléphone ou un ordinateur.",
+"Cela consomme votre internet. Coupez-le quand vous avez fini."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Il relie sans fil votre téléphone à des objets proches, comme des écouteurs ou une voiture.",
+"Si quelque chose que vous ne connaissez pas demande à se connecter, dites non."
+],
+"nfc": [
+"NFC",
+"paiement sans contact",
+"Il permet à votre téléphone de payer ou de lire une carte quand les deux sont tout près.",
+"N'approchez jamais votre carte bancaire du téléphone parce que quelqu'un vous le demande par téléphone."
+],
+"imei": [
+"IMEI",
+"",
+"Un long numéro qui n'est qu'à votre téléphone, comme la plaque d'une voiture.",
+"Notez-le depuis la boîte. La police et votre opérateur le demandent si le téléphone est volé."
+],
+"reset": [
+"Réinitialisation",
+"factory reset, retour aux réglages d'usine",
+"Elle efface tout dans le téléphone, comme s'il était neuf. Vos photos et messages sont perdus.",
+"Ne le faites jamais parce que quelqu'un vous le demande par téléphone. Si vous donnez le téléphone, gardez d'abord vos photos."
+]
+}

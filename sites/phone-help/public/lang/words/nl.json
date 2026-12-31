@@ -1,0 +1,148 @@
+{
+"also": "Heet ook {names}",
+"ask": "wat is, wat zijn, wat betekent, betekenis, betekent",
+"mfa": [
+"MFA",
+"2FA, inloggen in twee stappen",
+"Een tweede controle als u inlogt. Na uw wachtwoord typt u nog een code of tikt u op Ja op uw telefoon.",
+"Zet dit aan voor uw e-mail en uw bank. Wie uw wachtwoord steelt, komt er dan nog steeds niet in."
+],
+"otp": [
+"OTP",
+"eenmalige code, verificatiecode",
+"Een nummer dat u krijgt en dat maar één keer werkt. Het laat zien dat u uw telefoon in handen hebt.",
+"Zeg het tegen niemand, ook niet tegen iemand die zegt dat hij van uw bank is."
+],
+"passkey": [
+"Passkey",
+"toegangssleutel",
+"Hiermee logt u in met uw gezicht, uw vinger of de pincode van uw telefoon. U hoeft geen wachtwoord te onthouden.",
+"Zeg ja op uw eigen telefoon. Zeg nee op een telefoon die anderen ook gebruiken."
+],
+"authapp": [
+"Authenticator-app",
+"",
+"Een app die elke halve minuut een nieuwe code laat zien. Die code typt u bij het inloggen.",
+"Lees de code nooit voor aan iemand die u belt."
+],
+"captcha": [
+"CAPTCHA",
+"Ik ben geen robot",
+"Een kleine test, zoals op alle foto's met een bus tikken. Zo laat u zien dat u een mens bent en geen machine.",
+"Tik alleen op de foto's. Vraagt de pagina om iets te kopiëren of om een wachtwoord, sluit hem dan."
+],
+"kyc": [
+"KYC",
+"identiteitscontrole",
+"De controle van de bank om te weten wie u bent. De bank vraagt om uw identiteitsbewijs.",
+"Doe dit bij de bank of in de app van de bank zelf. Een bericht met een link dat uw KYC is verlopen, is oplichting."
+],
+"phishing": [
+"Phishing",
+"",
+"Een nepbericht dat van uw bank, de post of een winkel lijkt te komen. Het wil uw wachtwoord of uw geld.",
+"Tik niet op de link. Bel het nummer dat op uw bankpas staat."
+],
+"malware": [
+"Malware",
+"virus",
+"Een slechte app of een slecht bestand dat op uw telefoon komt om te stelen of u te bespieden.",
+"Haal apps alleen uit de App Store of de Play Store."
+],
+"spam": [
+"Spam",
+"",
+"Berichten, e-mails en telefoontjes waar u niet om vroeg. Veel is reclame, soms is het oplichting.",
+"Antwoord niet. Blokkeer het nummer."
+],
+"apk": [
+"APK-bestand",
+"",
+"Een bestand dat een app op een Android-telefoon zet zonder de Play Store.",
+"Stuurt iemand u zo'n bestand, open het dan niet, ook als het op een trouwkaart of rekening lijkt."
+],
+"vpn": [
+"VPN",
+"",
+"Een app die uw internet via een ander bedrijf laat lopen. Anderen zien niet welke pagina's u opent, maar dat bedrijf wel.",
+"De meeste mensen hebben er geen nodig. Pas op met gratis apps."
+],
+"browser": [
+"Browser",
+"",
+"De app die websites opent. Op een iPhone is dat Safari, op de meeste andere telefoons Chrome.",
+"Tik op de balk met het adres en typ de naam van de website."
+],
+"cookies": [
+"Cookies",
+"",
+"Kleine briefjes die een website op uw telefoon bewaart om u de volgende keer te herkennen.",
+"Vraagt een pagina erom, dan mag u nee zeggen. De meeste pagina's werken dan gewoon."
+],
+"cloud": [
+"Cloud",
+"iCloud, Google Drive",
+"Ruimte op de computers van een bedrijf, waar uw foto's en papieren via internet worden bewaard.",
+"Gaat uw telefoon stuk of raakt u hem kwijt, dan is wat daar staat nog veilig."
+],
+"backup": [
+"Back-up",
+"reservekopie",
+"Een tweede kopie van wat er op uw telefoon staat, op een andere plek.",
+"Maak er een voordat u van telefoon wisselt. Gaat hij stuk, dan krijgt u uw foto's terug."
+],
+"cache": [
+"Cache",
+"",
+"Kleine bestanden die een app bewaart om sneller te openen.",
+"U kunt hem legen als de telefoon vol is. Uw foto's en berichten blijven."
+],
+"esim": [
+"eSIM",
+"",
+"Een simkaart die al in de telefoon zit. U hoeft er niets in te doen.",
+"U krijgt hem van uw telefoonbedrijf. Hij komt in de plaats van het kleine kaartje."
+],
+"qr": [
+"QR-code",
+"",
+"Een vierkant van kleine zwarte en witte puntjes. Kijkt de camera ernaar, dan opent er een pagina of een betaling.",
+"U scant er een om te betalen. Om geld te krijgen hoeft u er nooit een te scannen."
+],
+"roaming": [
+"Roaming",
+"",
+"Uw telefoon gebruiken in een ander land, via een telefoonbedrijf daar.",
+"Dat kan veel kosten. Vraag uw telefoonbedrijf naar de prijs voordat u op reis gaat."
+],
+"hotspot": [
+"Hotspot",
+"tethering",
+"Uw telefoon deelt zijn internet met een andere telefoon of een computer.",
+"Het verbruikt uw internet. Zet hem uit als u klaar bent."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Het verbindt uw telefoon zonder draad met dingen dichtbij, zoals oortjes of een auto.",
+"Wil iets verbinden dat u niet kent, zeg dan nee."
+],
+"nfc": [
+"NFC",
+"contactloos betalen",
+"Hiermee kan uw telefoon betalen of een pas lezen als ze dicht bij elkaar zijn.",
+"Houd uw bankpas nooit tegen uw telefoon omdat een beller dat zegt."
+],
+"imei": [
+"IMEI",
+"",
+"Een lang nummer dat alleen van uw telefoon is, zoals het kenteken van een auto.",
+"Schrijf het over van de doos. De politie en uw telefoonbedrijf vragen erom als de telefoon gestolen is."
+],
+"reset": [
+"Fabrieksinstellingen",
+"factory reset, resetten",
+"Dit wist alles op de telefoon, alsof hij nieuw is. Uw foto's en berichten zijn weg.",
+"Doe het nooit omdat een beller dat zegt. Geeft u de telefoon weg, bewaar dan eerst uw foto's."
+]
+}

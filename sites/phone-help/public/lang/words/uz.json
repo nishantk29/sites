@@ -1,0 +1,148 @@
+{
+"also": "Boshqacha aytganda: {names}",
+"ask": "nima, nima degani, nimani anglatadi, ma’nosi",
+"mfa": [
+"MFA",
+"2FA, ikki bosqichli tekshiruv",
+"Hisobga kirishda ikkinchi tekshiruv. Paroldan keyin yana kod yozasiz yoki telefonda «Ha»ni bosasiz.",
+"Uni pochta va bank uchun yoqing. Parolni o‘g‘irlagan odam baribir kira olmaydi."
+],
+"otp": [
+"OTP",
+"bir martalik kod, tasdiqlash kodi",
+"Sizga yuboriladigan va faqat bir marta ishlaydigan raqam. Telefon qo‘lingizda ekanini ko‘rsatadi.",
+"Hech kimga aytmang, bankdanman desa ham."
+],
+"passkey": [
+"Passkey",
+"kirish kaliti",
+"Yuz, barmoq yoki telefonning PIN kodi bilan kirish usuli. Eslab qoladigan parol yo‘q.",
+"O‘z telefoningizda rozi bo‘ling. Boshqalar ham ishlatadigan telefonda rozi bo‘lmang."
+],
+"authapp": [
+"Authenticator ilovasi",
+"",
+"Har yarim daqiqada yangi kod ko‘rsatadigan ilova. Kirishda shu kodni yozasiz.",
+"Qo‘ng‘iroq qilgan odamga kodni hech qachon o‘qib bermang."
+],
+"captcha": [
+"CAPTCHA",
+"Men robot emasman",
+"Kichik sinov, masalan, avtobus bor rasmlarning hammasini bosish. Mashina emas, odam ekaningizni ko‘rsatadi.",
+"Faqat rasmlarni bosing. Sahifa biror narsani nusxalash yoki parol yozishni so‘rasa, uni yoping."
+],
+"kyc": [
+"KYC",
+"shaxsni tekshirish",
+"Bank kimligingizni shunday tekshiradi. Pasportingizni so‘raydi.",
+"Buni bankda yoki bankning o‘z ilovasida qiling. KYC muddati tugadi degan havolali xabar firibgarlik."
+],
+"phishing": [
+"Fishing",
+"Phishing",
+"Bankdan, pochtadan yoki do‘kondan kelganga o‘xshaydigan soxta xabar. Unga parolingiz yoki pulingiz kerak.",
+"Havolani bosmang. Bank kartangizdagi raqamga qo‘ng‘iroq qiling."
+],
+"malware": [
+"Zararli dastur",
+"Malware, virus",
+"O‘g‘irlash yoki sizni kuzatish uchun telefonga kiradigan yomon ilova yoki fayl.",
+"Ilovalarni faqat App Store yoki Play Market’dan oling."
+],
+"spam": [
+"Spam",
+"",
+"Siz so‘ramagan xabarlar, xatlar va qo‘ng‘iroqlar. Ko‘pi reklama, ba’zilari firibgarlik.",
+"Javob bermang. Raqamni bloklang."
+],
+"apk": [
+"APK fayl",
+"",
+"Android telefonga Play Market’siz ilova o‘rnatadigan fayl.",
+"Kimdir yuborsa, ochmang, to‘y taklifnomasi yoki hisobga o‘xshasa ham."
+],
+"vpn": [
+"VPN",
+"",
+"Internetingizni boshqa kompaniya orqali o‘tkazadigan ilova. Boshqalar nima ochganingizni ko‘rmaydi, lekin o‘sha kompaniya ko‘radi.",
+"Ko‘pchilikka kerak emas. Bepullaridan ehtiyot bo‘ling."
+],
+"browser": [
+"Brauzer",
+"Browser",
+"Saytlarni ochadigan ilova. iPhone’da Safari, boshqa ko‘p telefonlarda Chrome.",
+"Saytni ochish uchun manzil qatorini bosing va nomini yozing."
+],
+"cookies": [
+"Cookie fayllari",
+"kuki",
+"Sayt keyingi safar sizni tanishi uchun telefonda qoldiradigan kichik yozuvlar.",
+"Sahifa so‘raganda rad etsangiz bo‘ladi. Ko‘p sahifalar baribir ishlaydi."
+],
+"cloud": [
+"Bulut",
+"Cloud, iCloud, Google Drive",
+"Kompaniya kompyuterlaridagi joy. Rasmlaringiz va hujjatlaringiz internet orqali o‘sha yerda saqlanadi.",
+"Telefon buzilsa ham, yo‘qolsa ham, u yerga qo‘yganingiz qoladi."
+],
+"backup": [
+"Zaxira nusxa",
+"Backup",
+"Telefondagi narsalarning boshqa joyda saqlangan ikkinchi nusxasi.",
+"Telefonni almashtirishdan oldin qiling. Telefon buzilsa, rasmlarni qaytarib olasiz."
+],
+"cache": [
+"Kesh",
+"Cache",
+"Ilova tezroq ochilish uchun saqlaydigan kichik fayllar.",
+"Telefon to‘lganda o‘chirsangiz bo‘ladi. Rasmlar va xabarlar qoladi."
+],
+"esim": [
+"eSIM",
+"",
+"Telefonning ichida oldindan bor SIM karta. Hech narsa solish kerak emas.",
+"Uni aloqa kompaniyangiz beradi. U kichik kartaning o‘rnini bosadi."
+],
+"qr": [
+"QR kod",
+"",
+"Kichik qora va oq nuqtalardan iborat kvadrat. Kamera qaraganda sahifa yoki to‘lov ochiladi.",
+"Uni to‘lash uchun skanerlaysiz. Pul olish uchun hech qachon skanerlash kerak emas."
+],
+"roaming": [
+"Rouming",
+"Roaming",
+"Telefoningizni boshqa davlatda, u yerdagi aloqa kompaniyasi orqali ishlatish.",
+"Qimmat bo‘lishi mumkin. Safardan oldin narxini aloqa kompaniyangizdan so‘rang."
+],
+"hotspot": [
+"Hotspot",
+"internet ulashish",
+"Telefoningiz internetini boshqa telefon yoki kompyuter bilan bo‘lishadi.",
+"Internetingizni sarflaydi. Tugatgach, o‘chiring."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Telefonni yaqindagi narsalarga simsiz ulaydi, masalan, quloqchin yoki mashinaga.",
+"Notanish narsa ulanmoqchi bo‘lsa, rad eting."
+],
+"nfc": [
+"NFC",
+"kontaktsiz to‘lov",
+"Telefonni qurilmaga yoki kartaga yaqinlashtirganda to‘laydi yoki kartani o‘qiydi.",
+"Qo‘ng‘iroq qilgan odam aytdi deb bank kartasini telefonga tekkizmang."
+],
+"imei": [
+"IMEI",
+"",
+"Mashina raqami kabi, faqat sizning telefoningizga tegishli uzun raqam.",
+"Qutisidan yozib oling. Telefon o‘g‘irlansa, militsiya va aloqa kompaniyasi so‘raydi."
+],
+"reset": [
+"Zavod holatiga qaytarish",
+"Factory reset",
+"Telefondagi hamma narsani o‘chiradi, yangidek bo‘ladi. Rasmlar va xabarlar yo‘qoladi.",
+"Qo‘ng‘iroq qilgan odam aytdi deb hech qachon qilmang. Telefonni birovga bersangiz, avval rasmlarni saqlang."
+]
+}

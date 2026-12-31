@@ -1267,6 +1267,8 @@
  "end.open": "AI 앱 열기",
  "end.lost": "인증번호나 돈을 줬어요",
  "ask.ready": "이것을 복사해서 앱에 붙여 넣으세요. 내게 맞게 말을 바꾸세요.",
+ "words.title": "이 말은 무슨 뜻인가요?",
+ "words.count": "단어 {n}개",
  "cuts.title": "휴대폰 빠른 동작",
  "cuts.count": "빠른 방법 {n}가지",
  "_phone": {

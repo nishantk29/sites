@@ -1,0 +1,148 @@
+{
+"also": "Ook genoem {names}",
+"ask": "wat is, wat beteken, beteken, betekenis",
+"mfa": [
+"MFA",
+"2FA, tweestapverifikasie",
+"’n Tweede kontrole wanneer jy aanmeld. Ná jou wagwoord tik jy ook ’n kode of tik jy Ja op jou foon.",
+"Skakel dit aan vir jou e-pos en jou bank. Iemand wat jou wagwoord steel, kom steeds nie in nie."
+],
+"otp": [
+"OTP",
+"eenmalige kode, verifikasiekode",
+"’n Nommer wat aan jou gestuur word en net een keer werk. Dit wys dat jou foon in jou hand is.",
+"Moet dit vir niemand sê nie, ook nie vir iemand wat sê hy bel van die bank nie."
+],
+"passkey": [
+"Passkey",
+"toegangsleutel",
+"’n Manier om aan te meld met jou gesig, jou vinger of die PIN van jou foon. Daar is geen wagwoord om te onthou nie.",
+"Sê ja op jou eie foon. Sê nee op ’n foon wat ander ook gebruik."
+],
+"authapp": [
+"Authenticator-app",
+"",
+"’n App wat elke halwe minuut ’n nuwe kode wys. Jy tik daardie kode wanneer jy aanmeld.",
+"Moet nooit die kode lees vir iemand wat jou bel nie."
+],
+"captcha": [
+"CAPTCHA",
+"Ek is nie ’n robot nie",
+"’n Klein toets, soos om elke foto met ’n bus te tik. Dit wys dat jy ’n mens is en nie ’n masjien nie.",
+"Tik net die foto’s. As die bladsy vra dat jy iets kopieer of ’n wagwoord gee, maak dit toe."
+],
+"kyc": [
+"KYC",
+"FICA, ken jou kliënt",
+"Die bank se kontrole om te weet wie jy is. Dit vra jou ID.",
+"Doen dit by die bank of in die bank se eie app. ’n Boodskap met ’n skakel wat sê jou KYC het verval, is bedrog."
+],
+"phishing": [
+"Phishing",
+"uitvissing",
+"’n Vals boodskap wat lyk of dit van jou bank, die poskantoor of ’n winkel kom. Dit wil jou wagwoord of jou geld hê.",
+"Moenie die skakel tik nie. Bel die nommer wat op jou bankkaart gedruk is."
+],
+"malware": [
+"Malware",
+"virus",
+"’n Slegte app of lêer wat in jou foon kom om te steel of jou dop te hou.",
+"Kry apps net van die App Store of die Play Store."
+],
+"spam": [
+"Spam",
+"gemorspos",
+"Boodskappe, e-posse en oproepe waarvoor jy nooit gevra het nie. Baie is advertensies en sommige is bedrog.",
+"Moenie antwoord nie. Blokkeer die nommer."
+],
+"apk": [
+"APK-lêer",
+"",
+"’n Lêer wat ’n app op ’n Android-foon sit sonder die Play Store.",
+"As iemand vir jou een stuur, moet dit nie oopmaak nie, al lyk dit soos ’n troukaartjie of ’n rekening."
+],
+"vpn": [
+"VPN",
+"",
+"’n App wat jou internet deur ’n ander maatskappy stuur. Ander sien nie watter bladsye jy oopmaak nie, maar daardie maatskappy sien dit.",
+"Die meeste mense het nie een nodig nie. Wees versigtig vir gratis enes."
+],
+"browser": [
+"Blaaier",
+"Browser",
+"Die app wat webwerwe oopmaak. Op ’n iPhone is dit Safari. Op die meeste ander fone is dit Chrome.",
+"Om ’n webwerf oop te maak, tik die balk met die adres en tik die naam in."
+],
+"cookies": [
+"Koekies",
+"Cookies",
+"Klein notas wat ’n webwerf op jou foon hou sodat dit jou volgende keer ken.",
+"Wanneer ’n bladsy daaroor vra, kan jy nee sê. Die meeste bladsye werk steeds."
+],
+"cloud": [
+"Wolk",
+"Cloud, iCloud, Google Drive",
+"Plek op ’n maatskappy se rekenaars waar jou foto’s en papiere deur die internet gehou word.",
+"As jou foon breek of wegraak, is dit wat jy daar gehou het steeds veilig."
+],
+"backup": [
+"Rugsteun",
+"Backup",
+"’n Tweede kopie van wat op jou foon is, op ’n ander plek.",
+"Maak een voordat jy van foon verander. As die foon breek, kan jy jou foto’s terugkry."
+],
+"cache": [
+"Kas",
+"Cache",
+"Klein lêers wat ’n app hou sodat dit vinniger oopmaak.",
+"Jy kan dit uitvee wanneer die foon vol is. Jou foto’s en boodskappe bly."
+],
+"esim": [
+"eSIM",
+"",
+"’n SIM-kaart wat klaar binne-in die foon is. Jy hoef niks in te sit nie.",
+"Jy kry dit by jou foonmaatskappy. Dit neem die plek van die klein kaartjie."
+],
+"qr": [
+"QR-kode",
+"",
+"’n Vierkant van klein swart en wit kolletjies. Wanneer jou kamera daarna kyk, gaan ’n bladsy of ’n betaling oop.",
+"Jy skandeer een om te betaal. Jy hoef nooit een te skandeer om geld te kry nie."
+],
+"roaming": [
+"Swerf",
+"Roaming",
+"Om jou foon in ’n ander land te gebruik, deur ’n foonmaatskappy daar.",
+"Dit kan baie kos. Vra jou foonmaatskappy vir die prys voordat jy reis."
+],
+"hotspot": [
+"Hotspot",
+"warmkol",
+"Jou foon deel sy internet met ’n ander foon of ’n rekenaar.",
+"Dit gebruik jou data op. Skakel dit af wanneer jy klaar is."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Dit verbind jou foon sonder ’n draad met dinge naby, soos oorfone of ’n motor.",
+"As iets wat jy nie ken nie wil verbind, sê nee."
+],
+"nfc": [
+"NFC",
+"tik om te betaal",
+"Dit laat jou foon betaal of ’n kaart lees wanneer die twee naby mekaar is.",
+"Moet nooit jou bankkaart teen jou foon hou omdat ’n beller so sê nie."
+],
+"imei": [
+"IMEI",
+"",
+"’n Lang nommer wat net jou foon het, soos die nommerplaat van ’n motor.",
+"Skryf dit van die boks af. Die polisie en jou foonmaatskappy vra dit as die foon gesteel word."
+],
+"reset": [
+"Fabriekterugstelling",
+"Factory reset",
+"Dit vee alles van die foon af, asof dit nuut is. Jou foto’s en boodskappe is weg.",
+"Moet dit nooit doen omdat ’n beller so sê nie. As jy die foon weggee, bêre eers jou foto’s."
+]
+}

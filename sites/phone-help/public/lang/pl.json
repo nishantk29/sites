@@ -1267,6 +1267,8 @@
  "end.open": "Otwórz aplikację AI",
  "end.lost": "Ktoś ma mój kod lub pieniądze",
  "ask.ready": "Skopiuj to i wklej w aplikacji. Zmień słowa tak, żeby pasowały do ciebie.",
+ "words.title": "Co znaczy to słowo?",
+ "words.count": "Słowa: {n}",
  "cuts.title": "Skróty w telefonie",
  "cuts.count": "Skróty: {n}",
  "_phone": {

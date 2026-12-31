@@ -1,0 +1,148 @@
+{
+"also": "Disebut juga {names}",
+"ask": "apa itu, apa arti, artinya apa, artinya, arti, maksudnya",
+"mfa": [
+"MFA",
+"2FA, verifikasi dua langkah",
+"Pemeriksaan kedua saat Anda masuk ke akun. Setelah kata sandi, Anda mengetik kode atau mengetuk Ya di HP Anda.",
+"Nyalakan untuk email dan bank Anda. Pencuri yang tahu kata sandi Anda tetap tidak bisa masuk."
+],
+"otp": [
+"OTP",
+"kode sekali pakai, kode verifikasi",
+"Angka yang dikirim kepada Anda dan hanya berlaku sekali. Ini tanda bahwa HP ada di tangan Anda.",
+"Jangan beri tahu siapa pun, termasuk orang yang mengaku dari bank."
+],
+"passkey": [
+"Passkey",
+"kunci sandi",
+"Cara masuk dengan wajah, jari, atau PIN HP Anda. Tidak ada kata sandi yang harus diingat.",
+"Setujui di HP Anda sendiri. Tolak di HP yang dipakai orang lain juga."
+],
+"authapp": [
+"Aplikasi autentikator",
+"Authenticator",
+"Aplikasi yang menampilkan kode baru setiap setengah menit. Kode itu Anda ketik saat masuk.",
+"Jangan bacakan kodenya kepada orang yang menelepon Anda."
+],
+"captcha": [
+"CAPTCHA",
+"Saya bukan robot",
+"Tes kecil, misalnya mengetuk semua foto yang ada busnya. Ini menunjukkan bahwa Anda manusia, bukan mesin.",
+"Ketuk fotonya saja. Kalau halaman meminta Anda menyalin sesuatu atau memberi kata sandi, tutup."
+],
+"kyc": [
+"KYC",
+"verifikasi identitas",
+"Pemeriksaan bank untuk tahu siapa Anda. Bank meminta kartu identitas Anda.",
+"Lakukan di bank atau di aplikasi bank itu sendiri. Pesan berisi tautan yang bilang KYC Anda habis adalah penipuan."
+],
+"phishing": [
+"Phishing",
+"",
+"Pesan palsu yang tampak dari bank, pos, atau toko. Yang dicari kata sandi atau uang Anda.",
+"Jangan ketuk tautannya. Telepon nomor yang tercetak di kartu bank Anda."
+],
+"malware": [
+"Malware",
+"virus",
+"Aplikasi atau berkas jahat yang masuk ke HP untuk mencuri atau mengintai Anda.",
+"Ambil aplikasi hanya dari App Store atau Play Store."
+],
+"spam": [
+"Spam",
+"",
+"Pesan, email, dan telepon yang tidak pernah Anda minta. Banyak yang iklan, sebagian penipuan.",
+"Jangan dijawab. Blokir nomornya."
+],
+"apk": [
+"Berkas APK",
+"file APK",
+"Berkas yang memasang aplikasi di HP Android tanpa lewat Play Store.",
+"Kalau ada yang mengirimnya, jangan dibuka, walau tampak seperti undangan nikah atau tagihan."
+],
+"vpn": [
+"VPN",
+"",
+"Aplikasi yang menyalurkan internet Anda lewat perusahaan lain. Orang lain tidak bisa melihat halaman yang Anda buka, tetapi perusahaan itu bisa.",
+"Kebanyakan orang tidak butuh. Hati-hati dengan yang gratis."
+],
+"browser": [
+"Browser",
+"peramban",
+"Aplikasi yang membuka situs web. Di iPhone namanya Safari, di kebanyakan HP lain Chrome.",
+"Untuk membuka situs, ketuk kotak alamat lalu ketik namanya."
+],
+"cookies": [
+"Cookie",
+"",
+"Catatan kecil yang disimpan situs di HP Anda supaya mengenali Anda lain kali.",
+"Kalau halaman bertanya, Anda boleh menolak. Kebanyakan halaman tetap jalan."
+],
+"cloud": [
+"Cloud",
+"awan, iCloud, Google Drive",
+"Tempat di komputer sebuah perusahaan untuk menyimpan foto dan dokumen Anda lewat internet.",
+"Kalau HP rusak atau hilang, yang Anda simpan di sana tetap aman."
+],
+"backup": [
+"Cadangan",
+"backup",
+"Salinan kedua dari isi HP Anda, disimpan di tempat lain.",
+"Buat sebelum ganti HP. Kalau HP rusak, foto Anda bisa kembali."
+],
+"cache": [
+"Cache",
+"tembolok",
+"Berkas kecil yang disimpan aplikasi supaya lebih cepat terbuka.",
+"Boleh dihapus kalau HP penuh. Foto dan pesan Anda tetap ada."
+],
+"esim": [
+"eSIM",
+"",
+"Kartu SIM yang sudah ada di dalam HP. Tidak ada yang perlu dimasukkan.",
+"Anda mendapatkannya dari operator. Gunanya menggantikan kartu kecil."
+],
+"qr": [
+"Kode QR",
+"QR code",
+"Kotak berisi titik kecil hitam dan putih. Kalau kamera melihatnya, terbuka halaman atau pembayaran.",
+"Dipindai untuk membayar. Untuk menerima uang, Anda tidak pernah perlu memindai."
+],
+"roaming": [
+"Roaming",
+"",
+"Memakai HP di negara lain lewat operator di sana.",
+"Biayanya bisa mahal. Tanyakan harganya ke operator Anda sebelum berangkat."
+],
+"hotspot": [
+"Hotspot",
+"tethering",
+"HP Anda membagi internetnya ke HP lain atau komputer.",
+"Ini menghabiskan kuota Anda. Matikan kalau sudah selesai."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Menyambungkan HP tanpa kabel ke benda di dekatnya, seperti earphone atau mobil.",
+"Kalau ada yang tidak Anda kenal minta tersambung, tolak."
+],
+"nfc": [
+"NFC",
+"bayar dengan tempel",
+"Membuat HP bisa membayar atau membaca kartu kalau keduanya didekatkan.",
+"Jangan tempelkan kartu bank ke HP karena disuruh penelepon."
+],
+"imei": [
+"IMEI",
+"",
+"Nomor panjang milik HP Anda saja, seperti pelat nomor mobil.",
+"Catat dari kotaknya. Polisi dan operator menanyakannya kalau HP dicuri."
+],
+"reset": [
+"Reset pabrik",
+"factory reset",
+"Menghapus semua isi HP, seperti baru lagi. Foto dan pesan Anda hilang.",
+"Jangan pernah lakukan karena disuruh penelepon. Kalau HP mau diberikan, simpan dulu foto Anda."
+]
+}

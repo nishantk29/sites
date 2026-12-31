@@ -1262,6 +1262,8 @@
  "end.open": "Vula i-app ye-AI",
  "end.lost": "Nginikeze ikhodi noma imali",
  "ask.ready": "Kopisha lokhu, bese ukunamathisela ku-app. Shintsha amagama akufanele.",
+ "words.title": "Lisho ukuthini leli gama?",
+ "words.count": "Amagama angu-{n}",
  "cuts.title": "Izindlela ezisheshayo zefoni",
  "cuts.count": "Izindlela ezisheshayo: {n}",
  "_phone": {

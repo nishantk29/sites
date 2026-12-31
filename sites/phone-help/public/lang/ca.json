@@ -1262,6 +1262,8 @@
  "end.open": "Obre una aplicació d'IA",
  "end.lost": "He donat un codi o diners",
  "ask.ready": "Copieu això i enganxeu-ho a l'aplicació. Canvieu les paraules segons el vostre cas.",
+ "words.title": "Què vol dir aquesta paraula?",
+ "words.count": "{n} paraules",
  "cuts.title": "Dreceres del telèfon",
  "cuts.count": "Dreceres: {n}",
  "_phone": {

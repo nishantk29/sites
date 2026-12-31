@@ -1,0 +1,148 @@
+{
+"also": "Si dice anche {names}",
+"ask": "cos'è, che cos'è, cosa sono, cosa vuol dire, cosa significa, significato",
+"mfa": [
+"MFA",
+"2FA, verifica in due passaggi",
+"Un secondo controllo quando entri nel tuo account. Dopo la password scrivi un codice o tocchi Sì sul telefono.",
+"Attivala per la posta e per la banca. Così chi ti ruba la password non riesce a entrare."
+],
+"otp": [
+"OTP",
+"codice usa e getta, codice di verifica",
+"Un numero che ti mandano e che vale una volta sola. Dimostra che il telefono è in mano tua.",
+"Non dirlo a nessuno, nemmeno a chi dice di chiamare dalla banca."
+],
+"passkey": [
+"Passkey",
+"",
+"Un modo per entrare con il viso, il dito o il PIN del telefono. Non c'è una password da ricordare.",
+"Accettala sul tuo telefono. Rifiutala su un telefono che usano anche altri."
+],
+"authapp": [
+"App di autenticazione",
+"Authenticator",
+"Un'app che mostra un codice nuovo ogni mezzo minuto. Scrivi quel codice per entrare.",
+"Non leggere mai il codice a chi ti chiama."
+],
+"captcha": [
+"CAPTCHA",
+"Non sono un robot",
+"Una piccola prova, come toccare tutte le foto con un autobus. Dimostra che sei una persona e non una macchina.",
+"Tocca solo le foto. Se la pagina ti chiede di copiare qualcosa o una password, chiudila."
+],
+"kyc": [
+"KYC",
+"verifica dell'identità",
+"Il controllo che fa la banca per sapere chi sei. Chiede i tuoi documenti.",
+"Fallo in banca o nell'app della banca. Un messaggio con un link che dice che il KYC è scaduto è una truffa."
+],
+"phishing": [
+"Phishing",
+"",
+"Un messaggio falso che sembra della banca, della posta o di un negozio. Vuole la tua password o i tuoi soldi.",
+"Non toccare il link. Chiama il numero stampato sulla tua carta."
+],
+"malware": [
+"Malware",
+"virus",
+"Un'app o un file cattivo che entra nel telefono per rubare o per spiarti.",
+"Prendi le app solo da App Store o Play Store."
+],
+"spam": [
+"Spam",
+"posta indesiderata",
+"Messaggi, email e chiamate che non hai chiesto. Molti sono pubblicità, alcuni sono truffe.",
+"Non rispondere. Blocca il numero."
+],
+"apk": [
+"File APK",
+"",
+"Un file che mette un'app su un telefono Android senza passare dal Play Store.",
+"Se qualcuno te lo manda, non aprirlo, anche se sembra un invito di nozze o una bolletta."
+],
+"vpn": [
+"VPN",
+"",
+"Un'app che fa passare il tuo internet da un'altra azienda. Gli altri non vedono le pagine che apri, ma quell'azienda sì.",
+"Quasi nessuno ne ha bisogno. Attenzione a quelle gratis."
+],
+"browser": [
+"Browser",
+"",
+"L'app che apre i siti. Su iPhone è Safari. Su quasi tutti gli altri è Chrome.",
+"Per aprire un sito, tocca la barra dell'indirizzo e scrivi il suo nome."
+],
+"cookies": [
+"Cookie",
+"",
+"Piccole note che un sito lascia nel tuo telefono per riconoscerti la prossima volta.",
+"Quando una pagina te lo chiede, puoi dire di no. Quasi tutte funzionano lo stesso."
+],
+"cloud": [
+"Cloud",
+"nuvola, iCloud, Google Drive",
+"Spazio sui computer di un'azienda dove le tue foto e i tuoi documenti sono conservati via internet.",
+"Se il telefono si rompe o si perde, quello che hai messo lì è al sicuro."
+],
+"backup": [
+"Backup",
+"copia di sicurezza",
+"Una seconda copia di quello che c'è nel telefono, tenuta in un altro posto.",
+"Fallo prima di cambiare telefono. Se si rompe, puoi riavere le tue foto."
+],
+"cache": [
+"Cache",
+"",
+"Piccoli file che un'app conserva per aprirsi più in fretta.",
+"Puoi svuotarla quando il telefono è pieno. Foto e messaggi restano."
+],
+"esim": [
+"eSIM",
+"",
+"Una SIM che è già dentro il telefono. Non c'è niente da inserire.",
+"Te la dà il tuo operatore. Prende il posto della schedina."
+],
+"qr": [
+"Codice QR",
+"QR code",
+"Un quadrato di puntini bianchi e neri. Quando la fotocamera lo guarda, si apre una pagina o un pagamento.",
+"Si inquadra per pagare. Per ricevere soldi non serve mai."
+],
+"roaming": [
+"Roaming",
+"",
+"Usare il telefono in un altro paese, tramite un operatore di lì.",
+"Può costare molto. Chiedi il prezzo al tuo operatore prima di partire."
+],
+"hotspot": [
+"Hotspot",
+"tethering",
+"Il telefono condivide il suo internet con un altro telefono o un computer.",
+"Consuma il tuo internet. Spegnilo quando hai finito."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Collega senza fili il telefono a cose vicine, come gli auricolari o l'auto.",
+"Se qualcosa che non conosci chiede di collegarsi, di' di no."
+],
+"nfc": [
+"NFC",
+"pagamento senza contatto",
+"Permette al telefono di pagare o di leggere una carta quando sono molto vicini.",
+"Non appoggiare mai la carta della banca al telefono perché te lo dice chi chiama."
+],
+"imei": [
+"IMEI",
+"",
+"Un numero lungo che è solo del tuo telefono, come la targa di un'auto.",
+"Copialo dalla scatola. La polizia e l'operatore lo chiedono se il telefono viene rubato."
+],
+"reset": [
+"Ripristino di fabbrica",
+"factory reset",
+"Cancella tutto dal telefono, come se fosse nuovo. Foto e messaggi spariscono.",
+"Non farlo mai perché te lo dice chi chiama. Se regali il telefono, salva prima le tue foto."
+]
+}

@@ -1777,6 +1777,8 @@
    ]
   }
  },
+  "words.title": "¿Qué significa esta palabra?",
+  "words.count": "{n} palabras",
   "cuts.title": "Atajos del teléfono",
   "cuts.count": "{n} maneras rápidas"
 }
