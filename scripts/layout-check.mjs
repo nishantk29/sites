@@ -165,7 +165,8 @@ function measure({ phone }) {
     if (lines.length < 2) continue;
     // Only a heading may not leave one word behind, and only where pulling one down to it would leave no obvious gap
     // (owner, 2026-12-28 and 31). Where lines stop early is measured by scripts/line-stops.mjs, below.
-    if (heading && lines.at(-1).length === 1 && lines.at(-2).length > 1 && !/[\u3040-\u9fff]/.test(lines.at(-1)[0].word)) {
+    // (A no-break space holds two words in one piece here, so such a piece is not one word.)
+    if (heading && lines.at(-1).length === 1 && lines.at(-2).length > 1 && !/[\u00a0\u3040-\u9fff]/.test(lines.at(-1)[0].word)) {
       const above = lines.at(-2), moved = above.at(-1), width = el.clientWidth;
       const left = Math.max(...above.slice(0, -1).map((w) => w.r)) - Math.min(...above.slice(0, -1).map((w) => w.l));
       if (left >= width * 0.8 && moved.r - moved.l + lines.at(-1)[0].r - lines.at(-1)[0].l + parseFloat(getComputedStyle(el).fontSize) * 0.3 <= width)
