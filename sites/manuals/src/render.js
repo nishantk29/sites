@@ -206,6 +206,23 @@ ${searchElsewhere()}`;
   return { title: 'Manuals: the maker\'s PDF, named properly', description: 'Type a brand or model and download the maker\'s own manual as a PDF with a clear file name.', body, hero };
 }
 
+// Free places to look for fields the library is still thin in. Links only: we read nothing from them.
+const GROUP_LINKS = {
+  cars: [
+    ['Every carmaker\'s own manual page, listed by Carfax', 'https://www.carfax.com/maintenance/owners-manuals-from-every-brand'],
+    ['Century of Manuals, 1900 to 2027', 'https://centuryofmanuals.com/'],
+    ['CarManual.org', 'https://www.carmanual.org/'],
+    ['CarManuals2', 'https://carmanuals2.com/'],
+  ],
+  tools: [
+    ['Stihl, all manuals', 'https://www.stihlusa.com/manuals'],
+    ['Bosch Professional, by part number', 'https://www.bosch-pt.com/manuals'],
+    ['Makita, user manuals', 'https://www.makitauk.com/user-manuals'],
+    ['DeWalt manuals, at Tool Service Net', 'https://toolservicenet.com/'],
+  ],
+};
+const groupLinks = (slug) => GROUP_LINKS[slug] ? `<section class="block" aria-labelledby="t-else"><h2 id="t-else">Also look here</h2><ul class="links">${GROUP_LINKS[slug].map(([n, u]) => `<li><a href="${esc(u)}" rel="noopener noreferrer">${esc(n)} ${ARROW}</a></li>`).join('')}</ul></section>` : '';
+
 export function typePage({ group, kinds = [], entries, brands, count }) {
   const sorted = kinds.filter((k) => k.slug);
   const unsorted = kinds.find((k) => !k.slug);
@@ -219,6 +236,7 @@ export function typePage({ group, kinds = [], entries, brands, count }) {
 </section>
 ${kindRows.length ? `<section class="block" aria-labelledby="t-kinds"><h2 id="t-kinds">What kind?</h2><div class="narrow">${rows(kindRows)}</div></section>` : ''}
 <section class="block" aria-labelledby="t-brands"><h2 id="t-brands">${kindRows.length ? 'Or pick a brand' : 'Brands'}</h2>${brandList(brands)}</section>
+${groupLinks(group.slug)}
 ${!kindRows.length && entries.length ? `<section class="block" aria-labelledby="t-models"><h2 id="t-models">Models with the maker's own PDF</h2>${rows(entries.map(modelRow))}</section>` : ''}`;
   return { title: `${group.name} manuals | ${SITE}`, description: `${group.name} manuals: the maker's own PDFs and scans from the Internet Archive.`, body };
 }
