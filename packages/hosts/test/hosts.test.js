@@ -91,7 +91,7 @@ test('Phone Help sends an old address on to the same page, with what the visitor
     const u = new URL(href); let went = null, shown = null;
     const localStorage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = v; } };
     runInNewContext(script, { localStorage, document: { cookie }, history: { replaceState: (a, b, to) => { shown = to; } },
-      location: { hostname: u.hostname, pathname: u.pathname, search: u.search, hash: u.hash, replace: (to) => { went = to; } }, JSON, RegExp, encodeURIComponent, decodeURIComponent });
+      location: { href, protocol: u.protocol, hostname: u.hostname, pathname: u.pathname, search: u.search, hash: u.hash, replace: (to) => { went = to; } }, JSON, RegExp, encodeURIComponent, decodeURIComponent });
     return { went, shown, kept };
   };
   for (const h of old) {
@@ -103,5 +103,6 @@ test('Phone Help sends an old address on to the same page, with what the visitor
     assert.equal(open(open(`https://${h}/`).went).shown, '/');
   }
   assert.equal(open(`https://${canonical}/#wifi-2`).went, null);
+  assert.equal(open(`http://${canonical}/?lang=hi#wifi-2`).went, `https://${canonical}/?lang=hi#wifi-2`);
   assert.equal(open('http://localhost:8787/').went, null);
 });

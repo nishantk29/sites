@@ -21,6 +21,14 @@
   .lang-sheet[popover] { inset: 0; width: 40rem; height: fit-content; margin: auto; border: 2px solid var(--ink); }
   .lang-sheet ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s5); }
 }
+/* On a phone the list is a screen of its own, held at the top. A keyboard lies over the page without making it smaller, so a sheet standing on
+   the bottom edge puts what was typed for behind it. The title and search box stay put, the rows move, and the last ones can be brought up. */
+@media (max-width: 699px), (max-height: 500px) {
+  .lang-sheet[popover] { inset: 0; width: 100%; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding-block: env(safe-area-inset-top) var(--s1, 0); border: 0; overflow: hidden; }
+  .lang-sheet[popover]:popover-open { display: flex; flex-direction: column; }
+  .lang-sheet :is(.lang-head, .lang-find) { position: static; flex: none; }
+  .lang-sheet[popover] ul { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; align-content: start; padding-block-end: calc(var(--s5) * 12); }
+}
 
 /* Scripts without capitals or slanted forms, and ones that need more room between lines. */
 :lang(zh-Hans) :is(.title p, .prose, .chapter p, em, .tag span), :lang(ar) :is(.title p, .prose, .chapter p, em, .tag span), :lang(hi) :is(.title p, .prose, .chapter p, em, .tag span) { font-style: normal; }
