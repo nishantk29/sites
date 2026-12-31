@@ -42,7 +42,7 @@ main.battle { padding: 0; }
 .theatre .controls__row--small { padding-bottom: var(--s2); }
 .theatre .controls__row:first-child { order: 3; position: sticky; bottom: 0; z-index: 2; flex: none; padding: var(--s2) var(--pad); border-top: 2px solid var(--accent); background: var(--deep); }
 .theatre .controls > * { margin: 0; }
-.controls__row:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s2); }
+.controls__row:first-child { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s3); }
 .controls__row:first-child .nk-btn:not(#play) { min-width: 0; padding-inline: var(--s2); }
 /* One filled button. The other ways to move are words with a line under them, as on the front page. */
 .theatre .nk-btn { border-color: transparent; background: transparent; color: #f6e9d4; border-radius: 999px; box-shadow: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }

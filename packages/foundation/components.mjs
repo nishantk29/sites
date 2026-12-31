@@ -156,12 +156,20 @@ const TEMPLATE = `
 .$psettings .$psettings__choice{justify-content:space-between;border-bottom:$border-w solid color-mix(in srgb,$ink 20%,$bg);border-radius:0;font-weight:$w-regular}
 .$psettings .$psettings__choice[aria-pressed="true"]{font-weight:$w-bold}
 .$psettings__choice[aria-pressed="true"]::after{content:"\\2713"}
+.$psettings > .$psettings__choice{justify-content:flex-start;gap:$s3;padding-inline-start:calc($s5 + $s5);border:0;border-radius:$radius;font-weight:$w-bold}
+.$psettings > [aria-pressed="true"]::after{margin-inline-start:auto}
 .$psettings button:hover{background:$wash}
 .$psettings button:focus-visible{outline:3px solid $ink;outline-offset:-3px}
 .$psettings__label{display:block;padding:$s5 $s3 $s2;font-size:$fs-small;font-weight:$w-bold}
 /* The chosen text size, on top of the device's own: every size here is in rem. */
+/* Simple mode, off until chosen in Settings (owner, 2026-12-26 and 2026-12-30): larger letters and a still background. */
+:root[data-simple]{font-size:118.75%}
+@media (max-height:600px){:root[data-simple]{font-size:103.125%}} /* a very short phone: the first button must stay on its first screen */
 :root[data-text="large"]{font-size:112.5%}
 :root[data-text="largest"]{font-size:125%}
+:root[data-simple][data-text]{font-size:125%}
+:root[data-simple] .bg-scene,:root[data-simple] .bg-scene *{animation:none!important} /* only the background decoration stops: what a game or lesson moves stays */
+:root[data-simple] .$pbtn{white-space:normal}
 /* Bigger text may need two lines in a button rather than run off a narrow phone. */
 :root[data-text] .$pbtn{white-space:normal}
 @supports not selector(:popover-open){.$pnav-btn{display:none}.$pnav{display:flex;margin-left:auto}}

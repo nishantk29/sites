@@ -333,9 +333,13 @@ body:has(.tabbar) main, .line-page { min-height: calc(100svh - var(--bar-h) - va
 .detail-foot { display: grid; gap: var(--s2); margin-top: var(--s4); }
 .detail-foot .note { margin: 0; }
 .map-find { margin: 0; }
-.map-find-row { display: flex; gap: var(--s2); align-items: stretch; }
+.map-find-row { display: flex; gap: var(--s3); align-items: stretch; }
 .map-find-row .map-find { flex: 1 1 auto; min-width: 0; }
 .map-find-row .nk-btn { flex: none; }
+/* Larger letters (simple mode): less padding beside the box, so "Find a station" stays whole on a phone. */
+:root[data-simple] .map-find-row { gap: var(--s1); }
+:root[data-simple] .map-find-row .nk-btn { padding-inline: var(--s1); }
+:root[data-simple] .map-find-row .nk-search__input { padding-inline-end: 0; }
 .map-found { list-style: none; margin: 0; padding: var(--s1) 0; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); }
 .found-row { width: 100%; min-height: var(--control-h); padding: var(--s2) var(--s4); background: transparent; border: 0; text-align: left; font-size: var(--fs-body); font-weight: var(--w-medium); cursor: pointer; }
 .found-row:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent); }
@@ -363,7 +367,7 @@ body:has(.tabbar) main, .line-page { min-height: calc(100svh - var(--bar-h) - va
 /* The search and Sort by nearest stay in view while the list scrolls under them. */
 .browse-top { position: sticky; top: var(--bar-h); z-index: 5; background: var(--bg); display: grid; gap: var(--s2); padding: var(--s2) 0; }
 .browse-order { display: grid; gap: var(--s2); }
-.browse-find { display: flex; gap: var(--s2); align-items: stretch; }
+.browse-find { display: flex; gap: var(--s3); align-items: stretch; }
 .browse-find .nk-search__field { flex: 1 1 auto; min-width: 0; }
 .browse-find .nk-btn { flex: none; }
 @media (max-width: 519px) { .browse-find { flex-wrap: wrap; } .browse-find .nk-btn { flex: 1 1 100%; } }
@@ -434,7 +438,7 @@ body:has(.tabbar) main, .line-page { min-height: calc(100svh - var(--bar-h) - va
 
 /* Trains are drawn on their own canvas; the buttons and the status line stay above it. */
 .mapzoom, .map-live { z-index: 3; }
-.mapzoom { position: absolute; top: var(--s2); right: var(--s2); display: grid; gap: var(--s2); }
+.mapzoom { position: absolute; top: var(--s2); right: var(--s2); display: grid; gap: var(--s3); }
 /* A phone on its side: the map is too short for four buttons in a column, so they pair up. */
 @media (max-height: 500px) {
   .mapzoom { grid-template-columns: repeat(2, auto); }
@@ -551,7 +555,7 @@ body:has(.hero):not(:has(#tab-map[aria-selected="true"])) .nk-top { background: 
 .nk-foot { border: 0; }
 .nk-foot::before { content: ""; display: block; height: clamp(48px, 12vw, 88px); background: url("/art/train.svg") left bottom / auto 100% repeat-x; }
 /* Credits stays on the page's left edge and the sign-off on its right edge (scripts/header-align.e2e.mjs). */
-.nk-foot__in { flex-direction: column; align-items: flex-start; gap: var(--s2); padding: var(--s6) 0; }
+.nk-foot__in { flex-direction: column; align-items: flex-start; gap: var(--s3); padding: var(--s6) 0; }
 .nk-foot .nk-foot__made { order: -1; align-self: flex-end; text-align: right; font: 700 var(--fs-title1)/var(--lh-title1) var(--font-display); }
 @media (min-width: 640px) { .nk-foot__in { flex-direction: row; align-items: baseline; justify-content: space-between; } .nk-foot .nk-foot__made { order: 0; } }
 .nk-foot .nk-foot__credit-link { color: var(--sky-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
