@@ -355,6 +355,10 @@ jobs:
         run: |
           PW_DIR="$RUNNER_TEMP/pw" node scripts/home-buttons.e2e.mjs ${CHECK_APPS//,/ }
           case ",$CHECK_APPS," in ,,|*,games/property-deal,*) for t in new-game moved; do PW_DIR="$RUNNER_TEMP/pw" node "games/property-deal/test/e2e/$t.e2e.mjs"; done;; esac
+      # A finger on Phone Help's globe held the page, and search results lay behind the keyboard, both on a real iPhone.
+      - name: Phone Help scrolls and its results stay above the keyboard
+        if: ${{ contains(format(',{0},', env.CHECK_APPS), ',sites/phone-help,') || env.CHECK_APPS == '' }}
+        run: PW_DIR="$RUNNER_TEMP/pw" node sites/phone-help/test/e2e/touch.e2e.mjs
       # A phone holding an old copy gets the new one whole, never a mix of the two (scripts/cache-stale.e2e.mjs), in Safari's engine.
       - name: An old copy updates by itself, the changed games
         run: |
