@@ -84,6 +84,8 @@ const squash = (model) => String(model).toUpperCase().replace(/[\s.-]/g, '');
 const has = (list, brand) => list.includes(brand);
 export function deviceFor(type, brand, model) {
   const m = squash(model);
+  if (type === 'Power Tool') return 'power-tools';
+  if (type === 'Lawn Mower') return 'lawn-garden';
   if (type === TV) return /^(SLV|SLX|SLO|RDR|MDP|DVP|BDP|DVD|HR|SV|VR|BD|CLD|LD|DV)/.test(m) ? 'video-players' : 'televisions';
   if (type === 'Games consoles') return 'consoles';
   if (type === CAM) return 'cameras';

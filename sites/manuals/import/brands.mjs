@@ -113,6 +113,63 @@ Pottery Barn
 Crate & Barrel|Crate and Barrel
 Southern Enterprises
 Prepac
+Toyota
+Honda
+Ford
+Chevrolet|Chevy
+Nissan
+BMW
+Mercedes-Benz|Mercedes
+Volkswagen|VW
+Hyundai
+Kia
+Mazda
+Subaru
+Jeep
+Dodge
+Chrysler
+Volvo
+Audi
+Lexus
+Acura
+Tesla
+Suzuki
+Kawasaki
+Harley-Davidson|Harley Davidson
+Buick
+Cadillac
+GMC
+Pontiac
+Mitsubishi
+Land Rover
+Porsche
+Fiat
+Peugeot
+Renault
+Infiniti
+Lincoln
+Mercury
+Oldsmobile
+Ducati
+Triumph
+DeWalt
+Makita
+Milwaukee
+Ryobi
+Craftsman
+Husqvarna
+Stihl
+Toro
+John Deere
+Troy-Bilt
+Skil
+Porter-Cable
+Ridgid
+Poulan
+Briggs & Stratton
+Kubota
+Snapper
+Cub Cadet
 `;
 
 export const BRANDS = LIST.trim().split('\n').map((line, priority) => {

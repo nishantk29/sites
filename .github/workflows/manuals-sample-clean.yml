@@ -1,0 +1,19 @@
+# TEMPORARY, read-only: prints a random sample of car and tool titles after cleaning. No database.
+name: Manuals sample cleaned titles
+on:
+  push:
+    branches: [claude/manuals-cars-loader]
+    paths: [sites/manuals/import/sample-run.txt]
+permissions:
+  contents: read
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run: { working-directory: sites/manuals }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node import/sample-clean.mjs

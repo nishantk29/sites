@@ -14,10 +14,35 @@ const TYPES = [
   ['Audio and DJ', /\b(headphones?|speakers?|amplifier|receiver|stereo|radio|cassette|microphone|mixer|turntable|synthesizer|drums?|keyboard amplifier|soundbar|audio|mp3)\b/i],
   ['Games consoles', /\b(playstation|psp|xbox|game|games|console)\b/i],
   ['Health, fitness and watches', /\b(watch|fitness|treadmill|monitor band|scale)\b/i],
+  ['Lawn Mower', /\b(tractor|mower|trimmer|chainsaw|blower|tiller|lawn|garden|hedge|generator)\b/i],
+  ['Power Tool', /\b(drill|saw|sander|grinder|nailer|impact driver|jigsaw|planer|router|power tool|cordless)\b/i],
 ];
 
 // Fields where a good archive already exists: we send people there instead of indexing them.
-const LINKED_OUT = /\b(car|truck|sedan|vehicle|motorcycle|scooter|corvette|cobalt|avensis|camry|civic|drill|saw|mower|trimmer|chainsaw|generator|tiller|tractor|blower|sewing|toy)\b/i;
+// Cars and tools are in the library now (2026-12-31); only sewing and toys still go to outside archives.
+const LINKED_OUT = /\b(sewing|toys?)\b/i;
+
+// Car and motorcycle makers: their titles are a model name and years ("Honda Civic 1996-2000"), not a model number.
+const MAKERS = new Set(['Toyota', 'Honda', 'Ford', 'Chevrolet', 'Nissan', 'BMW', 'Mercedes-Benz', 'Volkswagen', 'Hyundai', 'Kia', 'Mazda', 'Subaru', 'Jeep', 'Dodge', 'Chrysler', 'Volvo', 'Audi', 'Lexus', 'Acura', 'Tesla', 'Suzuki', 'Kawasaki', 'Harley-Davidson', 'Buick', 'Cadillac', 'GMC', 'Pontiac', 'Mitsubishi', 'Land Rover', 'Porsche', 'Fiat', 'Peugeot', 'Renault', 'Infiniti', 'Lincoln', 'Mercury', 'Oldsmobile', 'Ducati', 'Triumph']);
+const MOTORCYCLE = /\b(motorcycle|scooter|cbr|cbf|vfr|crf|xr ?\d+|vstrom|gsx|ninja|ducati|harley|davidson|sportster|dyna)\b/i;
+// Publisher and workshop books are left out; so is anything about an engine or a tractor alone.
+const NOT_VEHICLE_MANUAL = /\b(haynes|chilton|clymer|bentley|workshop|shop manual|training|tractor|engine|catalog(ue)?)\b/i;
+const KIND_WORDS = /\b(factory|service|repair|owner'?s?|users?|operators?|operating|instruction|technical|maintenance|manuals?|guide|handbook|book|supplement|edition|pdf|and|the)\b/gi;
+
+function vehicle(title, brand, kind) {
+  if (NOT_VEHICLE_MANUAL.test(title)) return null;
+  let rest = title;
+  for (const s of SPELLINGS.filter((x) => x.brand === brand)) rest = rest.replace(s.re, '$1');
+  const words = rest.replace(KIND_WORDS, ' ').replace(/[,:;'"’]/g, ' ').split(/\s+/).filter(Boolean);
+  // A name and a year ("RAV4 2006-2012"), short enough to be a name and not a sentence.
+  // The year is what says it is a vehicle: Honda also makes mowers and generators with just a model number.
+  if (!words.length || words.length > 6 || !words.some((w) => /^(19|20)\d\d/.test(w))) return null;
+  // Years go last ('RAV4 2006-2012'), so a search for the name finds it.
+  const isYear = (w) => /^(19|20)\d\d([-–](19|20)?\d\d)?$/.test(w);
+  const model = [...words.filter((w) => !isYear(w)), ...words.filter(isYear)].join(' ').toUpperCase().slice(0, 40);
+  const device = brand.name === 'Harley-Davidson' || brand.name === 'Kawasaki' || brand.name === 'Ducati' || brand.name === 'Triumph' || MOTORCYCLE.test(title) ? 'motorcycles' : 'cars';
+  return { brand: brand.name, priority: brand.priority, model, models: [model], type: 'Vehicle', device, kind };
+}
 
 const KINDS = [
   ['service-manual', /\b(service (manual|notes?|guide)|repair (manual|guide)|workshop manual|tech(nical)? sheet)\b/i],
@@ -69,6 +94,8 @@ export function clean(raw) {
 
   const kind = KINDS.find(([, re]) => re.test(title))?.[0];
   if (!kind) return null;
+
+  if (MAKERS.has(brand.name)) return vehicle(title, brand, kind);
 
   let rest = title;
   for (const s of SPELLINGS.filter((x) => x.brand === brand)) rest = rest.replace(s.re, '$1');

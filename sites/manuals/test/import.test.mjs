@@ -40,7 +40,7 @@ test('a manual that names several models is listed under each', () => {
 });
 
 test('junk and titles we cannot place are dropped', () => {
-  for (const title of ['How To Get The Women You Desire In To Bed', 'How to use', "1950 Chevrolet Cars Owner's Manual (English)", 'kohler_108799-2-A', 'Anche le formiche nel loro piccolo si incazzano'])
+  for (const title of ['How To Get The Women You Desire In To Bed', 'How to use', 'kohler_108799-2-A', 'Anche le formiche nel loro piccolo si incazzano'])
     assert.equal(clean({ title }), null, title);
 });
 
@@ -117,4 +117,19 @@ test('a brand with more than 10,000 items is read in date windows that together 
   const seen = new Set();
   for await (const it of allItems({ name: 'Sony', also: [] }, { fetchFn, from: '2010-01-01', to: '2040-01-01' })) seen.add(it.url);
   assert.equal(seen.size, 20_000);
+});
+
+test('car, motorcycle and tool titles are in the library', async () => {
+  const { clean } = await import('../import/clean.mjs');
+  const c = (title) => clean({ title, subject: [] });
+  assert.deepEqual([c('2006-2012 Toyota Rav4 Service Manual').model, c('2006-2012 Toyota Rav4 Service Manual').type], ['RAV4 2006-2012', 'Vehicle']);
+  assert.equal(c('Honda XR 150 1998 Service manual').device, 'motorcycles');
+  assert.equal(c('Honda HS521 owner\'s manual'), null, 'no year: could be a snowblower');
+  assert.equal(c('Honda Civic 1996-2000 Service Manual').device, 'cars');
+  assert.equal(c('BMW Technical Training Documents'), null, 'no model or year');
+  assert.equal(c('Audi A4 2004-2009 Workshop manuals'), null, 'publisher and workshop books are left out');
+  assert.equal(c('DeWalt DCD771 Drill Instruction Manual').type, 'Power Tool');
+  assert.equal(c('John Deere 2140 Tractor Technical Manual').device, 'lawn-garden');
+  assert.equal(c('Singer 401 sewing machine manual'), null, 'sewing and toys still go elsewhere');
+  assert.equal(c('Pioneer car stereo DEH-P400 owner manual').device, 'car-audio', 'car audio is audio');
 });
