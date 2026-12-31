@@ -9,7 +9,7 @@ export const TILES = {
   battery: 'battery', charge: 'plug bolt', storage: 'full', slow: 'snail', wifi: 'wifi cross', data: 'bars cross', hot: 'phone heat', sleep: 'moon zed', torch: 'torch', ear: 'ear note',
   language: 'speech world', update: 'phone down', block: 'dial stop', lost: 'phone question', link: 'link hook', details: 'card lock', password: 'key', vpn: 'shield world', email: 'mail', ai: 'robot chat', talk: 'mic sound',
   // Subjects
-  cuts: 'swipe', see: 'eye', calls: 'bell', fix: 'crash', net: 'map', apps: 'photo', day: 'torch', wa: 'speech', safe: 'lock', scams: 'mask', mail: 'mail', aiapps: 'robot',
+  cuts: 'swipe', words: 'abc question', see: 'eye', calls: 'bell', fix: 'crash', net: 'map', apps: 'photo', day: 'torch', wa: 'speech', safe: 'lock', scams: 'mask', mail: 'mail', aiapps: 'robot',
 };
 // The second object, the trouble itself, is filled yellow. So are a few that stand alone.
 const YELLOW = ['bell', 'torch', 'lock', 'key', 'battery', 'full', 'crash'];
@@ -28,8 +28,8 @@ const at = (name, x, floor, size, most, yellow = YELLOW.includes(name)) => {
 // middle: for a list with its words beside the picture, not under it.
 export const TALL = 158, WIDE = 200, FLOOR = 162;
 const even = (name, yellow) => { const [l, t, r, b] = reach(name), k = Math.min(TALL / (b - t), WIDE / (r - l)); return at(name, 1, FLOOR, 1e4, Math.max(r - l, b - t) * k, yellow); };
-export function tile(id, middle = false) {
-  const [a, b] = (TILES[id] || MORE[id].tile).split(' ');
+export function tile(id, middle = false, names = TILES[id] || MORE[id].tile) {
+  const [a, b] = names.split(' ');
   const color = b ? false : undefined, one = middle ? at(a, 1, b ? 154 : 162, b ? 100 : 118, b ? 134 : 144, color) : even(a, color);
   const two = b && at(b, one.end - (middle ? 8 : 14), 164, middle ? 54 : 62, middle ? 66 : 76, true);
   return `<svg viewBox="0 ${middle ? Math.round(one.mid - 83) : 0} ${Math.ceil((two || one).end) + 1} 166" aria-hidden="true" focusable="false">${one.svg}${two ? two.svg : ''}</svg>`;
