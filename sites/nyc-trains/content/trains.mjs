@@ -90,7 +90,7 @@ export const GROUPS = [
       { id: 'redbird', name: 'Redbirds', years: '1959 to 2003', builder: 'American Car and Foundry and others', lines: 'Every numbered line and some lettered ones', art: { ft: 51, doors: 3, body: '#a3262a' },
         text: 'Nine look-alike models that got their name from the deep red paint they wore from 1984. There were nearly 2,000 of them.', src: ['birds'] },
       { id: 'r32', name: 'R32 Brightliner', years: '1964 to 2022', builder: 'Budd', lines: 'Many lettered lines', art: ribbed(60, 4, { bright: true }),
-        text: '600 cars with rippled stainless steel sides. They lasted 58 years.', src: ['r32'] },
+        text: '600 cars with rippled stainless steel sides. They lasted 58\u00a0years.', src: ['r32'] },
       { id: 'r42', name: 'R42', years: '1969 to 2020', builder: 'St. Louis Car Company', lines: 'BMT and IND lines', art: steel(60, 4, { stripe: '#1f5fbf', front: '#1f5fbf' }),
         text: 'The first cars delivered with air conditioning in every one. A pair kept by the museum is from the car chase in The French Connection.', src: ['r42'] },
     ],
