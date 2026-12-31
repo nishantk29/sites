@@ -7,6 +7,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { headersFor } from '../../../scripts/static-rules.mjs';
 import worker from '../src/worker.js';
+import * as pages from '../src/render.js';
 
 assert.ok(catalog.length > 0, 'the catalog is empty: add files under data/catalog and run npm run build');
 const entry = catalog[0];
@@ -369,4 +370,11 @@ test('a kind the brand has none of is answered from the stats, without walking t
   await worker.fetch(new Request(`${base}/b/sony?kind=cameras`), { ...env, DB });
   assert.equal(docsQueries.length, 1, 'a kind it has is looked up, bounded');
   assert.equal(docsQueries[0].at(-2), 80);
+});
+
+test('cars and tools group pages list free places to look', () => {
+  const page = (slug) => pages.typePage({ group: { slug, name: slug, drawing: 'x' }, kinds: [], entries: [], brands: [], count: 0 }).body;
+  assert.match(page('cars'), /carfax\.com/);
+  assert.match(page('tools'), /stihlusa\.com/);
+  assert.doesNotMatch(page('phones'), /Also look here/);
 });
