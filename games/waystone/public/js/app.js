@@ -117,7 +117,7 @@ const screens = {
       players: `For ${MIN_PLAYERS} to ${MAX_PLAYERS} players, or you and the computers`,
       primary: resume ? { label: 'Resume game', act: 'resume', note: 'Pick up where you left off.' } : { label: 'Start a game', act: 'setup' },
       secondary: resume ? [{ label: 'New game', act: 'setup' }] : [{ label: 'How to play', href: '/help' }],
-      steps: [{ icon: 'draw', text: 'Pick a stone' }, { icon: 'play', text: 'Lay it on a\u00a0waystone' }, { icon: 'crown', text: 'Heaviest share wins it' }],
+      steps: [{ icon: 'draw', text: 'Pick a stone' }, { icon: 'play', text: 'Lay it on a waystone' }, { icon: 'crown', text: 'Heaviest share wins it' }],
     }), 'text/html').body.firstElementChild);
     main.querySelector('[data-act="setup"]')?.addEventListener('click', () => go('setup'));
     main.querySelector('[data-act="resume"]')?.addEventListener('click', resumeGame);

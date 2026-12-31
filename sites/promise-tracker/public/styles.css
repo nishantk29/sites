@@ -58,7 +58,7 @@ body.rc .rc-tally a { display: flex; align-items: center; justify-content: space
 body.rc .rc-tally a:hover .rc-status { text-decoration: underline; text-underline-offset: 0.2em; }
 
 .rc-kicker { font-size: var(--fs-sub); font-weight: var(--w-label); color: var(--ink-2); margin: 0 0 var(--s3); }
-.rc-h1 { font-family: var(--font-display); font-weight: var(--w-serif); font-size: var(--fs-title1); line-height: var(--lh-title1); letter-spacing: var(--tr-title1); max-width: 18em; text-wrap: balance; }
+.rc-h1 { font-family: var(--font-display); font-weight: var(--w-serif); font-size: var(--fs-title1); line-height: var(--lh-title1); letter-spacing: var(--tr-title1); max-width: 18em; }
 .rc-h1--item { font-size: var(--fs-title2); max-width: 24em; }
 .rc-score { margin: 0; font-size: var(--fs-lead); color: var(--ink-2); }
 .rc-score b { font-family: var(--font-display); font-weight: var(--w-serif); font-size: var(--fs-display); line-height: 1; color: var(--ink); }

@@ -1,5 +1,5 @@
-// Keeps line breaks tidy in the pages' own words: dates and numbers stay with what they belong to, and no paragraph ends on
-// one stray word. node tools/breaks.mjs rewrites the pages; a test runs tidy()
+// Keeps line breaks tidy in the pages' own words: dates and numbers stay with what they belong to. Nothing else is tied:
+// a line breaks only when the next word will not fit (scripts/line-stops.mjs). node tools/breaks.mjs rewrites the pages; a test runs tidy()
 // over them and fails if anything would change.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -23,21 +23,10 @@ export function tie(text) {
     .replace(/ ([×=+]) (\d)/g, `${NB}$1${NB}$2`);
 }
 
-/** Headings balance themselves; this is for running text. Ties a block's last words together, two of them or three when they are short, so none is left alone on a line. */
-export function tail(html) {
-  const m = html.match(/^([\s\S]*[\s>])((?:[^\s<>]+ ){2,}[^\s<>]+)$/);
-  if (!m || /&nbsp;[^ ]*$/.test(m[2])) return html; // too short, or tied already
-  const words = m[2].split(' '), last = words.pop(), before = words.pop();
-  if (before.length + last.length > 15) return html; // long enough to stand on a line without looking lost
-  const third = (before + last).length < 9 && words.length > 1 ? words.pop() : null;
-  return `${m[1]}${words.join(' ')} ${third ? `${third}${NB}` : ''}${before}${NB}${last}`;
-}
-
 export function tidy(page) {
   const from = page.indexOf('<main'), to = page.indexOf('</main>');
   let main = page.slice(from, to);
   main = main.replace(/>([^<]+)</g, (_, t) => `>${tie(t)}<`);
-  main = main.replace(/(<(p|li|figcaption)\b[^>]*>)([^\n]*?)(<\/\2>)/g, (all, open, tag, inner, close) => (/<(p|li|ul|ol|div|h\d)\b/.test(inner) ? all : `${open}${tail(inner)}${close}`));
   return page.slice(0, from) + main + page.slice(to);
 }
 

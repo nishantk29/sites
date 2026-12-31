@@ -54,21 +54,13 @@ const REACHES = [
   ['washington', 'More plans that need Washington too', 'Congress or a federal agency has a part in these.'],
 ];
 
-// Line breaks. A date, an amount or a place name is never split, the last two short words of a heading, paragraph or
-// link stay together, and a source number stays on the line of the word it follows. Scripts and tags are left as they are.
+// Line breaks. Lines fill as they will. The only ties are a month with its day, an amount with its unit, and a source
+// number, which stays on the line of the word it follows. Scripts and tags are left as they are.
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
-const ENDS = /^(<\/(p|li|a|h[1-4])>|<span class="up-cite">)/;
-const whole = (html) => html.split(/(<script[\s\S]*?<\/script>|<[^>]*>)/).map((part, i, all) => {
-  if (i % 2) return part;
-  let text = part
-    .replace(new RegExp(`(${MONTHS}) (\\d{1,2})(, )?(?=\\d{4})`, 'g'), (m, month, day, comma) => `${month}\u00a0${day}${comma ? ',\u00a0' : ''}`)
-    .replace(new RegExp(`(${MONTHS}) (\\d{1,4})\\b`, 'g'), '$1\u00a0$2')
-    .replace(/(\$[\d.,]+) (million|billion)/g, '$1\u00a0$2')
-    .replace(/City Hall/g, 'City\u00a0Hall')
-    .replace(/New York/g, 'New\u00a0York');
-  if (ENDS.test(all[i + 1] ?? '')) text = text.replace(/([^ \n]+) ([^ \n]+)$/, (m, a, b) => (a.length + b.length < 20 ? `${a}\u00a0${b}` : m));
-  return text;
-}).join('').replace(/([^\s<>]+)(<span class="up-cite">(?:<a [^>]*>[^<]*<\/a> ?)*<\/span>)/g, '<span class="up-tie">$1$2</span>');
+const whole = (html) => html.split(/(<script[\s\S]*?<\/script>|<[^>]*>)/).map((part, i) => (i % 2 ? part : part
+  .replace(new RegExp(`(${MONTHS}) (\\d{1,2})\\b`, 'g'), '$1\u00a0$2')
+  .replace(/(\$[\d.,]+) (million|billion)/g, '$1\u00a0$2')))
+  .join('').replace(/([^\s<>]+)(<span class="up-cite">(?:<a [^>]*>[^<]*<\/a> ?)*<\/span>)/g, '<span class="up-tie">$1$2</span>');
 
 // The site's own menu: the same four places on every page, with the one you are in marked.
 const MENU = [['/#government', 'Who runs it'], ['/government/budget/', 'Money'], ['/government/laws-and-rules/', 'Laws'], ['/#promises', 'Promises']];
@@ -152,7 +144,7 @@ function agree(route, h, more = () => '') {
 
 const tally = (route) => {
   const yes = route.filter((r) => r.yes === true).length;
-  return yes < route.length ? `${yes}\u00a0of\u00a0${route.length} ${yes === 1 ? 'has' : 'have'} said yes` : `All ${route.length} have said yes`;
+  return yes < route.length ? `${yes} of ${route.length} ${yes === 1 ? 'has' : 'have'} said yes` : `All ${route.length} have said yes`;
 };
 
 /** One plan's answer on the front page. */

@@ -1,0 +1,8 @@
+{
+  "rule": "Nothing typed, found or sent hides behind a phone's keyboard, and a drawing never stops a page scrolling up and down",
+  "source": "owner ask 2026-12-31",
+  "scope": "all",
+  "check": "scripts/lines-check.mjs",
+  "status": "enforced",
+  "note": ""
+}

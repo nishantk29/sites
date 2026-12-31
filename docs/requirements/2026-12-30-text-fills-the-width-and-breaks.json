@@ -1,8 +1,8 @@
 {
-  "rule": "Text fills the width and breaks only when the next word will not fit; no text-wrap pretty or balance outside page titles, and a last word never stands alone",
-  "source": "owner ask 2026-12-28",
+  "rule": "A line ends only when the next word will not fit, on every page of every app; no words are tied but a number and what it counts, and a last word may stand alone (a heading may pull one word down only if the line above stays 4/5 full)",
+  "source": "owner ask 2026-12-28 and 2026-12-31",
   "scope": "all",
-  "check": "scripts/layout-check.mjs",
+  "check": "scripts/lines-check.mjs",
   "status": "enforced",
   "note": ""
 }

@@ -402,8 +402,8 @@
   border:var(--f-border) solid var(--f-ink);border-radius:var(--f-r-inset);
   margin:0 var(--f-shadow-x) var(--f-shadow-x) 0;background:var(--f-accent);color:var(--f-on-accent)}
 .f-home__mascot{width:5rem;height:5rem;margin-bottom:var(--f-s1)}
-.f-home__title{text-wrap:balance;margin:0;font:900 var(--f-fs-display)/1 var(--f-display-font);letter-spacing:-.035em;overflow-wrap:break-word;hyphens:none;text-wrap:balance}
-.f-std .f-home__title{text-wrap:balance;line-height:1}
+.f-home__title{margin:0;font:900 var(--f-fs-display)/1 var(--f-display-font);letter-spacing:-.035em;overflow-wrap:break-word;hyphens:none}
+.f-std .f-home__title{line-height:1}
 .f-home__tagline{margin:0;max-width:52ch;font-size:var(--f-fs-md);font-weight:700;line-height:1.4;}
 .f-home__players{margin:0;font-size:var(--f-fs-sm);font-weight:700;line-height:1.4}
 .f-home__panel{display:grid;gap:var(--f-card-gap);align-content:start;min-width:0}

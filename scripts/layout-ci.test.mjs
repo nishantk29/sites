@@ -32,6 +32,7 @@ test('each known list belongs to an app that exists and is not empty', () => {
 test('CI runs the layout check and the merge waits for it', () => {
   const ci = readFileSync(join(ROOT, '.github/workflows/ci.yml'), 'utf8');
   assert.match(ci, /node scripts\/layout-ci\.mjs/);
+  assert.match(ci, /node scripts\/lines-check\.mjs/);
   assert.match(ci, /needs: \[plan, quick, checks, rendered, layout, /);
 });
 
@@ -40,6 +41,7 @@ test('after a release the same check opens each live front page once, on an iPho
   assert.deepEqual(liveArgs('x.example'), ['--engines', 'webkit', '--sizes', 'phone', 'https://x.example/']);
   const deploy = readFileSync(join(ROOT, '.github/workflows/deploy-on-merge.yml'), 'utf8');
   assert.match(deploy, /layout-ci\.mjs --live/);
+  assert.match(deploy, /lines-check\.mjs --live/);
 });
 
 test('a resting Manuals library is not counted as a fault, any other answer is', () => {
@@ -51,4 +53,12 @@ test('a resting Manuals library is not counted as a fault, any other answer is',
 test('every app with an Arabic translation has an Arabic page in the layout check', () => {
   for (const app of Object.keys(RTL)) assert.ok(pagesFor(app).some((p) => /\/ar(\/|$)|lang=ar/.test(p)), app);
   assert.deepEqual(pagesFor('games/hub', {}), ['/', '/help', '/ar/']);
+});
+
+test('no stylesheet asks for balanced or pretty lines: they stop before the edge', () => {
+  const sheets = ['packages/game-kit/family.css', 'packages/foundation', 'packages/nk-design-system/css/chrome.css'];
+  const walk = (p) => (p.endsWith('.css') || p.endsWith('.mjs') ? [p] : readdirSync(join(ROOT, p), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? (/^(node_modules|ds|dist|vendor)$/.test(e.name) ? [] : walk(`${p}/${e.name}`)) : e.name.endsWith('.css') ? [`${p}/${e.name}`] : [])));
+  for (const f of [...sheets, ...['sites', 'games'].flatMap((d) => readdirSync(join(ROOT, d)).filter((n) => existsSync(join(ROOT, d, n, 'public'))).map((n) => `${d}/${n}/public`))].flatMap(walk)) {
+    assert.doesNotMatch(readFileSync(join(ROOT, f), 'utf8'), /text-wrap(-style)?\s*:\s*(balance|pretty)\s*[;}]/, f);
+  }
 });

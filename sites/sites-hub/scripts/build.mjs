@@ -56,8 +56,8 @@ const fact = (s) => {
   try { const f = FACTS[s.host]?.(); if (f && !/NaN|undefined|Invalid/.test(f)) return f; } catch { /* fall through to the static line */ }
   return s.fact || '';
 };
-// Words that belong together stay on one line: a no-break space holds them. The translations read it as a plain space.
-const glue = (t) => t.replace(/\b(New York City|New York|New Jersey|Long Island|Premier League|United States|Pacific Ocean|Mafia Night|AI apps|one phone|One broken wrist|The answer is|Every result|\d+ BC|(?:in|since) \d{4}|\d+ (?:games|plans|parts|battles|stations))\b/g, (m) => m.replaceAll(' ', '\u00a0'));
+// A number stays on one line with what it counts, and nothing else is tied (scripts/line-stops.mjs): a no-break space holds them. The translations read it as a plain space.
+const glue = (t) => t.replace(/\b(\d+ BC|(?:in|since) \d{4}|\d+ (?:games|plans|parts|battles|stations))\b/g, (m) => m.replaceAll(' ', '\u00a0'));
 const names = sites.map((s) => s.name);
 const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names.join('');
 
@@ -177,7 +177,7 @@ const link = (name, href) => href ? `<a href="${esc(href)}">${esc(name)}</a>` : 
 const creditItem = (a) => {
   const slug = a.app.slice('sites/'.length);
   const inspired = a.inspiredBy.map((i) => `<li>${link(i.name, i.url)}${i.by ? `, ${esc(i.by)}` : ''}</li>`).join('');
-  const reused = a.reusedCode.map((r) => `<li>${link(r.name, r.url)},&nbsp;${esc(r.licence)}</li>`).join('');
+  const reused = a.reusedCode.map((r) => `<li>${link(r.name, r.url)}, ${esc(r.licence)}</li>`).join('');
   const group = (head, items) => (items ? `<div class="credit__group"><h3>${head}</h3><ul>${items}</ul></div>` : '');
   return `<section class="nk-textpage__section credit" id="${slug}" aria-labelledby="${slug}-title">
   <h2 id="${slug}-title">${esc(a.title)}</h2>

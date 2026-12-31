@@ -40,6 +40,8 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Type, games: each game has one title face of its own, self-hosted and set with `--f-display-font`, and everything else is Rubik (Nishant, 2026-12-25). The shared footer's "Made by hatethespurs" sign-off stays in Instrument Serif. Don't add a third face.
 - Type and colour, sites: each site may have its own faces and palette (Nishant, 2026-12-21; `scripts/design-scope.json` lists what applies to games only). Ship the font files with the site; never load them from Google. Contrast, light and dark, and tap sizes still apply.
 - Every control inherits the page font.
+- Lines fill the width and end only when the next word will not fit (owner, 2026-12-31). Never tie words with a no-break space or a nowrap span, and never use `text-wrap: balance` or `pretty`. The only ties: a number and what it counts, a month and its day. A last word may stand alone. `scripts/lines-check.mjs` opens every page of every changed app and fails the merge; there is no list of known faults.
+- A text box and the button that sends it stay above a phone's keyboard, and nothing but a map or a game's own playing field may stop a swipe scrolling the page. The same check covers both.
 - No gradients on content, no pill badges, no emoji as UI, no equal card grids for stats.
 - One standout moment per page (one animated hero or one interactive background), not several.
 - Motion is short, uses one ease, and turns off under reduced motion.

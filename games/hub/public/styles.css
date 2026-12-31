@@ -45,7 +45,7 @@ button:disabled{opacity:.5;cursor:default}
 /* the pieces can be pushed: their canvas covers the stage from edge to edge, and up and down still scrolls the page */
 .stage{position:relative;margin-inline:calc(-1 * var(--f-margin));padding-inline:var(--f-margin)}
 .stage-live{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.top h1{font-weight:800;font-size:var(--f-fs-h1);line-height:1.05;letter-spacing:-.03em;text-wrap:balance;margin-top:var(--f-s2)}
+.top h1{font-weight:800;font-size:var(--f-fs-h1);line-height:1.05;letter-spacing:-.03em;margin-top:var(--f-s2)}
 @media (min-width:48rem){
   .top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:var(--f-s6);grid-template-rows:1fr auto auto auto 1fr;padding:var(--f-s6) var(--f-margin)}
   .top>*{grid-column:1}
