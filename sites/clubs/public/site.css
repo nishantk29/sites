@@ -116,13 +116,14 @@ th, td { text-align: left; vertical-align: baseline; padding: var(--s2) var(--s3
 .run__grid i.d { background: #fff; }
 .run figcaption { font-size: var(--nk-fs-small); }
 
-.hero__map { background: var(--stone); padding: var(--s4) var(--margin); }
+.hero__map { background: var(--stone); padding: var(--s4) var(--margin); overflow: hidden; }
 @media (min-width: 60rem) {
   .hero--map { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
   .hero--map .hero__say { width: auto; margin: 0; align-content: center; padding: var(--s6) var(--s6) var(--s6) max(var(--margin), calc((200% - var(--maxw)) / 2)); }
   .hero--map .hero__map { display: grid; align-items: center; }
 }
-.map { display: block; width: min(100%, 36rem); height: auto; margin-inline: auto; }
+/* The river is drawn wider than the map: it shows as far as the edges of its panel. */
+.map { display: block; width: min(100%, 36rem); height: auto; margin-inline: auto; overflow: visible; }
 .m-river { fill: none; stroke: #2f6f9f; stroke-width: 16; stroke-linecap: round; }
 .m-move, .m-head { fill: none; stroke: #b3111f; stroke-width: 7; stroke-linecap: round; }
 .m-near { stroke: #1d1416; stroke-width: 3; stroke-dasharray: 8 8; }

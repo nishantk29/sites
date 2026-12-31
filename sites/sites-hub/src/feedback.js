@@ -7,6 +7,8 @@ import words from './feedback-words.json' with { type: 'json' };
 export const MAX = 1000; // characters in one note
 export const DAILY = 200; // notes a day from everyone together, so a flood can't fill the database
 const HOME = 'https://sites.hatethespurs.com/';
+// A site with a domain of its own keeps the name its notes always had.
+const OWN = { 'phonehelpforall.com': 'phonehelp', 'www.phonehelpforall.com': 'phonehelp' };
 export const RTL = ['ar', 'fa', 'he', 'ur'];
 // Other tags a device or a link may use for a language kept here under one code.
 const ALSO = [[/^zh-(hant|tw|hk|mo)\b/i, 'zh-Hant'], [/^zh\b/i, 'zh-Hans'], [/^n[bn]\b/i, 'no'], [/^iw\b/i, 'he'], [/^tl\b/i, 'fil'], [/^in\b/i, 'id']];
@@ -17,8 +19,8 @@ const THEME_HASH = "'sha256-1jhPb4CokfQCkbqak8d5wgiO55VSa7gSCKZPEXYaRS4='";
 export function ours(value) {
   try {
     const u = new URL(value);
-    if (u.protocol !== 'https:' || !/(^|\.)hatethespurs\.com$/.test(u.hostname)) return null;
-    return { site: u.hostname.split('.')[0], page: u.pathname.slice(0, 200), url: `${u.origin}${u.pathname.slice(0, 200)}` };
+    if (u.protocol !== 'https:' || !(OWN[u.hostname] || /(^|\.)hatethespurs\.com$/.test(u.hostname))) return null;
+    return { site: OWN[u.hostname] || u.hostname.split('.')[0], page: u.pathname.slice(0, 200), url: `${u.origin}${u.pathname.slice(0, 200)}` };
   } catch {
     return null;
   }
