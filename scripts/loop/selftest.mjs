@@ -13,9 +13,9 @@ const page = (faults) => `<!doctype html><meta name="viewport" content="width=de
 <style>button{display:block;height:48px;width:200px;margin:8px}input{height:48px;margin:8px}#cover{position:fixed;left:0;top:0;width:100%;height:70px}
 ${faults ? 'main{touch-action:none}' : ''}</style>
 <main><button id="ok">Works</button><button id="dead">Nothing</button>${faults ? '<div id="cover"></div>' : ''}
-<input type="search" id="q" style="margin-top:${faults ? 420 : 20}px"><p id="found"></p><div style="height:1200px"></div></main>
+<input type="search" id="q"><ul id="found" style="margin-top:${faults ? 420 : 4}px"></ul><div style="height:1200px"></div></main>
 <script>ok.onclick=()=>ok.insertAdjacentHTML('afterend','<p class="more">Done</p>');
-q.oninput=()=>found.textContent=q.value;
+q.oninput=()=>found.innerHTML='<li>'+q.value+'</li>';
 ${faults ? '' : "dead.onclick=()=>dead.insertAdjacentHTML('afterend','<p class=\"other\">Done</p>');"}</script>`;
 
 const server = http.createServer((req, res) => { res.setHeader('content-type', 'text/html'); res.end(page(req.url.startsWith('/faulty'))); });
