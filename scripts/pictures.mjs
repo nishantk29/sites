@@ -21,6 +21,7 @@ const KEYBOARD = 300;
 // The same day and the same dice every time, so that only the change makes two pictures differ.
 function steady() {
   let n = 1;
+  window.__dice = () => { n = 1; }; // thrown again before each tap, however many times the page has thrown them by then
   Math.random = () => (n = (n * 16807) % 2147483647) / 2147483647;
   crypto.getRandomValues = (a) => { for (let i = 0; i < a.length; i++) a[i] = Math.floor(Math.random() * 2 ** 32); return a; };
   crypto.randomUUID = () => '00000000-0000-4000-8000-000000000000';
@@ -47,6 +48,7 @@ async function shoot(browser, base, type) {
     for (const step of type.steps || []) {
       const at = step.button ? page.getByRole('button', { name: step.button, exact: true }) : page.locator(step.click || step.type);
       if (!(await at.first().isVisible().catch(() => false))) return null; // this app has no such screen
+      await page.evaluate(() => window.__dice());
       if (step.type) await at.first().fill(step.text); else await at.first().click();
       await page.waitForTimeout(500);
     }
