@@ -18,7 +18,12 @@
   // The daily stop and the list of cleaned questions (src/asked.js, db/schema.sql).
   "d1_databases": [{ "binding": "DB", "database_name": "phone-help-questions", "database_id": "45d46b15-813a-46b4-a00d-ef06cfba56d8" }],
   "ratelimits": [{ "name": "ASKS", "namespace_id": "4801", "simple": { "limit": 30, "period": 60 } }],
-  "routes": [{ "pattern": "phonehelp.hatethespurs.com", "custom_domain": true }],
+  // The site's own domain opens beside the first address. Once it is checked live, it becomes the main one and the others lead to it.
+  "routes": [
+    { "pattern": "phonehelp.hatethespurs.com", "custom_domain": true },
+    { "pattern": "phonehelpforall.com", "custom_domain": true },
+    { "pattern": "www.phonehelpforall.com", "custom_domain": true }
+  ],
   "workers_dev": false,
   "preview_urls": false,
   "observability": { "enabled": true }
