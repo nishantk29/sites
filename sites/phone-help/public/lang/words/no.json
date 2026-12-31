@@ -1,0 +1,148 @@
+{
+"also": "Kalles også {names}",
+"ask": "hva er, hva betyr, betyr, betydning",
+"mfa": [
+"MFA",
+"2FA, totrinnsbekreftelse",
+"En ekstra sjekk når du logger inn. Etter passordet skriver du også en kode eller trykker på Ja på telefonen.",
+"Slå det på for e-posten og banken din. Den som stjeler passordet, kommer likevel ikke inn."
+],
+"otp": [
+"OTP",
+"engangskode, bekreftelseskode",
+"Et tall som sendes til deg og bare virker én gang. Det viser at du har telefonen i hånden.",
+"Si det aldri til noen, heller ikke til noen som sier de ringer fra banken."
+],
+"passkey": [
+"Passkey",
+"tilgangsnøkkel, passnøkkel",
+"En måte å logge inn på med ansiktet, fingeren eller PIN-koden på telefonen. Du har ikke noe passord å huske.",
+"Si ja på din egen telefon. Si nei på en telefon andre også bruker."
+],
+"authapp": [
+"Autentiseringsapp",
+"Authenticator",
+"En app som viser en ny kode hvert halve minutt. Du skriver koden når du logger inn.",
+"Les aldri opp koden for noen som ringer deg."
+],
+"captcha": [
+"CAPTCHA",
+"Jeg er ikke en robot",
+"En liten prøve, for eksempel å trykke på alle bilder med en buss. Den viser at du er et menneske og ikke en maskin.",
+"Trykk bare på bildene. Ber siden deg om å kopiere noe eller gi et passord, så lukk den."
+],
+"kyc": [
+"KYC",
+"kjenn din kunde",
+"Bankens sjekk av hvem du er. Den ber om legitimasjon.",
+"Gjør det i banken eller i bankens egen app. En melding med en lenke om at KYC-en din har gått ut, er svindel."
+],
+"phishing": [
+"Phishing",
+"nettfiske",
+"En falsk melding som ser ut som den er fra banken, posten eller en butikk. Den vil ha passordet eller pengene dine.",
+"Ikke trykk på lenken. Ring nummeret som står på bankkortet ditt."
+],
+"malware": [
+"Skadevare",
+"Malware, virus",
+"En dårlig app eller fil som kommer inn i telefonen for å stjele eller følge med på deg.",
+"Hent bare apper fra App Store eller Play Butikk."
+],
+"spam": [
+"Spam",
+"søppelpost",
+"Meldinger, e-poster og anrop du aldri har bedt om. Mye er reklame, noe er svindel.",
+"Ikke svar. Blokker nummeret."
+],
+"apk": [
+"APK-fil",
+"",
+"En fil som legger en app på en Android-telefon uten Play Butikk.",
+"Sender noen deg en, så ikke åpne den, selv om den ligner en bryllupsinvitasjon eller en regning."
+],
+"vpn": [
+"VPN",
+"",
+"En app som sender internettet ditt gjennom et annet firma. Andre ser ikke hvilke sider du åpner, men det firmaet gjør det.",
+"De fleste trenger ikke en. Vær forsiktig med gratis apper."
+],
+"browser": [
+"Nettleser",
+"Browser",
+"Appen som åpner nettsider. På iPhone er det Safari, på de fleste andre telefoner Chrome.",
+"Trykk på feltet med adressen, og skriv navnet på nettsiden."
+],
+"cookies": [
+"Informasjonskapsler",
+"Cookies",
+"Små notater som en nettside lagrer på telefonen for å kjenne deg igjen neste gang.",
+"Når en side spør, kan du si nei. De fleste sider virker likevel."
+],
+"cloud": [
+"Skyen",
+"Cloud, iCloud, Google Drive",
+"Plass på datamaskinene til et firma, der bildene og papirene dine lagres gjennom internett.",
+"Går telefonen i stykker eller blir borte, er det du har lagret der, fortsatt trygt."
+],
+"backup": [
+"Sikkerhetskopi",
+"Backup",
+"En ekstra kopi av det som er på telefonen, et annet sted.",
+"Lag en før du bytter telefon. Går den i stykker, får du bildene tilbake."
+],
+"cache": [
+"Buffer",
+"Cache",
+"Små filer som en app lagrer for å åpne raskere.",
+"Du kan tømme den når telefonen er full. Bildene og meldingene blir."
+],
+"esim": [
+"eSIM",
+"",
+"Et SIM-kort som allerede sitter inne i telefonen. Du trenger ikke sette i noe.",
+"Du får det av telefonselskapet ditt. Det erstatter det lille kortet."
+],
+"qr": [
+"QR-kode",
+"",
+"En firkant av små svarte og hvite prikker. Når kameraet ser den, åpnes en side eller en betaling.",
+"Du skanner for å betale. Du trenger aldri å skanne for å få penger."
+],
+"roaming": [
+"Roaming",
+"",
+"Å bruke telefonen din i et annet land, gjennom et telefonselskap der.",
+"Det kan bli dyrt. Spør telefonselskapet ditt om prisen før du reiser."
+],
+"hotspot": [
+"Hotspot",
+"internettdeling",
+"Telefonen din deler internettet sitt med en annen telefon eller en datamaskin.",
+"Det bruker av internettet ditt. Slå det av når du er ferdig."
+],
+"bluetooth": [
+"Bluetooth",
+"blåtann",
+"Det kobler telefonen uten ledning til ting i nærheten, som ørepropper eller bilen.",
+"Vil noe du ikke kjenner koble seg til, så si nei."
+],
+"nfc": [
+"NFC",
+"kontaktløs betaling",
+"Med det kan telefonen betale eller lese et kort når de holdes tett sammen.",
+"Hold aldri bankkortet mot telefonen fordi en som ringer, sier det."
+],
+"imei": [
+"IMEI",
+"",
+"Et langt nummer som bare telefonen din har, som skiltet på en bil.",
+"Skriv det av fra esken. Politiet og telefonselskapet spør om det hvis telefonen blir stjålet."
+],
+"reset": [
+"Fabrikktilbakestilling",
+"Factory reset",
+"Den sletter alt på telefonen, som om den var ny. Bildene og meldingene dine blir borte.",
+"Gjør det aldri fordi en som ringer, sier det. Gir du bort telefonen, så lagre bildene først."
+]
+}

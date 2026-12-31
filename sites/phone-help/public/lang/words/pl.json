@@ -1,0 +1,148 @@
+{
+"also": "Inaczej: {names}",
+"ask": "co to jest, co to, co znaczy, co oznacza, znaczenie",
+"mfa": [
+"MFA",
+"2FA, weryfikacja dwuetapowa",
+"Drugie sprawdzenie przy logowaniu. Po haśle wpisujesz jeszcze kod albo dotykasz Tak na telefonie.",
+"Włącz ją dla poczty i banku. Kto ukradnie hasło, i tak nie wejdzie."
+],
+"otp": [
+"OTP",
+"kod jednorazowy, kod SMS",
+"Numer, który dostajesz i który działa tylko raz. Pokazuje, że telefon jest w twojej ręce.",
+"Nie mów go nikomu, nawet komuś, kto mówi, że dzwoni z banku."
+],
+"passkey": [
+"Passkey",
+"klucz dostępu, klucz",
+"Sposób logowania twarzą, palcem albo PIN-em telefonu. Nie trzeba pamiętać hasła.",
+"Zgódź się na swoim telefonie. Odmów na telefonie, z którego korzystają też inni."
+],
+"authapp": [
+"Aplikacja uwierzytelniająca",
+"Authenticator",
+"Aplikacja, która co pół minuty pokazuje nowy kod. Ten kod wpisujesz przy logowaniu.",
+"Nigdy nie czytaj kodu komuś, kto do ciebie dzwoni."
+],
+"captcha": [
+"CAPTCHA",
+"Nie jestem robotem",
+"Krótki test, na przykład dotknij wszystkich zdjęć z autobusem. Pokazuje, że jesteś człowiekiem, a nie maszyną.",
+"Dotykaj tylko zdjęć. Jeśli strona każe coś skopiować albo podać hasło, zamknij ją."
+],
+"kyc": [
+"KYC",
+"potwierdzenie tożsamości",
+"Tak bank sprawdza, kim jesteś. Prosi o dowód osobisty.",
+"Zrób to w banku albo w aplikacji samego banku. Wiadomość z linkiem, że twój KYC wygasł, to oszustwo."
+],
+"phishing": [
+"Phishing",
+"wyłudzanie danych",
+"Fałszywa wiadomość, która wygląda jak z banku, poczty albo sklepu. Chce twojego hasła albo pieniędzy.",
+"Nie dotykaj linku. Zadzwoń pod numer wydrukowany na karcie bankowej."
+],
+"malware": [
+"Złośliwe oprogramowanie",
+"Malware, wirus",
+"Zła aplikacja albo plik, który wchodzi do telefonu, żeby kraść albo cię podglądać.",
+"Pobieraj aplikacje tylko z App Store albo Sklepu Play."
+],
+"spam": [
+"Spam",
+"",
+"Wiadomości, e-maile i telefony, o które nie prosisz. Wiele to reklamy, a niektóre to oszustwa.",
+"Nie odpowiadaj. Zablokuj numer."
+],
+"apk": [
+"Plik APK",
+"",
+"Plik, który instaluje aplikację na Androidzie bez Sklepu Play.",
+"Jeśli ktoś ci go wyśle, nie otwieraj, nawet gdy wygląda jak zaproszenie na ślub albo rachunek."
+],
+"vpn": [
+"VPN",
+"",
+"Aplikacja, która przepuszcza twój internet przez inną firmę. Inni nie widzą, co otwierasz, ale ta firma widzi.",
+"Większość ludzi go nie potrzebuje. Uważaj na darmowe."
+],
+"browser": [
+"Przeglądarka",
+"Browser",
+"Aplikacja, która otwiera strony internetowe. Na iPhonie to Safari, na większości innych telefonów Chrome.",
+"Żeby otworzyć stronę, dotknij paska adresu i wpisz jej nazwę."
+],
+"cookies": [
+"Ciasteczka",
+"Cookies, pliki cookie",
+"Małe notatki, które strona zostawia w telefonie, żeby cię poznać następnym razem.",
+"Gdy strona o nie pyta, możesz odmówić. Większość stron i tak działa."
+],
+"cloud": [
+"Chmura",
+"Cloud, iCloud, Dysk Google",
+"Miejsce na komputerach firmy, gdzie przez internet przechowujesz zdjęcia i dokumenty.",
+"Jeśli telefon się zepsuje albo zginie, to, co tam jest, zostaje."
+],
+"backup": [
+"Kopia zapasowa",
+"Backup",
+"Druga kopia tego, co masz w telefonie, trzymana w innym miejscu.",
+"Zrób ją przed zmianą telefonu. Gdy telefon się zepsuje, odzyskasz zdjęcia."
+],
+"cache": [
+"Pamięć podręczna",
+"Cache",
+"Małe pliki, które aplikacja trzyma, żeby szybciej się otwierać.",
+"Możesz ją wyczyścić, gdy telefon jest pełny. Zdjęcia i wiadomości zostają."
+],
+"esim": [
+"eSIM",
+"",
+"Karta SIM, która jest już w telefonie. Nie trzeba nic wkładać.",
+"Dostaniesz ją od swojego operatora. Zastępuje małą kartę."
+],
+"qr": [
+"Kod QR",
+"",
+"Kwadrat z małych czarnych i białych kropek. Gdy spojrzy na niego aparat, otwiera się strona albo płatność.",
+"Skanujesz, żeby zapłacić. Żeby dostać pieniądze, nigdy nie trzeba skanować."
+],
+"roaming": [
+"Roaming",
+"",
+"Używanie swojego telefonu w innym kraju, przez tamtejszego operatora.",
+"Może dużo kosztować. Przed wyjazdem zapytaj operatora o cenę."
+],
+"hotspot": [
+"Hotspot",
+"udostępnianie internetu",
+"Twój telefon dzieli się internetem z innym telefonem albo komputerem.",
+"Zużywa twój internet. Wyłącz, gdy skończysz."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Łączy telefon bez kabla z rzeczami w pobliżu, na przykład ze słuchawkami albo samochodem.",
+"Jeśli chce się połączyć coś, czego nie znasz, odmów."
+],
+"nfc": [
+"NFC",
+"płatność zbliżeniowa",
+"Dzięki temu telefon płaci albo czyta kartę, gdy są bardzo blisko siebie.",
+"Nigdy nie przykładaj karty bankowej do telefonu, bo każe ci to ktoś, kto dzwoni."
+],
+"imei": [
+"IMEI",
+"",
+"Długi numer, który ma tylko twój telefon, jak rejestracja samochodu.",
+"Przepisz go z pudełka. Policja i operator zapytają o niego, gdy telefon zostanie skradziony."
+],
+"reset": [
+"Reset do ustawień fabrycznych",
+"Factory reset",
+"Usuwa wszystko z telefonu, jakby był nowy. Zdjęcia i wiadomości znikają.",
+"Nigdy tego nie rób, bo każe ci to ktoś, kto dzwoni. Gdy oddajesz telefon, najpierw zapisz zdjęcia."
+]
+}

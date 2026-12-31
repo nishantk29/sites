@@ -1267,6 +1267,8 @@
  "end.open": "Otvori AI",
  "end.lost": "Otkriven kod ili dat novac",
  "ask.ready": "Kopirajte ovo i nalepite u aplikaciju. Promenite reči da odgovaraju vama.",
+ "words.title": "Šta znači ova reč?",
+ "words.count": "Reči: {n}",
  "cuts.title": "Prečice na telefonu",
  "cuts.count": "Prečice: {n}",
  "_phone": {

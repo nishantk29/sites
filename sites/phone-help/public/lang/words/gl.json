@@ -1,0 +1,148 @@
+{
+"also": "Tamén se chama {names}",
+"ask": "que é, que son, que significa, que quere dicir, significado",
+"mfa": [
+"MFA",
+"2FA, verificación en dous pasos",
+"Unha segunda comprobación cando entras na túa conta. Despois do contrasinal, escribes un código ou tocas Si no teléfono.",
+"Actívaa no correo e no banco. Quen che roube o contrasinal non poderá entrar."
+],
+"otp": [
+"OTP",
+"código dun só uso, código de verificación",
+"Un número que che mandan e que só serve unha vez. Demostra que tes o teléfono na man.",
+"Non llo digas a ninguén, nin a quen diga que chama do banco."
+],
+"passkey": [
+"Passkey",
+"clave de acceso",
+"Un xeito de entrar coa cara, o dedo ou o PIN do teléfono. Non hai contrasinal que lembrar.",
+"Acéptaa no teu teléfono. Non a aceptes nun teléfono que usan outras persoas."
+],
+"authapp": [
+"App de autenticación",
+"Authenticator",
+"Unha app que mostra un código novo cada medio minuto. Escribes ese código para entrar.",
+"Non lle leas nunca o código a quen te chame."
+],
+"captcha": [
+"CAPTCHA",
+"Non son un robot",
+"Unha proba pequena, como tocar todas as fotos cun autobús. Demostra que es unha persoa e non unha máquina.",
+"Toca só as fotos. Se a páxina che pide copiar algo ou un contrasinal, péchaa."
+],
+"kyc": [
+"KYC",
+"verificación de identidade",
+"A comprobación que fai o banco para saber quen es. Pide o teu documento de identidade.",
+"Faina no banco ou na app do propio banco. Unha mensaxe cunha ligazón que di que o teu KYC caducou é unha estafa."
+],
+"phishing": [
+"Phishing",
+"suplantación",
+"Unha mensaxe falsa que parece do banco, de correos ou dunha tenda. Quere o teu contrasinal ou os teus cartos.",
+"Non toques a ligazón. Chama ao número impreso na túa tarxeta do banco."
+],
+"malware": [
+"Malware",
+"virus",
+"Unha app ou un ficheiro malo que entra no teléfono para roubar ou para vixiarte.",
+"Baixa apps só da App Store ou de Play Store."
+],
+"spam": [
+"Spam",
+"correo lixo",
+"Mensaxes, correos e chamadas que non pediches. Moitos son anuncios e algúns son estafas.",
+"Non contestes. Bloquea o número."
+],
+"apk": [
+"Ficheiro APK",
+"",
+"Un ficheiro que pon unha app nun teléfono Android sen pasar por Play Store.",
+"Se alguén cho manda, non o abras, aínda que pareza unha invitación de voda ou unha factura."
+],
+"vpn": [
+"VPN",
+"",
+"Unha app que pasa o teu internet por outra empresa. Os demais non ven o que abres, pero esa empresa si.",
+"A maioría da xente non a precisa. Coidado coas de balde."
+],
+"browser": [
+"Navegador",
+"",
+"A app que abre as páxinas web. No iPhone é Safari e en case todos os demais é Chrome.",
+"Para abrir unha páxina, toca a barra do enderezo e escribe o seu nome."
+],
+"cookies": [
+"Cookies",
+"",
+"Notas pequenas que unha páxina garda no teléfono para recoñecerte a próxima vez.",
+"Cando unha páxina che pregunte, podes dicir que non. Case todas funcionan igual."
+],
+"cloud": [
+"Nube",
+"iCloud, Google Drive",
+"Espazo nos ordenadores dunha empresa onde se gardan por internet as túas fotos e papeis.",
+"Se o teléfono rompe ou se perde, o que gardaches alí segue a salvo."
+],
+"backup": [
+"Copia de seguranza",
+"backup",
+"Unha segunda copia do que hai no teléfono, noutro sitio.",
+"Faina antes de cambiar de teléfono. Se rompe, poderás recuperar as fotos."
+],
+"cache": [
+"Caché",
+"",
+"Ficheiros pequenos que unha app garda para abrir máis rápido.",
+"Podes borrala cando o teléfono estea cheo. As fotos e as mensaxes quedan."
+],
+"esim": [
+"eSIM",
+"",
+"Unha tarxeta SIM que xa está dentro do teléfono. Non hai que meter nada.",
+"Dácha a túa compañía. Fai o traballo da tarxeta pequena."
+],
+"qr": [
+"Código QR",
+"",
+"Un cadrado de puntos pequenos brancos e negros. Cando a cámara o mira, ábrese unha páxina ou un pago.",
+"Escanéase para pagar. Para recibir cartos nunca fai falta escanear."
+],
+"roaming": [
+"Itinerancia",
+"roaming",
+"Usar o teu teléfono noutro país, a través dunha compañía de alí.",
+"Pode custar moito. Pregúntalle o prezo á túa compañía antes de viaxar."
+],
+"hotspot": [
+"Hotspot",
+"zona wifi, compartir internet",
+"O teu teléfono comparte o seu internet con outro teléfono ou cun ordenador.",
+"Gasta o teu internet. Apágao cando remates."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Une o teléfono sen cable con cousas próximas, como uns auriculares ou o coche.",
+"Se algo que non coñeces pide conectarse, di que non."
+],
+"nfc": [
+"NFC",
+"pago sen contacto",
+"Permite que o teléfono pague ou lea unha tarxeta cando están moi preto.",
+"Non achegues nunca a tarxeta do banco ao teléfono porque cho diga alguén que chama."
+],
+"imei": [
+"IMEI",
+"",
+"Un número longo que só ten o teu teléfono, como a matrícula dun coche.",
+"Apúntao da caixa. A policía e a compañía pídencho se che rouban o teléfono."
+],
+"reset": [
+"Restablecemento de fábrica",
+"factory reset",
+"Borra todo o que hai no teléfono, coma se fose novo. As fotos e as mensaxes pérdense.",
+"Non o fagas nunca porque cho diga alguén que chama. Se dás o teléfono, garda antes as fotos."
+]
+}

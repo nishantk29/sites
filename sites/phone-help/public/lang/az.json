@@ -1267,6 +1267,8 @@
  "end.open": "Süni intellekt tətbiqi aç",
  "end.lost": "Kodu və ya pulu vermişəm",
  "ask.ready": "Bunu kopyalayın, sonra tətbiqə yapışdırın. Sözləri özünüzə uyğun dəyişin.",
+ "words.title": "Bu söz nə deməkdir?",
+ "words.count": "{n} söz",
  "cuts.title": "Telefonda qısa yollar",
  "cuts.count": "{n} qısa yol",
  "_phone": {

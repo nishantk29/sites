@@ -1,0 +1,148 @@
+{
+"also": "Toinen nimi: {names}",
+"ask": "mikä on, mitä on, mitä tarkoittaa, tarkoittaa, merkitys",
+"mfa": [
+"MFA",
+"2FA, kaksivaiheinen vahvistus",
+"Toinen tarkistus, kun kirjaudut. Salasanan jälkeen kirjoitat vielä koodin tai painat puhelimessa Kyllä.",
+"Ota se käyttöön sähköpostissa ja pankissa. Salasanan varastanut ei silti pääse sisään."
+],
+"otp": [
+"OTP",
+"kertakäyttökoodi, vahvistuskoodi",
+"Numero, joka lähetetään sinulle ja joka toimii vain kerran. Se osoittaa, että puhelin on kädessäsi.",
+"Älä kerro sitä kenellekään, et edes pankista soittavalle."
+],
+"passkey": [
+"Passkey",
+"pääsyavain",
+"Tapa kirjautua kasvoilla, sormella tai puhelimen PIN-koodilla. Salasanaa ei tarvitse muistaa.",
+"Hyväksy se omassa puhelimessasi. Älä hyväksy puhelimessa, jota muutkin käyttävät."
+],
+"authapp": [
+"Todennussovellus",
+"Authenticator",
+"Sovellus, joka näyttää uuden koodin puolen minuutin välein. Kirjoitat koodin, kun kirjaudut.",
+"Älä koskaan lue koodia sinulle soittavalle."
+],
+"captcha": [
+"CAPTCHA",
+"En ole robotti",
+"Pieni testi, jossa vaikkapa painat kaikkia kuvia, joissa on bussi. Se osoittaa, että olet ihminen etkä kone.",
+"Paina vain kuvia. Jos sivu pyytää kopioimaan jotain tai antamaan salasanan, sulje se."
+],
+"kyc": [
+"KYC",
+"asiakkaan tunteminen",
+"Näin pankki tarkistaa, kuka olet. Se pyytää henkilötodistusta.",
+"Tee se pankissa tai pankin omassa sovelluksessa. Viesti, jossa on linkki ja väite vanhentuneesta KYC:stä, on huijaus."
+],
+"phishing": [
+"Tietojenkalastelu",
+"Phishing",
+"Väärä viesti, joka näyttää tulevan pankista, postista tai kaupasta. Se haluaa salasanasi tai rahasi.",
+"Älä paina linkkiä. Soita numeroon, joka on painettu pankkikorttiisi."
+],
+"malware": [
+"Haittaohjelma",
+"Malware, virus",
+"Paha sovellus tai tiedosto, joka tulee puhelimeen varastamaan tai vakoilemaan.",
+"Hae sovelluksia vain App Storesta tai Play Kaupasta."
+],
+"spam": [
+"Roskaposti",
+"Spam",
+"Viestejä, sähköposteja ja puheluita, joita et ole pyytänyt. Moni on mainos, jotkut huijauksia.",
+"Älä vastaa. Estä numero."
+],
+"apk": [
+"APK-tiedosto",
+"",
+"Tiedosto, joka asentaa sovelluksen Android-puhelimeen ilman Play Kauppaa.",
+"Jos joku lähettää sellaisen, älä avaa sitä, vaikka se näyttäisi hääkutsulta tai laskulta."
+],
+"vpn": [
+"VPN",
+"",
+"Sovellus, joka kierrättää nettisi toisen yrityksen kautta. Muut eivät näe, mitä sivuja avaat, mutta se yritys näkee.",
+"Useimmat eivät tarvitse sitä. Ole varovainen ilmaisten kanssa."
+],
+"browser": [
+"Selain",
+"Browser",
+"Sovellus, joka avaa verkkosivut. iPhonessa se on Safari, useimmissa muissa puhelimissa Chrome.",
+"Paina osoiteriviä ja kirjoita sivun nimi."
+],
+"cookies": [
+"Evästeet",
+"Cookies",
+"Pieniä muistilappuja, joita verkkosivu jättää puhelimeen, jotta se tuntee sinut ensi kerralla.",
+"Kun sivu kysyy, voit kieltäytyä. Useimmat sivut toimivat silti."
+],
+"cloud": [
+"Pilvi",
+"Cloud, iCloud, Google Drive",
+"Tilaa yrityksen tietokoneilla. Kuvasi ja paperisi säilyvät siellä netin kautta.",
+"Jos puhelin hajoaa tai katoaa, sinne tallennettu on yhä tallessa."
+],
+"backup": [
+"Varmuuskopio",
+"Backup",
+"Toinen kopio puhelimen sisällöstä, eri paikassa.",
+"Tee se ennen puhelimen vaihtoa. Jos puhelin hajoaa, saat kuvasi takaisin."
+],
+"cache": [
+"Välimuisti",
+"Cache",
+"Pieniä tiedostoja, joita sovellus säilyttää avautuakseen nopeammin.",
+"Voit tyhjentää sen, kun puhelin on täynnä. Kuvat ja viestit jäävät."
+],
+"esim": [
+"eSIM",
+"",
+"SIM-kortti, joka on jo puhelimen sisällä. Mitään ei tarvitse laittaa paikalleen.",
+"Saat sen puhelinyhtiöltäsi. Se korvaa pienen kortin."
+],
+"qr": [
+"QR-koodi",
+"",
+"Neliö, jossa on pieniä mustia ja valkoisia pisteitä. Kun kamera näkee sen, sivu tai maksu avautuu.",
+"Sen skannaamalla maksetaan. Rahan saamiseksi ei tarvitse koskaan skannata."
+],
+"roaming": [
+"Verkkovierailu",
+"Roaming",
+"Puhelimesi käyttö toisessa maassa, sikäläisen puhelinyhtiön kautta.",
+"Se voi maksaa paljon. Kysy hinta puhelinyhtiöltäsi ennen matkaa."
+],
+"hotspot": [
+"Hotspot",
+"yhteyspiste, netin jakaminen",
+"Puhelimesi jakaa nettinsä toiselle puhelimelle tai tietokoneelle.",
+"Se kuluttaa nettiäsi. Sulje se, kun olet valmis."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Se yhdistää puhelimen ilman johtoa lähellä oleviin laitteisiin, kuten kuulokkeisiin tai autoon.",
+"Jos jokin tuntematon pyytää yhteyttä, kieltäydy."
+],
+"nfc": [
+"NFC",
+"lähimaksu",
+"Sen avulla puhelin maksaa tai lukee kortin, kun ne ovat aivan lähekkäin.",
+"Älä koskaan vie pankkikorttia puhelimen viereen soittajan pyynnöstä."
+],
+"imei": [
+"IMEI",
+"",
+"Pitkä numero, joka on vain sinun puhelimellasi, kuten auton rekisterikilpi.",
+"Kirjoita se muistiin laatikosta. Poliisi ja puhelinyhtiö kysyvät sitä, jos puhelin varastetaan."
+],
+"reset": [
+"Tehdasasetusten palautus",
+"Factory reset",
+"Se poistaa puhelimesta kaiken, kuin se olisi uusi. Kuvasi ja viestisi katoavat.",
+"Älä koskaan tee sitä soittajan pyynnöstä. Jos annat puhelimen pois, tallenna ensin kuvat."
+]
+}

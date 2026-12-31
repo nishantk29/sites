@@ -1,0 +1,148 @@
+{
+"also": "Más néven {names}",
+"ask": "mi az, mi az a, mit jelent, jelentése, micsoda",
+"mfa": [
+"MFA",
+"2FA, kétlépcsős azonosítás",
+"Második ellenőrzés belépéskor. A jelszó után még egy kódot is beír, vagy a telefonján megérinti az Igen gombot.",
+"Kapcsolja be az e-mailhez és a bankhoz. Aki ellopja a jelszavát, az sem tud belépni."
+],
+"otp": [
+"OTP",
+"egyszer használatos kód, ellenőrző kód",
+"Egy szám, amelyet Önnek küldenek, és csak egyszer jó. Azt mutatja, hogy a telefon az Ön kezében van.",
+"Senkinek ne mondja meg, annak se, aki azt mondja, hogy a banktól hívja."
+],
+"passkey": [
+"Passkey",
+"azonosítókulcs",
+"Belépés arccal, ujjal vagy a telefon PIN-kódjával. Nincs jelszó, amit meg kellene jegyezni.",
+"A saját telefonján fogadja el. Olyan telefonon, amelyet más is használ, ne."
+],
+"authapp": [
+"Hitelesítő alkalmazás",
+"Authenticator",
+"Alkalmazás, amely félpercenként új kódot mutat. Ezt a kódot írja be belépéskor.",
+"Soha ne olvassa fel a kódot annak, aki hívja Önt."
+],
+"captcha": [
+"CAPTCHA",
+"Nem vagyok robot",
+"Kis próba, például meg kell érinteni minden képet, amelyen busz van. Azt mutatja, hogy Ön ember, nem gép.",
+"Csak a képeket érintse meg. Ha az oldal másolást vagy jelszót kér, zárja be."
+],
+"kyc": [
+"KYC",
+"ügyfél-azonosítás",
+"Így ellenőrzi a bank, hogy Ön kicsoda. A személyi igazolványát kéri.",
+"Intézze a bankban vagy a bank saját alkalmazásában. Az a linkes üzenet, hogy lejárt a KYC, csalás."
+],
+"phishing": [
+"Adathalászat",
+"Phishing",
+"Hamis üzenet, amely úgy néz ki, mintha a banktól, a postától vagy egy bolttól jönne. A jelszavát vagy a pénzét akarja.",
+"Ne érintse meg a linket. Hívja a bankkártyájára nyomtatott számot."
+],
+"malware": [
+"Kártevő",
+"Malware, vírus",
+"Rossz alkalmazás vagy fájl, amely azért kerül a telefonra, hogy lopjon vagy figyelje Önt.",
+"Alkalmazást csak az App Store-ból vagy a Play Áruházból töltsön le."
+],
+"spam": [
+"Spam",
+"kéretlen üzenet",
+"Üzenetek, e-mailek és hívások, amelyeket nem kért. Sok közülük reklám, néhány csalás.",
+"Ne válaszoljon. Tiltsa le a számot."
+],
+"apk": [
+"APK-fájl",
+"",
+"Olyan fájl, amely a Play Áruház nélkül tesz alkalmazást egy androidos telefonra.",
+"Ha valaki ilyet küld, ne nyissa meg, akkor se, ha esküvői meghívónak vagy számlának látszik."
+],
+"vpn": [
+"VPN",
+"",
+"Alkalmazás, amely egy másik cégen át vezeti az internetét. Mások nem látják, mit nyit meg, de az a cég igen.",
+"A legtöbb embernek nincs rá szüksége. Az ingyenesekkel vigyázzon."
+],
+"browser": [
+"Böngésző",
+"Browser",
+"Az alkalmazás, amely a weboldalakat megnyitja. iPhone-on ez a Safari, a legtöbb más telefonon a Chrome.",
+"Weboldal megnyitásához érintse meg a címsort, és írja be az oldal nevét."
+],
+"cookies": [
+"Sütik",
+"Cookie-k, cookies",
+"Kis jegyzetek, amelyeket egy weboldal a telefonján hagy, hogy legközelebb megismerje Önt.",
+"Ha az oldal rákérdez, nemet mondhat. A legtöbb oldal így is működik."
+],
+"cloud": [
+"Felhő",
+"Cloud, iCloud, Google Drive",
+"Hely egy cég számítógépein, ahol az interneten át őrzi a képeit és iratait.",
+"Ha a telefon elromlik vagy elveszik, ami ott van, megmarad."
+],
+"backup": [
+"Biztonsági mentés",
+"Backup",
+"Második másolat arról, ami a telefonján van, egy másik helyen.",
+"Készítsen egyet, mielőtt telefont cserél. Ha a telefon elromlik, a képeit visszakapja."
+],
+"cache": [
+"Gyorsítótár",
+"Cache",
+"Kis fájlok, amelyeket egy alkalmazás megtart, hogy gyorsabban nyíljon meg.",
+"Ha megtelt a telefon, törölheti. A képei és üzenetei megmaradnak."
+],
+"esim": [
+"eSIM",
+"",
+"SIM-kártya, amely már benne van a telefonban. Semmit nem kell behelyezni.",
+"A szolgáltatójától kapja. A kis kártya helyett van."
+],
+"qr": [
+"QR-kód",
+"",
+"Kis fekete és fehér pontokból álló négyzet. Ha a kamera ránéz, megnyílik egy oldal vagy egy fizetés.",
+"Fizetéshez olvassa be. Ahhoz, hogy pénzt kapjon, soha nem kell beolvasni."
+],
+"roaming": [
+"Roaming",
+"barangolás",
+"Amikor a telefonját más országban, egy ottani szolgáltatón át használja.",
+"Sokba kerülhet. Utazás előtt kérdezze meg az árát a szolgáltatójától."
+],
+"hotspot": [
+"Hotspot",
+"internetmegosztás",
+"A telefonja megosztja az internetét egy másik telefonnal vagy számítógéppel.",
+"Az Ön internetét fogyasztja. Ha végzett, kapcsolja ki."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Vezeték nélkül köti össze a telefont közeli dolgokkal, például fülhallgatóval vagy autóval.",
+"Ha valami ismeretlen akar csatlakozni, utasítsa el."
+],
+"nfc": [
+"NFC",
+"érintéses fizetés",
+"Ezzel a telefon fizetni vagy kártyát olvasni tud, ha a kettő egészen közel van.",
+"Soha ne érintse a bankkártyáját a telefonhoz azért, mert egy hívó ezt kéri."
+],
+"imei": [
+"IMEI",
+"",
+"Hosszú szám, amely csak az Ön telefonjáé, mint az autó rendszáma.",
+"Írja fel a dobozról. A rendőrség és a szolgáltató kéri, ha ellopják a telefont."
+],
+"reset": [
+"Gyári visszaállítás",
+"Factory reset",
+"Mindent töröl a telefonról, mintha új lenne. A képei és üzenetei eltűnnek.",
+"Soha ne tegye meg azért, mert egy hívó kéri. Ha odaadja a telefont valakinek, előbb mentse el a képeit."
+]
+}

@@ -1779,6 +1779,8 @@
    ]
   }
  },
+  "words.title": "Que veut dire ce mot ?",
+  "words.count": "{n} mots",
   "cuts.title": "Raccourcis du téléphone",
   "cuts.count": "{n} gestes rapides"
 }

@@ -1,0 +1,148 @@
+{
+"also": "Teine nimi: {names}",
+"ask": "mis on, mida tähendab, tähendab, tähendus",
+"mfa": [
+"MFA",
+"2FA, kaheastmeline kinnitus",
+"Teine kontroll sisselogimisel. Pärast parooli kirjutate veel koodi või vajutate telefonis Jah.",
+"Lülitage see sisse e-posti ja panga jaoks. Kes teie parooli varastab, ei pääse ikka sisse."
+],
+"otp": [
+"OTP",
+"ühekordne kood, kinnituskood",
+"Number, mis teile saadetakse ja mis kehtib ainult ühe korra. See näitab, et telefon on teie käes.",
+"Ärge öelge seda kellelegi, ka mitte sellele, kes väidab, et helistab pangast."
+],
+"passkey": [
+"Passkey",
+"pääsuvõti",
+"Viis sisse logida näo, sõrme või telefoni PIN-iga. Parooli pole vaja meeles pidada.",
+"Oma telefonis nõustuge. Telefonis, mida kasutavad ka teised, keelduge."
+],
+"authapp": [
+"Autentimisrakendus",
+"Authenticator",
+"Rakendus, mis näitab iga poole minuti järel uut koodi. Selle koodi kirjutate sisse logides.",
+"Ärge kunagi lugege koodi ette sellele, kes teile helistab."
+],
+"captcha": [
+"CAPTCHA",
+"Ma ei ole robot",
+"Väike test, näiteks vajutada kõiki pilte, kus on buss. See näitab, et olete inimene, mitte masin.",
+"Vajutage ainult pilte. Kui leht palub midagi kopeerida või parooli anda, sulgege see."
+],
+"kyc": [
+"KYC",
+"isikusamasuse kontroll",
+"Nii kontrollib pank, kes te olete. Ta küsib teie ID-kaarti.",
+"Tehke seda pangas või panga enda rakenduses. Lingiga sõnum, et teie KYC on aegunud, on pettus."
+],
+"phishing": [
+"Õngitsemine",
+"Phishing",
+"Võltssõnum, mis näib tulevat pangast, postist või poest. See tahab teie parooli või raha.",
+"Ärge vajutage linki. Helistage numbrile, mis on trükitud teie pangakaardile."
+],
+"malware": [
+"Pahavara",
+"Malware, viirus",
+"Halb rakendus või fail, mis tuleb telefoni varastama või teid jälgima.",
+"Võtke rakendusi ainult App Store'ist või Play poest."
+],
+"spam": [
+"Rämpspost",
+"Spam",
+"Sõnumid, e-kirjad ja kõned, mida te pole palunud. Paljud on reklaam, mõned pettus.",
+"Ärge vastake. Blokeerige number."
+],
+"apk": [
+"APK-fail",
+"",
+"Fail, mis paneb rakenduse Androidi telefoni ilma Play poeta.",
+"Kui keegi selle saadab, ärge avage seda, isegi kui see näeb välja nagu pulmakutse või arve."
+],
+"vpn": [
+"VPN",
+"",
+"Rakendus, mis juhib teie interneti läbi teise firma. Teised ei näe, mida avate, aga see firma näeb.",
+"Enamikul inimestel pole seda vaja. Tasuta rakendustega olge ettevaatlik."
+],
+"browser": [
+"Brauser",
+"Browser, veebilehitseja",
+"Rakendus, mis avab veebilehti. iPhone'is on see Safari, enamikus teistes telefonides Chrome.",
+"Lehe avamiseks vajutage aadressiriba ja kirjutage lehe nimi."
+],
+"cookies": [
+"Küpsised",
+"Cookies",
+"Väikesed märkmed, mille veebileht jätab telefoni, et teid järgmine kord ära tunda.",
+"Kui leht küsib, võite keelduda. Enamik lehti töötab ikka."
+],
+"cloud": [
+"Pilv",
+"Cloud, iCloud, Google Drive",
+"Koht firma arvutites, kus teie pilte ja pabereid hoitakse interneti kaudu.",
+"Kui telefon läheb katki või kaob, on seal hoitud asjad alles."
+],
+"backup": [
+"Varukoopia",
+"Backup",
+"Teine koopia sellest, mis on telefonis, teises kohas.",
+"Tehke see enne telefoni vahetamist. Kui telefon läheb katki, saate pildid tagasi."
+],
+"cache": [
+"Vahemälu",
+"Cache",
+"Väikesed failid, mida rakendus hoiab, et kiiremini avaneda.",
+"Võite selle tühjendada, kui telefon on täis. Pildid ja sõnumid jäävad."
+],
+"esim": [
+"eSIM",
+"",
+"SIM-kaart, mis on juba telefoni sees. Midagi pole vaja sisse panna.",
+"Selle annab teie operaator. See asendab väikest kaarti."
+],
+"qr": [
+"QR-kood",
+"",
+"Ruut väikestest mustadest ja valgetest täppidest. Kui kaamera seda vaatab, avaneb leht või makse.",
+"Seda skannitakse maksmiseks. Raha saamiseks pole kunagi vaja skannida."
+],
+"roaming": [
+"Rändlus",
+"Roaming",
+"Oma telefoni kasutamine teises riigis sealse operaatori kaudu.",
+"See võib palju maksta. Küsige enne reisi operaatorilt hinda."
+],
+"hotspot": [
+"Kuumkoht",
+"Hotspot, interneti jagamine",
+"Teie telefon jagab oma internetti teise telefoni või arvutiga.",
+"See kulutab teie internetti. Kui olete lõpetanud, lülitage välja."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"See ühendab telefoni juhtmeta lähedal olevate asjadega, näiteks kõrvaklappide või autoga.",
+"Kui miski tundmatu tahab ühenduda, keelduge."
+],
+"nfc": [
+"NFC",
+"viipemakse",
+"Selle abil saab telefon maksta või kaarti lugeda, kui need on väga lähestikku.",
+"Ärge kunagi pange pangakaarti vastu telefoni sellepärast, et helistaja nii ütleb."
+],
+"imei": [
+"IMEI",
+"",
+"Pikk number, mis on ainult teie telefonil, nagu auto numbrimärk.",
+"Kirjutage see karbilt üles. Politsei ja operaator küsivad seda, kui telefon varastatakse."
+],
+"reset": [
+"Tehaseseadete taastamine",
+"Factory reset",
+"See kustutab telefonist kõik, nagu oleks see uus. Pildid ja sõnumid kaovad.",
+"Ärge tehke seda kunagi sellepärast, et helistaja nii ütleb. Kui annate telefoni ära, salvestage enne pildid."
+]
+}

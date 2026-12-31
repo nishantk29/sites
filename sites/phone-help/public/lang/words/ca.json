@@ -1,0 +1,148 @@
+{
+"also": "També es diu {names}",
+"ask": "què és, què són, què vol dir, què significa, significat",
+"mfa": [
+"MFA",
+"2FA, verificació en dos passos",
+"Una segona comprovació quan entreu al compte. Després de la contrasenya, escriviu un codi o toqueu Sí al telèfon.",
+"Activeu-la per al correu i per al banc. Qui us robi la contrasenya no podrà entrar."
+],
+"otp": [
+"OTP",
+"codi d'un sol ús, codi de verificació",
+"Un número que us envien i que només serveix una vegada. Demostra que teniu el telèfon a la mà.",
+"No el digueu a ningú, ni a qui digui que truca del banc."
+],
+"passkey": [
+"Passkey",
+"clau d'accés",
+"Una manera d'entrar amb la cara, el dit o el PIN del telèfon. No hi ha cap contrasenya per recordar.",
+"Accepteu-la al vostre telèfon. No l'accepteu en un telèfon que fan servir altres persones."
+],
+"authapp": [
+"App d'autenticació",
+"Authenticator",
+"Una app que mostra un codi nou cada mig minut. Escriviu aquest codi per entrar.",
+"No llegiu mai el codi a algú que us truca."
+],
+"captcha": [
+"CAPTCHA",
+"No soc un robot",
+"Una prova petita, com tocar totes les fotos amb un autobús. Demostra que sou una persona i no una màquina.",
+"Toqueu només les fotos. Si la pàgina us demana copiar alguna cosa o una contrasenya, tanqueu-la."
+],
+"kyc": [
+"KYC",
+"verificació d'identitat",
+"La comprovació que fa el banc per saber qui sou. Demana el document d'identitat.",
+"Feu-la al banc o a l'app del mateix banc. Un missatge amb un enllaç que diu que el KYC ha caducat és una estafa."
+],
+"phishing": [
+"Phishing",
+"pesca de dades",
+"Un missatge fals que sembla del banc, de correus o d'una botiga. Vol la contrasenya o els diners.",
+"No toqueu l'enllaç. Truqueu al número imprès a la targeta del banc."
+],
+"malware": [
+"Programari maliciós",
+"Malware, virus",
+"Una app o un fitxer dolent que entra al telèfon per robar o per espiar-vos.",
+"Baixeu apps només de l'App Store o de Play Store."
+],
+"spam": [
+"Spam",
+"correu brossa",
+"Missatges, correus i trucades que no heu demanat. Molts són anuncis i alguns són estafes.",
+"No contesteu. Bloquegeu el número."
+],
+"apk": [
+"Fitxer APK",
+"",
+"Un fitxer que posa una app en un telèfon Android sense passar per Play Store.",
+"Si algú us n'envia un, no l'obriu, encara que sembli una invitació de casament o una factura."
+],
+"vpn": [
+"VPN",
+"",
+"Una app que fa passar el vostre internet per una altra empresa. Els altres no veuen què obriu, però aquella empresa sí.",
+"La majoria de gent no la necessita. Compte amb les gratuïtes."
+],
+"browser": [
+"Navegador",
+"Browser",
+"L'app que obre les pàgines web. A l'iPhone és Safari i a gairebé tots els altres és Chrome.",
+"Per obrir una pàgina, toqueu la barra de l'adreça i escriviu-ne el nom."
+],
+"cookies": [
+"Galetes",
+"Cookies",
+"Notes petites que una pàgina desa al telèfon per reconèixer-vos la pròxima vegada.",
+"Quan una pàgina us ho pregunti, podeu dir que no. Gairebé totes funcionen igual."
+],
+"cloud": [
+"Núvol",
+"Cloud, iCloud, Google Drive",
+"Espai als ordinadors d'una empresa on es guarden per internet les vostres fotos i papers.",
+"Si el telèfon s'espatlla o es perd, el que hi heu desat continua allà."
+],
+"backup": [
+"Còpia de seguretat",
+"Backup",
+"Una segona còpia del que hi ha al telèfon, en un altre lloc.",
+"Feu-la abans de canviar de telèfon. Si s'espatlla, podreu recuperar les fotos."
+],
+"cache": [
+"Memòria cau",
+"Cache",
+"Fitxers petits que una app guarda per obrir-se més de pressa.",
+"La podeu esborrar quan el telèfon és ple. Les fotos i els missatges es queden."
+],
+"esim": [
+"eSIM",
+"",
+"Una targeta SIM que ja és dins del telèfon. No cal posar-hi res.",
+"Us la dona la vostra companyia. Fa la feina de la targeta petita."
+],
+"qr": [
+"Codi QR",
+"",
+"Un quadrat de punts petits blancs i negres. Quan la càmera el mira, s'obre una pàgina o un pagament.",
+"S'escaneja per pagar. Per rebre diners no cal escanejar-ne mai cap."
+],
+"roaming": [
+"Itinerància",
+"Roaming",
+"Fer servir el telèfon en un altre país, a través d'una companyia d'allà.",
+"Pot costar molt. Pregunteu el preu a la companyia abans de marxar."
+],
+"hotspot": [
+"Punt d'accés",
+"Hotspot, compartir internet",
+"El telèfon comparteix el seu internet amb un altre telèfon o un ordinador.",
+"Gasta el vostre internet. Apagueu-lo quan acabeu."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Connecta el telèfon sense cable amb coses properes, com uns auriculars o el cotxe.",
+"Si alguna cosa que no coneixeu demana connectar-se, digueu que no."
+],
+"nfc": [
+"NFC",
+"pagament sense contacte",
+"Permet que el telèfon pagui o llegeixi una targeta quan són molt a prop.",
+"No acosteu mai la targeta del banc al telèfon perquè us ho digui algú que truca."
+],
+"imei": [
+"IMEI",
+"",
+"Un número llarg que només té el vostre telèfon, com la matrícula d'un cotxe.",
+"Apunteu-lo de la caixa. La policia i la companyia el demanen si us roben el telèfon."
+],
+"reset": [
+"Restabliment de fàbrica",
+"Factory reset",
+"Esborra tot el que hi ha al telèfon, com si fos nou. Les fotos i els missatges es perden.",
+"No ho feu mai perquè us ho digui algú que truca. Si doneu el telèfon, deseu abans les fotos."
+]
+}

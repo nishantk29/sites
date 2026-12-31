@@ -1,0 +1,148 @@
+{
+"also": "Pia huitwa {names}",
+"ask": "ni nini, ni nini?, maana yake, maana ya, maana, ina maana gani",
+"mfa": [
+"MFA",
+"2FA, uthibitishaji wa hatua mbili",
+"Ukaguzi wa pili unapoingia kwenye akaunti. Baada ya nenosiri, unaandika pia msimbo au unagusa Ndiyo kwenye simu yako.",
+"Iwashe kwa barua pepe na benki yako. Mwizi aliye na nenosiri lako bado hawezi kuingia."
+],
+"otp": [
+"OTP",
+"msimbo wa mara moja",
+"Namba unayotumiwa ambayo hufanya kazi mara moja tu. Inaonyesha kwamba simu iko mkononi mwako.",
+"Usimwambie mtu yeyote, hata akisema anapiga kutoka benki."
+],
+"passkey": [
+"Passkey",
+"ufunguo wa siri",
+"Njia ya kuingia kwa uso, kidole au PIN ya simu yako. Hakuna nenosiri la kukumbuka.",
+"Kubali kwenye simu yako mwenyewe. Kataa kwenye simu ambayo watu wengine pia wanaitumia."
+],
+"authapp": [
+"Programu ya Authenticator",
+"",
+"Programu inayoonyesha msimbo mpya kila nusu dakika. Unaandika msimbo huo unapoingia.",
+"Usimsomee msimbo mtu yeyote anayekupigia."
+],
+"captcha": [
+"CAPTCHA",
+"Mimi si roboti",
+"Jaribio dogo, kama kugusa kila picha yenye basi. Linaonyesha kwamba wewe ni mtu, si mashine.",
+"Gusa picha tu. Ukurasa ukikuomba unakili kitu au utoe nenosiri, ufunge."
+],
+"kyc": [
+"KYC",
+"uthibitisho wa utambulisho",
+"Ukaguzi wa benki ili ijue wewe ni nani. Inaomba kitambulisho chako.",
+"Ufanye benki au kwenye programu ya benki yenyewe. Ujumbe wenye kiungo unaosema KYC yako imeisha ni utapeli."
+],
+"phishing": [
+"Phishing",
+"hadaa",
+"Ujumbe wa uongo unaoonekana kama umetoka benki, posta au dukani. Unataka nenosiri lako au pesa zako.",
+"Usiguse kiungo. Piga namba iliyoandikwa kwenye kadi yako ya benki."
+],
+"malware": [
+"Malware",
+"virusi",
+"Programu au faili mbaya inayoingia kwenye simu ili kuiba au kukupeleleza.",
+"Chukua programu kwenye App Store au Play Store tu."
+],
+"spam": [
+"Spam",
+"ujumbe taka",
+"Ujumbe, barua pepe na simu ambazo hukuziomba. Nyingi ni matangazo, na nyingine ni utapeli.",
+"Usijibu. Zuia namba hiyo."
+],
+"apk": [
+"Faili ya APK",
+"",
+"Faili inayoweka programu kwenye simu ya Android bila Play Store.",
+"Mtu akikutumia, usiifungue, hata ikionekana kama kadi ya harusi au bili."
+],
+"vpn": [
+"VPN",
+"",
+"Programu inayopitisha intaneti yako kwenye kampuni nyingine. Wengine hawaoni unachofungua, lakini kampuni hiyo inaona.",
+"Watu wengi hawaihitaji. Kuwa mwangalifu na za bure."
+],
+"browser": [
+"Kivinjari",
+"Browser",
+"Programu inayofungua tovuti. Kwenye iPhone ni Safari, na kwenye simu nyingi nyingine ni Chrome.",
+"Ili kufungua tovuti, gusa sehemu ya anwani na uandike jina lake."
+],
+"cookies": [
+"Vidakuzi",
+"Cookies",
+"Maandishi madogo ambayo tovuti huweka kwenye simu yako ili ikutambue wakati mwingine.",
+"Ukurasa ukiuliza, unaweza kukataa. Kurasa nyingi bado zitafanya kazi."
+],
+"cloud": [
+"Wingu",
+"Cloud, iCloud, Google Drive",
+"Nafasi kwenye kompyuta za kampuni ambapo picha na hati zako huwekwa kupitia intaneti.",
+"Simu yako ikiharibika au ikipotea, ulivyoweka huko bado viko salama."
+],
+"backup": [
+"Nakala rudufu",
+"Backup",
+"Nakala ya pili ya vitu vilivyo kwenye simu yako, iliyowekwa mahali pengine.",
+"Itengeneze kabla ya kubadilisha simu. Simu ikiharibika, utapata picha zako tena."
+],
+"cache": [
+"Cache",
+"akiba",
+"Faili ndogo ambazo programu huweka ili ifunguke haraka.",
+"Unaweza kuzifuta simu ikijaa. Picha na ujumbe wako vitabaki."
+],
+"esim": [
+"eSIM",
+"",
+"Laini ya SIM iliyo tayari ndani ya simu. Huhitaji kuingiza kitu.",
+"Unaipata kwa kampuni yako ya simu. Inachukua nafasi ya kadi ndogo."
+],
+"qr": [
+"Msimbo wa QR",
+"QR code",
+"Mraba wa nukta ndogo nyeusi na nyeupe. Kamera ikiutazama, ukurasa au malipo hufunguka.",
+"Unauchanganua ili kulipa. Huhitaji kamwe kuuchanganua ili kupokea pesa."
+],
+"roaming": [
+"Roaming",
+"matumizi nje ya nchi",
+"Kutumia simu yako katika nchi nyingine, kupitia kampuni ya simu ya huko.",
+"Inaweza kugharimu sana. Uliza kampuni yako bei kabla ya kusafiri."
+],
+"hotspot": [
+"Hotspot",
+"mtandaopepe",
+"Simu yako inashiriki intaneti yake na simu nyingine au kompyuta.",
+"Inatumia data yako. Izime ukimaliza."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Inaunganisha simu yako bila waya na vitu vilivyo karibu, kama visikizi au gari.",
+"Kitu usichokijua kikiomba kuunganishwa, kataa."
+],
+"nfc": [
+"NFC",
+"lipa kwa kugusa",
+"Inaiwezesha simu kulipa au kusoma kadi vikiwa karibu sana.",
+"Usiweke kadi yako ya benki karibu na simu kwa sababu mtu anayepiga amesema."
+],
+"imei": [
+"IMEI",
+"",
+"Namba ndefu ambayo ni ya simu yako tu, kama namba ya gari.",
+"Iandike kutoka kwenye boksi. Polisi na kampuni ya simu wataiuliza simu ikiibiwa."
+],
+"reset": [
+"Factory reset",
+"kurejesha hali ya kiwandani",
+"Inafuta kila kitu kwenye simu, kana kwamba ni mpya. Picha na ujumbe wako hupotea.",
+"Usiifanye kamwe kwa sababu mtu anayepiga amesema. Ukimpa mtu simu, hifadhi picha zako kwanza."
+]
+}

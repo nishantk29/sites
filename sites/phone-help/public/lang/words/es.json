@@ -1,0 +1,148 @@
+{
+"also": "También se llama {names}",
+"ask": "qué es, qué son, qué significa, qué quiere decir, significado",
+"mfa": [
+"MFA",
+"2FA, verificación en dos pasos",
+"Una segunda comprobación al entrar en su cuenta. Después de la contraseña, escribe un código o toca Sí en su teléfono.",
+"Actívela en su correo y en su banco. Así, quien le robe la contraseña no podrá entrar."
+],
+"otp": [
+"OTP",
+"código de un solo uso, código de verificación",
+"Un número que le envían y que sirve una sola vez. Demuestra que el teléfono está en su mano.",
+"No se lo diga a nadie, aunque diga que llama del banco."
+],
+"passkey": [
+"Passkey",
+"llave de acceso, clave de acceso",
+"Una forma de entrar con la cara, el dedo o el PIN de su teléfono. No hay contraseña que recordar.",
+"Acéptela en su propio teléfono. No la acepte en uno que usan otras personas."
+],
+"authapp": [
+"App de autenticación",
+"Authenticator",
+"Una app que muestra un código nuevo cada medio minuto. Usted escribe ese código para entrar.",
+"No le lea el código a nadie que le llame."
+],
+"captcha": [
+"CAPTCHA",
+"No soy un robot",
+"Una prueba corta, como tocar todas las fotos con un autobús. Demuestra que usted es una persona y no una máquina.",
+"Toque solo las fotos. Si la página le pide copiar algo o dar una contraseña, ciérrela."
+],
+"kyc": [
+"KYC",
+"conozca a su cliente",
+"La comprobación que hace el banco para saber quién es usted. Le pide su documento de identidad.",
+"Hágala en el banco o en la app del propio banco. Un mensaje con un enlace que dice que su KYC venció es un engaño."
+],
+"phishing": [
+"Phishing",
+"suplantación",
+"Un mensaje falso que parece de su banco, del correo o de una tienda. Quiere su contraseña o su dinero.",
+"No toque el enlace. Llame al número impreso en su tarjeta del banco."
+],
+"malware": [
+"Malware",
+"virus",
+"Una app o un archivo malo que entra en su teléfono para robarle o vigilarle.",
+"Baje apps solo de App Store o Play Store."
+],
+"spam": [
+"Spam",
+"correo no deseado",
+"Mensajes, correos y llamadas que usted no pidió. Muchos son anuncios y algunos son engaños.",
+"No conteste. Bloquee el número."
+],
+"apk": [
+"Archivo APK",
+"",
+"Un archivo que pone una app en un teléfono Android sin pasar por Play Store.",
+"Si alguien se lo manda, no lo abra, aunque parezca una invitación de boda o una factura."
+],
+"vpn": [
+"VPN",
+"",
+"Una app que pasa su internet por otra empresa. Los demás no ven qué páginas abre, pero esa empresa sí.",
+"La mayoría de la gente no la necesita. Cuidado con las gratis."
+],
+"browser": [
+"Navegador",
+"",
+"La app que abre las páginas web. En el iPhone es Safari. En casi todos los demás es Chrome.",
+"Para abrir una página, toque la barra de la dirección y escriba su nombre."
+],
+"cookies": [
+"Cookies",
+"",
+"Notas pequeñas que una página guarda en su teléfono para reconocerle la próxima vez.",
+"Cuando una página le pregunte, puede decir que no. Casi todas siguen funcionando."
+],
+"cloud": [
+"Nube",
+"iCloud, Google Drive",
+"Espacio en los computadores de una empresa donde se guardan sus fotos y papeles por internet.",
+"Si su teléfono se rompe o se pierde, lo que guardó ahí sigue a salvo."
+],
+"backup": [
+"Copia de seguridad",
+"backup, respaldo",
+"Una segunda copia de lo que hay en su teléfono, guardada en otro lugar.",
+"Hágala antes de cambiar de teléfono. Si se rompe, podrá recuperar sus fotos."
+],
+"cache": [
+"Caché",
+"",
+"Archivos pequeños que una app guarda para abrirse más rápido.",
+"Puede borrarla cuando el teléfono esté lleno. Sus fotos y mensajes se quedan."
+],
+"esim": [
+"eSIM",
+"",
+"Una tarjeta SIM que ya está dentro del teléfono. No hay que meter nada.",
+"Se la da su compañía de teléfono. Reemplaza a la tarjeta pequeña."
+],
+"qr": [
+"Código QR",
+"",
+"Un cuadrado de puntos blancos y negros. Cuando la cámara lo mira, se abre una página o un pago.",
+"Se escanea para pagar. Para recibir dinero nunca hace falta escanear uno."
+],
+"roaming": [
+"Roaming",
+"itinerancia",
+"Usar su teléfono en otro país, a través de una compañía de allí.",
+"Puede costar mucho. Pregunte el precio a su compañía antes de viajar."
+],
+"hotspot": [
+"Hotspot",
+"punto de acceso, compartir internet",
+"Su teléfono comparte su internet con otro teléfono o un computador.",
+"Gasta su internet. Apáguelo cuando termine."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Une su teléfono sin cable con cosas cercanas, como unos audífonos o el auto.",
+"Si algo que no conoce pide conectarse, diga que no."
+],
+"nfc": [
+"NFC",
+"pago sin contacto",
+"Permite que su teléfono pague o lea una tarjeta cuando los dos están muy cerca.",
+"No acerque su tarjeta del banco al teléfono porque se lo diga alguien que llama."
+],
+"imei": [
+"IMEI",
+"",
+"Un número largo que es solo de su teléfono, como la placa de un auto.",
+"Anótelo de la caja. La policía y su compañía se lo piden si le roban el teléfono."
+],
+"reset": [
+"Restablecer de fábrica",
+"factory reset",
+"Borra todo lo que hay en el teléfono, como si fuera nuevo. Sus fotos y mensajes se pierden.",
+"No lo haga nunca porque se lo diga alguien que llama. Si va a regalar el teléfono, guarde antes sus fotos."
+]
+}

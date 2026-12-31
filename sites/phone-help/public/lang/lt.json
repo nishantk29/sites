@@ -1267,6 +1267,8 @@
  "end.open": "Atidaryti DI",
  "end.lost": "Pasakiau kodą ar daviau pinigų",
  "ask.ready": "Nukopijuokite tai ir įklijuokite programoje. Pakeiskite žodžius, kad tiktų jums.",
+ "words.title": "Ką reiškia šis žodis?",
+ "words.count": "Žodžių: {n}",
  "cuts.title": "Telefono gudrybės",
  "cuts.count": "Greiti būdai: {n}",
  "_phone": {

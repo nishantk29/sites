@@ -1,0 +1,148 @@
+{
+"also": "Sauc arī par {names}",
+"ask": "kas ir, kas tas ir, ko nozīmē, nozīmē, nozīme",
+"mfa": [
+"MFA",
+"2FA, divpakāpju apstiprināšana",
+"Otrā pārbaude, kad ienākat kontā. Pēc paroles ierakstāt vēl kodu vai telefonā nospiežat Jā.",
+"Ieslēdziet to e-pastam un bankai. Kas nozags paroli, tik un tā netiks iekšā."
+],
+"otp": [
+"OTP",
+"vienreizējs kods, apstiprinājuma kods",
+"Skaitlis, ko jums atsūta un kas der tikai vienu reizi. Tas rāda, ka telefons ir jūsu rokās.",
+"Nesakiet to nevienam, arī ne tam, kas saka, ka zvana no bankas."
+],
+"passkey": [
+"Passkey",
+"piekļuves atslēga",
+"Veids, kā ienākt ar seju, pirkstu vai telefona PIN. Parole nav jāatceras.",
+"Savā telefonā piekrītiet. Telefonā, ko lieto arī citi, atsakieties."
+],
+"authapp": [
+"Autentifikācijas lietotne",
+"Authenticator",
+"Lietotne, kas ik pēc pusminūtes rāda jaunu kodu. Šo kodu ierakstāt, kad ienākat.",
+"Nekad nelasiet kodu priekšā tam, kas jums zvana."
+],
+"captcha": [
+"CAPTCHA",
+"Es neesmu robots",
+"Mazs tests, piemēram, nospiest visas bildes ar autobusu. Tas rāda, ka esat cilvēks, nevis mašīna.",
+"Spiediet tikai bildes. Ja lapa prasa kaut ko kopēt vai paroli, aizveriet to."
+],
+"kyc": [
+"KYC",
+"identitātes pārbaude",
+"Tā banka pārbauda, kas jūs esat. Tā prasa personas dokumentu.",
+"Dariet to bankā vai pašas bankas lietotnē. Ziņa ar saiti, ka jūsu KYC ir beidzies, ir krāpšana."
+],
+"phishing": [
+"Pikšķerēšana",
+"Phishing",
+"Viltus ziņa, kas izskatās kā no bankas, pasta vai veikala. Tā grib jūsu paroli vai naudu.",
+"Nespiediet saiti. Zvaniet uz numuru, kas uzdrukāts uz bankas kartes."
+],
+"malware": [
+"Ļaunprogrammatūra",
+"Malware, vīruss",
+"Slikta lietotne vai fails, kas iekļūst telefonā, lai zagtu vai jūs novērotu.",
+"Ņemiet lietotnes tikai no App Store vai Play veikala."
+],
+"spam": [
+"Surogātpasts",
+"Spam",
+"Ziņas, e-pasti un zvani, ko neesat lūdzis. Daudzi ir reklāma, daži ir krāpšana.",
+"Neatbildiet. Bloķējiet numuru."
+],
+"apk": [
+"APK fails",
+"",
+"Fails, kas ieliek lietotni Android telefonā bez Play veikala.",
+"Ja kāds to atsūta, neveriet vaļā, pat ja tas izskatās pēc kāzu ielūguma vai rēķina."
+],
+"vpn": [
+"VPN",
+"",
+"Lietotne, kas laiž jūsu internetu caur citu uzņēmumu. Citi neredz, ko atverat, bet šis uzņēmums redz.",
+"Vairumam cilvēku to nevajag. Uzmanieties ar bezmaksas lietotnēm."
+],
+"browser": [
+"Pārlūks",
+"Browser",
+"Lietotne, kas atver tīmekļa lapas. iPhone tā ir Safari, vairumā citu telefonu Chrome.",
+"Lai atvērtu lapu, nospiediet adreses joslu un ierakstiet tās nosaukumu."
+],
+"cookies": [
+"Sīkdatnes",
+"Cookies",
+"Mazas piezīmes, ko lapa atstāj telefonā, lai nākamreiz jūs pazītu.",
+"Kad lapa jautā, varat atteikties. Vairums lapu tik un tā darbojas."
+],
+"cloud": [
+"Mākonis",
+"Cloud, iCloud, Google Drive",
+"Vieta uzņēmuma datoros, kur caur internetu glabājas jūsu bildes un papīri.",
+"Ja telefons saplīst vai pazūd, tas, kas tur ielikts, paliek."
+],
+"backup": [
+"Dublējums",
+"Backup, rezerves kopija",
+"Otra kopija tam, kas ir telefonā, citā vietā.",
+"Izveidojiet to, pirms maināt telefonu. Ja tas saplīst, bildes dabūsiet atpakaļ."
+],
+"cache": [
+"Kešatmiņa",
+"Cache",
+"Mazi faili, ko lietotne glabā, lai ātrāk atvērtos.",
+"Kad telefons ir pilns, tos var izdzēst. Bildes un ziņas paliek."
+],
+"esim": [
+"eSIM",
+"",
+"SIM karte, kas jau ir telefonā. Nekas nav jāliek iekšā.",
+"To dod jūsu operators. Tā aizstāj mazo karti."
+],
+"qr": [
+"QR kods",
+"",
+"Kvadrāts no maziem melniem un baltiem punktiņiem. Kad uz to skatās kamera, atveras lapa vai maksājums.",
+"To skenē, lai samaksātu. Lai saņemtu naudu, nekad nav jāskenē."
+],
+"roaming": [
+"Viesabonēšana",
+"Roaming",
+"Sava telefona lietošana citā valstī caur turienes operatoru.",
+"Tas var maksāt dārgi. Pirms brauciena pajautājiet operatoram cenu."
+],
+"hotspot": [
+"Tīklājs",
+"Hotspot, interneta kopīgošana",
+"Jūsu telefons dalās internetā ar citu telefonu vai datoru.",
+"Tas tērē jūsu internetu. Kad beidzat, izslēdziet."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Bez vada savieno telefonu ar lietām tuvumā, piemēram, austiņām vai auto.",
+"Ja grib pieslēgties kaut kas nepazīstams, atsakieties."
+],
+"nfc": [
+"NFC",
+"bezkontakta maksājums",
+"Ar to telefons maksā vai nolasa karti, kad tie ir pavisam tuvu.",
+"Nekad nelieciet bankas karti pie telefona tāpēc, ka tā saka zvanītājs."
+],
+"imei": [
+"IMEI",
+"",
+"Garš numurs, kas ir tikai jūsu telefonam, kā auto numura zīme.",
+"Pierakstiet to no kastes. Policija un operators to prasa, ja telefonu nozog."
+],
+"reset": [
+"Rūpnīcas iestatījumi",
+"Factory reset",
+"Izdzēš no telefona visu, it kā tas būtu jauns. Bildes un ziņas pazūd.",
+"Nekad to nedariet tāpēc, ka tā saka zvanītājs. Ja telefonu atdodat, vispirms saglabājiet bildes."
+]
+}

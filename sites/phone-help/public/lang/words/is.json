@@ -1,0 +1,148 @@
+{
+"also": "Líka kallað {names}",
+"ask": "hvað er, hvað þýðir, þýðir, merking",
+"mfa": [
+"MFA",
+"2FA, tveggja þrepa staðfesting",
+"Önnur athugun þegar þú skráir þig inn. Á eftir lykilorðinu slærðu líka inn kóða eða ýtir á Já í símanum.",
+"Kveiktu á þessu fyrir tölvupóstinn og bankann. Sá sem stelur lykilorðinu kemst samt ekki inn."
+],
+"otp": [
+"OTP",
+"einnota kóði, staðfestingarkóði",
+"Númer sem er sent til þín og virkar aðeins einu sinni. Það sýnir að síminn er í höndunum á þér.",
+"Segðu engum það, ekki heldur þeim sem segist hringja frá bankanum."
+],
+"passkey": [
+"Passkey",
+"aðgangslykill",
+"Leið til að skrá sig inn með andliti, fingri eða PIN-númeri símans. Það er ekkert lykilorð að muna.",
+"Samþykktu í þínum eigin síma. Hafnaðu í síma sem aðrir nota líka."
+],
+"authapp": [
+"Auðkenningarforrit",
+"Authenticator",
+"Forrit sem sýnir nýjan kóða á hálfrar mínútu fresti. Þú slærð hann inn þegar þú skráir þig inn.",
+"Lestu kóðann aldrei upp fyrir þann sem hringir í þig."
+],
+"captcha": [
+"CAPTCHA",
+"Ég er ekki vélmenni",
+"Lítið próf, til dæmis að ýta á allar myndir með strætó. Það sýnir að þú ert manneskja en ekki vél.",
+"Ýttu bara á myndirnar. Ef síðan biður þig að afrita eitthvað eða gefa lykilorð skaltu loka henni."
+],
+"kyc": [
+"KYC",
+"áreiðanleikakönnun",
+"Þannig kannar bankinn hver þú ert. Hann biður um skilríki.",
+"Gerðu þetta í bankanum eða í forriti bankans sjálfs. Skilaboð með hlekk um að KYC sé útrunnið eru svik."
+],
+"phishing": [
+"Vefveiðar",
+"Phishing",
+"Fölsk skilaboð sem líta út fyrir að vera frá bankanum, póstinum eða verslun. Þau vilja lykilorðið þitt eða peningana.",
+"Ekki ýta á hlekkinn. Hringdu í númerið sem stendur á bankakortinu."
+],
+"malware": [
+"Spilliforrit",
+"Malware, vírus",
+"Vont forrit eða skrá sem kemst í símann til að stela eða fylgjast með þér.",
+"Sæktu forrit aðeins í App Store eða Play Store."
+],
+"spam": [
+"Ruslpóstur",
+"Spam",
+"Skilaboð, tölvupóstur og símtöl sem þú baðst aldrei um. Margt er auglýsingar, sumt svik.",
+"Ekki svara. Lokaðu á númerið."
+],
+"apk": [
+"APK-skrá",
+"",
+"Skrá sem setur forrit í Android-síma án Play Store.",
+"Ef einhver sendir þér slíka skrá skaltu ekki opna hana, þótt hún líti út eins og brúðkaupsboð eða reikningur."
+],
+"vpn": [
+"VPN",
+"",
+"Forrit sem sendir netið þitt í gegnum annað fyrirtæki. Aðrir sjá ekki hvað þú opnar, en það fyrirtæki sér það.",
+"Flestir þurfa það ekki. Farðu varlega með þau ókeypis."
+],
+"browser": [
+"Vafri",
+"Browser",
+"Forritið sem opnar vefsíður. Í iPhone er það Safari, í flestum öðrum símum Chrome.",
+"Ýttu á reitinn með slóðinni og skrifaðu nafn síðunnar."
+],
+"cookies": [
+"Vafrakökur",
+"Cookies",
+"Litlir minnismiðar sem vefsíða geymir í símanum til að þekkja þig næst.",
+"Þegar síða spyr máttu segja nei. Flestar síður virka samt."
+],
+"cloud": [
+"Skýið",
+"Cloud, iCloud, Google Drive",
+"Pláss á tölvum fyrirtækis þar sem myndir og skjöl eru geymd í gegnum netið.",
+"Ef síminn bilar eða týnist er það sem þú geymdir þar enn til."
+],
+"backup": [
+"Öryggisafrit",
+"Backup",
+"Annað afrit af því sem er í símanum, geymt á öðrum stað.",
+"Taktu það áður en þú skiptir um síma. Ef síminn bilar færðu myndirnar aftur."
+],
+"cache": [
+"Skyndiminni",
+"Cache",
+"Litlar skrár sem forrit geymir til að opnast hraðar.",
+"Þú mátt hreinsa það þegar síminn er fullur. Myndir og skilaboð haldast."
+],
+"esim": [
+"eSIM",
+"",
+"SIM-kort sem er þegar inni í símanum. Það þarf ekki að setja neitt í hann.",
+"Þú færð það hjá símafyrirtækinu. Það kemur í stað litla kortsins."
+],
+"qr": [
+"QR-kóði",
+"",
+"Ferningur úr litlum svörtum og hvítum punktum. Þegar myndavélin sér hann opnast síða eða greiðsla.",
+"Þú skannar hann til að borga. Til að fá peninga þarf aldrei að skanna."
+],
+"roaming": [
+"Reiki",
+"Roaming",
+"Að nota símann í öðru landi, í gegnum símafyrirtæki þar.",
+"Það getur kostað mikið. Spurðu símafyrirtækið um verðið áður en þú ferð."
+],
+"hotspot": [
+"Heitur reitur",
+"Hotspot",
+"Síminn þinn deilir netinu sínu með öðrum síma eða tölvu.",
+"Það eyðir netinu þínu. Slökktu á því á eftir."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Það tengir símann þráðlaust við hluti nálægt, eins og heyrnartól eða bíl.",
+"Ef eitthvað ókunnugt vill tengjast skaltu hafna því."
+],
+"nfc": [
+"NFC",
+"snertilaus greiðsla",
+"Með því getur síminn borgað eða lesið kort þegar þau eru alveg saman.",
+"Haltu bankakortinu aldrei að símanum af því að sá sem hringir segir það."
+],
+"imei": [
+"IMEI",
+"",
+"Langt númer sem aðeins þinn sími hefur, eins og númeraplata á bíl.",
+"Skrifaðu það upp af kassanum. Lögreglan og símafyrirtækið spyrja um það ef símanum er stolið."
+],
+"reset": [
+"Verksmiðjustilling",
+"Factory reset",
+"Hún eyðir öllu úr símanum, eins og hann væri nýr. Myndir og skilaboð hverfa.",
+"Gerðu það aldrei af því að sá sem hringir segir það. Ef þú gefur símann skaltu vista myndirnar fyrst."
+]
+}

@@ -1,0 +1,148 @@
+{
+"also": "Pravimo tudi {names}",
+"ask": "kaj je, kaj pomeni, pomen, pomeni",
+"mfa": [
+"MFA",
+"2FA, preverjanje v dveh korakih",
+"Drugo preverjanje, ko se prijavite. Po geslu vpišete še kodo ali se na telefonu dotaknete Da.",
+"Vklopite ga za e-pošto in banko. Kdor vam ukrade geslo, še vedno ne more noter."
+],
+"otp": [
+"OTP",
+"enkratna koda, potrditvena koda",
+"Številka, ki vam jo pošljejo in velja samo enkrat. Pokaže, da je telefon v vaših rokah.",
+"Ne povejte je nikomur, niti tistemu, ki pravi, da kliče iz banke."
+],
+"passkey": [
+"Passkey",
+"ključ za dostop",
+"Način prijave z obrazom, prstom ali PIN-om telefona. Gesla si ni treba zapomniti.",
+"Na svojem telefonu se strinjajte. Na telefonu, ki ga uporabljajo tudi drugi, zavrnite."
+],
+"authapp": [
+"Aplikacija za preverjanje",
+"Authenticator",
+"Aplikacija, ki vsake pol minute pokaže novo kodo. To kodo vpišete ob prijavi.",
+"Kode nikoli ne preberite nekomu, ki vas kliče."
+],
+"captcha": [
+"CAPTCHA",
+"Nisem robot",
+"Majhen preizkus, na primer dotaknite se vseh slik z avtobusom. Pokaže, da ste človek in ne stroj.",
+"Dotikajte se samo slik. Če stran zahteva, da kaj kopirate ali vpišete geslo, jo zaprite."
+],
+"kyc": [
+"KYC",
+"preverjanje identitete",
+"Tako banka preveri, kdo ste. Želi vašo osebno izkaznico.",
+"Opravite ga v banki ali v aplikaciji same banke. Sporočilo s povezavo, da vam je KYC potekel, je prevara."
+],
+"phishing": [
+"Phishing",
+"lažno predstavljanje",
+"Lažno sporočilo, ki je videti kot iz banke, pošte ali trgovine. Hoče vaše geslo ali denar.",
+"Ne dotikajte se povezave. Pokličite številko, natisnjeno na bančni kartici."
+],
+"malware": [
+"Zlonamerna programska oprema",
+"Malware, virus",
+"Slaba aplikacija ali datoteka, ki pride v telefon, da krade ali vas opazuje.",
+"Aplikacije jemljite samo iz App Store ali Trgovine Play."
+],
+"spam": [
+"Spam",
+"neželena pošta",
+"Sporočila, e-pošta in klici, ki jih niste želeli. Veliko je oglasov, nekaj je prevar.",
+"Ne odgovarjajte. Blokirajte številko."
+],
+"apk": [
+"Datoteka APK",
+"",
+"Datoteka, ki naloži aplikacijo na telefon Android brez Trgovine Play.",
+"Če vam jo kdo pošlje, je ne odpirajte, tudi če je videti kot vabilo na poroko ali račun."
+],
+"vpn": [
+"VPN",
+"",
+"Aplikacija, ki vaš internet vodi prek drugega podjetja. Drugi ne vidijo, kaj odpirate, to podjetje pa vidi.",
+"Večina ljudi je ne potrebuje. Pri brezplačnih bodite previdni."
+],
+"browser": [
+"Brskalnik",
+"Browser",
+"Aplikacija, ki odpira spletne strani. Na iPhonu je to Safari, na večini drugih telefonov Chrome.",
+"Stran odprete tako, da se dotaknete vrstice z naslovom in vpišete njeno ime."
+],
+"cookies": [
+"Piškotki",
+"Cookies",
+"Majhni zapiski, ki jih stran pusti v telefonu, da vas naslednjič prepozna.",
+"Ko stran vpraša zanje, lahko zavrnete. Večina strani vseeno deluje."
+],
+"cloud": [
+"Oblak",
+"Cloud, iCloud, Google Drive",
+"Prostor na računalnikih podjetja, kjer se prek interneta hranijo vaše slike in dokumenti.",
+"Če se telefon pokvari ali izgubi, tisto, kar je tam, ostane."
+],
+"backup": [
+"Varnostna kopija",
+"Backup",
+"Druga kopija tega, kar je v telefonu, na drugem mestu.",
+"Naredite jo pred menjavo telefona. Če se pokvari, dobite slike nazaj."
+],
+"cache": [
+"Predpomnilnik",
+"Cache",
+"Majhne datoteke, ki jih aplikacija hrani, da se hitreje odpre.",
+"Lahko ga izbrišete, ko je telefon poln. Slike in sporočila ostanejo."
+],
+"esim": [
+"eSIM",
+"",
+"Kartica SIM, ki je že v telefonu. Ničesar ni treba vstaviti.",
+"Dobite jo pri svojem operaterju. Nadomesti majhno kartico."
+],
+"qr": [
+"Koda QR",
+"QR koda",
+"Kvadrat iz majhnih črnih in belih pik. Ko ga pogleda kamera, se odpre stran ali plačilo.",
+"Skenirate jo, da plačate. Da bi denar dobili, je nikoli ni treba skenirati."
+],
+"roaming": [
+"Gostovanje",
+"Roaming",
+"Uporaba vašega telefona v drugi državi prek tamkajšnjega operaterja.",
+"Lahko je drago. Pred potjo vprašajte operaterja za ceno."
+],
+"hotspot": [
+"Dostopna točka",
+"Hotspot",
+"Vaš telefon deli svoj internet z drugim telefonom ali računalnikom.",
+"Porablja vaš internet. Ko končate, jo izklopite."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Brez kabla poveže telefon s stvarmi v bližini, na primer s slušalkami ali avtom.",
+"Če se želi povezati nekaj neznanega, zavrnite."
+],
+"nfc": [
+"NFC",
+"brezstično plačilo",
+"Z njim telefon plača ali prebere kartico, ko sta čisto blizu.",
+"Bančne kartice nikoli ne prislonite k telefonu, ker tako reče nekdo, ki kliče."
+],
+"imei": [
+"IMEI",
+"",
+"Dolga številka, ki jo ima samo vaš telefon, kot registrska tablica avta.",
+"Prepišite jo s škatle. Policija in operater jo zahtevata, če vam telefon ukradejo."
+],
+"reset": [
+"Tovarniška ponastavitev",
+"Factory reset",
+"Izbriše vse s telefona, kot da je nov. Slike in sporočila izginejo.",
+"Nikoli je ne naredite, ker tako reče nekdo, ki kliče. Če telefon oddate, najprej shranite slike."
+]
+}

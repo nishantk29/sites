@@ -1262,6 +1262,8 @@
  "end.open": "Fungua programu ya AI",
  "end.lost": "Nilitoa msimbo au pesa",
  "ask.ready": "Nakili hii, kisha uibandike kwenye programu. Badilisha maneno yakufae.",
+ "words.title": "Neno hili lina maana gani?",
+ "words.count": "Maneno {n}",
  "cuts.title": "Njia za haraka za simu",
  "cuts.count": "Njia {n} za haraka",
  "_phone": {

@@ -1,0 +1,148 @@
+{
+"also": "Başqa adı: {names}",
+"ask": "nədir, nə deməkdir, nə demekdir, mənası",
+"mfa": [
+"MFA",
+"2FA, iki addımlı yoxlama",
+"Hesaba girəndə ikinci yoxlama. Paroldan sonra bir kod da yazırsınız və ya telefonda Bəli düyməsinə toxunursunuz.",
+"Onu e-poçt və bank üçün açın. Parolunuzu oğurlayan adam yenə də girə bilməz."
+],
+"otp": [
+"OTP",
+"birdəfəlik kod, təsdiq kodu",
+"Sizə göndərilən və yalnız bir dəfə işləyən rəqəm. Telefonun sizin əlinizdə olduğunu göstərir.",
+"Heç kimə deməyin, bankdan olduğunu desə də."
+],
+"passkey": [
+"Passkey",
+"giriş açarı",
+"Üzünüz, barmağınız və ya telefonun PIN-i ilə girmək üsulu. Yadda saxlanacaq parol yoxdur.",
+"Öz telefonunuzda razı olun. Başqalarının da işlətdiyi telefonda razı olmayın."
+],
+"authapp": [
+"Authenticator tətbiqi",
+"",
+"Hər yarım dəqiqədə yeni kod göstərən tətbiq. Girəndə həmin kodu yazırsınız.",
+"Sizə zəng edən heç kimə kodu oxumayın."
+],
+"captcha": [
+"CAPTCHA",
+"Mən robot deyiləm",
+"Kiçik yoxlama, məsələn, avtobus olan bütün şəkillərə toxunmaq. Sizin maşın yox, insan olduğunuzu göstərir.",
+"Yalnız şəkillərə toxunun. Səhifə nəyisə köçürməyi və ya parol yazmağı istəsə, bağlayın."
+],
+"kyc": [
+"KYC",
+"şəxsiyyətin yoxlanması",
+"Bankın sizin kim olduğunuzu bilmək üçün etdiyi yoxlama. Şəxsiyyət vəsiqənizi istəyir.",
+"Bunu bankda və ya bankın öz tətbiqində edin. KYC-nin vaxtı bitib deyən keçidli mesaj fırıldaqdır."
+],
+"phishing": [
+"Fişinq",
+"Phishing",
+"Bankdan, poçtdan və ya mağazadan gəlmiş kimi görünən saxta mesaj. Parolunuzu və ya pulunuzu istəyir.",
+"Keçidə toxunmayın. Bank kartınızın üstündəki nömrəyə zəng edin."
+],
+"malware": [
+"Zərərli proqram",
+"Malware, virus",
+"Oğurlamaq və ya sizi izləmək üçün telefona girən pis tətbiq və ya fayl.",
+"Tətbiqləri yalnız App Store və ya Play Store-dan götürün."
+],
+"spam": [
+"Spam",
+"",
+"İstəmədiyiniz mesajlar, məktublar və zənglər. Çoxu reklamdır, bəzisi fırıldaqdır.",
+"Cavab verməyin. Nömrəni bloklayın."
+],
+"apk": [
+"APK faylı",
+"",
+"Android telefona Play Store-suz tətbiq quran fayl.",
+"Kimsə göndərsə, açmayın, toy dəvətnaməsinə və ya qəbzə oxşasa da."
+],
+"vpn": [
+"VPN",
+"",
+"İnternetinizi başqa şirkətdən keçirən tətbiq. Başqaları nə açdığınızı görmür, amma həmin şirkət görür.",
+"Əksər insanlara lazım deyil. Pulsuz olanlarla ehtiyatlı olun."
+],
+"browser": [
+"Brauzer",
+"Browser",
+"Saytları açan tətbiq. iPhone-da Safari, əksər başqa telefonlarda Chrome.",
+"Saytı açmaq üçün ünvan sətrinə toxunun və adını yazın."
+],
+"cookies": [
+"Kukilər",
+"Cookies",
+"Saytın növbəti dəfə sizi tanımaq üçün telefonda saxladığı kiçik qeydlər.",
+"Səhifə soruşanda yox deyə bilərsiniz. Əksər səhifələr yenə işləyir."
+],
+"cloud": [
+"Bulud",
+"Cloud, iCloud, Google Drive",
+"Bir şirkətin kompüterlərində yer. Şəkilləriniz və sənədləriniz internetlə orada saxlanır.",
+"Telefon xarab olsa və ya itsə də, orada saxladıqlarınız qalır."
+],
+"backup": [
+"Ehtiyat nüsxə",
+"Backup",
+"Telefondakıların başqa yerdə saxlanan ikinci nüsxəsi.",
+"Telefonu dəyişməzdən əvvəl edin. Telefon xarab olsa, şəkillərinizi geri alarsınız."
+],
+"cache": [
+"Keş",
+"Cache",
+"Tətbiqin daha tez açılmaq üçün saxladığı kiçik fayllar.",
+"Telefon dolanda silə bilərsiniz. Şəkillər və mesajlar qalır."
+],
+"esim": [
+"eSIM",
+"",
+"Telefonun içində artıq olan SİM. Heç nə taxmaq lazım deyil.",
+"Onu telefon şirkətinizdən alırsınız. Kiçik kartın yerini tutur."
+],
+"qr": [
+"QR kod",
+"",
+"Kiçik qara və ağ nöqtələrdən ibarət kvadrat. Kamera ona baxanda səhifə və ya ödəniş açılır.",
+"Ödəmək üçün oxudursunuz. Pul almaq üçün heç vaxt oxutmaq lazım deyil."
+],
+"roaming": [
+"Rouminq",
+"Roaming",
+"Telefonunuzu başqa ölkədə, oradakı telefon şirkəti ilə işlətmək.",
+"Baha ola bilər. Yola çıxmazdan əvvəl qiymətini telefon şirkətindən soruşun."
+],
+"hotspot": [
+"Hotspot",
+"internet paylaşmaq",
+"Telefonunuz internetini başqa telefonla və ya kompüterlə bölüşür.",
+"İnternetinizi xərcləyir. İşiniz bitəndə söndürün."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Telefonu qulaqlıq və ya maşın kimi yaxındakı şeylərə simsiz bağlayır.",
+"Tanımadığınız bir şey qoşulmaq istəsə, yox deyin."
+],
+"nfc": [
+"NFC",
+"təmassız ödəniş",
+"Telefonu cihaza və ya karta yaxınlaşdıranda ödəniş edir və ya kartı oxuyur.",
+"Zəng edən dedi deyə bank kartını telefona yaxınlaşdırmayın."
+],
+"imei": [
+"IMEI",
+"",
+"Maşın nömrəsi kimi, yalnız sizin telefona aid uzun nömrə.",
+"Qutusundan baxıb yazın. Telefon oğurlansa, polis və telefon şirkəti onu soruşur."
+],
+"reset": [
+"Zavod ayarlarına qaytarma",
+"Factory reset",
+"Telefondakı hər şeyi silir, təzə kimi olur. Şəkillər və mesajlar gedir.",
+"Zəng edən dedi deyə heç vaxt etməyin. Telefonu kiməsə verirsinizsə, əvvəl şəkilləri saxlayın."
+]
+}

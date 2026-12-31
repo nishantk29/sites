@@ -1772,6 +1772,8 @@
    ]
   }
  },
+  "words.title": "Was bedeutet dieses Wort?",
+  "words.count": "{n} Wörter",
   "cuts.title": "Handgriffe am Telefon",
   "cuts.count": "{n} schnelle Wege"
 }

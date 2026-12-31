@@ -1,0 +1,148 @@
+{
+"also": "Hovorí sa aj {names}",
+"ask": "čo je, čo je to, čo znamená, význam",
+"mfa": [
+"MFA",
+"2FA, dvojstupňové overenie",
+"Druhá kontrola pri prihlásení. Po hesle ešte napíšete kód alebo ťuknete v telefóne na Áno.",
+"Zapnite ho pri e-maile a pri banke. Kto vám ukradne heslo, aj tak sa dnu nedostane."
+],
+"otp": [
+"OTP",
+"jednorazový kód, overovací kód",
+"Číslo, ktoré vám pošlú a ktoré platí len raz. Ukazuje, že máte telefón v ruke.",
+"Nikomu ho nehovorte, ani tomu, kto tvrdí, že volá z banky."
+],
+"passkey": [
+"Passkey",
+"prístupový kľúč",
+"Prihlásenie tvárou, prstom alebo PIN kódom telefónu. Nemusíte si pamätať žiadne heslo.",
+"Na svojom telefóne súhlaste. Na telefóne, ktorý používa aj niekto iný, odmietnite."
+],
+"authapp": [
+"Overovacia aplikácia",
+"Authenticator",
+"Aplikácia, ktorá každú polminútu ukáže nový kód. Ten kód píšete pri prihlásení.",
+"Nikdy kód nečítajte niekomu, kto vám volá."
+],
+"captcha": [
+"CAPTCHA",
+"Nie som robot",
+"Malá skúška, napríklad ťuknúť na všetky obrázky s autobusom. Ukazuje, že ste človek, a nie stroj.",
+"Ťukajte len na obrázky. Ak máte niečo skopírovať alebo napísať heslo, stránku zatvorte."
+],
+"kyc": [
+"KYC",
+"overenie totožnosti",
+"Tak si banka overuje, kto ste. Chce váš občiansky preukaz.",
+"Urobte to v banke alebo v aplikácii samotnej banky. Správa s odkazom, že vám vypršalo KYC, je podvod."
+],
+"phishing": [
+"Phishing",
+"podvodná správa",
+"Falošná správa, ktorá vyzerá ako z banky, pošty alebo obchodu. Chce vaše heslo alebo peniaze.",
+"Neťukajte na odkaz. Zavolajte na číslo vytlačené na vašej bankovej karte."
+],
+"malware": [
+"Malvér",
+"Malware, vírus",
+"Zlá aplikácia alebo súbor, ktorý sa dostane do telefónu, aby kradol alebo vás sledoval.",
+"Aplikácie berte len z App Store alebo Obchodu Play."
+],
+"spam": [
+"Spam",
+"nevyžiadaná pošta",
+"Správy, e-maily a hovory, o ktoré ste nestáli. Veľa z nich je reklama, niektoré sú podvod.",
+"Neodpovedajte. Číslo zablokujte."
+],
+"apk": [
+"Súbor APK",
+"",
+"Súbor, ktorý dá aplikáciu do telefónu s Androidom bez Obchodu Play.",
+"Ak vám ho niekto pošle, neotvárajte ho, aj keď vyzerá ako svadobné oznámenie alebo účet."
+],
+"vpn": [
+"VPN",
+"",
+"Aplikácia, ktorá vedie váš internet cez inú firmu. Ostatní nevidia, čo otvárate, ale tá firma áno.",
+"Väčšina ľudí ju nepotrebuje. Pri tých zadarmo buďte opatrní."
+],
+"browser": [
+"Prehliadač",
+"Browser",
+"Aplikácia, ktorá otvára webové stránky. Na iPhone je to Safari, na väčšine iných telefónov Chrome.",
+"Stránku otvoríte tak, že ťuknete na riadok s adresou a napíšete jej meno."
+],
+"cookies": [
+"Cookies",
+"súbory cookie",
+"Malé poznámky, ktoré si stránka nechá v telefóne, aby vás nabudúce spoznala.",
+"Keď sa na ne stránka opýta, môžete odmietnuť. Väčšina stránok funguje aj tak."
+],
+"cloud": [
+"Cloud",
+"iCloud, Disk Google",
+"Miesto na počítačoch firmy, kde máte cez internet uložené fotky a dokumenty.",
+"Ak sa telefón pokazí alebo stratí, čo je tam, zostane."
+],
+"backup": [
+"Záloha",
+"Backup",
+"Druhá kópia toho, čo máte v telefóne, na inom mieste.",
+"Urobte ju pred výmenou telefónu. Ak sa pokazí, fotky získate späť."
+],
+"cache": [
+"Vyrovnávacia pamäť",
+"Cache",
+"Malé súbory, ktoré si aplikácia necháva, aby sa rýchlejšie otvorila.",
+"Keď je telefón plný, môžete ju vymazať. Fotky a správy zostanú."
+],
+"esim": [
+"eSIM",
+"",
+"SIM karta, ktorá už je vnútri telefónu. Nič sa nevkladá.",
+"Dostanete ju od svojho operátora. Nahradí malú kartičku."
+],
+"qr": [
+"QR kód",
+"",
+"Štvorec z malých čiernych a bielych bodiek. Keď sa naň pozrie fotoaparát, otvorí sa stránka alebo platba.",
+"Skenuje sa, keď chcete zaplatiť. Aby ste peniaze dostali, nikdy skenovať nemusíte."
+],
+"roaming": [
+"Roaming",
+"",
+"Používanie vášho telefónu v inej krajine cez tamojšieho operátora.",
+"Môže to stáť veľa. Opýtajte sa operátora na cenu, kým pôjdete."
+],
+"hotspot": [
+"Hotspot",
+"zdieľanie internetu",
+"Váš telefón sa delí o internet s iným telefónom alebo počítačom.",
+"Míňa to váš internet. Keď skončíte, vypnite ho."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Spojí telefón bez kábla s vecami nablízku, napríklad so slúchadlami alebo autom.",
+"Ak sa chce pripojiť niečo, čo nepoznáte, odmietnite."
+],
+"nfc": [
+"NFC",
+"bezkontaktné platenie",
+"Vďaka nemu telefón zaplatí alebo prečíta kartu, keď sú tesne pri sebe.",
+"Nikdy neprikladajte bankovú kartu k telefónu, lebo to chce niekto, kto volá."
+],
+"imei": [
+"IMEI",
+"",
+"Dlhé číslo, ktoré má len váš telefón, ako značka na aute.",
+"Odpíšte si ho zo škatule. Polícia aj operátor ho chcú, keď vám telefón ukradnú."
+],
+"reset": [
+"Továrenské nastavenia",
+"Factory reset",
+"Vymaže z telefónu všetko, akoby bol nový. Fotky a správy zmiznú.",
+"Nikdy to nerobte, lebo to chce niekto, kto volá. Ak telefón dávate preč, najprv si uložte fotky."
+]
+}

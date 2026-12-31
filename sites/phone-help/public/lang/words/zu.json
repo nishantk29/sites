@@ -1,0 +1,148 @@
+{
+"also": "Libizwa nangokuthi {names}",
+"ask": "kuyini, yini i, yini, kusho ukuthini, lisho ukuthini, incazelo",
+"mfa": [
+"MFA",
+"2FA, ukuqinisekisa ngezinyathelo ezimbili",
+"Ukuhlola kwesibili lapho ungena ku-akhawunti. Ngemva kwegama eliyimfihlo, ubhala nekhodi noma uthepha u-Yebo efonini yakho.",
+"Kuvulele i-imeyili nebhange lakho. Isela elinegama lakho eliyimfihlo alikwazi ukungena."
+],
+"otp": [
+"OTP",
+"ikhodi yesikhathi esisodwa",
+"Inombolo oyithunyelelwayo esebenza kanye kuphela. Ikhombisa ukuthi ifoni isesandleni sakho.",
+"Ungayitsheli muntu, noma ethi ushaya ebhange."
+],
+"passkey": [
+"Passkey",
+"ukhiye wokungena",
+"Indlela yokungena ngobuso, ngomunwe noma nge-PIN yefoni yakho. Alikho igama eliyimfihlo okufanele ulikhumbule.",
+"Vuma efonini yakho. Yenqaba efonini esetshenziswa nangabanye."
+],
+"authapp": [
+"I-app ye-Authenticator",
+"",
+"I-app ekhombisa ikhodi entsha njalo ngengxenye yomzuzu. Ubhala leyo khodi lapho ungena.",
+"Ungalokothi ufundele umuntu okushayelayo ikhodi."
+],
+"captcha": [
+"CAPTCHA",
+"Angilona irobhothi",
+"Isivivinyo esincane, njengokuthepha zonke izithombe ezinebhasi. Sikhombisa ukuthi ungumuntu, awuwona umshini.",
+"Thepha izithombe kuphela. Uma ikhasi licela ukopishe okuthile noma unike igama eliyimfihlo, livale."
+],
+"kyc": [
+"KYC",
+"FICA, ukuqinisekisa ukuthi ungubani",
+"Ukuhlola okwenziwa yibhange ukuze lazi ukuthi ungubani. Licela umazisi wakho.",
+"Kwenze ebhange noma ku-app yebhange uqobo. Umlayezo onelinki othi i-KYC yakho iphelelwe wumkhonyovu."
+],
+"phishing": [
+"Phishing",
+"ukweba imininingwane",
+"Umlayezo wamanga obukeka sengathi uvela ebhange, eposini noma esitolo. Ufuna igama lakho eliyimfihlo noma imali yakho.",
+"Ungayithephi ilinki. Shayela inombolo ebhalwe ekhadini lakho lasebhange."
+],
+"malware": [
+"Malware",
+"igciwane, ivayirasi",
+"I-app embi noma ifayela elingena efonini ukuze lebe noma likuqaphe.",
+"Thatha ama-app ku-App Store noma ku-Play Store kuphela."
+],
+"spam": [
+"Spam",
+"ugaxekile",
+"Imilayezo, ama-imeyili nezingcingo ongazange uzicele. Eziningi yizikhangiso, ezinye wumkhonyovu.",
+"Ungaphenduli. Vimba inombolo."
+],
+"apk": [
+"Ifayela le-APK",
+"",
+"Ifayela elifaka i-app efonini ye-Android ngaphandle kwe-Play Store.",
+"Uma othile ekuthumelela lona, ungalivuli, noma libukeka njengesimemo somshado noma i-akhawunti."
+],
+"vpn": [
+"VPN",
+"",
+"I-app edlulisa i-inthanethi yakho kwenye inkampani. Abanye ababoni ukuthi uvulani, kodwa leyo nkampani iyabona.",
+"Abantu abaningi abayidingi. Qaphela ezamahhala."
+],
+"browser": [
+"Isiphequluli",
+"Browser",
+"I-app evula amawebhusayithi. Ku-iPhone yi-Safari, kwamanye amafoni amaningi yi-Chrome.",
+"Ukuze uvule iwebhusayithi, thepha indawo yekheli bese ubhala igama layo."
+],
+"cookies": [
+"Amakhukhi",
+"Cookies",
+"Amanothi amancane agcinwa yiwebhusayithi efonini yakho ukuze ikwazi ngokuzayo.",
+"Uma ikhasi libuza, ungenqaba. Amakhasi amaningi asasebenza."
+],
+"cloud": [
+"Ifu",
+"Cloud, iCloud, Google Drive",
+"Indawo kumakhompyutha enkampani lapho izithombe namaphepha akho kugcinwa khona nge-inthanethi.",
+"Uma ifoni iphuka noma ilahleka, okugcine lapho kusaphephile."
+],
+"backup": [
+"Ikhophi eyisipele",
+"Backup",
+"Ikhophi yesibili yalokho okusefonini yakho, egcinwe kwenye indawo.",
+"Yenze ngaphambi kokushintsha ifoni. Uma ifoni iphuka, uzothola izithombe zakho."
+],
+"cache": [
+"Cache",
+"inqolobane",
+"Amafayela amancane i-app ewagcinayo ukuze ivuleke ngokushesha.",
+"Ungawasula uma ifoni igcwele. Izithombe nemilayezo yakho kuyasala."
+],
+"esim": [
+"eSIM",
+"",
+"I-SIM esivele ingaphakathi efonini. Akukho okufanele ukufake.",
+"Uyithola enkampanini yakho yefoni. Ithatha indawo yekhadi elincane."
+],
+"qr": [
+"Ikhodi ye-QR",
+"QR code",
+"Isikwele samachashazi amancane amnyama namhlophe. Uma ikhamera isibuka, kuvuleka ikhasi noma inkokhelo.",
+"Uyayiskena ukuze ukhokhe. Awudingi neze ukuskena ukuze uthole imali."
+],
+"roaming": [
+"Roaming",
+"ukuzulazula",
+"Ukusebenzisa ifoni yakho kwelinye izwe, ngenkampani yefoni yakhona.",
+"Kungabiza kakhulu. Buza inkampani yakho intengo ngaphambi kokuhamba."
+],
+"hotspot": [
+"Hotspot",
+"i-hotspot",
+"Ifoni yakho yabelana nge-inthanethi yayo nenye ifoni noma ikhompyutha.",
+"Idla idatha yakho. Yicishe uma usuqedile."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Ixhuma ifoni yakho ngaphandle kwentambo nezinto eziseduze, njengama-earphone noma imoto.",
+"Uma into ongayazi icela ukuxhuma, yenqaba."
+],
+"nfc": [
+"NFC",
+"thepha ukhokhe",
+"Yenza ifoni ikwazi ukukhokha noma ukufunda ikhadi uma kusondelene.",
+"Ungalokothi ubeke ikhadi lasebhange efonini ngoba umuntu oshayayo esho njalo."
+],
+"imei": [
+"IMEI",
+"",
+"Inombolo ende okungeyefoni yakho kuphela, njengenombolo yemoto.",
+"Yibhale uyithathe ebhokisini. Amaphoyisa nenkampani yefoni bayayibuza uma ifoni yebiwe."
+],
+"reset": [
+"Factory reset",
+"ukusetha kabusha",
+"Isula konke okusefonini, sengathi yintsha. Izithombe nemilayezo yakho kuyalahleka.",
+"Ungalokothi ukwenze ngoba umuntu oshayayo esho njalo. Uma uyinika omunye, gcina izithombe zakho kuqala."
+]
+}

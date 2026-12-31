@@ -1267,6 +1267,8 @@
  "end.open": "Deschideți o aplicație AI",
  "end.lost": "Am dat un cod sau bani",
  "ask.ready": "Copiați asta și lipiți-o în aplicație. Schimbați cuvintele ca să vi se potrivească.",
+ "words.title": "Ce înseamnă acest cuvânt?",
+ "words.count": "{n} cuvinte",
  "cuts.title": "Scurtături pe telefon",
  "cuts.count": "Scurtături: {n}",
  "_phone": {

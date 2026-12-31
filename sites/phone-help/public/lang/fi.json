@@ -1267,6 +1267,8 @@
  "end.open": "Avaa tekoäly",
  "end.lost": "Annoin koodin tai rahaa",
  "ask.ready": "Kopioi tämä ja liitä se sovellukseen. Muuta sanat itsellesi sopiviksi.",
+ "words.title": "Mitä tämä sana tarkoittaa?",
+ "words.count": "{n} sanaa",
  "cuts.title": "Puhelimen pikaliikkeet",
  "cuts.count": "{n} pikaliikettä",
  "_phone": {

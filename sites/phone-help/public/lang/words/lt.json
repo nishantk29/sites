@@ -1,0 +1,148 @@
+{
+"also": "Dar vadinama: {names}",
+"ask": "kas yra, kas tai, ką reiškia, reikšmė, reiškia",
+"mfa": [
+"MFA",
+"2FA, dviejų veiksmų patvirtinimas",
+"Antras patikrinimas prisijungiant. Po slaptažodžio dar įrašote kodą arba telefone paspaudžiate „Taip“.",
+"Įjunkite jį el. paštui ir bankui. Kas pavogs slaptažodį, vis tiek neįeis."
+],
+"otp": [
+"OTP",
+"vienkartinis kodas, patvirtinimo kodas",
+"Skaičius, kurį jums atsiunčia ir kuris veikia tik vieną kartą. Jis rodo, kad telefonas jūsų rankose.",
+"Niekam jo nesakykite, net tam, kuris sako skambinantis iš banko."
+],
+"passkey": [
+"Passkey",
+"prieigos raktas",
+"Būdas prisijungti veidu, pirštu arba telefono PIN kodu. Nereikia prisiminti slaptažodžio.",
+"Savo telefone sutikite. Telefone, kuriuo naudojasi ir kiti, atsisakykite."
+],
+"authapp": [
+"Autentifikavimo programėlė",
+"Authenticator",
+"Programėlė, kuri kas pusę minutės rodo naują kodą. Tą kodą įrašote prisijungdami.",
+"Niekada neskaitykite kodo tam, kuris jums skambina."
+],
+"captcha": [
+"CAPTCHA",
+"Aš ne robotas",
+"Mažas testas, pavyzdžiui, paspausti visas nuotraukas su autobusu. Jis rodo, kad esate žmogus, o ne mašina.",
+"Spauskite tik nuotraukas. Jei puslapis prašo ką nors nukopijuoti ar slaptažodžio, uždarykite jį."
+],
+"kyc": [
+"KYC",
+"tapatybės patikrinimas",
+"Taip bankas tikrina, kas jūs esate. Jis prašo asmens dokumento.",
+"Darykite tai banke arba paties banko programėlėje. Žinutė su nuoroda, kad jūsų KYC baigėsi, yra apgaulė."
+],
+"phishing": [
+"Sukčiavimas",
+"Phishing, duomenų viliojimas",
+"Netikra žinutė, atrodanti kaip iš banko, pašto ar parduotuvės. Ji nori jūsų slaptažodžio arba pinigų.",
+"Nespauskite nuorodos. Skambinkite numeriu, išspausdintu ant banko kortelės."
+],
+"malware": [
+"Kenkėjiška programa",
+"Malware, virusas",
+"Bloga programėlė ar failas, patenkantis į telefoną vogti arba jus stebėti.",
+"Programėles imkite tik iš „App Store“ arba „Play“ parduotuvės."
+],
+"spam": [
+"Šlamštas",
+"Spam",
+"Žinutės, laiškai ir skambučiai, kurių neprašėte. Daug jų reklama, kai kurie apgaulė.",
+"Neatsakykite. Užblokuokite numerį."
+],
+"apk": [
+"APK failas",
+"",
+"Failas, kuris įdeda programėlę į „Android“ telefoną be „Play“ parduotuvės.",
+"Jei kas nors jį atsiuntė, neatidarykite, net jei atrodo kaip kvietimas į vestuves ar sąskaita."
+],
+"vpn": [
+"VPN",
+"",
+"Programėlė, kuri leidžia jūsų internetą per kitą įmonę. Kiti nemato, ką atidarote, bet ta įmonė mato.",
+"Daugumai žmonių jos nereikia. Saugokitės nemokamų."
+],
+"browser": [
+"Naršyklė",
+"Browser",
+"Programėlė, kuri atidaro svetaines. „iPhone“ tai „Safari“, daugumoje kitų telefonų „Chrome“.",
+"Norėdami atidaryti svetainę, paspauskite adreso juostą ir įrašykite jos pavadinimą."
+],
+"cookies": [
+"Slapukai",
+"Cookies",
+"Maži užrašai, kuriuos svetainė palieka telefone, kad kitą kartą jus atpažintų.",
+"Kai puslapis klausia, galite atsisakyti. Dauguma puslapių vis tiek veikia."
+],
+"cloud": [
+"Debesis",
+"Cloud, iCloud, Google Drive",
+"Vieta įmonės kompiuteriuose, kur internetu saugomos jūsų nuotraukos ir dokumentai.",
+"Jei telefonas suges ar pasimes, kas ten padėta, išliks."
+],
+"backup": [
+"Atsarginė kopija",
+"Backup",
+"Antra telefono turinio kopija, laikoma kitoje vietoje.",
+"Padarykite ją prieš keisdami telefoną. Jei jis suges, nuotraukas susigrąžinsite."
+],
+"cache": [
+"Talpykla",
+"Cache",
+"Maži failai, kuriuos programėlė laiko, kad greičiau atsidarytų.",
+"Kai telefonas pilnas, galite juos ištrinti. Nuotraukos ir žinutės lieka."
+],
+"esim": [
+"eSIM",
+"",
+"SIM kortelė, kuri jau yra telefono viduje. Nieko įdėti nereikia.",
+"Ją duoda jūsų ryšio bendrovė. Ji pakeičia mažą kortelę."
+],
+"qr": [
+"QR kodas",
+"",
+"Kvadratas iš mažų juodų ir baltų taškelių. Kai į jį pažiūri kamera, atsidaro puslapis arba mokėjimas.",
+"Jį nuskaitote, kad sumokėtumėte. Kad gautumėte pinigų, nuskaityti niekada nereikia."
+],
+"roaming": [
+"Tarptinklinis ryšys",
+"Roaming",
+"Kai savo telefonu naudojatės kitoje šalyje per tenykštę ryšio bendrovę.",
+"Gali daug kainuoti. Prieš kelionę paklauskite savo bendrovės kainos."
+],
+"hotspot": [
+"Viešosios prieigos taškas",
+"Hotspot, dalytis internetu",
+"Jūsų telefonas dalijasi internetu su kitu telefonu ar kompiuteriu.",
+"Tai naudoja jūsų internetą. Baigę išjunkite."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Be laido sujungia telefoną su šalia esančiais daiktais, pavyzdžiui, ausinėmis ar automobiliu.",
+"Jei nori prisijungti kas nors nepažįstamas, atsisakykite."
+],
+"nfc": [
+"NFC",
+"bekontaktis mokėjimas",
+"Su juo telefonas moka arba nuskaito kortelę, kai jie visai arti.",
+"Niekada nedėkite banko kortelės prie telefono todėl, kad taip liepia skambinantis."
+],
+"imei": [
+"IMEI",
+"",
+"Ilgas numeris, kurį turi tik jūsų telefonas, kaip automobilio numeris.",
+"Nusirašykite jį nuo dėžutės. Policija ir bendrovė jo klausia, jei telefoną pavagia."
+],
+"reset": [
+"Gamykliniai nustatymai",
+"Factory reset",
+"Ištrina viską iš telefono, lyg jis būtų naujas. Nuotraukos ir žinutės dingsta.",
+"Niekada to nedarykite todėl, kad taip liepia skambinantis. Jei telefoną atiduodate, pirma išsaugokite nuotraukas."
+]
+}

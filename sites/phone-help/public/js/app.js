@@ -118,14 +118,15 @@ const shortcuts = () => !quick() ? '' : `<a class="row" href="#shortcuts"><span 
 // Hard words and what they mean (words.js), offered like the shortcuts: only in a language that has them all.
 let terms = {}; const termsReady = () => terms.for === words;
 async function loadTerms() { const mine = words, got = await json(`lang/words/${words === english ? 'en' : lang}.json`); if (mine === words) terms = { ...got, for: mine }; }
+const drawn = (s) => (s && SHAPE[lang] ? SHAPE[lang](s) : s); // on the page only: the search reads the words as they are
 const explains = () => !!words['words.title'];
-const term = (id) => `<a class="row" href="#word-${id}"><span class="art">${tile(id, true, WORDS[id].tile)}</span><span class="name"><bdi>${head(terms[id][0])}</bdi>${terms[id][1] ? `<small>${esc(terms[id][1])}</small>` : ''}</span>${NEXT}</a>`;
+const term = (id) => `<a class="row" href="#word-${id}"><span class="art">${tile(id, true, WORDS[id].tile)}</span><span class="name"><bdi>${head(drawn(terms[id][0]))}</bdi>${terms[id][1] ? `<small>${esc(drawn(terms[id][1]))}</small>` : ''}</span>${NEXT}</a>`;
 const glossary = () => !explains() ? '' : `<a class="row" href="#words"><span class="art">${tile('words', true)}</span><span class="name">${head(t('words.title'))}<small>${esc(t('words.count', { n: Object.keys(WORDS).length }))}</small></span>${NEXT}</a>`;
 function allWords() {
   main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${head(t('words.title'))}</h1></div></div><section class="set list"><div class="wall wrap">${Object.keys(WORDS).map(term).join('')}</div>${translated('wrap')}</section>`;
 }
 function oneWord(id) {
-  const [name, also, what, act] = terms[id], { to } = WORDS[id], next = to && suits(to) ? to : '', other = also && terms.also.replace('{names}', also);
+  const [name, also, what, act] = terms[id].map(drawn), { to } = WORDS[id], next = to && suits(to) ? to : '', other = also && terms.also.replace('{names}', also);
   main.innerHTML = `<div class="answer term"><div class="top topic"><div class="wrap"><span class="art">${tile(id, true, WORDS[id].tile)}</span><h1><bdi>${head(name)}</bdi></h1>${other ? `<p>${prose(other)}</p>` : ''}</div></div>
     <div class="trail one wrap"><div class="words now"><p class="say">${prose(what)}</p><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 26)}</button><p class="do">${prose(act)}</p></div></div>
     ${next ? wall([next]) : ''}<div class="bar moves wrap"><button class="big plain" type="button" data-back>${PREV}${esc(t('step.back'))}</button></div>${translated('wrap')}</div>`;
@@ -198,7 +199,7 @@ function cut(id) {
 
 // --- Pages -----------------------------------------------------------------------------------------------------------------------
 // Said on the page itself until someone who grew up with the language has read it.
-const translated = (cls = '') => (lang === 'en' ? '' : `<p class="quiet by ${cls}">${esc(t('help.translated'))}</p>`);
+const translated = (cls = '') => (lang === 'en' ? '' : `<p class="quiet by ${cls}">${tie(esc(t('help.translated')))}</p>`);
 // The browser knows every country's name in every language it speaks. A language it lacks gets the English name.
 let regions = {};
 const region = (c, l = lang) => { const own = c in COUNTRIES && (l === lang ? words[`place.${c}`] : english[`place.${c}`]); if (own) return own; try { return (regions[l] ||= new Intl.DisplayNames([l, 'en'], { type: 'region', style: 'short' })).of(c.toUpperCase()); } catch { return c.toUpperCase(); } };
@@ -295,7 +296,7 @@ async function answer(text, final) {
   if (word && r.kind === 'none' && !fast.html) { main.classList.add('found'); box.innerHTML = `${word.html}${far}`; mend(); return; }
   if (r.kind === 'none' && far && !fast.html) { main.classList.add('found'); box.innerHTML = far; return; }
   if (r.kind === 'none' && !fast.html) { if (final) location.hash = 'ask'; else { main.classList.add('found'); box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s2)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`;} return; }
-  const ids = fast.only || (word?.first && r.kind === 'ask' && !risky) ? [] : shown; main.classList.add('found');
+  const ids = fast.only || (word?.first && r.kind === 'ask') ? [] : shown; main.classList.add('found');
   box.innerHTML = `${word?.first ? word.html : ''}${far}${fast.sure ? fast.html : ''}${r.kind === 'ask' && ids.length ? `<p class="tell wrap" style="padding-block:var(--s2)">${esc(t('search.unsure'))}</p>` : ''}${ids.length ? wall(ids, true) : ''}${word && !word.first ? word.html : ''}${fast.sure ? '' : fast.html}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask" data-none>${esc(t('search.none'))}</a></p>${ids.some((i) => seek.RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
   if (fast.html) film = moving(box);
   mend(); // the answers found come after the page was laid out

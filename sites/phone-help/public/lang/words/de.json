@@ -1,0 +1,148 @@
+{
+"also": "Heißt auch {names}",
+"ask": "was ist, was sind, was heißt, was bedeutet, bedeutung, bedeutet",
+"mfa": [
+"MFA",
+"2FA, Bestätigung in zwei Schritten",
+"Eine zweite Prüfung, wenn Sie sich anmelden. Nach dem Passwort tippen Sie noch einen Code ein oder tippen am Handy auf Ja.",
+"Schalten Sie das für E-Mail und Bank ein. Wer Ihr Passwort stiehlt, kommt dann trotzdem nicht hinein."
+],
+"otp": [
+"OTP",
+"Einmalcode, Bestätigungscode",
+"Eine Zahl, die Sie bekommen und die nur einmal gilt. Sie zeigt, dass Ihr Handy in Ihrer Hand ist.",
+"Sagen Sie sie niemandem, auch nicht jemandem, der angeblich von der Bank ist."
+],
+"passkey": [
+"Passkey",
+"",
+"Damit melden Sie sich mit Gesicht, Finger oder der PIN Ihres Handys an. Ein Passwort müssen Sie sich nicht merken.",
+"Sagen Sie auf Ihrem eigenen Handy Ja. Auf einem Handy, das andere mitbenutzen, sagen Sie Nein."
+],
+"authapp": [
+"Authenticator-App",
+"",
+"Eine App, die jede halbe Minute einen neuen Code zeigt. Diesen Code tippen Sie beim Anmelden ein.",
+"Lesen Sie den Code nie jemandem vor, der Sie anruft."
+],
+"captcha": [
+"CAPTCHA",
+"Ich bin kein Roboter",
+"Ein kleiner Test, zum Beispiel alle Bilder mit einem Bus antippen. Er zeigt, dass Sie ein Mensch sind und keine Maschine.",
+"Tippen Sie nur auf die Bilder. Sollen Sie etwas kopieren oder ein Passwort nennen, schließen Sie die Seite."
+],
+"kyc": [
+"KYC",
+"Identitätsprüfung",
+"Damit prüft die Bank, wer Sie sind. Sie will dafür Ihren Ausweis sehen.",
+"Machen Sie das in der Bank oder in der App der Bank. Eine Nachricht mit Link, dass Ihr KYC abgelaufen ist, ist Betrug."
+],
+"phishing": [
+"Phishing",
+"",
+"Eine falsche Nachricht, die aussieht wie von Ihrer Bank, der Post oder einem Laden. Sie will Ihr Passwort oder Ihr Geld.",
+"Tippen Sie nicht auf den Link. Rufen Sie die Nummer an, die auf Ihrer Bankkarte steht."
+],
+"malware": [
+"Schadsoftware",
+"Malware, Virus",
+"Eine böse App oder Datei, die auf Ihr Handy kommt, um zu stehlen oder Sie zu beobachten.",
+"Holen Sie Apps nur aus dem App Store oder dem Play Store."
+],
+"spam": [
+"Spam",
+"",
+"Nachrichten, E-Mails und Anrufe, die Sie nie wollten. Vieles ist Werbung, manches ist Betrug.",
+"Antworten Sie nicht. Blockieren Sie die Nummer."
+],
+"apk": [
+"APK-Datei",
+"",
+"Eine Datei, die eine App ohne den Play Store auf ein Android-Handy bringt.",
+"Schickt Ihnen jemand so eine Datei, öffnen Sie sie nicht, auch wenn sie wie eine Hochzeitskarte oder Rechnung aussieht."
+],
+"vpn": [
+"VPN",
+"",
+"Eine App, die Ihr Internet über eine andere Firma leitet. Andere sehen nicht, welche Seiten Sie öffnen, diese Firma aber schon.",
+"Die meisten brauchen keins. Vorsicht bei kostenlosen."
+],
+"browser": [
+"Browser",
+"",
+"Die App, die Internetseiten öffnet. Auf dem iPhone ist es Safari, auf den meisten anderen Handys Chrome.",
+"Um eine Seite zu öffnen, tippen Sie oben auf die Adresse und schreiben ihren Namen."
+],
+"cookies": [
+"Cookies",
+"",
+"Kleine Notizen, die eine Internetseite auf Ihrem Handy ablegt, damit sie Sie wiedererkennt.",
+"Fragt eine Seite danach, dürfen Sie Nein sagen. Die meisten Seiten gehen trotzdem."
+],
+"cloud": [
+"Cloud",
+"iCloud, Google Drive",
+"Platz auf den Computern einer Firma, wo Ihre Fotos und Papiere über das Internet liegen.",
+"Geht Ihr Handy kaputt oder verloren, ist alles, was dort liegt, noch da."
+],
+"backup": [
+"Backup",
+"Sicherungskopie",
+"Eine zweite Kopie von allem auf Ihrem Handy, an einem anderen Ort.",
+"Machen Sie eines, bevor Sie das Handy wechseln. Geht es kaputt, bekommen Sie Ihre Fotos zurück."
+],
+"cache": [
+"Cache",
+"",
+"Kleine Dateien, die eine App behält, damit sie schneller aufgeht.",
+"Ist das Handy voll, können Sie ihn leeren. Fotos und Nachrichten bleiben."
+],
+"esim": [
+"eSIM",
+"",
+"Eine SIM-Karte, die schon im Handy steckt. Sie müssen nichts einlegen.",
+"Sie bekommen sie von Ihrem Anbieter. Sie ersetzt die kleine Karte."
+],
+"qr": [
+"QR-Code",
+"",
+"Ein Quadrat aus kleinen schwarzen und weißen Punkten. Schaut die Kamera darauf, geht eine Seite oder eine Zahlung auf.",
+"Sie scannen ihn, um zu zahlen. Um Geld zu bekommen, müssen Sie nie einen scannen."
+],
+"roaming": [
+"Roaming",
+"",
+"Sie nutzen Ihr Handy in einem anderen Land, über einen Anbieter dort.",
+"Das kann viel kosten. Fragen Sie Ihren Anbieter vor der Reise nach dem Preis."
+],
+"hotspot": [
+"Hotspot",
+"Tethering",
+"Ihr Handy teilt sein Internet mit einem anderen Handy oder einem Computer.",
+"Das verbraucht Ihr Internet. Schalten Sie ihn danach aus."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Es verbindet Ihr Handy ohne Kabel mit Dingen in der Nähe, etwa Kopfhörern oder dem Auto.",
+"Will sich etwas verbinden, das Sie nicht kennen, sagen Sie Nein."
+],
+"nfc": [
+"NFC",
+"kontaktlos zahlen",
+"Damit kann Ihr Handy zahlen oder eine Karte lesen, wenn beide ganz nah sind.",
+"Halten Sie Ihre Bankkarte nie ans Handy, nur weil ein Anrufer es sagt."
+],
+"imei": [
+"IMEI",
+"",
+"Eine lange Nummer, die nur Ihr Handy hat, wie das Kennzeichen am Auto.",
+"Schreiben Sie sie von der Schachtel ab. Polizei und Anbieter fragen danach, wenn das Handy gestohlen wird."
+],
+"reset": [
+"Werkseinstellungen",
+"Factory reset, zurücksetzen",
+"Damit wird alles auf dem Handy gelöscht, als wäre es neu. Fotos und Nachrichten sind weg.",
+"Machen Sie das nie, weil ein Anrufer es sagt. Geben Sie das Handy weiter, sichern Sie vorher Ihre Fotos."
+]
+}

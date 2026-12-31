@@ -1267,6 +1267,8 @@
  "end.open": "Buka aplikasi AI",
  "end.lost": "Saya sudah beri kod atau wang",
  "ask.ready": "Salin ini, kemudian tampal dalam aplikasi. Ubah perkataannya supaya sesuai dengan anda.",
+ "words.title": "Apa maksud perkataan ini?",
+ "words.count": "{n} perkataan",
  "cuts.title": "Pintasan telefon",
  "cuts.count": "{n} cara pantas",
  "_phone": {
