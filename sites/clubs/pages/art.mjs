@@ -59,21 +59,23 @@ ${many(6, (i) => `<path d="M${(140 - 43 * Math.cos((i * Math.PI) / 6)).toFixed(1
 <g class="gun-ball"><circle cx="292" cy="68" r="11" class="g-ball"/><path d="M286 64l6-3 6 5-3 8-8-1z" class="g-patch"/></g>
 </svg>`;
 
-// Where the two clubs were: a sketch map of London, roughly to scale, with the river.
+// Where the two clubs were: a sketch map of London, roughly to scale, with the river. Every label sits to the right of
+// its dot, the same gap away. The river is drawn past both sides of the picture so it never ends in mid-air.
+const place = (x, y, r, dot, name, note) => `<circle cx="${x}" cy="${y}" r="${r}" class="${dot}"/>
+<text x="${x + r + 16}" y="${y + 8}" class="m-name">${name}</text><text x="${x + r + 16}" y="${y + 44}" class="m-note">${note}</text>`;
+
 export const map = `<svg class="map" viewBox="0 0 640 520" role="img" aria-labelledby="map-t map-d">
 <title id="map-t">Arsenal's move across London in 1913</title>
 <desc id="map-d">Arsenal left Plumstead, south of the Thames near Woolwich, for Highbury, about four miles from Tottenham's ground at White Hart Lane.</desc>
-<path d="M0 340C70 358 130 400 196 380s44-52 100-48 50 66 108 62 40-62 96-58 80 40 140 30" class="m-river"/>
-<path d="M548 404C500 280 400 200 218 192" class="m-move"/>
-<path d="m242 176-28 15 26 18" class="m-head"/>
-<path d="M194 176 230 92" class="m-near"/>
-<circle cx="188" cy="190" r="17" class="m-ars"/><circle cx="236" cy="78" r="17" class="m-tot"/>
-<circle cx="560" cy="422" r="12" class="m-old"/>
-<text x="264" y="66" class="m-name">White Hart Lane</text><text x="264" y="100" class="m-note">Tottenham</text>
-<text x="234" y="148" class="m-note">about 4 miles</text>
-<text x="150" y="240" text-anchor="middle" class="m-name">Highbury</text><text x="150" y="274" text-anchor="middle" class="m-note">Arsenal from 1913</text>
-<text x="626" y="468" text-anchor="end" class="m-name">Plumstead</text><text x="626" y="504" text-anchor="end" class="m-note">Arsenal to 1913</text>
-<text x="20" y="440" class="m-note">River Thames</text>
+<path d="M-900 330C-500 300-90 317 0 340C70 358 130 400 196 380s44-52 100-48 50 66 108 62 40-62 96-58 80 40 140 30s260-50 900-20" class="m-river"/>
+<path d="M352 440C316 366 250 298 190 252" class="m-move"/>
+<path d="m214 253-24-1 7 23" class="m-head"/>
+<path d="M194 205 230 68" class="m-near"/>
+<text x="232" y="149" class="m-note">about 4 miles</text>
+${place(236, 52, 17, 'm-tot', 'White Hart Lane', 'Tottenham')}
+${place(188, 220, 17, 'm-ars', 'Highbury', 'Arsenal from 1913')}
+${place(360, 450, 12, 'm-old', 'Plumstead', 'Arsenal until 1913')}
+<text x="0" y="440" class="m-note">River Thames</text>
 </svg>`;
 
 

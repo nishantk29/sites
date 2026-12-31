@@ -11,7 +11,7 @@ export default {
   title: 'Why hate the Spurs? Arsenal and Tottenham',
   description: 'Why Arsenal and Tottenham cannot stand each other: the 1913 move, the 1919 vote, titles won on the other side\'s pitch, and the record so far.',
   main: `<div class="hero hero--map">
-<div class="hero__say"><h1>Why hate the Spurs?</h1><p class="lead">Because in 1913 Arsenal moved in up the road. Tottenham objected then, and neither side has let it go.</p></div>
+<div class="hero__say"><h1>Why hate the Spurs?</h1><p class="lead">Because in 1913 Arsenal moved in down the road. Tottenham objected then, and neither side has let it go.</p></div>
 <div class="hero__map">${map}</div>
 </div>
 <section class="band band--score"><div class="wrap-in"><h2>The score so far</h2>

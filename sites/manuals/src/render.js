@@ -209,7 +209,7 @@ ${searchElsewhere()}`;
 // Free places to look for fields the library is still thin in. Links only: we read nothing from them.
 const GROUP_LINKS = {
   cars: [
-    ['Every carmaker\'s own manual page, listed by Carfax', 'https://www.carfax.com/maintenance/owners-manuals-from-every-brand'],
+    ['Makers\' own pages, via Carfax', 'https://www.carfax.com/maintenance/owners-manuals-from-every-brand'],
     ['Century of Manuals, 1900 to 2027', 'https://centuryofmanuals.com/'],
     ['CarManual.org', 'https://www.carmanual.org/'],
     ['CarManuals2', 'https://carmanuals2.com/'],

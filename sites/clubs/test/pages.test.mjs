@@ -46,3 +46,15 @@ test('words use curly quotes, and a score or a season never breaks across two li
 test('the site is named for football history, not for six clubs', () => {
   for (const p of PAGES) assert.doesNotMatch(read(p.file), /big six/i, p.file);
 });
+
+test('the rivalry map labels every place one way, and its river runs off both sides', () => {
+  const svg = /<svg class="map"[\s\S]*?<\/svg>/.exec(read('arsenal/spurs/index.html'))[0];
+  const places = [...svg.matchAll(/<circle cx="(\d+)" cy="(\d+)" r="(\d+)"[^>]*\/>\s*<text x="(\d+)" y="(\d+)" class="m-name"/g)].map((m) => m.slice(1).map(Number));
+  assert.equal(places.length, 3);
+  for (const [cx, cy, r, x, y] of places) assert.deepEqual([x - cx - r, y - cy], [16, 8]);
+  assert.doesNotMatch(svg, /text-anchor/);
+  assert.match(svg, /<path d="M-\d+[^"]*900[^"]*" class="m-river"/);
+});
+
+// Highbury is south of White Hart Lane, so from Tottenham it is down the road.
+test('no page says Arsenal moved up the road', () => assert.doesNotMatch(read('arsenal/spurs/index.html'), /up the road/));

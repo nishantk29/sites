@@ -1,0 +1,8 @@
+{
+  "rule": "On a phone the language list is held at the top of the screen, so what is typed for stays above the keyboard",
+  "source": "daily visit 2026-12-31",
+  "scope": "all",
+  "check": "scripts/lang-sheet.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
