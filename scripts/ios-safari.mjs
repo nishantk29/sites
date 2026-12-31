@@ -45,7 +45,9 @@ async function main(args) {
   fs.mkdirSync(out, { recursive: true });
   const apps = (args.length ? args : allApps()).filter(liveHost);
   const open = async () => `/session/${(await call('POST', '/session', SESSION)).sessionId}`;
-  let at = await open();
+  // The simulator's first Safari can take longer to appear than the driver waits, so the first session gets three goes.
+  let at;
+  for (let go = 1; !at; go++) at = await open().catch(async (e) => { if (go === 3) throw e; await new Promise((done) => setTimeout(done, 30000)); });
   let failed = 0;
   try {
     for (const { app, type } of apps.flatMap((app) => addressed(app).map((type) => ({ app, type })))) {
