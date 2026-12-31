@@ -25,3 +25,5 @@ jobs:
         run: |
           mkdir /tmp/zw && cd /tmp/zw && npm pack @zwave-js/config --silent && tar xzf zwave-js-config-*.tgz
           cd "$GITHUB_WORKSPACE/sites/manuals" && node import/adapters/zwave.mjs /tmp/zw/package/config
+      - name: Internet Archive sections
+        run: node import/section-count.mjs
