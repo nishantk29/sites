@@ -1,5 +1,5 @@
 {
-  "rule": "Once a day one app is used as an iPhone visitor would by touch, small faults are fixed, confirmed live and given a check (scripts/loop/RUNBOOK.md)",
+  "rule": "Every app is used at least weekly, and after a change, as an iPhone visitor would by touch, small faults are fixed, confirmed live and given a check (scripts/loop/RUNBOOK.md)",
   "source": "owner ask 2026-12-31",
   "scope": "all",
   "check": null,
