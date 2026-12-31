@@ -113,6 +113,7 @@
  "ask.pick": "Sada otvorite jednu od ovih aplikacija",
  "ask.how": "Pritisnite i držite mjesto za pisanje, pa dodirnite Zalijepi. Ili dodirnite mikrofon i govorite.",
  "ask.official": "Svaki link otvara službenu stranicu u prodavnici {store}.",
+ "ask.muse": "Besplatno, ali s ograničenjem. Za osobe od 18 godina i starije. To nije razgovor s Meta AI u WhatsAppu.",
  "ask.safe": "Nikad ne dajte AI aplikaciji lozinku, kod ni broj kartice. Za zdravlje i novac pitajte i čovjeka.",
  "ask.q.ring": "Moj telefon ne zvoni kad me neko zove.",
  "ask.q.text": "Slova na mom telefonu su premala za čitanje.",

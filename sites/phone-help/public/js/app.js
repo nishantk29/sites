@@ -5,7 +5,7 @@ import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
 import { picker } from './picker.js';
 import { PLACES, countryOf } from './countries.js';
-import { SCAM, NETS, WITHOUT } from './local.js';
+import { SCAM, NETS, WITHOUT, ONLY } from './local.js';
 import { globe } from './globe.js';
 import { CUTS, QUICK, SHELVES, SWITCH, apart, cutsFor, named, wordsFor } from './shortcuts.js';
 import { flow, phrases, thai, burmese, closed, khmer, lao, particle } from './phrases.js';
@@ -283,11 +283,12 @@ async function answer(text, final) {
   if (seek.normalise(text).length < 3) { box.innerHTML = walls(); main.classList.remove('found'); return; }
   if (COYG.test(seek.normalise(text))) { egg(box); return; }
   await loadSearch(text);
-  const all = final ? await scores(text) : seek.rank(index, text), ranked = seek.byName(all.filter((x) => suits(x.intent)), text);
+  const read = text.replace(/(^|[^\p{L}])muse(?!\p{L})/giu, '$1copilot'); // newer than what the search learned: read as an AI app that it knows
+  const all = final ? await scores(read) : seek.rank(index, read), ranked = seek.byName(all.filter((x) => suits(x.intent)), read);
   if (mine !== turn || !box.isConnected) return; // they typed on, or left, while it was thinking
   // What they ask for is only for another country: say so, offer to change, and still show what fits here.
   const best = all.find((x) => x.intent !== 'danger'), far = best && best.score >= 0.5 && !suits(best.intent) ? `<div class="abroad wrap"><h2>${head(t(`${best.intent}.name`))}</h2>${abroad(best.intent, 'big plain')}</div>` : '';
-  const r = seek.decide(index, text, undefined, ranked), c = seek.clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
+  const r = seek.decide(index, read, undefined, ranked), c = seek.clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
   shown = r.kind === 'one' ? [r.intent] : r.kind === 'ask' ? r.intents : [];
   if (final && r.kind !== 'danger') tell(text, shown);
   if (r.kind === 'danger') { if (final) location.hash = 'danger'; else box.innerHTML = `<div class="read alarm">${alarm()}</div>`; return; }
@@ -329,7 +330,7 @@ const notThis = () => (lang === 'en' && kind === 'samsung' ? t('phone.not', { ph
 const kinds = () => `<div class="kinds">${known ? `<button class="quiet" type="button" data-other aria-expanded="false">${esc(notThis())}</button>` : ''}<div role="group" aria-label="${esc(t('phone.which'))}"${known ? ' hidden' : ''}><p>${head(t('phone.which'))}</p>${[['iphone', 'iPhone'], ['samsung', 'Samsung'], ['google', t('phone.other')]].map(([k, n]) => `<button class="pick" type="button" data-kind="${k}"${known ? ` aria-pressed="${k === kind}"` : ''}>${esc(n)}${NEXT}</button>`).join('')}</div></div>`;
 // What comes after the last step: did it work, did you already tell someone, or simply well done.
 const go = (to, key, plain = '', mark = '', extra = '') => `<button class="big ${plain}" type="button" data-go="${to}" ${extra}>${mark}${esc(t(key))}</button>`;
-const mailLinks = () => `<div class="group"><h2>${head(t('mail.make'))}</h2><ul class="apps">${MAIL.map((a) => `<li><a rel="noopener" href="${a.url}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul></div>`;
+const mailLinks = () => `<div class="group"><h2>${head(t('mail.make'))}</h2><ul class="apps">${MAIL.map((a) => `<li><a rel="noopener" href="${a.url}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span>${NEXT}</a></li>`).join('')}</ul></div>`;
 // Companies side by side under a step: what each one says, and that none of them pays to be here.
 const firms = () => `<div class="firms"><dl>${FIRMS.map((f) => `<div><dt><a rel="noopener" href="${f.url}"><bdi>${f.name}</bdi></a></dt><dd>${prose(f.says.map((k) => t(`esim.${k}`)).join(/[。]$/.test(t('esim.help')) ? '' : ' '))}</dd></div>`).join('')}</dl><p>${prose(t('esim.paid'))}</p></div>`;
 // Ready words for an AI app. The question goes along to the page with the apps.
@@ -399,7 +400,7 @@ const here = () => (COUNTRIES[country] ? [country] : []);
 // The people who take reports of scams: a number, a page, or both.
 const report = (c) => { const [n, url] = COUNTRIES[c] ? [COUNTRIES[c].report] : SCAM[c] || []; return n || url
   ? `<div class="moves">${n ? callBtn(n) : ''}${url ? `<a class="link" rel="noopener" href="${url}"><bdi>${esc(new URL(url).hostname.replace(/^www\./, ''))}</bdi></a>` : ''}</div>` : `<p>${prose(t('local.none'))}</p>`; };
-const offered = (a) => !country || !WITHOUT[a.name.toLowerCase()].split(' ').includes(country);
+const offered = (a) => { const name = a.name.toLowerCase(), only = ONLY[name]; return only ? `${only.all} ${only[kind] || ''}`.split(' ').includes(country) : !country || !WITHOUT[name].split(' ').includes(country); };
 function told() {
   main.innerHTML = `<div class="page trick"><div class="stage"></div><div class="read"><h1>${head(t('scam.told.bank'))}</h1>
     ${here().map((c) => `<div class="group"><p class="steps">${prose(t(`scam.told.${c}`, { number: COUNTRIES[c].report }))}</p><div class="moves">${callBtn(COUNTRIES[c].report)}</div></div>`).join('') || `<div class="group"><p class="steps">${prose(t('report.none'))}</p>${SCAM[country] ? report(country) : ''}</div>`}
@@ -423,11 +424,11 @@ function ask() {
   const phone = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android' }[kind];
   const first = tried ? t(`ask.q.${tried}`) : asked?.text ? (/[.?!।؟]$/.test(asked.text) ? asked.text : `${asked.text}.`) : t('ask.q.blank');
   const q = ready ? t(`${ready}.ask`) : [first, t('ask.q.phone', { phone }), tried ? t('ask.q.tried') : '', t('ask.q.how')].filter(Boolean).join(' ');
-  const shop = kind === 'iphone' ? 'App Store' : 'Google Play', cc = COUNTRIES[country]?.store.iphone;
-  const list = (kind === 'iphone' ? [APPS[1], APPS[0], APPS[2], APPS[3]] : APPS).filter(offered);
-  main.innerHTML = `<div class="page"><div class="stage"></div><div class="read"><div class="group"><h1>${head(t('ask.title'))}</h1><p>${esc(ready ? t('ask.ready') : asked?.none && !tried ? t('ask.nomatch') : t('ask.what'))}</p></div>
+  const shop = kind === 'iphone' ? (lang === 'en' ? 'the App Store' : 'App Store') : 'Google Play', cc = COUNTRIES[country]?.store.iphone;
+  const list = (kind === 'iphone' ? [APPS[1], APPS[0], ...APPS.slice(2)] : APPS).filter(offered);
+  main.innerHTML = `<div class="page"><div class="stage"></div><div class="read"><div class="group"><h1>${head(t('ask.title'))}</h1>${ready || (asked?.none && !tried) ? `<p>${esc(t(ready ? 'ask.ready' : 'ask.nomatch'))}</p>` : ''}</div>
     <div class="group"><h2>${head(t('ask.yours'))}</h2><p class="bubble" dir="auto" id="yours">${esc(q)}</p>${asked?.removed && !tried && !ready ? `<p class="quiet">${prose(t('ask.removed'))}</p>` : ''}<div class="moves"><button class="big" type="button" id="copy">${esc(t('ask.copy'))}</button></div></div>
-    <div class="group"><h2>${head(t('ask.pick'))}</h2>${list.length ? '' : `<p>${prose(t('local.none'))}</p>`}<ul class="apps">${list.map((a) => `<li><a rel="noopener" href="${kind === 'iphone' ? `https://apps.apple.com/${cc ? `${cc}/` : ''}app/id${a.ios}` : `https://play.google.com/store/apps/details?id=${a.play}`}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul><p>${prose(t('ask.how'))}</p><p class="quiet">${prose(t('ask.official', { store: shop }))}</p></div>
+    <div class="group"><h2>${head(t('ask.pick'))}</h2>${list.length ? `<p>${prose(t('ask.what'))}</p><p>${prose(t('ask.how'))}</p><p class="quiet">${prose(t('ask.official', { store: shop }))}</p>` : `<p>${prose(t('local.none'))}</p>`}<ul class="apps">${list.map((a) => `<li><a rel="noopener" href="${kind === 'iphone' ? `https://apps.apple.com/${cc ? `${cc}/` : ''}app/id${a.ios}` : `https://play.google.com/store/apps/details?id=${a.play}`}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span>${NEXT}</a>${a.note ? `<p class="quiet">${prose(t(a.note))}</p>` : ''}</li>`).join('')}</ul></div>
     <p class="warn"><span class="art">${tile('password')}</span><span>${esc(t('ask.safe'))}</span></p>
     <p><a class="link" href="#danger">${esc(t('danger.title'))}</a></p></div></div>`;
   roll(main.querySelector('.stage'), { on: ['chat', {}], do: 'voice' }, ASK, glass('ask'));
@@ -452,7 +453,7 @@ function local(c) {
   const comma = { ar: '، ', fa: '، ', ur: '، ', ja: '、', zh: '、' }[lang.slice(0, 2)] || ', ';
   const row = (names) => (names.length ? `<p class="known">${names.map((n) => `<bdi>${esc(n)}</bdi>`).join(comma)}</p>` : `<p>${prose(t('local.none'))}</p>`);
   const part = (name, body) => `<div class="group help"><h2>${head(t(name))}</h2>${body}</div>`;
-  return part('local.scam', report(c)) + part('local.nets', row(NETS[c]?.split(', ') || [])) + part('local.ai', row(APPS.slice(0, 3).filter(offered).map((a) => a.name)));
+  return part('local.scam', report(c)) + part('local.nets', row(NETS[c]?.split(', ') || [])) + part('local.ai', row(APPS.filter((a) => a.name !== 'Copilot' && offered(a)).map((a) => a.name)));
 }
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 function settle(c) { if (!PLACES[c]) return; const top = scrollY; world?.stop(); country = c; store.set('country', c); store.set('zone', zone); place(); scrollTo(0, top); main.querySelector('.pick').focus({ preventScroll: true }); }

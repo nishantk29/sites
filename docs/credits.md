@@ -789,7 +789,7 @@ Reused code, fonts and data:
 - [TinyASR (turns speech into words where the phone cannot; its models learned from YODAS v3, CC BY 3.0)](https://github.com/dkaraush/tinyasr), Apache License 2.0. Files: `public/voice/LICENSE.txt`, `public/voice/NOTICE.txt`
 - [Silero VAD (finds speech among silence)](https://github.com/snakers4/silero-vad), MIT License. Files: `public/voice/NOTICE.txt`
 
-iPhone, Samsung, Android, Google Play, App Store, Gemini, ChatGPT, Claude and Copilot are names of their owners. Phone Help is not connected with any of them.
+iPhone, Samsung, Android, Google Play, App Store, Gemini, ChatGPT, Claude, Copilot and Muse are names of their owners. Phone Help is not connected with any of them.
 
 ## Power
 

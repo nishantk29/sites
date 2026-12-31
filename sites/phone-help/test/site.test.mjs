@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { FIXES, FIRMS, TIPS, GROUPS, TOP, ASK, LABELS, WORD_ICONS, COUNTRIES, APPS, MAIL, fits, stepsFor } from '../public/js/fixes.js';
 import { TILES, tile, reach, TALL, WIDE, FLOOR } from '../public/js/tiles.js';
 import { PLACES, countryOf } from '../public/js/countries.js';
-import { SCAM, NETS, WITHOUT } from '../public/js/local.js';
+import { SCAM, NETS, WITHOUT, ONLY } from '../public/js/local.js';
 import { MORE } from '../public/js/more.js';
 import { sideways } from '../public/js/globe.js';
 import { show } from '../public/js/shows.js';
@@ -344,7 +344,7 @@ test('what is said about a country is about a real one, on a secure or official 
     if (url) assert.match(new URL(url).protocol, /^https?:$/, c);
   }
   for (const [c, names] of Object.entries(NETS)) { const all = names.split(', '); assert.ok(all.length <= 6 && new Set(all).size === all.length && all.every(Boolean), c); }
-  assert.deepEqual(Object.keys(WITHOUT).sort(), APPS.map((a) => a.name.toLowerCase()).sort());
+  assert.deepEqual([...Object.keys(WITHOUT), ...Object.keys(ONLY)].sort(), APPS.map((a) => a.name.toLowerCase()).sort());
   assert.ok(!SCAM.in && !SCAM.ae, 'India and the UAE keep their own number in fixes.js');
   assert.match(json('lang/en.json')['local.none'], /not found/);
 });
@@ -496,4 +496,12 @@ test('a hard word is found by name, comes first only when they ask what it is, a
   for (const [q, want] of [['MFA', 'mfa first'], ['what is 2fa', 'mfa first'], ['what does KYC mean?', 'kyc first'], ['two-factor authentication', 'mfa'], ['e-SIM', 'esim first'], ['turn on hotspot', 'hotspot'], ['someone wants my otp', 'otp']]) assert.equal(at(q)?.replace(q.startsWith('two') ? ' first' : '', ''), want, q);
   assert.equal(at('ओटीपी क्या है', 'hi'), 'otp first'); assert.equal(at('ما هو التصيد', 'ar'), 'phishing first'); assert.equal(at('مفتاح المرور', 'ar'), 'passkey first');
   for (const q of ['my phone is hot', 'the screen is black', 'send a photo', 'my hat blew away']) assert.equal(at(q), null, q);
+});
+
+test('Muse is offered only where its maker says so, with its limit, its age and what it is not', async () => {
+  const muse = APPS.find((a) => a.name === 'Muse');
+  assert.equal(muse.note, 'ask.muse'); const all = ONLY.muse.all.split(' '); assert.equal(new Set(all).size, 49);
+  assert.ok(all.every((c) => PLACES[c]) && all.includes('ae') && !all.includes('in') && ONLY.muse.iphone === 'in'); // India: iPhone only for now
+  for (const { code } of json('lang/languages.json')) { const line = json(`lang/${code}.json`)['ask.muse']; assert.match(line, /18|۱۸/, code); assert.match(line, /Meta AI/, code); }
+  const app = readFileSync(new URL('js/app.js', pub), 'utf8'); assert.ok(app.indexOf("t('ask.how')") < app.lastIndexOf('class="apps"'), 'how to paste comes before the links that lead away');
 });

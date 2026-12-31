@@ -345,4 +345,6 @@ export const APPS = [
   { name: 'ChatGPT', maker: 'OpenAI', play: 'com.openai.chatgpt', ios: '6448311069' },
   { name: 'Claude', maker: 'Anthropic', play: 'com.anthropic.claude', ios: '6473753684' },
   { name: 'Copilot', maker: 'Microsoft', play: 'com.microsoft.copilot', ios: '6472538445' },
+  // The note says that it is free up to a limit, for adults, and not the chat inside WhatsApp. Where it is offered: ONLY in local.js.
+  { name: 'Muse', maker: 'Meta', play: 'com.facebook.aura', ios: '6760173601', note: 'ask.muse' },
 ];
