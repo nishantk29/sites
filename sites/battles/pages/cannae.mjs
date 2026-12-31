@@ -1,83 +1,85 @@
 // Cannae's page. Run `node pages.mjs` from sites/battles to write it.
 import { page } from '../build.mjs';
+import { CHAPTERS } from '../public/js/cannae/battle.js';
 
 const POLY = 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/3*.html';
 const PLUTARCH = 'https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Fabius_Maximus*.html';
 const LIVY = 'https://www.johndclare.net/AncientHistory/Hannibal_Sources6.html';
 
+// The battle in six steps, for Dig deeper.
+const STEPS = CHAPTERS.map(({ title, text }) => [title, text]);
+
+// A small plan for each choice, laid in stones like the floor in the picture: Rome in red above, your men below, the best of them
+// in teal. x, y, columns, rows, colour.
+const stones = (blocks) => `<svg class="plan" viewBox="0 0 72 56" aria-hidden="true" focusable="false">${blocks.map(([x, y, cols, rows, side]) => `<path class="plan__${side}" d="${Array.from({ length: cols * rows }, (_, i) => `M${x + (i % cols) * 5} ${y + Math.floor(i / cols) * 5}h4v4h-4z`).join('')}"/>`).join('')}</svg>`;
+const ROME = [14, 5, 9, 4, 'rome'];
+const PLANS = {
+  middle: stones([ROME, [24, 34, 5, 3, 'best'], [9, 34, 3, 2, 'rest'], [49, 34, 3, 2, 'rest']]),
+  ends: stones([ROME, [19, 34, 7, 1, 'rest'], [9, 34, 2, 3, 'best'], [54, 34, 2, 3, 'best']]),
+  back: stones([ROME, [9, 44, 11, 1, 'rest'], [24, 49, 5, 1, 'best']]),
+};
+const choice = (id, words) => `<button type="button" class="choice" data-choice="${id}">${PLANS[id]}<span>${words}</span></button>`;
+
 page({
   file: 'cannae/index.html',
   title: 'Cannae, 216 BC - Battles',
-  description: 'Stand among the men as Hannibal surrounds a Roman army, in a moving mosaic you can play, pause and turn.',
+  description: 'The Romans have far more men than you, and they’re coming straight at your middle. What do you do?',
   script: '/js/cannae/main.js',
-  css: ['/css/theatre.css', '/css/cannae.css'],
+  css: ['/css/theatre.css', '/css/story.css', '/css/cannae.css'],
   preload: '/fonts/cinzel-latin-700-normal.woff2',
   main: `<main id="main" class="battle">
-<div class="theatre">
-<div class="title"><h1>Cannae</h1><p>Southern Italy, summer 216 BC. The strategy: surround them.</p><div class="watch">
-  <svg id="chart" viewBox="-84 -64 168 104" role="img" aria-label="A small plan of the field from above, with north at the top and the river Aufidus on the left. Red stones are Rome, purple stones Hannibal’s Spaniards and Gauls, teal stones his Africans and horsemen, and a ring shows where you are.">
-    <rect class="land" x="-84" y="-64" width="168" height="104"/><circle id="here" r="6"/><text x="-80" y="35">Aufidus</text>
-  </svg>
-  <p id="where">On a low rise beside Hannibal, behind his line</p>
-</div></div>
+<h1 class="vh">Cannae</h1>
+<div class="told">
 <div class="stage" id="stage">
   <picture><source media="(max-width: 599px)" srcset="/openings/cannae-small.webp"><img class="stage__still" src="/openings/cannae.webp" alt="" fetchpriority="high"></picture>
-  <canvas id="field" tabindex="0" role="img" aria-label="A moving picture laid in small stones like a Roman mosaic. It follows the battle from among the men and horses, from the rise where Hannibal watches to the field that evening. The same events are told in words beside the picture. Drag or use the arrow keys to turn the view."></canvas>
+  <canvas id="field" tabindex="0" role="img" aria-label="A moving picture of the battle, laid in small stones like a Roman floor. Drag or use the arrow keys to look around."></canvas>
   <div id="labels" aria-hidden="true"></div>
-  <p class="flat-note">This browser cannot draw the moving mosaic. The battle is still told here, step by step.</p>
+  <p class="flat-note">This browser cannot draw the moving picture, but the story is all here.</p>
 </div>
-<section class="chapter" aria-live="polite">
-  <p class="chapter__count" id="phase">1 of 6</p>
-  <h2 id="title">Two armies</h2>
-  <div class="opening" data-opening>
-    <p class="opening__when"><strong>Summer 216 BC.</strong> A flat plain beside the river Aufidus, in southern Italy.</p>
-    <ul class="opening__sides">
-      <li><i class="k k--red"></i><span><strong>Red:</strong> Rome and its allies, about 86,000 men.</span></li>
-      <li><i class="k k--purple"></i><span><strong>Purple:</strong> Hannibal’s Spaniards and Gauls, in the middle.</span></li>
-      <li><i class="k k--teal"></i><span><strong>Teal:</strong> his Africans and horsemen, on the ends. He has about 50,000 in all.</span></li>
-    </ul>
-    <p class="opening__why">It is one of the worst defeats Rome ever suffered, and armies have studied it ever since.</p>
+<section class="tell" aria-label="The story">
+  <div class="tell__line" aria-live="polite">
+    <p data-beat="more">The Romans have far more men than you.</p>
+    <p data-beat="block" hidden>They’re packing them into one deep block and coming straight at your middle.</p>
+    <div data-beat="ask" hidden>
+      <p>What do you do?</p>
+      <div class="choices">
+        ${choice('middle', 'Put your best men in the middle')}
+        ${choice('ends', 'Put your best men on the two ends')}
+        ${choice('back', 'Pull back and wait')}
+      </div>
+    </div>
+    <div data-beat="reply" hidden>
+      <p data-when="middle" hidden>That’s a pushing match, against nearly twice as many men. Hannibal sent his best men to the two ends and left his middle thin.</p>
+      <p data-when="ends">So did Hannibal. It left his middle thin, right where the Romans were heading.</p>
+      <p data-when="back" hidden>You’d be safe, but far from home with 50,000 men to feed. Hannibal stayed, with his best men on the two ends and his middle thin.</p>
+    </div>
+    <p data-beat="gisco" hidden>His officer Gisco was amazed at how many Romans there were.</p>
+    <p data-beat="joke" hidden>“Here’s something more amazing,” said Hannibal. “Not one of them is called Gisco.” They rode off laughing.</p>
+    <p data-beat="river" hidden>The horsemen fought first, by the river. Hannibal’s won, and rode on out of sight.</p>
+    <p data-beat="hits" hidden>Hannibal stood in the middle himself, with his Gauls, and let the Romans push.</p>
+    <p data-beat="bends" hidden>It bent. The Romans saw it give, and crowded in.</p>
+    <p data-beat="ends" hidden>His best men, still waiting on the two ends, turned inwards.</p>
+    <p data-beat="behind" hidden>And the horsemen came back, from behind.</p>
+    <p data-beat="inside" hidden>The bigger army was now inside the smaller one.</p>
+    <p data-beat="packed" hidden>Packed that tight, only the Romans on the outside could fight.</p>
+    <p data-beat="evening" hidden>By evening most of them were dead.</p>
+    <p data-beat="cannae" hidden>This was Cannae, in southern Italy, in 216 BC.</p>
+    <p data-beat="scipio" hidden>Scipio, a young Roman, got away. Fourteen years later he beat Hannibal, with horsemen riding in from behind.</p>
   </div>
-  <dl class="lesson">
-    <div><dt>Hannibal wants</dt><dd id="hannibal">Look weak in the middle, so Rome attacks there.</dd></div>
-    <div><dt>Rome wants</dt><dd id="rome">Break the thin middle with a deep block of men.</dd></div>
-  </dl>
-  <p class="opening__watch" data-opening><strong>Watch for</strong> the middle of Hannibal’s line. It bends back on purpose, while the Africans wait on both ends.</p>
-  <p class="lesson__why" id="why">Hannibal had fewer men. He needed the Romans packed tight, so they could not use their numbers.</p>
-  <div class="lesson__end" id="end" hidden>
-    <p class="lesson__idea">Let the enemy push into the middle of you, then close in from the sides and from behind.</p>
-    <p class="lesson__where">Used again by Babur at First Panipat, 1526, and studied by German generals before 1914.</p>
-    <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch the ring close again</button>
+  <div class="tell__row">
+    <button type="button" class="nk-btn nk-btn--secondary" id="back" hidden>Back</button>
+    <button type="button" class="nk-btn nk-btn--primary" id="on">Next</button>
+    <span class="tell__end" id="end" hidden>
+      <button type="button" class="nk-btn nk-btn--secondary" id="again">Watch again</button>
+      <button type="button" class="nk-btn nk-btn--primary" id="dig">Dig deeper</button>
+    </span>
   </div>
-  <details class="lesson__more"><summary>More about this step</summary><p id="text">Rome, facing south, packs its infantry into an unusually deep block, with horsemen on both wings. Hannibal, facing north, pushes the middle of his line forward in a curve and holds back his best infantry on the two ends.</p></details>
 </section>
-<div class="controls">
-  <div class="controls__row">
-    <button type="button" class="nk-btn nk-btn--secondary" id="prev">Back</button>
-    <button type="button" class="nk-btn nk-btn--primary" id="play">Play the battle</button>
-    <button type="button" class="nk-btn nk-btn--secondary" id="next">Next</button>
-  </div>
-  <label class="scrub"><span class="vh">Moment in the battle</span><input type="range" id="scrub" min="0" max="100" step="0.1" value="0"></label>
-  <div class="controls__row controls__row--small">
-    <label class="pick"><span class="pick__word">Speed</span> <select id="speed"><option value="read" selected>Read along</option><option value="0.5">Half</option><option value="1">Normal</option><option value="2">Twice</option></select></label>
-    <label class="pick"><input type="checkbox" id="names" checked> Names</label>
-    <button type="button" class="nk-btn nk-btn--secondary" id="follow" aria-pressed="true">Follow the action</button>
-    <button type="button" class="nk-btn nk-btn--secondary" id="closer">Closer</button>
-    <button type="button" class="nk-btn nk-btn--secondary" id="farther">Farther</button>
-  </div>
 </div>
-</div>
+<details class="deeper" id="deeper">
+<summary>Dig deeper</summary>
 <div class="prose">
 <aside class="prose__side">
-<h2>Reading the picture</h2>
-<p>You see the battle from among the men, at their true size. The line by the title says where you are standing. At the start you look north past Hannibal, so Rome comes from the far side.</p>
-<p>On a large screen a small plan by the title shows the whole field from above. Each of its stones stands for about <span id="scale">200</span> soldiers and disappears when they fall. The ring marks where you are.</p>
-<p>In the close-up, where the floor lays itself round the legions, one figure also stands for about 200 men.</p>
-<ul class="key">
-  <li><i class="k k--red"></i><span>Red shields: Rome and its allies</span></li>
-  <li><i class="k k--purple"></i><span>Purple and ochre: Spaniards and Gauls</span></li>
-  <li><i class="k k--teal"></i><span>Teal shields: Africans and Carthaginian horsemen</span></li>
-</ul>
 <h2>The numbers</h2>
 <div class="table-wrap"><table class="compare compare--panel" role="table">
   <caption class="vh">What was counted on each side</caption>
@@ -90,17 +92,32 @@ page({
   </tbody>
 </table></div>
 <p>About 10,000 of the Roman infantry were left to guard the camp and are not shown. Polybius says they were taken prisoner afterwards.</p>
+<h2>Who is who</h2>
+<ul class="key">
+  <li><i class="k k--red"></i><span>Red: Rome and its allies</span></li>
+  <li><i class="k k--purple"></i><span>Purple: Hannibal’s Spaniards and Gauls, in the middle</span></li>
+  <li><i class="k k--teal"></i><span>Teal: his Africans, on the two ends, and his horsemen</span></li>
+</ul>
+<p>By the river, the Roman riders are the ones with round red shields. Hannibal’s Africans wore Roman armour they had captured, so look for their teal shields. From above, each man you see stands for about 200.</p>
 </aside>
 <div class="prose__main">
-<h2>The strategy: surround them</h2>
+<h2>The battle, step by step</h2>
+<ol class="points">
+  ${STEPS.map(([title, text]) => `<li><strong>${title}.</strong> ${text}</li>`).join('\n  ')}
+</ol>
+<h2>Your three choices</h2>
 <ul class="points">
-  <li><strong>The armies.</strong> Hannibal had fewer infantry and better horsemen. He could not win by pushing, so he made Rome push.</li>
-  <li><strong>The curve.</strong> His middle fell back in a slow curve while the Africans waited on both ends and his horsemen cleared the wings.</li>
-  <li><strong>The squeeze.</strong> The Roman block followed, tighter and tighter, until it was held on three sides and then closed in from behind.</li>
-  <li><strong>The idea.</strong> The idea is called double envelopment: hold the enemy in the middle, and bring both ends round.</li>
-  <li><strong>Studied since.</strong> Armies have studied Cannae ever since as the model of it. <a href="https://en.wikipedia.org/wiki/Battle_of_Cannae">The German chief of staff Alfred von Schlieffen</a> wrote a book on it, and Babur’s riders went round both ends of the Indian army at <a href="/panipat/">First Panipat</a> in 1526.</li>
+  <li><strong>Best men in the middle.</strong> Meeting a push with your strongest men is the obvious answer. Hannibal would have been pushing against nearly twice as many men on foot, though. Polybius and Livy don’t say whether he thought about it.</li>
+  <li><strong>Best men on the two ends.</strong> <a href="${POLY}">Polybius</a> says the Spaniards and Gauls stood in the middle, pushed forward in a curve that thinned out towards the sides, with the Africans held back at both ends. Hannibal and his brother Mago stood in the middle with them.</li>
+  <li><strong>Pulling back.</strong> <a href="https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_22">Livy</a> says that a few weeks earlier only about ten days of grain were left, the Spaniards were ready to desert, and Hannibal thought of making a run for Gaul with his horsemen. Then, Polybius says, he took a Roman grain store at Cannae. That bought him some time, but he still had an army to feed in enemy country.</li>
 </ul>
-<p class="takeaway">Soldiers who are packed that close cannot fight with most of their numbers.</p>
+<h2>Why it worked</h2>
+<ul class="points">
+  <li><strong>Pushing was no use.</strong> Hannibal had fewer infantry and better horsemen. He could not win by pushing, so he made Rome push.</li>
+  <li><strong>Crowding.</strong> Each step back by Hannibal’s middle drew the legions deeper in, and each step they took after it packed them tighter. Soldiers who are packed that close cannot fight with most of their numbers.</li>
+  <li><strong>Its name.</strong> Holding the enemy in the middle and bringing both ends round is called double envelopment.</li>
+  <li><strong>Studied since.</strong> Armies have studied Cannae ever since as the model of it. <a href="https://en.wikipedia.org/wiki/Battle_of_Cannae">The German chief of staff Alfred von Schlieffen</a> wrote a book on it. In 1526 Babur won much the same way in India, with riders sent round both ends of a bigger army, at <a href="/panipat/">First Panipat</a>.</li>
+</ul>
 <h2>From the ancient writers</h2>
 <ul class="points">
   <li><strong>The joke.</strong> Before the battle an officer named Gisco said the size of the Roman army amazed him. Hannibal answered that something else was more amazing: among all those men, not one was called Gisco. <a href="${PLUTARCH}">Plutarch</a> says the officers rode back down the hill laughing.</li>
@@ -111,6 +128,7 @@ page({
 <h2>After the battle</h2>
 <p>By Livy’s count Rome lost a consul, 29 military tribunes and about 80 senators or men in line for the senate in one afternoon. Capua and other cities in the south of Italy went over to Hannibal.</p>
 <p>Rome still refused to talk about peace. It raised new legions and stopped meeting Hannibal in open battle in Italy. Fourteen years later it beat him at Zama, in Africa.</p>
+<p>The Roman general at Zama was Scipio. By Livy’s account he had been a young officer at Cannae, and took charge of the men who reached the town of Canusium. At Zama, <a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/15*.html">Polybius</a> says, his horsemen came back from chasing Hannibal’s and fell on the rear of his army.</p>
 <h2>What historians disagree about</h2>
 <ul class="points">
   <li><strong>The date.</strong> A Roman writer puts the battle on 2 August. Rome’s calendar had drifted from the seasons by then, so the real day may have been about a month earlier, near the start of July.</li>
@@ -126,8 +144,8 @@ page({
   <li><strong>What it is.</strong> The mosaic is our own design in the Roman manner. It is <em>not</em> a picture that survives from the battle.</li>
   <li><strong>Why a mosaic.</strong> Laid-stone floors were only beginning to appear in Italy around that time, and the best-known Roman battle mosaic, the <a href="https://smarthistory.org/alexander-mosaic-from-the-house-of-the-faun-pompeii">Alexander Mosaic from Pompeii</a>, was made about 100 years later. So Hannibal is shown here in the art of the people who eventually beat Carthage.</li>
   <li><strong>How it is laid.</strong> Each stone has one colour, with mortar round it. A row or two of stones follows the edge of every figure, as the best mosaic makers did it, and the sky and ground run in level rows. Many of the stones look like glass, which Romans came to use on walls, as in the <a href="https://smarthistory.org/neptune-amphitrite-herculaneum">House of Neptune and Amphitrite</a> at Herculaneum.</li>
-  <li><strong>The floor that moves.</strong> As the ring closes, you see the field from above, as a floor that lays itself again. Its stones slide from straight rows into a circle. The striped band shows the ring closing. It is not a thing that stood on the field.</li>
-  <li><strong>The clothing.</strong> The clothing follows Polybius where he describes it: Spaniards in linen with purple borders, Gauls bare to the waist, Africans carrying captured Roman arms. Rome’s light troops wear wolf skins over their helmets. The other colours are chosen so the sides are easy to tell apart.</li>
+  <li><strong>The floor that moves.</strong> When the story looks down on the field, you see it as a floor that lays itself. As the ring closes, its stones slide from straight rows into a circle. The striped band shows the ring closing. It is not a thing that stood on the field.</li>
+  <li><strong>The clothing.</strong> The clothing follows Polybius where he describes it: Spaniards in linen with purple borders, Gauls bare to the waist, Africans carrying captured Roman arms. Rome’s light troops wear wolf skins over their helmets. The other colours are chosen so the sides are easy to tell apart, and from above the Spaniards and Gauls are all purple for the same reason.</li>
   <li><strong>The standards.</strong> The Roman ones carry a wolf, one of the five animals that <a href="https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0137%3Abook%3D10%3Achapter%3D5">Pliny the Elder</a> lists on the early standards, along with the eagle. The crescent and disc were Carthaginian signs, but nobody recorded what Hannibal’s standards looked like.</li>
 </ul>
 <h2>Sources</h2>
@@ -135,6 +153,8 @@ page({
 <ul class="sources">
   <li><a href="${POLY}">Polybius, Histories, book 3, chapters 107 to 118</a><span class="note">A Greek writing about seventy years later, and the fullest account.</span></li>
   <li><a href="${LIVY}">Livy, book 22, chapters 44 to 52</a><span class="note">Set beside Polybius. A Roman writing about two hundred years later.</span></li>
+  <li><a href="https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_22">Livy, book 22, the whole book</a><span class="note">Chapters 40 and 43 on Hannibal’s grain, chapter 53 on Scipio.</span></li>
+  <li><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/15*.html">Polybius, Histories, book 15, chapter 14</a><span class="note">On the horsemen at Zama.</span></li>
   <li><a href="${PLUTARCH}">Plutarch, Life of Fabius Maximus, chapters 15 and 16</a><span class="note">A Greek writing about three hundred years later, for the joke and the wounded consul.</span></li>
   <li><a href="https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0144%3Abook%3D22%3Achapter%3D46">Perseus</a><span class="note">Chapter 46 of Livy is also here.</span></li>
 </ul>
@@ -150,7 +170,9 @@ page({
 <ul class="sources">
   <li><a href="https://www.getty.edu/publications/romanmosaics/catalogue/italy/">J. Paul Getty Museum, Roman Mosaics: Italy</a><span class="note">On when mosaics reached Italy.</span></li>
 </ul>
+<p><a href="#main">Back to the story</a></p>
 </div>
 </div>
+</details>
 </main>`,
 });

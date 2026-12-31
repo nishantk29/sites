@@ -2,9 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PLAN, PLANS } from '../battles.mjs';
+import { PLAN, PLANS, TOLD } from '../battles.mjs';
 
-const slugs = Object.keys(PLAN);
+const slugs = Object.keys(PLAN).filter((slug) => !TOLD.includes(slug)); // a battle told as a story lets the reader see it instead: story.test.mjs
 
 for (const slug of slugs) {
   test(`${slug}: a lesson for every chapter, named as the home page names it`, async () => {
@@ -35,7 +35,7 @@ for (const slug of slugs) {
 
 // The panel colours each side's name. A reader matches that to the soldiers, so it has to be the side's own colour in the key.
 const KEY = {
-  adwa: ['shamma', 'khaki'], agincourt: ['england', 'france'], ayacucho: ['blue', 'carmine'], cannae: ['teal', 'red'], gettysburg: ['union', 'confederate'],
+  adwa: ['shamma', 'khaki'], agincourt: ['england', 'france'], ayacucho: ['blue', 'carmine'], gettysburg: ['union', 'confederate'],
   malta: ['red', 'blue'], midway: ['blue', 'red'], panipat: ['warm', 'cool'],
 };
 for (const [slug, sides] of Object.entries(KEY)) test(`${slug}: what each side wants is written in that side's own colour`, () => {

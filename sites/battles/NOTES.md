@@ -82,6 +82,31 @@ Files: `engine/timeline.js` (style-free, tested), `engine/camera.js`, `engine/gl
 `engine/player.js` (clock, camera, controls, name tags). `build.mjs` copies the theme script from
 `sites/power/public/help/index.html`.
 
+## A battle told as a story (2026-12-31; Cannae first)
+
+The older page was a fact sheet round a moving picture: it gave the ending away in its first step and named the strategy four times.
+A told battle works like this. `TOLD` in `battles.mjs` lists them; the others keep the shape above until their turn.
+
+1. It opens inside the moment, in the second person: no date, no legend, no figures, no summary. Nothing before the choice (the title
+   and description included) may hint at who won or what the winner did.
+2. "What do you do?" comes within three lines, with two or three real options, each with a small plan. Each reply takes the option
+   seriously and says what the commander did. Nobody is marked right or wrong.
+3. One short line at a time in the band under the picture (never on it), about 150 words for the whole battle, one human detail among them.
+   Say what is seen. No "strategy" label: a reader should be able to say the idea because they watched it work.
+4. The place and the year come at the end, then what came of it.
+5. Everything else goes under one Dig deeper: numbers, who is who, the battle step by step, the reader's choices, why it worked, the ancient
+   writers, what historians disagree about, the art, the sources. Nothing researched is dropped.
+6. Respect for the dead: no scores, and no joke touches them.
+
+How it is built: `pages/<slug>.mjs` holds the words, one `[data-beat]` a line, in order. `js/<slug>/story.js` (`BEATS`) says what the picture
+does during each: a stretch of the battle clock, its pace, `above` for the second picture, `eye` to stand somewhere else in the same place.
+`engine/story.js` runs it and `css/story.css` lays it out. The page's buttons are `on`, `back`, `end`, `again`, `dig`; the older page's
+controls are missing, and the player gives itself spare ones. A line that needs more room raises the band and the picture moves up with it.
+`test/story.test.mjs` holds every told battle to the list above. Have someone who has not seen the page play it before it is shown.
+
+Still to do when the shape is approved: the other nine, one at a time; the front page's one-line moves, which also give endings away; and the
+translations of each told page (`npm test` fails on Cannae's until they are done, on purpose).
+
 ## Checks (2026-12-22)
 - `npm run precheck` at the repo root passes on this branch (after merging main with #331, which limits the one-font
   rule to games). Font sizes must be on the shared scale (15, 17, 20, 22, 28, 40, 44/64) and spacing must use the

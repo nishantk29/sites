@@ -14,11 +14,10 @@ export const CHAPTERS = [
   { t: 82, focus: ['legions', 'heavyHorse', 'centre', 'africaWest', 'africaEast'], title: 'The end', text: 'Polybius says about 70,000 Roman and allied soldiers died; Livy counts about 48,000. The consul Paullus was among them. The other consul, Varro, got away with a few dozen horsemen.' },
 ];
 
-// The deciding moment, drawn a second time close up (engine/moment.js, notes/moments.md): when, what one figure stands
-// for in that picture, and the sentence shown beside it.
+// The deciding moment, drawn a second time from above (engine/moment.js, notes/moments.md): when, and what one figure stands for in
+// that picture.
 export const MOMENT = {
   from: 56, to: 72, scale: '200',
-  says: 'The same field from above, as a floor. Its stones slide out of straight rows and into a ring as Hannibal’s army closes round the legions. Where men fall, stones are missing.',
 };
 
 // A chapter's `focus` lists the units whose names show during it (all of them when it is left out).
@@ -61,15 +60,3 @@ export const UNITS = [
     { t: 0, x: 40, z: 13, w: 14, d: 12, wild: 0.3 }, { t: 18 }, { t: 30, x: 42, z: -1, wild: 1 }, { t: 44, x: 45, z: 1 },
     { t: 62, x: 41, z: -3 }, { t: 74, x: 49, z: -30, alive: 0.95 }, { t: 88, x: 56, z: -52 }, { t: 100, x: 57, z: -60 } ] },
 ];
-
-// The strategy this battle teaches, one short line a side for each chapter. Written for someone new to military history.
-export const STRATEGY = 'Surround them';
-export const LESSONS = [
-  { hannibal: 'Look weak in the middle, so Rome attacks there.', rome: 'Break the thin middle with a deep block of men.', why: 'Hannibal had fewer men. He needed the Romans packed tight, so they could not use their numbers.' },
-  { hannibal: 'Clear the Roman horsemen off the field.', rome: 'Hold the wings and keep the line together.', why: 'His horsemen were better. Winning the wings freed them to ride round behind the Romans later.' },
-  { hannibal: 'Give ground slowly, and keep the line.', rome: 'Push on. The enemy is breaking.', why: 'Each step back pulled the legions deeper into a pocket. Each step forward packed them tighter.' },
-  { hannibal: 'Turn the Africans in from both sides.', rome: 'Keep pushing the middle.', why: 'The Romans were so crowded that the men in the middle could hardly turn or lift their arms.' },
-  { hannibal: 'Close the ring from behind.', rome: 'Break out.', why: 'Once Hannibal’s horsemen were behind them, there was nowhere left to run.' },
-  { hannibal: 'Finish it.', rome: 'Survive.', why: 'Most of the Roman army died in one afternoon.' },
-];
-export const IDEA = 'Let the enemy push into the middle of you, then close in from the sides and from behind.';

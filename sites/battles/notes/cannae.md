@@ -1,8 +1,21 @@
-# Cannae: seen from among the men (third version, 26 December 2026)
+# Cannae: told as a story (fourth version, 31 December 2026)
+
+Sixteen lines and a choice, over the pictures of the third version and the floor from above. The words are in `pages/cannae.mjs`, what the picture does
+while each is read in `story.js`. What every told battle keeps to is in NOTES.md.
+
+Choices made on purpose:
+- The opening sentences and the question are the owner's own words.
+- The reader is Hannibal until the choice; the replies tell them so ("So did Hannibal").
+- Nothing is made up: the ancient writers give only the plan he chose, and Dig deeper says so for the other two. The grain and the thought of
+  running for Gaul are Livy 22.40 and 22.43, the store at Cannae Polybius 3.107, Scipio as a young officer Livy 22.53, the horsemen at Zama
+  Polybius 15.14.
+- The floor from above shows Rome red, the Spaniards and Gauls purple and the Africans teal, plainer than their clothes, so the shape is read at once.
+
+## The pictures (third version, 26 December 2026)
 
 A Roman mosaic of glass and stone that has come to life. The reader stands among the men, at true size: beside Hannibal on his rise, in front of
 the legions, by the river, inside the crush, on the field that evening. The battle is fourteen pictures, each a small world of its own in metres.
-The old view from a few metres up, with one figure for 200 men, is gone; a small plan in the title band keeps the way.
+The old view from a few metres up, with one figure for 200 men, is gone; the floor from above (`pocket.js`) shows the whole field.
 
 - `battle.js` is the history: steps, armies, losses, the close-up's times. Everything else reads it.
 - `stages.js`: the fourteen pictures. Each says where it is, who is in it, and the reader's path (`eye`). Next sets the reader down in a new
@@ -15,8 +28,8 @@ The old view from a few metres up, with one figure for 200 men, is gone; a small
   To change what a man does part way, give him `next` ([[second, job], ...]), not a job that depends on the clock: `moveMan` then
   takes him through one pose that suits both. Things that appear part way fall into place (`lost`) and dust begins little by little (`grow`).
 - `tesserae.js`: the mosaic. `daylight.js`: morning, noon, dust, evening. `stuff.js`: the numbers of the materials.
-- `chart.js`: the line that says where the reader stands, and the plan. `main.js`: the player and the close-up.
-- The close-up (`pocket.js`, `lay.js`, 56 to 72) is the floor that lays itself again, from the first version. Its ring is laid from 55 to 71.
+- `main.js`: the player, the floor from above and the story.
+- The floor from above (`pocket.js`, `lay.js`) is up for the lines marked `above`. It lays itself again as the ring closes, from 55 to 71.
 
 How the mosaic works:
 - Stones are cut in the drawing programs, not in the meshes. `cutAt` finds the stone a dot belongs to; `MID` takes every colour, light and
@@ -38,9 +51,8 @@ From the ancient writers (Polybius 3.107 to 117 first; Livy 22.44 to 52 and Plut
   pretended to give themselves up, the elephants (none were left by then).
 
 Things to know before changing it:
-- Next lands one second before each step (0, 13, 30, 47, 62, 81, 100). Judge those pictures first, then the seconds between.
+- The picture rests where each line's stretch ends (`to` in `story.js`), so judge those pictures first, then the seconds between.
 - Judge a picture at the page's own shape: nearly square on a laptop, 390 by 343 on a phone.
 - In a pose, +x is the figure's left hand and +z the way it faces. North is -z: Hannibal's men face -z, Rome +z.
-- A name goes in the sky or on the hills, never over a head.
-- The chart's words and the line under the title count as page text: `scripts/i18n-strings.mjs cannae` lists them. Chinese may use only characters
+- All its words are on the page: `scripts/i18n-strings.mjs cannae` lists them. Chinese may use only characters
   the shipped font holds, so its page says "an animal" where the others say wolf. Put the wolf back when that font is cut again.

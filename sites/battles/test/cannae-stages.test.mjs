@@ -8,14 +8,14 @@ import { BONE } from '../public/js/engine/bones.js';
 import { view, project } from '../public/js/engine/camera.js';
 import { camOf } from '../public/js/engine/glide.js';
 import { UNITS, CHAPTERS, DURATION, MOMENT } from '../public/js/cannae/battle.js';
-import { dotsAt, river, standing } from '../public/js/cannae/chart.js';
+import { BEATS } from '../public/js/cannae/story.js';
 import { CARVED, LOOKS, ROW, SLOTS, TOOL, carve, dyeTable } from '../public/js/cannae/crew.js';
 import { lightAt } from '../public/js/cannae/daylight.js';
 import { JOBS, MAN, POSES, moveMan } from '../public/js/cannae/drill.js';
 import { RING } from '../public/js/cannae/pocket.js';
 import { PROPS, prop } from '../public/js/cannae/props.js';
 import { kit } from '../public/js/cannae/scene.js';
-import { STAGES, eyeAt, stageAt } from '../public/js/cannae/stages.js';
+import { STAGES, along, eyeAt, stageAt } from '../public/js/cannae/stages.js';
 import { nobodySnaps } from './snaps.mjs';
 
 const dyes = dyeTable(), army = buildArmy(UNITS, 216), unit = (id) => army.find((u) => u.id === id), hidden = (t) => t >= MOMENT.from && t < MOMENT.to;
@@ -25,8 +25,8 @@ const STOPS = [0, ...CHAPTERS.slice(1).map((c) => c.t - 1), DURATION].filter((t)
 const SHAPES = [870 / 736, 390 / 343]; // a laptop's picture and a phone's
 
 /** Everything in the picture at a second: the things, the men, and where the reader's eye is. */
-function look(t, { clock = 3 } = {}) {
-  const { stage } = stageAt(t), e = eyeAt(t), eye = [e.x, e.y, e.z], things = [], men = [], horses = [], sent = new Set();
+function look(t, { clock = 3, own } = {}) {
+  const { stage } = stageAt(t), e = own ?? eyeAt(t), eye = [e.x, e.y, e.z], things = [], men = [], horses = [], sent = new Set();
   const k = kit({
     near: (x, y, z) => Math.max(0.01, Math.hypot(x - e.x, y - e.y, z - e.z)), small: false,
     put: (name, x, y, z, size, turn, lean, roll, tall, tint, spare) => things.push({ name, x, y, z, size, turn, lean, roll, tall, spare }),
@@ -121,10 +121,18 @@ test('a name stands in the picture, near what it names, and belongs to the step'
   }
 });
 
-test('the page can say where the reader stands at every second, and the plan shows the battle’s own numbers', () => {
-  for (let t = 0; t <= DURATION; t += 0.5) { const { where, at } = standing(t); assert.match(where, /^[A-Z].{12,48}[^.]$/); assert.ok(at.length === 2 && Math.abs(at[0]) < 78 && at[1] > -58 && at[1] < 34, `${t}s: ${at}`); }
-  for (const u of army) { assert.equal(dotsAt(u.id, 0).length, u.figures.length); assert.equal(dotsAt(u.id, 71).length, u.figures.filter((f) => f.falls > 71).length); for (const t of [0, 31, 62, 100]) for (const [x, z] of dotsAt(u.id, t)) assert.ok(x > -56 && x < 82 && z < 40, `${u.id} is in the river or off the plan at ${t}s`); }
-  assert.match(river(), /^M-6[\d.]+ -64L.*Z$/); assert.doesNotMatch(river(), /NaN/);
+test('each line of the story keeps to one picture, and the places it stands of its own are as good as the picture’s', () => {
+  for (const { id, from, to, still, above, eye } of BEATS) {
+    if (!above) assert.equal(stageAt(from).stage.id, stageAt(Math.min(to, DURATION) - 0.05).stage.id, `${id} changes picture half way`);
+    if (still !== undefined) assert.ok(still >= from && still <= to, id);
+    if (!eye) continue; assert.ok(eye[0][0] <= from && eye.at(-1)[0] >= to, `${id}: the eye has a path for all of it`);
+    for (let t = from; t <= to; t += 0.25) {
+      const own = along(eye, t, {}), at = [own.x, own.y, own.z], { stage, men, horses } = look(t, { own }), up = own.y - (stage.floor ?? 0);
+      assert.ok(up > 1.0 && up < 3.4, `${id} at ${t}s: the eye is ${up.toFixed(1)} m above the ground`);
+      assert.ok(men.filter((m) => away(m, at) < 16).length >= 2, `${id} at ${t}s: nobody is near`);
+      for (const m of [...men, ...horses]) if (Math.hypot(m.x - at[0], m.z - at[2]) < 1.1) assert.fail(`${id} at ${t}s: a man stands in the reader's face`);
+    }
+  }
 });
 
 test('every thing is a whole, finite mesh, and lighter from far off', () => {

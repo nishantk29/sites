@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { TOLD } from '../battles.mjs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const LAID_OUT = ['agincourt', 'red-cliffs', 'cannae', 'panipat', 'gettysburg', 'adwa', 'ayacucho', 'austerlitz', 'midway', 'malta'];
@@ -13,14 +14,15 @@ for (const slug of LAID_OUT) {
   const page = read(`../public/${slug}/index.html`);
   const prose = page.slice(page.indexOf('<div class="prose">'), page.indexOf('</main>'));
 
-  test(`${slug}: the two labels that sounded alike have clear names`, () => {
+  // A battle told as a story has other headings, checked in story.test.mjs. Its tables and sources keep the same rules.
+  if (!TOLD.includes(slug)) test(`${slug}: the two labels that sounded alike have clear names`, () => {
     assert.match(page, /<summary>More about this step<\/summary>/);
     assert.doesNotMatch(page, /<summary>What happened<\/summary>/);
     assert.match(prose, new RegExp(`<h2>${AFTER[slug] ?? 'After the battle'}</h2>`));
     assert.doesNotMatch(prose, /<h2>What happened next<\/h2>/);
   });
 
-  test(`${slug}: long blocks are short labelled parts`, () => {
+  if (!TOLD.includes(slug)) test(`${slug}: long blocks are short labelled parts`, () => {
     for (const heading of ['The strategy', 'About the art']) {
       const from = prose.indexOf(`<h2>${heading}`);
       assert.ok(from >= 0, heading);
@@ -108,7 +110,7 @@ test('the Speed dropdown is drawn by the page, not the browser', () => {
 test('the line under every title and the first line of every opening say which country the battle was fought in', () => {
   const WHERE = { agincourt: 'France', 'red-cliffs': 'China', cannae: 'Italy', panipat: 'India', gettysburg: 'United States', adwa: 'Ethiopia',
     ayacucho: 'Peru', austerlitz: 'Czech Republic', midway: 'Midway Atoll in the Pacific Ocean', malta: 'Malta' };
-  for (const slug of LAID_OUT) {
+  for (const slug of LAID_OUT.filter((s) => !TOLD.includes(s))) {
     const page = read(`../public/${slug}/index.html`);
     const title = text(page.match(/<div class="title">([\s\S]*?The strategy)/)[1]), opening = text(page.match(/opening__when">([\s\S]*?)<\/p>/)[1]);
     assert.ok(title.includes(WHERE[slug]), `${slug}: ${title}`);

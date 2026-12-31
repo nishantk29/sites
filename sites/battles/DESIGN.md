@@ -41,6 +41,12 @@ Each battle's picture and panel carry that battle's own colours, in light and da
 
 ## Other choices made on purpose
 
+### A battle told as a story
+
+- The picture above, one line of the story in a solid band below, on one screen (beside each other on a phone on its side). The band does not change height from line to line unless a line needs it, so Next stays under the thumb. Next is the one filled button until the last line, where Dig deeper takes its place.
+- A choice is a row with a small plan laid in the battle's own material and its words. All of them look alike: none is the filled button, because none is the right answer.
+- Two kinds of picture alternate: among the men for what it was like, from above for the shape of the battle. The rules in NOTES.md, "A battle told as a story", say how it is written. The sections below on teaching, the panel and the controls are for the battles not yet told this way.
+
 ### Movement and teaching
 
 - Armies and fleets move as living formations: they follow one another, turn, scatter, burn and sink. The camera moves with the action. All of it stops under reduced motion.

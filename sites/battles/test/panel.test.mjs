@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PLAN } from '../battles.mjs';
+import { PLAN, TOLD } from '../battles.mjs';
 
 const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const theatre = read('../public/css/theatre.css');
@@ -19,7 +19,7 @@ test('the shared theatre keeps the picture and the words apart', () => {
   assert.match(theatre, /\.theatre \.stage \{[^}]*position: sticky/, 'on a phone the picture stays in view while the words scroll');
 });
 
-for (const slug of slugs) {
+for (const slug of slugs.filter((s) => !TOLD.includes(s))) { // story.test.mjs holds the told ones to the same rule
   test(`${slug}: nothing is written over the picture, and Read along is the starting pace`, () => {
     const page = read(`../public/${slug}/index.html`);
     assert.doesNotMatch(page, /class="theatre scrim"/);
