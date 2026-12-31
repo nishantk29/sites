@@ -1,0 +1,33 @@
+{
+  "games": [
+    { "name": "home", "path": "/" },
+    { "name": "help", "path": "/help" },
+    { "name": "one-phone", "path": "/", "steps": [{ "button": "Play on one phone" }] }
+  ],
+  "games/hub": [
+    { "name": "home", "path": "/" },
+    { "name": "help", "path": "/help" }
+  ],
+  "sites": [{ "name": "home", "path": "/" }],
+  "sites/battles": [{ "name": "home", "path": "/" }, { "name": "battle", "path": "/malta/" }, { "name": "help", "path": "/help/" }],
+  "sites/be-right-back": [{ "name": "home", "path": "/" }, { "name": "help", "path": "/help/" }],
+  "sites/clubs": [{ "name": "home", "path": "/" }, { "name": "club", "path": "/arsenal/" }, { "name": "rivalry", "path": "/arsenal/spurs/" }, { "name": "help", "path": "/help/" }],
+  "sites/health-care": [{ "name": "home", "path": "/" }, { "name": "topic", "path": "/training/" }, { "name": "words", "path": "/words/" }, { "name": "help", "path": "/help/" }],
+  "sites/manuals": [{ "name": "home", "path": "/" }, { "name": "search", "path": "/search?q=flx4" }, { "name": "brand", "path": "/b/pioneer-dj" }, { "name": "manual", "path": "/m/pioneer-dj/ddj-flx4" }, { "name": "settings", "path": "/settings" }, { "name": "help", "path": "/help" }],
+  "sites/nyc-trains": [{ "name": "map", "path": "/", "moving": "#net-map" }, { "name": "line", "path": "/line/F" }, { "name": "learn", "path": "/learn/history" }, { "name": "station", "path": "/learn/stations/times-sq" }, { "name": "stations", "path": "/learn/stations/" }, { "name": "help", "path": "/help" }],
+  "sites/over-the-line": [{ "name": "home", "path": "/" }, { "name": "matches", "path": "/matches/" }, { "name": "method", "path": "/method/" }, { "name": "help", "path": "/help/" }],
+  "sites/phone-help": [
+    { "name": "front", "path": "/" },
+    { "name": "simple-mode", "path": "/", "simple": true },
+    { "name": "answer", "path": "/#ring" },
+    { "name": "word", "path": "/#word-passkey" },
+    { "name": "open-an-app", "path": "/#ask" },
+    { "name": "globe", "path": "/#place" },
+    { "name": "search-keyboard", "path": "/", "steps": [{ "type": ".find input", "text": "wifi" }], "keyboard": true },
+    { "name": "settings", "path": "/", "steps": [{ "click": ".nk-nav-btn" }, { "click": ".nk-settings__row" }] }
+  ],
+  "sites/power": [{ "name": "home", "path": "/" }, { "name": "map", "path": "/grid/" }, { "name": "calculator", "path": "/cost/" }, { "name": "walk-through", "path": "/how/solar/" }, { "name": "words", "path": "/words/" }, { "name": "help", "path": "/help/" }],
+  "sites/promise-tracker": [{ "name": "home", "path": "/" }, { "name": "promise", "path": "/policies/climate/" }, { "name": "government", "path": "/government/budget/" }, { "name": "about", "path": "/about/" }],
+  "sites/reelmap": [{ "name": "home", "path": "/" }, { "name": "search", "path": "/search?q=dune" }, { "name": "about", "path": "/about" }, { "name": "settings", "path": "/settings" }],
+  "sites/sites-hub": [{ "name": "home", "path": "/" }, { "name": "credits", "path": "/credits/" }, { "name": "help", "path": "/help/" }]
+}

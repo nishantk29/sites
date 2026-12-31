@@ -86,6 +86,15 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - `npm run check-requirements` (part of `precheck` and the CI `quick` job) fails on a malformed entry or an `enforced` entry whose check path is missing or is run by no GitHub workflow (that is `manual`).
 - Do not mark a game ready, and do not flip it visible in the hub, until the PR's Done checklist (`.github/pull_request_template.md`) is filled in: ledger IDs touched, what you viewed live (phone, laptop, TV, dark, rules source), and what you did not verify.
 
+## Releasing a change to looks
+
+The author and a second reader look at the pictures before it merges. Never ask the owner to look for faults (owner, 2026-12-31: "Im not going to do that - you need to"); they still see new looks and anything they asked to decide.
+
+1. `node scripts/pictures.mjs --base origin/main --out /tmp/pictures <apps>` (in a cloud thread, `source scripts/layout-check-webkit.sh` first). It pictures on an iPhone each page type in `scripts/page-types.json` that now looks different, released beside new. A new kind of screen goes on that list in the same change.
+2. Open every picture. Under `## What I saw` in the pull request's description, write one line a page: `- sites/power:home: what you saw`.
+3. Give the same pictures to a fresh agent that did not make the change, told only to read them as a first-time visitor on a phone and say what is confusing, broken or ugly. Do not tell it what changed. Fix what it finds, then write its lines under `## Fresh look`.
+4. The `pictures` check in CI fails until both headings have a line for every page it pictured. It reads the description when it runs, so after editing it, re-run the failed jobs.
+
 ## Run and test
 
 Before showing or releasing a page, run the layout check and open every sheet it makes: `node scripts/layout-check.mjs --out /tmp/layout <url>` (live or local; small and large iPhone with Safari's bars, iPad, laptop; WebKit and Chromium; light and dark). Give `--steps` the buttons a visitor taps in order: an automated click scrolls to a button by itself, so it never shows that the button was off the screen. CI runs `scripts/first-screen.e2e.mjs`, which fails when a game's first button is off or covered on a small iPhone's first screen. In a cloud thread, get WebKit first with `source scripts/layout-check-webkit.sh`.
