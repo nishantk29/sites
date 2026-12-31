@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help has its own domain, phonehelpforall.com. The old address keeps working and leads to the same page.",
+  "source": "owner ask 2026-12-31",
+  "scope": "all",
+  "check": "packages/hosts/test/hosts.test.js",
+  "status": "enforced",
+  "note": ""
+}
