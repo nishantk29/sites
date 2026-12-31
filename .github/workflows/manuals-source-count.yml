@@ -1,0 +1,21 @@
+# TEMPORARY, read-only: counts what an outside source offers, without touching the database. Runs when
+# sites/manuals/import/source-count.txt changes on this branch. Removed when the loaders are done.
+name: Manuals count sources
+on:
+  push:
+    branches: [claude/manuals-sources]
+    paths: [sites/manuals/import/source-count.txt]
+permissions:
+  contents: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run: { working-directory: sites/manuals }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Wikidata manual links
+        run: node import/adapters/wikidata.mjs
