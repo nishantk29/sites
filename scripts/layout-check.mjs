@@ -15,6 +15,7 @@
 //   --no-live        refuse /api/ and other hosts, so a run does not change with the trains or the news
 //
 // URL may be live or local. WebKit is not preinstalled in cloud threads: see scripts/layout-check-webkit.sh.
+import { lineStops, HEADING_FULL } from './line-stops.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -162,29 +163,13 @@ function measure({ phone }) {
     const lines = [];
     for (const w of set) { if (lines.length && Math.abs(w.y - lines.at(-1)[0].y) < 8) lines.at(-1).push(w); else lines.push([w]); }
     if (lines.length < 2) continue;
-    // A column too narrow for the last two words together cannot do better than leave one behind.
-    const pair = set.length > 1 && set.at(-2).r - set.at(-2).l + set.at(-1).r - set.at(-1).l + parseFloat(getComputedStyle(el).fontSize) * 0.25 > el.clientWidth;
-    if (!pair && set.length >= 3 && lines.at(-1).length === 1 && !lines.at(-1)[0].word.includes('\u00a0') && !/[\u3040-\u9fff]/.test(lines.at(-1)[0].word))  // a run of Chinese or Japanese is a phrase, not a word
-      found.push(['one word on the last line', `${name(el)} ("${lines.at(-1)[0].word}")`]);
-    // Words fill the line and break only when the next one will not fit (owner, 2026-12-28). Safari's
-    // text-wrap: pretty and balance even out a whole paragraph and stop lines far short of the edge.
-    if (prose && !el.querySelector('br, img, svg, button, input')) {
-      const s = getComputedStyle(el);
-      const width = el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
-      for (let i = 1; i < lines.length; i++) {
-        const next = lines[i][0];
-        if (!next.whole || next.tied || /[\u3040-\u9fff]/.test(next.word)) continue;
-        const end = lines[i - 1].at(-1); // words of different sizes on one row are not two lines
-        if (s.direction === 'rtl' ? next.r <= end.l + 2 : next.l >= end.r - 2) continue;
-        if (end.tail) continue; // the line broke inside that word, at its hyphen
-        const carried = lines[i - 2]?.at(-1).tail; // the second half of a word broken at its hyphen starts this line
-        const row = carried ? [...lines[i - 1], { l: carried.left, r: carried.right }] : lines[i - 1];
-        const used = Math.max(...row.map((w) => w.r)) - Math.min(...row.map((w) => w.l));
-        let need = next.r - next.l + parseFloat(s.fontSize) * 0.3;
-        for (const w of lines[i].slice(1)) { if (!w.glued) break; need += w.r - w.l; } // "<abbr>ISO</abbr>s" is one word
-        const spare = width - used - need;
-        if (spare > width * 0.08) { found.push(['line stops early', `${name(el)} ("${next.word}" would have fitted)`]); break; }
-      }
+    // Only a heading may not leave one word behind, and only where pulling one down to it would leave no obvious gap
+    // (owner, 2026-12-28 and 31). Where lines stop early is measured by scripts/line-stops.mjs, below.
+    if (heading && lines.at(-1).length === 1 && lines.at(-2).length > 1 && !/[\u3040-\u9fff]/.test(lines.at(-1)[0].word)) {
+      const above = lines.at(-2), moved = above.at(-1), width = el.clientWidth;
+      const left = Math.max(...above.slice(0, -1).map((w) => w.r)) - Math.min(...above.slice(0, -1).map((w) => w.l));
+      if (left >= width * 0.8 && moved.r - moved.l + lines.at(-1)[0].r - lines.at(-1)[0].l + parseFloat(getComputedStyle(el).fontSize) * 0.3 <= width)
+        found.push(['one word on the last line', `${name(el)} ("${lines.at(-1)[0].word}")`]);
     }
     if (heading && lines.slice(0, -1).some((l) => l.length === 1 && l[0].word.length <= 3)) found.push(['odd heading break', name(el)]);
     for (let i = 1; i < lines.length; i++) {
@@ -349,6 +334,7 @@ for (const url of urls) for (const engine of engines) for (const scheme of schem
     const full = `${id}--full.jpg`;
     await page.screenshot({ path: path.join(out, full), type: 'jpeg', quality: 60, fullPage: true, ...(tall > 16000 ? { clip: { x: 0, y: 0, width: z.width, height: 16000 } } : {}) });
     for (const [kind, what] of await page.evaluate(measure, { phone: z.phone })) add(url, kind, what, where);
+    for (const [kind, what] of await page.evaluate(lineStops, HEADING_FULL)) add(url, kind, what, where);
     if (z.phone) {
       if (engine === 'chromium' && await page.evaluate(fontShift) > 0.05) add(url, 'text moves when a font loads', 'the page jumps as its font arrives', where);
       for (const [kind, what] of await page.evaluate(longLabels)) add(url, kind, what, where);

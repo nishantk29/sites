@@ -4,16 +4,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { pages, tidy, tie, tail, PUBLIC } from '../tools/breaks.mjs';
+import { pages, tidy, tie, PUBLIC } from '../tools/breaks.mjs';
 
 const css = fs.readFileSync(path.join(PUBLIC, 'site.css'), 'utf8');
 const PARTS = ['make', 'move', 'keep', 'pay', 'run'];
 
-test('dates and numbers stay with what they belong to, and a short last word is not left alone', () => {
+test('dates and numbers stay with what they belong to, and no other words are tied', () => {
   assert.equal(tie('signed December 3, 2026, at 345 kV'), 'signed December&nbsp;3,&nbsp;2026, at 345&nbsp;kV');
   assert.equal(tie('Order 1920 (June 2026)'), 'Order&nbsp;1920 (June&nbsp;2026)');
-  assert.equal(tail('and less current heats the wires less.'), 'and less current heats the wires&nbsp;less.');
-  assert.equal(tail('It is known as an interconnection agreement.'), 'It is known as an interconnection agreement.');
+  assert.equal(tie('and less current heats the wires less.'), 'and less current heats the wires less.');
 });
 
 test('every page has been through tools/breaks.mjs', () => {

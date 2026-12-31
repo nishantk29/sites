@@ -182,7 +182,7 @@
 .ft-headline{--ft-ink:#F4F7FF;--ft-felt:var(--ft-cloth,color-mix(in srgb,var(--f-accent) 26%,var(--f-band)));--f-ink:var(--ft-ink);--f-bg:var(--ft-felt);position:relative;isolation:isolate;display:grid;gap:var(--f-s2);justify-items:center;text-align:center;padding:var(--f-s6) 0;background:var(--ft-felt);color:var(--ft-ink);box-shadow:0 0 0 100vmax var(--ft-felt);clip-path:inset(0 -100vmax)}
 .ft-headline::before{content:"";position:absolute;z-index:-1;inset:var(--f-s2) 0;background:color-mix(in srgb,var(--ft-ink) 7%,transparent);-webkit-mask:var(--ft-mark) center / contain no-repeat;mask:var(--ft-mark) center / contain no-repeat}
 .ft-headline > *{margin:0;max-width:40rem;color:var(--ft-ink)}
-.ft-headline h1{font-size:28px;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.ft-headline h1{font-size:28px;line-height:1.05;letter-spacing:-.02em}
 @media (min-width:48rem) and (min-height:40rem){.ft-headline h1{font-size:64px}}
 @media (max-height:40rem){.ft-headline{padding:var(--f-s4) 0}}
 .f-std main.screen:has(> .ft-headline){padding-top:0}
