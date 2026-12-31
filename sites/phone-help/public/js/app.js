@@ -471,8 +471,13 @@ document.addEventListener('click', (e) => {
   if (onPage) main.querySelector('[data-simple-switch]')?.focus({ preventScroll: true });
 });
 
-// The first version saved '1' here; the shared switch takes it over once.
-try { if (localStorage.getItem('simple') === '1') { localStorage.removeItem('simple'); if (!simple()) document.querySelector('.nk-settings__choice[data-simple-switch]')?.click(); } } catch {}
+// The first version saved '1' here: rewritten once as the shared choice. No redraw, the page is not drawn yet.
+try {
+  if (localStorage.getItem('simple') === '1') {
+    localStorage.setItem('simple', 'on'); root.setAttribute('data-simple', '');
+    document.cookie = `simple=on${/(^|\.)hatethespurs\.com$/.test(location.hostname) ? '; Domain=.hatethespurs.com' : ''}; Path=/; Max-Age=31536000; SameSite=Lax`;
+  }
+} catch {}
 
 // Six questions are enough to read at once. The others open below them, and the first of those is read next.
 main.addEventListener('click', (e) => { const b = e.target.closest('[data-rest]'); if (!b) return; const set = b.closest('.set'); set.classList.add('all'); set.querySelectorAll('.row')[6]?.focus({ preventScroll: true }); });
