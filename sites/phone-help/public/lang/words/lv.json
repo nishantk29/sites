@@ -144,5 +144,13 @@
 "Factory reset",
 "Izdzēš no telefona visu, it kā tas būtu jauns. Bildes un ziņas pazūd.",
 "Nekad to nedariet tāpēc, ka tā saka zvanītājs. Ja telefonu atdodat, vispirms saglabājiet bildes."
+],
+"connector": [
+"Savienotāji un spraudņi",
+"spraudnis, connector, plugin",
+"Savienotājs ļauj MI lietotnei, piemēram, ChatGPT vai Claude, izmantot citu jūsu lietotni, piemēram, e-pastu vai kalendāru. Spraudnis vienā reizē pievieno vienu vai vairākus savienotājus vai jaunas prasmes.",
+"MI lietotne darbojas arī bez tiem. Pievienojiet tikai to, kas vajadzīgs, no saraksta pašā lietotnē, un banku nepievienojiet. Turpat to jebkurā laikā var atvienot.",
+"Tad varat jautāt “Kas man ir piektdien?”, un tā ieskatās jūsu kalendārā. Jums nekas nav jāmeklē un nav jākopē.",
+"savienotājs, spraudnis, connector, plugin"
 ]
 }

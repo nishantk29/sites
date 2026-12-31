@@ -113,6 +113,7 @@
  "ask.pick": "Zdaj odprite eno od teh aplikacij",
  "ask.how": "Pridržite prst tam, kjer pišete, nato tapnite Prilepi. Ali tapnite mikrofon in govorite.",
  "ask.official": "Vsaka povezava odpre uradno stran v trgovini {store}.",
+ "ask.muse": "Brezplačno, a z omejitvijo. Za ljudi, stare 18 let ali več. To ni klepet z Meta AI v WhatsAppu.",
  "ask.safe": "Aplikaciji UI nikoli ne dajte gesla, kode ali številke kartice. Glede zdravja in denarja vprašajte tudi človeka.",
  "ask.q.ring": "Moj telefon ne zvoni, ko me kdo kliče.",
  "ask.q.text": "Besede na mojem telefonu so premajhne za branje.",
@@ -1269,6 +1270,7 @@
  "ask.ready": "Kopirajte to in prilepite v aplikacijo. Besede spremenite, da bodo ustrezale vam.",
  "words.title": "Kaj pomeni ta beseda?",
  "words.count": "Besede: {n}",
+ "words.connector": "Povezovalniki in vtičniki",
  "cuts.title": "Bližnjice na telefonu",
  "cuts.count": "Bližnjice: {n}",
  "_phone": {

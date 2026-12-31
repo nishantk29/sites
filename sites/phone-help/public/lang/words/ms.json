@@ -144,5 +144,13 @@
 "factory reset",
 "Ia memadam semua isi telefon, seperti telefon baharu. Gambar dan mesej anda hilang.",
 "Jangan sekali-kali buat kerana disuruh pemanggil. Jika telefon hendak diberi, simpan gambar anda dahulu."
+],
+"connector": [
+"Penyambung dan plugin",
+"connector",
+"Penyambung membolehkan aplikasi AI, seperti ChatGPT atau Claude, menggunakan aplikasi lain anda, seperti e-mel atau kalendar. Plugin menambah satu atau beberapa penyambung, atau kemahiran baharu, sekali gus.",
+"Aplikasi AI tetap berfungsi tanpanya. Sambungkan yang perlu sahaja, daripada senarai dalam aplikasi itu, dan jangan sambungkan bank. Anda boleh memutuskannya di situ pada bila-bila masa.",
+"Kemudian anda boleh tanya, “Apa jadual saya hari Jumaat?”, dan ia melihat kalendar anda. Anda tidak perlu mencari atau menyalin apa-apa.",
+"penyambung, plugin, connector"
 ]
 }

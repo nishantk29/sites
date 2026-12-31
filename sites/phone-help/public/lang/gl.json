@@ -108,6 +108,7 @@
  "ask.pick": "Agora abre unha destas apps",
  "ask.how": "Mantén o dedo onde se escribe e toca Pegar. Ou toca o micrófono e fala.",
  "ask.official": "Cada ligazón abre a páxina oficial en {store}.",
+ "ask.muse": "De balde, cun límite. Para maiores de 18 anos. Non é o chat de Meta AI do WhatsApp.",
  "ask.safe": "Nunca lle deas a unha app de IA un contrasinal, un código nin un número de tarxeta. En cousas de saúde ou cartos, pregúntalle tamén a unha persoa.",
  "ask.q.ring": "O meu móbil non soa cando me chaman.",
  "ask.q.text": "As letras do meu móbil son tan pequenas que non as leo.",
@@ -1264,6 +1265,7 @@
  "ask.ready": "Copia isto e pégao na app. Cambia as palabras como che conveña.",
  "words.title": "Que significa esta palabra?",
  "words.count": "{n} palabras",
+ "words.connector": "Conectores e complementos",
  "cuts.title": "Atallos do teléfono",
  "cuts.count": "{n} atallos",
  "_phone": {

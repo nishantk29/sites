@@ -113,6 +113,7 @@
  "ask.pick": "Ora apri una di queste app",
  "ask.how": "Tieni premuto dove si scrive, poi tocca Incolla. Oppure tocca il microfono e parla.",
  "ask.official": "Ogni link apre la pagina ufficiale in {store}.",
+ "ask.muse": "Gratis, con un limite. Dai 18 anni in su. Non è la chat di Meta AI dentro WhatsApp.",
  "ask.safe": "Non dare mai a un'app di IA una password, un codice o un numero di carta. Per la salute o i soldi, chiedi anche a una persona.",
  "ask.q.ring": "Il mio telefono non squilla quando mi chiamano.",
  "ask.q.text": "Le scritte sul mio telefono sono troppo piccole da leggere.",
@@ -1783,6 +1784,7 @@
  },
   "words.title": "Cosa vuol dire questa parola?",
   "words.count": "{n} parole",
+  "words.connector": "Connettori e plugin",
   "cuts.title": "Scorciatoie del telefono",
   "cuts.count": "{n} modi rapidi"
 }

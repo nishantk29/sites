@@ -113,6 +113,7 @@
  "ask.pick": "现在打开其中一个应用",
  "ask.how": "按住打字的地方，点“粘贴”。或者点话筒，直接说。",
  "ask.official": "每个链接都会打开 {store} 里的官方页面。",
+ "ask.muse": "免费，但有用量限制。只给年满18岁的人用。它不是WhatsApp里的Meta AI聊天。",
  "ask.safe": "不要把密码、验证码或银行卡号告诉 AI 应用。看病和钱的事，也要问问真人。",
  "ask.q.ring": "有人打电话来，我的手机不响。",
  "ask.q.text": "我手机上的字太小，看不清。",
@@ -1269,6 +1270,7 @@
  "ask.ready": "复制这段话，贴到应用里。把词改成您自己的情况。",
  "words.title": "这个词是什么意思？",
  "words.count": "{n} 个词",
+ "words.connector": "连接器和插件",
  "cuts.title": "手机快捷操作",
  "cuts.count": "{n} 个快捷方法",
  "_phone": {

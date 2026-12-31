@@ -113,6 +113,7 @@
  "ask.pick": "Opnaðu nú eitt af þessum forritum",
  "ask.how": "Haltu fingri þar sem þú skrifar og ýttu svo á Líma. Eða ýttu á hljóðnemann og talaðu.",
  "ask.official": "Hver hlekkur opnar opinberu síðuna í {store}.",
+ "ask.muse": "Ókeypis, en með takmörkum. Fyrir 18 ára og eldri. Þetta er ekki spjallið við Meta AI í WhatsApp.",
  "ask.safe": "Gefðu gervigreind aldrei lykilorð, kóða eða kortanúmer. Spyrðu líka manneskju ef málið snýst um heilsu eða peninga.",
  "ask.q.ring": "Síminn minn hringir ekki þegar fólk hringir í mig.",
  "ask.q.text": "Stafirnir í símanum mínum eru of litlir til að lesa.",
@@ -1269,6 +1270,7 @@
  "ask.ready": "Afritaðu þetta og límdu það í forritið. Breyttu orðunum svo þau passi við þig.",
  "words.title": "Hvað þýðir þetta orð?",
  "words.count": "{n} orð",
+ "words.connector": "Tengingar og viðbætur",
  "cuts.title": "Flýtileiðir í símanum",
  "cuts.count": "Flýtileiðir: {n}",
  "_phone": {

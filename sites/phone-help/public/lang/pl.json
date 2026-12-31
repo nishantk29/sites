@@ -113,6 +113,7 @@
  "ask.pick": "Teraz otwórz jedną z tych aplikacji",
  "ask.how": "Przytrzymaj palec w miejscu pisania i dotknij „Wklej”. Albo dotknij mikrofonu i mów.",
  "ask.official": "Każdy link otwiera oficjalną stronę w {store}.",
+ "ask.muse": "Za darmo, ale z limitem. Dla osób od 18 lat. To nie jest czat z Meta AI w WhatsAppie.",
  "ask.safe": "Nigdy nie podawaj aplikacji AI hasła, kodu ani numeru karty. W sprawach zdrowia i pieniędzy zapytaj też człowieka.",
  "ask.q.ring": "Mój telefon nie dzwoni, gdy ktoś telefonuje.",
  "ask.q.text": "Litery w moim telefonie są za małe.",
@@ -1269,6 +1270,7 @@
  "ask.ready": "Skopiuj to i wklej w aplikacji. Zmień słowa tak, żeby pasowały do ciebie.",
  "words.title": "Co znaczy to słowo?",
  "words.count": "Słowa: {n}",
+ "words.connector": "Konektory i wtyczki",
  "cuts.title": "Skróty w telefonie",
  "cuts.count": "Skróty: {n}",
  "_phone": {

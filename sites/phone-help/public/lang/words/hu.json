@@ -144,5 +144,13 @@
 "Factory reset",
 "Mindent töröl a telefonról, mintha új lenne. A képei és üzenetei eltűnnek.",
 "Soha ne tegye meg azért, mert egy hívó kéri. Ha odaadja a telefont valakinek, előbb mentse el a képeit."
+],
+"connector": [
+"Összekötők és bővítmények",
+"connector, plugin",
+"Az összekötővel egy MI-alkalmazás, például a ChatGPT vagy a Claude, használni tudja egy másik alkalmazását, például a levelezését vagy a naptárát. A bővítmény egyszerre ad hozzá egy vagy több összekötőt vagy új képességet.",
+"Az MI-alkalmazás ezek nélkül is működik. Csak azt kösse össze, amire szüksége van, az alkalmazáson belüli listából, és a bankját hagyja ki. Ott bármikor meg is szüntetheti.",
+"Ekkor megkérdezheti: „Mi dolgom van pénteken?”, és megnézi a naptárában. Nem kell semmit keresnie vagy másolnia.",
+"összekötő, bővítmény, connector, plugin"
 ]
 }

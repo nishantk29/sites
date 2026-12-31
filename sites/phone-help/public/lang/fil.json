@@ -108,6 +108,7 @@
   "ask.pick": "Ngayon, buksan ang isa sa mga app na ito",
   "ask.how": "Pindutin nang matagal kung saan nagta-type, tapos pindutin ang I-paste. O pindutin ang mikropono at magsalita.",
   "ask.official": "Bawat link ay nagbubukas ng opisyal na page sa {store}.",
+  "ask.muse": "Libre, pero may limitasyon. Para sa mga edad 18 pataas. Hindi ito ang chat ng Meta AI sa WhatsApp.",
   "ask.safe": "Huwag kailanman magbigay ng password, code o numero ng card sa AI app. Sa kalusugan o pera, magtanong din sa tao.",
   "ask.q.ring": "Hindi nagri-ring ang phone ko kapag may tumatawag.",
   "ask.q.text": "Masyadong maliit ang letra sa phone ko, hindi ko mabasa.",
@@ -1264,6 +1265,7 @@
   "ask.ready": "Kopyahin ito, tapos i-paste sa app. Palitan ang mga salita para bumagay sa iyo.",
   "words.title": "Ano ang ibig sabihin ng salitang ito?",
   "words.count": "{n} salita",
+  "words.connector": "Mga connector at plugin",
   "cuts.title": "Mga shortcut sa phone",
   "cuts.count": "{n} mabilis na paraan",
   "_phone": {

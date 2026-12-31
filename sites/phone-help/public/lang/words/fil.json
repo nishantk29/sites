@@ -144,5 +144,13 @@
 "",
 "Binubura nito ang lahat ng laman ng phone, na parang bago. Mawawala ang mga litrato at mensahe mo.",
 "Huwag itong gawin dahil lang sinabi ng tumatawag. Kung ibibigay mo ang phone, i-save muna ang mga litrato mo."
+],
+"connector": [
+"Mga connector at plugin",
+"connected apps",
+"Sa connector, nagagamit ng AI app, tulad ng ChatGPT o Claude, ang iba mo pang app, tulad ng email o kalendaryo. Ang plugin ay nagdadagdag ng isa o higit pang connector, o bagong kakayahan, nang sabay-sabay.",
+"Gumagana ang AI app kahit wala ang mga ito. Ikonekta lang ang kailangan mo, mula sa listahan sa loob ng app, at huwag isama ang bangko. Puwede mo itong alisin doon kahit kailan.",
+"Puwede mo nang itanong, “Ano ang gagawin ko sa Biyernes?”, at titingnan nito ang kalendaryo mo. Hindi mo na kailangang maghanap o mangopya.",
+"connector, plugin, connected apps"
 ]
 }

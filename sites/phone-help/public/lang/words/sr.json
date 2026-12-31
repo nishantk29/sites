@@ -144,5 +144,13 @@
 "Factory reset",
 "Briše sve sa telefona, kao da je nov. Slike i poruke nestaju.",
 "Nikad to ne radite zato što vam kaže neko ko zove. Ako telefon dajete nekome, prvo sačuvajte slike."
+],
+"connector": [
+"Konektori i dodaci",
+"dodatak, connector, plugin",
+"Konektor omogućava AI aplikaciji, kao što je ChatGPT ili Claude, da koristi drugu vašu aplikaciju, na primer poštu ili kalendar. Dodatak odjednom dodaje jedan ili više konektora, ili nove veštine.",
+"AI aplikacija radi i bez njih. Povežite samo ono što vam treba, sa spiska u samoj aplikaciji, a banku izostavite. Tamo ih možete isključiti kad god hoćete.",
+"Tada možete da pitate „Šta imam u petak?“, a ona pogleda u vaš kalendar. Ne morate ništa da tražite ni da kopirate.",
+"konektor, dodatak, connector, plugin"
 ]
 }

@@ -113,6 +113,7 @@
  "ask.pick": "Endi shu ilovalardan birini oching",
  "ask.how": "Yozadigan joyni bosib turing, keyin Joylash tugmasini bosing. Yoki mikrofonga bosib gapiring.",
  "ask.official": "Har bir havola {store} dagi rasmiy sahifani ochadi.",
+ "ask.muse": "Bepul, lekin chegarasi bor. 18 yosh va undan kattalar uchun. Bu WhatsAppdagi Meta AI suhbati emas.",
  "ask.safe": "AI ilovasiga hech qachon parol, kod yoki karta raqamini bermang. Sog‘liq yoki pul masalasida odamdan ham so‘rang.",
  "ask.q.ring": "Menga qo‘ng‘iroq qilishganda telefonim jiringlamayapti.",
  "ask.q.text": "Telefonimdagi harflar juda kichik, o‘qiy olmayapman.",
@@ -1269,6 +1270,7 @@
  "ask.ready": "Buni nusxalab, ilovaga joylang. So‘zlarni o‘zingizga moslab o‘zgartiring.",
  "words.title": "Bu so‘z nimani anglatadi?",
  "words.count": "{n} ta so‘z",
+ "words.connector": "Konnektorlar va plaginlar",
  "cuts.title": "Telefondagi tez usullar",
  "cuts.count": "{n} ta tez usul",
  "_phone": {

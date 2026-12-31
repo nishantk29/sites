@@ -113,6 +113,7 @@
  "ask.pick": "İndi bu tətbiqlərdən birini açın",
  "ask.how": "Yazı yerini basıb saxlayın, sonra Yapışdır sözünə toxunun. Ya da mikrofona toxunub danışın.",
  "ask.official": "Hər keçid {store} mağazasındakı rəsmi səhifəni açır.",
+ "ask.muse": "Pulsuzdur, amma həddi var. 18 yaşdan yuxarı insanlar üçün. Bu, WhatsApp-dakı Meta AI söhbəti deyil.",
  "ask.safe": "Süni intellektə heç vaxt parol, kod və ya kart nömrəsi verməyin. Sağlamlıq və pul məsələsində insandan da soruşun.",
  "ask.q.ring": "Mənə zəng edəndə telefonumdan səs gəlmir.",
  "ask.q.text": "Telefonumdakı yazılar oxumaq üçün çox kiçikdir.",
@@ -1269,6 +1270,7 @@
  "ask.ready": "Bunu kopyalayın, sonra tətbiqə yapışdırın. Sözləri özünüzə uyğun dəyişin.",
  "words.title": "Bu söz nə deməkdir?",
  "words.count": "{n} söz",
+ "words.connector": "Konnektorlar və plaginlər",
  "cuts.title": "Telefonda qısa yollar",
  "cuts.count": "{n} qısa yol",
  "_phone": {

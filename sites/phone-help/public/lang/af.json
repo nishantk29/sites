@@ -113,6 +113,7 @@
  "ask.pick": "Maak nou een van hierdie apps oop",
  "ask.how": "Druk en hou waar jy tik, en tik dan op Plak. Of tik op die mikrofoon en praat.",
  "ask.official": "Elke skakel maak die amptelike bladsy in {store} oop.",
+ "ask.muse": "Gratis, met 'n perk. Vir mense van 18 jaar en ouer. Dit is nie die Meta AI-klets in WhatsApp nie.",
  "ask.safe": "Moet nooit vir ’n KI-app ’n wagwoord, ’n kode of ’n kaartnommer gee nie. Oor gesondheid of geld, vra ook ’n mens.",
  "ask.q.ring": "My foon lui nie wanneer mense my bel nie.",
  "ask.q.text": "Die woorde op my foon is te klein om te lees.",
@@ -1269,6 +1270,7 @@
  "ask.ready": "Kopieer dit, en plak dit dan in die app. Verander die woorde sodat dit by jou pas.",
  "words.title": "Wat beteken hierdie woord?",
  "words.count": "{n} woorde",
+ "words.connector": "Koppelaars en inproppe",
  "cuts.title": "Kortpaaie op die foon",
  "cuts.count": "{n} kortpaaie",
  "_phone": {

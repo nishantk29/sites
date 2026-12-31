@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help: on the page with the AI apps, how to paste the question and that the apps are free to start stand before the links that lead away",
+  "source": "owner ask 2026-12-31",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -108,6 +108,7 @@
  "ask.pick": "Manje vula enye yalezi zinhlelo",
  "ask.how": "Cindezela ubambe lapho ubhala khona, bese uthepha okuthi Paste. Noma uthephe imakrofoni ukhulume.",
  "ask.official": "Isixhumanisi ngasinye sivula ikhasi elisemthethweni ku-{store}.",
+ "ask.muse": "Imahhala, kodwa inomkhawulo. Ngeyabantu abaneminyaka engu-18 nangaphezulu. Akuyona ingxoxo ye-Meta AI eku-WhatsApp.",
  "ask.safe": "Ungalokothi unike i-app ye-AI igama eliyimfihlo, ikhodi noma inombolo yekhadi. Ngezempilo noma imali, buza nomuntu.",
  "ask.q.ring": "Ifoni yami ayikhali uma abantu bengifonela.",
  "ask.q.text": "Amagama asefonini yami mancane kakhulu ukuthi ngingawafunda.",
@@ -1264,6 +1265,7 @@
  "ask.ready": "Kopisha lokhu, bese ukunamathisela ku-app. Shintsha amagama akufanele.",
  "words.title": "Lisho ukuthini leli gama?",
  "words.count": "Amagama angu-{n}",
+ "words.connector": "Izixhumi nama-plugin",
  "cuts.title": "Izindlela ezisheshayo zefoni",
  "cuts.count": "Izindlela ezisheshayo: {n}",
  "_phone": {

@@ -144,5 +144,13 @@
 "Factory reset",
 "Usuwa wszystko z telefonu, jakby był nowy. Zdjęcia i wiadomości znikają.",
 "Nigdy tego nie rób, bo każe ci to ktoś, kto dzwoni. Gdy oddajesz telefon, najpierw zapisz zdjęcia."
+],
+"connector": [
+"Konektory i wtyczki",
+"wtyczka, connector, plugin",
+"Dzięki konektorowi aplikacja AI, na przykład ChatGPT albo Claude, może korzystać z innej Twojej aplikacji, na przykład poczty lub kalendarza. Wtyczka dodaje za jednym razem jeden lub więcej konektorów albo nowe umiejętności.",
+"Aplikacja AI działa też bez nich. Połącz tylko to, czego potrzebujesz, z listy w samej aplikacji, a bank pomiń. Tam też możesz je w każdej chwili odłączyć.",
+"Możesz wtedy zapytać „Co mam w piątek?”, a ona sprawdzi w Twoim kalendarzu. Nie trzeba niczego szukać ani kopiować.",
+"konektor, wtyczka, connector, plugin"
 ]
 }

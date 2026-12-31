@@ -144,5 +144,13 @@
 "ukusetha kabusha",
 "Isula konke okusefonini, sengathi yintsha. Izithombe nemilayezo yakho kuyalahleka.",
 "Ungalokothi ukwenze ngoba umuntu oshayayo esho njalo. Uma uyinika omunye, gcina izithombe zakho kuqala."
+],
+"connector": [
+"Izixhumi nama-plugin",
+"connector, isixhumi",
+"Isixhumi senza i-app ye-AI, njenge-ChatGPT noma i-Claude, isebenzise enye i-app yakho, njenge-imeyili noma ikhalenda. I-plugin yengeza isixhumi esisodwa noma ngaphezulu, noma amakhono amasha, ngesikhathi esisodwa.",
+"I-app ye-AI isebenza ngaphandle kwazo. Xhuma okudingayo kuphela, ohlwini olungaphakathi kwe-app, futhi ungalixhumi ibhange lakho. Ungakunqamula lapho noma nini.",
+"Ungabe usubuza uthi, “Nginani ngoLwesihlanu?”, bese ibheka ekhalendeni lakho. Awudingi ukusesha noma ukukopisha lutho.",
+"connector, plugin, isixhumi"
 ]
 }

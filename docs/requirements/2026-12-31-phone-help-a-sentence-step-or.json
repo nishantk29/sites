@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help: a sentence, step or label fills its line; no rule holds its last words together, only a number stays with what it counts",
+  "source": "owner ask 2026-12-31",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

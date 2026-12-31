@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help explains what connectors and plugins in AI apps are and how they help, among the AI answers and in the list of hard words",
+  "source": "owner ask 2026-12-31",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

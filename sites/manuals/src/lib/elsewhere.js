@@ -9,6 +9,13 @@ const SITES = [
   { name: 'HiFi Engine', home: 'https://www.hifiengine.com/library.shtml' },
   { name: 'Notice Facile', home: 'https://www.notice-facile.com/en' },
   { name: 'RepairWiki', home: 'https://repair.wiki/' },
+  { name: 'ManualsOnline', home: 'https://www.manualsonline.com/' },
+  { name: 'Manualzz', home: 'https://manualzz.com/' },
+  { name: 'ManualsDir', home: 'https://www.manualsdir.com/' },
+  { name: 'FCC ID, wireless device manuals', home: 'https://fccid.io/', search: (q) => `https://fccid.io/search?q=${q}` },
+  { name: 'Bitsavers, old computer manuals', home: 'https://bitsavers.org/' },
+  { name: 'YouTube repair videos', home: 'https://www.youtube.com/', search: (q) => `https://www.youtube.com/results?search_query=${q}+repair` },
+  { name: 'Google, PDF results only', home: 'https://www.google.com/', search: (q) => `https://www.google.com/search?q=${q}+manual+filetype%3Apdf` },
 ];
 // Not about manuals, so it is listed only where there is no search: never as somewhere to go after finding nothing.
 const DIRECTORY = { name: 'FMHY, a general link directory', home: 'https://fmhy.net/' };

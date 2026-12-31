@@ -144,5 +144,13 @@
 "factory reset",
 "Borra todo lo que hay en el teléfono, como si fuera nuevo. Sus fotos y mensajes se pierden.",
 "No lo haga nunca porque se lo diga alguien que llama. Si va a regalar el teléfono, guarde antes sus fotos."
+],
+"connector": [
+"Conectores y complementos",
+"plugin, connector",
+"Un conector permite que una app de IA, como ChatGPT o Claude, use otra app suya, como el correo o el calendario. Un complemento añade uno o varios conectores, o habilidades nuevas, de una vez.",
+"La app de IA funciona sin ellos. Conecte solo lo que necesite, desde la lista dentro de la app, y deje fuera el banco. Puede desconectarlo ahí cuando quiera.",
+"Así puede preguntar «¿Qué tengo el viernes?» y la app lo mira en su calendario. No tiene que buscar ni copiar nada.",
+"conector, complemento, plugin, connector"
 ]
 }
