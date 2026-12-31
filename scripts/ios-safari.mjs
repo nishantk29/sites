@@ -1,12 +1,14 @@
-// Opens each app's live front page in Safari on an iPhone simulator and keeps a picture of it (nightly, on a Mac
+// Opens each app's live page types (scripts/page-types.json, the ones an address alone reaches) in Safari on an iPhone
+// simulator and keeps a picture of each (nightly, on a Mac
 // runner: .github/workflows/ios-safari.yml). This is the real mobile Safari, not Playwright's WebKit, but still not a
-// real phone. One page load an app.
+// real phone. One page load a page type.
 //   node scripts/ios-safari.mjs [--out DIR] [app...]     with safaridriver listening on port 4444
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { allApps } from './check-checklist.mjs';
 import { liveHost } from './layout-ci.mjs';
+import { typesFor } from './pictures.mjs';
 
 const DRIVER = process.env.WEBDRIVER_URL || 'http://127.0.0.1:4444';
 
@@ -15,6 +17,9 @@ export const PROBE = `return {
   title: document.title, styled: [...document.styleSheets].length + document.querySelectorAll('style').length,
   words: document.body.innerText.trim().length, over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   text: document.body.innerText.slice(0, 400) };`;
+
+// Page types a plain address reaches; the rest need taps, and the picture check covers them before a release.
+export const addressed = (app) => typesFor(app).filter((t) => !t.steps && !t.simple);
 
 export const SESSION = { capabilities: { alwaysMatch: { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceType': 'iPhone' } } };
 
@@ -43,13 +48,13 @@ async function main(args) {
   let at = await open();
   let failed = 0;
   try {
-    for (const app of apps) {
+    for (const { app, type } of apps.flatMap((app) => addressed(app).map((type) => ({ app, type })))) {
       let found;
       for (let go = 1; go <= 3; go++) try {
-        await call('POST', `${at}/url`, { url: `https://${liveHost(app)}/` });
+        await call('POST', `${at}/url`, { url: `https://${liveHost(app)}${type.path}` });
         await new Promise((done) => setTimeout(done, 3000));
         found = faults(await call('POST', `${at}/execute/sync`, { script: PROBE, args: [] }));
-        fs.writeFileSync(path.join(out, `${app.replace('/', '-')}.png`), Buffer.from(await call('GET', `${at}/screenshot`), 'base64'));
+        fs.writeFileSync(path.join(out, `${app.replace('/', '-')}--${type.name}.png`), Buffer.from(await call('GET', `${at}/screenshot`), 'base64'));
         break;
       } catch (e) {
         found = [e.message.split('\n')[0]];
@@ -58,11 +63,11 @@ async function main(args) {
         await new Promise((done) => setTimeout(done, 10000));
         at = await open().catch(() => at);
       }
-      console.log(`${found.length ? 'FAIL' : 'ok  '} ${app}${found.map((f) => `\n::error title=iPhone Safari ${app}::${f}`).join('')}`);
+      console.log(`${found.length ? 'FAIL' : 'ok  '} ${app}:${type.name}${found.map((f) => `\n::error title=iPhone Safari ${app}:${type.name}::${f}`).join('')}`);
       failed += found.length;
     }
   } finally { await call('DELETE', at).catch(() => {}); }
-  console.log(`\n${apps.length} front pages, ${failed} fault(s). Open the pictures in the ios-safari artifact.`);
+  console.log(`\n${apps.length} apps, ${failed} fault(s). Open the pictures in the ios-safari artifact.`);
   return failed ? 1 : 0;
 }
 
