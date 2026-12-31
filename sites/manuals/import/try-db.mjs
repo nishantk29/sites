@@ -20,7 +20,7 @@ if (process.argv[2] === 'sql') {
   } }) };
   const env = { DB, ASSETS: { fetch: async () => new Response('', { status: 404 }) } };
   const get = async (path) => { const res = await worker.fetch(new Request(`https://m.example${path}`), env); return [res.status, await res.text()]; };
-  console.log('rows', run('SELECT COUNT(*) AS n FROM docs')[0].n);
+  console.log('rows', run('SELECT SUM(n) AS n FROM brand_stats')[0].n);
   let link;
   for (const q of ['roland juno-60', 'lg wm2487hwma', 'sony kv-27fs320', 'dyson dc35']) {
     const [status, text] = await get(`/search?q=${encodeURIComponent(q)}`);
