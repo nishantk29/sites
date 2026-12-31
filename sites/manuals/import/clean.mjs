@@ -91,7 +91,9 @@ export function clean(raw) {
 
   if (LINKED_OUT.test(title)) return null;
 
-  const hit = SPELLINGS.find((s) => { s.re.lastIndex = 0; return s.re.test(title); });
+  // A car maker named inside another brand's title ("Pioneer stereo for Honda") loses to that other brand.
+  const hits = SPELLINGS.filter((s) => { s.re.lastIndex = 0; return s.re.test(title); });
+  const hit = hits.find((s) => !MAKERS.has(s.brand.name)) ?? hits[0];
   if (!hit) return null;
   const { brand } = hit;
 

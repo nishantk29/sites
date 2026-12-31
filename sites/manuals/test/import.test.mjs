@@ -143,3 +143,8 @@ test('a vehicle needs a name as well as a year, and no filler', async () => {
   assert.equal(c('Thule Honda 770 2007 user manual'), null, 'a roof rack');
   assert.equal(c('Chrysler 2004, 2004 Pacifica Owner\'s manual').model, 'PACIFICA 2004');
 });
+
+test('another brand wins over a car maker named in the title', async () => {
+  const { clean } = await import('../import/clean.mjs');
+  assert.equal(clean({ title: 'Pioneer DEH-P400 stereo owner manual for Honda 2005', subject: [] })?.brand, 'Pioneer');
+});
