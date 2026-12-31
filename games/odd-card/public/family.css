@@ -387,7 +387,7 @@
 /* footer: credits on the left, "Made by hatethespurs" on the right in Instrument Serif. Both are 48px tall links. */
 .f-footer--game{display:block;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)} /* one row: the two 48px links are the height */
 .f-std .f-footer--game{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
-.f-footer--game .f-footer__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--f-s2) var(--f-s5)}
+.f-footer--game .f-footer__in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--f-s3) var(--f-s5)}
 .f-footer-credits{font-size:var(--f-fs-sm);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .f-footer-made{font-size:var(--f-fs-h3);font-weight:400;line-height:1;letter-spacing:0;text-decoration:none} /* its face: signature.css */
 /* the optional attribution: one 15px line under the row, never a paragraph (longer notes belong on /credits) */
