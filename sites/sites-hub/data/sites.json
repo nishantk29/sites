@@ -17,6 +17,7 @@
   },
   {
     "host": "phonehelp",
+    "domain": "phonehelpforall.com",
     "dir": "sites/phone-help",
     "fact": "Step-by-step fixes, wherever you live"
   },

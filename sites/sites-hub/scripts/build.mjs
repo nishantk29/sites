@@ -22,7 +22,7 @@ const still = (s, kind, alt) => {
 };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 // `host` names a site's art and anchor here; `address` is its subdomain when that differs.
-const url = (s) => `https://${s.address ?? s.host}.hatethespurs.com/`;
+const url = (s) => `https://${s.domain ?? `${s.address ?? s.host}.hatethespurs.com`}/`;
 // One line of recent fact per site, read from each site's own data in this repo at build time (so it is as fresh as the
 // last hub build, not live). A missing or changed file falls back to the static "fact" in data/sites.json.
 const read = (f) => JSON.parse(fs.readFileSync(`../../${f}`, 'utf8'));

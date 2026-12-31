@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { runInNewContext } from 'node:vm';
 import { APPS, redirectOldHost } from '../hosts.js';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
@@ -43,7 +44,8 @@ test('a page load on gilded lands on gildedchamber, and the retired secrethitler
 });
 
 test('each canonical host is named after its app', () => {
-  for (const { canonical } of Object.values(APPS)) assert.match(canonical, /^[a-z]+\.hatethespurs\.com$/);
+  const own = { 'sites/phone-help': 'phonehelpforall.com' }; // a domain of its own (owner ask, 2026-12-31)
+  for (const [dir, { canonical }] of Object.entries(APPS)) own[dir] ? assert.equal(canonical, own[dir]) : assert.match(canonical, /^[a-z]+\.hatethespurs\.com$/);
 });
 
 // A run_worker_first list is the only way a request reaches the Worker: anything it doesn't name is served
@@ -79,4 +81,27 @@ test('an app whose front page is a file sends visitors on from its old hosts, an
     }
     assert.equal(open(canonical), null, app);
   }
+});
+
+test('Phone Help sends an old address on to the same page, with what the visitor had chosen, and never over a newer choice', () => {
+  const html = readFileSync(`${root}sites/phone-help/public/index.html`, 'utf8');
+  const script = /<script>(\/\* old address, packages\/hosts[\s\S]*?)<\/script>/.exec(html)[1];
+  const { canonical, old } = APPS['sites/phone-help'];
+  const open = (href, kept = {}, cookie = '') => {
+    const u = new URL(href); let went = null, shown = null;
+    const localStorage = { getItem: (k) => kept[k] ?? null, setItem: (k, v) => { kept[k] = v; } };
+    runInNewContext(script, { localStorage, document: { cookie }, history: { replaceState: (a, b, to) => { shown = to; } },
+      location: { hostname: u.hostname, pathname: u.pathname, search: u.search, hash: u.hash, replace: (to) => { went = to; } }, JSON, RegExp, encodeURIComponent, decodeURIComponent });
+    return { went, shown, kept };
+  };
+  for (const h of old) {
+    const { went } = open(`https://${h}/?lang=hi&country=in#wifi-2`, { lang: 'ta', country: 'ae', other: 'x' }, 'a=1; theme=dark; simple=on');
+    assert.ok(went.startsWith(`https://${canonical}/?lang=hi&country=in#wifi-2`), went);
+    const there = open(went, { country: 'gb' });
+    assert.equal(there.shown, '/?lang=hi&country=in#wifi-2');
+    assert.deepEqual(there.kept, { country: 'gb', lang: 'ta', theme: 'dark', simple: 'on' });
+    assert.equal(open(open(`https://${h}/`).went).shown, '/');
+  }
+  assert.equal(open(`https://${canonical}/#wifi-2`).went, null);
+  assert.equal(open('http://localhost:8787/').went, null);
 });

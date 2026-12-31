@@ -1,10 +1,11 @@
 # Security headers for every page and file. The Worker never runs for these (wrangler.jsonc), so they cost nothing of the
-# daily request allowance and still load when it is used up. The one inline script is the shared theme script, allowed by
-# its hash (test/worker.test.mjs fails when page and hash drift apart). Styles may be inline because the drawings carry
-# their own colours. The microphone is allowed for this page only, so a question can be spoken.
+# daily request allowance and still load when it is used up. The two inline scripts, the line that sends an old address on
+# and the shared theme script, are allowed by hash (test/worker.test.mjs fails when page and hash drift apart). Styles may
+# be inline because the drawings carry their own colours. The microphone is allowed for this page only, so a question can
+# be spoken.
 # 'wasm-unsafe-eval' lets the listening pack run (public/js/voice-worker.js). It does not allow eval.
 /*
-  Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-1jhPb4CokfQCkbqak8d5wgiO55VSa7gSCKZPEXYaRS4=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-bShPTkj79S0ICVCfXRHJJJgmpsIS23dQHCg6ON6uxg4=' 'sha256-1jhPb4CokfQCkbqak8d5wgiO55VSa7gSCKZPEXYaRS4=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(self), geolocation=()
