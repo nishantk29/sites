@@ -10,6 +10,7 @@ import * as pages from './render.js';
 import { howBySlug, howTitle } from './how.js';
 import { libraryResults, readPage } from './library-pages.js';
 import { findInLibrary, brandDocs, brandJumps } from './lib/library.js';
+import { findInFiles } from './lib/files.js';
 import { kindQuery } from './lib/kind-query.js';
 import { kindBySlug, kindOfCategory } from './lib/kinds.js';
 import { EMPTY, libraryDirectory, mergeBrands, typeSummary, kindSummary } from './lib/directory.js';
@@ -18,6 +19,13 @@ import { GROUPS, LETTERS, groupOf, letterOf } from './groups.js';
 import { THEME_SCRIPT_HASH } from '../../../packages/foundation/theme-hash.mjs';
 import { footballPage, isFootball } from './football.js';
 import { inLanguage, WORDS, PAGES } from './i18n.js';
+
+// The plain-file library (public/lib/), read through the assets binding. Off unless the FILES variable is "on".
+const fileLibrary = (env, url) => {
+  if (env.FILES !== 'on') return null;
+  const get = async (path) => { const res = await env.ASSETS.fetch(new URL(path, url)); return res.ok ? res.json() : []; };
+  return { shard: (s) => get(`/lib/s/${s}.json`), brandKind: (b, k) => get(`/lib/b/${b}/${k}.json`) };
+};
 
 const prepared = prepare(catalog);
 const byKey = new Map(catalog.map((e) => [`${e.brandSlug}/${e.modelSlug}`, e]));
@@ -170,9 +178,10 @@ async function respond(request, env) {
     }
     const hits = search(prepared, q);
     // No catalog model: the imported library (once its database is bound), or the right place for a car and the like.
-    if (q && !hits.length && (env.DB || bestPlace(q))) return secure(await libraryResults(q, { db: env.DB, theme }));
+    const files = fileLibrary(env, url);
+    if (q && !hits.length && (env.DB || files || bestPlace(q))) return secure(await libraryResults(q, { db: env.DB, files, theme }));
     // A catalog model also shows the library's files for it.
-    const library = q && hits.length && env.DB ? await findInLibrary(env.DB, q).catch(() => []) : [];
+    const library = q && hits.length && files ? await findInFiles(files.shard, q).catch(() => []) : q && hits.length && env.DB ? await findInLibrary(env.DB, q).catch(() => []) : [];
     const found = hits.length || named.length;
     const elsewhere = found ? [] : await findElsewhere(q);
     const list = narrow(hits, url.searchParams);

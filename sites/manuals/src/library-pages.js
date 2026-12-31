@@ -2,6 +2,7 @@
 import { THEME_SCRIPT_HASH } from '../../../packages/foundation/theme-hash.mjs';
 import { page, esc } from './render.js';
 import { findInLibrary, findNear, titleFor } from './lib/library.js';
+import { findInFiles, findNearInFiles, findTypo, findByWords } from './lib/files.js';
 import { KINDS } from './lib/kinds.js';
 import { findInArchive } from './lib/live.js';
 import { elsewhere, bestPlace } from './lib/elsewhere.js';
@@ -22,9 +23,24 @@ const tidyTitle = (t) => {
 };
 const block = (heading, items, note = '') => (items.length ? `<section class="block"><h2>${heading}</h2>${note}<ul class="links">${items.join('')}</ul></section>` : '');
 
-export async function libraryResults(q, { db, theme, fetchFn = fetch }) {
+const NONE = { rows: [], tried: '' };
+// With the plain-file library on (`files`: { shard, brandKind } loaders), search it: the old steps first, then a typo, then
+// plain words. Otherwise the database, as before.
+async function libraryRows(q, { db, files }) {
+  if (files) {
+    let rows = await findInFiles(files.shard, q).catch(() => []);
+    let near = !rows.length ? await findNearInFiles(files.shard, q).catch(() => NONE) : NONE;
+    if (!rows.length && !near.rows.length) near = await findTypo(files.shard, q).catch(() => NONE);
+    if (!rows.length && !near.rows.length) rows = await findByWords(files.brandKind, q).catch(() => []);
+    return { rows, near };
+  }
   const rows = db ? await findInLibrary(db, q).catch(() => []) : [];
-  const near = !rows.length && db ? await findNear(db, q).catch(() => ({ rows: [], tried: '' })) : { rows: [], tried: '' };
+  const near = !rows.length && db ? await findNear(db, q).catch(() => NONE) : NONE;
+  return { rows, near };
+}
+
+export async function libraryResults(q, { db, files = null, theme, fetchFn = fetch }) {
+  const { rows, near } = await libraryRows(q, { db, files });
   const best = bestPlace(q);
   // Nothing indexed: ask the archive now, and show only what it really returns. Without the year if that finds nothing.
   let live = [];

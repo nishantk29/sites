@@ -21,5 +21,7 @@
   },
   // The imported library's index (db/schema.sql): links only. Filled by .github/workflows/sync-manuals-library.yml.
   "d1_databases": [{ "binding": "DB", "database_name": "manuals-library", "database_id": "d347cd0c-fe1f-49e9-a3d8-a89d1bb64930" }],
+  // "on" makes search read the plain files in public/lib/ instead of the database. Off until the files are built and checked.
+  "vars": { "FILES": "off" },
   "observability": { "enabled": true }
 }
