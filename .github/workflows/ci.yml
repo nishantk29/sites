@@ -99,9 +99,10 @@ jobs:
           # The per-app checks job splits into two halves when it covers more than six apps.
           if [ "$(printf '%s\n' $apps | grep -c .)" -gt 6 ]; then parts='["0/2","1/2"]'; else parts='["0/1"]'; fi
           # Layout check: the changed apps, or every app when the check itself changed.
-          if echo "$changed" | grep -qE '^(scripts/(layout-check|layout-ci|impeccable-pages)|\.github/workflows/ci\.yml)'; then layout="$every"; else layout="$touched"; fi
+          if echo "$changed" | grep -qE '^(scripts/(layout-check|layout-ci|impeccable-pages|line-stops|lines-check|lines-pages|touch-check)|\.github/workflows/ci\.yml)'; then layout="$every"; else layout="$touched"; fi
           layout=$(echo $layout)
-          if [ "$(printf '%s\n' $layout | grep -c .)" -gt 6 ]; then layout_parts='["0/4","1/4","2/4","3/4"]'; else layout_parts='["0/1"]'; fi
+          n=$(printf '%s\n' $layout | grep -c .)
+          if [ "$n" -gt 20 ]; then layout_parts='["0/8","1/8","2/8","3/8","4/8","5/8","6/8","7/8"]'; elif [ "$n" -gt 6 ]; then layout_parts='["0/4","1/4","2/4","3/4"]'; else layout_parts='["0/1"]'; fi
           echo "Layout check for: $layout"
           echo "Rendered scan groups: $rendered; checks parts: $parts"
           echo "Interaction states, dark mode, no resting shadow for: $browser"
@@ -297,6 +298,10 @@ jobs:
           npx playwright install-deps chromium webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
       - name: Layout, iPhone then laptop
         run: SHARD=${{ matrix.part }} PW_DIR="$RUNNER_TEMP/pw" node scripts/layout-ci.mjs --out "$RUNNER_TEMP/layout" ${{ needs.plan.outputs.layout }}
+      # Every page of the changed apps: no line stops early, no text box hides behind the keyboard, no swipe is held.
+      - name: Lines, keyboard and swiping on every page
+        if: ${{ !cancelled() }}
+        run: SHARD=${{ matrix.part }} PW_DIR="$RUNNER_TEMP/pw" node scripts/lines-check.mjs ${{ needs.plan.outputs.layout }}
       - name: Keep the pictures
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

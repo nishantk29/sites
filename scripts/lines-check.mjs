@@ -1,5 +1,6 @@
 // Every page of every app, at a small iPhone, a large iPhone and a laptop, in Safari's engine: no line may stop while the
-// next word would have fitted (rules and exemptions in scripts/line-stops.mjs). The pages are read from each app's own
+// next word would have fitted (rules and exemptions in scripts/line-stops.mjs); on the small iPhone, no text box or its
+// button may sit behind the keyboard and nothing may stop a swipe scrolling the page (scripts/touch-check.mjs). The pages are read from each app's own
 // public/ folder, so a new page cannot be left out; scripts/lines-pages.mjs adds screens that only a script draws.
 //   PW_DIR=<dir with playwright> node scripts/lines-check.mjs [sites/<name> games/<name> ...]   (no names: every app)
 //   PW_DIR=... node scripts/lines-check.mjs --live sites/<name> ...                              (the released pages)
@@ -11,6 +12,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { startApp } from './start-app.mjs';
 import { lineStops, HEADING_FULL } from './line-stops.mjs';
+import { standInKeyboard, swipeHeld, hiddenByKeyboard, DRAGGED } from './touch-check.mjs';
 import { extraPages } from './lines-pages.mjs';
 import { liveHost } from './layout-ci.mjs';
 
@@ -36,6 +38,8 @@ async function checkApp(browser, app, base, pages) {
   const found = new Map();
   for (const size of SIZES) for (const simple of size.width === 375 ? [false, true] : [false]) {
     const ctx = await browser.newContext({ viewport: { width: size.width, height: size.height }, isMobile: size.phone, hasTouch: size.phone, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const touch = size.width === 375 && !simple;
+    if (touch) await ctx.addInitScript(standInKeyboard, !process.env.NO_KEYBOARD_FIX);
     if (simple) await ctx.addInitScript(() => { try { localStorage.setItem('simple', 'on'); } catch { /* private mode */ } });
     if (/127\.0\.0\.1/.test(base)) {
       await ctx.route((u) => u.hostname !== '127.0.0.1', (r) => r.abort());
@@ -54,10 +58,25 @@ async function checkApp(browser, app, base, pages) {
         await page.goto(base + at, { waitUntil: 'load', timeout: 30000 });
         await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {});
         await page.evaluate(() => document.fonts.ready.then(() => new Promise((r) => setTimeout(r, 250))));
-        for (const [kind, what] of await page.evaluate(lineStops, HEADING_FULL)) {
-          const key = `${at} | ${kind} | ${what}`;
+        const add = (list, screen = '') => { for (const [kind, what] of list) {
+          const key = `${at}${screen} | ${kind} | ${what}`;
           if (!found.has(key)) found.set(key, []);
           found.get(key).push(where);
+        } };
+        add(await page.evaluate(lineStops, HEADING_FULL));
+        if (!touch) continue;
+        add(await page.evaluate(swipeHeld, DRAGGED));
+        add(await hiddenByKeyboard(page));
+        // A game's name and room code are asked for on screens behind these buttons.
+        for (const label of app.startsWith('games/') && at === '/' ? ['Host a game', 'Join a game', 'Play on one phone'] : []) {
+          await page.goto('about:blank');
+          await page.goto(base + at, { waitUntil: 'load', timeout: 30000 });
+          const button = page.getByRole('button', { name: label, exact: true }).first();
+          if (!(await button.isVisible().catch(() => false))) continue;
+          await button.click();
+          await page.waitForTimeout(600);
+          add(await page.evaluate(lineStops, HEADING_FULL), ` > ${label}`);
+          add(await hiddenByKeyboard(page), ` > ${label}`);
         }
       } catch (e) { found.set(`${at} | did not load | ${e.message.split('\n')[0]}`, [where]); }
     }

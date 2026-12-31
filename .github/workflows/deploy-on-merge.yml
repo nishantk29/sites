@@ -151,6 +151,9 @@ jobs:
           npx playwright install-deps webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
       - name: Layout check on the live front pages
         run: PW_DIR="$RUNNER_TEMP/pw" node scripts/layout-ci.mjs --live --out "$RUNNER_TEMP/layout" $(echo "$APPS" | jq -r '.[]')
+      - name: Lines, keyboard and swiping on the live front pages
+        if: ${{ !cancelled() }}
+        run: PW_DIR="$RUNNER_TEMP/pw" node scripts/lines-check.mjs --live $(echo "$APPS" | jq -r '.[]')
       - name: Keep the pictures
         if: ${{ always() }}
         uses: actions/upload-artifact@v4

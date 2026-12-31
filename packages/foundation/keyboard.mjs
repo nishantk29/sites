@@ -13,10 +13,12 @@ function place(){var e=box,k=keys(),s,r,h,top;if(!e||!e.isConnected||k<120){rest
 s=sheet(e);r=e.getBoundingClientRect();
 if(s){var b=s.getBoundingClientRect();if(b.bottom>v.height+1&&b.height<innerHeight-1){lifted=s;s.style.marginBottom=k+'px';s.style.maxHeight=v.height+'px';s.style.overflowY='auto'}
 if(e.getBoundingClientRect().bottom>v.height)e.scrollIntoView({block:'center'});return}
-if(r.bottom-v.offsetTop<=v.height*0.45)return;
+var send=e.form&&e.form.querySelector('button[type=submit],button:not([type])');
+if(r.bottom-v.offsetTop<=v.height*0.45&&!(send&&send.getBoundingClientRect().bottom-v.offsetTop>v.height))return;
 h=document.querySelector('.nk-top,.f-header');top=(h&&getComputedStyle(h).position!=='static'?h.getBoundingClientRect().height:0)+12;
 held=true;document.body.style.paddingBottom=k+'px';
-scrollBy(0,r.top-v.offsetTop-top);document.body.style.minHeight=(scrollY+innerHeight)+'px'}
+var by=r.top-v.offsetTop-top,over=send?send.getBoundingClientRect().bottom-v.offsetTop-by+8-v.height:0;
+scrollBy(0,by+Math.max(0,Math.min(over,12)));document.body.style.minHeight=(scrollY+innerHeight)+'px'}
 function soon(){clearTimeout(t);t=setTimeout(place,250)}
 document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches(T)){box=e.target;soon()}});
 document.addEventListener('focusout',function(e){if(e.target===box){box=null;clearTimeout(t);t=setTimeout(place,250)}});
