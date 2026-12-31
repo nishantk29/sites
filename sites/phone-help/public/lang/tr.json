@@ -1270,6 +1270,7 @@
  "ask.ready": "Bunu kopyalayın, sonra uygulamaya yapıştırın. Sözleri kendinize göre değiştirin.",
  "words.title": "Bu kelime ne demek?",
  "words.count": "{n} kelime",
+ "words.connector": "Bağlayıcılar ve eklentiler",
  "cuts.title": "Telefonda kısa yollar",
  "cuts.count": "{n} hızlı yol",
  "_phone": {

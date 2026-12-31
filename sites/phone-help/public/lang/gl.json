@@ -1265,6 +1265,7 @@
  "ask.ready": "Copia isto e pégao na app. Cambia as palabras como che conveña.",
  "words.title": "Que significa esta palabra?",
  "words.count": "{n} palabras",
+ "words.connector": "Conectores e complementos",
  "cuts.title": "Atallos do teléfono",
  "cuts.count": "{n} atallos",
  "_phone": {

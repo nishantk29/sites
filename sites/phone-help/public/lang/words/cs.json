@@ -144,5 +144,13 @@
 "Factory reset",
 "Smaže z telefonu všechno, jako by byl nový. Fotky a zprávy zmizí.",
 "Nikdy to nedělejte, protože to chce někdo, kdo volá. Když telefon dáváte pryč, nejdřív si uložte fotky."
+],
+"connector": [
+"Konektory a pluginy",
+"connector, doplněk",
+"Konektor umožní aplikaci s AI, třeba ChatGPT nebo Claude, používat jinou vaši aplikaci, například e-mail nebo kalendář. Plugin přidá najednou jeden nebo více konektorů, případně nové dovednosti.",
+"Aplikace s AI funguje i bez nich. Připojte jen to, co potřebujete, ze seznamu přímo v aplikaci, a banku vynechte. Tam je také můžete kdykoli odpojit.",
+"Pak se můžete zeptat „Co mám v pátek?“ a ona se podívá do vašeho kalendáře. Nemusíte nic hledat ani kopírovat.",
+"konektor, plugin, connector, doplněk"
 ]
 }

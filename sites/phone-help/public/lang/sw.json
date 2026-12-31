@@ -1265,6 +1265,7 @@
  "ask.ready": "Nakili hii, kisha uibandike kwenye programu. Badilisha maneno yakufae.",
  "words.title": "Neno hili lina maana gani?",
  "words.count": "Maneno {n}",
+ "words.connector": "Viunganishi na programu-jalizi",
  "cuts.title": "Njia za haraka za simu",
  "cuts.count": "Njia {n} za haraka",
  "_phone": {

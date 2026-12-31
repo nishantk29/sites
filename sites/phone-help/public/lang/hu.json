@@ -1270,6 +1270,7 @@
  "ask.ready": "Másolja ki, aztán illessze be az alkalmazásba. Írja át a szavakat a saját esetére.",
  "words.title": "Mit jelent ez a szó?",
  "words.count": "{n} szó",
+ "words.connector": "Összekötők és bővítmények",
  "cuts.title": "Gyors mozdulatok",
  "cuts.count": "Gyors mozdulatok: {n}",
  "_phone": {

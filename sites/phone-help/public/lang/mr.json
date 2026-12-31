@@ -1859,6 +1859,7 @@
  },
   "words.title": "या शब्दाचा अर्थ काय?",
   "words.count": "{n} शब्द",
+  "words.connector": "कनेक्टर आणि प्लगइन",
   "cuts.title": "फोनचे शॉर्टकट",
   "cuts.count": "{n} झटपट मार्ग"
 }

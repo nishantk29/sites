@@ -1270,6 +1270,7 @@
  "ask.ready": "Kopirajte ovo i zalijepite u aplikaciju. Promijenite riječi da odgovaraju vama.",
  "words.title": "Šta znači ova riječ?",
  "words.count": "Riječi: {n}",
+ "words.connector": "Konektori i dodaci",
  "cuts.title": "Prečice na telefonu",
  "cuts.count": "Prečice: {n}",
  "_phone": {

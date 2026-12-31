@@ -482,9 +482,10 @@ test('a language offers the hard words only with every one of them, each with a 
     const w = json(`lang/words/${code}.json`);
     assert.deepEqual(holes(own['words.count']), ['{n}'], code); assert.deepEqual(holes(w.also), ['{names}'], code); assert.ok(w.ask?.trim(), code);
     assert.deepEqual(Object.keys(w).sort(), ['also', 'ask', ...Object.keys(WORDS)].sort(), code);
+    assert.equal(own['words.connector'], w.connector[0], `${code}: the row among the AI answers has the word's own name`);
     for (const id of Object.keys(WORDS)) {
-      const [name, , what, act, ...rest] = w[id];
-      assert.ok(name?.trim() && what?.trim() && act?.trim() && !rest.length, `${code} ${id}`);
+      const [name, , what, act, help, others, ...rest] = w[id];
+      assert.ok(name?.trim() && what?.trim() && act?.trim() && (id === 'connector' ? help?.trim() && others?.trim() : help === undefined) && !rest.length, `${code} ${id}`);
       assert.equal(wordIn(name, w, normalise)?.first, true, `${code}: ${name} is not found by its own name`);
     }
   }
@@ -493,8 +494,8 @@ test('a language offers the hard words only with every one of them, each with a 
 
 test('a hard word is found by name, comes first only when they ask what it is, and leaves other questions alone', () => {
   const at = (q, code = 'en') => { const got = wordIn(q, json(`lang/words/${code}.json`), normalise); return got && `${got.id}${got.first ? ' first' : ''}`; };
-  for (const [q, want] of [['MFA', 'mfa first'], ['what is 2fa', 'mfa first'], ['what does KYC mean?', 'kyc first'], ['two-factor authentication', 'mfa'], ['e-SIM', 'esim first'], ['turn on hotspot', 'hotspot'], ['someone wants my otp', 'otp']]) assert.equal(at(q)?.replace(q.startsWith('two') ? ' first' : '', ''), want, q);
-  assert.equal(at('ओटीपी क्या है', 'hi'), 'otp first'); assert.equal(at('ما هو التصيد', 'ar'), 'phishing first'); assert.equal(at('مفتاح المرور', 'ar'), 'passkey first');
+  for (const [q, want] of [['MFA', 'mfa first'], ['what is 2fa', 'mfa first'], ['what does KYC mean?', 'kyc first'], ['two-factor authentication', 'mfa'], ['e-SIM', 'esim first'], ['turn on hotspot', 'hotspot'], ['someone wants my otp', 'otp'], ['what are plugins', 'connector first'], ['connector', 'connector first'], ['what is a connector in ChatGPT?', 'connector first']]) assert.equal(at(q)?.replace(q.startsWith('two') ? ' first' : '', ''), want, q);
+  assert.equal(at('ओटीपी क्या है', 'hi'), 'otp first'); assert.equal(at('ما هو التصيد', 'ar'), 'phishing first'); assert.equal(at('مفتاح المرور', 'ar'), 'passkey first'); assert.equal(at('प्लगइन क्या है', 'hi'), 'connector first');
   for (const q of ['my phone is hot', 'the screen is black', 'send a photo', 'my hat blew away']) assert.equal(at(q), null, q);
 });
 

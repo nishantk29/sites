@@ -1270,6 +1270,7 @@
  "ask.ready": "ກັອບປີ້ອັນນີ້ ແລ້ວວາງໃສ່ແອັບ. ປ່ຽນຄຳໃຫ້ເໝາະກັບທ່ານ.",
  "words.title": "ຄຳນີ້ໝາຍຄວາມວ່າແນວໃດ?",
  "words.count": "{n} ຄຳ",
+ "words.connector": "Connector ແລະ plugin",
  "cuts.title": "ວິທີລັດໃນໂທລະສັບ",
  "cuts.count": "ວິທີລັດ {n} ຢ່າງ",
  "_phone": {

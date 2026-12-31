@@ -1270,6 +1270,7 @@
  "ask.ready": "Kopier dette, og lim det inn i appen. Endre ordene så de passer for deg.",
  "words.title": "Hva betyr dette ordet?",
  "words.count": "{n} ord",
+ "words.connector": "Koblinger og plugins",
  "cuts.title": "Snarveier på telefonen",
  "cuts.count": "{n} snarveier",
  "_phone": {

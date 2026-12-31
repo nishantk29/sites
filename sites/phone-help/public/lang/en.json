@@ -1271,6 +1271,7 @@
   "ask.ready": "Copy this, then paste it in the app. Change the words to fit you.",
   "words.title": "What does this word mean?",
   "words.count": "{n} words",
+  "words.connector": "Connectors and plugins",
   "cuts.title": "Phone shortcuts",
   "cuts.count": "{n} quick ways"
 }

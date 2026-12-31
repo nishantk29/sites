@@ -144,5 +144,13 @@
 "Factory reset",
 "Den sletter alt på telefonen, som om den var ny. Dine billeder og beskeder er væk.",
 "Gør det aldrig, fordi en, der ringer, siger det. Giver du telefonen væk, så gem dine billeder først."
+],
+"connector": [
+"Connectorer og plugins",
+"forbindelse",
+"Med en connector kan en AI-app som ChatGPT eller Claude bruge en af dine andre apps, for eksempel din mail eller kalender. Et plugin tilføjer en eller flere af dem, eller nye evner, på én gang.",
+"AI-appen virker også uden. Forbind kun det, du har brug for, fra listen inde i appen, og hold din bank udenfor. Du kan afbryde det samme sted når som helst.",
+"Så kan du spørge: »Hvad skal jeg på fredag?«, og den kigger i din kalender. Du skal ikke lede efter noget eller kopiere noget.",
+"connector, plugin, forbindelse"
 ]
 }

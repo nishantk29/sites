@@ -144,5 +144,13 @@
 "Factory reset",
 "Esborra tot el que hi ha al telèfon, com si fos nou. Les fotos i els missatges es perden.",
 "No ho feu mai perquè us ho digui algú que truca. Si doneu el telèfon, deseu abans les fotos."
+],
+"connector": [
+"Connectors i complements",
+"plugin",
+"Un connector permet que una app d’IA, com ChatGPT o Claude, faci servir una altra app vostra, com el correu o el calendari. Un complement n’afegeix un o més, o habilitats noves, de cop.",
+"L’app d’IA funciona sense. Connecteu només el que us calgui, des de la llista de dins de l’app, i deixeu-ne fora el banc. Ho podeu desconnectar allà quan vulgueu.",
+"Així podeu preguntar «Què tinc divendres?» i l’app ho mira al vostre calendari. No heu de buscar ni copiar res.",
+"connector, complement, plugin"
 ]
 }

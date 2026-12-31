@@ -1265,6 +1265,7 @@
  "ask.ready": "Kopiatu hau eta itsatsi aplikazioan. Aldatu hitzak zure erara.",
  "words.title": "Zer esan nahi du hitz honek?",
  "words.count": "{n} hitz",
+ "words.connector": "Konektoreak eta pluginak",
  "cuts.title": "Telefonoko lasterbideak",
  "cuts.count": "{n} lasterbide",
  "_phone": {

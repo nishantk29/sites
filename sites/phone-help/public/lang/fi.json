@@ -1270,6 +1270,7 @@
  "ask.ready": "Kopioi tämä ja liitä se sovellukseen. Muuta sanat itsellesi sopiviksi.",
  "words.title": "Mitä tämä sana tarkoittaa?",
  "words.count": "{n} sanaa",
+ "words.connector": "Liittimet ja lisäosat",
  "cuts.title": "Puhelimen pikaliikkeet",
  "cuts.count": "{n} pikaliikettä",
  "_phone": {

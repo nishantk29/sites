@@ -1270,6 +1270,7 @@
  "ask.ready": "Salin ini, kemudian tampal dalam aplikasi. Ubah perkataannya supaya sesuai dengan anda.",
  "words.title": "Apa maksud perkataan ini?",
  "words.count": "{n} perkataan",
+ "words.connector": "Penyambung dan plugin",
  "cuts.title": "Pintasan telefon",
  "cuts.count": "{n} cara pantas",
  "_phone": {

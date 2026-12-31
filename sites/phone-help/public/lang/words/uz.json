@@ -144,5 +144,13 @@
 "Factory reset",
 "Telefondagi hamma narsani o‘chiradi, yangidek bo‘ladi. Rasmlar va xabarlar yo‘qoladi.",
 "Qo‘ng‘iroq qilgan odam aytdi deb hech qachon qilmang. Telefonni birovga bersangiz, avval rasmlarni saqlang."
+],
+"connector": [
+"Konnektorlar va plaginlar",
+"connector, plugin",
+"Konnektor ChatGPT yoki Claude kabi AI ilovasiga boshqa ilovangizdan, masalan, pochta yoki taqvimdan foydalanish imkonini beradi. Plagin bitta yoki bir nechta konnektorni yoki yangi ko‘nikmalarni bir yo‘la qo‘shadi.",
+"AI ilovasi ularsiz ham ishlaydi. Faqat keragini ilova ichidagi ro‘yxatdan ulang, bankni esa ulamang. O‘sha yerda istalgan payt uzib qo‘yishingiz mumkin.",
+"Shunda “Juma kuni nima ishim bor?” deb so‘rasangiz, u taqvimingizga qaraydi. Hech narsa qidirish yoki nusxalash kerak emas.",
+"konnektor, plagin, connector, plugin"
 ]
 }

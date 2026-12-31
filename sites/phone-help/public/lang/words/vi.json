@@ -144,5 +144,13 @@
 "factory reset",
 "Xóa hết mọi thứ trong điện thoại, như máy mới. Ảnh và tin nhắn sẽ mất.",
 "Đừng bao giờ làm vì người gọi bảo vậy. Nếu bạn cho máy đi, hãy lưu ảnh trước."
+],
+"connector": [
+"Trình kết nối và plugin",
+"connector, tiện ích bổ sung",
+"Trình kết nối cho phép ứng dụng AI, như ChatGPT hoặc Claude, dùng một ứng dụng khác của bạn, như email hoặc lịch. Plugin thêm một hoặc nhiều trình kết nối, hoặc kỹ năng mới, trong một lần.",
+"Không có chúng, ứng dụng AI vẫn chạy. Chỉ kết nối thứ bạn cần, từ danh sách trong chính ứng dụng, và đừng kết nối ngân hàng. Bạn có thể ngắt ở đó bất cứ lúc nào.",
+"Khi đó bạn có thể hỏi “Thứ Sáu tôi có việc gì?”, và nó xem lịch giúp bạn. Bạn không phải tìm hay chép gì cả.",
+"trình kết nối, plugin, connector, tiện ích bổ sung"
 ]
 }

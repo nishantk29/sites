@@ -1270,6 +1270,7 @@
  "ask.ready": "Kopiera det här och klistra in det i appen. Ändra orden så att de passar dig.",
  "words.title": "Vad betyder det här ordet?",
  "words.count": "{n} ord",
+ "words.connector": "Kopplingar och plugin",
  "cuts.title": "Genvägar i telefonen",
  "cuts.count": "{n} genvägar",
  "_phone": {

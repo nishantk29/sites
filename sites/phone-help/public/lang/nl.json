@@ -1270,6 +1270,7 @@
  "ask.ready": "Kopieer dit en plak het in de app. Verander de woorden zodat ze bij u passen.",
  "words.title": "Wat betekent dit woord?",
  "words.count": "{n} woorden",
+ "words.connector": "Connectoren en plug-ins",
  "cuts.title": "Snelle handelingen",
  "cuts.count": "{n} snelle handelingen",
  "_phone": {

@@ -144,5 +144,13 @@
 "Factory reset",
 "Fshin gjithçka nga telefoni, sikur të ishte i ri. Fotot dhe mesazhet humbin.",
 "Mos e bëj kurrë sepse ta thotë dikush që telefonon. Nëse e jep telefonin, ruaji më parë fotot."
+],
+"connector": [
+"Lidhësit dhe shtojcat",
+"shtojcë, connector, plugin",
+"Një lidhës e lejon një aplikacion IA, si ChatGPT ose Claude, të përdorë një aplikacion tjetër tuajin, si email-in ose kalendarin. Një shtojcë shton një ose më shumë lidhës, ose aftësi të reja, njëherësh.",
+"Aplikacioni IA punon edhe pa to. Lidhni vetëm atë që ju duhet, nga lista brenda aplikacionit, dhe lëreni bankën jashtë. Mund ta shkëputni aty në çdo kohë.",
+"Atëherë mund të pyesni “Çfarë kam të premten?” dhe ai shikon në kalendarin tuaj. Nuk keni nevojë të kërkoni ose të kopjoni asgjë.",
+"lidhës, shtojcë, connector, plugin"
 ]
 }

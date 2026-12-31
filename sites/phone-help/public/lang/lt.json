@@ -1270,6 +1270,7 @@
  "ask.ready": "Nukopijuokite tai ir įklijuokite programoje. Pakeiskite žodžius, kad tiktų jums.",
  "words.title": "Ką reiškia šis žodis?",
  "words.count": "Žodžių: {n}",
+ "words.connector": "Jungtys ir papildiniai",
  "cuts.title": "Telefono gudrybės",
  "cuts.count": "Greiti būdai: {n}",
  "_phone": {

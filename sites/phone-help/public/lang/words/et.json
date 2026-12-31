@@ -144,5 +144,13 @@
 "Factory reset",
 "See kustutab telefonist kõik, nagu oleks see uus. Pildid ja sõnumid kaovad.",
 "Ärge tehke seda kunagi sellepärast, et helistaja nii ütleb. Kui annate telefoni ära, salvestage enne pildid."
+],
+"connector": [
+"Ühendused ja pistikprogrammid",
+"connector, plugin, plugina",
+"Ühendus lubab AI-rakendusel, näiteks ChatGPT või Claude, kasutada teie teist rakendust, näiteks e-posti või kalendrit. Plugin lisab ühe või mitu ühendust või uusi oskusi korraga.",
+"AI-rakendus töötab ka ilma. Ühendage ainult see, mida vajate, rakenduse sees olevast loendist, ja jätke pank välja. Sealsamas saate ühenduse igal ajal katkestada.",
+"Siis võite küsida „Mis mul reedel on?“ ja see vaatab teie kalendrist järele. Te ei pea midagi otsima ega kopeerima.",
+"connector, plugin, ühendus, plugina"
 ]
 }

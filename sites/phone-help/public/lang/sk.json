@@ -1270,6 +1270,7 @@
  "ask.ready": "Skopírujte toto a prilepte to do aplikácie. Slová si upravte podľa seba.",
  "words.title": "Čo znamená toto slovo?",
  "words.count": "Slová: {n}",
+ "words.connector": "Konektory a pluginy",
  "cuts.title": "Skratky v telefóne",
  "cuts.count": "Skratky: {n}",
  "_phone": {

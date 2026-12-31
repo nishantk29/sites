@@ -1270,6 +1270,7 @@
  "ask.ready": "Bunu kopyalayın, sonra tətbiqə yapışdırın. Sözləri özünüzə uyğun dəyişin.",
  "words.title": "Bu söz nə deməkdir?",
  "words.count": "{n} söz",
+ "words.connector": "Konnektorlar və plaginlər",
  "cuts.title": "Telefonda qısa yollar",
  "cuts.count": "{n} qısa yol",
  "_phone": {

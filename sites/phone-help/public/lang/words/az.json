@@ -144,5 +144,13 @@
 "Factory reset",
 "Telefondakı hər şeyi silir, təzə kimi olur. Şəkillər və mesajlar gedir.",
 "Zəng edən dedi deyə heç vaxt etməyin. Telefonu kiməsə verirsinizsə, əvvəl şəkilləri saxlayın."
+],
+"connector": [
+"Konnektorlar və plaginlər",
+"connector, plugin",
+"Konnektor ChatGPT və ya Claude kimi süni intellekt tətbiqinə başqa tətbiqinizi, məsələn, e-poçtu və ya təqvimi işlətməyə imkan verir. Plagin belə konnektorlardan birini və ya bir neçəsini, yaxud yeni bacarıqları birdəfəyə əlavə edir.",
+"Tətbiq onlarsız da işləyir. Yalnız lazım olanı, tətbiqin içindəki siyahıdan qoşun, bankı isə qoşmayın. İstədiyiniz vaxt orada ayıra bilərsiniz.",
+"Onda “Cümə günü nə işim var?” deyə soruşa bilərsiniz, o da təqviminizə baxır. Heç nə axtarmaq və ya köçürmək lazım deyil.",
+"connector, plugin, konnektor, plagin"
 ]
 }

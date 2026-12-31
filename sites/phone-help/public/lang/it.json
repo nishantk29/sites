@@ -1784,6 +1784,7 @@
  },
   "words.title": "Cosa vuol dire questa parola?",
   "words.count": "{n} parole",
+  "words.connector": "Connettori e plugin",
   "cuts.title": "Scorciatoie del telefono",
   "cuts.count": "{n} modi rapidi"
 }

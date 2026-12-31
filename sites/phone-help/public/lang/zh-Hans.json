@@ -1270,6 +1270,7 @@
  "ask.ready": "复制这段话，贴到应用里。把词改成您自己的情况。",
  "words.title": "这个词是什么意思？",
  "words.count": "{n} 个词",
+ "words.connector": "连接器和插件",
  "cuts.title": "手机快捷操作",
  "cuts.count": "{n} 个快捷方法",
  "_phone": {

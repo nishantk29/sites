@@ -1270,6 +1270,7 @@
  "ask.ready": "Sao chép câu này, rồi dán vào ứng dụng. Đổi lời cho hợp với bạn.",
  "words.title": "Từ này nghĩa là gì?",
  "words.count": "{n} từ",
+ "words.connector": "Trình kết nối và plugin",
  "cuts.title": "Thao tác nhanh trên điện thoại",
  "cuts.count": "{n} cách làm nhanh",
  "_phone": {

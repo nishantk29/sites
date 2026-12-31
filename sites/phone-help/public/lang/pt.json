@@ -1793,6 +1793,7 @@
  },
   "words.title": "O que significa esta palavra?",
   "words.count": "{n} palavras",
+  "words.connector": "Conectores e plugins",
   "cuts.title": "Atalhos do celular",
   "cuts.count": "{n} jeitos rápidos"
 }

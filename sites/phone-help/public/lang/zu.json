@@ -1265,6 +1265,7 @@
  "ask.ready": "Kopisha lokhu, bese ukunamathisela ku-app. Shintsha amagama akufanele.",
  "words.title": "Lisho ukuthini leli gama?",
  "words.count": "Amagama angu-{n}",
+ "words.connector": "Izixhumi nama-plugin",
  "cuts.title": "Izindlela ezisheshayo zefoni",
  "cuts.count": "Izindlela ezisheshayo: {n}",
  "_phone": {

@@ -1780,6 +1780,7 @@
  },
   "words.title": "¿Qué significa esta palabra?",
   "words.count": "{n} palabras",
+  "words.connector": "Conectores y complementos",
   "cuts.title": "Atajos del teléfono",
   "cuts.count": "{n} maneras rápidas"
 }

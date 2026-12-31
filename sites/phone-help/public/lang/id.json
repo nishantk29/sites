@@ -1270,6 +1270,7 @@
  "ask.ready": "Salin ini, lalu tempel di aplikasinya. Ubah kata-katanya sesuai keadaan Anda.",
  "words.title": "Apa arti kata ini?",
  "words.count": "{n} kata",
+ "words.connector": "Konektor dan plugin",
  "cuts.title": "Pintasan HP",
  "cuts.count": "{n} cara cepat",
  "_phone": {

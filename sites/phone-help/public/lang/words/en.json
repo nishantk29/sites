@@ -1,6 +1,6 @@
 {
 "also": "Also called {names}",
-"ask": "what is, what's, what does, mean, meaning, explain",
+"ask": "what is, what are, what's, what does, mean, meaning, explain",
 "mfa": [
 "MFA",
 "2FA, two-step verification",
@@ -144,5 +144,13 @@
 "reset, erase all",
 "It wipes everything off the phone, as if it were new. Your photos and messages are gone.",
 "Never do it because a caller says so. Save your photos first if you are giving the phone away."
+],
+"connector": [
+"Connectors and plugins",
+"",
+"A connector lets an AI app, such as ChatGPT or Claude, use another app of yours, such as your email or your calendar. A plugin adds one or more of these, or new skills, in one go.",
+"The AI app works without them. Connect only what you need, from the list inside the app, and leave your bank out. You can disconnect it there at any time.",
+"You can then ask “What do I have on Friday?”, and it looks in your calendar for you. You do not have to search or copy anything.",
+"connected apps"
 ]
 }

@@ -1270,6 +1270,7 @@
  "ask.ready": "Skopiuj to i wklej w aplikacji. Zmień słowa tak, żeby pasowały do ciebie.",
  "words.title": "Co znaczy to słowo?",
  "words.count": "Słowa: {n}",
+ "words.connector": "Konektory i wtyczki",
  "cuts.title": "Skróty w telefonie",
  "cuts.count": "Skróty: {n}",
  "_phone": {

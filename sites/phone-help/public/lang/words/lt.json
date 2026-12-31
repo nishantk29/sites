@@ -144,5 +144,13 @@
 "Factory reset",
 "Ištrina viską iš telefono, lyg jis būtų naujas. Nuotraukos ir žinutės dingsta.",
 "Niekada to nedarykite todėl, kad taip liepia skambinantis. Jei telefoną atiduodate, pirma išsaugokite nuotraukas."
+],
+"connector": [
+"Jungtys ir papildiniai",
+"papildinys, connector, plugin",
+"Jungtis leidžia DI programai, pavyzdžiui, ChatGPT ar Claude, naudotis kita jūsų programa, pavyzdžiui, paštu ar kalendoriumi. Papildinys iš karto prideda vieną ar kelias jungtis arba naujų gebėjimų.",
+"DI programa veikia ir be jų. Prijunkite tik tai, ko reikia, iš sąrašo pačioje programoje, o banko neprijunkite. Ten pat bet kada galite atjungti.",
+"Tada galite paklausti „Ką turiu penktadienį?“, ir ji pažiūri į jūsų kalendorių. Jums nereikia nieko ieškoti ar kopijuoti.",
+"jungtis, papildinys, connector, plugin"
 ]
 }

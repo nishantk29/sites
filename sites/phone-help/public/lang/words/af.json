@@ -144,5 +144,13 @@
 "Factory reset",
 "Dit vee alles van die foon af, asof dit nuut is. Jou foto’s en boodskappe is weg.",
 "Moet dit nooit doen omdat ’n beller so sê nie. As jy die foon weggee, bêre eers jou foto’s."
+],
+"connector": [
+"Koppelaars en inproppe",
+"connector, plugin",
+"’n Koppelaar laat ’n KI-app, soos ChatGPT of Claude, ’n ander app van jou gebruik, soos jou e-pos of kalender. ’n Inprop voeg een of meer hiervan, of nuwe vaardighede, in een slag by.",
+"Die KI-app werk daarsonder. Koppel net wat jy nodig het, van die lys binne-in die app, en laat jou bank uit. Jy kan dit enige tyd daar ontkoppel.",
+"Dan kan jy vra: “Wat het ek Vrydag?”, en dit kyk in jou kalender. Jy hoef niks te soek of te kopieer nie.",
+"connector, plugin, koppelaar, inprop"
 ]
 }

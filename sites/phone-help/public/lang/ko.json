@@ -1270,6 +1270,7 @@
  "ask.ready": "이것을 복사해서 앱에 붙여 넣으세요. 내게 맞게 말을 바꾸세요.",
  "words.title": "이 말은 무슨 뜻인가요?",
  "words.count": "단어 {n}개",
+ "words.connector": "커넥터와 플러그인",
  "cuts.title": "휴대폰 빠른 동작",
  "cuts.count": "빠른 방법 {n}가지",
  "_phone": {

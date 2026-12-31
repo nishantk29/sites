@@ -1270,6 +1270,7 @@
  "ask.ready": "Kopieer dit, en plak dit dan in die app. Verander die woorde sodat dit by jou pas.",
  "words.title": "Wat beteken hierdie woord?",
  "words.count": "{n} woorde",
+ "words.connector": "Koppelaars en inproppe",
  "cuts.title": "Kortpaaie op die foon",
  "cuts.count": "{n} kortpaaie",
  "_phone": {

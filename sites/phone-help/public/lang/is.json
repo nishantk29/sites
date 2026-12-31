@@ -1270,6 +1270,7 @@
  "ask.ready": "Afritaðu þetta og límdu það í forritið. Breyttu orðunum svo þau passi við þig.",
  "words.title": "Hvað þýðir þetta orð?",
  "words.count": "{n} orð",
+ "words.connector": "Tengingar og viðbætur",
  "cuts.title": "Flýtileiðir í símanum",
  "cuts.count": "Flýtileiðir: {n}",
  "_phone": {

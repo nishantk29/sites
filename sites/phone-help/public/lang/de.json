@@ -1775,6 +1775,7 @@
  },
   "words.title": "Was bedeutet dieses Wort?",
   "words.count": "{n} Wörter",
+  "words.connector": "Konnektoren und Plugins",
   "cuts.title": "Handgriffe am Telefon",
   "cuts.count": "{n} schnelle Wege"
 }

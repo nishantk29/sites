@@ -144,5 +144,13 @@
 "factory reset",
 "Telefonoko guztia ezabatzen du, berria balitz bezala. Argazkiak eta mezuak galtzen dira.",
 "Ez egin inoiz deitzen duen norbaitek esan dizulako. Telefonoa ematen baduzu, gorde lehenago argazkiak."
+],
+"connector": [
+"Konektoreak eta pluginak",
+"connector",
+"Konektore batekin, AA aplikazio batek, hala nola ChatGPT edo Claude, zure beste aplikazio bat erabil dezake, posta edo egutegia adibidez. Plugin batek horrelako bat edo gehiago, edo trebetasun berriak, aldi berean gehitzen ditu.",
+"AA aplikazioak horiek gabe ere funtzionatzen du. Konektatu behar duzuna bakarrik, aplikazio barruko zerrendatik, eta utzi bankua kanpoan. Han bertan deskonekta dezakezu nahi duzunean.",
+"Orduan «Zer daukat ostiralean?» galde dezakezu, eta aplikazioak zure egutegian begiratzen du. Ez duzu ezer bilatu edo kopiatu behar.",
+"konektore, plugin, connector"
 ]
 }

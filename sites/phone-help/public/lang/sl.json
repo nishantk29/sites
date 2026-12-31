@@ -1270,6 +1270,7 @@
  "ask.ready": "Kopirajte to in prilepite v aplikacijo. Besede spremenite, da bodo ustrezale vam.",
  "words.title": "Kaj pomeni ta beseda?",
  "words.count": "Besede: {n}",
+ "words.connector": "Povezovalniki in vtičniki",
  "cuts.title": "Bližnjice na telefonu",
  "cuts.count": "Bližnjice: {n}",
  "_phone": {
