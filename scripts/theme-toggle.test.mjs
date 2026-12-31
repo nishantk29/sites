@@ -352,6 +352,23 @@ for (const [engine, browser] of launched) {
   });
 }
 
+// Simple mode (owner, 2026-12-26 and 2026-12-30): off until chosen, switched both ways in Settings, and remembered.
+for (const [engine, browser] of launched) {
+  test(`${engine}: simple mode is off until chosen, and stays chosen after a reload`, async () => {
+    const page = await browser.newPage();
+    const html = `<!doctype html><html><head><script>${THEME_SCRIPT}</script></head><body>${themeSettings('nk-')}</body></html>`;
+    await page.route('https://simple-test.hatethespurs.com/**', (r) => r.fulfill({ contentType: 'text/html', body: html }));
+    await page.goto('https://simple-test.hatethespurs.com/');
+    const state = () => page.evaluate(() => [document.documentElement.hasAttribute('data-simple'), document.querySelector('[data-simple-switch]').getAttribute('aria-pressed')]);
+    const tap = () => page.evaluate(() => document.querySelector('[data-simple-switch]').click());
+    assert.deepEqual(await state(), [false, 'false']);
+    await tap(); assert.deepEqual(await state(), [true, 'true']);
+    await page.reload(); assert.deepEqual(await state(), [true, 'true']);
+    await tap(); await page.reload(); assert.deepEqual(await state(), [false, 'false']);
+    await page.close();
+  });
+}
+
 // The dark logo and favicon must follow every pick, not just the first: the script rewrites each <source>/<link> media to
 // all / not all, so it has to remember which scheme each one was for (found 2026-12-21: a second press stopped switching).
 for (const [engine, browser] of launched) {

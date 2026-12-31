@@ -4,7 +4,7 @@
 # their own colours. The microphone is allowed for this page only, so a question can be spoken.
 # 'wasm-unsafe-eval' lets the listening pack run (public/js/voice-worker.js). It does not allow eval.
 /*
-  Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-MtfJDM8UGz2rtY4hkuNxKM3txLWi7j4NBi/9JQtuT5c=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-1jhPb4CokfQCkbqak8d5wgiO55VSa7gSCKZPEXYaRS4=' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(self), geolocation=()

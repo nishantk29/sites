@@ -528,12 +528,20 @@
 .f-settings .f-settings__choice{justify-content:space-between;border-bottom:var(--f-border) solid color-mix(in srgb,var(--f-ink) 20%,var(--f-bg));border-radius:0;font-weight:var(--f-w-regular)}
 .f-settings .f-settings__choice[aria-pressed="true"]{font-weight:var(--f-w-bold)}
 .f-settings__choice[aria-pressed="true"]::after{content:"\2713"}
+.f-settings > .f-settings__choice{justify-content:flex-start;gap:var(--f-s3);padding-inline-start:calc(var(--f-s5) + var(--f-s5));border:0;border-radius:var(--f-r-inset);font-weight:var(--f-w-bold)}
+.f-settings > [aria-pressed="true"]::after{margin-inline-start:auto}
 .f-settings button:hover{background:var(--f-wash)}
 .f-settings button:focus-visible{outline:3px solid var(--f-ink);outline-offset:-3px}
 .f-settings__label{display:block;padding:var(--f-s5) var(--f-s3) var(--f-s2);font-size:var(--f-fs-small);font-weight:var(--f-w-bold)}
 /* The chosen text size, on top of the device's own: every size here is in rem. */
+/* Simple mode, off until chosen in Settings (owner, 2026-12-26 and 2026-12-30): larger letters and a still background. */
+:root[data-simple]{font-size:118.75%}
+@media (max-height:600px){:root[data-simple]{font-size:103.125%}} /* a very short phone: the first button must stay on its first screen */
 :root[data-text="large"]{font-size:112.5%}
 :root[data-text="largest"]{font-size:125%}
+:root[data-simple][data-text]{font-size:125%}
+:root[data-simple] .bg-scene,:root[data-simple] .bg-scene *{animation:none!important} /* only the background decoration stops: what a game or lesson moves stays */
+:root[data-simple] .f-btn{white-space:normal}
 /* Bigger text may need two lines in a button rather than run off a narrow phone. */
 :root[data-text] .f-btn{white-space:normal}
 @supports not selector(:popover-open){.f-nav-btn{display:none}.f-nav{display:flex;margin-left:auto}}
