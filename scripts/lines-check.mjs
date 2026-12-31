@@ -1,7 +1,7 @@
 // Every page of every app, at a small iPhone, a large iPhone and a laptop, in Safari's engine: no line may stop while the
 // next word would have fitted (rules and exemptions in scripts/line-stops.mjs); on the small iPhone, no text box or its
 // button may sit behind the keyboard and nothing may stop a swipe scrolling the page (scripts/touch-check.mjs). The pages are read from each app's own
-// public/ folder, so a new page cannot be left out; scripts/lines-pages.mjs adds screens that only a script draws.
+// public/ folder, so a new page cannot be left out, plus the worker-rendered pages the layout check lists; scripts/lines-pages.mjs adds screens that only a script draws.
 //   PW_DIR=<dir with playwright> node scripts/lines-check.mjs [sites/<name> games/<name> ...]   (no names: every app)
 //   PW_DIR=... node scripts/lines-check.mjs --live sites/<name> ...                              (the released pages)
 // SHARD=i/n takes every n-th app. There is no list of known faults: any finding fails.
@@ -14,6 +14,7 @@ import { startApp } from './start-app.mjs';
 import { lineStops, HEADING_FULL } from './line-stops.mjs';
 import { standInKeyboard, swipeHeld, hiddenByKeyboard, DRAGGED } from './touch-check.mjs';
 import { extraPages } from './lines-pages.mjs';
+import { pagesFor } from './layout-ci.mjs';
 import { liveHost } from './layout-ci.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -32,7 +33,7 @@ export function htmlPages(app, dir = path.join(ROOT, app, 'public'), at = '/') {
   });
 }
 
-export const pagesOf = async (app) => [...new Set([...htmlPages(app), ...(await extraPages(app))])];
+export const pagesOf = async (app) => [...new Set([...htmlPages(app), ...pagesFor(app), ...(await extraPages(app))])];
 
 async function checkApp(browser, app, base, pages) {
   const found = new Map();

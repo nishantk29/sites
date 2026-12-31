@@ -534,7 +534,7 @@ main .nk-btn--secondary:not(.expand), main .nk-btn--danger:not(#clear-all):not(.
 
 /* The map is the picture on its tab: edge to edge on a phone, no frame. */
 .mapstage { border: 0; }
-@media (max-width: 767px) { .mapstage { margin: 0 calc(-1 * var(--margin)); border-radius: 0; height: clamp(360px, 66dvh, 720px); } }
+@media (max-width: 767px) { .mapstage { margin: 0 calc(-1 * var(--margin)); border-radius: 0; height: clamp(260px, min(66dvh, calc(100dvh - 16rem)), 720px); } }
 .map-live { border: 0; }
 .mapzoom .nk-btn { background: var(--surface); }
 .mapzoom #map-3d[aria-pressed="true"] { background: var(--ink); }

@@ -63,7 +63,7 @@ var T='input:not([type]),input[type=text],input[type=search],input[type=email],i
 var box,lifted,held,t;
 function keys(){return Math.max(0,Math.round(innerHeight-v.height))}
 function sheet(e){for(;e&&e!==document.body;e=e.parentElement){var s=getComputedStyle(e);if(s.position==='fixed'||e.matches('dialog[open],[popover]'))return e}return null}
-function rest(){if(lifted){lifted.style.marginBottom=lifted.style.maxHeight=lifted.style.overflowY='';lifted=null}if(held){document.body.style.paddingBottom=document.body.style.minHeight='';held=false}}
+function rest(){if(lifted){lifted.style.marginBottom=lifted.style.maxHeight=lifted.style.overflowY='';lifted=null}if(held){document.body.style.paddingBottom=document.body.style.minHeight=document.body.style.transition='';held=false}}
 function place(){var e=box,k=keys(),s,r,h,top;if(!e||!e.isConnected||k<120){rest();return}
 s=sheet(e);r=e.getBoundingClientRect();
 if(s){var b=s.getBoundingClientRect();if(b.bottom>v.height+1&&b.height<innerHeight-1){lifted=s;s.style.marginBottom=k+'px';s.style.maxHeight=v.height+'px';s.style.overflowY='auto'}
@@ -71,13 +71,15 @@ if(e.getBoundingClientRect().bottom>v.height)e.scrollIntoView({block:'center'});
 var send=e.form&&e.form.querySelector('button[type=submit],button:not([type])');
 if(r.bottom-v.offsetTop<=v.height*0.45&&!(send&&send.getBoundingClientRect().bottom-v.offsetTop>v.height))return;
 h=document.querySelector('.nk-top,.f-header');top=(h&&getComputedStyle(h).position!=='static'?h.getBoundingClientRect().height:0)+12;
-held=true;document.body.style.paddingBottom=k+'px';
+held=true;document.body.style.transition='none';document.body.style.paddingBottom=k+'px';
+// (transition off: a reduced-motion rule makes the new height arrive a frame late, and there is nowhere to scroll yet)
 var by=r.top-v.offsetTop-top,over=send?send.getBoundingClientRect().bottom-v.offsetTop-by+8-v.height:0;
-scrollBy(0,by+Math.max(0,Math.min(over,12)));document.body.style.minHeight=(scrollY+innerHeight)+'px'}
+by+=Math.max(0,Math.min(over,12));document.body.style.minHeight=(scrollY+by+innerHeight)+'px';scrollBy({top:by,behavior:'instant'});document.body.style.minHeight=(scrollY+innerHeight)+'px'}
 function soon(){clearTimeout(t);t=setTimeout(place,250)}
 document.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches(T)){box=e.target;soon()}});
 document.addEventListener('focusout',function(e){if(e.target===box){box=null;clearTimeout(t);t=setTimeout(place,250)}});
-v.addEventListener('resize',soon);
+// A box focused before this script ran (autofocus) sends no focus event when the keyboard opens.
+v.addEventListener('resize',function(){var a=document.activeElement;if(!box&&a&&a.matches&&a.matches(T))box=a;soon()});
 })();</script><!-- /gk-theme -->
 <script>/* old address, packages/hosts */(function(h,n,k){if(location.hostname!==h)return;try{k=Object.keys(localStorage).some(function(x){return x!=='theme'})}catch(e){}if(!k)location.replace('https://'+n+location.pathname+location.search+location.hash)})('bluff.hatethespurs.com','bluffdice.hatethespurs.com')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
