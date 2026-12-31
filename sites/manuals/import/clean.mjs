@@ -26,19 +26,22 @@ const LINKED_OUT = /\b(sewing|toys?)\b/i;
 const MAKERS = new Set(['Toyota', 'Honda', 'Ford', 'Chevrolet', 'Nissan', 'BMW', 'Mercedes-Benz', 'Volkswagen', 'Hyundai', 'Kia', 'Mazda', 'Subaru', 'Jeep', 'Dodge', 'Chrysler', 'Volvo', 'Audi', 'Lexus', 'Acura', 'Tesla', 'Suzuki', 'Kawasaki', 'Harley-Davidson', 'Buick', 'Cadillac', 'GMC', 'Pontiac', 'Mitsubishi', 'Land Rover', 'Porsche', 'Fiat', 'Peugeot', 'Renault', 'Infiniti', 'Lincoln', 'Mercury', 'Oldsmobile', 'Ducati', 'Triumph']);
 const MOTORCYCLE = /\b(motorcycle|scooter|cbr|cbf|vfr|crf|xr ?\d+|vstrom|gsx|ninja|ducati|harley|davidson|sportster|dyna)\b/i;
 // Publisher and workshop books are left out; so is anything about an engine or a tractor alone.
-const NOT_VEHICLE_MANUAL = /\b(haynes|chilton|clymer|bentley|workshop|shop manual|training|tractor|engine|catalog(ue)?)\b/i;
+// Roof racks, car stereos and navigation units are not about the vehicle itself.
+const NOT_VEHICLE_MANUAL = /\b(haynes|chilton|clymer|bentley|workshop|shop manual|training|tractor|engine|catalog(ue)?|thule|stereo|radio|navigation|audio|roof rack)\b/i;
+const FILLER = /^(automobiles?|cars?|trucks?|vehicles?|pages?|\d+(st|nd|rd|th)|s)$/i;
 const KIND_WORDS = /\b(factory|service|repair|owner'?s?|users?|operators?|operating|instruction|technical|maintenance|manuals?|guide|handbook|book|supplement|edition|pdf|and|the)\b/gi;
 
 function vehicle(title, brand, kind) {
   if (NOT_VEHICLE_MANUAL.test(title)) return null;
   let rest = title;
   for (const s of SPELLINGS.filter((x) => x.brand === brand)) rest = rest.replace(s.re, '$1');
-  const words = rest.replace(KIND_WORDS, ' ').replace(/[,:;'"’]/g, ' ').split(/\s+/).filter(Boolean);
+  // "OCR 242 Pages" is a scan note, not part of the name; repeated words ("2004, 2004") count once.
+  const words = [...new Set(rest.replace(/\bocr\b.*$/i, ' ').replace(KIND_WORDS, ' ').replace(/[,:;'"’`]/g, ' ').split(/\s+/).filter((w) => w && !FILLER.test(w)))];
   // A name and a year ("RAV4 2006-2012"), short enough to be a name and not a sentence.
-  // The year is what says it is a vehicle: Honda also makes mowers and generators with just a model number.
-  if (!words.length || words.length > 6 || !words.some((w) => /^(19|20)\d\d/.test(w))) return null;
-  // Years go last ('RAV4 2006-2012'), so a search for the name finds it.
   const isYear = (w) => /^(19|20)\d\d([-–](19|20)?\d\d)?$/.test(w);
+  // The year is what says it is a vehicle: Honda also makes mowers and generators with just a model number.
+  if (!words.length || words.length > 6 || !words.some((w) => /^(19|20)\d\d/.test(w)) || words.every(isYear)) return null;
+  // Years go last ('RAV4 2006-2012'), so a search for the name finds it.
   const model = [...words.filter((w) => !isYear(w)), ...words.filter(isYear)].join(' ').toUpperCase().slice(0, 40);
   const device = brand.name === 'Harley-Davidson' || brand.name === 'Kawasaki' || brand.name === 'Ducati' || brand.name === 'Triumph' || MOTORCYCLE.test(title) ? 'motorcycles' : 'cars';
   return { brand: brand.name, priority: brand.priority, model, models: [model], type: 'Vehicle', device, kind };

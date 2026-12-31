@@ -133,3 +133,13 @@ test('car, motorcycle and tool titles are in the library', async () => {
   assert.equal(c('Singer 401 sewing machine manual'), null, 'sewing and toys still go elsewhere');
   assert.equal(c('Pioneer car stereo DEH-P400 owner manual').device, 'car-audio', 'car audio is audio');
 });
+
+test('a vehicle needs a name as well as a year, and no filler', async () => {
+  const { clean } = await import('../import/clean.mjs');
+  const c = (title) => clean({ title, subject: [] });
+  assert.equal(c('Hyundai Automobile 2003 User Guide'), null);
+  assert.equal(c('Chevrolet 1959 Cars Owner\'s Manual (English) 3rd Edition'), null);
+  assert.equal(c('Honda Automobiles 2010 CR-V user manual').model, 'CR-V 2010');
+  assert.equal(c('Thule Honda 770 2007 user manual'), null, 'a roof rack');
+  assert.equal(c('Chrysler 2004, 2004 Pacifica Owner\'s manual').model, 'PACIFICA 2004');
+});
