@@ -102,7 +102,7 @@ jobs:
           if echo "$changed" | grep -qE '^(scripts/(layout-check|layout-ci|impeccable-pages|line-stops|lines-check|lines-pages|touch-check|pictures|picture-notes|page-types)|\.github/workflows/ci\.yml)'; then layout="$every"; else layout="$touched"; fi
           layout=$(echo $layout)
           n=$(printf '%s\n' $layout | grep -c .)
-          if [ "$n" -gt 20 ]; then layout_parts='["0/8","1/8","2/8","3/8","4/8","5/8","6/8","7/8"]'; elif [ "$n" -gt 6 ]; then layout_parts='["0/4","1/4","2/4","3/4"]'; else layout_parts='["0/1"]'; fi
+          if [ "$n" -gt 20 ]; then layout_parts='["0/12","1/12","2/12","3/12","4/12","5/12","6/12","7/12","8/12","9/12","10/12","11/12"]'; elif [ "$n" -gt 6 ]; then layout_parts='["0/4","1/4","2/4","3/4"]'; else layout_parts='["0/1"]'; fi
           echo "Layout check for: $layout"
           echo "Rendered scan groups: $rendered; checks parts: $parts"
           echo "Interaction states, dark mode, no resting shadow for: $browser"
