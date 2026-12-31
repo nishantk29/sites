@@ -248,6 +248,12 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 
 /* The shared language picker (picker.css) on this site's own white sheet and typeface. */
 .lang-sheet{--bg:var(--sheet);--ink:var(--words)}
+.find:not(.tight) .go svg,.tight .go span{display:none}.find.tight{flex-wrap:nowrap}.find.tight .field{flex:1 1 0}.find.tight .go{flex:none}
+@media (max-width:739px){.found .seek .quiet{display:none}.found #found{padding-block-start:var(--s2)}main.found{min-height:calc(100svh + 120px)}} /* always as tall, so that a shorter answer does not pull the page down while someone types */
+/* On a phone the list is a screen of its own, held at the top: a keyboard lies over the page and does not make it smaller, so a sheet that stands
+   on the bottom edge goes behind it. The title and the search box stay where they are, only the rows move, and the last ones can be brought above the keyboard. */
+@media (max-width:739px),(max-height:500px){.lang-sheet[popover]{inset:0;width:100%;height:100dvh;max-height:none;margin:0;padding-block:env(safe-area-inset-top) 0;border:0;overflow:hidden}.lang-sheet[popover]:popover-open{display:flex;flex-direction:column}
+.lang-sheet :is(.lang-head,.lang-find){position:static;flex:none}.lang-sheet[popover] ul{display:block;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding-block-end:calc(var(--s5) + env(safe-area-inset-bottom) + var(--keys,0px))}}
 .lang-row,.lang-foot,.lang-sheet .lang-head h2,.lang-sheet .lang-find{font-family:var(--font)}
 
 /* Language and country: the globe, then what was chosen on it. */

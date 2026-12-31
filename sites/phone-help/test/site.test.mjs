@@ -429,6 +429,8 @@ test('a finger on the globe scrolls the page unless it goes clearly sideways', (
   for (const [dx, dy] of [[0, -9], [0, 9], [8, 8], [-8, 7], [9, -8]]) assert.equal(sideways(dx, dy), false, `${dx} ${dy}`);
   for (const [dx, dy] of [[9, 0], [-9, 2], [12, -6]]) assert.equal(sideways(dx, dy), true, `${dx} ${dy}`);
   assert.doesNotMatch(readFileSync(new URL('site.css', pub), 'utf8'), /#globe\{[^}]*touch-action:(?:none|pan)/);
+  // The page can't hold a touch: nothing in the globe may stop one, or be asked first. test/e2e/touch.e2e.mjs swipes for real.
+  assert.doesNotMatch(readFileSync(new URL('js/globe.js', pub), 'utf8'), /preventDefault|passive: false/);
 });
 
 test('no word of the shared bar, its Settings screen or the footer stays in English on a page in another language', () => {

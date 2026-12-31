@@ -73,31 +73,33 @@ export async function globe(canvas, { chosen, pick, still = false }) {
     near = 26; for (const { id, rings } of list) if (PLACES[id]) for (const { ball: b } of rings) for (let i = 0; i < b.length; i += 3) { const [a, c, d] = project(b, i, m); if (d > 0) { const w = Math.hypot((a - x) * S, (c - y) * S); if (w < near) { near = w; best = id; } } }
     return best;
   }
-  // A finger going up or down, or slanting, scrolls the page as anywhere else, also when it starts on the globe. Only a finger going
-  // clearly sideways turns it. That is settled on the first move, the one moment Safari still asks the page.
-  let down = null, rolled = -1e4;
-  const onScroll = () => { rolled = performance.now(); };
-  addEventListener('scroll', onScroll, { passive: true });
-  canvas.addEventListener('touchmove', (e) => {
-    if (!down || e.touches.length > 1) return;
-    const { clientX: x, clientY: y } = e.touches[0];
-    if (down.turn === undefined && (x !== down.x0 || y !== down.y0)) { down.turn = sideways(x - down.x0, y - down.y0); down.x = x; down.y = y; }
-    if (down.turn && e.cancelable) e.preventDefault();
-  }, { passive: false });
-  canvas.addEventListener('pointerdown', (e) => { cancelAnimationFrame(raf); down = { stops: performance.now() - rolled < 120, turn: e.pointerType === 'touch' ? undefined : true, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, far: 0, v: 0, t: e.timeStamp }; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', (e) => {
-    if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y, k = 57.3 / (R * at.k); down.far = Math.max(down.far, Math.hypot(e.clientX - down.x0, e.clientY - down.y0)); if (down.far < 6 || !down.turn) return;
+  // A finger never has to be shared with the page: nothing here can hold a touch, so the browser scrolls whatever the finger does.
+  // The globe only looks on (passive), and turns by the sideways part when the finger goes clearly sideways. A mouse drags it freely.
+  let down = null, dragged = false;
+  const start = (x, y, t, free) => { cancelAnimationFrame(raf); dragged = false; down = { free, turn: free || undefined, x, y, x0: x, y0: y, v: 0, t }; };
+  const move = (x, y, t) => {
+    if (!down) return; const far = Math.hypot(x - down.x0, y - down.y0); if (!dragged && far < 8) return;
+    if (!dragged) { dragged = true; down.turn ??= sideways(x - down.x0, y - down.y0); down.x = x; down.y = y; } if (!down.turn) return;
+    const k = 57.3 / (R * at.k), dx = x - down.x, dy = down.free ? y - down.y : 0;
     if (at.k > 1.3) at.k += (1.3 - at.k) * 0.08; // turning it steps back, so that nobody is lost at sea
-    at.lon -= dx * k; at.lat = Math.max(-80, Math.min(80, at.lat + dy * k)); down.v = (-dx * k) / Math.max(8, e.timeStamp - down.t); down.x = e.clientX; down.y = e.clientY; down.t = e.timeStamp; draw();
-  });
-  canvas.addEventListener('pointerup', (e) => {
-    if (!down) return; const { far, v, t, turn, stops } = down; down = null;
-    if (far < 6) { if (stops) return; /* that touch only stopped the page */ const b = canvas.getBoundingClientRect(), c = under(e.clientX - b.left, e.clientY - b.top); if (c) pick(c); return; }
-    if (!turn || still || e.timeStamp - t > 80) return;
-    let s = Math.max(-0.4, Math.min(0.4, v)), last = performance.now();
+    at.lon -= dx * k; at.lat = Math.max(-80, Math.min(80, at.lat + dy * k)); down.v = (-dx * k) / Math.max(8, t - down.t); down.x = x; down.y = y; down.t = t; draw();
+  };
+  const end = (t) => {
+    if (!down) return; const was = down; down = null; if (!dragged || !was.turn || still || t - was.t > 80) return;
+    let s = Math.max(-0.4, Math.min(0.4, was.v)), last = performance.now();
     raf = requestAnimationFrame(function roll(now) { at.lon += s * (now - last); s *= 0.94 ** ((now - last) / 16); last = now; draw(); if (Math.abs(s) > 0.004 && canvas.isConnected) raf = requestAnimationFrame(roll); });
-  });
-  canvas.addEventListener('pointercancel', () => { down = null; });
+  };
+  const looks = { passive: true }, one = (e) => e.touches.length === 1;
+  canvas.addEventListener('touchstart', (e) => { if (one(e)) start(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp, false); else down = null; }, looks);
+  canvas.addEventListener('touchmove', (e) => { if (one(e)) move(e.touches[0].clientX, e.touches[0].clientY, e.timeStamp); }, looks);
+  canvas.addEventListener('touchend', (e) => end(e.timeStamp), looks);
+  canvas.addEventListener('touchcancel', () => { down = null; }, looks);
+  canvas.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') return; start(e.clientX, e.clientY, e.timeStamp, true); canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') move(e.clientX, e.clientY, e.timeStamp); });
+  canvas.addEventListener('pointerup', (e) => { if (e.pointerType !== 'touch') end(e.timeStamp); });
+  canvas.addEventListener('pointercancel', (e) => { if (e.pointerType !== 'touch') down = null; });
+  // The browser says what was a tap: not a swipe, and not a touch that only stopped the page.
+  canvas.addEventListener('click', (e) => { if (dragged) return; const b = canvas.getBoundingClientRect(), c = under(e.clientX - b.left, e.clientY - b.top); if (c) pick(c); });
   const watch = new ResizeObserver(measure); watch.observe(canvas); measure();
-  return { show(c) { chosen = c; const [lat, lon] = PLACES[c]; go({ lat, lon, k: close(c) }); }, look() { look(); draw(); }, under, stop() { cancelAnimationFrame(raf); watch.disconnect(); removeEventListener('scroll', onScroll); } };
+  return { show(c) { chosen = c; const [lat, lon] = PLACES[c]; go({ lat, lon, k: close(c) }); }, look() { look(); draw(); }, under, stop() { cancelAnimationFrame(raf); watch.disconnect(); } };
 }

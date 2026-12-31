@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help: nothing on the globe can hold a touch, so a swipe up or down that starts on it always scrolls the page, also after a wobble sideways",
+  "source": "owner ask 2026-12-31",
+  "scope": "all",
+  "check": "sites/phone-help/test/e2e/touch.e2e.mjs",
+  "status": "enforced",
+  "note": ""
+}

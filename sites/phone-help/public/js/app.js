@@ -208,7 +208,7 @@ function home() {
   main.innerHTML = `<div class="top"><div class="wrap"><div class="ways"><button class="place" type="button" data-go="place">${GLOBE}<span>${esc(placeName())}</span></button><button class="simple" type="button" data-simple-switch aria-pressed="${simple()}"><span class="track" aria-hidden="true"></span><span>${esc(t('simple.mode'))}</span></button></div>
     <h1>${head(t('search.label'))}</h1>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
-      <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
+      <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" aria-label="${esc(t('search.go'))}" hidden><span>${esc(t('search.go'))}</span>${FIND}</button></form>
       <p class="quiet">${prose(t('search.note'))}${t('privacy.title').length > 14 ? ' ' : '&nbsp;'}<a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p>${innerWidth < 740 ? '' : '<div class="over"><div class="spoken" role="status"></div></div>'}</div>
     ${innerWidth < 740 ? '' : '<div class="stage hero"></div>'}</div></div>${innerWidth < 740 ? '<div class="over"><div class="spoken" role="status"></div></div>' : ''}<div id="found" aria-live="polite">${walls()}</div>${lang === 'en' ? '' : `<div class="after">${translated('wrap')}</div>`}`;
   // The words on this phone are too small, and a finger makes them big: what the whole site is for, in one picture.
@@ -217,7 +217,7 @@ function home() {
   if (hero) film = play(hero, { on: ['letters', { title: ' ', y: 330 }], do: 'grow', tall: 650 }, FIXES.text, { ...glass('text'), big: 40 }, { still: still.matches });
   const form = main.querySelector('form'), q = form.querySelector('#q'), clear = form.querySelector('.clear'), go = form.querySelector('.go'), mic = form.querySelector('.mic');
   let timer; const shape = () => { clear.hidden = !q.value; go.hidden = !q.value; mic.hidden = !!q.value; };
-  mic.style.display = ''; const vis = () => { shape(); mic.style.display = q.value ? 'none' : ''; go.style.display = q.value ? '' : 'none'; }; vis();
+  mic.style.display = ''; const vis = () => { shape(); mic.style.display = q.value ? 'none' : ''; go.style.display = q.value ? '' : 'none'; form.classList.remove('tight'); if (q.value && innerWidth < 740) form.classList.toggle('tight', go.offsetTop > q.parentElement.offsetTop + 40); /* a long word would take a line of its own, and push the answers under the keyboard */ }; vis();
   q.addEventListener('input', () => { vis(); clearTimeout(timer); timer = setTimeout(() => answer(q.value, false), 350); });
   clear.addEventListener('click', () => { q.value = ''; vis(); answer('', false); q.focus(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); q.blur(); answer(q.value, true); });
@@ -302,11 +302,17 @@ async function answer(text, final) {
   mend(); // the answers found come after the page was laid out
   if (final) box.scrollIntoView({ block: 'nearest', behavior: still.matches ? 'auto' : 'smooth' }); else lift(box);
 }
-// While someone types, the phone's keyboard covers the lower half, answers too: bring the question up so that the first one shows.
+// A phone's keyboard lies over the lower half of the page, answers too. So the question goes to the top as soon as the keyboard is there, before a
+// letter is typed, and the answers then come under it without moving anything. Asked again with the answers, for a keyboard that says nothing.
 function lift(box) {
-  const v = window.visualViewport;
-  if (v && box.getBoundingClientRect().top > v.offsetTop + v.height - 100) document.querySelector('.find').scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' });
+  const v = window.visualViewport, first = (box.querySelector('.wall a, .wall button') || box).getBoundingClientRect(); if (!v || first.bottom < v.offsetTop + v.height) return;
+  document.querySelector('.find').scrollIntoView({ block: 'start', behavior: still.matches ? 'auto' : 'smooth' });
 }
+// How much of the page the keyboard hides. The lists of countries and languages get that much room after their last row; nothing else is moved by it.
+window.visualViewport?.addEventListener('resize', () => {
+  const v = window.visualViewport, hides = v.scale > 1.05 ? 0 : Math.max(0, Math.round(innerHeight - v.height)); document.documentElement.style.setProperty('--keys', `${hides}px`);
+  if (hides > 120 && document.activeElement?.id === 'q') lift(document.getElementById('found'));
+});
 // Someone typed the name of a football club. A red phone with white sides, and nothing else changes.
 function egg(box) {
   main.classList.add('found');
