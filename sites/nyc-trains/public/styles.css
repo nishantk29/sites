@@ -336,6 +336,10 @@ body:has(.tabbar) main, .line-page { min-height: calc(100svh - var(--bar-h) - va
 .map-find-row { display: flex; gap: var(--s3); align-items: stretch; }
 .map-find-row .map-find { flex: 1 1 auto; min-width: 0; }
 .map-find-row .nk-btn { flex: none; }
+/* Larger letters (simple mode): less padding beside the box, so "Find a station" stays whole on a phone. */
+:root[data-simple] .map-find-row { gap: var(--s1); }
+:root[data-simple] .map-find-row .nk-btn { padding-inline: var(--s1); }
+:root[data-simple] .map-find-row .nk-search__input { padding-inline-end: 0; }
 .map-found { list-style: none; margin: 0; padding: var(--s1) 0; background: var(--surface); border: var(--line) solid var(--hairline); border-radius: var(--r-panel); }
 .found-row { width: 100%; min-height: var(--control-h); padding: var(--s2) var(--s4); background: transparent; border: 0; text-align: left; font-size: var(--fs-body); font-weight: var(--w-medium); cursor: pointer; }
 .found-row:hover { background-color: color-mix(in srgb, var(--ink) var(--nk-ix-wash-hover), transparent); }

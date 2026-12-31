@@ -11,7 +11,7 @@ export const RTL = ['ar', 'fa', 'he', 'ur'];
 // Other tags a device or a link may use for a language kept here under one code.
 const ALSO = [[/^zh-(hant|tw|hk|mo)\b/i, 'zh-Hant'], [/^zh\b/i, 'zh-Hans'], [/^n[bn]\b/i, 'no'], [/^iw\b/i, 'he'], [/^tl\b/i, 'fil'], [/^in\b/i, 'id']];
 // packages/foundation/theme-hash.mjs, pasted: a Worker bundle has no business importing node:crypto (the root theme test compares them).
-const THEME_HASH = "'sha256-MtfJDM8UGz2rtY4hkuNxKM3txLWi7j4NBi/9JQtuT5c='";
+const THEME_HASH = "'sha256-1jhPb4CokfQCkbqak8d5wgiO55VSa7gSCKZPEXYaRS4='";
 
 // The page a note is about: one of ours, without its query or hash (a room code has no business here).
 export function ours(value) {
