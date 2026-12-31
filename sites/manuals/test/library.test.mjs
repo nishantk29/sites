@@ -176,3 +176,28 @@ test('the reading page keeps room for page one and says so when it cannot load',
   assert.match(text, /src="\/read\.js"/);
   assert.match(readFileSync(new URL('../public/library.css', import.meta.url), 'utf8'), /aspect-ratio:3\/4/);
 });
+
+// The free database allows 5 million row reads a day for the whole account, so how many rows a query may read is a
+// rule. A fake that records the SQL and what it was asked for holds these.
+function recording() {
+  const seen = [];
+  const run = (sql, args) => { seen.push({ sql, args }); return { results: [] }; };
+  return { seen, prepare: (sql) => ({ all: async () => run(sql, []), bind: (...args) => ({ all: async () => run(sql, args), first: async () => null }) }) };
+}
+
+test('a kind list stops reading at the number the stats table gives for it', async () => {
+  const d = recording();
+  await brandDocs(d, 'rare-brand', '', 50, 'cameras', 3);
+  assert.equal(d.seen.at(-1).args.at(-2), 3, 'asks for exactly the known 3, not 80');
+  const all = recording();
+  await brandDocs(all, 'rare-brand-2', '', 50, null, 0);
+  assert.equal(all.seen.at(-1).args[2], 80);
+});
+
+test('a model search sorts in index order so it can stop at its first rows', async () => {
+  const d = recording();
+  await findInLibrary(d, 'wd1234');
+  await findNear(d, 'wd1234');
+  assert.ok(d.seen.length >= 2);
+  for (const q of d.seen) assert.match(q.sql, /ORDER BY model_key, id LIMIT/);
+});
