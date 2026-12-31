@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const stripComments = (t) => t.replace(/^\s*\/\/.*$/gm, '');
+const stripComments = (t) => t.replace(/^\s*\/\/.*$/gm, '').replace(/,\s*\/\/[^\n"]*$/gm, ',');
 const first = (m) => (Array.isArray(m) ? first(m[0]) : m && typeof m === 'object' ? m.url : m);
 
 export function readDevices(configDir) {
