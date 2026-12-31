@@ -75,6 +75,10 @@ An answer whose name is the same word everywhere can be found by that word alone
 
 `#shortcuts` lists the quick moves of a finger or a side button, with one page each (`#cut-shot`). `public/js/shortcuts.js` says what each one does on an iPhone, a Samsung and other Androids, with the maker's page it was checked against; `public/js/moves.js` draws it moving. Their words are in `public/lang/cuts/<code>.json`, fetched only when somebody opens the list or searches. A language shows the shortcuts once it has that file and `cuts.title` and `cuts.count` in its own file; the test wants both or neither. In Arabic and Hebrew the corners and swipes are the other way round, as Apple's Arabic guide says, so the words name the corner by what is in it (the battery sign, the clock) and the drawing is mirrored; Persian and Urdu only on Android. Keyboards and numbers are never mirrored. The name of a setting is shown only where it was checked: English, and Android's own words.
 
+## Hard words
+
+`#words` lists technical words people meet on their phone or in a message (MFA, OTP, KYC, phishing), and `#word-mfa` explains one: what it is, then what to do. `public/js/words.js` holds the list, each word's picture and the answer it leads to; the sentences are in `public/lang/words/<code>.json` as `[name, other names, what it is, what to do]`, with `ask`, the ways to say "what is" in that language. The search shows a word's row when its name is typed: first when they ask what it means, under the answers when they want to do something, and never above a warning about a trick unless the word is all they typed. A language shows the row once it has that file and `words.title` and `words.count` in its own file.
+
 ## Countries
 
 - `public/js/countries.js`: every country and territory where people live, with its place, emergency number and the site's languages spoken there, and the clock settings used to guess it. `public/js/world.json`: the shapes on the globe.

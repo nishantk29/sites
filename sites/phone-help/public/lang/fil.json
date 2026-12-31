@@ -1262,6 +1262,8 @@
   "end.open": "Magbukas ng AI app",
   "end.lost": "Nakapagbigay ako ng code o pera",
   "ask.ready": "Kopyahin ito, tapos i-paste sa app. Palitan ang mga salita para bumagay sa iyo.",
+  "words.title": "Ano ang ibig sabihin ng salitang ito?",
+  "words.count": "{n} salita",
   "cuts.title": "Mga shortcut sa phone",
   "cuts.count": "{n} mabilis na paraan",
   "_phone": {

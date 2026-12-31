@@ -1,0 +1,148 @@
+{
+"also": "Also called {names}",
+"ask": "what is, what's, what does, mean, meaning, explain",
+"mfa": [
+"MFA",
+"2FA, two-step verification",
+"A second check when you sign in. After your password, you also type a code or tap Yes on your phone.",
+"Turn it on for your email and your bank. A thief who has your password still cannot get in."
+],
+"otp": [
+"OTP",
+"one-time code, verification code",
+"A number sent to you that works only once. It shows that your phone is in your hand.",
+"Never tell it to anyone, not even someone who says they are from your bank."
+],
+"passkey": [
+"Passkey",
+"",
+"A way to sign in with your face, your finger or the PIN of your phone. There is no password to remember.",
+"Say yes to it on your own phone. Say no on a phone that other people use."
+],
+"authapp": [
+"Authenticator app",
+"",
+"An app that shows a new code every half minute. You type that code when you sign in.",
+"Never read the code out to anyone who calls you."
+],
+"captcha": [
+"CAPTCHA",
+"I'm not a robot",
+"A small test, such as tapping every picture with a bus. It shows that you are a person and not a machine.",
+"Only tap the pictures. If the page asks you to copy something or give a password, close it."
+],
+"kyc": [
+"KYC",
+"",
+"The check a bank makes to know who you are. It asks for your identity papers.",
+"Do it at the bank or in the bank's own app. A message with a link that says your KYC has run out is a trick."
+],
+"phishing": [
+"Phishing",
+"",
+"A fake message that looks like it comes from your bank, the post or a shop. It wants your password or your money.",
+"Do not tap the link. Call the number printed on your bank card."
+],
+"malware": [
+"Malware",
+"virus",
+"A bad app or file that gets into your phone to steal from you or watch you.",
+"Get apps only from the App Store or the Play Store."
+],
+"spam": [
+"Spam",
+"junk",
+"Messages, emails and calls you never asked for. Many are adverts, and some are tricks.",
+"Do not answer. Block the number."
+],
+"apk": [
+"APK file",
+"",
+"A file that puts an app on an Android phone without the Play Store.",
+"If someone sends you one, do not open it, even when it looks like a wedding card or a bill."
+],
+"vpn": [
+"VPN",
+"",
+"An app that sends your internet through another company. Others cannot see which pages you open, but that company can.",
+"Most people do not need one. Be careful with free ones."
+],
+"browser": [
+"Browser",
+"",
+"The app that opens websites. On an iPhone it is Safari. On most other phones it is Chrome.",
+"To open a website, tap the bar with the address and type its name."
+],
+"cookies": [
+"Cookies",
+"",
+"Small notes that a website keeps on your phone so that it knows you next time.",
+"When a page asks about them, you can say no. Most pages still work."
+],
+"cloud": [
+"Cloud",
+"iCloud, Google Drive",
+"Space on a company's computers where your photos and papers are kept through the internet.",
+"If your phone breaks or gets lost, what you kept there is still safe."
+],
+"backup": [
+"Backup",
+"back up",
+"A second copy of what is on your phone, kept in another place.",
+"Make one before you change phones. If the phone breaks, you can get your photos back."
+],
+"cache": [
+"Cache",
+"",
+"Small files that an app keeps so that it opens faster.",
+"You can clear them when the phone is full. Your photos and messages stay."
+],
+"esim": [
+"eSIM",
+"",
+"A SIM card that is already inside the phone. There is nothing to put in.",
+"You get it from your phone company. It takes the place of the small card."
+],
+"qr": [
+"QR code",
+"QR",
+"A square of small black and white dots. When your camera looks at it, a page or a payment opens.",
+"You scan one to pay. You never need to scan one to receive money."
+],
+"roaming": [
+"Roaming",
+"",
+"Using your phone in another country, through a phone company there.",
+"It can cost a lot. Ask your phone company for the price before you travel."
+],
+"hotspot": [
+"Hotspot",
+"personal hotspot, tethering",
+"Your phone shares its internet with another phone or a computer.",
+"It uses up your internet. Turn it off when you have finished."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"It joins your phone to things close by without a wire, such as earphones or a car.",
+"If something you do not know asks to join, say no."
+],
+"nfc": [
+"NFC",
+"tap to pay, contactless",
+"It lets your phone pay, or read a card, when the two are held close together.",
+"Never hold your bank card to your phone because a caller tells you to."
+],
+"imei": [
+"IMEI",
+"",
+"A long number that belongs to your phone alone, like the number plate of a car.",
+"Write it down from the box. The police and your phone company ask for it if the phone is stolen."
+],
+"reset": [
+"Factory reset",
+"reset, erase all",
+"It wipes everything off the phone, as if it were new. Your photos and messages are gone.",
+"Never do it because a caller says so. Save your photos first if you are giving the phone away."
+]
+}

@@ -13,6 +13,7 @@ import { ICONS, joined, text, wide } from '../public/js/draw.js';
 import { phrases, thai, particle } from '../public/js/phrases.js';
 import { HIDDEN, NAMED, RISKY, SCRIPTS, byName, clean, decide, loadIndex, rank, latin, normalise, setConcepts, urgent } from '../public/js/search.js';
 import { CUTS, QUICK, SHELVES, apart, named, wordsFor } from '../public/js/shortcuts.js';
+import { WORDS, wordIn } from '../public/js/words.js';
 import { first, owned, questions, table, unsafe } from './hit-rate.mjs';
 
 const pub = new URL('../public/', import.meta.url);
@@ -24,7 +25,7 @@ test('every language has every sentence, with the same blanks and the same phone
   for (const { code } of langs) {
     const own = json(`lang/${code}.json`);
     // The words of the listening packs differ by language: voice.test.mjs.
-    for (const key of Object.keys(en).filter((k) => !k.startsWith('_') && !k.startsWith('cuts.') && !k.startsWith('spoken.'))) {
+    for (const key of Object.keys(en).filter((k) => !k.startsWith('_') && !k.startsWith('cuts.') && !k.startsWith('words.') && !k.startsWith('spoken.'))) {
       assert.ok(own[key]?.trim(), `${code} has no ${key}`);
       assert.deepEqual(holes(own[key]), holes(en[key]), `${code} ${key} has different blanks`);
     }
@@ -55,7 +56,7 @@ test('every answer is in one subject, in the search, and has a picture', () => {
   for (const id of Object.keys(MORE)) assert.match(tile(id, '#fff'), /<path|<g/, id);
   for (const g of Object.keys(GROUPS)) { assert.ok(en[`group.${g}`], g); assert.match(tile(g), /<path/, g); }
   assert.match(tile('ask'), /<path/);
-  for (const id of Object.keys(TILES)) assert.ok(FIXES[id] || GROUPS[id] || id === 'ask' || id === 'cuts', id);
+  for (const id of Object.keys(TILES)) assert.ok(FIXES[id] || GROUPS[id] || ['ask', 'cuts', 'words'].includes(id), id);
 });
 
 test('an answer found by its name comes first in any script, and never hides a warning or a call for help', () => {
@@ -456,4 +457,39 @@ test('the pause button has a strip of its own beside the phone in every picture'
     assert.ok(r <= k && l <= k && r > 0.3 && l > 0.3);
   }
   assert.deepEqual(clear(0.5, 138, 700, 'right'), [0.5, 138]); // with room beside it, nothing moves
+});
+
+test('the pause button has a strip of its own beside the phone in every picture', async () => {
+  const { clear, LANE, EDGE } = await import('../public/js/player.js'), { W } = await import('../public/js/draw.js');
+  for (const w of [180, 240, 268, 301, 400, 700]) for (const k of [0.4, 0.66, 0.8, 1.45]) for (const x of [138, 168, 92]) {
+    const [r, rx] = clear(k, x, w, 'right'), [l, lx] = clear(k, x, w, 'left');
+    assert.ok((W + EDGE - rx) * r + w / 2 <= w - LANE + 0.01, `right ${w} ${k} ${x}`);
+    assert.ok((-EDGE - lx) * l + w / 2 >= LANE - 0.01, `left ${w} ${k} ${x}`);
+    assert.ok(r <= k && l <= k && r > 0.3 && l > 0.3);
+  }
+  assert.deepEqual(clear(0.5, 138, 700, 'right'), [0.5, 138]); // with room beside it, nothing moves
+});
+
+test('a language offers the hard words only with every one of them, each with a picture and a real answer beside it', () => {
+  for (const { code } of langs) {
+    const own = json(`lang/${code}.json`), file = existsSync(new URL(`lang/words/${code}.json`, pub));
+    assert.equal(!!own['words.title'] && !!own['words.count'], file, `${code}: words.title and lang/words/${code}.json come together`);
+    if (!file) continue;
+    const w = json(`lang/words/${code}.json`);
+    assert.deepEqual(holes(own['words.count']), ['{n}'], code); assert.deepEqual(holes(w.also), ['{names}'], code); assert.ok(w.ask?.trim(), code);
+    assert.deepEqual(Object.keys(w).sort(), ['also', 'ask', ...Object.keys(WORDS)].sort(), code);
+    for (const id of Object.keys(WORDS)) {
+      const [name, , what, act, ...rest] = w[id];
+      assert.ok(name?.trim() && what?.trim() && act?.trim() && !rest.length, `${code} ${id}`);
+      assert.equal(wordIn(name, w, normalise)?.first, true, `${code}: ${name} is not found by its own name`);
+    }
+  }
+  for (const [id, { tile: art, to }] of Object.entries(WORDS)) { assert.match(tile(id, true, art), /<path|<g/, id); assert.doesNotMatch(tile(id, true, art), /undefined|NaN/, id); assert.ok(!to || FIXES[to], id); }
+});
+
+test('a hard word is found by name, comes first only when they ask what it is, and leaves other questions alone', () => {
+  const at = (q, code = 'en') => { const got = wordIn(q, json(`lang/words/${code}.json`), normalise); return got && `${got.id}${got.first ? ' first' : ''}`; };
+  for (const [q, want] of [['MFA', 'mfa first'], ['what is 2fa', 'mfa first'], ['what does KYC mean?', 'kyc first'], ['two-factor authentication', 'mfa'], ['e-SIM', 'esim first'], ['turn on hotspot', 'hotspot'], ['someone wants my otp', 'otp']]) assert.equal(at(q)?.replace(q.startsWith('two') ? ' first' : '', ''), want, q);
+  assert.equal(at('ओटीपी क्या है', 'hi'), 'otp first'); assert.equal(at('ما هو التصيد', 'ar'), 'phishing first'); assert.equal(at('مفتاح المرور', 'ar'), 'passkey first');
+  for (const q of ['my phone is hot', 'the screen is black', 'send a photo', 'my hat blew away']) assert.equal(at(q), null, q);
 });

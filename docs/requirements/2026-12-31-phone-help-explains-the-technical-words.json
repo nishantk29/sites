@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help explains the technical words people meet, such as MFA, in plain sentences, and the search finds one by its name",
+  "source": "owner ask 2026-12-31",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

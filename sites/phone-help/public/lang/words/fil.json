@@ -1,0 +1,148 @@
+{
+"also": "Tinatawag ding {names}",
+"ask": "ano ang, ano yung, ano ibig sabihin, ibig sabihin, kahulugan",
+"mfa": [
+"MFA",
+"2FA, two-step verification",
+"Ikalawang pagsusuri kapag pumapasok ka sa account. Pagkatapos ng password, magta-type ka ng code o pipindutin mo ang Oo sa phone mo.",
+"I-on ito para sa email at bangko mo. Kahit nakaw ang password mo, hindi pa rin makakapasok ang magnanakaw."
+],
+"otp": [
+"OTP",
+"one-time code, verification code",
+"Numerong ipinapadala sa iyo na isang beses lang gumagana. Patunay ito na hawak mo ang phone mo.",
+"Huwag itong sabihin kahit kanino, kahit sabihin niyang taga-bangko siya."
+],
+"passkey": [
+"Passkey",
+"",
+"Paraan ng pagpasok gamit ang mukha, daliri o PIN ng phone mo. Walang password na kailangang tandaan.",
+"Pumayag ka rito sa sarili mong phone. Tumanggi sa phone na ginagamit din ng iba."
+],
+"authapp": [
+"Authenticator app",
+"",
+"App na nagpapakita ng bagong code bawat kalahating minuto. Ita-type mo ang code kapag pumapasok ka sa account.",
+"Huwag basahin ang code sa sinumang tumatawag sa iyo."
+],
+"captcha": [
+"CAPTCHA",
+"I'm not a robot",
+"Maliit na pagsubok, gaya ng pagpindot sa bawat litratong may bus. Patunay ito na tao ka at hindi makina.",
+"Mga litrato lang ang pindutin. Kung may ipinapakopya o hinihinging password, isara ang page."
+],
+"kyc": [
+"KYC",
+"",
+"Pagsusuri ng bangko para malaman kung sino ka. Hihingin nito ang ID mo.",
+"Gawin ito sa bangko o sa sariling app ng bangko. Panloloko ang mensaheng may link na nagsasabing expired na ang KYC mo."
+],
+"phishing": [
+"Phishing",
+"",
+"Pekeng mensahe na parang galing sa bangko, koreo o tindahan. Password o pera mo ang gusto nito.",
+"Huwag pindutin ang link. Tawagan ang numerong nakasulat sa bank card mo."
+],
+"malware": [
+"Malware",
+"virus",
+"Masamang app o file na pumapasok sa phone mo para magnakaw o magmanman.",
+"Kumuha ng app sa App Store o Play Store lang."
+],
+"spam": [
+"Spam",
+"",
+"Mga mensahe, email at tawag na hindi mo hiningi. Marami ang patalastas, at ang ilan ay panloloko.",
+"Huwag sumagot. I-block ang numero."
+],
+"apk": [
+"APK file",
+"",
+"File na naglalagay ng app sa Android phone nang hindi dumadaan sa Play Store.",
+"Kapag may nagpadala nito, huwag buksan, kahit mukhang imbitasyon sa kasal o bill."
+],
+"vpn": [
+"VPN",
+"",
+"App na pinadadaan ang internet mo sa ibang kompanya. Hindi makikita ng iba ang binubuksan mo, pero makikita ng kompanyang iyon.",
+"Hindi ito kailangan ng karamihan. Mag-ingat sa mga libre."
+],
+"browser": [
+"Browser",
+"",
+"App na nagbubukas ng mga website. Safari ito sa iPhone, at Chrome sa karamihan ng ibang phone.",
+"Para magbukas ng website, pindutin ang bar na may address at i-type ang pangalan nito."
+],
+"cookies": [
+"Cookies",
+"",
+"Maliliit na tala na itinatago ng website sa phone mo para makilala ka sa susunod.",
+"Kapag tinanong ka ng page, puwede kang tumanggi. Gagana pa rin ang karamihan ng page."
+],
+"cloud": [
+"Cloud",
+"iCloud, Google Drive",
+"Lugar sa mga computer ng isang kompanya kung saan nakatago ang mga litrato at papeles mo sa pamamagitan ng internet.",
+"Kung masira o mawala ang phone mo, ligtas pa rin ang mga itinago mo roon."
+],
+"backup": [
+"Backup",
+"",
+"Ikalawang kopya ng laman ng phone mo na nakatago sa ibang lugar.",
+"Gumawa nito bago magpalit ng phone. Kung masira ang phone, maibabalik mo ang mga litrato mo."
+],
+"cache": [
+"Cache",
+"",
+"Maliliit na file na itinatago ng app para mas mabilis itong bumukas.",
+"Puwede mo itong burahin kapag puno na ang phone. Hindi mawawala ang mga litrato at mensahe mo."
+],
+"esim": [
+"eSIM",
+"",
+"SIM na nasa loob na ng phone. Wala kang isasaksak.",
+"Nakukuha ito sa kompanya ng phone mo. Ito ang kapalit ng maliit na SIM card."
+],
+"qr": [
+"QR code",
+"",
+"Parisukat na may maliliit na itim at puting tuldok. Kapag tinutukan ng camera, may bubukas na page o bayaran.",
+"Ini-scan ito para magbayad. Hindi kailanman kailangang mag-scan para tumanggap ng pera."
+],
+"roaming": [
+"Roaming",
+"",
+"Paggamit ng phone mo sa ibang bansa, sa tulong ng kompanya ng phone doon.",
+"Puwedeng mahal ito. Itanong ang presyo sa kompanya ng phone mo bago umalis."
+],
+"hotspot": [
+"Hotspot",
+"",
+"Ibinabahagi ng phone mo ang internet nito sa ibang phone o computer.",
+"Nauubos nito ang internet mo. I-off kapag tapos ka na."
+],
+"bluetooth": [
+"Bluetooth",
+"",
+"Ikinakabit nito ang phone mo sa mga bagay na malapit nang walang kable, gaya ng earphones o kotse.",
+"Kung may hindi mo kilalang gustong kumabit, tumanggi."
+],
+"nfc": [
+"NFC",
+"tap to pay",
+"Dahil dito, makakabayad o makakabasa ng card ang phone mo kapag magkalapit ang dalawa.",
+"Huwag idikit ang bank card mo sa phone dahil lang sinabi ng tumatawag."
+],
+"imei": [
+"IMEI",
+"",
+"Mahabang numero na sa phone mo lang, parang plaka ng kotse.",
+"Isulat ito mula sa kahon. Hihingin ito ng pulis at ng kompanya ng phone kapag nanakaw ang phone."
+],
+"reset": [
+"Factory reset",
+"",
+"Binubura nito ang lahat ng laman ng phone, na parang bago. Mawawala ang mga litrato at mensahe mo.",
+"Huwag itong gawin dahil lang sinabi ng tumatawag. Kung ibibigay mo ang phone, i-save muna ang mga litrato mo."
+]
+}
