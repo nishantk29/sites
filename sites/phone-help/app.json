@@ -2,10 +2,7 @@
   "description": "Common phone problems, fixed in moving pictures, in the visitor's language.",
   "host": {
     "canonical": "phonehelp.hatethespurs.com",
-    "old": [
-      "phonehelpforall.com",
-      "www.phonehelpforall.com"
-    ]
+    "old": []
   },
   "credits": {
     "title": "Phone Help",
