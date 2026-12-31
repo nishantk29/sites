@@ -22,7 +22,6 @@ export function phrases(text, lang) {
     if (!out.length || !(hold || one || (TAIL.test(w) && !HEAD.test(w) && !OPEN.test(w)))) out.push(w); else out[out.length - 1] += w;
     hold = /^(?:[おご間手]|乗っ|-)$/.test(w) || OPEN.test(w) || /^\p{Nd}+$/u.test(w);
   }
-  if (out.length > 1 && [...out.at(-1)].length < 3) out.push(out.splice(-2).join('')); // nothing tiny left for the last line
   return out.join(GAP).replace(/(链|锁|公|安|方|运|运营|開得|看|用|進|进)\u200b(?=接|屏|交车|卓|块|营商|商|更快|得到|不到|不去)/gu, '$1').replace(/-(?=\p{L})/gu, '-\u2060'); // Wi-Fi stays in one piece
 }
 
@@ -44,14 +43,14 @@ export const burmese = (text) => closed(text.replaceAll(WJ, '').replace(/[\u1000
   const bits = run.replace(/[\u1000-\u102a\u103f](?!\u1037?\u103a|\u1039)/g, (c, i) => (i && run[i - 1] !== '\u1039' ? ' ' : '') + c).split(' '), groups = [[]]; // bits: syllables
   bits.forEach((b, i) => { groups.at(-1).push(b); if (i > 0 && i < bits.length - 2 && groups.at(-1).length > 1 && SMALL.test(groups.at(-1).join(''))) groups.push([]); });
   return groups.map((g) => (g.length < 8 ? g.join(WJ) : [g.slice(0, 2).join(WJ), ...g.slice(2, -3), g.slice(-3).join(WJ)].join(''))).join('');
-}).replace(/(\]\]|[\w)]) (?=(?:ကို|က|မှာ|ထဲ|နဲ့)(?:[ ။၊\u2060]|$))/g, '$1\u00a0').replace(/ (?=[\u1000-\u109f]{1,4}$)/, '\u00a0')).replace(STACK, '$1'); // nothing tiny left for the last line
+}).replace(/(\]\]|[\w)]) (?=(?:ကို|က|မှာ|ထဲ|နဲ့)(?:[ ။၊\u2060]|$))/g, '$1\u00a0')).replace(STACK, '$1');
 
 // Khmer has no spaces between words either. Browsers find most of them, but split these. A space here marks a place where a line may break.
 const KHMER = 'អេមីរ៉ាត|អារ៉ាប់រួម|នរណា|ជំហាន|ស៊ីម|នីមួយ|ព្រីភ្លើង|និយាយ|អាលែហ្ស៊ី|រំញ័រ|ប៊្លូធូស|កំណែ|ហតស្ប៉ត|កោង|បកប្រែ|មុខងារ|ឌូបៃ|អាប៊ូដាប៊ី|ការងារ|ឯកសារ|អនឡាញ|គេហទំព័រ|ទំព័រ|របៀប|ល្ងាច|ចម្លើយ|ខ្មែរ|ក្រុមហ៊ុន|ជជែក|កែលម្អ|កម្មវិធី|ធៀបការ|ឧក្រិដ្ឋកម្ម|ប៉ុស្តិ៍ប៉ូលិស|ពាក្យសម្ងាត់|ទូរសព្ទ|អត្តសញ្ញាណប័ណ្ណ|រុករក|មីក្រូហ្វូន|ប្រតិបត្តិការ|អ៊ីនធឺណិត|អាច យក|អាច បកប្រែ|មក រក|អូស រូប|គេ បិទ|ការងារ ងាយ|ខ្មែរ ងាយ|ល្ងាច ងាយ|មិន ហ៊ាន|សន្ទនា ពិត|អក្សរ ស លើ|អនឡាញ នេះ|ពាក្យ បណ្ដឹង|សម្រាប់ ឯកសារ|លេខ ទូរសព្ទ|អាច បង្កើត|ចង់ បើក|មនុស្ស ពិតៗ|ចែករំលែក|លើក ដំបូង|លើក ក្រោយ|តេស្ត|ស៊ីមកាត|បដិសេធ|ចំណុច|រ៉ូមីង|កំណត់ត្រា'
   .split('|').sort((a, b) => b.length - a.length), whole = (w) => w.replace(/([^\u17d2])(?=[\u1780-\u17b3])/g, `$1${WJ}`);
 const SPLIT = new RegExp(KHMER.map((w) => w.replaceAll(' ', '')).join('|'), 'g'), MENDED = Object.fromEntries(KHMER.map((w) => [w.replaceAll(' ', ''), `\u200b${w.split(' ').map(whole).join('\u200b')}\u200b`]));
 export const khmer = (text) => text.replace(SPLIT, (w) => MENDED[w]).replace(/\u200b(?=[\s"?។៖ៗ,\]\u200b])/g, '').replace(/([\s"[(])\u200b/g, '$1')
-  .replace(/([\u1780-\u17d2])\u200b?((?:ទេ|ពេក|ខ្ញុំ|វា|បាន|ណាស់|ហើយ|ថ្មី|គេ|អ្នក|មក|អស់|នេះ|នោះ|ឮ|ធំ|តូច|ទៀត|ផង|សិន)[?។]*)(?=["\s])/g, `$1${WJ}$2`); // nothing tiny left for the last line
+  .replace(/([\u1780-\u17d2])\u200b?((?:ទេ|ពេក|ខ្ញុំ|វា|បាន|ណាស់|ហើយ|ថ្មី|គេ|អ្នក|មក|អស់|នេះ|នោះ|ឮ|ធំ|តូច|ទៀត|ផង|សិន)[?។]*)(?=["\s])/g, `$1${WJ}$2`); // a little word such as "not", "too" or "it" belongs to the word before it, wherever it stands
 
 // Lao, the same: these are words that browsers split. "Not" stays with what it denies, and a little word that opens a phrase with what follows it.
 const LAO = 'ວິດີ ໂອ|ອີເມວ|ອິນເຕີ ເນັດ|ເອມິເຣດ|ອັບເດດ|ຕິດຕັ້ງ|ສະແກນ|ຫູຟັງ|ບັນຊີ|ຂໍ້ຄວາມ|ໂທລະສັບ|ບຣາວເຊີ|ກັອບປີ້|ແອັບ|ໂລໂກ້|ແພັກເກັດ|ພວກເຮົາ|ດາວໂຫລດ|ເວັບໄຊ|ລຳໂພງ|ໄດເປົ່າຜົມ|ອອນລາຍ|ເຄສ|ກະພິບ|ສະຕິກເກີ້|ລະຫັດຜ່ານ|ແປ້ນພິມ|ຮັອດສະປອດ|ໂຟນເດີ|ຍະຫວ່າງ|ໄດ້ຍິນ|ຫຼັກຖານ|ດູໄບ|ທຸລະກຳ|ສຸກສັນວັນເກີດ|ອະທິບາຍ|ຣີເຊັດ|ຄລິບໜີບເຈ້ຍ|ປະໂຫຍກ|ແບບຟອມ|ນ້ຳຕານ|ຫົວຜັກບົ່ວ|ຄວາມແຮງ|ໃບຮັບເງິນ|ແທັກຊີ|ທຳນຽມ|ເຂົ້າສານ|ແບ່ງປັນ|ບັນທຶກ|ສຳລັບ|ຕັ້ງຄ່າ|ຕັ້ງໃຈ|ຄວາມຊ່ວຍເຫຼືອ|ຊ່ວຍເຫຼືອ|ແປກໜ້າ|ຕົວອັກສອນ|ຕົວເລກ|ເບີໂທ|ຂັ້ນຕອນ|ຄຳຕອບ|ຄຳຖາມ|ໄວ້ໃຈ|ໜ້າຈໍ|ໂທເຂົ້າ|ປຸ່ມກົມ|ຍີ່ຫໍ້|ນຸ້ມໆ|ເອີ້ນ|ຄົນຂາຍຢາ|ໄວຣັສ|ສະແປມ|ຄລາວ|ໂຣມມິງ|ຟິດຊິງ|ບລູທູດ|ຮັອດສະປັອດ|ລະວັງ|ໜ້າເວັບ|ຫຸ່ນຍົນ|ໂປຣແກຣມ|ໃບບິນ|ຄຸກກີ້|ຮ້ານຄ້າ|ນາຍແປພາສາ|ໂອນເງິນ|ສະບາຍດີ|ວຽກບ້ານ|ຄຳເວົ້າ|ລິ້ງ|ຈັກຊັກເຄື່ອງ|ຕອບສະໜອງ|ກົງຈັກ|ເດັດຂາດ|ໝົດອາຍຸ|ທັງໝົດ|ວັນທີ|ແບັກອັບ|ຜິດປົກກະຕິ|ລົດເມ|ປັກໄຟ|ສາຍສາກ|ຫຍັງ|ເທື່ອໜຶ່ງ|ໜ້ອຍໜຶ່ງ|ເຊື່ອມຕໍ່|ອອກສຽງ|ຂົ່ມຂູ່|ມືຖື|ຂໍ້ມູນ|ລາຍນິ້ວມື|ນິ້ວມື|ຂີ້ເຫຍື້ອ|ສ້ອມແປງ|ເຄື່ອງໝາຍ|ດວງຕາເວັນ|ໂຮງໝໍ|ເງິນກູ້|ອາບູດາບີ|ດຽວນີ້|ສະຫຼາກຢາ|ຈົດໝາຍ|ທັງສອງ|ຢູ່ໃສ|ແນວໃດ|ຕາມທີ່|ພື້ນທີ່|ຈຳເປັນ|ບໍ່ເຫັນ|ບໍ່ເຂົ້າໃຈ|ບໍລິສັດ|ໄຟສາຍ|ໄຟລ໌|ເຈົ້າຂອງ|ປະຈຳຕົວ|ພັດສະດຸ|ສີ່ຫຼ່ຽມ|ສ່ວນຕົວ'
@@ -60,10 +59,10 @@ const CUT = new RegExp(LAO.map((w) => w.replaceAll(' ', '')).join('|'), 'g'), FI
 export const lao = (text) => text.replace(CUT, (w) => FIXED[w]).replace(/\u200b?(?=ໆ)/g, WJ)
   .replace(/(ບໍ່|ຢ່າ)\u200b?(?=[\u0e81-\u0edd])/g, `$1${WJ}`).replace(/([\s"]|^)(ໃຫ້|ຖ້າ|ແລ້ວ)\u200b?(?=[\u0e81-\u0edd])/g, `$1$2${WJ}`)
   .replace(/\u200b(?=[\s"?.:,!)\]\u200b\u2060]|$)/g, '').replace(/([\s"[(\u2060]|^)\u200b/g, '$1')
-  .replace(/([\u0e81-\u0ecd])\u200b?((?:ບໍ່|ຂ້ອຍ|ທ່ານ|ມັນ|ໄດ້|ແລ້ວ|ໃໝ່|ມາ|ໄປ|ໝົດ|ໃຫຍ່|ນ້ອຍ|ຫຼາຍ|ໂພດ|ດີ|ໄວ|ຢູ່|ນີ້|ນັ້ນ|ໄວ້|ຄືນ|ນຳ|ໃຜ|ແດ່|ໃດ|ອອກ|ຂຶ້ນ|ລົງ|ຄົນ|ກັນ|ແທ້)[?.!]*)(?=["\s]|$)/g, `$1${WJ}$2`); // nothing tiny left for the last line
+  .replace(/([\u0e81-\u0ecd])\u200b?((?:ບໍ່|ຂ້ອຍ|ທ່ານ|ມັນ|ໄດ້|ແລ້ວ|ໃໝ່|ມາ|ໄປ|ໝົດ|ໃຫຍ່|ນ້ອຍ|ຫຼາຍ|ໂພດ|ດີ|ໄວ|ຢູ່|ນີ້|ນັ້ນ|ໄວ້|ຄືນ|ນຳ|ໃຜ|ແດ່|ໃດ|ອອກ|ຂຶ້ນ|ລົງ|ຄົນ|ກັນ|ແທ້)[?.!]*)(?=["\s]|$)/g, `$1${WJ}$2`); // a little word such as "not", "too" or "it" belongs to the word before it, wherever it stands
 
-// Lines fill the width, in languages that put spaces between words. Only two things are held together: a number and what it counts,
-// and the last word with the one before it, so that it never stands alone. A name in [[ ]] is looked up as it stands.
+// Lines fill the width, in languages that put spaces between words, also when one short word is then left for the last line (owner ask
+// 2026-12-31). Only a number is held to what it counts. A name in [[ ]] is looked up as it stands.
 const UNTIED = /^(ml|ta|vi|zh|ja|th|my|km|lo|ko)/;
 export function flow(s, lang) {
   if (UNTIED.test(lang)) return s;
@@ -71,8 +70,7 @@ export function flow(s, lang) {
   for (let i = 1; i < w.length; i++) {
     const a = w[i - 1], b = w[i];
     name += (a.match(/\[\[/g) || []).length - (a.match(/\]\]/g) || []).length;
-    const tied = !name && !b.includes('[[') && !a.includes(']]') && a.length + b.length < 16 && (/^\p{Nd}+$/u.test(a) || (i > 2 && i === w.length - 1 && /^[\p{L}\p{M}]+[.!?।۔؟]?$/u.test(b)));
-    out += (tied ? '\u00a0' : ' ') + b;
+    out += (!name && !b.includes('[[') && a.length + b.length < 16 && /^\p{Nd}+$/u.test(a) ? '\u00a0' : ' ') + b;
   }
   return out;
 }

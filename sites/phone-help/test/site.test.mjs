@@ -305,13 +305,14 @@ test('everyday talk about the family does not bring up the ambulance page, and r
   setConcepts(json('data/concepts.json'), {});
 });
 
-test('lines fill the width: only a number and what it counts, and the last two words, are held together', async () => {
+test('lines fill the width: a sentence never stops early to keep its last words together, only a number stays with what it counts', async () => {
   const { flow } = await import('../public/js/phrases.js'), shown = (s, lang) => flow(s, lang).replaceAll('\u00a0', '_');
-  assert.equal(shown('An AI app is a helper. Go on.', 'en'), 'An AI app is a helper. Go_on.');
-  assert.equal(shown('Open the [[Photos]] app and tap the photo', 'en'), 'Open the [[Photos]] app and tap the_photo');
-  assert.equal(shown('Нажмите на кнопку, 90 дней назад.', 'ru'), 'Нажмите на кнопку, 90_дней_назад.');
-  assert.equal(shown('Tap [[Display and touch]] on it now', 'en'), 'Tap [[Display and touch]] on it_now'); // names are looked up as they stand
+  assert.equal(shown('An AI app is a helper. Go on.', 'en'), 'An AI app is a helper. Go on.');
+  assert.equal(shown('Open the [[Photos]] app and tap the photo', 'en'), 'Open the [[Photos]] app and tap the photo');
+  assert.equal(shown('Нажмите на кнопку, 90 дней назад.', 'ru'), 'Нажмите на кнопку, 90_дней назад.');
+  assert.equal(shown('Tap [[Display and touch]] on it now', 'en'), 'Tap [[Display and touch]] on it now'); // names are looked up as they stand
   assert.equal(shown('Bấm vào ô', 'vi'), 'Bấm vào ô');
+  for (const s of ['There is no password to remember.', 'Say no on a phone that other people use.', 'Open with my face or finger', 'Say or type the problem', 'The words are too small']) assert.equal(shown(s, 'en'), s);
   const css = readFileSync(new URL('site.css', pub), 'utf8');
   assert.doesNotMatch(css, /text-wrap:balance/, 'balanced lines stop long before the edge');
 });

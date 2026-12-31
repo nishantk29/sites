@@ -16,8 +16,8 @@
 "passkey": [
 "Passkey",
 "",
-"A way to sign in with your face, your finger or the PIN of your phone. There is no password to remember.",
-"Say yes to it on your own phone. Say no on a phone that other people use."
+"A way to sign in with your face, your finger or your phone's PIN. There is no password to remember.",
+"If your own phone offers you a passkey, say yes. On a phone that other people use, say no."
 ],
 "authapp": [
 "Authenticator app",
