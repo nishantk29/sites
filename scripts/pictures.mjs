@@ -128,9 +128,13 @@ async function main(args) {
         if (!now) { failed++; continue; }
         for (const type of typesFor(app)) {
           const id = `${app}:${type.name}`;
-          const after = await shoot(browser, now.base, type).catch((e) => { console.log(`::error title=Pictures::${id}: ${e.message.split('\n')[0]}`); failed++; return null; });
-          const before = was ? await shoot(browser, was.base, type).catch(() => null) : null;
-          const pair = await beside(sheet, before, after);
+          const take = async () => {
+            const after = await shoot(browser, now.base, type).catch((e) => { console.log(`::error title=Pictures::${id}: ${e.message.split('\n')[0]}`); failed++; return null; });
+            const before = was ? await shoot(browser, was.base, type).catch(() => null) : null;
+            return beside(sheet, before, after);
+          };
+          // A difference is taken twice: a page caught mid-movement on a slow machine is not a change.
+          const pair = (await take()) && (await take());
           if (!pair) continue;
           fs.writeFileSync(path.join(out, `${id.replace(/[/:]/g, '--')}.png`), pair);
           changed.push(id);
