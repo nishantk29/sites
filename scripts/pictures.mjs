@@ -35,7 +35,9 @@ async function shoot(browser, base, type) {
     await ctx.route((u) => u.hostname !== '127.0.0.1', (r) => r.abort());
     await ctx.route('**/*', async (route) => { // WebKit upgrades 127.0.0.1 to https under a site's policy
       if (route.request().resourceType() !== 'document') return route.fallback();
-      const res = await route.fetch(); const headers = res.headers();
+      const res = await route.fetch().catch(() => null);
+      if (!res) return route.abort(); // the local server has gone; the page load fails and is tried again
+      const headers = res.headers();
       if (headers['content-security-policy']) headers['content-security-policy'] = headers['content-security-policy'].replace(/;?\s*upgrade-insecure-requests/, '');
       return route.fulfill({ response: res, headers });
     });
@@ -123,14 +125,24 @@ async function main(args) {
   let failed = 0;
   try {
     for (const app of apps) {
-      const now = await serve(ROOT, app), was = await serve(released.dir, app);
+      const roots = { now: ROOT, was: released.dir }, up = {};
+      for (const side of ['now', 'was']) up[side] = await serve(roots[side], app);
+      // A local server now and then drops on a CI runner, so a picture that fails gets one more go with a new one.
+      const picture = async (side, type) => {
+        if (!up[side]) return null;
+        try { return await shoot(browser, up[side].base, type); } catch (e) {
+          console.log(`${app}:${type.name}: ${e.message.split('\n')[0]} (trying again)`);
+          up[side].stop(); up[side] = await serve(roots[side], app);
+          return up[side] ? shoot(browser, up[side].base, type) : null;
+        }
+      };
       try {
-        if (!now) { failed++; continue; }
+        if (!up.now) { failed++; continue; }
         for (const type of typesFor(app)) {
           const id = `${app}:${type.name}`;
           const take = async () => {
-            const after = await shoot(browser, now.base, type).catch((e) => { console.log(`::error title=Pictures::${id}: ${e.message.split('\n')[0]}`); failed++; return null; });
-            const before = was ? await shoot(browser, was.base, type).catch(() => null) : null;
+            const after = await picture('now', type).catch((e) => { console.log(`::error title=Pictures::${id}: ${e.message.split('\n')[0]}`); failed++; return null; });
+            const before = await picture('was', type).catch(() => null);
             return beside(sheet, before, after);
           };
           // A difference is taken twice: a page caught mid-movement on a slow machine is not a change.
@@ -139,7 +151,7 @@ async function main(args) {
           fs.writeFileSync(path.join(out, `${id.replace(/[/:]/g, '--')}.png`), pair);
           changed.push(id);
         }
-      } finally { now?.stop(); was?.stop(); }
+      } finally { up.now?.stop(); up.was?.stop(); }
     }
   } finally { await browser.close(); released.remove(); }
   fs.writeFileSync(path.join(out, 'changed.txt'), changed.map((c) => `${c}\n`).join(''));
