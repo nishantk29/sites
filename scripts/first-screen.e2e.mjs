@@ -63,6 +63,53 @@ for (const engine of (process.env.BROWSERS || 'chromium,webkit').split(',')) {
     await context.close();
     srv.close();
   }
+  // Phone Help in simple mode: Next under the first step, on the same small iPhone and on an ordinary one.
+  if (!asked.length || asked.includes('sites/phone-help')) {
+    const srv = await serve(path.join(ROOT, 'sites/phone-help/public'));
+    for (const [width, height] of [[375, 548], [390, 664]]) {
+      const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile' });
+      await context.addInitScript(() => localStorage.setItem('simple', '1'));
+      const page = await context.newPage();
+      await page.goto(`http://127.0.0.1:${srv.address().port}/#ring`);
+      await page.waitForSelector('.bar.moves .big', { state: 'attached', timeout: 10000 });
+      await page.evaluate(() => document.fonts.ready);
+      await page.waitForTimeout(600);
+      const bottom = await page.evaluate(() => Math.round([...document.querySelectorAll('.bar.moves .big')].find((e) => e.checkVisibility()).getBoundingClientRect().bottom));
+      const why = bottom > height + 1 ? `Next ends at ${bottom}px, the screen at ${height}px` : '';
+      console.log(`${why ? 'FAIL ' : 'ok   '} ${engine} sites/phone-help simple mode ${width}x${height}${why && ': ' + why}`);
+      if (why) failed++;
+      await context.close();
+    }
+    // The pause button never lies on a picture: every step of every answer, plain and in simple mode, and in a language read
+    // from the right. In simple mode the ring round the thing to press is whole as well.
+    for (const [simple, phone, lang] of [['0', 'iphone', 'en'], ['1', 'samsung', 'en'], ['0', 'google', 'ar']]) {
+      const context = await browser.newContext({ viewport: { width: 360, height: 640 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+      await context.addInitScript(([a, b]) => { localStorage.setItem('simple', a); localStorage.setItem('phone', b); }, [simple, phone]);
+      const page = await context.newPage(), broken = [];
+      page.on('pageerror', (e) => broken.push(e.message));
+      await page.goto(`http://127.0.0.1:${srv.address().port}/?lang=${lang}#ring`);
+      await page.waitForSelector('.trail .film', { state: 'attached', timeout: 10000 });
+      const { seen, hits } = await page.evaluate(async (easy) => {
+        const { FIXES } = await import('./js/fixes.js'), hits = [], wait = () => new Promise((r) => { setTimeout(r, 0); }); let seen = 0;
+        for (const id of [...Object.keys(FIXES), 'ask', 'told']) for (let i = 1; i < 20; i++) {
+          location.hash = id + (i > 1 ? `-${i}` : ''); await wait(); await wait();
+          if (i > Math.max(1, document.querySelectorAll('.trail li').length)) break;
+          const stage = document.querySelector('main .stage'), b = stage?.querySelector('.film'); if (!b || stage.hidden) continue;
+          await new Promise(requestAnimationFrame); seen++;
+          const q = b.getBoundingClientRect(), svg = stage.querySelector('svg'), v = svg.getBoundingClientRect(), loop = svg.querySelector('path[data-loop]'), o = loop?.getBoundingClientRect();
+          const under = (r) => Math.min(r.right, v.right, q.right) - Math.max(r.left, v.left, q.left) > 1 && Math.min(r.bottom, v.bottom, q.bottom) - Math.max(r.top, v.top, q.top) > 1;
+          if ([...svg.querySelectorAll('[data-phone] > path, [data-card] :is(path, rect, circle, text), [data-part] :is(path, rect, circle, text), [data-hold] :is(path, circle)')].some((e) => !e.closest('[data-hand], [opacity="0"], [opacity="0.00"]') && under(e.getBoundingClientRect()))) hits.push(`${id}-${i} covered`);
+          if (easy && +loop?.getAttribute('opacity') > 0 && (o.top < v.top - 6 || o.bottom > v.bottom + 6)) hits.push(`${id}-${i} press cut off`);
+        }
+        return { seen, hits };
+      }, simple === '1');
+      const why = broken.length ? broken[0] : seen < 300 ? `only ${seen} pictures seen` : hits.length ? `${hits.length} of ${seen} pictures: ${hits.slice(0, 5).join(', ')}` : '';
+      console.log(`${why ? 'FAIL ' : 'ok   '} ${engine} sites/phone-help pause button, ${phone}${simple === '1' ? ', simple mode' : ''}, ${lang}: ${why || `clear of all ${seen} pictures`}`);
+      if (why) failed++;
+      await context.close();
+    }
+    srv.close();
+  }
   await browser.close();
 }
 process.exit(failed ? 1 : 0);

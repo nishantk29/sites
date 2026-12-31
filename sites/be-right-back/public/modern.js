@@ -20,7 +20,7 @@ const card = (head, ...lines) => el('section', {}, el('h3', {}, head), ...lines.
 /* =================== 2014 Windows: the Start screen =================== */
 function startScreen() {
   // [app, colour, wide, what the tile is showing now, and what it flips to]
-  const tiles = [['wa', '#128c5e', true, 'Mum: 🌹 good morning sweetheart', 'Old classmates: 187 unread'], ['mail', '#c0392b', true, 'HR: your first payslip', 'Sam: are we still on for Friday?'],
+  const tiles = [['globe', '#2b6cb0', false, 'Chrome', '31 tabs'], ['wa', '#128c5e', true, 'Mum: 🌹 good morning sweetheart', 'Old classmates: 187 unread'], ['mail', '#c0392b', true, 'HR: your first payslip', 'Sam: are we still on for Friday?'],
     ['folder', '#6b3fa0', false, 'Office party', '214 new'], ['stream', '#1e7d46', false, 'Happy', 'on repeat, again'], ['tube', '#b31217', false, 'Gangnam Style', '2 billion views'],
     ['camera', '#0b6fb8', false, 'Selfie', 'no, another one'], ['duck', '#0f7c8a', false, 'Best: 3', 'so close'], ['grid', '#b4690e', false, 'Best: 512', 'just one more'], ['vine', '#00875f', false, 'Loop', 'and loop'], ['help', '#4a4f5c', false, 'About', '2014']];
   const grid = el('div', { className: 'tiles' }, ...tiles.filter(([id]) => app(id)).map(([id, colour, wide, now, next]) => {
@@ -97,7 +97,7 @@ const ROCKET = svg('<circle cx="16" cy="16" r="15" fill="#8a909c"/><path d="M16 
 
 COMPUTERS[2014] = {
   ...COMPUTERS[2014],
-  win: { desktop() { startScreen(); trayButton('Start screen', '▦', () => $('#start').click()); later(() => { $('#startmenu').hidden = false; $('#start').setAttribute('aria-expanded', 'true'); }, 1200); } },
+  win: { desktop() { startScreen(); trayButton('Start screen', '▦', () => $('#start').click()); $('#startmenu').hidden = false; $('#start').setAttribute('aria-expanded', 'true'); } },
   mac: { desktop() { dockFirst('Launchpad', ROCKET, launchpad); barButton('Today and notifications', '☰', today14); if (!phone()) later(today14, 1500); } },
 };
 COMPUTERS[2019] = {

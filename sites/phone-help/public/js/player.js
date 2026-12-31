@@ -20,6 +20,15 @@ function moment(keys, t) {
   return x.map((q, i) => mix(q, y[i], v));
 }
 
+// The pause button has a strip of its own beside the phone, on the right, or on the left in a language read from the right. The
+// phone moves over, and is drawn a little smaller only where that is not enough. EDGE: the phone's own buttons stand out this far.
+export const LANE = 58, EDGE = 21;
+export function clear(k, x, w, lane) { // k: the scale. x: the middle of the view, both before the button is thought of
+  if (!lane) return [k, x];
+  const room = w - LANE, s = Math.min(k, room / (W + 2 * EDGE)), half = w / s / 2;
+  return [s, lane === 'left' ? Math.min(x, half - LANE / s - EDGE) : Math.max(x, W + EDGE - room / s + half)];
+}
+
 // step: from fixes.js. look: the fix (whose hand it is). ctx: { os, rtl, uiRtl, say, sample }.
 export function scene(stage, step, look, ctx) {
   const name = step.on[0], args = step.on[1].show ? show(step.on[1].show, ctx.os) : step.on[1];
@@ -34,7 +43,8 @@ export function scene(stage, step, look, ctx) {
   const $ = (q) => svg.querySelector(`[data-${q}]`), set = (q, a, v) => { const e = typeof q === 'string' ? $(q) : q; if (e) e.setAttribute(a, v); };
   const place = (x, y, r = -24, press = 0, flip = 1) => set('hand', 'transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r}) scale(${(flip * (1 - press * 0.05)).toFixed(3)} ${(1 - press * 0.05).toFixed(3)})`);
   // ring(target, t): drawn as the hand comes, there while it presses, gone before the screen changes. t counts from the press.
-  const ring = (at, t) => { const v = seg(t, -800, -150); const e = svg.querySelector('path[data-loop]'); e.setAttribute('d', loop(at.ring || [at.x, at.y, 40, 40])); e.setAttribute('stroke-dashoffset', (100 * (1 - v)).toFixed(1)); e.setAttribute('opacity', v > 0 ? (1 - seg(t, 330, 480)).toFixed(2) : 0); };
+  let aim = null; // where the finger presses, up or down, in the picture at rest
+  const ring = (at, t) => { aim = at; const v = seg(t, -800, -150); const e = svg.querySelector('path[data-loop]'); e.setAttribute('d', loop(at.ring || [at.x, at.y, 40, 40])); e.setAttribute('stroke-dashoffset', (100 * (1 - v)).toFixed(1)); e.setAttribute('opacity', v > 0 ? (1 - seg(t, 330, 480)).toFixed(2) : 0); };
   const field = (v) => { stage.style.setProperty('--dim', (1 - v).toFixed(2)); };
   const inFrom = (t, x, y, a = 500, b = 1250) => { const v = seg(t, a, b, ease); return [mix(x + 300, x, v), mix(y + 420, y, v)]; };
   const outTo = (t, x, y, a, b) => { const v = seg(t, a, b, both); return [mix(x, x + 300, v), mix(y, y + 440, v)]; };
@@ -157,12 +167,15 @@ export function scene(stage, step, look, ctx) {
   });
   const act = acts[step.do](); if (step.y) act.y = step.y;
 
+  let press; act.frame(act.pose); press = aim?.y; // a frame may fit the view itself
   function fit() {
-    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
-    const k = Math.min(w / 336, h / (step.tall || 330), 1.45), vw = w / k, vh = h / k;
+    // In simple mode the button has words and a strip under the picture: the drawing keeps its size and shows less, round the press.
+    const w = stage.clientWidth, full = stage.clientHeight, h = svg.getBoundingClientRect().height, strip = full - h > 1; if (!w || !h) return;
+    const k0 = Math.min(w / 336, (press === undefined ? h : full) / (step.tall || 330), 1.45), [k, x] = clear(k0, 138 + (act.x || 0) * (w / k0 < 460 ? 1 : 0.4), w, !strip && ctx.lane), vw = w / k, vh = h / k;
     const top = flat ? act.y - vh / 2 : Math.max(-34, act.y - vh / 2), low = flat ? top : Math.min(top, H + (act.low || 60) - vh);
-    const y = vh > H + 40 && !act.low ? (H - vh) / 2 : flat || low > 40 ? low : low > 6 ? 40 : -34; // the top of the phone is shown whole or not at all, never cut through its camera
-    svg.setAttribute('viewBox', `${(138 + (act.x || 0) * (vw < 460 ? 1 : 0.4) - vw / 2).toFixed(1)} ${y.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
+    let y = vh > H + 40 && !act.low ? (H - vh) / 2 : flat || low > 40 ? low : low > 6 ? 40 : -34; // the top of the phone is shown whole or not at all, never cut through its camera
+    if (strip && press !== undefined) { const m = Math.min(66, vh * 0.36); y = Math.max(press + m - vh, Math.min(press - m, y)); }
+    svg.setAttribute('viewBox', `${(x - vw / 2).toFixed(1)} ${y.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}`);
   }
   fit();
   return { ...act, fit };

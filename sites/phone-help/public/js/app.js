@@ -8,6 +8,7 @@ import { SCAM, NETS, WITHOUT } from './local.js';
 import { globe } from './globe.js';
 import { CUTS, QUICK, SHELVES, SWITCH, apart, cutsFor, named, wordsFor } from './shortcuts.js';
 import { flow, phrases, thai, burmese, closed, khmer, lao, particle } from './phrases.js';
+import { quiet, speaking } from './speak.js';
 
 const main = document.getElementById('main'), root = document.documentElement;
 const base = new URL('..', import.meta.url);
@@ -22,7 +23,9 @@ const ending = (s) => s.replace(/-(?=[\u0561-\u0587])/g, '-\u2060'); // Armenian
 const HYPHEN = /\[\[.+?\]\]|(?:^|[^\p{L}\p{M}])\p{L}{1,2}-(?=\p{L})|\p{L}\p{M}*-(?=\p{L}\p{M}*(?:\p{L}\p{M}*)?(?![\p{L}\p{M}]))/gu;
 const esc = (s) => { const out = flow(String(s).replace(HYPHEN, (m) => (m.startsWith('[[') ? m : `${m}\u2060`)), lang).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]); return SHORT[lang] ? short(short(out)) : lang === 'zu' ? whole(out) : lang === 'hy' ? ending(out) : out; };
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private window: the choice lasts for this visit */ } } };
-const still = matchMedia('(prefers-reduced-motion: reduce)');
+// Pictures rest on the frame that shows the tap: for reduced motion, and in simple mode until they are asked to play.
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), simple = () => root.hasAttribute('data-simple');
+const still = { get matches() { return calm.matches || simple(); } };
 const ico = (n, s = 28) => icon(n, 0, 0, s).replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 const line = (d, cls = '', s = 28) => `<svg class="${cls}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const NEXT = line('<path d="M4 12h15M13 5.500l6.5 6.5-6.5 6.5"/>', 'arrow'), PREV = line('<path d="M20 12H5M11 5.500L4.5 12l6.5 6.5"/>', 'arrow');
@@ -82,9 +85,9 @@ function mend() {
 }
 // [[Word]] becomes the word as printed on that phone, with its small picture. A name no maker's page confirmed (unsure) has the English one beside it.
 const NAME = /\[\[(.+?)\]\](을\(를\)|은\(는\)|이\(가\)|\(이\)라고|\(으\)로)?/g; // in Korean, with the particle after it
-// The picture stays on the line of the first word.
+// The picture stays on the line of the first word. A web address goes to the next line after a slash, not inside a word.
 const withIcon = (name, html) => (name ? html.replace(/^[^ \u200b]*/, (first) => `<span class="keep">${ico(name)}${first}</span>`) : html);
-const rich = (s, g) => head(s).replace(NAME, (_, w, both) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length * (/[가-힣]/.test(v) ? 1.6 : 1) + (WORD_ICONS[raw] ? 2 : 0) > 16 ? 'long' : ''}"><bdi${/\p{L}/u.test(v) ? '' : ' dir="ltr"'}>${withIcon(WORD_ICONS[raw], /[\u3040-\u9fff]/.test(v) ? phrases(esc(v), lang) : kept(esc(v)))}</bdi></b>${g.doubt(raw) ? ` <span class="en" lang="en"><bdi>(${w})</bdi></span>` : ''}${particle(v, both)}`; });
+const rich = (s, g) => head(s).replace(NAME, (_, w, both) => { const raw = w.replace(/&amp;/g, '&'), v = g.say(raw); return `<b class="${v.length * (/[가-힣]/.test(v) ? 1.6 : 1) + (WORD_ICONS[raw] ? 2 : 0) > 16 ? 'long' : ''}"><bdi${/\p{L}/u.test(v) ? '' : ' dir="ltr"'}>${withIcon(WORD_ICONS[raw], /[\u3040-\u9fff]/.test(v) ? phrases(esc(v), lang) : /^\S+\.\S+\/\S+$/.test(v) ? esc(v).replace(/\//g, '/<wbr>') : kept(esc(v)))}</bdi></b>${g.doubt(raw) ? ` <span class="en" lang="en"><bdi>(${w})</bdi></span>` : ''}${particle(v, both)}`; });
 const spoken = (s, g) => s.replaceAll('\u2060', '').replace(NAME, (_, w, both) => g.say(w) + (g.doubt(w) ? ` (${w})` : '') + particle(g.say(w), both));
 
 // --- Reading aloud ------------------------------------------------------------------------------------------------------------
@@ -172,7 +175,7 @@ function cut(id) {
   const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
   main.querySelector('[data-back]').addEventListener('click', () => { if (visited.length > 1) history.back(); else location.replace('#shortcuts'); });
   main.querySelector('.hear').addEventListener('click', (e) => hear(e.currentTarget, [name, how, note].filter(Boolean).map((s) => spoken(s, g)).join('. ').replace(/([.?!।])\. /g, '$1 ')));
-  import('./moves.js').then(({ run }) => { if (!stage.isConnected) return; film = run(stage, CUTS[id][kind], cutLook(id), g, { still: still.matches, onstate: face }); b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); face(film.running ? 'playing' : 'rest'); }).catch(() => {});
+  import('./moves.js').then(({ run }) => { if (!stage.isConnected) return; film = run(stage, CUTS[id][kind], cutLook(id), g, { still: still.matches, onstate: face }); b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); stage.classList.add('plays'); film.fit(); face(film.running ? 'playing' : 'rest'); }).catch(() => {});
 }
 
 // --- Pages -----------------------------------------------------------------------------------------------------------------------
@@ -183,13 +186,12 @@ let regions = {};
 const region = (c, l = lang) => { const own = c in COUNTRIES && (l === lang ? words[`place.${c}`] : english[`place.${c}`]); if (own) return own; try { return (regions[l] ||= new Intl.DisplayNames([l, 'en'], { type: 'region', style: 'short' })).of(c.toUpperCase()); } catch { return c.toUpperCase(); } };
 const placeName = () => `${L().name}${country ? ` · ${region(country)}` : ''}`;
 function home() {
-  const can = window.SpeechRecognition || window.webkitSpeechRecognition;
-  main.innerHTML = `<div class="top"><div class="wrap"><button class="place" type="button" data-go="place">${GLOBE}<span>${esc(placeName())}</span></button>
+  main.innerHTML = `<div class="top"><div class="wrap"><div class="ways"><button class="place" type="button" data-go="place">${GLOBE}<span>${esc(placeName())}</span></button><button class="simple" type="button" data-simple-switch aria-pressed="${simple()}"><span class="track" aria-hidden="true"></span><span>${esc(t('simple.mode'))}</span></button></div>
     <h1>${head(t('search.label'))}</h1>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
       <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" hidden>${esc(t('search.go'))}</button></form>
-      <p class="quiet">${prose(t('search.note'))}${t('privacy.title').length > 14 ? ' ' : '&nbsp;'}<a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p></div>
-    ${innerWidth < 740 ? '' : '<div class="stage hero"></div>'}</div></div><div id="found" aria-live="polite">${walls()}</div>${lang === 'en' ? '' : `<div class="after">${translated('wrap')}</div>`}`;
+      <p class="quiet">${prose(t('search.note'))}${t('privacy.title').length > 14 ? ' ' : '&nbsp;'}<a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p>${innerWidth < 740 ? '' : '<div class="over"><div class="spoken" role="status"></div></div>'}</div>
+    ${innerWidth < 740 ? '' : '<div class="stage hero"></div>'}</div></div>${innerWidth < 740 ? '<div class="over"><div class="spoken" role="status"></div></div>' : ''}<div id="found" aria-live="polite">${walls()}</div>${lang === 'en' ? '' : `<div class="after">${translated('wrap')}</div>`}`;
   // The words on this phone are too small, and a finger makes them big: what the whole site is for, in one picture.
   // On a phone the first problems are worth more than the picture.
   const hero = main.querySelector('.hero');
@@ -200,13 +202,7 @@ function home() {
   q.addEventListener('input', () => { vis(); clearTimeout(timer); timer = setTimeout(() => answer(q.value, false), 350); });
   clear.addEventListener('click', () => { q.value = ''; vis(); answer('', false); q.focus(); });
   form.addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(timer); q.blur(); answer(q.value, true); });
-  mic.addEventListener('click', () => {
-    if (!can) { say(mic, t('search.novoice')); q.focus(); return; }
-    const r = new can(); r.lang = L().voice; r.interimResults = true; mic.classList.add('on'); say(mic, t('search.listening'));
-    r.onresult = (e) => { q.value = [...e.results].map((x) => x[0].transcript).join(' '); if (e.results[e.results.length - 1].isFinal) { vis(); main.querySelector('.told')?.remove(); answer(q.value, true); } };
-    r.onerror = () => { say(mic, t('search.novoice')); }; r.onend = () => mic.classList.remove('on');
-    try { r.start(); } catch { mic.classList.remove('on'); }
-  });
+  quiet(); speaking({ mic, q, lang, voice: L().voice, t, panel: main.querySelector('.spoken'), done: (text) => { q.value = text; vis(); answer(text, true); } });
   loadSearch().catch(() => { /* offline: tried again when they ask */ });
 }
 // Latin letters first, then the writing of the visitor's language or of the question, each fetched once. A language marked "own" in
@@ -359,11 +355,11 @@ function fix(id, n) {
   if (n > 1) { const land = () => main.contains(box) && rows[n - 1].scrollIntoView(); land(); document.fonts.ready.then(() => requestAnimationFrame(land)); }
 }
 function roll(stage, step, look, g, end = false) {
-  const b = document.createElement('button'); b.type = 'button'; b.className = `film act${g.rtl ? ' left' : ''}`;
+  const b = document.createElement('button'); b.type = 'button'; b.className = `film act${g.rtl ? ' left' : ''}`; stage.classList.toggle('plays', !end); b.classList.toggle('below', !!step.on[1].below); // below: the top corner of this picture is taken
   const face = (s) => { b.innerHTML = s === 'playing' ? PAUSE : AGAIN; b.setAttribute('aria-label', t(s === 'playing' ? 'step.pause' : 'step.again')); };
-  film = play(stage, step, look, g, { still: still.matches || end, onstate: face });
+  film = play(stage, step, look, end ? g : { ...g, lane: g.rtl ? 'left' : 'right' }, { still: still.matches || end, onstate: face });
   if (end) { film.seek(film.dur); return; }
-  b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); face(film.running ? 'playing' : 'rest');
+  b.addEventListener('click', () => (film.running ? film.pause() : film.start(true))); stage.append(b); stage.classList.add('plays'); film.fit(); face(film.running ? 'playing' : 'rest');
 }
 const callBtn = (n, cls = '') => `<a class="big ${cls}" href="tel:${encodeURIComponent(n.replace(/[ -]/g, ''))}">${ico('phone', 30)}<bdi>${esc(t('scam.call', { number: n }))}</bdi></a>`;
 const here = () => (COUNTRIES[country] ? [country] : []);
@@ -464,8 +460,20 @@ function show() {
   const named = FIXES[id] ? t(`${id}.name`) : h && main.querySelector('h1')?.textContent; document.title = named && !main.querySelector('.find') ? `${named} | Phone Help` : 'Phone Help';
   if (same) return;
   if (!first && !(FIXES[id] && n > 1)) scrollTo(0, 0); if (!first) main.focus({ preventScroll: true }); first = false;
-  if (id === 'subjects') document.getElementById(id).scrollIntoView();
+  if (id === 'subjects') { main.querySelector('.set').classList.add('all'); document.getElementById(id).scrollIntoView(); } // simple mode holds them back until asked
 }
+// --- Simple mode ------------------------------------------------------------------------------------------------------------------
+// Off until someone turns it on, and one tap either way: on the front page, and in Settings from anywhere.
+document.querySelector('.nk-prefs__list')?.insertAdjacentHTML('beforeend', `<div><button type="button" class="nk-settings__choice" data-simple-switch aria-pressed="${simple()}"><span class="nk-simple-label">Simple mode</span></button></div>`);
+document.addEventListener('click', (e) => {
+  const b = e.target.closest?.('[data-simple-switch]'); if (!b) return;
+  const on = !simple(), onPage = main.contains(b);
+  root.toggleAttribute('data-simple', on); store.set('simple', on ? '1' : '0');
+  document.querySelectorAll('[data-simple-switch]').forEach((x) => x.setAttribute('aria-pressed', on));
+  doing = null; first = true; show(); // drawn again where it stands, with the pictures moving or at rest
+  if (onPage) main.querySelector('[data-simple-switch]')?.focus({ preventScroll: true });
+});
+
 // Six questions are enough to read at once. The others open below them, and the first of those is read next.
 main.addEventListener('click', (e) => { const b = e.target.closest('[data-rest]'); if (!b) return; const set = b.closest('.set'); set.classList.add('all'); set.querySelectorAll('.row')[6]?.focus({ preventScroll: true }); });
 document.addEventListener('click', (e) => { const b = e.target.closest?.('[data-country][data-then]'); if (!b) return; country = b.dataset.country; store.set('country', country); store.set('zone', zone); doing = null; if (location.hash === `#${b.dataset.then}`) show(); else location.hash = b.dataset.then; });
@@ -495,7 +503,7 @@ const shaped = (w, code) => (SHAPE[code] ? JSON.parse(SHAPE[code](JSON.stringify
 
 // The shared bar, its Settings screen and the footer are written in English: their words follow the page.
 const SHARED = { '.skip': 'nav.skip', '.nk-nav-btn__word': 'nav.menu', '.nk-nav__home span': 'nav.home', '.nk-nav .nk-feedback span': 'nav.feedback', '.nk-foot .nk-feedback': 'nav.feedback', '.nk-nav a[href="#about"] span': 'help.title', '.nk-nav a[href="#privacy"] span': 'privacy.title',
-  '.nk-nav .nk-family-link__label': 'nav.sites', '.nk-foot__credit-link:not(.nk-feedback)': 'nav.credits', '.nk-settings__row span': 'nav.settings', '.nk-prefs__bar strong': 'nav.settings', '.nk-prefs__back': 'step.back',
+  '.nk-nav .nk-family-link__label': 'nav.sites', '.nk-foot__credit-link:not(.nk-feedback)': 'nav.credits', '.nk-settings__row span': 'nav.settings', '.nk-prefs__bar strong': 'nav.settings', '.nk-prefs__back': 'step.back', '.nk-simple-label': 'simple.mode',
   '[data-theme-choice=auto] span': 'prefs.auto', '[data-theme-choice=light] span': 'prefs.light', '[data-theme-choice=dark] span': 'prefs.dark',
   '[data-text-choice=standard] span': 'prefs.standard', '[data-text-choice=large] span': 'prefs.large', '[data-text-choice=largest] span': 'prefs.largest' };
 function shared() {
