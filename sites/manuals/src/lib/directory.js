@@ -6,6 +6,9 @@
 // (brand_stats, type_stats; db/stats.sql). The result is kept in the Worker for a few minutes.
 
 const TYPE_TO_GROUP = {
+  Vehicle: 'cars',
+  'Power Tool': 'tools',
+  'Lawn Mower': 'tools',
   'Phones and tablets': 'phones',
   'Health, fitness and watches': 'phones',
   'Computers and printers': 'computers',

@@ -1,6 +1,63 @@
 // Tech brands that go in first, in priority order (the owner keeps tech and furniture on the site; furniture brands are at the end of the list (the Internet Archive's manuals only; makers' own sites stay front-page links), and other fields are sent elsewhere: src/lib/elsewhere.js). An archive item is kept only when its title names one of these, which is
 // also what keeps scrapes and junk out. "Name|Other spelling" lists other ways titles write the brand.
 const LIST = `
+Toyota
+Honda
+Ford
+Chevrolet|Chevy
+Nissan
+BMW
+Mercedes-Benz|Mercedes
+Volkswagen|VW
+Hyundai
+Kia
+Mazda
+Subaru
+Jeep
+Dodge
+Chrysler
+Volvo
+Audi
+Lexus
+Acura
+Tesla
+Suzuki
+Kawasaki
+Harley-Davidson|Harley Davidson
+Buick
+Cadillac
+GMC
+Pontiac
+Mitsubishi
+Land Rover
+Porsche
+Fiat
+Peugeot
+Renault
+Infiniti
+Lincoln
+Mercury
+Oldsmobile
+Ducati
+Triumph
+DeWalt
+Makita
+Milwaukee
+Ryobi
+Craftsman
+Husqvarna
+Stihl
+Toro
+John Deere
+Troy-Bilt
+Skil
+Porter-Cable
+Ridgid
+Poulan
+Briggs & Stratton
+Kubota
+Snapper
+Cub Cadet
 Samsung
 LG|LG Electronics
 Sony|Sony Corporation

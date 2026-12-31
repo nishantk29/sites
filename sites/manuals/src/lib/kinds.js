@@ -26,6 +26,10 @@ export const KINDS = [
   ['kitchen-appliances', 'Other kitchen and laundry appliances', 'kitchen', 'Look for a rating plate with a model number on the back or inside the door.'],
   ['air-conditioners', 'Air conditioners and heating', 'cleaning', 'On the rating plate on the side or back of the unit.'],
   ['vacuums', 'Vacuums and floor care', 'cleaning', 'On the underside, or behind the dust bin.'],
+  ['cars', 'Cars and trucks', 'cars', 'In the driver\'s door jamb, on the dashboard by the windscreen (the VIN), or on the registration. Manuals are by make, model and year.'],
+  ['motorcycles', 'Motorcycles and scooters', 'cars', 'On the frame near the steering head, or on the registration. Manuals are by make, model and year.'],
+  ['power-tools', 'Power tools', 'tools', 'On the rating plate on the housing, often near the handle or under the battery.'],
+  ['lawn-garden', 'Lawn and garden machines', 'tools', 'On the rating plate on the frame, or in the owner\'s manual\'s first page.'],
   ['furniture', 'Furniture', 'furniture', 'On the label on the back or the underside, or on the instruction sheet.'],
 ];
 
