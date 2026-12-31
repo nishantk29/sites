@@ -24,5 +24,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   rmSync(`${out}/s`, { recursive: true, force: true });
   mkdirSync(`${out}/s`, { recursive: true });
   for (const [s, rows] of shards) writeFileSync(`${out}/s/${s}.json`, JSON.stringify(rows));
-  console.log(`${shards.size} files`);
+  // The same rows again by brand and kind, for plain-word searches ("lg washer").
+  rmSync(`${out}/b`, { recursive: true, force: true });
+  const byBK = new Map();
+  const kinds = new Map(readFileSync(list, 'utf8').split('\n').filter(Boolean).map((l) => { const c = l.split('\t'); return [`${c[4]}|${c[9]}`, c[10] || 'other']; }));
+  for (const rows of shards.values()) for (const r of rows) { const k = `${r[1]}/${kinds.get(`${r[0]}|${r[6]}`)}`; if (!byBK.has(k)) byBK.set(k, []); byBK.get(k).push(r); }
+  for (const [k, rows] of byBK) { mkdirSync(`${out}/b/${k.split('/')[0]}`, { recursive: true }); writeFileSync(`${out}/b/${k}.json`, JSON.stringify(rows)); }
+  console.log(`${shards.size} model files, ${byBK.size} brand and kind files`);
 }

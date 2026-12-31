@@ -36,3 +36,31 @@ test('a title is rebuilt from brand, model and kind', async () => {
   const [r] = await findInFiles(load, 'wm3400cw');
   assert.match(r.title, /^LG WM3400CW /);
 });
+
+import { findByWords, findTypo, withinOne } from '../src/lib/files.js';
+
+test('one edit away', () => {
+  assert.ok(withinOne('wm3400', 'wm3400'));
+  assert.ok(withinOne('wm3400', 'wm3040'), 'swap');
+  assert.ok(withinOne('wm3400', 'wm3410'), 'one letter');
+  assert.ok(withinOne('wm3400', 'wm340'), 'one fewer');
+  assert.ok(withinOne('wm340', 'wm3400'), 'one more');
+  assert.ok(!withinOne('wm3400', 'wm3999'));
+});
+
+test('a model number with one wrong letter still finds it', async () => {
+  assert.equal((await findInFiles(load, 'wm3x00cw')).length, 0);
+  const { rows } = await findTypo(load, 'wm3x00cw');
+  assert.ok(rows.some((r) => r.model === 'WM3400CW'));
+  const swapped = await findTypo(load, 'mw3400cw');
+  assert.ok(swapped.rows.some((r) => r.model === 'WM3400CW'), 'first two letters swapped');
+});
+
+test('plain words: a brand and a kind of device', async () => {
+  const byKind = new Map([['lg/laundry', [R[0], R[1]].map((c) => [c[4], c[2], c[1], c[3], 'user-manual', c[8], c[9]])]]);
+  const loadBK = async (b, k) => byKind.get(`${b}/${k}`) ?? [];
+  const rows = await findByWords(loadBK, 'lg washer 2018');
+  assert.deepEqual(rows.map((r) => r.model), ['WM3400CW', 'WM3500CW']);
+  assert.deepEqual(await findByWords(loadBK, 'washer'), [], 'no brand, no plain-word search');
+  assert.deepEqual(await findByWords(loadBK, 'sony washer'), []);
+});
