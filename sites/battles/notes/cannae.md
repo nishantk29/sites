@@ -11,6 +11,10 @@ Choices made on purpose:
   Polybius 15.14. The riders under Scipio's line are the few who got away with Varro; nobody says how Scipio left the field.
 - The floor from above shows Rome red, the Spaniards and Gauls purple and the Africans teal, plainer than their clothes, so the shape is read at once.
   The light troops are left out of it, and the ends of the lines are drawn a little apart (`tidy`), because both hid the trap from first-time readers.
+  The horsemen are left out until they come back at 55: before that no line speaks of them there, and readers took them for a puzzle.
+- The river is two lines, the charge and the riding off. The charge ends before anyone gets down: men on foot under a line about horsemen
+  confused readers. The fight on foot is told in Dig deeper. Hannibal's riders wear teal tunics in the story, so the sides are plain.
+- The joke is seen from in front, facing south, with both faces. The sky's sheet joins itself there, so its noise is eased across the join (`joined`).
 
 ## The pictures (third version, 26 December 2026)
 

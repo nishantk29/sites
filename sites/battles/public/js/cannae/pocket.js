@@ -44,7 +44,7 @@ export function* plain(view) {
   }
   // A stone goes when the man standing on it does.
   const lost = new Map(), lostKey = (x, z) => Math.round(x / 1.6) * 4096 + Math.round(z / 1.6);
-  for (const unit of army) for (const f of unit.figures) if (f.falls < 200) { const at = stand(unit, f, f.falls), k = lostKey(at.x, at.z), item = { x: at.x, z: at.z, t: f.falls }; lost.has(k) ? lost.get(k).push(item) : lost.set(k, [item]); }
+  for (const unit of army) for (const f of unit.figures) if (f.falls < 200 && !off(unit, f.falls)) { const at = stand(unit, f, f.falls), k = lostKey(at.x, at.z), item = { x: at.x, z: at.z, t: f.falls }; lost.has(k) ? lost.get(k).push(item) : lost.set(k, [item]); }
   yield; for (const s of stones) { if (++done % 400 === 0) yield; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const d of lost.get(lostKey(s.x + i * 1.6, s.z + j * 1.6)) ?? []) { const place_ = d.t > s.start + s.long * 0.5 ? s.to : s; if (Math.hypot(place_.x - d.x, place_.z - d.z) < 0.78 + s.seed * 0.35) s.out = Math.min(s.out, d.t + s.seed * 0.9); } }
   return stones;
 }
@@ -63,11 +63,15 @@ const LOOKS = {
 const HORSED = { horse: 1, numidian: 1 }, looks = army.map((u) => u.figures.map((f) => LOOKS[u.kind](f, u)));
 export const MOST = looks.flat().reduce((n, l) => n + l.length, 0);
 
+// Left off the floor: the slingers and javelin men, who had fallen back behind the lines, and the horsemen until they close the ring
+// from behind. The lines told over the floor before that are about the men on foot, and riders at its edges were taken for a puzzle.
+const BACK = 55, off = (unit, t) => unit.kind === 'light' || (HORSED[unit.kind] && t < BACK);
+
 /** Writes every man's stones for this moment and returns how many there are. */
 export function men(data, view, t) {
   let o = 0;
   army.forEach((unit, ui) => {
-    if (unit.kind === 'light') return; // the slingers and javelin men had fallen back behind the lines by now, and only clutter the shape
+    if (off(unit, t)) return;
     const rome = unit.side === 'rome', was = poseAt(unit.keys, t - 0.3), pose = poseAt(unit.keys, t), go = clamp(Math.hypot(pose.x - was.x, pose.z - was.z) * 1.8);
     unit.figures.forEach((f, fi) => {
       const gone = t - f.falls; if (gone > 1.1) return;

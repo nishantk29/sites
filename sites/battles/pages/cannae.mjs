@@ -51,15 +51,16 @@ page({
       </div>
     </div>
     <div data-beat="reply" hidden>
-      <p data-when="middle" hidden>That’s a pushing match, against nearly twice as many men. Hannibal, in your place, sent his ${best('best men')} to the two ends and left his ${rest('middle')} thin.</p>
-      <p data-when="ends">So did Hannibal, the general in your place. It left his ${rest('middle')} thin, right where the ${rome('Romans')} were heading.</p>
-      <p data-when="back" hidden>You’d be safe, but 50,000 men need feeding. Hannibal, in your place, stayed. He sent his ${best('best men')} to the two ends and left his ${rest('middle')} thin.</p>
+      <p data-when="middle" hidden>That’s a pushing match, against nearly twice your number. Hannibal of Carthage, in your place, sent his ${best('best men')} to the two ends and left his ${rest('middle')} thin.</p>
+      <p data-when="ends">So did Hannibal of Carthage, the general in your place. It left his ${rest('middle')} thin, right where the ${rome('Romans')} were heading.</p>
+      <p data-when="back" hidden>You’d be safe, but your 50,000 men need feeding. Hannibal of Carthage, in your place, stayed, with his ${best('best men')} on the two ends and his ${rest('middle')} thin.</p>
     </div>
-    <p data-beat="gisco" hidden>Beside Hannibal, an officer called Gisco was amazed at how many Romans there were.</p>
+    <p data-beat="gisco" hidden>Beside Hannibal, an officer called Gisco was amazed at the number of Romans.</p>
     <p data-beat="joke" hidden>“Here’s something more amazing,” said Hannibal. “In all that crowd, not one man is called Gisco.” Everyone laughed.</p>
-    <p data-beat="river" hidden>The horsemen fought first, by the river. Hannibal’s, in teal, won and rode on out of sight.</p>
-    <p data-beat="stands" hidden>Hannibal himself stood in the thin middle, and let the Romans push.</p>
-    <p data-beat="bends" hidden>It bent. The Romans saw it give, and crowded in.</p>
+    <p data-beat="river" hidden>First his horsemen, in teal, charged by the river.</p>
+    <p data-beat="gone" hidden>They won, and rode on out of sight.</p>
+    <p data-beat="stands" hidden>The thin middle stood out in front, Hannibal with it, and let the Romans push.</p>
+    <p data-beat="bends" hidden>It bent, and the Romans crowded in.</p>
     <p data-beat="ends" hidden>His best men, on the two ends, turned inwards.</p>
     <p data-beat="behind" hidden>Then his horsemen came back, behind the Romans.</p>
     <p data-beat="inside" hidden>The bigger army was now inside the smaller one.</p>
@@ -93,8 +94,9 @@ page({
     <tr role="row"><th scope="row" role="rowheader">Dead, as Livy counted</th><td data-label="Rome">about 48,000</td><td data-label="Hannibal">about 8,000</td></tr>
   </tbody>
 </table></div>
-<p>About 10,000 of the Roman infantry were left to guard the camp and are not shown. Polybius says they were taken prisoner afterwards.</p>
+<p>About 10,000 of the Roman infantry were left to guard the camp and are not shown, so about 70,000 came at Hannibal. Polybius says the men in the camp were taken prisoner afterwards.</p>
 <h2>Who is who</h2>
+<p>Hannibal led the army of Carthage, a trading city on the coast of what is now Tunisia, and Rome’s great rival. By <a href="${POLY}">Polybius’s</a> count he had marched it from Spain in five months, fifteen days of that over the Alps. The Romans were led by two consuls, Paullus and Varro, elected for the year.</p>
 <ul class="key">
   <li><i class="k k--red"></i><span>Red: Rome and its allies</span></li>
   <li><i class="k k--purple"></i><span>Purple: Hannibal’s Spaniards and Gauls, in the middle</span></li>
@@ -118,14 +120,14 @@ page({
   <li><strong>Pushing was no use.</strong> Hannibal had fewer infantry and better horsemen. He could not win by pushing, so he made Rome push.</li>
   <li><strong>Crowding.</strong> Each step back by Hannibal’s middle drew the legions deeper in, and each step they took after it packed them tighter. In a crowd that tight, only the men on the outside can reach an enemy.</li>
   <li><strong>Its name.</strong> Holding the enemy in the middle and bringing both ends round is called double envelopment.</li>
-  <li><strong>Studied since.</strong> Armies have studied Cannae ever since as the model of it. <a href="https://en.wikipedia.org/wiki/Battle_of_Cannae">The German chief of staff Alfred von Schlieffen</a> wrote a book on it. In 1526 Babur won much the same way in India, with riders sent round both ends of a bigger army, at <a href="/panipat/">First Panipat</a>.</li>
+  <li><strong>Copied since.</strong> <a href="https://en.wikipedia.org/wiki/Battle_of_Cannae">The German chief of staff Alfred von Schlieffen</a> wrote a book on Cannae. In 1526 Babur won much the same way in India, with riders sent round both ends of a bigger army, at <a href="/panipat/">First Panipat</a>.</li>
 </ul>
 <h2>From the ancient writers</h2>
 <ul class="points">
   <li><strong>The joke.</strong> Before the battle an officer named Gisco said the size of the Roman army amazed him. Hannibal answered that something else was more amazing: among all those men, not one was called Gisco. <a href="${PLUTARCH}">Plutarch</a> says the officers rode back down the hill laughing.</li>
   <li><strong>The fight on foot.</strong> By the river there was no wheeling round to charge again. Polybius says the riders got down and fought man to man, and Livy that they dragged each other off their horses.</li>
   <li><strong>The consul.</strong> Livy and Plutarch tell how a young officer, Lentulus, found Paullus sitting by a stone, covered in blood, and offered him his horse. Paullus sent him away. Polybius says only that Paullus died of his wounds in the thick of the fight.</li>
-  <li><strong>What is arranged.</strong> Nobody wrote down where each man stood or what he looked like, so the places, the faces and the light are ours.</li>
+  <li><strong>What we filled in.</strong> Nobody wrote down where each man stood or what he looked like. We chose the places, the faces and the light.</li>
 </ul>
 <h2>After the battle</h2>
 <p>By Livy’s count Rome lost a consul, 29 military tribunes and about 80 senators or men in line for the senate in one afternoon. Capua and other cities in the south of Italy went over to Hannibal.</p>
@@ -146,14 +148,14 @@ page({
   <li><strong>What it is.</strong> The mosaic is our own design in the Roman manner. It is <em>not</em> a picture that survives from the battle.</li>
   <li><strong>Why a mosaic.</strong> Laid-stone floors were only beginning to appear in Italy around that time, and the best-known Roman battle mosaic, the <a href="https://smarthistory.org/alexander-mosaic-from-the-house-of-the-faun-pompeii">Alexander Mosaic from Pompeii</a>, was made about 100 years later. So Hannibal is shown here in the art of the people who eventually beat Carthage.</li>
   <li><strong>How it is laid.</strong> Each stone has one colour, with mortar round it. A row or two of stones follows the edge of every figure, as the best mosaic makers did it, and the sky and ground run in level rows. Many of the stones look like glass, which Romans came to use on walls, as in the <a href="https://smarthistory.org/neptune-amphitrite-herculaneum">House of Neptune and Amphitrite</a> at Herculaneum.</li>
-  <li><strong>The floor that moves.</strong> When the story looks down on the field, you see it as a floor that lays itself. As the ring closes, its stones slide from straight rows into a circle. The white line shows the ring closing. It is not a thing that stood on the field. The light troops, who had fallen back behind the lines, are left out of it.</li>
+  <li><strong>The view from above.</strong> When the story looks down on the field, you see it as a floor that lays itself. As the ring closes, its stones slide from straight rows into a circle. The white line shows the ring closing. It is not a thing that stood on the field. The light troops, who had fallen back behind the lines, are left out of it, and so are the horsemen until they come back.</li>
   <li><strong>The clothing.</strong> The clothing follows Polybius where he describes it: Spaniards in linen with purple borders, Gauls bare to the waist, Africans carrying captured Roman arms. Rome’s light troops wear wolf skins over their helmets. The other colours are chosen so the sides are easy to tell apart, and from above the Spaniards and Gauls are all purple for the same reason.</li>
   <li><strong>The standards.</strong> The Roman ones carry a wolf, one of the five animals that <a href="https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0137%3Abook%3D10%3Achapter%3D5">Pliny the Elder</a> lists on the early standards, along with the eagle. The crescent and disc were Carthaginian signs, but nobody recorded what Hannibal’s standards looked like.</li>
 </ul>
 <h2>Sources</h2>
 <h3>Ancient writers</h3>
 <ul class="sources">
-  <li><a href="${POLY}">Polybius, Histories, book 3, chapters 107 to 118</a><span class="note">A Greek writing about seventy years later, and the fullest account.</span></li>
+  <li><a href="${POLY}">Polybius, Histories, book 3, chapters 107 to 118</a><span class="note">A Greek writing about seventy years later, and the fullest account. Chapter 56 has the march from Spain.</span></li>
   <li><a href="${LIVY}">Livy, book 22, chapters 44 to 52</a><span class="note">Set beside Polybius. A Roman writing about two hundred years later.</span></li>
   <li><a href="https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_22">Livy, book 22, the whole book</a><span class="note">Chapters 40 and 43 on Hannibal’s grain, chapter 53 on Scipio.</span></li>
   <li><a href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Polybius/15*.html">Polybius, Histories, book 15, chapter 14</a><span class="note">On the horsemen at Zama.</span></li>
