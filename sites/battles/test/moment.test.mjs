@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { TOLD } from '../battles.mjs';
 import { whole } from '../public/js/engine/parts.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -14,7 +15,7 @@ const row = (slug) => notes.split('\n').find((line) => line.startsWith(`| ${slug
 const load = (slug, file) => import(`../public/js/${slug}/${file}.js`);
 const scripts = (slug) => readdirSync(join(root, 'public', 'js', slug)).map((f) => readFileSync(join(root, 'public', 'js', slug, f), 'utf8'));
 
-for (const slug of slugs) {
+for (const slug of slugs.filter((s) => !TOLD.includes(s))) {
   test(`${slug}: the moment is in the battle, seen by anyone who steps through, and written down`, async () => {
     const { MOMENT, CHAPTERS, DURATION } = await load(slug, 'battle'), { from, to, scale, says } = MOMENT;
     assert.ok(from > 0 && to <= DURATION && to - from >= 8, `${from} to ${to}`);
@@ -29,9 +30,18 @@ for (const slug of slugs) {
   });
 }
 
+for (const slug of TOLD) {
+  test(`${slug}: the picture from above is mounted once, brought in by the lines that ask for it, and written down`, async () => {
+    const { BEATS } = await load(slug, 'story'), { MOMENT } = await load(slug, 'battle'), asked = BEATS.filter((b) => b.above);
+    assert.ok(asked.some((b) => b.from <= MOMENT.from && b.to >= MOMENT.to), 'one line shows all of the deciding moment');
+    assert.equal(row(slug)?.length, 5, 'a line in notes/moments.md');
+    assert.equal(scripts(slug).filter((s) => /mountMoment\(\{[\s\S]*?hold: true[\s\S]*?\.above/.test(s)).length, 1);
+  });
+}
+
 test('every close-up is made ready in small pieces, so that the battle does not stop for it', async () => {
   for (const slug of slugs) {
-    const main = scripts(slug).find((s) => /mountMoment\(\{[\s\S]*?\.\.\.(battle\.)?MOMENT/.test(s)), art = main.match(/art: drawn\((\w+),/)?.[1] ?? main.match(/art: (\w+)/)?.[1];
+    const main = scripts(slug).find((s) => /mountMoment\(\{/.test(s)), art = main.match(/art: drawn\((\w+),/)?.[1] ?? main.match(/art: (\w+)/)?.[1];
     assert.ok(art ? scripts(slug).some((s) => s.includes(`export function* ${art}(`)) : /\* art\(/.test(main), slug);
   }
   // Counted: how many pieces the longest pieces of work are cut into.

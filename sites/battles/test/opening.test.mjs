@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { TOLD } from '../battles.mjs';
 
 const pages = join(dirname(fileURLToPath(import.meta.url)), '..', 'pages');
 const PENDING = [];
@@ -23,7 +24,7 @@ test('the ten battle pages are all accounted for', () => {
   for (const slug of PENDING) assert.ok(slugs.includes(slug), slug);
 });
 
-for (const slug of slugs) {
+for (const slug of slugs.filter((s) => !TOLD.includes(s))) { // a battle told as a story opens inside the moment: story.test.mjs
   if (PENDING.includes(slug)) {
     test(`${slug}: still to open (remove it from PENDING when it does)`, () => {
       assert.equal(opening(slug), null, `${slug} has an opening now: take it out of PENDING`);

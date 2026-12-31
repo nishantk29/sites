@@ -10,6 +10,8 @@
 //       reduced motion. k: how far the picture has arrived, 0 to 1. The canvas is see-through, so the art draws its own
 //       arrival with k; at 1 it must cover the whole canvas, because the stage behind is no longer drawn.
 //     light: where the pointer is, 0 to 1 across and down the stage.
+//   hold: for a battle told as a story, which cuts from one place to another. The stage keeps the picture it had while this one
+//     arrives, however the clock was moved, and gives way as soon as this one starts to leave.
 //   when(): false while the moment should stay away (Red Cliffs' "what if" tells a different story).
 //   scale: what one figure stands for here, put in the page's note while the picture shows.
 //   says: one sentence shown beside the picture, under the step's lesson, while it shows.
@@ -30,7 +32,7 @@ const ease = (x) => x * x * (3 - 2 * x);
 const EARLY = 7, LATE = 4;             // battle seconds either side of the moment for which the picture is kept ready
 const SPELL = 4;                       // thousandths of a second spent on getting it ready in each picture of the battle
 
-export function mountMoment({ player, art, from, to, enter = 1.5, leave = 0.7, scale, says, fps = 60, reveal, when = () => true }) {
+export function mountMoment({ player, art, from, to, enter = 1.5, leave = 0.7, scale, says, fps = 60, reveal, hold = false, when = () => true }) {
   const stage = document.getElementById('stage'), note = document.getElementById('scale'), usual = note?.textContent;
   const quiet = matchMedia('(prefers-reduced-motion: reduce)');
   const box = document.createElement('div');
@@ -89,11 +91,11 @@ export function mountMoment({ player, art, from, to, enter = 1.5, leave = 0.7, s
     const t = player.t, inside = t >= from && t < to && when(), jumped = Math.abs(t - lastT) > 0.6, moved = t !== lastT, before = come;
     lastT = t;
     // A scrub or a step goes straight to where the picture should be; playing into the moment lets it arrive.
-    come = quiet.matches || jumped ? Number(inside) : clamp(come + (inside ? dt / enter : -dt / leave));
+    come = quiet.matches || (jumped && !hold) ? Number(inside) : clamp(come + (inside ? dt / enter : -dt / leave));
     if (t < from - EARLY || t > to + LATE) { if (canvas && !come) drop(); } else if (visible) build(inside);
     const on = come > 0 && !!picture;
     show(on);
-    player.covered = () => on && come >= 0.999;
+    player.covered = () => on && (hold ? inside : come >= 0.999);
     // The first picture is always the slowest, so one is drawn while nobody can see it.
     if (!on && picture && unseen) picture.frame({ t: from, clock, k: 1, still: quiet.matches });
     if (picture) unseen = false;

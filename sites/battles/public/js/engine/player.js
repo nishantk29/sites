@@ -39,13 +39,14 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
     for (const key in s.to) g[key] = s[key] + (s.to[key] - s[key]) * e;
     return g;
   };
-  const $ = (id) => document.getElementById(id);
+  // A battle told as a story (story.js) has no slider, speed or camera buttons: each one missing is a spare nobody sees.
+  const $ = (id) => document.getElementById(id) ?? (spare[id] ??= document.createElement(id === 'scrub' || id === 'names' ? 'input' : 'button')), spare = {};
   const stage = $('stage'), canvas = $('field'), labelBox = $('labels');
   const play = $('play'), scrub = $('scrub'), speed = $('speed'), follow = $('follow'), names = $('names');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
   const army = buildArmy(UNITS, seed);
-  let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, again = false, visible = true, scrolled = -1e9, blank = true, drawn = false;
+  let t = 0, playing = false, clock = 0, last = 0, chapter = -1, dirty = true, again = false, visible = true, scrolled = -1e9, blank = true, drawn = false, stop = DURATION, rate = 0;
   let cam = { ...(still.matches ? SHOTS[0] : WHOLE) };
   let auto = true, shift = 0, lift = 0, covered = () => false;
 
@@ -102,8 +103,8 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
       const pace = moving ? paceAt(t) : 1;
       if (moving) clock += dt * pace;
       if (playing) {
-        t = Math.min(DURATION, t + dt * pace * (Number(speed.value) || 1)); // "Read along" plays at normal speed; the lessons helper holds it at each step
-        if (t >= DURATION) setPlaying(false);
+        t = Math.min(stop, t + dt * pace * (rate || Number(speed.value) || 1)); // "Read along" plays at normal speed; the lessons helper holds it at each step
+        if (t >= stop) setPlaying(false);
         sync();
       }
       if (auto) {
@@ -242,5 +243,9 @@ export function mountPlayer({ battle, art, shots, whole = shots[0], wide = null,
   scrub.addEventListener('input', () => { setPlaying(false); seek(Number(scrub.value)); });
   $('scale').textContent = String(MEN_PER_FIGURE);
   sync();
-  return { seek, setPlaying, get t() { return t; }, get playing() { return playing; }, get cam() { return cam; }, set covered(fn) { covered = fn; }, army };
+  /** Runs on from here to a moment and stops there (a story's line, story.js), at a pace of its own. */
+  const playTo = (to, pace = 1) => { stop = to; rate = pace; setPlaying(t < to); };
+  /** Hands the camera back to the action. */
+  const follow_ = () => { auto = true; follow.setAttribute('aria-pressed', 'true'); dirty = true; };
+  return { seek, setPlaying, playTo, follow: follow_, get t() { return t; }, get playing() { return playing; }, get cam() { return cam; }, set covered(fn) { covered = fn; }, army };
 }

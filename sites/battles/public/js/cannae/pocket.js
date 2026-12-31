@@ -8,14 +8,17 @@ import { buildArmy, poseAt, place, fallTime, rng } from '../engine/timeline.js';
 export const FLOATS = 11, RING = { r: 31, z: 0, from: 55, to: 71 };
 const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255), set = (...list) => list.map(rgb);
 const PLAIN = set('#8f5a2a', '#844f22', '#9a6430', '#7a4a22', '#a06c38', '#8a5726'), SCRUB = set('#5f5a2c', '#6f5a28', '#6c3f1b');
-const C = Object.fromEntries(Object.entries({ dark: '#1d1512', red: '#a32a17', brick: '#c9512b', cream: '#eadbb8', gold: '#e2a52e', teal: '#12686b', aqua: '#3f9c97', brown: '#5a3218', skin: '#cf8a58', steel: '#a4adae', deep: '#0f4a50', wine: '#6d2146', ochre: '#c2862e', bay: '#7d3f22', sand: '#dcc08a' }).map(([k, v]) => [k, rgb(v)]));
+const C = Object.fromEntries(Object.entries({ dark: '#1d1512', red: '#a32a17', brick: '#c9512b', cream: '#eadbb8', gold: '#e2a52e', teal: '#12686b', aqua: '#3f9c97', brown: '#5a3218', skin: '#cf8a58', steel: '#a4adae', deep: '#0f4a50', wine: '#6d2146', plum: '#7d2f86', lilac: '#a65fb5', ochre: '#c2862e', bay: '#7d3f22', sand: '#dcc08a' }).map(([k, v]) => [k, rgb(v)]));
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = (u) => { u = clamp(u); return u * u * (3 - 2 * u); };
 const army = buildArmy(UNITS, 216), spot = [0, 0];
 // Two units turn from a column into a line during this moment; each man walks from his place in one to his place in the other.
 const LINES = { africaWest: [10, 47, 58], africaEast: [10, 47, 58], heavyHorse: [12, 58, 71] };
 for (const unit of army) { const line = LINES[unit.id]; if (!line) continue; const [cols, from, to] = line, many = unit.figures.length, rows = Math.ceil(many / cols), order = [...unit.figures].sort((a, b) => a.u - b.u || a.v - b.v); order.forEach((f, i) => { const c = Math.floor(i / rows), r = i % rows; f.line = { u: (c + 0.5) / cols, v: (r + 0.5) / rows, from, to }; }); }
 
-function stand(unit, f, t) { const p = poseAt(unit.keys, Math.min(t, f.falls)); const k = f.line ? ease((t - f.line.from) / (f.line.to - f.line.from)) : 0; place(p, k ? f.u + (f.line.u - f.u) * k : f.u, k ? f.v + (f.line.v - f.v) * k : f.v, spot); const loose = 0.3 + p.wild * 0.7; return { x: spot[0] + f.jx * loose, z: spot[1] + f.jz * loose, p }; }
+// Seen from this far up the ends of the lines would lie over each other: on the floor the Africans close in a little higher up the
+// Romans' sides, and the middle draws in between them.
+const tidy = (unit, at, t) => { if (unit.kind === 'african') at[1] -= 4.5 * ease((t - 54) / 10); else if (unit.id === 'centre') at[0] *= 1 - 0.2 * ease((t - 54) / 10); };
+function stand(unit, f, t) { const p = poseAt(unit.keys, Math.min(t, f.falls)); const k = f.line ? ease((t - f.line.from) / (f.line.to - f.line.from)) : 0; place(p, k ? f.u + (f.line.u - f.u) * k : f.u, k ? f.v + (f.line.v - f.v) * k : f.v, spot); tidy(unit, spot, t); const loose = 0.3 + p.wild * 0.7; return { x: spot[0] + f.jx * loose, z: spot[1] + f.jz * loose, p }; }
 
 /** The plain: every stone's place in the rows, its place in the rings, when it goes, and when it is lost. */
 export function* plain(view) {
@@ -41,29 +44,34 @@ export function* plain(view) {
   }
   // A stone goes when the man standing on it does.
   const lost = new Map(), lostKey = (x, z) => Math.round(x / 1.6) * 4096 + Math.round(z / 1.6);
-  for (const unit of army) for (const f of unit.figures) if (f.falls < 200) { const at = stand(unit, f, f.falls), k = lostKey(at.x, at.z), item = { x: at.x, z: at.z, t: f.falls }; lost.has(k) ? lost.get(k).push(item) : lost.set(k, [item]); }
+  for (const unit of army) for (const f of unit.figures) if (f.falls < 200 && !off(unit, f.falls)) { const at = stand(unit, f, f.falls), k = lostKey(at.x, at.z), item = { x: at.x, z: at.z, t: f.falls }; lost.has(k) ? lost.get(k).push(item) : lost.set(k, [item]); }
   yield; for (const s of stones) { if (++done % 400 === 0) yield; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const d of lost.get(lostKey(s.x + i * 1.6, s.z + j * 1.6)) ?? []) { const place_ = d.t > s.start + s.long * 0.5 ? s.to : s; if (Math.hypot(place_.x - d.x, place_.z - d.z) < 0.78 + s.seed * 0.35) s.out = Math.min(s.out, d.t + s.seed * 0.9); } }
   return stones;
 }
 
 // A man from above, facing up: [across, ahead, width, depth, colour, round]. The shield leads.
 const foot = (coat, shield, helmet, { boss, wide = 1.36, spear = C.dark, deep = 0.42 } = {}) => [[-0.02, 0.02, 1.62, 1.56, C.dark, 0.5], ...(spear ? [[0.72, 0.5, 0.13, 2.3, spear, 0.06]] : []), [-0.42, -0.22, 0.56, 0.72, coat, 0.2], [0.42, -0.22, 0.56, 0.72, coat, 0.2], [-wide * 0.27, 0.5, wide * 0.5, deep, shield, 0.12], [wide * 0.27, 0.5, wide * 0.5, deep, shield, 0.12], [0, -0.12, 0.66, 0.66, helmet, 0.32], ...(boss ? [[0, 0.52, 0.3, 0.3, boss, 0.15]] : [])];
-const horse = (coat, cloak, shield, mane = C.dark) => [[0, 0, 1.4, 3.3, C.dark, 0.7], [0, -1.55, 0.26, 0.7, mane, 0.12], [-0.28, -0.72, 0.5, 0.8, coat, 0.22], [0.28, -0.72, 0.5, 0.8, coat, 0.22], [-0.26, 0.48, 0.46, 0.8, coat, 0.2], [0.26, 0.48, 0.46, 0.8, coat, 0.2], [0, 1.2, 0.42, 0.74, coat, 0.18], [0, 1.72, 0.32, 0.44, mane, 0.14], [0, -0.1, 0.96, 0.54, cloak, 0.22], [0, -0.06, 0.5, 0.5, C.skin, 0.25], [-0.6, 0.1, 0.36, 0.92, shield, 0.17]];
+const horse = (coat, cloak, shield, cloth = null, mane = C.dark) => [[0, 0, 1.4, 3.3, C.dark, 0.7], [0, -1.55, 0.26, 0.7, mane, 0.12], [-0.28, -0.72, 0.5, 0.8, coat, 0.22], [0.28, -0.72, 0.5, 0.8, coat, 0.22], [-0.26, 0.48, 0.46, 0.8, coat, 0.2], [0.26, 0.48, 0.46, 0.8, coat, 0.2], [0, 1.2, 0.42, 0.74, coat, 0.18], [0, 1.72, 0.32, 0.44, mane, 0.14], ...(cloth ? [[0, -0.3, 1.1, 1.5, cloth, 0.2]] : []), [0, -0.1, 0.96, 0.54, cloak, 0.22], [0, -0.06, 0.5, 0.5, C.skin, 0.25], [-0.6, 0.1, 0.36, 0.92, shield, 0.17]];
 const LOOKS = {
-  legion: (f) => foot(f.luck < 0.3 ? C.brick : C.red, f.phase < 4.4 ? C.cream : C.sand, C.gold, { boss: C.red }),
+  legion: (f) => foot(C.red, f.luck < 0.3 ? C.brick : C.red, C.brick, { boss: C.gold }),
   light: (f, u) => foot(u.side === 'rome' ? C.cream : C.sand, u.side === 'rome' ? C.brick : C.aqua, C.brown, { spear: null, wide: 0.9 }),
-  gaul: (f) => (Math.floor(f.u * 10) % 2 ? foot(C.skin, C.aqua, C.ochre, { wide: 1.2 }) : foot(C.cream, C.wine, C.aqua, { wide: 1.2 })),
+  gaul: (f) => (Math.floor(f.u * 10) % 2 ? foot(C.lilac, C.plum, C.lilac, { wide: 1.2 }) : foot(C.plum, C.lilac, C.wine, { wide: 1.2 })),
   african: () => foot(C.aqua, C.deep, C.cream, { boss: C.cream }),
-  horse: (f, u) => (u.side === 'rome' ? horse(C.bay, C.red, C.gold) : horse(f.luck < 0.5 ? C.cream : C.bay, C.teal, C.aqua)),
-  numidian: () => horse(C.sand, C.cream, C.teal),
+  horse: (f, u) => (u.side === 'rome' ? horse(C.bay, C.red, C.gold) : horse(f.luck < 0.5 ? C.cream : C.sand, C.deep, C.aqua, C.aqua)),
+  numidian: () => horse(C.sand, C.cream, C.aqua, C.teal),
 };
 const HORSED = { horse: 1, numidian: 1 }, looks = army.map((u) => u.figures.map((f) => LOOKS[u.kind](f, u)));
 export const MOST = looks.flat().reduce((n, l) => n + l.length, 0);
+
+// Left off the floor: the slingers and javelin men, who had fallen back behind the lines, and the horsemen until they close the ring
+// from behind. The lines told over the floor before that are about the men on foot, and riders at its edges were taken for a puzzle.
+const BACK = 55, off = (unit, t) => unit.kind === 'light' || (HORSED[unit.kind] && t < BACK);
 
 /** Writes every man's stones for this moment and returns how many there are. */
 export function men(data, view, t) {
   let o = 0;
   army.forEach((unit, ui) => {
+    if (off(unit, t)) return;
     const rome = unit.side === 'rome', was = poseAt(unit.keys, t - 0.3), pose = poseAt(unit.keys, t), go = clamp(Math.hypot(pose.x - was.x, pose.z - was.z) * 1.8);
     unit.figures.forEach((f, fi) => {
       const gone = t - f.falls; if (gone > 1.1) return;
@@ -82,5 +90,12 @@ export function men(data, view, t) {
   return o / FLOATS;
 }
 
-/** Wide boxes see the whole ring close; a phone stands nearer. */
-export function viewFor(width, height) { const wide = width / height > 1.35, high = wide ? 54 : 50; return { high, top: wide ? -28 : -26, wide: (width / height) * high, stone: wide ? 0.86 : 0.98, bands: [[24, 1, 'dark'], [25, 1, 'cream'], [26, 1, 'cream'], [27, 2, 'red'], [29, 1, 'cream'], [30, 1, 'cream'], [31, 1, 'dark']].map(([n, many, hue]) => ({ at: n - (wide ? 0 : 3), wide: many, hue })) }; }
+/**
+ * Wide boxes see the whole field at once. A narrow one stands back until both ends of Hannibal's line are in it, and comes down
+ * to the ring as it closes: `at` is that box at a moment, as [left, top, width, height].
+ */
+export function viewFor(width, height) {
+  const shape = width / height, wide = shape > 1.35, high = wide ? 54 : 88 / shape, top = wide ? -28 : 1 - high / 2;
+  const at = (t) => { const k = wide ? 0 : ease((t - 50) / 9), h = high + (50 - high) * k; return [-shape * h / 2, top + (-26 - top) * k, shape * h, h]; };
+  return { high, top, at, wide: shape * high, stone: wide ? 0.86 : 0.98, bands: [[28, 1, 'dark'], [29, 1, 'cream'], [30, 1, 'dark']].map(([n, many, hue]) => ({ at: n - (wide ? 0 : 3), wide: many, hue })) };
+}

@@ -13,6 +13,10 @@ export const BATTLES = [
   { slug: 'midway', name: 'Midway', year: '1942', place: 'Pacific Ocean', art: 'Japanese colour woodblock', ready: true },
 ];
 
+// Battles told as a story, one line at a time (engine/story.js; NOTES.md, "A battle told as a story"). The others still have the older
+// page, with a step's words beside the picture, and move here one by one.
+export const TOLD = ['cannae'];
+
 // Where and when, for the home page's map and its filters. Kept apart from the list above so that a battle's thread
 // and the home page never edit the same line. label: which side of its dot a battle's name sits on the map.
 // The move that decided each battle, so that the home page can be searched by strategy as well as by name. Each line

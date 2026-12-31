@@ -1,0 +1,8 @@
+{
+  "rule": "Battles: each battle is told as a story. It opens inside the moment, the reader makes the commander's choice, no ending is given away early, one short line at a time (about 150 words), one human detail, and everything else under one Dig deeper",
+  "source": "owner ask 2026-12-31",
+  "scope": "all",
+  "check": "sites/battles/test/story.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

@@ -20,7 +20,7 @@ const DAWN = [0.86, 0.52, 0.42], NOON = [0.30, 0.86, 0.62], EVE = [-0.92, 0.30, 
 
 export const STAGES = [
   // Plutarch, Fabius Maximus 15: Gisco was uneasy at the size of the Roman army, and Hannibal made a joke of it.
-  { id: 'hannibal', where: () => 'On a low rise beside Hannibal, behind his line', at: () => [0, 21], from: 0, cast: 0.0, cloud: 1.1, floor: 3.4, light: () => ({ sky: 'morning', sun: DAWN }),
+  { id: 'hannibal', from: 0, cast: 0.0, cloud: 1.1, floor: 3.4, light: () => ({ sky: 'morning', sun: DAWN }),
     eye: [[0, 0.5, 6.0, 9.4, -0.1, 4.75, -8], [7, 0.2, 6.2, 7.9, 0.1, 4.5, -12]],
     names: () => ({ legions: [2.4, 7.6, -62], centre: [-5.6, 8.0, -22] }),
     draw(k) {
@@ -33,7 +33,7 @@ export const STAGES = [
     } },
 
   // Polybius 3.113: the maniples closer together than usual, and many times deeper than they were wide.
-  { id: 'ranks', where: () => 'In front of the Roman legions', at: () => [0, -6], from: 7, cast: 0.9, cloud: 0.9, light: () => ({ sky: 'morning', sun: [0.75, 0.55, 0.55] }),
+  { id: 'ranks', from: 7, cast: 0.9, cloud: 0.9, light: () => ({ sky: 'morning', sun: [0.75, 0.55, 0.55] }),
     eye: [[7, 1.5, 1.72, 6.2, 0.1, 1.42, -3], [14, 0.4, 1.72, 5.0, 0.1, 1.42, -4]],
     names: () => ({ legions: [1.6, 3.25, -9] }),
     draw(k) {
@@ -41,7 +41,7 @@ export const STAGES = [
       k.ranks('romans', [0, -6.8], S, 5, 16, DYE.rome, { front: 1, behind: 'helms', gap: 1.45 }); for (let i = 0; i < 6; i++) k.man('bearer', i, { x: -7 + (i % 3) * 6.4, z: -13 - i * 3, yaw: S, job: 'hold', seed: seedOf(i, 2) }); k.strew('tuft', 22, [0, 3], 5, 7); k.birds(-6, 20, -60, 4, 10, 5);
     } },
 
-  { id: 'skirmish', where: () => 'Among Hannibal’s slingers, between the armies', at: () => [3, 3], from: 14, cast: 1.7, cloud: 1, light: () => ({ sky: 'morning', to: 'noon', by: 0.6, sun: [0.65, 0.62, 0.5] }),
+  { id: 'skirmish', from: 14, cast: 1.7, cloud: 1, light: () => ({ sky: 'morning', to: 'noon', by: 0.6, sun: [0.65, 0.62, 0.5] }),
     eye: [[14, 1.9, 1.8, 5.8, -0.5, 1.3, -8], [18.5, 1.0, 1.75, 4.9, -0.7, 1.3, -9]],
     names: () => ({}),
     draw(k) {
@@ -52,7 +52,7 @@ export const STAGES = [
     } },
 
   // Polybius 3.116: the Numidians on the other wing neither did nor took much harm, but kept the allied horse busy.
-  { id: 'numidians', where: () => 'On the other wing, among the Numidian riders', at: () => [41, 4], from: 18.5, cast: 2.6, cloud: 0.8, light: () => ({ sky: 'noon', sun: [0.6, 0.66, 0.5] }), wind: [0.4, 0.1],
+  { id: 'numidians', from: 18.5, cast: 2.6, cloud: 0.8, light: () => ({ sky: 'noon', sun: [0.6, 0.66, 0.5] }), wind: [0.4, 0.1],
     eye: [[18.5, 1.8, 2.0, 7.8, -0.4, 1.5, -8], [23, 0.3, 2.0, 7.2, 0.3, 1.45, -8]],
     names: () => ({}),
     draw(k) {
@@ -62,13 +62,13 @@ export const STAGES = [
     } },
 
   // Polybius 3.115: no wheeling and charging again; once they met they dismounted and fought on foot, man to man.
-  { id: 'river', where: () => 'By the river, where the horsemen meet', at: () => [-46, -7], from: 23, cast: 3.4, cloud: 0.9, green: 1, light: () => ({ sky: 'noon', sun: [0.55, 0.68, 0.45] }), wind: [-0.1, 0.15],
+  { id: 'river', from: 23, cast: 3.4, cloud: 0.9, green: 1, light: () => ({ sky: 'noon', sun: [0.55, 0.68, 0.45] }), wind: [-0.1, 0.15],
     eye: [[23, 0.2, 2.25, 10.0, 0.4, 1.35, -5], [25.8, 0.0, 2.05, 8.4, 0.1, 1.3, -5], [31, 0.2, 1.9, 7.2, -0.3, 1.25, -5]],
     names: () => ({ heavyHorse: [3.2, 3.9, -6], romanHorse: [-1.9, 4.0, -9] }),
     draw(k) {
       const { t } = k; k.water(-4.3, -0.11, 17); for (let i = 0; i < 17; i++) k.put('reeds', -4.7 + 0.11 * (i * 3.1 - 3) - 0.5 * share(i), 0, 3 - i * 3.1, { turn: i, size: 0.8 + 0.3 * share(i + 5), room: 2 }); for (let i = 0; i < 7; i++) k.put('poplar', -25 + 0.11 * (24 + i * 11) - 3 * share(i), 0, -24 - i * 11, { size: 0.9 + 0.3 * share(i + 2), room: 7 });
-      // Hasdrubal's riders come past the reader and into the Romans, who have the river on one side and their own infantry on the other.
-      [[1.9, -1.3, 0], [4.4, -0.7, 0.25], [6.8, -1.8, 0.1], [3.1, 1.4, 0.55], [5.9, 2.3, 0.7], [8.6, 0.6, 0.5], [9.6, -3.4, 0.3], [2.4, 5.4, 1.0]].forEach(([x, z, late], i) => { const s = seedOf(i, 3); k.man('heavyHorse', i, { path: [[23, x + 1.4, 13.5 + late * 9], [25.2 + late, x, z]], then: i % 2 ? 'joust' : 'slash', job: 'dash', arm: i % 2 ? TOOL.lance : TOOL.spatha, rides: true, yaw: (s - 0.5) * 0.5, seed: s }); k.dust(x + 0.6, 0, mix(13.5 + late * 9, z, clamp((t - 23) / (2.2 + late))) + 1.5, { grow: 1 - ramp(t, 24.8 + late, 26.2 + late), n: 3, from: 0.3, to: 1.2, rise: 1, drift: 1, rate: 0.6, seed: i }); });
+      // Hasdrubal's riders (the ones in teal tunics, so that the sides are plain) come past the reader and into the Romans, who have the river on one side and their own infantry on the other.
+      [[1.9, -1.3, 0], [4.4, -0.7, 0.25], [6.8, -1.8, 0.1], [3.1, 1.4, 0.55], [5.9, 2.3, 0.7], [8.6, 0.6, 0.5], [9.6, -3.4, 0.3], [2.4, 5.4, 1.0]].forEach(([x, z, late], i) => { const s = seedOf(i, 3); k.man('heavyHorse', 1 + 2 * (i % 2), { path: [[23, x + 1.4, 13.5 + late * 9], [25.2 + late, x, z]], then: i % 2 ? 'joust' : 'slash', job: 'dash', arm: i % 2 ? TOOL.lance : TOOL.spatha, rides: true, yaw: (s - 0.5) * 0.5, seed: s }); k.dust(x + 0.6, 0, mix(13.5 + late * 9, z, clamp((t - 23) / (2.2 + late))) + 1.5, { grow: 1 - ramp(t, 24.8 + late, 26.2 + late), n: 3, from: 0.3, to: 1.2, rise: 1, drift: 1, rate: 0.6, seed: i }); });
       [[-0.6, -4.2], [1.7, -4.9], [4.2, -4.4], [-2.0, -6.8], [0.3, -7.8], [2.8, -8.0], [5.5, -7.2], [7.6, -6.2]].forEach(([x, z], i) => { const s = seedOf(i, 7); k.man('romanHorse', i, { path: [[23, x, z - 1.6], [23.8, x, z - 1.6], [25.6, x, z]], then: i === 0 ? 'dragged' : i % 3 ? 'joust' : 'slash', job: 'ride', arm: i % 3 ? TOOL.lance : TOOL.gladius, rides: true, yaw: S + (s - 0.5) * 0.6, seed: s, ...(i === 5 ? { falls: 27.6 } : i === 3 ? { falls: 29.4 } : {}) }); });
       k.ranks('horse', [8.6, -14], S, 3, 5, DYE.linen, { across: 7.2, gap: 3.0 });
       // On foot: two drag a rider down, two more fight with swords, and a loose horse goes off along the bank.
@@ -77,7 +77,7 @@ export const STAGES = [
       if (t > 27.4) k.man('romanHorse', 2, { path: [[27.4, -1.6, -16], [30.8, -3.2, 13]], led: true, rides: true, job: 'ride', seed: 0.3 }); k.tread(1.5, -4, 10, ramp(t, 24, 28)); k.strew('tuft', 20, [-1, 2], 5, 17); [[-0.7, -3.7, -1.5, -2.7, 0], [2.0, -4.4, 2.9, -3.3, 0], [1.7, -1.4, 0.9, -0.5, 2], [4.3, -4.0, 5.1, -2.9, 0], [6.6, -1.5, 5.6, -0.2, 3]].forEach(([x, z, X, Z, i], n) => lost(k, 'parma', LOST[i], [x, 1.35, z], [X, 0, Z], 26.0 + n * 0.7)); for (let i = 0; i < 4; i++) k.dust(-1 + i * 2.6, 0, -5 - i, { grow: ramp(t, 25.4, 27), n: 5, from: 0.4, to: 1.7, rise: 1.6, drift: 2, rate: 0.16, wide: 1.4, seed: i + 20, thick: 0.8 });
     } },
 
-  { id: 'clash', where: () => 'Among the Gauls, as the legions come on', at: () => [0, 8], from: 31, cast: 4.3, cloud: 0.8, light: () => ({ sky: 'noon', to: 'dusty', by: 0.3, sun: NOON }), wind: [0.3, 0.05],
+  { id: 'clash', from: 31, cast: 4.3, cloud: 0.8, light: () => ({ sky: 'noon', to: 'dusty', by: 0.3, sun: NOON }), wind: [0.3, 0.05],
     eye: [[31, 0.7, 2.0, 5.8, 0.0, 1.45, -10], [34.8, 0.6, 1.95, 5.6, 0.0, 1.3, -6], [37, 0.5, 1.95, 7.0, 0.0, 1.25, -3]],
     names: () => ({}),
     draw(k) {
@@ -90,7 +90,7 @@ export const STAGES = [
       k.tread(0, -2, 9, ramp(t, 33, 37)); k.strew('tuft', 26, [0, -3], 7, 19); for (let i = 0; i < 5; i++) k.dust(-5 + i * 2.6, 0, z - 1, { grow: ramp(t, 33.3, 34.6), n: 4, from: 0.3, to: 1.5, rise: 1.3, drift: 1.5, rate: 0.2, seed: i + 30 });
     } },
 
-  { id: 'push', where: () => 'Where the two lines meet, looking along them', at: () => [-14, 5], from: 37, cast: 5.1, cloud: 0.7, light: () => ({ sky: 'dusty', sun: NOON, dust: 0.45 }), wind: [0.2, 0.1],
+  { id: 'push', from: 37, cast: 5.1, cloud: 0.7, light: () => ({ sky: 'dusty', sun: NOON, dust: 0.45 }), wind: [0.2, 0.1],
     eye: [[37, -5.8, 2.0, 0.2, 4, 1.25, 0.3], [42, -5.5, 1.95, 1.7, 4, 1.25, 2.2]],
     names: () => ({}),
     draw(k) {
@@ -101,7 +101,7 @@ export const STAGES = [
     } },
 
   // Polybius 3.115 to 116: the crescent flattened, then bent back, and Hannibal and Mago were in the middle of it.
-  { id: 'bow', where: () => 'Behind Hannibal, as his middle bends back', at: () => [0, 17], from: 42, cast: 6.2, cloud: 0.7, light: () => ({ sky: 'dusty', sun: NOON, dust: 0.35 }), wind: [0.25, 0.1],
+  { id: 'bow', from: 42, cast: 6.2, cloud: 0.7, light: () => ({ sky: 'dusty', sun: NOON, dust: 0.35 }), wind: [0.25, 0.1],
     eye: [[42, 0.5, 3.15, 9.0, 0, 1.5, -10], [48, 0.2, 3.35, 8.4, 0, 1.2, -10]],
     names: () => ({ legions: [0.6, 4.6, -30], centre: [-5.2, 3.0, -12.5] }),
     draw(k) {
@@ -116,7 +116,7 @@ export const STAGES = [
     } },
 
   // Polybius 3.115: the Africans on the right turned left, those on the left turned right, and fell on the Romans from the side.
-  { id: 'africans', where: () => 'Beside the Africans, as they turn inwards', at: () => [-28, 10], from: 48, cast: 7.4, cloud: 0.7, light: () => ({ sky: 'dusty', sun: [-0.30, 0.78, 0.62], dust: 0.35 }), wind: [0.2, 0.15],
+  { id: 'africans', from: 48, cast: 7.4, cloud: 0.7, light: () => ({ sky: 'dusty', sun: [-0.30, 0.78, 0.62], dust: 0.35 }), wind: [0.2, 0.15],
     eye: [[48, 0.7, 1.95, 9.2, 0.2, 1.3, -6], [51.6, 1.3, 1.95, 8.8, 1.2, 1.25, -6], [56, 3.0, 2.05, 8.6, 3.2, 1.25, -4]],
     names: (t) => ({ africaWest: [mix(-2.4, 0.6, ramp(t, 50, 54)), 3.5, -4], legions: [6.0, 3.6, -8] }),
     draw(k) {
@@ -130,27 +130,27 @@ export const STAGES = [
     } },
 
   // What lies under the close-up (battle.js, MOMENT), and is seen if the browser cannot draw that.
-  { id: 'ride', where: () => 'Above the field, as the ring closes', at: () => [0, 0], from: 56, cast: 8.1, cloud: 0.7, light: () => ({ sky: 'dusty', sun: [-0.4, 0.74, 0.55], dust: 0.3 }), wind: [-0.3, 0],
+  { id: 'ride', from: 56, cast: 8.1, cloud: 0.7, light: () => ({ sky: 'dusty', sun: [-0.4, 0.74, 0.55], dust: 0.3 }), wind: [-0.3, 0],
     eye: [[56, 1.0, 2.1, -9.5, -0.4, 1.4, 6], [72, 0.2, 2.1, -9.0, 0.4, 1.4, 6]],
     names: () => ({}),
     draw(k) {
-      for (let i = 0; i < 20; i++) { const s = seedOf(i, 2), x = 12 - i * 6.6, z = (i % 3) * 1.8 - 1; k.man('heavyHorse', i, { path: [[56, x, z], [72.2, x + 134, z]], rides: true, job: 'dash', seed: s }); const X = x + 8.27 * (k.t - 56); if (Math.abs(X) < 14) k.dust(X - 1.5, 0, z, { n: 3, from: 0.3, to: 1.2, rise: 1, drift: 1, rate: 0.5, seed: i }); }
+      for (let i = 0; i < 20; i++) { const s = seedOf(i, 2), x = 12 - i * 6.6, z = (i % 3) * 1.8 - 1; k.man('heavyHorse', 1 + 2 * (i % 2), { path: [[56, x, z], [72.2, x + 134, z]], rides: true, job: 'dash', seed: s }); const X = x + 8.27 * (k.t - 56); if (Math.abs(X) < 14) k.dust(X - 1.5, 0, z, { n: 3, from: 0.3, to: 1.2, rise: 1, drift: 1, rate: 0.5, seed: i }); }
       k.ranks('romans', [0, 22], S, 6, 1, DYE.rome); k.ranks('helms', [0, 23.6], S, 6, 9, DYE.rome, { gap: 1.7, bob: 1 }); k.tread(0, 0, 12, 0.9); k.strew('tuft', 20, [0, -4], 6, 31);
     } },
 
-  { id: 'rear', where: () => 'Among the last ranks, as the horsemen come', at: () => [0, -9], from: 72, cast: 9.3, cloud: 0.7, light: () => ({ sky: 'dusty', sun: [-0.62, 0.62, 0.48], dust: 0.35 }), wind: [0.1, 0.3],
+  { id: 'rear', from: 72, cast: 9.3, cloud: 0.7, light: () => ({ sky: 'dusty', sun: [-0.62, 0.62, 0.48], dust: 0.35 }), wind: [0.1, 0.3],
     eye: [[72, 0.8, 1.95, 6.6, 0.1, 1.45, -8], [77, 0.4, 1.9, 6.0, -0.1, 1.35, -6]],
     names: () => ({ heavyHorse: [1.2, 5.0, -18] }),
     draw(k) {
       const { t } = k, met = 75.4;
       for (let i = 0; i < 10; i++) { const s = seedOf(i, 1), late = 72.5 + 1.3 * s, x = -4.9 + i * 1.05 + (i > 4 ? 0.3 : 0); k.man('legion', i, { x, z: 0.3 - 0.4 * s, yaw: S - S * ramp(t, late, late + 0.6) * (i % 2 ? 1 : -1) + (s - 0.5) * 0.3, job: 'idle', next: [[late + 0.4, i % 7 === 1 ? 'thrust' : 'cover']], arm: t < late + 0.4 ? undefined : i % 7 === 1 ? TOOL.pilum : TOOL.gladius, seed: s, ...(i === 3 ? { falls: 76.6 } : {}) }); }
       [[-3.8, 2.2], [-2.5, 3.0], [2.7, 2.4], [3.9, 3.1]].forEach(([x, z], i) => { const s = seedOf(i, 3), late = 73.4 + s; k.man('legion', i + 2, { x, z, yaw: S - 2.7 * ramp(t, late, late + 0.7), job: i === 1 ? 'pinned' : 'cover', arm: TOOL.gladius, seed: s }); });
-      for (let i = 0; i < 12; i++) { const s = seedOf(i, 5), x = -8.4 + (i % 6) * 3.2 + s, z = -2.0 - Math.floor(i / 6) * 4.0 - 1.3 * s; k.man('heavyHorse', i, { path: [[72, x * 1.4, z - 31], [met + 0.5 * s, x, z]], rides: true, job: i % 2 ? 'dash' : 'joust', then: i % 2 ? 'joust' : 'slash', arm: i % 2 ? TOOL.lance : TOOL.spatha, yaw: S + (s - 0.5) * 0.3, seed: s }); const d = mix(z - 31, z, clamp((t - 72) / (met - 72))); if (i < 8) k.dust(x, 0, d - 2, { n: 4, from: 0.4, to: 1.9, rise: 1.7, drift: 2, rate: 0.35, seed: i + 70 }); }
+      for (let i = 0; i < 12; i++) { const s = seedOf(i, 5), x = -8.4 + (i % 6) * 3.2 + s, z = -2.0 - Math.floor(i / 6) * 4.0 - 1.3 * s; k.man('heavyHorse', 1 + 2 * (i % 2), { path: [[72, x * 1.4, z - 31], [met + 0.5 * s, x, z]], rides: true, job: i % 2 ? 'dash' : 'joust', then: i % 2 ? 'joust' : 'slash', arm: i % 2 ? TOOL.lance : TOOL.spatha, yaw: S + (s - 0.5) * 0.3, seed: s }); const d = mix(z - 31, z, clamp((t - 72) / (met - 72))); if (i < 8) k.dust(x, 0, d - 2, { n: 4, from: 0.4, to: 1.9, rise: 1.7, drift: 2, rate: 0.35, seed: i + 70 }); }
       k.ranks('horse', [0, mix(-54, -14, clamp((t - 72) / 5))], S, 4, 3, DYE.teal, { across: 8, gap: 4 }); k.tread(0, -4, 9, 1); k.strew('tuft', 18, [0, 2], 5, 37); litter(k, [0, -3], 5, 5, 4, [0.6, 6, 6.2]);
     } },
 
   // Polybius 3.116: as the outer ranks fell, the rest were pressed together until they all died where they stood.
-  { id: 'inside', where: () => 'Inside the legions, where nobody can move', at: () => [0, 1], from: 77, cast: 10.4, cloud: 0.6, light: () => ({ sky: 'dusty', to: 'evening', by: 0.25, sun: [-0.72, 0.55, 0.42], dust: 0.5 }), wind: [0.1, 0.1],
+  { id: 'inside', from: 77, cast: 10.4, cloud: 0.6, light: () => ({ sky: 'dusty', to: 'evening', by: 0.25, sun: [-0.72, 0.55, 0.42], dust: 0.5 }), wind: [0.1, 0.1],
     eye: [[77, 0.35, 2.02, 4.5, 0.0, 1.5, -2], [82, 0.0, 2.12, 4.0, 0.0, 1.45, -2]],
     names: () => ({ legions: [-0.6, 3.4, -9] }),
     draw(k) {
@@ -160,7 +160,7 @@ export const STAGES = [
     } },
 
   // Livy 22.49: Lentulus, a military tribune, offers the wounded consul his horse; the consul sends him away.
-  { id: 'paullus', where: () => 'Beside the consul Paullus, near the end', at: () => [-9, 9], from: 82, cast: 11.2, cloud: 0.8, light: () => ({ sky: 'evening', sun: [-0.86, 0.42, 0.40], dust: 0.18 }), wind: [0.2, 0],
+  { id: 'paullus', from: 82, cast: 11.2, cloud: 0.8, light: () => ({ sky: 'evening', sun: [-0.86, 0.42, 0.40], dust: 0.18 }), wind: [0.2, 0],
     eye: [[82, 1.5, 1.62, 5.6, -0.55, 1.0, -0.6], [88, 0.6, 1.58, 4.9, -0.75, 1.02, -0.6]],
     names: () => ({}),
     draw(k) {
@@ -171,7 +171,7 @@ export const STAGES = [
       [[2.6, -2.2, 0.2], [-4.6, -3.2, 0.6], [3.7, 0.6, 0.9], [-3.9, 1.4, 0.4]].forEach(([x, z, s], i) => k.man(i % 2 ? 'gaul' : 'legion', i, { x, z, yaw: s * 9, job: 'lie', seed: s })); k.tread(0, -3, 11, 0.8); litter(k, [0, -2.5], 6, 9, 7, [1, 4.5, 4.2]); k.strew('tuft', 24, [0, 1], 5, 41); k.put('olive', 6.5, 0, -11, { room: 5 }); for (let i = 0; i < 3; i++) k.dust(-8 + i * 8, 0, -20, { n: 5, from: 0.6, to: 2.4, rise: 2.2, drift: 2, seed: i + 90 }); k.birds(4, 16, -34, 5, 12, 6);
     } },
 
-  { id: 'field', where: () => 'On the field that evening', at: () => [4, 4], from: 88, cast: 12.3, cloud: 1.1, hill: 1.1, light: () => ({ sky: 'evening', sun: EVE, disc: [-0.20, 0.155, -1] }), wind: [0.15, 0],
+  { id: 'field', from: 88, cast: 12.3, cloud: 1.1, hill: 1.1, light: () => ({ sky: 'evening', sun: EVE, disc: [-0.20, 0.155, -1] }), wind: [0.15, 0],
     eye: [[88, 1.5, 1.95, 6.8, 0.2, 0.95, -8], [100, 0.2, 2.0, 5.8, 0.1, 0.98, -8]],
     names: () => ({ legions: [-3.5, 2.3, -14], centre: [2.7, 4.3, -11.5] }),
     draw(k) {
@@ -181,7 +181,7 @@ export const STAGES = [
       for (let i = 0; i < 90; i++) { const x = (share(i * 1.3 + 8) - 0.5) * 90, z = -20 - 80 * share(i * 2.1 + 5); k.put('fallen', x, 0, z, { turn: i, tint: i % 7 === 6 ? DYE.gaul : DYE.rome, room: 1.6 }); } litter(k, [0, -9], 13, 30, 9, [1, 6, 4]); k.strew('scutum', 40, [0, -40], 34, 12, { tints: LOST });
       // Those who are left: some sit, one is helped to his feet, a few stand about in twos and threes.
       [['gaul', 3.0, -9.6, 2.4, 'idle'], ['gaul', 4.1, -10.1, -1.2, 'stand'], ['spaniard', 5.0, -9.4, -2.2, 'stand'], ['spaniard', -5.2, -7.6, 0.6, 'kneel'], ['african', -9, -16, 1.2, 'stand'], ['african', -7.8, -16.6, -1.4, 'idle'], ['gaul', -2.6, -20, 0.4, 'slump'], ['heavyHorse', 9, -19, -1, 'stand']].forEach(([kind, x, z, yaw, job], i) => k.man(kind, i, { x, z, yaw, job, arm: job === 'stand' ? TOOL.spear : undefined, seed: seedOf(i, 2), grime: 0.3 }));
-      for (let i = 0; i < 6; i++) k.man('romanHorse', i, { path: [[88, -14 - i * 3, -118 - i * 2], [101, 40 - i * 3, -150 - i * 2]], rides: true, job: 'lookBack', seed: seedOf(i, 4) }); // Varro and the few who got away with him
+      for (let i = 0; i < 6; i++) k.man(i === 2 ? 'tribune' : 'romanHorse', i === 2 ? 0 : i, { path: [[88, -14 - i * 3, -118 - i * 2], [101, 40 - i * 3, -150 - i * 2]], rides: true, job: 'lookBack', seed: seedOf(i, 4) }); // a few of those who got away, a tribune among them
       k.put('citadel', 74, 0, -300, { room: 90, fine: 1000 }); k.tread(0, -10, 20, 0.7); k.strew('tuft', 40, [0, -3], 9, 43); k.birds(-4, 13, -30, 8, 12, 4); k.birds(6, 3.5, -40, 4, 4, 9); k.put('pine', -17, 0, -46, { room: 8 });
     } },
 ];
@@ -189,8 +189,12 @@ export const STAGES = [
 export function stageAt(t) { let i = 0; while (i < STAGES.length - 1 && STAGES[i + 1].from <= t) i++; return { stage: STAGES[i], i }; }
 /** Where the reader's eye is, which way it looks, and which picture it is in (`stage` and `leg` tell engine/glide.js to set them down there at once). */
 export function eyeAt(t, out = {}) {
-  const { stage, i } = stageAt(t), q = stage.eye; let n = 0; while (n < q.length - 2 && q[n + 1][0] <= t) n++; const a = q[n], b = q[n + 1], u = b[0] > a[0] ? ease(clamp((t - a[0]) / (b[0] - a[0]))) : 1, v = a.map((x, j) => x + (b[j] - x) * u);
-  out.x = v[1]; out.y = v[2]; out.z = v[3]; const dx = v[4] - v[1], dy = v[5] - v[2], dz = v[6] - v[3]; out.look = atan2(dx, dz); out.tilt = -atan2(dy, hypot(dx, dz)); out.leg = out.stage = i * 10; return out;
+  const { stage, i } = stageAt(t); out.leg = out.stage = i * 10; return along(stage.eye, t, out);
+}
+/** The eye on a path of its own: [second, eye x, y, z, looked-at x, y, z], in order. */
+export function along(q, t, out = {}) {
+  let n = 0; while (n < q.length - 2 && q[n + 1][0] <= t) n++; const a = q[n], b = q[n + 1], u = b[0] > a[0] ? ease(clamp((t - a[0]) / (b[0] - a[0]))) : 1, v = a.map((x, j) => x + (b[j] - x) * u);
+  out.x = v[1]; out.y = v[2]; out.z = v[3]; const dx = v[4] - v[1], dy = v[5] - v[2], dz = v[6] - v[3]; out.look = atan2(dx, dz); out.tilt = -atan2(dy, hypot(dx, dz)); return out;
 }
 /** What the eye may not go below. */
 export const floorAt = () => 0;

@@ -32,13 +32,13 @@ export function* floor(canvas, view, { width, height, dpr = 1 }) {
   if (!(yield* settled(gl, [bed, stone]))) return null;
   const buffer = (d, use) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, d, use); return b; }, tri = buffer(new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW), quad = buffer(new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW), ground = buffer(fixed, gl.STATIC_DRAW), troops = buffer(live.byteLength, gl.DYNAMIC_DRAW);
   const U = (p, n) => gl.getUniformLocation(p, n), bind = (p, n, size, stride, off, each) => { const at = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, size, gl.FLOAT, false, stride * 4, off * 4); many.vertexAttribDivisorANGLE(at, each); };
-  const box = [-view.wide / 2, view.top, view.wide, view.high];
+  let box = view.at(0);
   const common = (p, lamp) => { gl.useProgram(p); gl.uniform4fv(U(p, 'u_view'), box); gl.uniform2fv(U(p, 'u_lamp'), lamp); };
   const pass = (n, count) => { gl.uniform1f(U(stone, 'u_pass'), n); many.drawArraysInstancedANGLE(gl.TRIANGLE_STRIP, 0, 4, count); };
   return { stones: stones.length, troops: MOST, draw: (t) => men(live, view, t), frame(clock, now = clock, come = 1) {
-    const lamp = [view.wide / view.high * 0.42 + Math.sin(now * 0.17) * 0.12, 0.28], count = men(live, view, clock); gl.viewport(0, 0, canvas.width, canvas.height); gl.disable(gl.BLEND);
+    box = view.at(clock); const lamp = [view.wide / view.high * 0.42 + Math.sin(now * 0.17) * 0.12, 0.28], count = men(live, view, clock); gl.viewport(0, 0, canvas.width, canvas.height); gl.disable(gl.BLEND);
     common(bed, lamp); gl.bindBuffer(gl.ARRAY_BUFFER, tri); bind(bed, 'p', 2, 0, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); common(stone, lamp); gl.uniform1f(U(stone, 'u_t'), clock); gl.uniform1f(U(stone, 'u_come'), come); gl.uniform1f(U(stone, 'u_px'), (view.high / canvas.height) * 0.75);
+    gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA); common(stone, lamp); gl.uniform1f(U(stone, 'u_t'), clock); gl.uniform1f(U(stone, 'u_come'), come); gl.uniform1f(U(stone, 'u_px'), (box[3] / canvas.height) * 0.75);
     gl.bindBuffer(gl.ARRAY_BUFFER, quad); bind(stone, 'a_corner', 2, 0, 0, 0); gl.bindBuffer(gl.ARRAY_BUFFER, ground); [['a_from', 4, 0], ['a_to', 4, 4], ['a_time', 4, 8], ['a_size', 3, 12], ['a_dye', 4, 15]].forEach(([n, size, off]) => bind(stone, n, size, 19, off, 1));
     for (const n of [0, 1, 2]) pass(n, stones.length);
     gl.bindBuffer(gl.ARRAY_BUFFER, troops); gl.bufferSubData(gl.ARRAY_BUFFER, 0, live.subarray(0, count * FLOATS)); bind(stone, 'a_from', 4, FLOATS, 0, 1); bind(stone, 'a_size', 3, FLOATS, 4, 1); bind(stone, 'a_dye', 4, FLOATS, 7, 1);
