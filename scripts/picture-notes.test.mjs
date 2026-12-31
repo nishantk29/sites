@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { missingNotes } from './picture-notes.mjs';
-import { typesFor } from './pictures.mjs';
+import { lookApps, typesFor } from './pictures.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -25,4 +25,11 @@ test('every app has page types, and every site is listed by name', () => {
     assert.ok(typesFor(`${dir}/${name}`)?.length, `${dir}/${name}`);
     if (dir === 'sites') assert.ok(JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/page-types.json'), 'utf8'))[`${dir}/${name}`], `${dir}/${name} is not in scripts/page-types.json`);
   }
+});
+
+test('only apps whose looks could have changed are pictured', () => {
+  const apps = ['games/hearts', 'sites/power'];
+  assert.deepEqual(lookApps(['sites/power/public/styles.css', 'scripts/pictures.mjs', '.github/workflows/ci.yml'], apps), ['sites/power']);
+  assert.deepEqual(lookApps(['sites/power/test/a.test.js', 'games/hearts/README.md'], apps), []);
+  assert.deepEqual(lookApps(['packages/foundation/lines.mjs'], apps), apps);
 });

@@ -15,6 +15,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TYPES = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/page-types.json'), 'utf8'));
 export const typesFor = (app, types = TYPES) => types[app] || types[app.split('/')[0]];
 
+// The apps whose looks a list of changed files could alter: an app's own files, or every app when shared code changed.
+// Tests and write-ups alter nothing anyone sees.
+export function lookApps(files, apps) {
+  const seen = files.filter((f) => !/(^|\/)(test|tests|e2e|docs)\/|\.md$|\.test\.[a-z]+$/.test(f));
+  return seen.some((f) => f.startsWith('packages/')) ? apps : apps.filter((a) => seen.some((f) => f.startsWith(`${a}/`)));
+}
+
 const PHONE = { width: 390, height: 664 };
 const KEYBOARD = 300;
 
@@ -66,7 +73,9 @@ async function shoot(browser, base, type) {
 // Returns '' when the two look the same, else the two side by side.
 async function beside(page, before, after) {
   if (before && after) {
-    if (!(await differ(page, before.compared, after.compared))) return '';
+    const where = await differ(page, before.compared, after.compared);
+    if (!where) return '';
+    console.log(`differs: ${where}`);
   } else if (!before && !after) return '';
   const url = (png) => (png ? `data:image/png;base64,${png.toString('base64')}` : '');
   await page.setContent('<style>body{margin:0;background:#c00;font:28px sans-serif;color:#fff}figure{margin:0}main{display:flex;gap:16px;width:max-content;align-items:start}img{width:390px;display:block}</style><main></main>');
@@ -86,9 +95,16 @@ function differ(page, a, b) {
     if (x.width !== y.width || x.height !== y.height) return true;
     const data = (i) => { const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0); return g.getImageData(0, 0, i.width, i.height).data; };
     const d = data(x), e = data(y);
+    const box = [x.width, x.height, 0, 0];
     let off = 0;
-    for (let k = 0; k < d.length; k += 4) if (Math.abs(d[k] - e[k]) + Math.abs(d[k + 1] - e[k + 1]) + Math.abs(d[k + 2] - e[k + 2]) > 24) off++;
-    return off >= 40; // a stray anti-aliased dot is not a change
+    for (let k = 0; k < d.length; k += 4) {
+      if (Math.abs(d[k] - e[k]) + Math.abs(d[k + 1] - e[k + 1]) + Math.abs(d[k + 2] - e[k + 2]) <= 24) continue;
+      off++;
+      const px = (k / 4) % x.width, py = Math.floor(k / 4 / x.width);
+      box[0] = Math.min(box[0], px); box[1] = Math.min(box[1], py); box[2] = Math.max(box[2], px); box[3] = Math.max(box[3], py);
+    }
+    // a stray anti-aliased dot is not a change
+    return off >= 40 && `${off} dots, from ${box[0] / 2},${box[1] / 2} to ${box[2] / 2},${box[3] / 2}`;
   }, [a, b].map((png) => `data:image/png;base64,${png.toString('base64')}`));
 }
 
@@ -117,7 +133,8 @@ function releasedCopy(base, apps) {
 async function main(args) {
   const take = (flag, or) => { const i = args.indexOf(flag); return i < 0 ? or : args.splice(i, 2)[1]; };
   const out = path.resolve(take('--out', 'pictures')), base = take('--base', 'origin/main');
-  const apps = args.filter((a) => fs.existsSync(path.join(ROOT, a, 'wrangler.jsonc')));
+  const touched = execFileSync('git', ['diff', '--name-only', `${base}...HEAD`], { cwd: ROOT }).toString() + execFileSync('git', ['diff', '--name-only', 'HEAD'], { cwd: ROOT }).toString();
+  const apps = lookApps(touched.split('\n'), args.filter((a) => fs.existsSync(path.join(ROOT, a, 'wrangler.jsonc'))));
   fs.mkdirSync(out, { recursive: true });
   const changed = [];
   const released = releasedCopy(base, apps);
@@ -142,13 +159,14 @@ async function main(args) {
         if (!up.now) { failed++; continue; }
         for (const type of typesFor(app)) {
           const id = `${app}:${type.name}`;
-          const take = async () => {
-            const after = await picture('now', type).catch((e) => { console.log(`::error title=Pictures::${id}: ${e.message.split('\n')[0]}`); failed++; return null; });
+          const after = await picture('now', type).catch((e) => { console.log(`::error title=Pictures::${id}: ${e.message.split('\n')[0]}`); failed++; return null; });
+          // The released page is taken twice. A page that moves by itself looks like one of the two; a real change like neither.
+          let pair = '';
+          for (let go = 0; go < 2; go++) {
             const before = await picture('was', type).catch(() => null);
-            return beside(sheet, before, after);
-          };
-          // A difference is taken twice: a page caught mid-movement on a slow machine is not a change.
-          const pair = (await take()) && (await take());
+            pair = await beside(sheet, before, after);
+            if (!pair) break;
+          }
           if (!pair) continue;
           fs.writeFileSync(path.join(out, `${id.replace(/[/:]/g, '--')}.png`), pair);
           changed.push(id);
