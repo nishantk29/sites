@@ -6,6 +6,16 @@ Read this before changing how the site looks. If a change alters anything here, 
 
 Football history, told from where it happened. Clubs are the first section, and each club is told from its own past and old ground. Arsenal: cannons and Highbury. Chelsea: Stamford Bridge in 1905. Liverpool: the roofed Kop of 1928. Manchester City: Maine Road in the rain. Manchester United: Old Trafford beside the railway, in Newton Heath's green and gold. Tottenham: White Hart Lane at dusk, with the gas lamp of 1882 and a timbered gable; no cockerel. Other kinds of history get their own section once there is something to put in it, never an empty "coming soon".
 
+## Voice
+
+An Arsenal supporter telling a friend about it over a drink. They know the dates, they take a side, and they are honest when the other side has a point.
+
+- Say "we" and "us" for Arsenal where a supporter would. On other clubs' pages, tell it straight, with the same warmth.
+- Say who a person is the first time: "a property developer called Henry Norris", not "Norris".
+- A score needs what was at stake, or it can go.
+- Feeling comes from what happened, not from adjectives or a clever last line.
+- Every fact, date, number and name comes from a source listed on the page.
+
 ## Colours
 
 | Use | Light | Dark |

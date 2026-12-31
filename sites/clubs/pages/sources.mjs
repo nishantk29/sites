@@ -3,6 +3,7 @@ const S = {
   founded: ['Arsenal: Royal Arsenal formed in Woolwich', 'https://www.arsenal.com/history/laying-the-foundations/-royal-arsenal-formed-in-woolwich'],
   move: ['Arsenal: the club moves from Woolwich to Highbury', 'https://www.arsenal.com/history/laying-the-foundations/club-moves-from-woolwich-to-highbury'],
   highbury: ['Arsenal: Highbury', 'https://www.arsenal.com/history/arsenal-stadium-highbury'],
+  norris: ['Arsenal: Henry Norris and the Fulham merger that never was', 'https://www.arsenal.com/feature/the-story-of-how-arsenal-and-fulham-nearly-merged-aLWn32C03JJi'],
   east: ["Arsenal: Highbury's East Stand is opened", 'https://www.arsenal.com/history/ggm-43-highbury-s-east-stand-is-opened'],
   chapman: ["Arsenal: Herbert Chapman's Arsenal, 100 years on", 'https://www.arsenal.com/news/herbert-chapmans-arsenal-101-years'],
   honours: ['Arsenal: honours', 'https://www.arsenal.com/men/honours'],

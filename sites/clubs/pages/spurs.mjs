@@ -1,4 +1,4 @@
-// The rivalry. Arsenal's side of the story, with Tottenham's case given fairly and the numbers checked.
+// The rivalry, told by an Arsenal supporter to a friend (DESIGN.md, Voice). Tottenham's case is given fairly and the numbers checked.
 import { map } from './art.mjs';
 import { sources } from './sources.mjs';
 
@@ -9,38 +9,35 @@ export default {
   file: 'arsenal/spurs/index.html',
   path: '/arsenal/spurs/',
   title: 'Why hate the Spurs? Arsenal and Tottenham',
-  description: 'Why Arsenal and Tottenham cannot stand each other: the 1913 move, the 1919 vote, titles won on the other side\'s pitch, and the record so far.',
+  description: 'Arsenal crossed London in 1913 and took a top-division place from Tottenham in 1919. What happened then, and since.',
   main: `<div class="hero hero--map">
-<div class="hero__say"><h1>Why hate the Spurs?</h1><p class="lead">Because in 1913 Arsenal moved in down the road. Tottenham objected then, and neither side has let it go.</p></div>
+<div class="hero__say"><h1>Why hate the Spurs?</h1><p class="lead">They were here first, and they’ve never got over what came next. Arsenal crossed London in 1913, took Tottenham’s place in the top division in 1919, and have since won the league twice on Tottenham’s own pitch.</p></div>
 <div class="hero__map">${map}</div>
 </div>
 <section class="band band--score"><div class="wrap-in"><h2>The score so far</h2>
 <dl class="score"><div><dt>Arsenal wins</dt><dd>75</dd></div><div><dt>Draws</dt><dd>49</dd></div><div><dt>Spurs wins</dt><dd>55</dd></div></dl>
-<p>League matches from December 1909 to 6 December 2026, when the 200th derby in all competitions finished 1-1. Spurs have not beaten Arsenal in the league since May 2022.</p></div></section>
+<p>League games, 1909 to 6 December 2026. Spurs haven’t beaten us in the league since May 2022.</p></div></section>
 <div class="story">
-${moment('1887', 'The first meeting', `<p>Royal Arsenal played Tottenham Hotspur, a club started by schoolboys in 1882, on Tottenham Marshes in November 1887. It was a friendly, and it was abandoned for bad light with Spurs 2-1 up.</p>
-<p>The first league meeting came in December 1909. Arsenal won 1-0.</p>`)}
-${moment('1913', 'The move', `<p>Until then the two were on opposite sides of London. Highbury is about four miles from White Hart Lane, and Spurs, with Clapton Orient and local residents, tried to stop it. The Football League refused to step in.</p>`)}
-<section class="chapter" id="vote"><p class="when">1919</p><div><h2>The vote</h2>
-<p>When football restarted after the First World War, the First Division grew from 20 clubs to 22. Chelsea, who had finished in the bottom two, were let stay. Tottenham had finished bottom and hoped for the same. Instead the other clubs voted on the last place: Arsenal 18, Tottenham 8, Barnsley 5, Wolves 4, others 6. Arsenal had finished sixth in the Second Division.</p>
-<div class="sides"><div><h3>The case against</h3><p>Barnsley finished third and Spurs were already in the top division. Norris lobbied hard, and was banned from football in 1927 over money matters. A local Tottenham paper called the result a gross injustice.</p></div>
-<div><h3>The case for</h3><p>Arsenal argued long service: they had been in the League since 1893, years before Spurs. No bribe has ever been shown, and no newspaper of the day reported one. The famous speech for Arsenal by the League's president appears in accounts written decades later, not in the reports from 1919.</p></div></div>
-<p>Spurs won the Second Division the next season and came straight back up.</p></div></section>
-${moment('1971', 'Champions at their place', `<p>Ray Kennedy's late header won the game 1-0 at White Hart Lane, and with it Arsenal's first league title in 18 years.</p>`)}
-${moment('1987 to 1993', 'Three semi-finals', `<p>1987, League Cup: level after two legs, so a third game was played. Spurs scored first in that one too, at White Hart Lane, and David Rocastle still won it for Arsenal.</p>
-<p>1991, FA Cup, the first semi-final played at Wembley: Spurs won 3-1, starting with a Paul Gascoigne free kick from a very long way out.</p>
-<p>1993, FA Cup, Wembley again: Tony Adams headed the only goal.</p>`)}
-${moment('2001', 'Sol Campbell', `<p>Tottenham's captain let his contract run out and joined Arsenal for nothing. In his first season Arsenal did the Double. Some Spurs supporters still will not say his name.</p>`)}
-${moment('2004 and 2006', 'Champions there again, then fourth', `<p>A 2-2 draw at White Hart Lane in April 2004 made the Invincibles champions, again on Tottenham's grass.</p>
-<p>In 2006, on the last day at Highbury, Spurs needed to stay ahead for a Champions League place. They lost at West Ham, Arsenal beat Wigan, and fourth place changed hands.</p>`)}
-${moment('2008', 'To be fair to them', `<p>Spurs beat Arsenal 5-1 in the second leg of a League Cup semi-final, then won the cup. In May 2022 a 3-0 win helped them take the last Champions League place from Arsenal.</p>`)}
+${moment('1913', 'Arsenal move in', `<p>Arsenal were going broke in Woolwich, down in south-east London. So their chairman, a property developer called Henry Norris, packed the club up and moved it to Highbury, on Tottenham’s side of town. Spurs complained. The Football League let him do it.</p>`)}
+<section class="chapter" id="vote"><p class="when">1919</p><div><h2>The vote they still bring up</h2>
+<p>After the First World War the top division grew by two clubs. Tottenham had finished bottom and hoped to stay up. Instead the last place went to a vote: Arsenal 18, Tottenham 8, Barnsley 5, Wolves 4, others 6. Arsenal had only finished fifth in the division below.</p>
+<div class="sides"><div><h3>Why they’re cross</h3><p>Norris, by then an MP, lobbied hard, and in 1927 he was banned from football for illegal payments to players. A Tottenham paper called the vote a gross injustice.</p></div>
+<div><h3>Why we’re not sorry</h3><p>Arsenal had been in the League since 1893, long before Spurs. Nobody has ever shown a bribe.</p></div></div>
+<p>Spurs came straight back up a year later.</p></div></section>
+${moment('1971', 'The title, at their place', `<p>Last game of the season, at their ground. Three minutes left, Ray Kennedy headed in the only goal. Champions for the first time in 18 years.</p>`)}
+${moment('1987', 'They scored first. So?', `<p>A League Cup semi-final. Spurs scored first in all three games and still went out, beaten by David Rocastle’s late goal at White Hart Lane.</p>`)}
+${moment('1991 and 1993', 'Wembley, twice', `<p>FA Cup semi-finals. In 1991 Paul Gascoigne scored a free kick from miles out and Spurs won 3-1. That one is theirs. In 1993 Tony Adams headed the only goal.</p>`)}
+${moment('2001', 'Sol Campbell', `<p>Their captain let his contract run out, joined us for nothing and won the league and FA Cup in his first season.</p>`)}
+${moment('2004', 'Champions there again', `<p>A point at White Hart Lane would do it. Arsenal led 2-0, Spurs pulled it back to 2-2, and we were champions anyway. We didn’t lose a league game all season.</p>`)}
+${moment('2006', 'Last day at Highbury', `<p>Spurs only had to stay ahead of us to reach the Champions League. They lost at West Ham, we beat Wigan, and fourth place was ours.</p>`)}
+${moment('2008 and 2022', 'To be fair to them', `<p>In 2008 they thrashed Arsenal 5-1 in a League Cup semi-final and went on to win it. In May 2022 they beat us 3-0 on their way to taking the last Champions League place.</p>`)}
 </div>
-<section class="band"><div class="wrap-in"><h2>The cabinets</h2>
+<section class="band"><div class="wrap-in"><h2>Who’s won more</h2>
 <table class="versus"><caption class="visually-hidden">Major trophies, Arsenal and Tottenham</caption><thead><tr><th scope="col">Trophy</th><th scope="col">Arsenal</th><th scope="col">Spurs</th></tr></thead><tbody>
 ${tally('League titles', 14, 2)}${tally('FA Cups', 14, 8)}${tally('League Cups', 2, 4)}${tally('European trophies', 2, 4)}
 </tbody></table>
-<p>Spurs won the first Double of the 20th century, in 1961, and were the first British club to win a European trophy, in 1963. Their last league title was also 1961.</p>
-<p>Arsenal supporters mark St Totteringham's Day: the date each season when Spurs can no longer finish above them.</p></div></section>
-<section class="band band--next"><div class="wrap-in"><h2>Now the other half</h2><p>How a gun factory’s team became champions fourteen times.</p><p><a class="nk-btn nk-btn--primary" href="/arsenal/">The Arsenal story</a></p></div></section>
-${sources(['first', 'why', 'move', 'vote', 'voteHistory', 'mckenna', 'lane', 'cups', 'campbell', 'farewell', 'record', 'derby200', 'honours', 'spurs'])}`,
+<p>Give them 1961, the 20th century’s first league and FA Cup double, and 1963, the first European trophy for a British club. They haven’t won the league since 1961.</p>
+<p>And there’s St Totteringham’s Day: the day they can’t catch us any more.</p></div></section>
+<section class="band band--next"><div class="wrap-in"><h2>Where Arsenal came from</h2><p><a class="nk-btn nk-btn--primary" href="/arsenal/">The Arsenal story</a></p></div></section>
+${sources(['first', 'why', 'move', 'norris', 'vote', 'voteHistory', 'mckenna', 'lane', 'cups', 'campbell', 'farewell', 'record', 'derby200', 'honours', 'spurs'])}`,
 };
