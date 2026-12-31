@@ -16,6 +16,8 @@
 /* The words fill their lines, and stay as they first came: pre-line keeps the shared script (lines.js) from joining the last two. */
 .tell__line p, .choice span { white-space: pre-line; }
 .tell__line [hidden] { display: none; }
+/* Each side's colour on the floor, on its own word (pages, `side`). */
+.side { font-weight: inherit; } .side--best { color: #6fd8cc; } .side--rest { color: #d9a2ff; } .side--rome { color: #ff9a80; }
 .tell__line > :not([hidden]) { animation: told 0.42s cubic-bezier(0.2, 0.7, 0.2, 1); }
 @keyframes told { from { opacity: 0; transform: translateY(10px); } }
 .tell__row { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); min-height: var(--control-h); }

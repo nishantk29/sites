@@ -8,8 +8,9 @@ Choices made on purpose:
 - The reader is Hannibal until the choice; the replies tell them so ("So did Hannibal").
 - Nothing is made up: the ancient writers give only the plan he chose, and Dig deeper says so for the other two. The grain and the thought of
   running for Gaul are Livy 22.40 and 22.43, the store at Cannae Polybius 3.107, Scipio as a young officer Livy 22.53, the horsemen at Zama
-  Polybius 15.14.
+  Polybius 15.14. The riders under Scipio's line are the few who got away with Varro; nobody says how Scipio left the field.
 - The floor from above shows Rome red, the Spaniards and Gauls purple and the Africans teal, plainer than their clothes, so the shape is read at once.
+  The light troops are left out of it, and the ends of the lines are drawn a little apart (`tidy`), because both hid the trap from first-time readers.
 
 ## The pictures (third version, 26 December 2026)
 

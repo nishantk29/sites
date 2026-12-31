@@ -87,7 +87,7 @@ test('every job gives a whole pose at every moment, and a man who has fallen sta
 
 // What Polybius says, and the pictures must keep to.
 const on = (l, kind) => l.men.filter((m) => m.kind === kind), south = (m) => Math.cos(m.yaw) < 0;
-test('Rome faces south and Hannibal’s line north until the jaws close', () => {
+test('Rome faces south and Hannibal’s line north until the two ends turn in', () => {
   for (const t of [3, 34, 40, 46]) { const l = look(t), rome = on(l, 'legion'), gauls = on(l, 'gaul'); assert.ok(rome.every(south), `a legionary looks the wrong way at ${t}s`); assert.ok(gauls.every((m) => !south(m)), `a Gaul looks the wrong way at ${t}s`); }
 });
 test('the middle of Hannibal’s line goes back a step at a time, and does not turn and run', () => {

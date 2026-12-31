@@ -9,7 +9,7 @@ const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const story = text(page.slice(page.indexOf('<section class="tell"'), page.indexOf('<details class="deeper"'))), deeper = text(page.slice(page.indexOf('<details class="deeper"'), page.indexOf('</details>')));
 
 test('the joke is told as Plutarch has it, before the fighting starts', () => {
-  assert.match(story, /something more amazing/); assert.match(story, /Not one of them is called Gisco/); assert.ok(story.indexOf('Gisco') < story.indexOf('by the river'));
+  assert.match(story, /something more amazing/); assert.match(story, /not one man is called Gisco/); assert.ok(story.indexOf('Gisco') < story.indexOf('by the river'));
 });
 
 test('the story says where and when it was, and only after the reader has seen it', () => {

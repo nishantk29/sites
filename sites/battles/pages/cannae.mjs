@@ -18,6 +18,8 @@ const PLANS = {
   ends: stones([ROME, [19, 34, 7, 1, 'rest'], [9, 34, 2, 3, 'best'], [54, 34, 2, 3, 'best']]),
   back: stones([ROME, [9, 44, 11, 1, 'rest'], [24, 49, 5, 1, 'best']]),
 };
+// Each side's word wears its colour on the floor, the first times it is met, so the picture from above needs no key.
+const side = (name) => (words) => `<b class="side side--${name}">${words}</b>`, best = side('best'), rest = side('rest'), rome = side('rome');
 const choice = (id, words) => `<button type="button" class="choice" data-choice="${id}">${PLANS[id]}<span>${words}</span></button>`;
 
 page({
@@ -43,23 +45,23 @@ page({
     <div data-beat="ask" hidden>
       <p>What do you do?</p>
       <div class="choices">
-        ${choice('middle', 'Put your best men in the middle')}
-        ${choice('ends', 'Put your best men on the two ends')}
+        ${choice('middle', `Put your ${best('best men')} in the middle`)}
+        ${choice('ends', `Put your ${best('best men')} on the two ends`)}
         ${choice('back', 'Pull back and wait')}
       </div>
     </div>
     <div data-beat="reply" hidden>
-      <p data-when="middle" hidden>That’s a pushing match, against nearly twice as many men. Hannibal sent his best men to the two ends and left his middle thin.</p>
-      <p data-when="ends">So did Hannibal. It left his middle thin, right where the Romans were heading.</p>
-      <p data-when="back" hidden>You’d be safe, but far from home with 50,000 men to feed. Hannibal stayed, with his best men on the two ends and his middle thin.</p>
+      <p data-when="middle" hidden>That’s a pushing match, against nearly twice as many men. Hannibal, in your place, sent his ${best('best men')} to the two ends and left his ${rest('middle')} thin.</p>
+      <p data-when="ends">So did Hannibal, the general in your place. It left his ${rest('middle')} thin, right where the ${rome('Romans')} were heading.</p>
+      <p data-when="back" hidden>You’d be safe, but 50,000 men need feeding. Hannibal, in your place, stayed. He sent his ${best('best men')} to the two ends and left his ${rest('middle')} thin.</p>
     </div>
-    <p data-beat="gisco" hidden>His officer Gisco was amazed at how many Romans there were.</p>
-    <p data-beat="joke" hidden>“Here’s something more amazing,” said Hannibal. “Not one of them is called Gisco.” They rode off laughing.</p>
-    <p data-beat="river" hidden>The horsemen fought first, by the river. Hannibal’s won, and rode on out of sight.</p>
-    <p data-beat="hits" hidden>Hannibal stood in the middle himself, with his Gauls, and let the Romans push.</p>
+    <p data-beat="gisco" hidden>Beside Hannibal, an officer called Gisco was amazed at how many Romans there were.</p>
+    <p data-beat="joke" hidden>“Here’s something more amazing,” said Hannibal. “In all that crowd, not one man is called Gisco.” Everyone laughed.</p>
+    <p data-beat="river" hidden>The horsemen fought first, by the river. Hannibal’s, in teal, won and rode on out of sight.</p>
+    <p data-beat="stands" hidden>Hannibal himself stood in the thin middle, and let the Romans push.</p>
     <p data-beat="bends" hidden>It bent. The Romans saw it give, and crowded in.</p>
-    <p data-beat="ends" hidden>His best men, still waiting on the two ends, turned inwards.</p>
-    <p data-beat="behind" hidden>And the horsemen came back, from behind.</p>
+    <p data-beat="ends" hidden>His best men, on the two ends, turned inwards.</p>
+    <p data-beat="behind" hidden>Then his horsemen came back, behind the Romans.</p>
     <p data-beat="inside" hidden>The bigger army was now inside the smaller one.</p>
     <p data-beat="packed" hidden>Packed that tight, only the Romans on the outside could fight.</p>
     <p data-beat="evening" hidden>By evening most of them were dead.</p>
@@ -87,8 +89,8 @@ page({
   <tbody role="rowgroup">
     <tr role="row"><th scope="row" role="rowheader">Infantry</th><td data-label="Rome">about 80,000</td><td data-label="Hannibal">about 40,000</td></tr>
     <tr role="row"><th scope="row" role="rowheader">Cavalry</th><td data-label="Rome">about 6,000</td><td data-label="Hannibal">about 10,000</td></tr>
-    <tr role="row"><th scope="row" role="rowheader">Dead, by Polybius</th><td data-label="Rome">about 70,000</td><td data-label="Hannibal">about 5,700</td></tr>
-    <tr role="row"><th scope="row" role="rowheader">Dead, by Livy</th><td data-label="Rome">about 48,000</td><td data-label="Hannibal">about 8,000</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Dead, as Polybius counted</th><td data-label="Rome">about 70,000</td><td data-label="Hannibal">about 5,700</td></tr>
+    <tr role="row"><th scope="row" role="rowheader">Dead, as Livy counted</th><td data-label="Rome">about 48,000</td><td data-label="Hannibal">about 8,000</td></tr>
   </tbody>
 </table></div>
 <p>About 10,000 of the Roman infantry were left to guard the camp and are not shown. Polybius says they were taken prisoner afterwards.</p>
@@ -107,14 +109,14 @@ page({
 </ol>
 <h2>Your three choices</h2>
 <ul class="points">
-  <li><strong>Best men in the middle.</strong> Meeting a push with your strongest men is the obvious answer. Hannibal would have been pushing against nearly twice as many men on foot, though. Polybius and Livy don’t say whether he thought about it.</li>
+  <li><strong>Best men in the middle.</strong> Meeting a push with your strongest men is the obvious answer. Hannibal would have been pushing against nearly twice as many men on foot, though. That reasoning is ours: the ancient writers tell only the plan he chose.</li>
   <li><strong>Best men on the two ends.</strong> <a href="${POLY}">Polybius</a> says the Spaniards and Gauls stood in the middle, pushed forward in a curve that thinned out towards the sides, with the Africans held back at both ends. Hannibal and his brother Mago stood in the middle with them.</li>
   <li><strong>Pulling back.</strong> <a href="https://en.wikisource.org/wiki/From_the_Founding_of_the_City/Book_22">Livy</a> says that a few weeks earlier only about ten days of grain were left, the Spaniards were ready to desert, and Hannibal thought of making a run for Gaul with his horsemen. Then, Polybius says, he took a Roman grain store at Cannae. That bought him some time, but he still had an army to feed in enemy country.</li>
 </ul>
 <h2>Why it worked</h2>
 <ul class="points">
   <li><strong>Pushing was no use.</strong> Hannibal had fewer infantry and better horsemen. He could not win by pushing, so he made Rome push.</li>
-  <li><strong>Crowding.</strong> Each step back by Hannibal’s middle drew the legions deeper in, and each step they took after it packed them tighter. Soldiers who are packed that close cannot fight with most of their numbers.</li>
+  <li><strong>Crowding.</strong> Each step back by Hannibal’s middle drew the legions deeper in, and each step they took after it packed them tighter. In a crowd that tight, only the men on the outside can reach an enemy.</li>
   <li><strong>Its name.</strong> Holding the enemy in the middle and bringing both ends round is called double envelopment.</li>
   <li><strong>Studied since.</strong> Armies have studied Cannae ever since as the model of it. <a href="https://en.wikipedia.org/wiki/Battle_of_Cannae">The German chief of staff Alfred von Schlieffen</a> wrote a book on it. In 1526 Babur won much the same way in India, with riders sent round both ends of a bigger army, at <a href="/panipat/">First Panipat</a>.</li>
 </ul>
@@ -144,7 +146,7 @@ page({
   <li><strong>What it is.</strong> The mosaic is our own design in the Roman manner. It is <em>not</em> a picture that survives from the battle.</li>
   <li><strong>Why a mosaic.</strong> Laid-stone floors were only beginning to appear in Italy around that time, and the best-known Roman battle mosaic, the <a href="https://smarthistory.org/alexander-mosaic-from-the-house-of-the-faun-pompeii">Alexander Mosaic from Pompeii</a>, was made about 100 years later. So Hannibal is shown here in the art of the people who eventually beat Carthage.</li>
   <li><strong>How it is laid.</strong> Each stone has one colour, with mortar round it. A row or two of stones follows the edge of every figure, as the best mosaic makers did it, and the sky and ground run in level rows. Many of the stones look like glass, which Romans came to use on walls, as in the <a href="https://smarthistory.org/neptune-amphitrite-herculaneum">House of Neptune and Amphitrite</a> at Herculaneum.</li>
-  <li><strong>The floor that moves.</strong> When the story looks down on the field, you see it as a floor that lays itself. As the ring closes, its stones slide from straight rows into a circle. The striped band shows the ring closing. It is not a thing that stood on the field.</li>
+  <li><strong>The floor that moves.</strong> When the story looks down on the field, you see it as a floor that lays itself. As the ring closes, its stones slide from straight rows into a circle. The white line shows the ring closing. It is not a thing that stood on the field. The light troops, who had fallen back behind the lines, are left out of it.</li>
   <li><strong>The clothing.</strong> The clothing follows Polybius where he describes it: Spaniards in linen with purple borders, Gauls bare to the waist, Africans carrying captured Roman arms. Rome’s light troops wear wolf skins over their helmets. The other colours are chosen so the sides are easy to tell apart, and from above the Spaniards and Gauls are all purple for the same reason.</li>
   <li><strong>The standards.</strong> The Roman ones carry a wolf, one of the five animals that <a href="https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.02.0137%3Abook%3D10%3Achapter%3D5">Pliny the Elder</a> lists on the early standards, along with the eagle. The crescent and disc were Carthaginian signs, but nobody recorded what Hannibal’s standards looked like.</li>
 </ul>
