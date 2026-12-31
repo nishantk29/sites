@@ -19,3 +19,9 @@ jobs:
         with: { node-version: 22 }
       - name: Wikidata manual links
         run: node import/adapters/wikidata.mjs
+      - name: OpenWrt table of hardware
+        run: node import/adapters/openwrt.mjs
+      - name: Z-Wave manual links
+        run: |
+          mkdir /tmp/zw && cd /tmp/zw && npm pack @zwave-js/config --silent && tar xzf zwave-js-config-*.tgz
+          cd "$GITHUB_WORKSPACE/sites/manuals" && node import/adapters/zwave.mjs /tmp/zw/package/config
