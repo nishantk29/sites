@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help is for people who don't know tech: the microphone never asks a question or names a product; the backup gets ready by itself after a tap, nothing of it loads before, it runs away from the page, and its words move nothing on the page",
+  "source": "owner ask 2026-12-30",
+  "scope": "all",
+  "check": "sites/phone-help/test/voice.test.mjs",
+  "status": "enforced",
+  "note": ""
+}

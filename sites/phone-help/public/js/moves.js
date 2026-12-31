@@ -155,7 +155,7 @@ export function move(stage, cut, look, ctx, edge = '') {
   // The whole phone, always: a corner of it says nothing about where on the phone to press.
   const wide = cut.do[0] === 'shake' ? 476 : mark || cut.fx === 'light' ? 424 : 330, high = H + 64;
   function fit() {
-    const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+    const w = stage.clientWidth, h = svg.getBoundingClientRect().height; if (!w || !h) return;
     const k = Math.min(w / wide, h / high), vw = w / k, vh = h / k, y = (H - vh) / 2;
     const on = (d) => press?.some((n) => BUTTONS[ctx.os].find((q) => q[3] === n.replace(/[+-]$/, ''))[0] === d), ink = (d) => (cut.do[0] === 'shake' ? 100 : on(d) ? (g.turn ? 84 : 78) : 16);
     const left = edge === 'left' ? Math.max(-ink('l'), 138 - vw / 2) : edge === 'right' ? Math.min(W + (g.knocks ? 132 : ink('r')) - vw, 138 - vw / 2) : 138 - vw / 2;

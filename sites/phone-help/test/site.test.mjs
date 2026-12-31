@@ -23,7 +23,8 @@ const holes = (s) => (s.match(/\{\w+\}|\[\[.+?\]\]/g) || []).sort();
 test('every language has every sentence, with the same blanks and the same phone words', () => {
   for (const { code } of langs) {
     const own = json(`lang/${code}.json`);
-    for (const key of Object.keys(en).filter((k) => !k.startsWith('_') && !k.startsWith('cuts.'))) {
+    // The words of the listening packs differ by language: voice.test.mjs.
+    for (const key of Object.keys(en).filter((k) => !k.startsWith('_') && !k.startsWith('cuts.') && !k.startsWith('spoken.'))) {
       assert.ok(own[key]?.trim(), `${code} has no ${key}`);
       assert.deepEqual(holes(own[key]), holes(en[key]), `${code} ${key} has different blanks`);
     }
@@ -444,4 +445,15 @@ test('simple mode is off until chosen, and can be switched from the front page a
   const app = readFileSync(new URL('../public/js/app.js', import.meta.url), 'utf8'), page = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
   assert.match(app, /class="simple" type="button" data-simple-switch/); // the front page
   assert.match(page, /nk-settings__choice" data-simple-switch aria-pressed="false"/); // Settings, off until chosen; the shared head script saves it (scripts/theme-toggle.test.mjs)
+});
+
+test('the pause button has a strip of its own beside the phone in every picture', async () => {
+  const { clear, LANE, EDGE } = await import('../public/js/player.js'), { W } = await import('../public/js/draw.js');
+  for (const w of [180, 240, 268, 301, 400, 700]) for (const k of [0.4, 0.66, 0.8, 1.45]) for (const x of [138, 168, 92]) {
+    const [r, rx] = clear(k, x, w, 'right'), [l, lx] = clear(k, x, w, 'left');
+    assert.ok((W + EDGE - rx) * r + w / 2 <= w - LANE + 0.01, `right ${w} ${k} ${x}`);
+    assert.ok((-EDGE - lx) * l + w / 2 >= LANE - 0.01, `left ${w} ${k} ${x}`);
+    assert.ok(r <= k && l <= k && r > 0.3 && l > 0.3);
+  }
+  assert.deepEqual(clear(0.5, 138, 700, 'right'), [0.5, 138]); // with room beside it, nothing moves
 });

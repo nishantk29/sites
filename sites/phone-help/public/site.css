@@ -119,6 +119,9 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .mic{width:64px}.go{padding-inline:var(--s5);flex-grow:1}
 .mic.on{animation:listen 1.2s ease-in-out 8}
 @keyframes listen{50%{transform:scale(1.08)}}
+/* What the microphone says lies over what is below it, so that nothing moves when it opens. */
+.over{position:relative;height:0;z-index:2}.spoken:empty{display:none}.spoken{position:absolute;inset:0 0 auto;padding:0 var(--margin) var(--s5);background:var(--ground);border-block-end:3px solid var(--words);font-size:1.125rem;line-height:1.4}.spoken p{max-width:34rem}.seek .spoken{border:0;padding-inline:0;padding-block-start:var(--s3)}
+.getting{display:flex;align-items:center;gap:var(--s4);max-width:34rem;margin-block-start:var(--s3)}.getting progress{flex:1;min-width:0;height:var(--s3);accent-color:var(--go)}.getting .big{flex:none;height:52px;min-height:52px;padding:0 var(--s4);font-size:1.1875rem}
 .quiet{font-size:1rem;line-height:1.45;color:var(--soft)}.quiet a{text-decoration:underline;text-underline-offset:4px}
 .tell{font-size:1.25rem;line-height:1.4;font-weight:700}
 
@@ -176,8 +179,8 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .trick .stage{background:var(--trick);--ground:var(--trick);--mark:#ffd21f;--good:#ffd21f}
 .glass{--pen:var(--si);--paper:var(--sp);--ground:var(--sp);--mark:#d8261c;--good:#0b7a3b}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.film{position:absolute;z-index:2;inset-block-start:var(--s2);inset-inline-end:var(--s2);width:56px;height:56px;border:0;border-radius:50%;background:#10161c;color:#fff;cursor:pointer;display:grid;place-items:center}
-.film.left{inset-inline-end:auto;left:var(--s2)}.film:not(.left){inset-inline-end:auto;right:var(--s2)}
+.film{position:absolute;z-index:2;inset-block-start:var(--s2);inset-inline-end:var(--s1);width:48px;height:48px;border:0;border-radius:50%;background:#10161c;color:#fff;cursor:pointer;display:grid;place-items:center}
+.film.left{inset-inline-end:auto;left:var(--s1)}.film:not(.left){inset-inline-end:auto;right:var(--s1)}.film.below{inset-block:auto var(--s2)}/* its strip beside the phone: LANE in js/player.js */
 .film:focus-visible{outline-color:#fff;box-shadow:0 0 0 8px #10161c}
 .side{flex:none;padding:var(--s2) var(--margin) max(var(--s4),env(safe-area-inset-bottom));display:grid;gap:var(--s2);background:var(--sheet)}
 .count{display:flex;flex-wrap:wrap;gap:0 var(--s4);font-size:1.0625rem;font-weight:600;color:var(--soft)}.count span{color:var(--words)}
@@ -198,7 +201,7 @@ body:has(> .nk-foot) > :has(+ .nk-foot){margin-bottom:0}
 .page{display:grid;grid-template-columns:minmax(0,1fr);background:var(--sheet)}
 .page .stage{min-height:clamp(210px,34svh,320px)}
 .read{padding:var(--s5) var(--margin) var(--s6);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5);align-content:start}
-.read h1{font-size:min(clamp(1.8125rem,7.4vw,2.75rem),max(9.25vw,1.8125rem));line-height:var(--tall);font-weight:800;letter-spacing:-.02em}
+.read h1{font-size:min(clamp(1.8125rem,7.4vw,2.75rem),max(9.25vw,1.8125rem));line-height:var(--tall);font-weight:800;letter-spacing:-.02em}.read h1:lang(ka){font-size:min(1.5rem,max(6.6vw,1.5rem));overflow-wrap:break-word}/* one Georgian word is wider than a small phone */
 .read h2{font-size:min(1.4375rem,max(8vw,1.4375rem));line-height:var(--tall);font-weight:800}
 .read p{line-height:1.5}.group{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
 .bubble{padding:var(--s4) var(--s5);border-radius:8px;background:var(--ground);color:var(--words);box-shadow:inset 0 0 0 3px var(--words);font-size:min(1.3125rem,max(8vw,1.3125rem));line-height:1.45;font-weight:600;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}

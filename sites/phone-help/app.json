@@ -246,6 +246,23 @@
           "public/fonts/names-ta.woff2",
           "public/fonts/noto-OFL.txt"
         ]
+      },
+      {
+        "name": "TinyASR (turns speech into words where the phone cannot; its models learned from YODAS v3, CC BY 3.0)",
+        "licence": "Apache License 2.0",
+        "url": "https://github.com/dkaraush/tinyasr",
+        "files": [
+          "public/voice/LICENSE.txt",
+          "public/voice/NOTICE.txt"
+        ]
+      },
+      {
+        "name": "Silero VAD (finds speech among silence)",
+        "licence": "MIT License",
+        "url": "https://github.com/snakers4/silero-vad",
+        "files": [
+          "public/voice/NOTICE.txt"
+        ]
       }
     ],
     "note": "iPhone, Samsung, Android, Google Play, App Store, Gemini, ChatGPT, Claude and Copilot are names of their owners. Phone Help is not connected with any of them."
