@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { COMMIT, ENGINE, PACKS, PIECE, pieces } from '../public/js/voice-packs.js';
 
-const out = new URL('../public/voice/', import.meta.url), SITE = 'https://phonehelp.hatethespurs.com/voice/', THEIRS = `https://raw.githubusercontent.com/dkaraush/tinyasr/${COMMIT}/`;
+const out = new URL('../public/voice/', import.meta.url), SITE = 'https://phonehelpforall.com/voice/', THEIRS = `https://raw.githubusercontent.com/dkaraush/tinyasr/${COMMIT}/`;
 const sum = (b) => createHash('sha256').update(b).digest('hex');
 async function get(url) { const r = await fetch(url, { signal: AbortSignal.timeout(240_000) }); if (!r.ok) throw new Error(`${r.status} ${url}`); return Buffer.from(await r.arrayBuffer()); }
 const twice = async (url) => get(url).catch(() => get(url));

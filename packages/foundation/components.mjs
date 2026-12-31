@@ -14,7 +14,7 @@ export const SITES = [
   { name: 'City Hall Explained', url: 'https://cityhall.hatethespurs.com/' },
   { name: 'NYC Trains', url: 'https://nyctrains.hatethespurs.com/' },
   { name: 'Reelmap', url: 'https://reelmap.hatethespurs.com/' },
-  { name: 'Phone Help', url: 'https://phonehelp.hatethespurs.com/' },
+  { name: 'Phone Help', url: 'https://phonehelpforall.com/' },
   { name: 'Manuals', url: 'https://manuals.hatethespurs.com/' },
   { name: 'Power', url: 'https://power.hatethespurs.com/' },
   { name: 'Health Care', url: 'https://health.hatethespurs.com/' },
