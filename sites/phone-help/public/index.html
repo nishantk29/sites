@@ -2,6 +2,13 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
+<script>/* old address, packages/hosts: on to the same page at the new one, with what this visitor had chosen; and always https, which the microphone needs */(function(n,o){var L=location,H=L.hash,M='~kept=',D=document,S,v={},i,x;try{S=localStorage}catch(e){}
+var K=['lang','country','zone','phone','voice','theme','text','simple'];
+if(L.hostname===n){if(L.protocol==='http:'){L.replace('https:'+L.href.slice(5));return}i=H.indexOf(M);if(i<0)return;try{v=JSON.parse(decodeURIComponent(H.slice(i+M.length)));K.forEach(function(k){x=v[k];if(typeof x==='string'&&x.length<999&&S.getItem(k)===null)S.setItem(k,x)})}catch(e){}
+history.replaceState(null,'',L.pathname+L.search+(i>1?H.slice(0,i):''));return}
+if(o.indexOf(L.hostname)<0)return;
+K.forEach(function(k){x=/^(theme|text|simple)$/.test(k)&&new RegExp('(?:^|; )'+k+'=([a-z]+)').exec(D.cookie);try{x=x?x[1]:S.getItem(k)}catch(e){x=null}if(x)v[k]=x});
+L.replace('https://'+n+L.pathname+L.search+(H||'#')+M+encodeURIComponent(JSON.stringify(v)))})('phonehelpforall.com',['phonehelp.hatethespurs.com','www.phonehelpforall.com'])</script>
 <!-- nk-theme {} --><script>(function(){var d=document.documentElement,K='theme',ls=null;try{ls=localStorage}catch(e){}
 function $(q){return document.querySelectorAll(q)}
 function ok(t){return t==='light'||t==='dark'?t:null}
@@ -42,6 +49,7 @@ sync()});
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phone Help</title>
 <meta name="description" content="Help with your phone, WhatsApp, scams and AI apps, in moving pictures and your own language.">
+<link rel="canonical" href="https://phonehelpforall.com/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#10161c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
