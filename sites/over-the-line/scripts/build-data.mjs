@@ -14,6 +14,7 @@ import { rounds } from './rounds.mjs';
 import { fixturesOf } from './fixtures.mjs';
 import { CAREER, BOOTS, club } from './known.mjs';
 import { jobOf } from './roles.mjs';
+import { identify, inSquad } from './names.mjs';
 import { MEASURES } from '../public/js/roles.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -63,7 +64,6 @@ need(champions.length === 93, `${champions.length} champions before 1992, not 93
 
 // ---- players and goals ------------------------------------------------------------------------------------------------
 const squads = readCsv(join(raw, 'nightly/squads.csv'));
-const slugOf = (r) => r.url.split('/').at(-1);
 const players = [], pid = new Map(), clubPlayer = new Map(), nameIds = new Map();
 const add = (key, name) => {
   if (!pid.has(key)) {
@@ -73,7 +73,7 @@ const add = (key, name) => {
   }
   return pid.get(key);
 };
-for (const r of squads) clubPlayer.set(`${r.season}|${club(r.club)}|${r.player}`, add(slugOf(r), r.player));
+for (const r of squads) clubPlayer.set(`${r.season}|${club(r.club)}|${r.player}`, add(identify(r), r.player));
 
 const nightlyGoals = readCsv(join(raw, 'nightly/goals.csv')).filter((g) => g.competition === 'Premier League');
 const goalsOf = new Map(); // match -> goals, from the source that names every scorer
@@ -108,6 +108,10 @@ const everyday = (who) => {
   const v = votes.get(who), best = v && [...v].sort((a, b) => b[1] - a[1])[0];
   return best ? best[0] : undefined;
 };
+const squadOf = new Map(); // season|club -> names
+for (const r of squads) { const k = `${r.season}|${club(r.club)}`; squadOf.set(k, [...(squadOf.get(k) || []), r.player]); }
+// A first goal of the season can arrive before the weekly file that would teach us the scorer's everyday name.
+const newcomer = (s, team, who) => clubPlayer.get(`${s}|${team}|${inSquad(who, squadOf.get(`${s}|${team}`) || [])}`);
 const kinds = { goal: 0, penalty: 1, 'own goal': 2 };
 const goals = {};
 let unnamed = 0;
@@ -126,7 +130,7 @@ for (const s of seasons.filter((x) => x >= EVENTS_FROM)) {
       return;
     }
     for (const o of older(r)) {
-      const id = everyday(o.who) ?? -1; // a goal whose scorer cannot be matched still counts for the club
+      const id = everyday(o.who) ?? newcomer(s, (o.side === 0) !== o.og ? h : a, o.who) ?? -1; // a goal whose scorer cannot be matched still counts for the club
       if (id < 0) unnamed++;
       goals[s].push(i, o.min, o.side, id, o.og ? 2 : 0);
     }
@@ -138,7 +142,7 @@ for (const s of seasons.filter((x) => x >= EVENTS_FROM)) {
 const pos = { Goalkeeper: 'G', Defender: 'D', Midfielder: 'M', Forward: 'F' };
 for (const r of squads) {
   if (!+r.appearances) continue;
-  const p = players[pid.get(slugOf(r))];
+  const p = players[pid.get(identify(r))];
   p.p = pos[r.player_position] || p.p;
   if (r.nationality) p.c = r.nationality;
   (p.s ||= []).push([+r.season, teamId[club(r.club)], +r.appearances, +r.starts, +r.minutes, +r.yellow_cards, +r.red_cards]);
@@ -197,6 +201,9 @@ for (const r of readCsv(join(raw, 'nightly/referee-clubs.csv'))) {
 const through = top.map((r) => r.Date).sort().at(-1);
 mkdirSync(out, { recursive: true });
 const write = (f, data) => { const s = JSON.stringify(data); writeFileSync(join(out, f), s); console.log(f, Math.round(s.length / 1024), 'KB'); };
+// Players never leave the record. If many do, a source has changed its shape, and the live site keeps what it has.
+const before = existsSync(join(out, 'people.json')) ? JSON.parse(readFileSync(join(out, 'people.json'), 'utf8')).players.length : 0;
+need(players.length >= before * 0.99, `${players.length} players where there were ${before}`);
 write('league.json', { through, teams, seasons, matches, docked, champions });
 write('people.json', { through, form, stats: STATS, players, goals, managers, refs, refTeams, boots });
 write('forecast.json', forecast({ results, teams, club, matches, docked, now, through, goals, players }));
