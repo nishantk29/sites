@@ -144,5 +144,13 @@
 "Factory reset, sıfırlama",
 "Telefondaki her şeyi siler, yeni gibi olur. Fotoğraflarınız ve mesajlarınız gider.",
 "Arayan biri istedi diye asla yapmayın. Telefonu birine verecekseniz önce fotoğraflarınızı saklayın."
+],
+"connector": [
+"Bağlayıcılar ve eklentiler",
+"connector, plugin",
+"Bağlayıcı, ChatGPT veya Claude gibi bir yapay zekâ uygulamasının başka bir uygulamanızı, örneğin e-postanızı veya takviminizi kullanmasını sağlar. Eklenti, bir veya daha fazla bağlayıcıyı ya da yeni becerileri tek seferde ekler.",
+"Uygulama bunlar olmadan da çalışır. Yalnızca ihtiyacınız olanı, uygulamanın içindeki listeden bağlayın, bankanızı bağlamayın. Aynı yerden istediğiniz zaman kaldırabilirsiniz.",
+"O zaman “Cuma günü ne işim var?” diye sorabilirsiniz, o da takviminize bakar. Hiçbir şey aramanız veya kopyalamanız gerekmez.",
+"bağlayıcı, eklenti, connector, plugin"
 ]
 }

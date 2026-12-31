@@ -144,5 +144,13 @@
 "Factory reset",
 "Se poistaa puhelimesta kaiken, kuin se olisi uusi. Kuvasi ja viestisi katoavat.",
 "Älä koskaan tee sitä soittajan pyynnöstä. Jos annat puhelimen pois, tallenna ensin kuvat."
+],
+"connector": [
+"Liittimet ja lisäosat",
+"liitin, plugin, connector",
+"Liittimen avulla tekoälysovellus, kuten ChatGPT tai Claude, voi käyttää toista sovellustasi, esimerkiksi sähköpostia tai kalenteria. Lisäosa lisää yhden tai useamman liittimen tai uusia taitoja kerralla.",
+"Tekoälysovellus toimii ilmankin. Yhdistä vain se, mitä tarvitset, sovelluksen omasta luettelosta, ja jätä pankki pois. Voit katkaista yhteyden samassa paikassa milloin vain.",
+"Silloin voit kysyä ”Mitä minulla on perjantaina?”, ja se katsoo kalenteristasi. Sinun ei tarvitse etsiä eikä kopioida mitään.",
+"liitin, lisäosa, plugin, connector"
 ]
 }

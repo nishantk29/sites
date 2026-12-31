@@ -113,6 +113,7 @@
  "ask.pick": "Sekarang buka salah satu aplikasi ini",
  "ask.how": "Tekan dan tahan di tempat mengetik, lalu ketuk Tempel. Atau ketuk mikrofon dan bicara.",
  "ask.official": "Setiap tautan membuka halaman resmi di {store}.",
+ "ask.muse": "Gratis, tetapi ada batasnya. Untuk usia 18 tahun ke atas. Ini bukan obrolan Meta AI di WhatsApp.",
  "ask.safe": "Jangan pernah memberi aplikasi AI kata sandi, kode, atau nomor kartu. Untuk kesehatan atau uang, tanya orang juga.",
  "ask.q.ring": "Ponsel saya tidak berdering saat ada yang menelepon.",
  "ask.q.text": "Tulisan di ponsel saya terlalu kecil untuk dibaca.",
@@ -1269,6 +1270,7 @@
  "ask.ready": "Salin ini, lalu tempel di aplikasinya. Ubah kata-katanya sesuai keadaan Anda.",
  "words.title": "Apa arti kata ini?",
  "words.count": "{n} kata",
+ "words.connector": "Konektor dan plugin",
  "cuts.title": "Pintasan HP",
  "cuts.count": "{n} cara cepat",
  "_phone": {

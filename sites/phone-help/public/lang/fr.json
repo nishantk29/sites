@@ -113,6 +113,7 @@
  "ask.pick": "Ouvrez maintenant l'une de ces applis",
  "ask.how": "Gardez le doigt là où l'on écrit, puis touchez Coller. Ou touchez le micro et parlez.",
  "ask.official": "Chaque lien ouvre la page officielle dans {store}.",
+ "ask.muse": "Gratuit, avec une limite. À partir de 18 ans. Ce n'est pas la discussion Meta AI de WhatsApp.",
  "ask.safe": "Ne donnez jamais à une appli d'IA un mot de passe, un code ou un numéro de carte. Pour la santé ou l'argent, demandez aussi à une personne.",
  "ask.q.ring": "Mon téléphone ne sonne pas quand on m'appelle.",
  "ask.q.text": "Les lettres sur mon téléphone sont trop petites pour moi.",
@@ -1781,6 +1782,7 @@
  },
   "words.title": "Que veut dire ce mot ?",
   "words.count": "{n} mots",
+  "words.connector": "Connecteurs et plugins",
   "cuts.title": "Raccourcis du téléphone",
   "cuts.count": "{n} gestes rapides"
 }

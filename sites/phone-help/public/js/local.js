@@ -398,3 +398,9 @@ export const WITHOUT = {
   claude: 'af by cn cu eh hk ir xk mo mm kp ru sy ve ye',
   copilot: 'by cn cu ir kp mo ru sy',
 };
+// Offered in these countries alone, as Meta's own pages say, read on 2026-12-31: business.meta.com/news/more-ways-to-grow-your-small-business-with-muse,
+// about.fb.com/news/2026/12/meet-muse-your-personal-ai-agent-now-in-the-eu (the 27 of the EU) and, for India, about.fb.com/news/2026/12/
+// muse-is-now-available-in-india-…, which has it on iPhone only for now.
+export const ONLY = {
+  muse: { all: 'us ca sg jp mx br au gb ch kr hk tw nz is no li ae sa qa kw om bh at be bg hr cy cz dk ee fi fr de gr hu ie it lv lt lu mt nl pl pt ro sk si es se', iphone: 'in' },
+};

@@ -113,6 +113,7 @@
  "ask.pick": "Nüüd avage üks neist rakendustest",
  "ask.how": "Hoidke sõrme kirjutamise kohal ja puudutage \"Kleebi\". Või puudutage mikrofoni ja rääkige.",
  "ask.official": "Iga link avab ametliku lehe: {store}.",
+ "ask.muse": "Tasuta, aga piiranguga. Vähemalt 18-aastastele. See ei ole WhatsAppi Meta AI vestlus.",
  "ask.safe": "Ärge kunagi andke AI-rakendusele parooli, koodi ega kaardinumbrit. Tervise ja raha kohta küsige ka inimeselt.",
  "ask.q.ring": "Minu telefon ei helise, kui mulle helistatakse.",
  "ask.q.text": "Minu telefonis on kiri lugemiseks liiga väike.",
@@ -1269,6 +1270,7 @@
  "ask.ready": "Kopeerige see ja kleepige rakendusse. Muutke sõnu, et need teile sobiksid.",
  "words.title": "Mida see sõna tähendab?",
  "words.count": "{n} sõna",
+ "words.connector": "Ühendused ja pistikprogrammid",
  "cuts.title": "Telefoni kiirvõtted",
  "cuts.count": "Kiirvõtteid: {n}",
  "_phone": {

@@ -113,6 +113,7 @@
  "ask.pick": "Tani hap një nga këto aplikacione",
  "ask.how": "Shtyp dhe mbaj aty ku shkruhet, pastaj trokit te Ngjit. Ose trokit te mikrofoni dhe fol.",
  "ask.official": "Çdo lidhje hap faqen zyrtare në {store}.",
+ "ask.muse": "Falas, me një kufi. Për personat 18 vjeç e lart. Kjo nuk është biseda me Meta AI në WhatsApp.",
  "ask.safe": "Mos i jep kurrë një aplikacioni IA fjalëkalim, kod ose numër karte. Për shëndetin ose paratë pyet edhe një njeri.",
  "ask.q.ring": "Telefonit tim nuk i bie zilja kur më telefonojnë.",
  "ask.q.text": "Shkronjat në telefonin tim janë shumë të vogla për t'i lexuar.",
@@ -1269,6 +1270,7 @@
  "ask.ready": "Kopjoje këtë, pastaj ngjite në aplikacion. Ndrysho fjalët sipas teje.",
  "words.title": "Çfarë do të thotë kjo fjalë?",
  "words.count": "{n} fjalë",
+ "words.connector": "Lidhësit dhe shtojcat",
  "cuts.title": "Shkurtoret e telefonit",
  "cuts.count": "{n} shkurtore",
  "_phone": {

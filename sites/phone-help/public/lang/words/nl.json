@@ -144,5 +144,13 @@
 "factory reset, resetten",
 "Dit wist alles op de telefoon, alsof hij nieuw is. Uw foto's en berichten zijn weg.",
 "Doe het nooit omdat een beller dat zegt. Geeft u de telefoon weg, bewaar dan eerst uw foto's."
+],
+"connector": [
+"Connectoren en plug-ins",
+"plugin, koppeling",
+"Met een connector kan een AI-app, zoals ChatGPT of Claude, een andere app van u gebruiken, zoals uw e-mail of agenda. Een plug-in voegt er een of meer toe, of nieuwe vaardigheden, in één keer.",
+"De AI-app werkt ook zonder. Koppel alleen wat u nodig hebt, via de lijst in de app, en laat uw bank erbuiten. U kunt het daar altijd weer loskoppelen.",
+"U kunt dan vragen: ‘Wat heb ik vrijdag?’, en de app kijkt in uw agenda. U hoeft niets te zoeken of te kopiëren.",
+"connector, plugin, koppeling"
 ]
 }

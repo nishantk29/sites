@@ -144,5 +144,13 @@
 "Factory reset",
 "Izbriše vse s telefona, kot da je nov. Slike in sporočila izginejo.",
 "Nikoli je ne naredite, ker tako reče nekdo, ki kliče. Če telefon oddate, najprej shranite slike."
+],
+"connector": [
+"Povezovalniki in vtičniki",
+"connector, plugin",
+"Povezovalnik omogoči aplikaciji UI, na primer ChatGPT ali Claude, da uporablja drugo vašo aplikacijo, na primer pošto ali koledar. Vtičnik naenkrat doda enega ali več povezovalnikov ali nove veščine.",
+"Aplikacija UI deluje tudi brez njih. Povežite le to, kar potrebujete, s seznama v sami aplikaciji, banko pa izpustite. Tam jih lahko kadar koli odklopite.",
+"Potem lahko vprašate »Kaj imam v petek?« in pogleda v vaš koledar. Ničesar vam ni treba iskati ali kopirati.",
+"povezovalnik, vtičnik, connector, plugin"
 ]
 }

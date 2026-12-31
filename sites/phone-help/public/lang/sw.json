@@ -108,6 +108,7 @@
  "ask.pick": "Sasa fungua mojawapo ya programu hizi",
  "ask.how": "Bonyeza na ushikilie mahali pa kuandika, kisha uguse Bandika. Au gusa maikrofoni na uzungumze.",
  "ask.official": "Kila kiungo hufungua ukurasa rasmi kwenye {store}.",
+ "ask.muse": "Bure, lakini kuna kikomo. Kwa watu wa miaka 18 na zaidi. Hii si gumzo la Meta AI ndani ya WhatsApp.",
  "ask.safe": "Usiipe programu ya AI nenosiri, msimbo wala namba ya kadi. Kuhusu afya au pesa, muulize pia mtu.",
  "ask.q.ring": "Simu yangu hailii watu wanaponipigia.",
  "ask.q.text": "Maandishi kwenye simu yangu ni madogo mno kusomeka.",
@@ -1264,6 +1265,7 @@
  "ask.ready": "Nakili hii, kisha uibandike kwenye programu. Badilisha maneno yakufae.",
  "words.title": "Neno hili lina maana gani?",
  "words.count": "Maneno {n}",
+ "words.connector": "Viunganishi na programu-jalizi",
  "cuts.title": "Njia za haraka za simu",
  "cuts.count": "Njia {n} za haraka",
  "_phone": {

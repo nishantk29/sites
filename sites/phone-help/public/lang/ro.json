@@ -113,6 +113,7 @@
  "ask.pick": "Acum deschideți una dintre aceste aplicații",
  "ask.how": "Țineți degetul acolo unde scrieți și atingeți Lipește. Sau atingeți microfonul și vorbiți.",
  "ask.official": "Fiecare link deschide pagina oficială din {store}.",
+ "ask.muse": "Gratuit, cu o limită. Pentru cei de 18 ani și peste. Nu este conversația Meta AI din WhatsApp.",
  "ask.safe": "Nu dați niciodată unei aplicații AI o parolă, un cod sau un număr de card. Pentru sănătate sau bani, întrebați și un om.",
  "ask.q.ring": "Telefonul meu nu sună când mă caută cineva.",
  "ask.q.text": "Literele de pe telefonul meu sunt prea mici ca să le citesc.",
@@ -1269,6 +1270,7 @@
  "ask.ready": "Copiați asta și lipiți-o în aplicație. Schimbați cuvintele ca să vi se potrivească.",
  "words.title": "Ce înseamnă acest cuvânt?",
  "words.count": "{n} cuvinte",
+ "words.connector": "Conectori și pluginuri",
  "cuts.title": "Scurtături pe telefon",
  "cuts.count": "Scurtături: {n}",
  "_phone": {

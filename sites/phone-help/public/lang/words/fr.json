@@ -144,5 +144,13 @@
 "factory reset, retour aux réglages d'usine",
 "Elle efface tout dans le téléphone, comme s'il était neuf. Vos photos et messages sont perdus.",
 "Ne le faites jamais parce que quelqu'un vous le demande par téléphone. Si vous donnez le téléphone, gardez d'abord vos photos."
+],
+"connector": [
+"Connecteurs et plugins",
+"extension",
+"Un connecteur permet à une appli d’IA, comme ChatGPT ou Claude, d’utiliser une autre de vos applis, comme vos e-mails ou votre agenda. Un plugin ajoute un ou plusieurs connecteurs, ou de nouvelles compétences, en une fois.",
+"L’appli d’IA marche sans eux. Connectez seulement ce qu’il vous faut, depuis la liste dans l’appli, et laissez votre banque de côté. Vous pouvez tout déconnecter là, quand vous voulez.",
+"Vous pouvez alors demander « Qu’est-ce que j’ai vendredi ? » et elle regarde dans votre agenda. Vous n’avez rien à chercher ni à copier.",
+"connecteur, plugin, connector, extension"
 ]
 }

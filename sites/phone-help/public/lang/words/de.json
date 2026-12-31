@@ -144,5 +144,13 @@
 "Factory reset, zurücksetzen",
 "Damit wird alles auf dem Handy gelöscht, als wäre es neu. Fotos und Nachrichten sind weg.",
 "Machen Sie das nie, weil ein Anrufer es sagt. Geben Sie das Handy weiter, sichern Sie vorher Ihre Fotos."
+],
+"connector": [
+"Konnektoren und Plugins",
+"Connector",
+"Mit einem Konnektor kann eine KI-App wie ChatGPT oder Claude eine andere App von Ihnen nutzen, zum Beispiel E-Mail oder Kalender. Ein Plugin fügt einen oder mehrere davon, oder neue Fähigkeiten, auf einmal hinzu.",
+"Die KI-App geht auch ohne. Verbinden Sie nur, was Sie brauchen, über die Liste in der App, und lassen Sie Ihre Bank weg. Dort können Sie es jederzeit wieder trennen.",
+"Dann können Sie fragen: „Was habe ich am Freitag vor?“, und die App schaut in Ihrem Kalender nach. Sie müssen nichts suchen oder kopieren.",
+"Konnektor, Plugin, Connector"
 ]
 }

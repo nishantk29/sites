@@ -27,11 +27,8 @@
 :root[data-simple] .bar.moves .big{min-height:48px;padding:var(--s1) var(--s4)}
 
 /* A picture button says what it does. The words are its own label, so they are in the visitor's language. */
-:root[data-simple] :is(.mic,.hear,.film)::after{content:attr(aria-label)}
-:root[data-simple] :is(.mic,.hear,.film){display:flex;align-items:center;justify-content:center;gap:var(--s2);width:auto;height:auto;min-height:48px;padding:var(--s1) var(--s4);border-radius:var(--r-button);font-size:1.0625rem;font-weight:800}
-:root[data-simple] .find .field{flex-basis:100%}
-:root[data-simple] .mic{flex:0 0 auto}
-:root[data-simple] .mic[style*="none"]{display:none}
+:root[data-simple] :is(.hear,.film)::after{content:attr(aria-label)}
+:root[data-simple] :is(.hear,.film){display:flex;align-items:center;justify-content:center;gap:var(--s2);width:auto;height:auto;min-height:48px;padding:var(--s1) var(--s4);border-radius:var(--r-button);font-size:1.0625rem;font-weight:800}
 :root[data-simple] .trail .hear{display:flex;width:fit-content;margin:var(--s3) 0 0;border:3px solid var(--step)}
 :root[data-simple] .trail .early{padding-inline-end:0}
 /* Its words make it wide, so it stands under the picture and never over the thing to tap. */

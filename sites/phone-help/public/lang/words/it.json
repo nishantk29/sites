@@ -144,5 +144,13 @@
 "factory reset",
 "Cancella tutto dal telefono, come se fosse nuovo. Foto e messaggi spariscono.",
 "Non farlo mai perché te lo dice chi chiama. Se regali il telefono, salva prima le tue foto."
+],
+"connector": [
+"Connettori e plugin",
+"",
+"Un connettore permette a un’app di IA, come ChatGPT o Claude, di usare un’altra tua app, come la posta o il calendario. Un plugin aggiunge uno o più connettori, o nuove capacità, in una volta sola.",
+"L’app di IA funziona anche senza. Collega solo quello che ti serve, dall’elenco dentro l’app, e lascia fuori la banca. Puoi scollegarlo lì quando vuoi.",
+"Così puoi chiedere «Che cosa ho venerdì?» e l’app guarda nel tuo calendario. Non devi cercare né copiare niente.",
+"connettore, plugin, connector"
 ]
 }

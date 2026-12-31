@@ -1,5 +1,6 @@
-// Technical words people meet on their phone or in a message, each explained in two sentences (lang/words/<code>.json, fetched
+// Technical words people meet on their phone or in a message, each explained in a few sentences (lang/words/<code>.json, fetched
 // when somebody looks). tile: its picture. to: the answer that helps next. en: other ways people type it, in any language.
+// alone: no answer shows how to do it, so when they ask what it is, nothing else is offered ("plugins" is not about a plug).
 export const WORDS = {
   mfa: { tile: 'lock tick', to: 'password', en: '2 factor, two factor, multi factor, multifactor, 2 step, two step, 2sv, tfa' },
   otp: { tile: 'speech key', to: 'scam', en: 'one time code, one time pin, one time password, passcode' },
@@ -24,6 +25,7 @@ export const WORDS = {
   bluetooth: { tile: 'phone ear', to: 'ear', en: 'bluetooth, blue tooth' },
   nfc: { tile: 'card phone', to: 'upi_pay', en: 'nfc, contactless, tap to pay' },
   imei: { tile: 'phone badge', to: 'lost', en: 'imei' },
+  connector: { tile: 'robot world', to: 'ai_private', alone: true, en: 'connector, connectors, plugin, plugins, plug ins, connected apps, chatgpt apps, claude connectors' },
   reset: { tile: 'phone bin', to: 'newphone', en: 'factory reset, hard reset' },
 };
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}\p{Script=Khmer}\p{Script=Lao}\p{Script=Myanmar}]/u;
@@ -35,7 +37,7 @@ export function wordIn(text, file, tidy) {
   // An ending may follow a long word. Without spaces between words it can stand anywhere.
   const at = (w) => (UNSPACED.test(w) ? q.indexOf(w) : [...q].length && (w.length > 4 ? q.indexOf(` ${w}`) : q.indexOf(` ${w} `)));
   let best = null;
-  for (const [id, { en }] of Object.entries(WORDS)) for (const w of [file[id][0], ...list(file[id][1]), ...list(en)].map(tidy)) if (w && at(w) >= 0 && (!best || w.length > best.w.length)) best = { id, w };
+  for (const [id, { en }] of Object.entries(WORDS)) for (const w of [file[id][0], ...list(file[id][1]), ...list(file[id][5] || ''), ...list(en)].map(tidy)) if (w && at(w) >= 0 && (!best || w.length > best.w.length)) best = { id, w };
   if (!best) return null;
   const asks = list(file.ask), left = asks.reduce((s, a) => s.replaceAll(a, ' '), q.replace(best.w, ' ')).trim();
   const only = [...left].length < 4;

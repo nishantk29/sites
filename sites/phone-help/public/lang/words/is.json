@@ -144,5 +144,13 @@
 "Factory reset",
 "Hún eyðir öllu úr símanum, eins og hann væri nýr. Myndir og skilaboð hverfa.",
 "Gerðu það aldrei af því að sá sem hringir segir það. Ef þú gefur símann skaltu vista myndirnar fyrst."
+],
+"connector": [
+"Tengingar og viðbætur",
+"connector, plugin, viðbót",
+"Með tengingu getur AI-forrit, eins og ChatGPT eða Claude, notað annað forrit hjá þér, til dæmis tölvupóstinn eða dagatalið. Viðbót bætir við einni eða fleiri tengingum, eða nýrri færni, í einu.",
+"AI-forritið virkar án þeirra. Tengdu bara það sem þú þarft, af listanum inni í forritinu, og slepptu bankanum. Þar geturðu aftengt hvenær sem er.",
+"Þá geturðu spurt „Hvað er ég að gera á föstudag?“ og það lítur í dagatalið þitt. Þú þarft ekki að leita eða afrita neitt.",
+"connector, plugin, tenging, viðbót"
 ]
 }

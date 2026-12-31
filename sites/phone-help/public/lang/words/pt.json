@@ -144,5 +144,13 @@
 "factory reset, formatar",
 "Apaga tudo do celular, como se fosse novo. Suas fotos e mensagens somem.",
 "Nunca faça porque alguém mandou por telefone. Se for dar o celular, salve suas fotos antes."
+],
+"connector": [
+"Conectores e plugins",
+"connector",
+"Um conector deixa um app de IA, como o ChatGPT ou o Claude, usar outro app seu, como o e-mail ou a agenda. Um plugin adiciona um ou mais conectores, ou novas habilidades, de uma vez.",
+"O app de IA funciona sem eles. Conecte só o que precisar, pela lista dentro do app, e deixe o banco de fora. Dá para desconectar ali a qualquer hora.",
+"Assim você pode perguntar “O que tenho na sexta?”, e ele olha na sua agenda. Você não precisa procurar nem copiar nada.",
+"conector, plugin, connector"
 ]
 }

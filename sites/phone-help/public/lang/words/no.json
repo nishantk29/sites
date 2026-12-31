@@ -144,5 +144,13 @@
 "Factory reset",
 "Den sletter alt på telefonen, som om den var ny. Bildene og meldingene dine blir borte.",
 "Gjør det aldri fordi en som ringer, sier det. Gir du bort telefonen, så lagre bildene først."
+],
+"connector": [
+"Koblinger og plugins",
+"connector, programtillegg",
+"Med en kobling kan en AI-app, som ChatGPT eller Claude, bruke en av de andre appene dine, for eksempel e-post eller kalender. Et plugin legger til én eller flere slike, eller nye ferdigheter, på én gang.",
+"AI-appen virker uten dem. Koble bare til det du trenger, fra listen inne i appen, og hold banken utenfor. Du kan koble fra der når som helst.",
+"Da kan du spørre «Hva har jeg på fredag?», og den ser i kalenderen din. Du trenger ikke å lete eller kopiere noe.",
+"connector, plugin, kobling, programtillegg"
 ]
 }

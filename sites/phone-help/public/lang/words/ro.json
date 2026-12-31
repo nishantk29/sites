@@ -144,5 +144,13 @@
 "Factory reset",
 "Șterge tot din telefon, ca și cum ar fi nou. Pozele și mesajele dispar.",
 "Nu o faceți niciodată pentru că vă spune cineva care sună. Dacă dați telefonul altcuiva, salvați întâi pozele."
+],
+"connector": [
+"Conectori și pluginuri",
+"connector",
+"Un conector lasă o aplicație AI, cum ar fi ChatGPT sau Claude, să folosească altă aplicație a dumneavoastră, de exemplu e-mailul sau calendarul. Un plugin adaugă unul sau mai mulți conectori, sau abilități noi, dintr-odată.",
+"Aplicația AI merge și fără ele. Conectați doar ce vă trebuie, din lista din aplicație, și lăsați banca deoparte. Le puteți deconecta de acolo oricând.",
+"Atunci puteți întreba „Ce am vineri?”, iar ea se uită în calendarul dumneavoastră. Nu trebuie să căutați sau să copiați nimic.",
+"conector, plugin, connector"
 ]
 }

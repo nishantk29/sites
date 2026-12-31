@@ -5,7 +5,7 @@ import { icon, ICONS } from './draw.js';
 import { tile } from './tiles.js';
 import { picker } from './picker.js';
 import { PLACES, countryOf } from './countries.js';
-import { SCAM, NETS, WITHOUT } from './local.js';
+import { SCAM, NETS, WITHOUT, ONLY } from './local.js';
 import { globe } from './globe.js';
 import { CUTS, QUICK, SHELVES, SWITCH, apart, cutsFor, named, wordsFor } from './shortcuts.js';
 import { flow, phrases, thai, burmese, closed, khmer, lao, particle } from './phrases.js';
@@ -111,7 +111,7 @@ const abroad = (id, cls) => FIXES[id].only.split(' ').map((c) => `<p>${esc(t(`on
 // One row for each: its drawing in the same small space, its words, and an arrow that says "tap here".
 const pic = (id) => `<a class="row" href="#${id}"><span class="art">${tile(id, true)}</span><span class="name">${head(t(`${id}.name`))}</span>${NEXT}</a>`;
 const wall = (ids, few) => `<div class="wall wrap${few ? ' few' : ''}">${ids.filter(suits).map(pic).join('')}</div>`;
-const subject = (g) => `<a class="row" href="#${g}"><span class="art">${tile(g, true)}</span><span class="name">${head(t(`group.${g}`))}<small>${esc(t('top.count', { n: GROUPS[g].filter(suits).length }))}</small></span>${NEXT}</a>`;
+const subject = (g) => `<a class="row" href="#${g}"><span class="art">${tile(g, true)}</span><span class="name">${head(t(`group.${g}`))}<small>${esc(t('top.count', { n: GROUPS[g].filter(suits).length + (g === 'aiapps' && explains() ? 1 : 0) }))}</small></span>${NEXT}</a>`;
 // A language offers the shortcuts once it has their words.
 const quick = () => words === english || !!words['cuts.title'];
 const shortcuts = () => !quick() ? '' : `<a class="row" href="#shortcuts"><span class="art">${tile('cuts', true)}</span><span class="name">${head(t('cuts.title'))}<small>${esc(t('cuts.count', { n: Object.keys(SHELVES).flatMap((s) => cutsFor(kind, s)).length }))}</small></span>${NEXT}</a>`;
@@ -126,17 +126,20 @@ function allWords() {
   main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${head(t('words.title'))}</h1></div></div><section class="set list"><div class="wall wrap">${Object.keys(WORDS).map(term).join('')}</div>${translated('wrap')}</section>`;
 }
 function oneWord(id) {
-  const [name, also, what, act] = terms[id].map(drawn), { to } = WORDS[id], next = to && suits(to) ? to : '', other = also && terms.also.replace('{names}', also);
+  const [name, also, what, act, help] = terms[id].map(drawn), { to } = WORDS[id], next = to && suits(to) ? to : '', other = also && terms.also.replace('{names}', also);
   main.innerHTML = `<div class="answer term"><div class="top topic"><div class="wrap"><span class="art">${tile(id, true, WORDS[id].tile)}</span><h1><bdi>${head(name)}</bdi></h1>${other ? `<p>${prose(other)}</p>` : ''}</div></div>
-    <div class="trail one wrap"><div class="words now"><p class="say">${prose(what)}</p><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 26)}</button><p class="do">${prose(act)}</p></div></div>
+    <div class="trail one wrap"><div class="words now"><p class="say">${prose(what)}</p><button class="hear act" type="button" aria-label="${esc(t('step.hear'))}">${ico('sound', 26)}</button>${help ? `<p class="do">${prose(help)}</p>` : ''}<p class="do">${prose(act)}</p></div></div>
     ${next ? wall([next]) : ''}<div class="bar moves wrap"><button class="big plain" type="button" data-back>${PREV}${esc(t('step.back'))}</button></div>${translated('wrap')}</div>`;
   main.querySelector('[data-back]').addEventListener('click', () => { if (visited.length > 1) history.back(); else location.replace('#words'); });
-  main.querySelector('.hear').addEventListener('click', (e) => hear(e.currentTarget, [name, what, act].join('. ').replace(/([.?!।])\. /g, '$1 ')));
+  main.querySelector('.hear').addEventListener('click', (e) => hear(e.currentTarget, [name, what, help, act].filter(Boolean).join('. ').replace(/([.?!।])\. /g, '$1 ')));
 }
 const subjects = () => `<section id="subjects" class="set"><h2 tabindex="-1">${head(t('top.topics'))}</h2><div class="wall wrap">${glossary()}${shortcuts()}${Object.keys(GROUPS).filter((g) => GROUPS[g].some(suits)).map(subject).join('')}<a class="row" href="#ask"><span class="art">${tile('ask', true)}</span><span class="name">${head(t('ask.name'))}</span>${NEXT}</a></div></section>`;
 const walls = () => `<section class="set"><h2>${head(t('top.most'))}</h2>${wall(TOP)}<div class="wrap"><button class="link rest" type="button" data-rest>${esc(t('top.show'))}</button></div></section>${subjects()}`;
+// Among the AI answers, "What is an AI app?" is followed by the word people meet there next. Its name is in the language's own file, so the row needs no fetch.
+const aiWord = () => `<a class="row" href="#word-connector"><span class="art">${tile('connector', true, WORDS.connector.tile)}</span><span class="name">${head(t('words.connector'))}</span>${NEXT}</a>`;
 function topic(g) {
-  main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${head(t(`group.${g}`))}</h1></div></div><section class="set list">${wall(GROUPS[g])}${translated('wrap')}</section>`;
+  const rows = g === 'aiapps' && explains() ? wall(GROUPS[g]).replace('</a>', () => `</a>${aiWord()}`) : wall(GROUPS[g]);
+  main.innerHTML = `<div class="top topic"><div class="wrap"><a class="link" href="#subjects">${PREV}${esc(t('top.all'))}</a><h1>${head(t(`group.${g}`))}</h1></div></div><section class="set list">${rows}${translated('wrap')}</section>`;
 }
 
 // --- Shortcuts: small moves of a finger or a side button, each shown moving (moves.js, fetched when somebody comes to look) ----
@@ -209,7 +212,7 @@ function home() {
     <h1>${head(t('search.label'))}</h1>
     <div class="seek group"><form class="find" role="search"><span class="field"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${esc(t('search.label'))}" placeholder="${esc(t('search.example'))}"><button class="clear" type="button" hidden aria-label="${esc(t('search.clear'))}">${CROSS}</button></span>
       <button class="mic act" type="button" aria-label="${esc(t('search.speak'))}">${ico('mic', 32)}</button><button class="go act" type="submit" aria-label="${esc(t('search.go'))}" hidden><span>${esc(t('search.go'))}</span>${FIND}</button></form>
-      <p class="quiet">${prose(t('search.note'))}${t('privacy.title').length > 14 ? ' ' : '&nbsp;'}<a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p>${innerWidth < 740 ? '' : '<div class="over"><div class="spoken" role="status"></div></div>'}</div>
+      <p class="quiet">${prose(t('search.note'))} <a class="keep" href="#privacy">${esc(t('privacy.title'))}</a></p>${innerWidth < 740 ? '' : '<div class="over"><div class="spoken" role="status"></div></div>'}</div>
     ${innerWidth < 740 ? '' : '<div class="stage hero"></div>'}</div></div>${innerWidth < 740 ? '<div class="over"><div class="spoken" role="status"></div></div>' : ''}<div id="found" aria-live="polite">${walls()}</div>${lang === 'en' ? '' : `<div class="after">${translated('wrap')}</div>`}`;
   // The words on this phone are too small, and a finger makes them big: what the whole site is for, in one picture.
   // On a phone the first problems are worth more than the picture.
@@ -283,11 +286,12 @@ async function answer(text, final) {
   if (seek.normalise(text).length < 3) { box.innerHTML = walls(); main.classList.remove('found'); return; }
   if (COYG.test(seek.normalise(text))) { egg(box); return; }
   await loadSearch(text);
-  const all = final ? await scores(text) : seek.rank(index, text), ranked = seek.byName(all.filter((x) => suits(x.intent)), text);
+  const read = text.replace(/(^|[^\p{L}])muse(?!\p{L})/giu, '$1copilot'); // newer than what the search learned: read as an AI app that it knows
+  const all = final ? await scores(read) : seek.rank(index, read), ranked = seek.byName(all.filter((x) => suits(x.intent)), read);
   if (mine !== turn || !box.isConnected) return; // they typed on, or left, while it was thinking
   // What they ask for is only for another country: say so, offer to change, and still show what fits here.
   const best = all.find((x) => x.intent !== 'danger'), far = best && best.score >= 0.5 && !suits(best.intent) ? `<div class="abroad wrap"><h2>${head(t(`${best.intent}.name`))}</h2>${abroad(best.intent, 'big plain')}</div>` : '';
-  const r = seek.decide(index, text, undefined, ranked), c = seek.clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
+  const r = seek.decide(index, read, undefined, ranked), c = seek.clean(text); asked = c.text ? { text: c.text, removed: c.removed, none: true } : null; tried = null;
   shown = r.kind === 'one' ? [r.intent] : r.kind === 'ask' ? r.intents : [];
   if (final && r.kind !== 'danger') tell(text, shown);
   if (r.kind === 'danger') { if (final) location.hash = 'danger'; else box.innerHTML = `<div class="read alarm">${alarm()}</div>`; return; }
@@ -296,7 +300,7 @@ async function answer(text, final) {
   if (word && r.kind === 'none' && !fast.html) { main.classList.add('found'); box.innerHTML = `${word.html}${far}`; mend(); return; }
   if (r.kind === 'none' && far && !fast.html) { main.classList.add('found'); box.innerHTML = far; return; }
   if (r.kind === 'none' && !fast.html) { if (final) location.hash = 'ask'; else { main.classList.add('found'); box.innerHTML = `<p class="tell wrap" style="padding-block:var(--s2)">${esc(t('ask.nomatch'))}</p>${wall(['ask'], true)}`;} return; }
-  const ids = fast.only || (word?.first && r.kind === 'ask') ? [] : shown; main.classList.add('found');
+  const ids = fast.only || (word?.first && (r.kind === 'ask' || WORDS[word.id].alone)) ? [] : shown; main.classList.add('found');
   box.innerHTML = `${word?.first ? word.html : ''}${far}${fast.sure ? fast.html : ''}${r.kind === 'ask' && ids.length ? `<p class="tell wrap" style="padding-block:var(--s2)">${esc(t('search.unsure'))}</p>` : ''}${ids.length ? wall(ids, true) : ''}${word && !word.first ? word.html : ''}${fast.sure ? '' : fast.html}<p class="wrap" style="padding-block:var(--s3)"><a class="link" href="#ask" data-none>${esc(t('search.none'))}</a></p>${ids.some((i) => seek.RISKY.includes(i)) ? '' : `<p class="wrap" style="padding-bottom:var(--s3)"><a class="link" href="#scam-1">${esc(t('scam.name'))}</a></p>`}`;
   if (fast.html) film = moving(box);
   mend(); // the answers found come after the page was laid out
@@ -329,7 +333,7 @@ const notThis = () => (lang === 'en' && kind === 'samsung' ? t('phone.not', { ph
 const kinds = () => `<div class="kinds">${known ? `<button class="quiet" type="button" data-other aria-expanded="false">${esc(notThis())}</button>` : ''}<div role="group" aria-label="${esc(t('phone.which'))}"${known ? ' hidden' : ''}><p>${head(t('phone.which'))}</p>${[['iphone', 'iPhone'], ['samsung', 'Samsung'], ['google', t('phone.other')]].map(([k, n]) => `<button class="pick" type="button" data-kind="${k}"${known ? ` aria-pressed="${k === kind}"` : ''}>${esc(n)}${NEXT}</button>`).join('')}</div></div>`;
 // What comes after the last step: did it work, did you already tell someone, or simply well done.
 const go = (to, key, plain = '', mark = '', extra = '') => `<button class="big ${plain}" type="button" data-go="${to}" ${extra}>${mark}${esc(t(key))}</button>`;
-const mailLinks = () => `<div class="group"><h2>${head(t('mail.make'))}</h2><ul class="apps">${MAIL.map((a) => `<li><a rel="noopener" href="${a.url}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul></div>`;
+const mailLinks = () => `<div class="group"><h2>${head(t('mail.make'))}</h2><ul class="apps">${MAIL.map((a) => `<li><a rel="noopener" href="${a.url}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span>${NEXT}</a></li>`).join('')}</ul></div>`;
 // Companies side by side under a step: what each one says, and that none of them pays to be here.
 const firms = () => `<div class="firms"><dl>${FIRMS.map((f) => `<div><dt><a rel="noopener" href="${f.url}"><bdi>${f.name}</bdi></a></dt><dd>${prose(f.says.map((k) => t(`esim.${k}`)).join(/[。]$/.test(t('esim.help')) ? '' : ' '))}</dd></div>`).join('')}</dl><p>${prose(t('esim.paid'))}</p></div>`;
 // Ready words for an AI app. The question goes along to the page with the apps.
@@ -399,7 +403,7 @@ const here = () => (COUNTRIES[country] ? [country] : []);
 // The people who take reports of scams: a number, a page, or both.
 const report = (c) => { const [n, url] = COUNTRIES[c] ? [COUNTRIES[c].report] : SCAM[c] || []; return n || url
   ? `<div class="moves">${n ? callBtn(n) : ''}${url ? `<a class="link" rel="noopener" href="${url}"><bdi>${esc(new URL(url).hostname.replace(/^www\./, ''))}</bdi></a>` : ''}</div>` : `<p>${prose(t('local.none'))}</p>`; };
-const offered = (a) => !country || !WITHOUT[a.name.toLowerCase()].split(' ').includes(country);
+const offered = (a) => { const name = a.name.toLowerCase(), only = ONLY[name]; return only ? `${only.all} ${only[kind] || ''}`.split(' ').includes(country) : !country || !WITHOUT[name].split(' ').includes(country); };
 function told() {
   main.innerHTML = `<div class="page trick"><div class="stage"></div><div class="read"><h1>${head(t('scam.told.bank'))}</h1>
     ${here().map((c) => `<div class="group"><p class="steps">${prose(t(`scam.told.${c}`, { number: COUNTRIES[c].report }))}</p><div class="moves">${callBtn(COUNTRIES[c].report)}</div></div>`).join('') || `<div class="group"><p class="steps">${prose(t('report.none'))}</p>${SCAM[country] ? report(country) : ''}</div>`}
@@ -423,11 +427,11 @@ function ask() {
   const phone = { iphone: 'iPhone', samsung: 'Samsung', google: 'Android' }[kind];
   const first = tried ? t(`ask.q.${tried}`) : asked?.text ? (/[.?!।؟]$/.test(asked.text) ? asked.text : `${asked.text}.`) : t('ask.q.blank');
   const q = ready ? t(`${ready}.ask`) : [first, t('ask.q.phone', { phone }), tried ? t('ask.q.tried') : '', t('ask.q.how')].filter(Boolean).join(' ');
-  const shop = kind === 'iphone' ? 'App Store' : 'Google Play', cc = COUNTRIES[country]?.store.iphone;
-  const list = (kind === 'iphone' ? [APPS[1], APPS[0], APPS[2], APPS[3]] : APPS).filter(offered);
-  main.innerHTML = `<div class="page"><div class="stage"></div><div class="read"><div class="group"><h1>${head(t('ask.title'))}</h1><p>${esc(ready ? t('ask.ready') : asked?.none && !tried ? t('ask.nomatch') : t('ask.what'))}</p></div>
+  const shop = kind === 'iphone' ? (lang === 'en' ? 'the App Store' : 'App Store') : 'Google Play', cc = COUNTRIES[country]?.store.iphone;
+  const list = (kind === 'iphone' ? [APPS[1], APPS[0], ...APPS.slice(2)] : APPS).filter(offered);
+  main.innerHTML = `<div class="page"><div class="stage"></div><div class="read"><div class="group"><h1>${head(t('ask.title'))}</h1>${ready || (asked?.none && !tried) ? `<p>${esc(t(ready ? 'ask.ready' : 'ask.nomatch'))}</p>` : ''}</div>
     <div class="group"><h2>${head(t('ask.yours'))}</h2><p class="bubble" dir="auto" id="yours">${esc(q)}</p>${asked?.removed && !tried && !ready ? `<p class="quiet">${prose(t('ask.removed'))}</p>` : ''}<div class="moves"><button class="big" type="button" id="copy">${esc(t('ask.copy'))}</button></div></div>
-    <div class="group"><h2>${head(t('ask.pick'))}</h2>${list.length ? '' : `<p>${prose(t('local.none'))}</p>`}<ul class="apps">${list.map((a) => `<li><a rel="noopener" href="${kind === 'iphone' ? `https://apps.apple.com/${cc ? `${cc}/` : ''}app/id${a.ios}` : `https://play.google.com/store/apps/details?id=${a.play}`}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span></a></li>`).join('')}</ul><p>${prose(t('ask.how'))}</p><p class="quiet">${prose(t('ask.official', { store: shop }))}</p></div>
+    <div class="group"><h2>${head(t('ask.pick'))}</h2>${list.length ? `<p>${prose(t('ask.what'))}</p><p>${prose(t('ask.how'))}</p><p class="quiet">${prose(t('ask.official', { store: shop }))}</p>` : `<p>${prose(t('local.none'))}</p>`}<ul class="apps">${list.map((a) => `<li><a rel="noopener" href="${kind === 'iphone' ? `https://apps.apple.com/${cc ? `${cc}/` : ''}app/id${a.ios}` : `https://play.google.com/store/apps/details?id=${a.play}`}"><strong><bdi>${a.name}</bdi></strong><span><bdi>${a.maker}</bdi></span>${NEXT}</a>${a.note ? `<p class="quiet">${prose(t(a.note))}</p>` : ''}</li>`).join('')}</ul></div>
     <p class="warn"><span class="art">${tile('password')}</span><span>${esc(t('ask.safe'))}</span></p>
     <p><a class="link" href="#danger">${esc(t('danger.title'))}</a></p></div></div>`;
   roll(main.querySelector('.stage'), { on: ['chat', {}], do: 'voice' }, ASK, glass('ask'));
@@ -452,7 +456,7 @@ function local(c) {
   const comma = { ar: '، ', fa: '، ', ur: '، ', ja: '、', zh: '、' }[lang.slice(0, 2)] || ', ';
   const row = (names) => (names.length ? `<p class="known">${names.map((n) => `<bdi>${esc(n)}</bdi>`).join(comma)}</p>` : `<p>${prose(t('local.none'))}</p>`);
   const part = (name, body) => `<div class="group help"><h2>${head(t(name))}</h2>${body}</div>`;
-  return part('local.scam', report(c)) + part('local.nets', row(NETS[c]?.split(', ') || [])) + part('local.ai', row(APPS.slice(0, 3).filter(offered).map((a) => a.name)));
+  return part('local.scam', report(c)) + part('local.nets', row(NETS[c]?.split(', ') || [])) + part('local.ai', row(APPS.filter((a) => a.name !== 'Copilot' && offered(a)).map((a) => a.name)));
 }
 const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 function settle(c) { if (!PLACES[c]) return; const top = scrollY; world?.stop(); country = c; store.set('country', c); store.set('zone', zone); place(); scrollTo(0, top); main.querySelector('.pick').focus({ preventScroll: true }); }

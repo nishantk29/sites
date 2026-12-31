@@ -113,6 +113,7 @@
  "ask.pick": "Avaa nyt jokin näistä sovelluksista",
  "ask.how": "Pidä kirjoituskohtaa painettuna ja napauta Liitä. Tai napauta mikrofonia ja puhu.",
  "ask.official": "Jokainen linkki avaa virallisen sivun: {store}.",
+ "ask.muse": "Ilmainen tiettyyn rajaan asti. 18 vuotta täyttäneille. Tämä ei ole WhatsAppin Meta AI -keskustelu.",
  "ask.safe": "Älä koskaan anna tekoälysovellukselle salasanaa, koodia tai kortin numeroa. Terveys- ja raha-asioissa kysy myös ihmiseltä.",
  "ask.q.ring": "Puhelimeni ei soi, kun minulle soitetaan.",
  "ask.q.text": "Puhelimeni teksti on liian pientä luettavaksi.",
@@ -1269,6 +1270,7 @@
  "ask.ready": "Kopioi tämä ja liitä se sovellukseen. Muuta sanat itsellesi sopiviksi.",
  "words.title": "Mitä tämä sana tarkoittaa?",
  "words.count": "{n} sanaa",
+ "words.connector": "Liittimet ja lisäosat",
  "cuts.title": "Puhelimen pikaliikkeet",
  "cuts.count": "{n} pikaliikettä",
  "_phone": {

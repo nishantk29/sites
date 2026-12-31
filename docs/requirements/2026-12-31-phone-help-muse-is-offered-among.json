@@ -1,0 +1,8 @@
+{
+  "rule": "Phone Help: Muse is offered among the AI apps only where Meta's own pages say so, with its free limit, its age of 18 and that it is not the Meta AI chat in WhatsApp",
+  "source": "owner ask 2026-12-31",
+  "scope": "all",
+  "check": "sites/phone-help/test/site.test.mjs",
+  "status": "enforced",
+  "note": ""
+}
