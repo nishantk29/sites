@@ -42,6 +42,8 @@ test('the form names the page the person came from, in their language, with only
   assert.match(await get({ 'accept-language': 'ar-EG,ar;q=0.9' }), /<html lang="ar" dir="rtl">/);
   assert.equal(ours('https://hatethespurs.com.evil.example/'), null);
   assert.equal(ours('javascript:alert(1)'), null);
+  assert.deepEqual(ours('https://phonehelpforall.com/?lang=hi#place'), { site: 'phonehelp', page: '/', url: 'https://phonehelpforall.com/' });
+  assert.equal(ours('https://phonehelpforall.com.evil.example/'), null);
   assert.equal(language(null, null, 'zh-CN'), 'zh-Hans');
   assert.equal(language('xx', null, ''), 'en');
 });
