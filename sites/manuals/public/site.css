@@ -217,7 +217,9 @@ main p a{text-decoration-line:underline}
 .chips a[aria-current]{padding-inline:var(--s3);border-radius:var(--r-control);font-weight:700;background:var(--go);color:var(--go-ink);text-decoration:none}
 .chips a[aria-current] .count{color:inherit}
 .sub a{color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
-.narrow{max-width:40rem}.narrow .row{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name kind go"}
+.narrow{max-width:40rem}.narrow .row{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"name kind go"}
+/* The name keeps whole words; a long note beside it ("not sorted into a kind yet") wraps instead of squeezing the name to one letter a line. */
+.narrow .row__name{overflow-wrap:normal}.narrow .row__kind{text-align:right}
 .also{margin:0 0 var(--s3);color:var(--ink-3);font-size:var(--fs-sub)}
 .also a{display:inline-block;min-height:44px;line-height:44px;margin-left:var(--s3);color:var(--ink);text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:4px}
 /* How it works: the whole drawing first, then each part close up beside its own words. Phones take one column, tablets
