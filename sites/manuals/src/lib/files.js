@@ -1,11 +1,12 @@
-// The library as plain files instead of a database: one small JSON file per first three characters of the model key,
+// The library as plain files instead of a database: one small JSON file per first two characters of the model key,
 // rows sorted by key. Same rules as library.js (prefix search, then drop up to three characters off the end), so the
 // two can be compared answer for answer. Row: [key, brandSlug, brand, model, kind, source, url].
 import { parseQuery } from './library.js';
 import { KIND_LABEL } from '../../import/clean.mjs';
 
 const LIMIT = 30;
-export const shardOf = (key) => key.slice(0, 3);
+// Two characters: on the real list (236,138 rows) that is 1,245 files, the biggest 74 KB compressed. Three made 16,986 files, too close to the free limit of 20,000.
+export const shardOf = (key) => key.slice(0, 2);
 
 // Rows are [key, brandSlug, brand, model, kind, source, url]; the title is rebuilt, never stored.
 const toRow = (r) => ({ brand: r[2], model: r[3], kind: r[4], title: `${r[2]} ${r[3]} ${KIND_LABEL[r[4]].toLowerCase()}`, source: r[5], url: r[6] });
