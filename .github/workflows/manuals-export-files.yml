@@ -28,6 +28,8 @@ jobs:
         run: node import/build-files.mjs /tmp/list.tsv /tmp/lib
       - name: Real sizes
         run: node import/measure-files.mjs /tmp/lib
+      - name: Compare ways of splitting
+        run: node import/shard-plan.mjs /tmp/list.tsv
       - name: Compress for upload
         run: tar czf /tmp/lib.tgz -C /tmp lib && ls -l /tmp/lib.tgz
       - uses: actions/upload-artifact@v4
