@@ -7,7 +7,7 @@ on:
     branches: [claude/manuals-files]
     paths: [sites/manuals/import/export-run.txt]
 permissions:
-  contents: read
+  contents: write
 concurrency: manuals-export
 jobs:
   export:
@@ -32,5 +32,13 @@ jobs:
         run: node import/shard-plan.mjs /tmp/list.tsv
       - name: Compress for upload
         run: tar czf /tmp/lib.tgz -C /tmp lib && ls -l /tmp/lib.tgz
+      - name: Keep the list in the repo (one file per brand)
+        run: |
+          node import/compact-list.mjs /tmp/list.tsv data/library
+          du -sh data/library; ls data/library | wc -l
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add data/library
+          git commit -qm "Manuals: the library list, one file per brand" || echo "no change"
+          git pull -q --rebase origin claude/manuals-files && git push -q origin HEAD:claude/manuals-files
       - uses: actions/upload-artifact@v4
         with: { name: plain-files-library, path: /tmp/lib.tgz, retention-days: 3 }
