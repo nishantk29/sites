@@ -378,3 +378,11 @@ test('cars and tools group pages list free places to look', () => {
   assert.match(page('tools'), /stihlusa\.com/);
   assert.doesNotMatch(page('phones'), /Also look here/);
 });
+
+test('search reads plain files only when the FILES switch is on', async () => {
+  const row = ['wm3400cw', 'lg', 'LG', 'WM3400CW', 'user-manual', 'ia', 'https://archive.org/details/lg-wm3400cw'];
+  const assets = { fetch: async (u) => (String(u).endsWith('/lib/s/wm.json') ? Response.json([row]) : new Response('no', { status: 404 })) };
+  const ask = (FILES) => worker.fetch(new Request(`${base}/search?q=wm3400cw`), { ASSETS: assets, FILES }).then((r) => r.text());
+  assert.match(await ask('on'), /LG WM3400CW user manual/);
+  assert.doesNotMatch(await ask('off'), /LG WM3400CW user manual/);
+});

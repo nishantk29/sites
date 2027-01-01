@@ -1,7 +1,8 @@
 // Merges data/catalog/*.json into src/generated/catalog.js and refuses to build a bad catalog.
 // Run by `npm run build` (and by tests, so the generated file is never stale).
 // Each entry becomes: { brand, brandSlug, model, modelSlug, aliases, category, supportUrl, docs: [{ slug, type, lang, title, url, bytes?, checked? }] }
-import { copyFileSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { slugify, TYPE_LABEL } from '../src/lib/names.js';
@@ -107,7 +108,16 @@ function copyPicker() {
   for (const f of ['lang.js', 'i18n.css']) copyFileSync(join(root, '../../scripts/i18n/client', f), join(to, f));
 }
 
+// The search files (public/lib/), built from the repo's copy of the list in data/library/ (import/compact-list.mjs).
+// Skipped when that folder is missing, so a fresh clone still builds.
+function buildLibraryFiles() {
+  const from = join(root, 'data', 'library');
+  if (!existsSync(from)) return;
+  execFileSync(process.execPath, [join(root, 'import/build-files.mjs'), from, join(root, 'public', 'lib')], { stdio: 'inherit' });
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   main();
   copyPicker();
+  buildLibraryFiles();
 }

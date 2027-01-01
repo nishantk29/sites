@@ -1,0 +1,44 @@
+# TEMPORARY: exports the library list once (reads the whole docs table, about 240,000 rows of the free 5 million daily
+# reads), builds the plain-file library from it and prints real sizes. Runs when sites/manuals/import/export-run.txt
+# changes on this branch. The built files go up as an artifact; nothing is published.
+name: Manuals export files
+on:
+  push:
+    branches: [claude/manuals-files]
+    paths: [sites/manuals/import/export-run.txt]
+permissions:
+  contents: write
+concurrency: manuals-export
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    defaults:
+      run: { working-directory: sites/manuals }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Export the list
+        run: node import/export-list.mjs /tmp/list.tsv && wc -l /tmp/list.tsv && ls -l /tmp/list.tsv
+      - name: Build the files
+        run: node import/build-files.mjs /tmp/list.tsv /tmp/lib
+      - name: Real sizes
+        run: node import/measure-files.mjs /tmp/lib
+      - name: Compare ways of splitting
+        run: node import/shard-plan.mjs /tmp/list.tsv
+      - name: Compress for upload
+        run: tar czf /tmp/lib.tgz -C /tmp lib && ls -l /tmp/lib.tgz
+      - name: Keep the list in the repo (one file per brand)
+        run: |
+          node import/compact-list.mjs /tmp/list.tsv data/library
+          du -sh data/library; ls data/library | wc -l
+          git config user.name "github-actions"; git config user.email "actions@users.noreply.github.com"
+          git add data/library
+          git commit -qm "Manuals: the library list, one file per brand" || echo "no change"
+          git pull -q --rebase origin claude/manuals-files && git push -q origin HEAD:claude/manuals-files
+      - uses: actions/upload-artifact@v4
+        with: { name: plain-files-library, path: /tmp/lib.tgz, retention-days: 3 }

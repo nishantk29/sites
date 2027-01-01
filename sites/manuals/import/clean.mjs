@@ -25,6 +25,9 @@ const LINKED_OUT = /\b(sewing|toys?)\b/i;
 // Car and motorcycle makers: their titles are a model name and years ("Honda Civic 1996-2000"), not a model number.
 const MAKERS = new Set(['Toyota', 'Honda', 'Ford', 'Chevrolet', 'Nissan', 'BMW', 'Mercedes-Benz', 'Volkswagen', 'Hyundai', 'Kia', 'Mazda', 'Subaru', 'Jeep', 'Dodge', 'Chrysler', 'Volvo', 'Audi', 'Lexus', 'Acura', 'Tesla', 'Suzuki', 'Kawasaki', 'Harley-Davidson', 'Buick', 'Cadillac', 'GMC', 'Pontiac', 'Mitsubishi', 'Land Rover', 'Porsche', 'Fiat', 'Peugeot', 'Renault', 'Infiniti', 'Lincoln', 'Mercury', 'Oldsmobile', 'Ducati', 'Triumph']);
 const MOTORCYCLE = /\b(motorcycle|scooter|cbr|cbf|vfr|crf|xr ?\d+|vstrom|gsx|ninja|ducati|harley|davidson|sportster|dyna)\b/i;
+// Honda and Suzuki make cars and bikes: their bike codes ("CB1100", "VFR800", "GS500E", "GZ125", "Bandit") say which this is.
+const BIKE_CODE = /\b(cb|cbr|vfr|vt|vtx|xr|crf|gs|gsx|gsf|gsr|gz|dr|rm|tm)[ -]?\d{2,4}[a-z]{0,2}\b|\b(bandit|hayabusa|goldwing|gold wing|for motorcycles)\b/i;
+const BIKE_BRANDS = new Set(['Honda', 'Suzuki', 'Yamaha', 'Kawasaki', 'BMW']);
 // Publisher and workshop books are left out; so is anything about an engine or a tractor alone.
 // Roof racks, car stereos and navigation units are not about the vehicle itself.
 const NOT_VEHICLE_MANUAL = /\b(haynes|chilton|clymer|bentley|workshop|shop manual|training|tractor|engine|catalog(ue)?|thule|stereo|radio|navigation|audio|roof rack)\b/i;
@@ -43,7 +46,7 @@ function vehicle(title, brand, kind) {
   if (!words.length || words.length > 6 || !words.some((w) => /^(19|20)\d\d/.test(w)) || words.every(isYear)) return null;
   // Years go last ('RAV4 2006-2012'), so a search for the name finds it.
   const model = [...words.filter((w) => !isYear(w)), ...words.filter(isYear)].join(' ').toUpperCase().slice(0, 40);
-  const device = brand.name === 'Harley-Davidson' || brand.name === 'Kawasaki' || brand.name === 'Ducati' || brand.name === 'Triumph' || MOTORCYCLE.test(title) ? 'motorcycles' : 'cars';
+  const device = brand.name === 'Harley-Davidson' || brand.name === 'Kawasaki' || brand.name === 'Ducati' || brand.name === 'Triumph' || MOTORCYCLE.test(title) || (BIKE_BRANDS.has(brand.name) && BIKE_CODE.test(rest)) ? 'motorcycles' : 'cars';
   return { brand: brand.name, priority: brand.priority, model, models: [model], type: 'Vehicle', device, kind };
 }
 
