@@ -124,6 +124,9 @@ test('car, motorcycle and tool titles are in the library', async () => {
   const c = (title) => clean({ title, subject: [] });
   assert.deepEqual([c('2006-2012 Toyota Rav4 Service Manual').model, c('2006-2012 Toyota Rav4 Service Manual').type], ['RAV4 2006-2012', 'Vehicle']);
   assert.equal(c('Honda XR 150 1998 Service manual').device, 'motorcycles');
+  assert.equal(c('Honda CB1100 2013-2016 Service manual').device, 'motorcycles');
+  assert.equal(c('Suzuki GS500E 1988 Service manual').device, 'motorcycles');
+  assert.equal(c('Lexus GS 2008 Owner manual').device, 'cars');
   assert.equal(c('Honda HS521 owner\'s manual'), null, 'no year: could be a snowblower');
   assert.equal(c('Honda Civic 1996-2000 Service Manual').device, 'cars');
   assert.equal(c('BMW Technical Training Documents'), null, 'no model or year');
