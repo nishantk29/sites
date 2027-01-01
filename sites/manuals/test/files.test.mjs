@@ -64,3 +64,21 @@ test('plain words: a brand and a kind of device', async () => {
   assert.deepEqual(await findByWords(loadBK, 'washer'), [], 'no brand, no plain-word search');
   assert.deepEqual(await findByWords(loadBK, 'sony washer'), []);
 });
+
+import { readdirSync, mkdtempSync, writeFileSync as wf, readFileSync as rf, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+test('the repo copy builds the same files as the full list', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'lib-'));
+  const list = join(dir, 'list.tsv');
+  wf(list, R.map((c) => c.join('\t')).join('\n') + '\n');
+  execFileSync('node', ['import/compact-list.mjs', list, join(dir, 'data')]);
+  execFileSync('node', ['import/build-files.mjs', list, join(dir, 'a')]);
+  execFileSync('node', ['import/build-files.mjs', join(dir, 'data'), join(dir, 'b')]);
+  for (const f of readdirSync(join(dir, 'a', 's')).map((x) => 's/' + x)) assert.equal(rf(join(dir, 'a', f), 'utf8'), rf(join(dir, 'b', f), 'utf8'), f);
+  assert.match(rf(join(dir, 'data', 'lg.tsv'), 'utf8'), /^#\tLG\n/);
+  assert.match(rf(join(dir, 'data', 'lg.tsv'), 'utf8'), /~/, 'an Internet Archive address is kept as its name');
+  rmSync(dir, { recursive: true, force: true });
+});
