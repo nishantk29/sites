@@ -33,7 +33,9 @@ export function shardsFrom(lines) {
     if (!shards.has(s)) shards.set(s, []);
     shards.get(s).push(row);
   }
-  for (const rows of shards.values()) rows.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[6] < b[6] ? -1 : 1));
+  // Same order as the database: model key, then its id (brand/key|kind|source).
+  const idOf = (r) => `${r[1]}/${r[0]}|${r[4]}|${r[5]}`;
+  for (const rows of shards.values()) rows.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : idOf(a) < idOf(b) ? -1 : idOf(a) > idOf(b) ? 1 : 0));
   return shards;
 }
 
