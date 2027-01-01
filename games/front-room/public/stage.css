@@ -19,7 +19,7 @@ body.fr-tv-on > header,body.fr-tv-on > footer,body.fr-tv-on > .f-skip{display:no
 .fr-field{position:relative;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--f-s1) * 5);padding:var(--f-s7);color:var(--g-ink)}
 .fr-field::before{content:"";position:absolute;z-index:-1;inset:-4000px 0 -4000px -4000px;background:var(--g)}
 .fr-side{box-sizing:border-box;display:flex;flex-direction:column;gap:calc(var(--f-s1) * 5);min-width:0;padding:calc(var(--f-s1) * 9) calc(var(--f-s1) * 14) var(--f-s7) var(--f-s8)}
-.fr-side h1,.fr-field h1{margin:0;font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;text-wrap:balance;overflow-wrap:anywhere}
+.fr-side h1,.fr-field h1{margin:0;font-size:64px;font-weight:800;line-height:1;letter-spacing:-.03em;overflow-wrap:anywhere}
 .fr-side p,.fr-field p{margin:0}
 .fr-kicker{font-size:22px;font-weight:700}
 .fr-lede{font-size:28px;line-height:1.3;max-width:24em}
@@ -88,7 +88,7 @@ body.fr-tv-on > header,body.fr-tv-on > footer,body.fr-tv-on > .f-skip{display:no
 .fr-phone.fr-scene{transition:opacity var(--f-dur-fast) var(--f-ease)}
 .fr-phone.is-entering{animation:fr-in var(--f-dur-med) var(--f-ease) both}
 .fr-phone.is-leaving{position:absolute;inset:0 0 auto;opacity:0;pointer-events:none}
-.fr-phone h1{margin:0;font-size:var(--f-fs-h2);font-weight:800;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.fr-phone h1{margin:0;font-size:var(--f-fs-h2);font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .fr-phone p{margin:0}
 .fr-label{font-size:var(--f-fs-body);font-weight:700}
 .fr-lede{line-height:1.35}

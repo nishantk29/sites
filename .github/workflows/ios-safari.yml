@@ -1,4 +1,4 @@
-# Each night, every app's live front page in Safari on an iPhone simulator, with a picture of each (scripts/ios-safari.mjs).
+# Each night, every app's live page types (scripts/page-types.json) in Safari on an iPhone simulator, with a picture of each (scripts/ios-safari.mjs).
 # A red run means a page is broken on an iPhone; it blocks nothing. Free on a public repo. Also runs when the check itself changes.
 name: iPhone Safari
 
@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - scripts/ios-safari.mjs
+      - scripts/page-types.json
       - .github/workflows/ios-safari.yml
 
 permissions:
@@ -32,7 +33,7 @@ jobs:
           sudo safaridriver --enable
           nohup safaridriver -p 4444 >"$RUNNER_TEMP/safaridriver.log" 2>&1 &
           for i in $(seq 1 30); do curl -s http://127.0.0.1:4444/status >/dev/null && break; sleep 2; done
-      - name: Open every front page
+      - name: Open every page type
         run: node scripts/ios-safari.mjs --out "$RUNNER_TEMP/ios"
       - name: Keep the pictures
         if: ${{ always() }}

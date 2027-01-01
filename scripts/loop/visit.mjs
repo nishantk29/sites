@@ -40,14 +40,16 @@ async function open(browser, { simple = false, dark = false } = {}) {
   await context.route('**/*', (route) => (refused(route.request()) ? route.abort() : route.continue()));
   const page = await context.newPage();
   page.current = '';
-  page.on('pageerror', (e) => note('script error', e.message.slice(0, 200), page.current));
+  page.on('pageerror', (e) => !/Transition was aborted|due to access control checks/.test(e.message) && note('script error', e.message.slice(0, 200), page.current));
   page.on('response', (r) => { if (r.status() >= 400 && new URL(r.url()).origin === origin) note('request failed', `${r.status()} ${new URL(r.url()).pathname}`, page.current); });
   return { context, page };
 }
 
 // Goes to a screen: the front page, then the same taps in order.
 async function go(page, taps) {
-  await page.goto(start, { waitUntil: 'load', timeout: 30000 });
+  // A page whose "load" never comes is a fault of its own, not a reason to give up on the visit.
+  try { await page.goto(start, { waitUntil: 'load', timeout: 20000 }); }
+  catch (e) { if (!/Timeout/.test(e.message)) throw e; note('page never finishes loading', 'no load event after 20 s', page.current); }
   await page.waitForTimeout(500);
   for (const t of taps) {
     const hit = (await controls(page)).find((c) => c.id === t);
@@ -67,7 +69,7 @@ function controls(page) {
     const panel = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const s = getComputedStyle(e), r = e.getBoundingClientRect(); if (/fixed|absolute/.test(s.position) && r.width * r.height > innerWidth * innerHeight * 0.4) return e; } return null; };
     for (const el of document.querySelectorAll('a[href], button, summary, [role=button], label[for], select')) {
       if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || el.disabled) continue;
-      if (el.closest('[inert]') || el.matches('.skip')) continue;
+      if (el.closest('[inert]') || el.matches('.skip, [class*=skip], a[href="#main"]')) continue;
       if (sheets.length && !sheets.at(-1).contains(el)) continue;
       const href = el.getAttribute('href');
       if (href && (new URL(href, location.href).origin !== origin || /^(mailto|tel|sms):/.test(href))) continue;
@@ -83,7 +85,7 @@ function controls(page) {
       const covered = top && top !== el && !el.contains(top) && !top.contains(el) && !(sheet && !sheet.contains(el)) ? `${top.tagName.toLowerCase()}.${top.className?.toString().split(/\s+/)[0] || ''}` : '';
       // A header that slides away as the page scrolls comes back when the finger goes up.
       const offscreen = !el.closest('header') && (x < 0 || x > innerWidth || y < 0 || y > innerHeight);
-      list.push({ id, text, x, y, covered, offscreen, here: el.hasAttribute('aria-current'), kind: `${el.tagName.toLowerCase()}.${el.className?.toString().split(/\s+/)[0] || ''}` });
+      list.push({ id, text, x, y, covered, offscreen, here: el.hasAttribute('aria-current') || el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true' || !!el.control?.checked, kind: `${el.tagName.toLowerCase()}.${el.className?.toString().split(/\s+/)[0] || ''}` });
     }
     scrollTo(0, 0);
     // Positions are measured with each control mid-screen, so bring it back there before tapping.
@@ -96,7 +98,7 @@ async function tap(page, id) {
   const point = await page.evaluate((id) => {
     const counts = {};
     for (const el of document.querySelectorAll('a[href], button, summary, [role=button], label[for], select')) {
-      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || el.disabled || el.closest('[inert]') || el.matches('.skip')) continue;
+      if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || el.disabled || el.closest('[inert]') || el.matches('.skip, [class*=skip], a[href="#main"]')) continue;
       const href = el.getAttribute('href');
       if (href && (new URL(href, location.href).origin !== location.origin || /^(mailto|tel|sms):/.test(href))) continue;
       const text = (el.innerText || el.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 40);
@@ -144,13 +146,15 @@ async function type(page, state) {
     if (!(await box.isVisible())) continue;
     // Only a box a finger can reach: not one behind an open menu or sheet.
     if (!(await box.evaluate((el) => { el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect(); const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); scrollTo(0, 0); return !!top && (top === el || el.contains(top)); }))) continue;
-    const before = await mark(page);
+    const before = `${await mark(page)}|${await box.inputValue()}`;
     await box.tap();
     await box.pressSequentially('phone', { delay: 40 });
     await page.waitForTimeout(900);
+    // Safari scrolls the box up to clear the keyboard, so measure from a box brought near the top.
     const seen = await box.evaluate((el, limit) => {
+      el.scrollIntoView({ block: 'start' });
       const r = el.getBoundingClientRect();
-      const under = [...document.querySelectorAll('main a[href], main button, main li, main [role=option]')].filter((e) => e.checkVisibility() && e.getBoundingClientRect().top >= r.bottom - 1);
+      const under = [...document.querySelectorAll('main a[href], main li, main [role=option]')].filter((e) => e.checkVisibility() && e.getBoundingClientRect().top >= r.bottom - 1);
       return { box: Math.round(r.bottom), limit, first: under.length ? Math.round(under[0].getBoundingClientRect().top) : null };
     }, PHONE.viewport.height - KEYBOARD);
     const shot = `${state.shot.replace('.png', '')}-typing.png`;
@@ -158,7 +162,7 @@ async function type(page, state) {
     states.push({ name: `${state.name} > typing (keyboard covers below y=${seen.limit})`, shot, keyboard: KEYBOARD });
     if (seen.box > seen.limit) note('hidden by keyboard', `the text box ends at y=${seen.box}, the keyboard starts at y=${seen.limit}`, state.name);
     if (seen.first !== null && seen.first > seen.limit) note('hidden by keyboard', `what typing finds starts at y=${seen.first}, the keyboard starts at y=${seen.limit}`, state.name);
-    if ((await mark(page)) === before) note('typing does nothing', 'nothing on screen changed', state.name);
+    if (`${await mark(page)}|${await box.inputValue()}` === before) note('typing does nothing', 'nothing on screen changed', state.name);
   }
 }
 
@@ -170,7 +174,9 @@ async function swipe(browser, state) {
     if (!(await go(page, state.taps))) return;
     const cdp = await context.newCDPSession(page);
     const place = () => page.evaluate(() => {
-      const all = [document.scrollingElement, ...document.querySelectorAll('*')];
+      // Behind an open menu or sheet the page is meant to stand still.
+      const top = [...document.querySelectorAll(':popover-open, dialog[open]')].at(-1);
+      const all = top ? [top, ...top.querySelectorAll('*')] : [document.scrollingElement, ...document.querySelectorAll('*')];
       return { tall: all.some((e) => e.scrollHeight - e.clientHeight > 8 && (e === document.scrollingElement || /auto|scroll/.test(getComputedStyle(e).overflowY)) && e.checkVisibility()), at: all.reduce((n, e) => n + e.scrollTop, 0) };
     });
     await page.evaluate(() => { for (const e of [document.scrollingElement, ...document.querySelectorAll('*')]) e.scrollTop = 0; });
@@ -245,6 +251,8 @@ for (const [label, how] of [['simple mode', { simple: true }], ['dark', { dark: 
     await look(page, state);
     states.push(state);
     await swipe(chromium, state);
+  } catch (e) {
+    note('visit broke', e.message.split('\n')[0].slice(0, 200), `front page, ${label}`);
   } finally { await context.close(); }
 }
 

@@ -125,7 +125,7 @@ body:has(.field) .phase-badge,body:has(.field) .phase-badge .ui-ico{color:#FFFFF
 .medal .ico{width:36px;height:36px}
 .medals li{width:min(7rem,(100% - 2 * var(--f-s2)) / 3)}
 .field .winner{display:grid;gap:var(--f-s2);justify-items:center;margin:var(--f-s2) 0 0;padding:0;border:0;background:none;color:#FFFFFF}
-.field .winner h1{margin:0;font-size:clamp(2.2rem,1.4rem + 3.6vw,4rem);line-height:1;letter-spacing:-.03em;color:#FFFFFF;text-wrap:balance}
+.field .winner h1{margin:0;font-size:clamp(2.2rem,1.4rem + 3.6vw,4rem);line-height:1;letter-spacing:-.03em;color:#FFFFFF}
 .field .winner .say{margin:0;max-width:44ch;font-size:var(--f-fs-md);font-weight:500;color:#FFFFFF;}
 .field.is-over .boards{margin-block:var(--f-s2) calc(-1 * var(--f-s5))}
 html:not(.fx-off) .is-over .gallery li{animation:gc-hang 320ms var(--f-ease) calc(var(--i) * 8ms) both}

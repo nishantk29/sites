@@ -40,6 +40,8 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - Type, games: each game has one title face of its own, self-hosted and set with `--f-display-font`, and everything else is Rubik (Nishant, 2026-12-25). The shared footer's "Made by hatethespurs" sign-off stays in Instrument Serif. Don't add a third face.
 - Type and colour, sites: each site may have its own faces and palette (Nishant, 2026-12-21; `scripts/design-scope.json` lists what applies to games only). Ship the font files with the site; never load them from Google. Contrast, light and dark, and tap sizes still apply.
 - Every control inherits the page font.
+- Lines fill the width and end only when the next word will not fit (owner, 2026-12-31). Never tie words with a no-break space or a nowrap span, and never use `text-wrap: balance` or `pretty`. The only ties: a number and what it counts, a month and its day. A last word may stand alone. `scripts/lines-check.mjs` opens every page of every changed app and fails the merge; there is no list of known faults.
+- A text box and the button that sends it stay above a phone's keyboard, and nothing but a map or a game's own playing field may stop a swipe scrolling the page. The same check covers both.
 - No gradients on content, no pill badges, no emoji as UI, no equal card grids for stats.
 - One standout moment per page (one animated hero or one interactive background), not several.
 - Motion is short, uses one ease, and turns off under reduced motion.
@@ -83,6 +85,15 @@ One rulebook for every coding agent in this repo (Claude Code, Grok Bot, Grok Bu
 - A branch that still has changes in the old `docs/requirements.json`: `git merge origin/main`, then `npm run regen -- --resolve`, then `git commit --no-edit`. It moves the branch's rules into files.
 - `npm run check-requirements` (part of `precheck` and the CI `quick` job) fails on a malformed entry or an `enforced` entry whose check path is missing or is run by no GitHub workflow (that is `manual`).
 - Do not mark a game ready, and do not flip it visible in the hub, until the PR's Done checklist (`.github/pull_request_template.md`) is filled in: ledger IDs touched, what you viewed live (phone, laptop, TV, dark, rules source), and what you did not verify.
+
+## Releasing a change to looks
+
+The author and a second reader look at the pictures before it merges. Never ask the owner to look for faults (owner, 2026-12-31: "Im not going to do that - you need to"); they still see new looks and anything they asked to decide.
+
+1. `node scripts/pictures.mjs --base origin/main --out /tmp/pictures <apps>` (in a cloud thread, `source scripts/layout-check-webkit.sh` first). It pictures on an iPhone each page type in `scripts/page-types.json` that now looks different, released beside new. A new kind of screen goes on that list in the same change.
+2. Open every picture. Under `## What I saw` in the pull request's description, write one line a page: `- sites/power:home: what you saw`.
+3. Give the same pictures to a fresh agent that did not make the change, told only to read them as a first-time visitor on a phone and say what is confusing, broken or ugly. Do not tell it what changed. Fix what it finds, then write its lines under `## Fresh look`.
+4. The `pictures` check in CI fails until both headings have a line for every page it pictured. It reads the description when it runs, so after editing it, re-run the failed jobs.
 
 ## Run and test
 

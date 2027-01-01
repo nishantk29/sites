@@ -99,9 +99,10 @@ jobs:
           # The per-app checks job splits into two halves when it covers more than six apps.
           if [ "$(printf '%s\n' $apps | grep -c .)" -gt 6 ]; then parts='["0/2","1/2"]'; else parts='["0/1"]'; fi
           # Layout check: the changed apps, or every app when the check itself changed.
-          if echo "$changed" | grep -qE '^(scripts/(layout-check|layout-ci|impeccable-pages)|\.github/workflows/ci\.yml)'; then layout="$every"; else layout="$touched"; fi
+          if echo "$changed" | grep -qE '^(scripts/(layout-check|layout-ci|impeccable-pages|line-stops|lines-check|lines-pages|touch-check|pictures|picture-notes|page-types)|\.github/workflows/ci\.yml)'; then layout="$every"; else layout="$touched"; fi
           layout=$(echo $layout)
-          if [ "$(printf '%s\n' $layout | grep -c .)" -gt 6 ]; then layout_parts='["0/4","1/4","2/4","3/4"]'; else layout_parts='["0/1"]'; fi
+          n=$(printf '%s\n' $layout | grep -c .)
+          if [ "$n" -gt 20 ]; then layout_parts='["0/12","1/12","2/12","3/12","4/12","5/12","6/12","7/12","8/12","9/12","10/12","11/12"]'; elif [ "$n" -gt 6 ]; then layout_parts='["0/4","1/4","2/4","3/4"]'; else layout_parts='["0/1"]'; fi
           echo "Layout check for: $layout"
           echo "Rendered scan groups: $rendered; checks parts: $parts"
           echo "Interaction states, dark mode, no resting shadow for: $browser"
@@ -297,6 +298,10 @@ jobs:
           npx playwright install-deps chromium webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
       - name: Layout, iPhone then laptop
         run: SHARD=${{ matrix.part }} PW_DIR="$RUNNER_TEMP/pw" node scripts/layout-ci.mjs --out "$RUNNER_TEMP/layout" ${{ needs.plan.outputs.layout }}
+      # Every page of the changed apps: no line stops early, no text box hides behind the keyboard, no swipe is held.
+      - name: Lines, keyboard and swiping on every page
+        if: ${{ !cancelled() }}
+        run: SHARD=${{ matrix.part }} PW_DIR="$RUNNER_TEMP/pw" node scripts/lines-check.mjs ${{ needs.plan.outputs.layout }}
       - name: Keep the pictures
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
@@ -423,8 +428,65 @@ jobs:
   # The required check. It waits for every job above and fails if any failed or was cancelled,
   # or if `quick` did not pass (then the browser jobs are skipped, and those skips must not read as a pass). A job skipped
   # because the PR does not touch what it checks counts as passed. `always()` keeps it from being skipped (a skipped required check would pass).
+  # iPhone pictures of each page type the change alters, beside the released ones, and two written notes on each: the
+  # author's and a fresh reader's (AGENTS.md, "Releasing a change to looks"). After writing the notes in the pull
+  # request's description, re-run the failed jobs: the description is read at run time.
+  pictures:
+    needs: [plan, quick]
+    if: ${{ github.event_name == 'pull_request' && needs.plan.outputs.layout != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - name: Install dependencies (wrangler)
+        run: |
+          npm ci
+          for app in ${{ needs.plan.outputs.layout }}; do [ -f "$app/package-lock.json" ] && (cd "$app" && npm ci --no-workspaces); done; true
+      - name: Install Playwright
+        id: pw
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          npm i "playwright@$PW_VERSION" >/dev/null
+          echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
+      - name: Cache the browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ steps.pw.outputs.version }}-webkit
+      - name: Install WebKit
+        run: |
+          cd "$RUNNER_TEMP/pw"
+          npx playwright install webkit >/dev/null
+          npx playwright install-deps webkit >/dev/null 2>&1 || echo "::warning title=Browser install::playwright install-deps failed; using the image's own libraries"
+      - name: Picture the page types this change alters
+        run: PW_DIR="$RUNNER_TEMP/pw" node scripts/pictures.mjs --base "${{ github.event.pull_request.base.sha }}" --out "$RUNNER_TEMP/pictures" ${{ needs.plan.outputs.layout }}
+      - name: Keep the pictures
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: pictures
+          path: ${{ runner.temp }}/pictures
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Both notes are written
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}" --jq '.body // ""' > "$RUNNER_TEMP/body.md"
+          node scripts/picture-notes.mjs "$RUNNER_TEMP/pictures/changed.txt" "$RUNNER_TEMP/body.md"
+
   test:
-    needs: [plan, quick, checks, rendered, layout, unit, browser-states, no-resting-shadow]
+    needs: [plan, quick, checks, rendered, layout, pictures, unit, browser-states, no-resting-shadow]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -449,6 +511,7 @@ jobs:
                 unit: "npm run precheck",
                 checks: "npm run ready   (or: npm test; node scripts/check-basics.mjs \($apps); PW_DIR=<dir> node scripts/smoke-browser.mjs \($apps))",
                 rendered: "node scripts/check-impeccable.mjs --rendered <sites>",
+                pictures: "node scripts/pictures.mjs <apps>, then the notes in the description (AGENTS.md)",
                 layout: "node scripts/layout-ci.mjs <apps>",
                 "browser-states": "npm run ready -- --browser   (or: node --test scripts/interaction-states.test.mjs scripts/dark-mode.test.mjs; node scripts/no-resting-shadow.e2e.mjs \($shadow); node scripts/header-align.e2e.mjs \($shadow))",
                 "no-resting-shadow": "node scripts/no-resting-shadow.e2e.mjs; node scripts/header-align.e2e.mjs"

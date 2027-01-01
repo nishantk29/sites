@@ -76,6 +76,8 @@ if (find) {
     document.querySelectorAll('[data-group]').forEach((g) => { g.hidden = !g.querySelector('[data-term]:not([hidden])'); });
     // the results come right under the box, not under the links to each group
     document.querySelector('.hc-jump').hidden = !!q;
+    // nor under the picture: with a keyboard up, what was typed for would be out of sight
+    document.querySelector('.hc-top > .hc-art').style.display = q ? 'none' : '';
     count.textContent = q ? (n ? `${n} ${n === 1 ? 'term' : 'terms'}` : 'No term matches. Try a shorter word.') : '';
     if (q === 'heart') count.textContent = 'Finding: Arsenal. Chronic. No treatment advised.';
   });

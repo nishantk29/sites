@@ -11,15 +11,14 @@ const DATA = {
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
-// keep "42 St", "Times Sq" and "Penn Station" on one line
-export const whole = (name) => esc(name).replace(/ (St|Sq)(?=$|-)/g, '&nbsp;$1').replace('Penn Station', 'Penn&nbsp;Station');
+// keep a numbered street ("42 St") on one line
+export const whole = (name) => esc(name).replace(/(\d\S*) (St|Sq)(?=$|-)/g, '$1&nbsp;$2');
 
 const MONTHS = 'January|February|March|April|May|June|July|August|September|October|November|December';
-/** Line breaks in a paragraph: a date or a sum stays whole, and the last line has at least two words. Takes text or HTML. */
+/** Line breaks in a paragraph: a date or a sum stays whole, and nothing else is tied (scripts/line-stops.mjs). Text or HTML. */
 export const unbroken = (html) => html
   .replace(new RegExp(`(${MONTHS}) (\\d{1,2})\\b`, 'g'), '$1&nbsp;$2')
-  .replace(/(\$[\d.,]+) (million|billion)/g, '$1&nbsp;$2')
-  .replace(/([^\s<>]+) ([^\s<>]+)$/, (m, a, b) => (a.length + b.length < 20 ? `${a}&nbsp;${b}` : m));
+  .replace(/(\$[\d.,]+) (million|billion)/g, '$1&nbsp;$2');
 
 // The sign takes the colour of the station's first line, darkened where white letters need it.
 const TILE = { 1: '#b3261e', 2: '#b3261e', 3: '#b3261e', 4: '#14532f', 5: '#14532f', 6: '#14532f', 7: '#7a2a80', A: '#0a3d91', C: '#0a3d91', E: '#0a3d91', B: '#9c4200', D: '#9c4200', F: '#9c4200', M: '#9c4200', G: '#3b6b1c', J: '#6b4423', Z: '#6b4423', L: '#4f5a64', N: '#705300', Q: '#705300', R: '#705300', W: '#705300', S: '#4f5a64', SIR: '#0a3d91', PATH: '#0a3d91', LIRR: '#14532f' };

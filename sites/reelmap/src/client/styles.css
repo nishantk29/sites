@@ -526,7 +526,8 @@ a {
   height: calc(100% + 26rem);
   pointer-events: none;
 }
-.sign + * {
+/* The light is painted over whatever is not positioned, so everything after the sign is lifted above it, not only the next thing. */
+.sign ~ :not(.sr-only) {
   position: relative;
 }
 .sign-small {

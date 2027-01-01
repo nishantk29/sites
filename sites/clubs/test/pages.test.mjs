@@ -53,6 +53,9 @@ test('the rivalry map labels every place one way, and its river runs off both si
   assert.equal(places.length, 3);
   for (const [cx, cy, r, x, y] of places) assert.deepEqual([x - cx - r, y - cy], [16, 8]);
   assert.doesNotMatch(svg, /text-anchor/);
+  // The arrowhead stops well short of the labels to its right.
+  const [, x, one, two] = /<path d="m(\d+) \d+ (\d+)-\d+ (\d+) \d+" class="m-head"/.exec(svg).map(Number);
+  assert.ok(places[1][3] - (x + one + two) >= 16);
   assert.match(svg, /<path d="M-\d+[^"]*900[^"]*" class="m-river"/);
 });
 

@@ -59,7 +59,7 @@ h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;
 /* headline block */
 .dash{display:grid;gap:var(--section-gap)}
 .dash__head{display:grid;gap:var(--s3);max-width:46rem}
-.dash__title{font-size:var(--fs-title2);line-height:var(--lh-title1);letter-spacing:var(--tr-title1);text-wrap:balance}
+.dash__title{font-size:var(--fs-title2);line-height:var(--lh-title1);letter-spacing:var(--tr-title1)}
 .dash__lede{font-family:var(--font);font-size:var(--fs-lead);line-height:var(--lh-lead);color:var(--ink-2);}
 .dash__meta{font-size:var(--fs-sub);color:var(--ink-3)}
 @media (min-width:740px){.dash__title{font-size:var(--fs-title1)}}
