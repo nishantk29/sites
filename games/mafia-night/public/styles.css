@@ -115,6 +115,8 @@ html[data-phase="lobby"] .legend{display:none}
   display:flex;gap:var(--f-s2);align-items:stretch;padding:var(--f-s3) max(clamp(16px, 4vw, 40px), env(safe-area-inset-right)) var(--f-s3) max(clamp(16px, 4vw, 40px), env(safe-area-inset-left));
   background:var(--f-bg);border-top:1px solid var(--f-line)}
 .action-dock:empty{display:none}
+/* The bar is fixed over the foot of a phone's screen, so the page ends with room to scroll the footer above it. */
+body:has(.action-dock:not(:empty)) > footer::after{content:"";display:block;height:calc(170px + env(safe-area-inset-bottom))}
 html[data-shell="host"] .console{padding-bottom:calc(64px + 80px + env(safe-area-inset-bottom) + var(--f-s5))}
 
 /* tab bar: phones only */
@@ -710,6 +712,7 @@ html[data-shell="host"] #toast{bottom:calc(64px + 80px + env(safe-area-inset-bot
   .table{width:min(100%, calc(100dvh - var(--f-header-h) - 230px))}
   .console .pane-game{display:flex;flex-direction:column}
   .pane-game > .action-dock{margin-top:auto}
+  body:has(.action-dock:not(:empty)) > footer::after{content:none}
   .action-dock{position:sticky;left:auto;right:auto;bottom:0;z-index:22;margin-inline:0;
     padding:var(--f-s3) 0 calc(var(--f-s3) + env(safe-area-inset-bottom));margin-top:var(--f-s5)}
   html[data-shell="host"] #toast{bottom:calc(24px + env(safe-area-inset-bottom))}
